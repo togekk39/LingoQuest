@@ -21,6 +21,7 @@ export const lisbonScenarioPaths: Record<string, Probe[][]> = {
   'lisbon-belem-arrival': [
     [
       { input: 'What we are going to do tomorrow?', outcome: 'incorrect' },
+      { input: 'What is he going to do?', outcome: 'context_mismatch' },
       { input: 'Where are we going to meet?' },
     ],
   ],

@@ -75,6 +75,7 @@ export type PlanLanguage =
   | { unclear: true }
   | {
       intent: PlanIntent;
+      questionSubject?: string;
       forms: string[];
       start?: number;
       venueId?: string;
@@ -239,7 +240,13 @@ export function readPlanLanguage(definition: PlanScenarioDefinition, input = '')
   const inquiry = text.match(question);
   if (inquiry) {
     if (!agrees(inquiry[3], inquiry[2])) return { error: 'be_agreement' };
-    return result('ask-plan', [inquiry[1] ? 'question' : 'yes-no']);
+    return {
+      ...descriptors,
+      intent: 'ask-plan',
+      forms: [inquiry[1] ? 'question' : 'yes-no'],
+      negative: false,
+      questionSubject: inquiry[3],
+    };
   }
   const plan = text.match(future);
   const willMeet = /^we will (?:not )?(?:meet|have)\b/.test(text);

@@ -147,7 +147,7 @@ test('the atlas and offline cards use the rebalanced route without promoting his
     if (id === 'chile') expect(revised.story?.chapter.revision).toBe(20);
     else expect(revised.story).toBeUndefined();
     await open(number, name);
-    await click(page, `Descargar tarjeta de ${name}`);
+    if (id !== 'chile') await click(page, `Descargar tarjeta de ${name}`);
     await expect(page.getByRole('heading', exact(revised.lesson.title))).toBeVisible();
     await expect(page.getByText(`Paquete sin conexión · ${name}`, { exact: true })).toBeVisible();
     await expect(page.getByTestId(`chapter-cover-${id}`)).toBeVisible();

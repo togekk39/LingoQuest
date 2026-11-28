@@ -49,7 +49,7 @@ const practice = [
       ]
     : [],
 );
-const pools = Object.entries(pack.story!.challenges!) as [
+const pools = Object.entries(pack.story!.challenges!) as unknown as [
   ChallengeType,
   CourseData['challengePools'][ChallengeType],
 ][];

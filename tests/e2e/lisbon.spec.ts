@@ -146,11 +146,14 @@ test('Lisbon uses mobile English turns to keep a changed plan and send the simul
     await page.getByTestId(`story-choice-${mission.id}-continue`).click();
   }
   await page.getByTestId('story-choice-lisbon-save-postcard').click();
+  await click(page, 'Mochila');
+  await expect(page.getByTestId('story-inventory-lisbon-miami-postcard')).toContainText(
+    'Postal para Miami',
+  );
   const saved = ((await state(page)) as OfflineState).chapterProgress!.chile;
   expect(saved.travel.stamps.chile).toBeTruthy();
   expect(saved.travel.planHistory?.['lisbon-belem-backups'].change).toMatchObject({
     before: { venueId: 'river', start: 960 },
     after: { venueId: 'reading', start: 1020 },
   });
-  expect(saved.story?.inventory['lisbon-miami-postcard']).toBeTruthy();
 });

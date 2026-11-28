@@ -225,8 +225,14 @@ export function evaluatePlanTurn(
       turn.intent === 'offer' && parsed.intent === 'describe' ? 'future_intent' : 'plan_agreement',
     );
 
-  if (turn.intent === 'ask-plan')
+  if (turn.intent === 'ask-plan') {
+    const subject = parsed.questionSubject;
+    if (subject && !['we', 'you', ...definition.participants.map(({ id }) => id)].includes(subject))
+      return reject(
+        'Aclara de quién hablas. Usa el nombre de la persona o pregunta por todo el grupo.',
+      );
     return succeed(state, definition.planReply.en, definition.planReply.es);
+  }
   if (turn.intent === 'availability') {
     if (parsed.venueId || parsed.activity)
       return reject('Pregunta cuándo está libre esta persona.');
