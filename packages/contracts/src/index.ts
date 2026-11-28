@@ -122,6 +122,19 @@ export const learningErrorSchema = z.enum([
   'team_availability',
   'team_state',
   'team_order',
+  'going_base',
+  'going_negative',
+  'will_base',
+  'future_intent',
+  'will_polarity',
+  'lets_base',
+  'how_about_form',
+  'plan_reason',
+  'plan_time',
+  'plan_availability',
+  'plan_history',
+  'plan_event',
+  'plan_agreement',
 ]);
 export type LearningError = z.infer<typeof learningErrorSchema>;
 export interface Translation {

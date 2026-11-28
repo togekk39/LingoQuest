@@ -129,6 +129,20 @@ export const learningErrorFeedback: Record<LearningError, string> = {
   team_availability: 'Comprueba qué sabe hacer la persona y si está libre ahora.',
   team_state: 'Compara tu frase con las tareas y su estado en este momento.',
   team_order: 'First introduce el primer paso. Then o next introduce el paso que sigue.',
+  going_base: 'Después de going to usa el verbo base, como visit.',
+  going_negative: 'Pon not después de am, is o are. También puedes usar isn’t o aren’t.',
+  will_base: 'Después de will o won’t usa el verbo base.',
+  future_intent: 'Observa si la persona cuenta una intención o se ofrece a ayudar en ese momento.',
+  will_polarity: 'Won’t significa will not. Escucha qué se hará y qué se evitará.',
+  lets_base: 'Después de Let’s usa el verbo base.',
+  how_about_form: 'Después de How about usa un sustantivo o un verbo en -ing.',
+  plan_reason: 'Después de because indica el motivo con una oración completa.',
+  plan_time: 'Comprueba el día, la hora y el momento del día.',
+  plan_availability:
+    'Comprueba que el grupo esté libre durante toda la actividad y el lugar siga abierto.',
+  plan_history: 'Compara los datos del plan original con el que sigue vigente.',
+  plan_event: 'Lee qué se canceló y qué actividad sigue vigente.',
+  plan_agreement: 'Distingue la invitación, la propuesta, la aceptación y la confirmación.',
   vocabulary_form: 'Fíjate si la situación pide el singular o el plural de esa palabra.',
 };
 

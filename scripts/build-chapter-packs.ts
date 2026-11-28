@@ -27,11 +27,11 @@ import {
   type ChapterPack,
   type CoursePayload,
 } from '@lingoquest/course-pack';
-import { loadChapterAudio, loadChapterImages } from './chapter-media';
+import { loadAuthoredChapterAudio, loadChapterAudio, loadChapterImages } from './chapter-media';
 
 const root = new URL('../apps/mobile/public/chapter-packs/', import.meta.url);
 const catalogPath = new URL(CHAPTER_CATALOG_FILE, root);
-const previousCatalogPath = new URL('catalog-v13.json', root);
+const previousCatalogPath = new URL('catalog-v14.json', root);
 const course = bundled.payload as CoursePayload;
 const source: Record<string, ChapterLessonSource> = {
   ...westernChapterLessons,
@@ -148,6 +148,7 @@ async function main() {
     await verifyCatalog(catalog);
     await verifyCatalog(previousCatalog, false);
     for (const name of [
+      'catalog-v13.json',
       'catalog-v12.json',
       'catalog-v11.json',
       'catalog-v10.json',
@@ -215,6 +216,7 @@ async function main() {
       for (const phrase of phrases)
         if (Object.hasOwn(other.audio, phrase)) reusable[phrase] ??= other.audio[phrase];
     }
+    Object.assign(reusable, await loadAuthoredChapterAudio(id, phrases));
     const newPhrases = phrases.filter((phrase) => !Object.hasOwn(reusable, phrase));
     const generated = await loadChapterAudio(newPhrases);
     const audio = Object.fromEntries(

@@ -159,7 +159,7 @@ if (
   throw new Error('APK embeds chapter art or audio. These files belong in chapter packs.');
 const bundle = await run('unzip', ['-p', apk, 'assets/index.android.bundle'], repo, true);
 const chapterPacks = join(mobile, 'public/chapter-packs');
-const chapterCatalog = 'catalog-v14.json';
+const chapterCatalog = 'catalog-v15.json';
 const bundleContains = (value) =>
   bundle.includes(Buffer.from(value)) || bundle.includes(Buffer.from(value, 'utf16le'));
 if (!bundleContains(chapterCatalog))
@@ -191,6 +191,9 @@ const salvadorPack = JSON.parse(
     'utf8',
   ),
 );
+const lisbonPack = JSON.parse(
+  await readFile(join(chapterPacks, String(catalog.chapters.chile.revision), 'chile.json'), 'utf8'),
+);
 const textbook = JSON.parse(
   await readFile(join(mobile, 'src/content/bundled-course.json'), 'utf8'),
 );
@@ -212,6 +215,9 @@ const payloadMarkers = [
   salvadorPack.story.chapter.missions
     .find(({ id }) => id === 'salvador-team')
     ?.steps.find(({ id }) => id === 'salvador-lunch-handover')?.exercise.promptEs,
+  lisbonPack.story.chapter.missions
+    .find(({ id }) => id === 'lisbon-backup')
+    ?.steps.find(({ id }) => id === 'lisbon-backup-notify')?.exercise.promptEs,
   cartagena.chapter.missions
     .find(({ id }) => id === 'cartagena-transfer')
     ?.steps.find(({ type, exercise }) => type === 'exercise' && exercise.promptEs.length >= 20)

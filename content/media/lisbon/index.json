@@ -1,0 +1,23 @@
+{
+  "We're going to meet by the river at four tomorrow for the cultural exchange.": "original",
+  "I'll carry the bags. Sam will check the forecast. Luz won't text the group.": "offers",
+  "Luz won't wait outside. We'll meet inside.": "wont",
+  "It's going to rain at three. The outdoor meeting is cancelled. The cultural exchange is still on.": "forecast",
+  "We were going to meet by the river at four. We're going to meet at the reading room at five because it's going to rain.": "compare",
+  "We're going to meet at the cultural center tomorrow at four for the cultural exchange. I'll text the group.": "final",
+  "I'll text the group. I won't wait outside.": "polarity-practice",
+  "Sam will check the forecast. Luz won't text the group.": "polarity-review",
+  "Luz: I'll text the group. Sam: I'll carry the bags.": "offer-review",
+  "We're going to meet at the community hall because the garden is closed.": "final-review",
+  "Where are we going to meet?": "question",
+  "Are you going to visit Belém?": "yes-no-question",
+  "I am going to visit Belém tomorrow. I'm going to visit Belém tomorrow.": "going-to",
+  "How about meeting at five?": "how-about",
+  "Let's meet indoors because it's going to rain.": "suggestion",
+  "Are you free tomorrow? Are you free in the afternoon?": "availability",
+  "Would you like to join us? Can we meet at four?": "invitation",
+  "Yes, I'm free. Sure, that sounds good.": "accept-invitation",
+  "Sorry, I can't make it at four. I'm free after five.": "decline-invitation",
+  "Four doesn't work for me. Five works for me.": "time-response",
+  "The garden is closed. We're going to meet at the art studio on Saturday at eleven a.m. I'll text the team.": "club-self-check"
+}

@@ -50,6 +50,8 @@ import { inspectAdventureChallenges } from './published-adventure-challenges';
 import { evaluateScenarioTurn, startScenario } from '../packages/offline-engine/src/scenario';
 import { salvadorScenarioPaths } from '../content/source/salvador-scenario-review';
 import { advanceTeamTurn, teamTurnReady } from '../packages/offline-engine/src/team-scenario';
+import { lisbonScenarioPaths } from '../content/source/lisbon-scenario-review';
+import { planTurnReady } from '../packages/offline-engine/src/plan-scenario';
 import { cuscoScenarioPaths } from '../content/source/cusco-scenario-review';
 import type { TravelMission } from '../packages/offline-engine/src/travel-content';
 
@@ -287,6 +289,42 @@ function verifyScenarioAnswers({ scenario, steps }: TravelMission) {
       assert.equal(state.phase, 'complete', scenario.id);
     }
     return probes;
+  }
+  if ('kind' in scenario && scenario.kind === 'plan') {
+    const paths = lisbonScenarioPaths[scenario.id];
+    assert.ok(paths?.length, scenario.id);
+    const turns = steps.flatMap((step) =>
+      step.type === 'exercise' && step.scenarioTurn?.action === 'plan' ? [step.scenarioTurn] : [],
+    );
+    let count = 0;
+    for (const path of paths) {
+      let state = startScenario(scenario);
+      let index = 0;
+      for (const { input, person, outcome = 'target', repeat } of path) {
+        const turn = turns[index];
+        assert.ok(turn, input);
+        const result = evaluateScenarioTurn(scenario, state, turn, input, person);
+        assert.equal(
+          result.verdict.outcome,
+          outcome,
+          `${scenario.id}: ${input} · ${result.verdict.feedbackEs}`,
+        );
+        if (result.state) {
+          assert.ok('kind' in result.state && result.state.kind === 'plan');
+          if (outcome === 'context_mismatch')
+            assert.deepEqual(result.state.confirmed, state.confirmed);
+          state = result.state;
+        }
+        if (outcome === 'target' || outcome === 'communication_only') {
+          assert.equal(planTurnReady(turn, scenario, state), !repeat, input);
+          if (!repeat) index++;
+        }
+        count++;
+      }
+      assert.equal(index, turns.length, scenario.id);
+      if (turns.at(-1)?.intent === 'notify') assert.equal(state.phase, 'complete', scenario.id);
+    }
+    return count;
   }
   if ('kind' in scenario) {
     const paths = cuscoScenarioPaths[scenario.id];

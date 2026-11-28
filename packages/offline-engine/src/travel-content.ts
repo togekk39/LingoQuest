@@ -122,6 +122,7 @@ export interface TravelChapter {
   collectible: string;
   missions: TravelMission[];
   reviewedHomeCore?: true;
+  studySnapshots?: true;
 }
 
 export { travelStepVocabulary } from './travel-vocabulary';

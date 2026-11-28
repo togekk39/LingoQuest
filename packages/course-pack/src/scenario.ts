@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { learningErrorSchema } from '@lingoquest/contracts';
+import { planScenarioDefinitionSchema, planScenarioTurnSchema } from './plan-scenario.ts';
 import { teamScenarioDefinitionSchema, teamScenarioTurnSchema } from './team-scenario.ts';
 export type {
   TeamScenarioDefinition,
@@ -336,11 +337,13 @@ export const scenarioDefinitionSchema = z.union([
   menuScenarioDefinitionSchema,
   eventScenarioDefinitionSchema,
   teamScenarioDefinitionSchema,
+  planScenarioDefinitionSchema,
 ]);
 export const scenarioTurnSchema = z.union([
   menuScenarioTurnSchema,
   eventScenarioTurnSchema,
   teamScenarioTurnSchema,
+  planScenarioTurnSchema,
 ]);
 export type MenuScenarioDefinition = z.infer<typeof menuScenarioDefinitionSchema>;
 export type MenuScenarioTurn = z.infer<typeof menuScenarioTurnSchema>;

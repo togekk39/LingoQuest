@@ -5,6 +5,7 @@ import { scenarioDefinitionSchema, scenarioTurnSchema } from './scenario.ts';
 import { validTeamTurns } from './team-scenario.ts';
 export { sha256Hex, utf8Bytes } from './hash.ts';
 export * from './scenario.ts';
+export * from './plan-scenario.ts';
 export const COURSE_PACK_FORMAT = 'lingoquest-course-pack' as const;
 export const COURSE_PACK_SCHEMA_VERSION = 2 as const;
 export const APP_VERSION = '2.2.0';
@@ -251,7 +252,7 @@ export type CourseLesson = CoursePayload['lessons'][string];
 
 export const CHAPTER_PACK_FORMAT = 'lingoquest-chapter-pack' as const;
 export const CHAPTER_PACK_SCHEMA_VERSION = 1 as const;
-export const CHAPTER_CATALOG_FILE = 'catalog-v14.json';
+export const CHAPTER_CATALOG_FILE = 'catalog-v15.json';
 export const MAX_CHAPTER_PACK_BYTES = 8 * 1024 * 1024;
 export const MAX_CHAPTER_CATALOG_BYTES = 64 * 1024;
 const chapterIdSchema = z.string().regex(/^[a-z][a-z-]{0,39}$/);
@@ -525,6 +526,8 @@ export const chapterPackSchema = z
                         teamTurns.length === turns.length && validTeamTurns(scenario, teamTurns)
                       );
                     }
+                    if ('kind' in scenario && scenario.kind === 'plan')
+                      return turns.length > 0 && turns.every((action) => action === 'plan');
                     if ('kind' in scenario) {
                       return (
                         turns.length === 2 &&

@@ -3,6 +3,7 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
+import lisbonVoices from '../content/media/lisbon/index.json';
 import type { ChapterMedia } from '@lingoquest/course-pack';
 
 const run = promisify(execFile);
@@ -73,6 +74,15 @@ const storyImages = new Map<string, Record<string, URL>>([
       'portrait-nora': new URL('cusco-nora.jpg', chapterArt),
       'portrait-diego': new URL('cusco-diego.jpg', chapterArt),
       'portrait-ana': new URL('cusco-ana.jpg', chapterArt),
+      'portrait-sam': new URL('journal/story-sam-portrait.png', mobileAssets),
+      'portrait-luz': new URL('journal/story-luz-portrait.png', mobileAssets),
+    },
+  ],
+  [
+    'chile',
+    {
+      'lisbon-center': new URL('lisbon-center.jpg', chapterArt),
+      'lisbon-reading': new URL('lisbon-reading.jpg', chapterArt),
       'portrait-sam': new URL('journal/story-sam-portrait.png', mobileAssets),
       'portrait-luz': new URL('journal/story-luz-portrait.png', mobileAssets),
     },
@@ -255,6 +265,26 @@ function loadClip(phrase: string) {
     clips.set(text, clip);
   }
   return clip;
+}
+
+export async function loadAuthoredChapterAudio(chapterId: string, phrases: readonly string[]) {
+  if (chapterId !== 'chile') return {};
+  return Object.fromEntries(
+    await Promise.all(
+      Object.entries(lisbonVoices)
+        .filter(([phrase]) => phrases.includes(phrase))
+        .map(
+          async ([phrase, name]) =>
+            [
+              phrase,
+              await readMedia(
+                new URL(`../content/media/lisbon/${name}.mp3`, import.meta.url),
+                'audio/mpeg',
+              ),
+            ] as const,
+        ),
+    ),
+  );
 }
 
 export async function loadChapterAudio(
