@@ -183,6 +183,7 @@ async function play(
           assert.deepEqual((await p.travel()).active, checkpoint);
         }
         if (
+          !hook &&
           next.active!.contentRevision === 21 &&
           ((step.id === 'lisbon-ask-availability' && person === 'ines') ||
             (step.id === 'lisbon-compare-options' && route === 1 && repeat && outcome === 'target'))
@@ -404,6 +405,14 @@ test('historic Valparaíso and Lisbon card evidence stays guided on upgrade', as
       stage: 'question',
       selected: packAt(revision).lesson.question.answerIndex,
     });
+    await p.card({
+      id: `lisbon-historical-inside-${revision}`,
+      chapterId: 'chile',
+      revision,
+      cardNumber: 1,
+      stage: 'vocabulary',
+      word: 'inside',
+    });
     const backup = await p.export();
     const modern = player();
     await modern.import(backup);
@@ -418,6 +427,12 @@ test('historic Valparaíso and Lisbon card evidence stays guided on upgrade', as
           materialVersion === `chile:${revision}` && !independent,
       ),
     );
+    const inside = evidence.find(
+      ({ id }) => id === `chapter-card:lisbon-historical-inside-${revision}`,
+    );
+    assert.deepEqual(inside?.targets, [
+      { targetId: lisbonCardWords.inside.id, dimension: 'vocabulary_recognition' },
+    ]);
     assert.ok(evidence.every(({ independent }) => !independent));
   }
 });
@@ -561,6 +576,11 @@ test('Lisbon separates availability, named questions, invitations, commitments, 
     );
   const ask = planStep('ask-plan');
   assert.match(
+    evaluatePlanTurn(definition, state, ask, 'What am I going to do tomorrow?', 'luz').reply?.line
+      .en ?? '',
+    /your own plans/,
+  );
+  assert.match(
     evaluatePlanTurn(definition, state, ask, 'Is Sam going to take the tram?', 'luz').reply!.line
       .en,
     /tram/,
@@ -685,23 +705,81 @@ test('upgrading a live revision 20 trip preserves the proposal, helper, NPC, dra
   );
 });
 
-test('Lisbon Story and Review repair a failed WH question and won’t listening with distinct tasks', async () => {
+test('Lisbon routes distinct Story errors through guided Review and a fresh independent response', async () => {
   const p = player();
-  for (const mission of missions.slice(0, 3)) {
+  const cases = [
+    ['intention', 'I going to visit Belém tomorrow.', 'be_omission', f.positive, 'be'],
+    [
+      'intention',
+      'I is going to visit Belém tomorrow.',
+      'be_agreement',
+      f.positive,
+      'positive-agreement',
+    ],
+    ['intention', "I'm going to visiting Belém tomorrow.", 'going_base', f.positive, 'base'],
+    [
+      'negative',
+      "Luz aren't going to take the tram.",
+      'going_negative_agreement',
+      f.negative,
+      'agree',
+    ],
+    ['negative', "Luz doesn't going to take the tram.", 'going_negative', f.negative, 'negative'],
+    ['yes-no', 'Sam is going to take the tram?', 'going_yes_no_order', f.yesNo, 'yes-no-order'],
+    [
+      'yes-no',
+      'Are Sam going to take the tram?',
+      'going_yes_no_agreement',
+      f.yesNo,
+      'yes-no-agreement',
+    ],
+    ['yes-no', 'Is Sam going to taking the tram?', 'going_yes_no_base', f.yesNo, 'yes-no-base'],
+    ['ask-plan', 'What we going to do tomorrow?', 'going_question_be', f.wh, 'wh-be'],
+    [
+      'ask-plan',
+      'What is we going to do tomorrow?',
+      'going_question_agreement',
+      f.wh,
+      'wh-agreement',
+    ],
+    ['ask-plan', 'Where are we going to meeting?', 'going_question_base', f.wh, 'wh-base'],
+    ['offer-text', 'I will texting the group.', 'will_base', f.offer, 'will-base'],
+    ['compare-options', "Let's meeting inside.", 'lets_base', f.lets, 'lets'],
+    ['compare-options', 'How about meet at five?', 'how_about_form', f.how, 'how'],
+    [
+      'compare-options',
+      "Let's meet indoors because it's rain.",
+      'plan_reason',
+      f.because,
+      'reason',
+    ],
+  ] as const;
+  for (const [index, mission] of missions.entries()) {
     const view = await openStoryMission(p, mission.id);
-    await play(p, mission, view.travel, 0, async (step, checkpoint) => {
-      const token = checkpoint.active!.token;
-      if (step.id === 'lisbon-ask-plan') {
-        const failed = await submit(p, token, { text: 'What we going to do tomorrow?' });
-        assert.equal(failed.active?.result?.errorType, 'going_question_be');
-      } else if (step.id === 'lisbon-hear-wont') {
+    await play(p, mission, view.travel, index >= 3 ? 1 : 0, async (step, checkpoint) => {
+      const attempts = cases.filter(([id]) => step.id === `lisbon-${id}`);
+      let token = checkpoint.active!.token;
+      let next: TravelState | undefined;
+      for (const [, text, errorType, ref] of attempts) {
+        const failed = await submit(p, token, { text });
+        assert.equal(failed.active?.result?.outcome, 'incorrect', text);
+        assert.equal(failed.active?.result?.errorType, errorType, text);
+        const error = p.saved().unifiedLearning.evidence.find(({ id }) => id === token);
+        assert.ok(error?.targets.length, text);
+        assert.ok(
+          error.targets.every(({ targetId }) => targetId === ref.id),
+          text,
+        );
+        next = await p.travel({ action: 'retry', token });
+        token = next.active!.token;
+      }
+      if (step.id === 'lisbon-hear-wont') {
         await p.travel({ action: 'listened', token });
         const failed = await submit(p, token, { optionId: '1' });
         assert.equal(failed.active?.result?.errorType, 'will_polarity');
-      } else {
-        return;
+        next = await p.travel({ action: 'retry', token });
       }
-      return p.travel({ action: 'retry', token });
+      return next;
     });
     const finished = await p.story({ action: 'finishEncounter', turn: view.story.turn });
     await p.story({
@@ -713,8 +791,9 @@ test('Lisbon Story and Review repair a failed WH question and won’t listening 
 
   const pending = (ref: { id: string }, dimension: 'grammar_production' | 'listening') =>
     getUnifiedMastery(p.saved().unifiedLearning, ref.id, dimension).pendingErrors;
-  assert.deepEqual(pending(f.wh, 'grammar_production').sort(), ['going_question_be', 'word_order']);
-  assert.deepEqual(pending(f.positive, 'grammar_production'), []);
+  assert.ok(pending(f.wh, 'grammar_production').includes('word_order'));
+  for (const [, , error, ref] of cases)
+    assert.ok(pending(ref, 'grammar_production').includes(error));
   assert.deepEqual(pending(f.wont, 'listening'), ['will_polarity']);
 
   async function repair(key: string, stem: string, audio: boolean) {
@@ -751,16 +830,26 @@ test('Lisbon Story and Review repair a failed WH question and won’t listening 
     });
     assert.equal(verified.result?.outcome, 'target');
     assert.ok(!pending({ id: targetId }, dimension).includes(guide.remediation!.error));
+    await p.review(key, { action: 'dismiss', token: check.token });
   }
-  // The last attempt on the WH turn was an order error, so check that an unrelated repair
-  // clears only its own category before returning to the missing auxiliary.
-  let wh = await p.review(`grammar_production:${f.wh.id}`);
-  const whStem = wh.exercise.id.endsWith('-order') ? 'order' : 'wh-be';
-  await repair(`grammar_production:${f.wh.id}`, whStem, false);
-  assert.equal(pending(f.wh, 'grammar_production').length, 1);
-  assert.deepEqual(pending(f.wont, 'listening'), ['will_polarity']);
+  const remaining = new Map<string, string>(cases.map(([, , error, , stem]) => [error, stem]));
+  remaining.set('word_order', 'order');
   await repair(`listening:${f.wont.id}`, 'wont', true);
-  assert.equal(pending(f.wh, 'grammar_production').length, 1);
+  assert.ok(pending(f.wh, 'grammar_production').includes('going_question_be'));
+  const targets = [...new Set(cases.map(([, , , ref]) => ref.id))];
+  for (const id of targets) {
+    const key = `grammar_production:${id}`;
+    for (const error of pending({ id }, 'grammar_production')) {
+      const guide = await p.review(key);
+      const active = guide.remediation?.error;
+      assert.ok(active && remaining.has(active), error);
+      const others = pending({ id }, 'grammar_production').filter((item) => item !== active);
+      await repair(key, remaining.get(active)!, false);
+      assert.deepEqual(pending({ id }, 'grammar_production').sort(), others.sort());
+      remaining.delete(active);
+    }
+  }
+  assert.deepEqual([...remaining.keys()], []);
 });
 
 function correct(exercise: CourseExercise): Answer {

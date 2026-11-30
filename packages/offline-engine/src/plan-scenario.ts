@@ -293,6 +293,15 @@ export function evaluatePlanTurn(
       return reject(
         'Aclara de quién hablas. Usa el nombre de la persona o pregunta por todo el grupo.',
       );
+    if (subject === 'i')
+      return succeed(
+        state,
+        'Check your notebook for your own plans.',
+        'Consulta tus propios planes en la libreta.',
+        undefined,
+        person.name,
+        `question:player:${focus ?? 'yes-no'}:${action}`,
+      );
     const known = asked?.plans?.find((fact) => normalizePlanText(fact.action) === action);
     if (known)
       return succeed(
