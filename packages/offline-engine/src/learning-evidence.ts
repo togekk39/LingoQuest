@@ -69,6 +69,7 @@ export const learningEvidenceSchema = z
     materialVersion: identifier,
     timestamp,
     contextId: identifier,
+    practiceKey: identifier.optional(),
     format: formatSchema,
     activity: activitySchema,
     outcome: answerOutcomeSchema.optional(),
@@ -79,6 +80,13 @@ export const learningEvidenceSchema = z
     independent: z.boolean(),
     targets: z.array(targetSchema).max(100),
     teaches: z.array(teachingReferenceSchema).max(100).optional(),
+    previousIdentity: z
+      .object({
+        targets: z.array(targetSchema).max(100),
+        teaches: z.array(teachingReferenceSchema).max(100).optional(),
+      })
+      .strict()
+      .optional(),
     error: learningErrorSchema.optional(),
     errors: z.array(learningErrorSchema).max(learningErrorSchema.options.length).optional(),
     remediates: z.array(learningErrorSchema).max(learningErrorSchema.options.length).optional(),
@@ -218,7 +226,15 @@ export function recordUnifiedEvidence(state: UnifiedLearningState, input: Learni
   if (
     event.activity === 'answer' &&
     event.source !== 'placement' &&
-    hasRecentGradableAnswer(state, event.exerciseId, event.timestamp)
+    (event.practiceKey
+      ? state.evidence.some(
+          (prior) =>
+            prior.exerciseId === event.exerciseId &&
+            prior.practiceKey === event.practiceKey &&
+            prior.activity === 'answer' &&
+            learningEvidenceOutcome(prior) === 'target',
+        )
+      : hasRecentGradableAnswer(state, event.exerciseId, event.timestamp))
   )
     aids.add('answer_shown');
   state.evidence.push({

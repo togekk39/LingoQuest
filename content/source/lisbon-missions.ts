@@ -4,13 +4,21 @@ import type {
   TravelMission,
   TravelStep,
 } from '../../packages/offline-engine/src/travel-content';
-import { belemPlan, belemChange, belemBackups, bookClub } from './lisbon-scenarios';
+import { belemArrival, belemPlan, belemChange, belemBackups, bookClub } from './lisbon-scenarios';
 import {
   forms as f,
   instruction,
   line,
   teachPlans,
   teachQuestions,
+  teachNegative,
+  teachPrediction,
+  teachInvite,
+  teachAgreement,
+  teachWont,
+  teachNotice,
+  teachMessages,
+  teachReasons,
   teachInvitations,
   teachOffers,
   teachBackups,
@@ -186,7 +194,7 @@ const transferModels = [notify(studio, clubBecause), notify(hall, clubBecause)];
 
 export const lisbonChapter: TravelChapter = {
   id: 'chile',
-  revision: 20,
+  revision: 21,
   title: 'Un nuevo plan en Lisboa',
   stamp: 'Lisboa',
   postcard: 'Postal para Miami',
@@ -223,6 +231,38 @@ export const lisbonChapter: TravelChapter = {
           [f.agreement],
         ),
         teachPlans,
+        write(
+          'intention',
+          'plans',
+          f.positive,
+          'Cuenta que mañana vas a visitar Belém.',
+          ["I'm going to visit Belém tomorrow.", 'I am going to visit Belém tomorrow.'],
+          'I se combina con am. Visit va en forma base.',
+          {
+            errors: {
+              be_omission: ['I going to visit Belém tomorrow.'],
+              be_agreement: ['I is going to visit Belém tomorrow.'],
+              going_base: ["I'm going to visiting Belém tomorrow."],
+            },
+          },
+          [f.going, f.agreement, f.base],
+        ),
+        teachNegative,
+        write(
+          'negative',
+          'plans',
+          f.negative,
+          'Sam sí tomará el tranvía. Escribe que Luz no va a tomar el tranvía.',
+          ["Luz isn't going to take the tram.", 'Luz is not going to take the tram.'],
+          'Pon not después de is.',
+          {
+            errors: {
+              going_negative: ["Luz doesn't going to take the tram."],
+              going_negative_agreement: ["Luz aren't going to take the tram."],
+            },
+          },
+          [f.agreement],
+        ),
         teachQuestions,
         listen(
           'hear-original',
@@ -238,44 +278,29 @@ export const lisbonChapter: TravelChapter = {
           'El mensaje anuncia el intercambio cultural, junto al río, mañana a las cuatro.',
         ),
         write(
-          'intention',
-          'plans',
-          f.positive,
-          'Cuenta que mañana vas a visitar Belém.',
-          ["I'm going to visit Belém tomorrow.", 'I am going to visit Belém tomorrow.'],
-          'I se combina con am. Visit va en forma base.',
-          {
-            errors: {
-              be_omission: ['I going to visit Belém tomorrow.'],
-              going_base: ["I'm going to visiting Belém tomorrow."],
-            },
-          },
-          [f.going, f.agreement, f.base],
-        ),
-        write(
-          'negative',
-          'plans',
-          f.negative,
-          'Sam sí tomará el tranvía. Escribe que Luz no va a tomar el tranvía.',
-          ["Luz isn't going to take the tram.", 'Luz is not going to take the tram.'],
-          'Pon not después de is.',
-          {
-            errors: {
-              going_negative: ["Luz doesn't going to take the tram."],
-              be_agreement: ["Luz aren't going to take the tram."],
-            },
-          },
-          [f.agreement],
-        ),
-        write(
           'yes-no',
           'questions',
           f.yesNo,
           'Pregunta si Sam va a tomar el tranvía.',
           ['Is Sam going to take the tram?'],
-          'Is va antes de Sam.',
-          { errors: { word_order: ['Sam is going to take the tram?'] } },
+          'Para practicar la pregunta de sí o no, pon Is antes de Sam. En conversación, repetir una afirmación con entonación de pregunta también puede servir para confirmar.',
+          {
+            errors: {
+              going_yes_no_order: ['Sam is going to take the tram?'],
+              going_yes_no_base: ['Is Sam going to taking the tram?'],
+              going_yes_no_agreement: ['Are Sam going to take the tram?'],
+            },
+          },
           [f.question],
+        ),
+        teachPrediction,
+        write(
+          'predict-rain',
+          'plans',
+          f.prediction,
+          'Ves nubes oscuras. Predice que va a llover con going to.',
+          ["It's going to rain.", 'It is going to rain.'],
+          'It is going to rain anticipa lo que las nubes anuncian.',
         ),
         speak(
           'prior-plans',
@@ -293,11 +318,11 @@ export const lisbonChapter: TravelChapter = {
             'Where are we going to meet?',
             'When are we going to meet?',
           ],
-          ['question'],
+          ['question', 'yes-no'],
         ),
       ],
       undefined,
-      { ...belemPlan, id: 'lisbon-belem-arrival' },
+      belemArrival,
     ),
     mission(
       'availability',
@@ -326,6 +351,7 @@ export const lisbonChapter: TravelChapter = {
           { optionErrors: { '1': 'plan_availability', '2': 'plan_time' } },
           comparePassage,
         ),
+        teachInvite,
         planTurn(
           'invite',
           'questions',
@@ -334,6 +360,7 @@ export const lisbonChapter: TravelChapter = {
           ['Would you like to join us?'],
           ['invite'],
         ),
+        teachAgreement,
         planTurn(
           'original-proposal',
           'questions',
@@ -348,7 +375,7 @@ export const lisbonChapter: TravelChapter = {
           'agreement',
           'Las tres personas pueden asistir. Responde si te sirve la hora propuesta.',
           ['Four works for me.', 'Sure, that sounds good.'],
-          ['agreement'],
+          ['accept', 'decline'],
         ),
         planTurn(
           'original-confirm',
@@ -369,7 +396,9 @@ export const lisbonChapter: TravelChapter = {
       'Lee el nuevo aviso y decide cómo ayudar.',
       'El encuentro junto al río se canceló. Sigue el intercambio. Tu mensaje al grupo queda pendiente hasta acordar el lugar.',
       [
+        teachNotice,
         teachOffers,
+        teachWont,
         speak(
           'prior-offer',
           salvadorPatterns.request,
@@ -380,7 +409,7 @@ export const lisbonChapter: TravelChapter = {
           'hear-offers',
           'offer',
           f.offer,
-          'Escucha y elige qué dos personas ofrecen ayuda y con qué tarea.',
+          'Inês está hablando. Escucha su mensaje. ¿Qué dos personas ofrecen ayuda y con qué tarea?',
           offerAudio,
           [
             'Inês carga los bolsos y Sam revisa el pronóstico',
@@ -458,6 +487,7 @@ export const lisbonChapter: TravelChapter = {
       'Todos recibieron el aviso. Ya pueden seguir con el intercambio cultural bajo techo.',
       [
         teachBackups,
+        teachReasons,
         teachCompare,
         speak(
           'prior-coordination',
@@ -487,9 +517,10 @@ export const lisbonChapter: TravelChapter = {
             "Let's meet inside the cultural center at four.",
             'How about meeting at the reading room at five?',
           ],
-          ['lets', 'how-about', 'can-proposal', 'because', 'prediction'],
+          ['lets', 'how-about', 'can-proposal', 'because', 'prediction', 'instead'],
           { requiredOptions: 2 },
         ),
+        teachMessages,
         read(
           'read-final-location',
           'reschedule',
@@ -506,7 +537,7 @@ export const lisbonChapter: TravelChapter = {
           'agreement',
           'Elige una de las propuestas viables. Menciona la hora o el lugar para que los demás sepan cuál aceptas.',
           ['Four works for me.', 'Five works for me.'],
-          ['agreement'],
+          ['accept', 'decline'],
         ),
         planTurn(
           'backup-confirm',
@@ -602,7 +633,7 @@ export const lisbonChapter: TravelChapter = {
           'agreement',
           'Acepta la alternativa que quieres usar. Nombra la hora con a.m. o p.m.',
           ['Eleven a.m. works for me.', 'Twelve p.m. works for me.'],
-          ['agreement'],
+          ['accept', 'decline'],
           {},
           transfer,
         ),
@@ -644,22 +675,20 @@ export const lisbonChapter: TravelChapter = {
             promptEs:
               'Escribe de dos a cuatro frases para la libreta. Cuenta el plan original, el nuevo, el motivo y tu ayuda. Después usa el modelo y compara cada dato con el plan que elegiste.',
             acceptedAnswers: [],
-            feedbackEs:
-              'Ejemplo para el taller: We were going to meet in the garden on Saturday at ten. The garden is closed. We’re going to meet at the art studio at eleven a.m. instead. I’ll text the team. Comprueba los cuatro datos en tu versión.',
+            feedbackEs: 'Compara el plan original, el nuevo, el motivo y tu ayuda con la libreta.',
             ungradable: {
-              feedbackEs:
-                'Compara tus cuatro datos con este ejemplo: We were going to meet in the garden on Saturday at ten. The garden is closed. We’re going to meet at the art studio at eleven a.m. instead. I’ll text the team.',
+              feedbackEs: 'Comprueba tus cuatro datos con el plan confirmado en la libreta.',
             },
           },
           [f.notify],
           [target(f.notify, 'writing')],
-          { transfer: true },
+          { transfer: true, scenarioModel: 'plan-change' },
         ),
         speak(
           'club-self-check',
           f.notify,
           'Cuenta el cambio sin leer el modelo. Grábate y comprueba que se entienden el día, la hora, el lugar, el motivo y tu ayuda.',
-          "The garden is closed. We're going to meet at the art studio on Saturday at eleven a.m. I'll text the team.",
+          "The garden is closed. The book club is still on. I'll text the team.",
         ),
       ],
       undefined,

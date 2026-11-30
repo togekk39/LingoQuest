@@ -105,4 +105,4 @@ La revisión 17 conserva los sentidos revisados de alimentos y tareas y separa l
 
 ## Planes e invitaciones en Lisboa
 
-La revisión 20 reutiliza formas de U06, vocabulario de la tarjeta sobre el pronóstico y el lugar y números compartidos para las horas. Enseña be free, instead of, meeting point, still on, make it y works for me según su función comunicativa. Compara la apertura del lugar, la disponibilidad de cada persona y la duración de la actividad. Enseña las expresiones completas de un aviso de cambio antes de evaluarlas. [Registro de Lisboa](../PHASE_5D_LISBON_VALIDATION.items.tsv)
+La revisión 21 reutiliza formas de U06, las cuatro identidades exactas de la tarjeta para inside, until six, text the group y library y números compartidos para las horas. Enseña be free, instead of, meeting point, still on, make it y works for me según su función comunicativa. Compara la apertura del lugar, la disponibilidad de cada persona y la duración de la actividad. Enseña las expresiones completas de un aviso de cambio antes de evaluarlas. [Registro de Lisboa](../PHASE_5D_LISBON_VALIDATION.items.tsv)

@@ -1,3 +1,4 @@
+import { lisbonCardWords } from './prerequisites/lisbon-identities';
 import type { RpgFormalDefinition } from '@lingoquest/course-pack';
 import type { PrerequisiteReference as Ref } from '../../packages/course-pack/src/prerequisites';
 import type {
@@ -52,6 +53,16 @@ export const forms = {
     ['Where are we going to meet?', '¿Dónde nos vamos a encontrar?'],
   ),
   yesNo: studyPattern('u06_l02', 'yes-no'),
+  instead: pattern('scheduling.instead', 'Ofrecer un reemplazo', 'instead / instead of', [
+    "Let's meet at the library instead.",
+    'Mejor encontrémonos en la biblioteca.',
+  ]),
+  decline: pattern(
+    'scheduling.decline',
+    'Rechazar una opción concreta',
+    "Four doesn't work for me.",
+    ["Four doesn't work for me.", 'A las cuatro no me queda bien.'],
+  ),
   prediction: rule(
     'grammar.going_to_evidence_prediction',
     'Predicción basada en indicios presentes',
@@ -178,13 +189,12 @@ const reused: [string, string, string][] = [
   ["I'll", 'I will en forma corta', 'form.u06_l03.2'],
   ["won't", 'will not en forma corta', 'form.u06_l04.2'],
   ['will not', 'negación de will', 'form.u06_l04.1'],
-  ['by the waterfront', 'junto a la orilla del río', 'published.chile.card-1.word-1'],
-  ['forecast', 'pronóstico', 'published.chile.card-1.word-2'],
-  ['until six', 'hasta las seis', 'published.chile.card-1.word-3'],
-  ['inside', 'dentro', 'published.chile.card-1.word-4'],
-  ['text the group', 'mandar un mensaje al grupo', 'published.chile.card-1.word-5'],
-  ['library', 'biblioteca', 'published.chile.card-1.word-6'],
-  ['tram', 'tranvía', 'published.chile.card-1.word-7'],
+  ['rain', 'llover', 'lex.u05_l03_v05'],
+  ...Object.entries(lisbonCardWords).map(([en, { id, senseEs }]): [string, string, string] => [
+    en,
+    senseEs,
+    id,
+  ]),
 ];
 for (const entry of reused) {
   const [en, es, id] = entry;
@@ -201,7 +211,9 @@ for (const entry of reused) {
 
 const newWords = {
   venue: 'lugar donde se realiza la actividad',
-  forecast: 'pronóstico',
+  forecast: 'pronóstico del tiempo',
+  'by the waterfront': 'junto a la orilla del río',
+  tram: 'tranvía',
   text: 'mandar un mensaje',
   rain: 'llover',
   indoors: 'en un interior',
@@ -256,6 +268,7 @@ const helperWords: [string, string][] = [
   ['forty-five', 'cuarenta y cinco'],
   ['forty', 'cuarenta'],
   ['noon', 'mediodía'],
+  ['midnight', 'medianoche'],
   ['saturday', 'sábado'],
   ['morning', 'mañana'],
   ['week', 'semana'],
@@ -274,10 +287,10 @@ const helperWords: [string, string][] = [
   ['that', 'eso'],
   ['another', 'otro'],
   ['have', 'tener'],
-  ['call', 'llamada o llamar'],
+  ['call', 'llamada telefónica'],
   ['work', 'trabajar'],
   ['free', 'libre'],
-  ['open', 'abierto'],
+  ['open', 'abierto para recibir a alguien'],
   ['closed', 'cerrado'],
   ['exchange', 'intercambio'],
   ['cultural', 'cultural'],
@@ -351,12 +364,8 @@ const helperWords: [string, string][] = [
 ];
 const reuseHelpers: Record<string, string> = {
   where: 'lex.u01_l04_v03',
-  from: 'lex.u01_l04_v04',
-  call: 'lex.u04_l02_v04',
-  open: 'lex.u06_l03_v03',
   for: 'form.u06_l03.8',
   be: 'form.u06_l04.3',
-  library: 'published.chile.card-1.word-6',
 };
 for (const [number, en] of travelNumberWords) reuseHelpers[en] = numberLearningId(number);
 for (const [en, es] of helperWords) if (!vocabulary.has(en)) word(en, es, reuseHelpers[en]);
@@ -379,10 +388,23 @@ export function refs(...entries: (Ref | undefined)[]) {
 }
 
 export function wordsFor(texts: readonly string[]) {
-  const lines = texts.map((text) => ` ${tokens(text).join(' ')} `);
-  return [...vocabulary.values()].filter(({ term }) =>
-    lines.some((value) => value.includes(` ${tokens(term).join(' ')} `)),
+  const lines = texts.map((text) => ({ text, tokens: ` ${tokens(text).join(' ')} ` }));
+  const entries = [...vocabulary.values()].filter(({ term }) =>
+    lines.some((line) => {
+      if (
+        term === 'call' &&
+        /\bcall (?:ines|sam|luz)\b/i.test(line.text.normalize('NFD').replace(/\p{M}/gu, ''))
+      )
+        return / a call /i.test(line.text);
+      return line.tokens.includes(` ${tokens(term).join(' ')} `);
+    }),
   );
+  if (texts.some((text) => /\bcall (?:in[eê]s|sam|luz)\b/i.test(text)))
+    entries.push({
+      ...vocabulary.get('call')!,
+      teaches: [{ id: 'lex.u04_l02_v04', form: 'call' }],
+    });
+  return entries;
 }
 
 export function vocabularyFor(terms: readonly string[]) {
@@ -424,30 +446,58 @@ const f = forms;
 export const teachPlans = instruction(
   'intentions',
   'u06_l01',
-  'Intenciones y predicciones',
-  'Para una intención usa sujeto + am, is o are + going to + verbo base. Con I usa am, con una persona o it usa is, y con you, we o they usa are. Para negar, pon not después de be. Going to también predice algo a partir de indicios. Una intención puede cambiar. Una propuesta del grupo queda acordada cuando todos la aceptan.',
-  ['tomorrow', 'next week', 'venue', 'forecast', 'plan', 'meet', 'afternoon', 'now'],
+  'Intenciones',
+  'Para una intención usa sujeto + am, is o are + going to + verbo base. Con I usa am, con una persona usa is, y con you, we o they usa are.',
+  ['tomorrow', 'plan', 'meet', 'next week', 'now'],
   [
     [
       "I am going to visit Belém tomorrow. I'm going to visit Belém tomorrow.",
       'Mañana voy a visitar Belém.',
     ],
-    ["You're going to meet Inês.", 'Vas a encontrarte con Inês.'],
-    ["He's going to take the tram.", 'Él va a tomar el tranvía.'],
+    [
+      "We're going to meet at four. They're going to meet by the river.",
+      'Nos vamos a encontrar a las cuatro. Ellos se van a encontrar junto al río.',
+    ],
     [
       "She's going to visit the cultural center next week.",
       'Ella va a visitar el centro cultural la próxima semana.',
     ],
-    ["We're going to meet at four.", 'Vamos a encontrarnos a las cuatro.'],
-    ["They're going to meet by the river.", 'Van a encontrarse junto al río.'],
-    ["I'm not going to visit the museum.", 'No voy a visitar el museo.'],
-    [
-      "She isn't going to take the tram. We aren't going to meet outside.",
-      'Ella no va a tomar el tranvía. No nos vamos a encontrar afuera.',
-    ],
-    ["Look at those clouds. It's going to rain.", 'Mira esas nubes. Va a llover.'],
   ],
-  [f.going, f.positive, f.agreement, f.base, f.negative, f.prediction],
+  [f.going, f.positive, f.agreement, f.base],
+);
+
+export const teachNegative = instruction(
+  'negative',
+  'u06_l01',
+  'Cambiar de intención',
+  'Pon not después de am, is o are. Isn’t significa is not y aren’t significa are not.',
+  ['tram'],
+  [
+    [
+      "He's going to take the tram. She isn't going to take the tram.",
+      'Él va a tomar el tranvía. Ella no lo va a tomar.',
+    ],
+    [
+      "I'm not going to visit the museum. We aren't going to meet outside.",
+      'No voy a visitar el museo. No nos vamos a encontrar afuera.',
+    ],
+    ["We aren't going to meet by the river.", 'No nos vamos a encontrar junto al río.'],
+    ["They're not going to meet indoors.", 'Ellos no se van a reunir adentro.'],
+  ],
+  [f.negative, f.agreement],
+);
+
+export const teachPrediction = instruction(
+  'prediction',
+  'u06_l01',
+  'Predecir con indicios',
+  'Be going to sirve para anticipar algo cuando tienes un indicio. It es el sujeto para hablar del clima.',
+  ['forecast', 'rain'],
+  [
+    ['Look at those clouds. It is going to rain.', 'Mira esas nubes. Va a llover.'],
+    ["It's going to rain.", 'Va a llover.'],
+  ],
+  [f.prediction, f.going],
 );
 
 export const teachQuestions = instruction(
@@ -457,7 +507,12 @@ export const teachQuestions = instruction(
   'Empieza con am, is o are antes del sujeto en preguntas de sí o no. Para preguntar qué, cuándo o dónde, pon What, When o Where primero y conserva ese orden. Escucha cómo going to puede sonar más corto en conversación, a veces como gonna. En la confirmación escrita usa going to.',
   ['take the tram', 'by the river', 'cultural exchange'],
   [
-    ['Are you going to visit Belém?', '¿Vas a visitar Belém?'],
+    [
+      'Are you going to visit Belém? Is she going to visit the museum?',
+      '¿Vas a visitar Belém? ¿Ella va a visitar el museo?',
+    ],
+    ['Where are they going to meet on Saturday?', '¿Dónde van a encontrarse el sábado?'],
+    ['When is Luz going to arrive?', '¿Cuándo va a llegar Luz?'],
     ['Is Sam going to take the tram?', '¿Va a tomar el tranvía Sam?'],
     ['What are you going to do tomorrow?', '¿Qué vas a hacer mañana?'],
     ['What are we going to do tomorrow?', '¿Qué vamos a hacer mañana?'],
@@ -474,40 +529,17 @@ export const teachQuestions = instruction(
 export const teachInvitations = instruction(
   'hours',
   'u06_l02',
-  'Invitar y comparar horarios',
-  'Are you free? pregunta por disponibilidad. Would you like to join us? invita a participar. Can we meet at four? propone una hora. Can you take the tram? pregunta si es posible para esa persona. Before indica antes, after indica después y until indica hasta cuándo. From… to… abre y cierra el intervalo. Revisa cuánto dura la actividad y cuándo pueden asistir todos.',
-  [
-    'be free',
-    'this afternoon',
-    'in the morning',
-    'cultural center',
-    'reading room',
-    'tram',
-    'make it',
-    'works for me',
-    'until six',
-  ],
+  'Comparar horarios',
+  'Are you free? pregunta por disponibilidad. Before indica antes, after indica después, until indica hasta cuándo y from… to… abre y cierra un intervalo.',
+  ['be free', 'this afternoon', 'in the morning', 'afternoon', 'until six'],
   [
     [
       'Are you free tomorrow? Are you free in the afternoon?',
       '¿Estás libre mañana? ¿Estás libre por la tarde?',
     ],
     [
-      'Would you like to join us? Can we meet at four?',
-      '¿Quieres acompañarnos? ¿Nos reunimos a las cuatro?',
-    ],
-    [
-      'Can you take the tram? What time are you free?',
-      '¿Puedes tomar el tranvía? ¿A qué hora estás libre?',
-    ],
-    ["Yes, I'm free. Sure, that sounds good.", 'Sí, estoy libre. Claro, me parece bien.'],
-    [
-      "Sorry, I can't make it at four. I'm free after five.",
-      'Lo siento, a las cuatro no puedo. Estoy libre después de las cinco.',
-    ],
-    [
-      "Four doesn't work for me. Five works for me.",
-      'A las cuatro no me queda bien. A las cinco sí.',
+      'What time are you free? Are you free at four?',
+      '¿A qué hora estás libre? ¿Estás libre a las cuatro?',
     ],
     [
       "I have a call before four. I'm free at four and after four, until six.",
@@ -522,23 +554,60 @@ export const teachInvitations = instruction(
       'El centro cultural abre hasta las seis. La sala de lectura abre de cinco a siete.',
     ],
     [
-      'This afternoon. In the morning. Tomorrow at four p.m. Tomorrow at four a.m.',
-      'Esta tarde. Por la mañana. Mañana a las cuatro de la tarde. Mañana a las cuatro de la mañana.',
+      'Tomorrow at four p.m. Tomorrow at four a.m.',
+      'Mañana a las cuatro de la tarde. Mañana a las cuatro de la mañana.',
+    ],
+  ],
+  [f.free, f.time],
+);
+
+export const teachInvite = instruction(
+  'invite',
+  'u06_l02',
+  'Invitar a otra persona',
+  'Would you like to join us? invita a participar. Sure responde afirmativamente. I can’t make it explica que te es imposible asistir.',
+  ['make it'],
+  [
+    ['Would you like to join us?', '¿Quieres acompañarnos?'],
+    ['Would you like to meet at five?', '¿Quieres reunirte a las cinco?'],
+    ["Yes, I'm free. Sure, that sounds good.", 'Sí, estoy libre. Claro, me parece bien.'],
+    [
+      "Sorry, I can't make it at four. I'm free after five.",
+      'Lo siento, a las cuatro no puedo. Estoy libre después de las cinco.',
+    ],
+  ],
+  [f.invite, f.response],
+);
+
+export const teachAgreement = instruction(
+  'agreement',
+  'u06_l02',
+  'Acordar un lugar y una hora',
+  'Can we meet…? propone una hora. Can you take the tram? pregunta si es posible para la otra persona. Para confirmar, di el día, la hora, el lugar y la actividad.',
+  ['works for me', 'cultural center', 'reading room'],
+  [
+    [
+      'Can we meet at four? Can you take the tram?',
+      '¿Nos reunimos a las cuatro? ¿Puedes tomar el tranvía?',
+    ],
+    [
+      "Four doesn't work for me. Five works for me.",
+      'A las cuatro no me queda bien. A las cinco sí.',
     ],
     [
       "We're going to meet by the river in Belém tomorrow at four for the cultural exchange.",
       'Mañana nos vamos a encontrar junto al río en Belém a las cuatro para el intercambio cultural.',
     ],
   ],
-  [f.free, f.invite, f.can, f.response, f.time, f.update, f.going, f.positive],
+  [f.can, f.response, f.decline, f.update, f.going, f.positive],
 );
 
 export const teachOffers = instruction(
   'offers',
   'u06_l03',
   'Decidir y ofrecer ayuda',
-  'Will va después del sujeto y antes del verbo base. Sirve para decidir, ofrecer, prometer y también predecir. Escucha las formas cortas. Won’t significa will not. Can’t indica que algo no es posible ahora. Won’t puede indicar una decisión, falta de voluntad o que algo no pasará. Going to suele expresar una intención que ya tienes; will puede ofrecer ayuda al enterarte de un cambio. Los dos pueden expresar predicciones.',
-  ['cancel', 'text', 'carry', 'rain', 'indoors', 'help', 'change', 'available', 'text the group'],
+  'Will va entre el sujeto y el verbo base. It can rain expresa posibilidad. Una intención con going to o la disponibilidad con can también pueden ayudar a resolver el problema.',
+  ['text', 'carry', 'help', 'change', 'available', 'text the group'],
   [
     ['Sam needs help. I’ll carry the bag.', 'Sam necesita ayuda. Yo llevo el bolso.'],
     ['I’ll text the group. I will text the group.', 'Yo le escribiré al grupo.'],
@@ -549,93 +618,109 @@ export const teachOffers = instruction(
     ['We’ll meet inside. They’ll help.', 'Nos encontraremos adentro. Ellos ayudarán.'],
     ['I’ll check the forecast. I’ll carry one.', 'Revisaré el pronóstico. Llevaré uno.'],
     [
+      "I'll carry the bags. Luz will text the group.",
+      'Yo llevo los bolsos. Luz le escribirá al grupo.',
+    ],
+  ],
+  [f.will, f.offer, f.base, f.contrast],
+);
+
+export const teachWont = instruction(
+  'wont',
+  'u06_l04',
+  'Escuchar will y won’t',
+  'Won’t significa will not. Can’t indica que una acción no es posible. Won’t comunica una decisión o que algo no ocurrirá.',
+  [],
+  [
+    [
       "I can't carry the bag right now. I won't wait outside.",
       'Ahora no puedo cargar el bolso. No voy a esperar afuera.',
     ],
     ["They won't wait outside. They will not wait outside.", 'No esperarán afuera.'],
     [
-      "I'll carry the bags. Luz will text the group.",
-      'Yo llevo los bolsos. Luz le escribirá al grupo.',
-    ],
-    [
       "Sam will check the forecast. Luz won't text the group.",
       'Sam revisará el pronóstico. Luz no le escribirá al grupo.',
     ],
+  ],
+  [f.wont, f.wontPattern],
+);
+
+export const teachNotice = instruction(
+  'notice',
+  'u06_l04',
+  'Leer el aviso de cambio',
+  'Cancelled indica que algo se canceló. Still on indica que algo sigue en pie. Identifica exactamente qué cambió.',
+  ['cancel', 'indoors', 'still on', 'outdoor meeting'],
+  [
     [
       'The outdoor meeting is cancelled. The cultural exchange is still on.',
       'El encuentro al aire libre se cancela. El intercambio cultural sigue en pie.',
     ],
   ],
-  [f.will, f.offer, f.wont, f.wontPattern, f.base, f.notice, f.contrast],
+  [f.notice],
 );
 
 export const teachBackups = instruction(
   'backups',
   'u06_l04',
-  'Comparar alternativas y confirmar',
-  'Let’s lleva un verbo base. How about acepta un sustantivo o un verbo en -ing. Because va antes de una oración con el motivo. Instead of va antes de un sustantivo o una acción en -ing. Instead puede ir al final para tomar otra opción. Going to suele expresar una intención previa o una predicción con indicios. Will suele expresar una decisión, una promesa o una oferta y también puede predecir. La elección depende de qué quieres comunicar.',
+  'Proponer alternativas',
+  'Let’s lleva un verbo base. How about acepta un sustantivo o un verbo en -ing. Un plan necesita la aceptación del grupo.',
+  ['backup', 'later', 'meeting point', 'venue'],
   [
-    'backup',
-    'instead of',
-    'later',
-    'meeting point',
-    'forecast',
-    'indoors',
-    'venue',
-    'still on',
-    'outdoor meeting',
-  ],
-  [
-    ['Hi, everyone.', 'Hola a todas y todos.'],
-    ['How about visiting the museum tomorrow?', '¿Qué tal si visitamos el museo mañana?'],
-    [
-      "Let's meet inside. Let's meet at the library instead.",
-      'Reunámonos adentro. Mejor reunámonos en la biblioteca.',
-    ],
+    ["Let's meet inside.", 'Reunámonos adentro.'],
     [
       'How about meeting at five? How about five? How about the cultural center?',
-      '¿Qué tal si nos encontramos a las cinco? ¿Qué tal a las cinco? ¿Qué tal el centro cultural?',
+      '¿Y si nos reunimos a las cinco? ¿Qué tal las cinco? ¿Qué tal el centro cultural?',
     ],
+    ['How about visiting the museum tomorrow?', '¿Qué tal si visitamos el museo mañana?'],
     [
       'We can meet at the library. We can meet later.',
       'Podemos encontrarnos en la biblioteca. Podemos reunirnos más tarde.',
     ],
+  ],
+  [f.lets, f.how, f.can, f.response],
+);
+
+export const teachReasons = instruction(
+  'reasons',
+  'u06_l04',
+  'Dar un motivo y proponer un reemplazo',
+  'Because introduce una oración con el motivo. Instead of va antes de un nombre o de una acción en -ing. Instead puede ir al final.',
+  ['instead of', 'forecast', 'indoors'],
+  [
     ["Let's meet indoors because it's going to rain.", 'Reunámonos adentro porque va a llover.'],
     [
-      "Let's meet indoors instead of waiting outside.",
-      'Encontrémonos adentro en lugar de esperar afuera.',
-    ],
-    [
-      "I'm going to visit Belém tomorrow. I'll text the group.",
-      'Mañana voy a visitar Belém. Yo le escribo al grupo.',
+      "Let's meet at the library instead. Let's meet indoors instead of waiting outside.",
+      'Mejor reunámonos en la biblioteca. Reunámonos adentro en lugar de esperar afuera.',
     ],
     [
       "Let's meet at the cultural center at four. How about meeting at the reading room at five?",
       'Encontrémonos en el centro cultural a las cuatro. ¿Y si nos reunimos en la sala de lectura a las cinco?',
     ],
     [
-      "We're going to meet inside the cultural center tomorrow at four for the cultural exchange because it's going to rain.",
-      'Nos reuniremos dentro del centro cultural mañana a las cuatro para el intercambio cultural porque va a llover.',
-    ],
-    [
-      'We’re going to meet at the reading room tomorrow at five for the cultural exchange because it’s going to rain.',
-      'Mañana nos reuniremos en la sala de lectura a las cinco para el intercambio cultural porque va a llover.',
-    ],
-    [
-      'The outdoor meeting is cancelled. The cultural exchange is still on.',
-      'El encuentro al aire libre se cancela. El intercambio cultural sigue.',
+      "I'm going to visit Belém tomorrow. I'll text the group.",
+      'Mañana voy a visitar Belém. Yo le escribo al grupo.',
     ],
   ],
+  [f.lets, f.how, f.because, f.instead, f.prediction, f.contrast],
+);
+
+export const teachMessages = instruction(
+  'messages',
+  'u06_l04',
+  'Confirmar y enviar un aviso',
+  'Una vez que el grupo acepte, confirma la actividad, el lugar, el día y la hora. En el aviso final, explica el cambio con because. Puedes saludar al grupo.',
+  [],
   [
-    f.lets,
-    f.how,
-    f.can,
-    f.because,
-    f.contrast,
-    f.notify,
-    f.prediction,
-    f.notice,
-    f.update,
-    f.response,
+    ['Hi, everyone.', 'Hola a todas y todos.'],
+    [
+      "We're going to meet inside the cultural center tomorrow at four for the cultural exchange because it's going to rain.",
+      'Nos reuniremos en el centro cultural mañana a las cuatro para el intercambio porque va a llover.',
+    ],
+    [
+      "We're going to meet at the reading room tomorrow at five for the cultural exchange because it's going to rain.",
+      'Nos reuniremos en la sala de lectura mañana a las cinco para el intercambio porque va a llover.',
+    ],
   ],
+  [f.notify, f.update, f.because],
 );

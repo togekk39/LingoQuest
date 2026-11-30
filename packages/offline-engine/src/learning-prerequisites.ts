@@ -105,7 +105,10 @@ function legacyHomeLesson(event: LearningEvidence) {
     : [];
 }
 
-export function formalTeachingKeys(state: UnifiedLearningState): ReadonlySet<string> {
+export function formalTeachingKeys(
+  state: UnifiedLearningState,
+  materialVersion?: string,
+): ReadonlySet<string> {
   const keys = new Set<string>();
   for (const event of state.evidence) {
     if (
@@ -116,7 +119,9 @@ export function formalTeachingKeys(state: UnifiedLearningState): ReadonlySet<str
       continue;
     const chapterId = event.materialVersion.split(':')[0];
     if (chapterId !== 'home' && event.id.startsWith(`${chapterId}:`)) continue;
-    for (const ref of event.teaches ?? legacyHomeLesson(event)) {
+    const legacyReferences =
+      materialVersion === event.materialVersion && event.previousIdentity?.teaches;
+    for (const ref of legacyReferences || event.teaches || legacyHomeLesson(event)) {
       keys.add(teachingReferenceKey(ref));
       const equivalent =
         Object.hasOwn(textbookHomeEquivalences, ref.id) && textbookHomeEquivalences[ref.id];
@@ -256,6 +261,7 @@ export function exactRpgAssessment(
     ...(step.scenarioTurn?.action === 'team' ? (step.scenarioTurn.taskTargets ?? []) : []),
     ...errorTargets,
     ...planErrors,
+    ...Object.values(step.errorTargets ?? {}).map((targets) => ({ targets })),
   ]) {
     const keys = targets.map(unifiedMasteryKey);
     if (new Set(keys).size !== keys.length || keys.some((key) => !declaredTargets.has(key)))

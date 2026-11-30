@@ -5,6 +5,7 @@ const line = (en: string, es: string) => ({ en, es });
 const belem: PlanScenarioDefinition = {
   kind: 'plan',
   id: 'lisbon-belem',
+  resumeDigests: ['2991df9f3025b2ea9a279c0c390c69a52245527ba5bec054d172b5d7b2a518c2'],
   entry: 'draft',
   day: 'tomorrow',
   dayLabel: line('Tomorrow', 'Mañana'),
@@ -34,6 +35,12 @@ const belem: PlanScenarioDefinition = {
     {
       id: 'sam',
       name: 'Sam',
+      plans: [
+        {
+          action: 'take the tram',
+          reply: line('Yes, Sam is going to take the tram.', 'Sí, Sam va a tomar el tranvía.'),
+        },
+      ],
       free: [900, 1080],
       schedule: line(
         "I'm free from three to six. I'm going to take the tram.",
@@ -103,9 +110,15 @@ const belem: PlanScenarioDefinition = {
 };
 
 export const belemPlan = belem;
+export const belemArrival: PlanScenarioDefinition = {
+  ...belem,
+  id: 'lisbon-belem-arrival',
+  resumeDigests: ['01c575e14d2101b52d84caf43ea82cb56bc0fcb95c04dacaaa6fc58de669efff'],
+};
 export const belemChange: PlanScenarioDefinition = {
   ...belem,
   id: 'lisbon-belem-change',
+  resumeDigests: ['b0d0a8d10a3b4b8bb1af9b7a5c96acd41357cec46266897314dccaa177184a4e'],
   carryFrom: belem.id,
   entry: 'changed',
   eventOnEntry: true,
@@ -113,6 +126,7 @@ export const belemChange: PlanScenarioDefinition = {
 export const belemBackups: PlanScenarioDefinition = {
   ...belem,
   id: 'lisbon-belem-backups',
+  resumeDigests: ['48eb03da08a99c46eb1347b8cee644113cf559770f0c4e8de3107ef66ba60510'],
   carryFrom: belemChange.id,
   entry: 'changed',
 };
@@ -120,6 +134,7 @@ export const belemBackups: PlanScenarioDefinition = {
 export const bookClub: PlanScenarioDefinition = {
   kind: 'plan',
   id: 'lisbon-book-club',
+  resumeDigests: ['ebd455847e0b6080afaf85b9816ad2b3609a1f0fbfa1af381e397ac5afdc8f06'],
   entry: 'changed',
   day: 'saturday',
   dayLabel: line('Saturday', 'Sábado'),

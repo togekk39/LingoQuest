@@ -1,13 +1,24 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { challengeRequiredUnit, type Answer, type RunView } from '@lingoquest/contracts';
 import { CHAPTER_CATALOG_FILE, parseChapterPack } from '@lingoquest/course-pack';
 import { lisbonScenarioPaths } from '../../../content/source/lisbon-scenario-review';
 import { challengeLearningGate, type ChallengeType } from '../src/challenge-learning';
+import { inspectLearningIdentityClaims } from '../../../scripts/learning-identities';
+import {
+  lisbonCardWords,
+  lisbonRevision20Words,
+} from '../../../content/source/prerequisites/lisbon-identities';
+import { evaluatePlanTurn } from '../src/plan-scenario';
+import { startScenario } from '../src/scenario';
+import { describeLearningTarget } from '../src/learning-registry';
 import { formalDefinitions } from '../src/learning-prerequisites';
 import { forms as f } from '../../../content/source/lisbon-lessons';
 import {
   getUnifiedMastery,
+  timeBudget,
+  type CourseExercise,
   OFFLINE_STATE_KEY,
   OfflineEngine,
   travelStepVocabulary,
@@ -89,6 +100,7 @@ function player(initial: typeof pack | null = pack) {
     });
   let engine = engineFor();
   return {
+    request: <T>(url: string, body?: unknown) => engine.request<T>(url, body),
     story: (operation?: StoryOperation) =>
       engine.request<StoryResponse>('/v1/story?chapter=chile', operation),
     travel: (operation?: TravelOperation, source = 'story') =>
@@ -116,12 +128,23 @@ function player(initial: typeof pack | null = pack) {
 
 type Player = ReturnType<typeof player>;
 
-async function play(p: Player, mission: TravelMission, start: TravelState, route: number) {
+type TurnHook = (
+  step: TravelMission['steps'][number],
+  checkpoint: TravelState,
+) => Promise<TravelState | void>;
+async function play(
+  p: Player,
+  mission: TravelMission,
+  start: TravelState,
+  route: number,
+  hook?: TurnHook,
+) {
   const path = lisbonScenarioPaths[mission.scenario!.id][route];
   let next = start;
   let probeIndex = 0;
   for (const step of mission.steps) {
     assert.equal(next.active?.stepId, step.id);
+    next = (await hook?.(step, next)) ?? next;
     const token = next.active!.token;
     if (step.type === 'teach') {
       for (const [index] of travelStepVocabulary(mission, step).entries())
@@ -136,7 +159,11 @@ async function play(p: Player, mission: TravelMission, start: TravelState, route
         const action = { action: 'answer', token: currentToken, answer: { text: input } } as const;
         if (person)
           await p.travel({ action: 'scenarioSpeaker', token: currentToken, personId: person });
-        if (step.id === 'lisbon-ask-availability' && person === 'luz') {
+        if (
+          step.id === 'lisbon-ask-availability' &&
+          person === 'luz' &&
+          next.active!.contentRevision === pack.revision
+        ) {
           await p.travel({
             action: 'draft',
             token: currentToken,
@@ -154,6 +181,30 @@ async function play(p: Player, mission: TravelMission, start: TravelState, route
           assert.equal(world(study).eventId, 'belem-rain');
           assert.equal(study.completed['lisbon-availability'], undefined);
           assert.deepEqual((await p.travel()).active, checkpoint);
+        }
+        if (
+          next.active!.contentRevision === 21 &&
+          ((step.id === 'lisbon-ask-availability' && person === 'ines') ||
+            (step.id === 'lisbon-compare-options' && route === 1 && repeat && outcome === 'target'))
+        ) {
+          const first = await p.travel(action);
+          assert.equal(first.active?.result?.outcome, 'target');
+          const firstEvent = p
+            .saved()
+            .unifiedLearning.evidence.find(({ id }) => id === currentToken);
+          assert.equal(firstEvent?.independent, true);
+          const repeated = await p.travel({ action: 'advance', token: currentToken });
+          const repeatedToken = repeated.active!.token;
+          const second = await p.travel({ ...action, token: repeatedToken });
+          assert.equal(second.active?.result?.outcome, 'target');
+          const secondEvent = p
+            .saved()
+            .unifiedLearning.evidence.find(({ id }) => id === repeatedToken);
+          assert.equal(secondEvent?.practiceKey, firstEvent?.practiceKey);
+          assert.equal(secondEvent?.independent, false);
+          assert.deepEqual(world(second), world(first));
+          next = await p.travel({ action: 'advance', token: repeatedToken });
+          continue;
         }
         const before = world(next);
         next = await p.travel(action);
@@ -174,7 +225,7 @@ async function play(p: Player, mission: TravelMission, start: TravelState, route
           assert.deepEqual(plan.notified, []);
           assert.equal(
             plan.confirmed?.venueId,
-            step.id === 'lisbon-club-offer' ? 'hall' : undefined,
+            step.id === 'lisbon-club-offer' ? (route === 0 ? 'studio' : 'hall') : undefined,
           );
         }
         if (step.scenarioTurn.intent === 'notify') {
@@ -195,7 +246,7 @@ async function play(p: Player, mission: TravelMission, start: TravelState, route
       const answer = step.exercise.correctOptionId
         ? { optionId: step.exercise.correctOptionId }
         : { text: step.exercise.acceptedAnswers[0] ?? 'The book club is on Saturday.' };
-      if (step.audio) {
+      if (step.audio && !next.active?.audioPlayed) {
         const result = await p.travel({ action: 'answer', token, answer });
         assert.equal(result.active?.result, undefined);
         await p.travel({ action: 'listened', token });
@@ -206,6 +257,16 @@ async function play(p: Player, mission: TravelMission, start: TravelState, route
         step.exercise.ungradable ? 'ungradable' : 'target',
         step.id,
       );
+      if (step.scenarioModel === 'plan-change') {
+        assert.match(
+          result.active!.result!.feedbackEs,
+          route === 0 ? /art studio/ : /community hall/,
+        );
+        assert.doesNotMatch(
+          result.active!.result!.feedbackEs,
+          route === 0 ? /community hall/ : /art studio/,
+        );
+      }
     }
     next = await p.travel({ action: 'advance', token });
   }
@@ -234,7 +295,7 @@ for (const route of [0, 1]) {
         p,
         mission,
         view.travel,
-        mission.id === 'lisbon-backup' ? route : mission.id === 'lisbon-club' ? 1 : 0,
+        mission.id === 'lisbon-backup' || mission.id === 'lisbon-club' ? route : 0,
       );
       if (index === 1) {
         assert.equal(world(state).originalStatus, 'confirmed');
@@ -309,6 +370,7 @@ for (const route of [0, 1]) {
       assert.equal(checked.result?.outcome, 'target');
       for (const status of challengeStatus(p.saved()))
         assert.equal(status.ready, true, JSON.stringify(status));
+      await finishLisbonChallenges(p);
     }
     p.changePack(null);
     p.delay();
@@ -359,3 +421,459 @@ test('historic Valparaíso and Lisbon card evidence stays guided on upgrade', as
     assert.ok(evidence.every(({ independent }) => !independent));
   }
 });
+
+const planDefinition = (id: string) => {
+  const scenario = missions.find((mission) => mission.id === `lisbon-${id}`)?.scenario;
+  assert.ok(scenario && 'kind' in scenario && scenario.kind === 'plan');
+  return scenario;
+};
+
+function planStep(name: string) {
+  const step = missions.flatMap(({ steps }) => steps).find(({ id }) => id === `lisbon-${name}`);
+  assert.ok(step?.type === 'exercise' && step.scenarioTurn?.action === 'plan');
+  return step.scenarioTurn;
+}
+
+test('canonical vocabulary keeps its published meaning and reports conflicts in either source order', () => {
+  for (const [word, { id, senseEs }] of Object.entries(lisbonCardWords)) {
+    const identity = describeLearningTarget(id);
+    assert.equal(identity?.labelEs, senseEs);
+    assert.deepEqual(identity?.forms, [word]);
+  }
+  const source = pack.story!.audit!.definitions;
+  for (const { form, id } of Object.values(lisbonRevision20Words))
+    assert.ok(
+      source.some((entry) => entry.id === id && entry.forms.includes(form)),
+      id,
+    );
+  const original = {
+    ...lisbonCardWords.inside,
+    kind: 'lexical' as const,
+    labelEs: 'dentro',
+    forms: ['inside'],
+  };
+  const wrongForm = { ...original, labelEs: 'junto al río', forms: ['by the waterfront'] };
+  const wrongSense = { ...original, labelEs: 'junto al río' };
+  for (const conflict of [wrongForm, wrongSense]) {
+    const forward = inspectLearningIdentityClaims([original, conflict], []);
+    assert.match(forward.join(' '), /published.chile.card-1.word-1/);
+    assert.deepEqual(forward, inspectLearningIdentityClaims([conflict, original], []));
+  }
+});
+
+test('Lisbon consumes the full proposal and preserves the world on contradictory or invalid English', () => {
+  const definition = planDefinition('backup');
+  const state = startScenario(definition);
+  assert.ok('kind' in state && state.kind === 'plan');
+  const turn = planStep('compare-options');
+  for (const text of [
+    "Let's rain at the cultural center at four.",
+    'How about waiting at the reading room at five?',
+    "Let's meet at the cultural center at four at the museum.",
+    "Let's meet at the cultural center at four and at the library.",
+    "Let's meet not at the cultural center at four.",
+    "Let's meet at the cultural center at four, not at the center.",
+    "Let's meet at the cultural center at 16:00 a.m.",
+    "Let's meet at the cultural center at four from four to six.",
+    "Let's meet at the cultural center at four next week.",
+    "Let's meet at the cultural center at four. Let's meet at the library at five.",
+    "Let's meet at the cultural center at four tomorrow morning.",
+    "Let's meet at the cultural center at five next Saturday.",
+    "We're not going to meet at the cultural center tomorrow at four.",
+  ]) {
+    const result = evaluatePlanTurn(definition, state, turn, text);
+    assert.ok(['context_mismatch', 'ungradable'].includes(result.verdict.outcome), text);
+    assert.equal(result.state?.confirmed, undefined, text);
+  }
+  const valid = evaluatePlanTurn(
+    definition,
+    state,
+    turn,
+    "Let's meet at the cultural center at 16:00 instead of waiting outside because it's going to rain.",
+  );
+  assert.equal(valid.verdict.outcome, 'target');
+  for (const ref of [f.lets, f.instead, f.because, f.prediction])
+    assert.ok(valid.verdict.targets?.some(({ targetId }) => ref.id === targetId));
+  assert.equal(valid.state?.confirmed, undefined);
+
+  const club = planDefinition('club');
+  const clubState = startScenario(club);
+  assert.ok('kind' in clubState && clubState.kind === 'plan');
+  for (const time of ['noon', 'twelve p.m.', '12 PM', '12:00']) {
+    const noon = evaluatePlanTurn(
+      club,
+      clubState,
+      planStep('club-options'),
+      `How about meeting at the community hall at ${time}?`,
+    );
+    assert.equal(noon.verdict.outcome, 'target', time);
+    assert.equal(noon.state?.proposals.at(-1)?.start, 720);
+  }
+  for (const time of ['midnight', 'twelve a.m.', '12 AM', '00:00', 'noon a.m.']) {
+    const impossible = evaluatePlanTurn(
+      club,
+      clubState,
+      planStep('club-options'),
+      `How about meeting at the community hall at ${time}?`,
+    );
+    assert.ok(['context_mismatch', 'ungradable'].includes(impossible.verdict.outcome), time);
+  }
+});
+
+test('Lisbon separates availability, named questions, invitations, commitments, and sending', () => {
+  const definition = planDefinition('availability');
+  const state = startScenario(definition);
+  assert.ok('kind' in state && state.kind === 'plan');
+  const query = planStep('ask-availability');
+  assert.match(
+    evaluatePlanTurn(definition, state, query, 'Are you free at three?', 'luz').reply!.line.en,
+    /^No/,
+  );
+  assert.match(
+    evaluatePlanTurn(definition, state, query, 'Are you free at four?', 'luz').reply!.line.en,
+    /^Yes/,
+  );
+  assert.deepEqual(
+    evaluatePlanTurn(definition, state, query, 'Are you free at four?', 'luz').state?.proposals,
+    [],
+  );
+  for (const text of [
+    'Are you free in the afternoon?',
+    'Are you free after four?',
+    'Are you free until six?',
+    'Are you free from four to five?',
+    'Are you free from four until five?',
+  ])
+    assert.match(
+      evaluatePlanTurn(definition, state, query, text, 'luz').reply?.line.en ?? '',
+      /^Yes/,
+      text,
+    );
+  for (const text of [
+    'Are you free in the morning?',
+    'Are you free before four?',
+    'Are you free from three to five?',
+  ])
+    assert.match(
+      evaluatePlanTurn(definition, state, query, text, 'luz').reply?.line.en ?? '',
+      /^No/,
+      text,
+    );
+  const ask = planStep('ask-plan');
+  assert.match(
+    evaluatePlanTurn(definition, state, ask, 'Is Sam going to take the tram?', 'luz').reply!.line
+      .en,
+    /tram/,
+  );
+  assert.match(
+    evaluatePlanTurn(definition, state, ask, 'Where are we going to meet?', 'ines').reply!.line.en,
+    /river/i,
+  );
+  assert.match(
+    evaluatePlanTurn(definition, state, ask, 'When are we going to meet?', 'ines').reply!.line.en,
+    /4:00 PM/,
+  );
+  assert.equal(
+    evaluatePlanTurn(definition, state, ask, 'What is he going to do?', 'ines').verdict.outcome,
+    'context_mismatch',
+  );
+
+  const change = planDefinition('forecast');
+  const changed = startScenario(change);
+  assert.ok('kind' in changed && changed.kind === 'plan');
+  const offer = planStep('offer-text');
+  for (const invalid of [
+    "I'll carry the forecast.",
+    "I'll text the forecast.",
+    "I'll check the bags.",
+    "I won't text the group.",
+  ])
+    assert.equal(
+      evaluatePlanTurn(change, changed, offer, invalid).verdict.outcome,
+      'context_mismatch',
+      invalid,
+    );
+  for (const valid of ["I'm going to text the group.", 'I can text the group.']) {
+    const offered = evaluatePlanTurn(change, changed, offer, valid);
+    assert.equal(offered.verdict.outcome, 'communication_only', valid);
+    assert.deepEqual(offered.verdict.targets, []);
+    assert.equal(offered.state?.help.text, 'accepted');
+    assert.deepEqual(offered.state?.notified, []);
+  }
+});
+
+const submit = (p: Player, token: string, answer: Answer) =>
+  p.travel({ action: 'answer', token, answer });
+
+async function openStoryMission(p: Player, id: string) {
+  let view = await p.story();
+  view = await p.story({ action: 'interact', turn: view.story.turn, hotspotId: `${id}-open` });
+  return p.story({ action: 'choose', turn: view.story.turn, choiceId: `${id}-start` });
+}
+
+test('upgrading a live revision 20 trip preserves the proposal, helper, NPC, draft, and auditable receipts', async () => {
+  const previous = packAt(20);
+  const older = previous.story!.chapter.missions as unknown as TravelMission[];
+  const p = player(previous);
+  for (const mission of older.slice(0, 3)) {
+    const view = await openStoryMission(p, mission.id);
+    await play(p, mission, view.travel, 0);
+    const finished = await p.story({ action: 'finishEncounter', turn: view.story.turn });
+    await p.story({
+      action: 'choose',
+      turn: finished.story.turn,
+      choiceId: `${mission.id}-continue`,
+    });
+  }
+  const view = await openStoryMission(p, older[3].id);
+  const stop = new Error('stop at agreement');
+  const draft = 'Five works for';
+  await assert.rejects(
+    play(p, older[3], view.travel, 1, async (step, partial) => {
+      if (step.id !== 'lisbon-backup-agreement') return;
+      const token = partial.active!.token;
+      await p.travel({ action: 'scenarioSpeaker', token, personId: 'sam' });
+      await p.travel({ action: 'draft', token, answer: { text: draft } });
+      throw stop;
+    }),
+    (failure) => failure === stop,
+  );
+  const before = await p.travel();
+  assert.equal(world(before).help.text, 'accepted');
+  assert.equal(world(before).proposals.filter(({ status }) => status === 'proposed').length, 2);
+  const backup = await p.export();
+  const modern = player();
+  await modern.import(backup);
+  const upgraded = (await modern.story()).travel;
+  assert.equal(upgraded.active?.contentRevision, 21);
+  assert.equal(upgraded.active?.stepId, before.active?.stepId);
+  assert.equal(upgraded.active?.scenarioSpeaker, 'sam');
+  assert.equal(upgraded.active?.answer.text, draft);
+  assert.notEqual(world(upgraded).definitionDigest, world(before).definitionDigest);
+  assert.deepEqual(
+    { ...world(upgraded), definitionDigest: world(before).definitionDigest },
+    world(before),
+  );
+  assert.deepEqual(upgraded.planHistory, before.planHistory);
+
+  const events = modern
+    .saved()
+    .unifiedLearning.evidence.filter(({ materialVersion }) => materialVersion === 'chile:20');
+  assert.ok(
+    events.some(({ previousIdentity }) =>
+      previousIdentity?.teaches?.some(
+        ({ id, form }) => id === 'published.chile.card-1.word-2' && form === 'forecast',
+      ),
+    ),
+  );
+  for (const event of events) {
+    for (const receipt of event.teaches ?? []) {
+      const known = Object.entries(lisbonCardWords).find(([, { id }]) => id === receipt.id);
+      if (known) assert.equal(receipt.form, known[0]);
+    }
+  }
+  const count = events.length;
+  modern.restart();
+  const restored = await modern.travel();
+  assert.deepEqual(restored.active, upgraded.active);
+  assert.equal(
+    modern
+      .saved()
+      .unifiedLearning.evidence.filter(({ materialVersion }) => materialVersion === 'chile:20')
+      .length,
+    count,
+  );
+});
+
+test('Lisbon Story and Review repair a failed WH question and won’t listening with distinct tasks', async () => {
+  const p = player();
+  for (const mission of missions.slice(0, 3)) {
+    const view = await openStoryMission(p, mission.id);
+    await play(p, mission, view.travel, 0, async (step, checkpoint) => {
+      const token = checkpoint.active!.token;
+      if (step.id === 'lisbon-ask-plan') {
+        const failed = await submit(p, token, { text: 'What we going to do tomorrow?' });
+        assert.equal(failed.active?.result?.errorType, 'going_question_be');
+      } else if (step.id === 'lisbon-hear-wont') {
+        await p.travel({ action: 'listened', token });
+        const failed = await submit(p, token, { optionId: '1' });
+        assert.equal(failed.active?.result?.errorType, 'will_polarity');
+      } else {
+        return;
+      }
+      return p.travel({ action: 'retry', token });
+    });
+    const finished = await p.story({ action: 'finishEncounter', turn: view.story.turn });
+    await p.story({
+      action: 'choose',
+      turn: finished.story.turn,
+      choiceId: `${mission.id}-continue`,
+    });
+  }
+
+  const pending = (ref: { id: string }, dimension: 'grammar_production' | 'listening') =>
+    getUnifiedMastery(p.saved().unifiedLearning, ref.id, dimension).pendingErrors;
+  assert.deepEqual(pending(f.wh, 'grammar_production').sort(), ['going_question_be', 'word_order']);
+  assert.deepEqual(pending(f.positive, 'grammar_production'), []);
+  assert.deepEqual(pending(f.wont, 'listening'), ['will_polarity']);
+
+  async function repair(key: string, stem: string, audio: boolean) {
+    let guide = await p.review(key);
+    assert.equal(guide.exercise.id, `lisbon-repair-${stem}`);
+    if (guide.prerequisiteInstruction)
+      guide = await p.review(key, { action: 'prepare', token: guide.token });
+    assert.ok(guide.explanation);
+    if (audio) await p.review(key, { action: 'listened', token: guide.token });
+    const guideModel = practice.find(({ exercise }) => exercise.id === guide.exercise.id)!.exercise;
+    const supported = await p.review(key, {
+      action: 'answer',
+      token: guide.token,
+      answer: audio ? { optionId: '0' } : { text: guideModel.acceptedAnswers[0] },
+    });
+    assert.equal(supported.guidedSuccess, true);
+    const errored = p.saved().unifiedLearning.evidence.find(({ id }) => id === guide.token);
+    assert.equal(errored?.independent, false);
+    const [dimension, targetId] = key.split(':') as ['grammar_production' | 'listening', string];
+    assert.ok(pending({ id: targetId }, dimension).includes(guide.remediation!.error));
+    let check = await p.review(key, { action: 'continue', token: guide.token });
+    assert.equal(check.exercise.id, `lisbon-review-${stem}`);
+    if (check.prerequisiteInstruction)
+      check = await p.review(key, { action: 'prepare', token: check.token });
+    const model = practice.find(({ exercise }) => exercise.id === check.exercise.id)!.exercise;
+    if (audio) {
+      assert.notEqual(guide.audio, check.audio);
+      await p.review(key, { action: 'listened', token: check.token });
+    } else assert.notEqual(guideModel.acceptedAnswers[0], model.acceptedAnswers[0]);
+    const verified = await p.review(key, {
+      action: 'answer',
+      token: check.token,
+      answer: audio ? { optionId: '0' } : { text: model.acceptedAnswers[0] },
+    });
+    assert.equal(verified.result?.outcome, 'target');
+    assert.ok(!pending({ id: targetId }, dimension).includes(guide.remediation!.error));
+  }
+  // The last attempt on the WH turn was an order error, so check that an unrelated repair
+  // clears only its own category before returning to the missing auxiliary.
+  let wh = await p.review(`grammar_production:${f.wh.id}`);
+  const whStem = wh.exercise.id.endsWith('-order') ? 'order' : 'wh-be';
+  await repair(`grammar_production:${f.wh.id}`, whStem, false);
+  assert.equal(pending(f.wh, 'grammar_production').length, 1);
+  assert.deepEqual(pending(f.wont, 'listening'), ['will_polarity']);
+  await repair(`listening:${f.wont.id}`, 'wont', true);
+  assert.equal(pending(f.wh, 'grammar_production').length, 1);
+});
+
+function correct(exercise: CourseExercise): Answer {
+  if (exercise.type === 'matching')
+    return { matches: Object.fromEntries(exercise.matchingPairs!.map(({ id }) => [id, id])) };
+  if (exercise.options) return { optionId: exercise.correctOptionId };
+  return { text: exercise.acceptedAnswers[0] };
+}
+
+async function finishLisbonChallenges(p: Player) {
+  const level = 3;
+  const unitId = challengeRequiredUnit(content.challengePools.grammar_rush, level);
+  const unlockIndex = content.units.findIndex(({ id }) => id === unitId);
+  assert.ok(unlockIndex >= 0);
+  const verbs = ['grammar_rush', 'cloze_battle', 'reading_quest'] as const;
+  const route = '/v1/challenges/runs';
+  const request = (type: (typeof verbs)[number], suffix: string) => ({
+    clientRequestId: `lisbon-challenge-${type}-${suffix}`,
+    trackId: 'present_simple',
+    mode: 'practice',
+    type,
+    level,
+  });
+  await assert.rejects(p.request(route, request('grammar_rush', 'locked')), {
+    code: 'CHALLENGE_LOCKED',
+  });
+  for (const unit of content.units.slice(0, unlockIndex + 1)) {
+    for (const { id } of unit.lessons) {
+      const lesson = content.lessons[id];
+      const checkpoint = {
+        activityId: `study-${id}`,
+        eventId: `teach-${id}`,
+        stage: lesson.stages!.findIndex(({ type }) => type === 'vocabulary'),
+        vocabulary: 0,
+        exercise: -1,
+        answer: {},
+        hint: false,
+        help: false,
+        xp: 0,
+        weak: [],
+        reviewAt: null,
+      };
+      for (const [vocabulary] of lesson.vocabulary!.entries())
+        await p.request(`/v1/lessons/${id}/checkpoint`, { ...checkpoint, vocabulary });
+      await p.request(`/v1/lessons/${id}/checkpoint`, {
+        ...checkpoint,
+        stage: lesson.stages!.findIndex(({ type }) => type === 'grammar'),
+      });
+      for (const exercise of lesson.exercises)
+        await p.request('/v1/attempts', {
+          clientAttemptId: `teach-${id}-${exercise.id}`,
+          lessonId: id,
+          exerciseId: exercise.id,
+          answer: correct(exercise),
+        });
+      await p.request(`/v1/lessons/${id}/complete`, {});
+    }
+  }
+  const evidenceBefore = p.saved().unifiedLearning.evidence.length;
+  for (const type of verbs) {
+    const levels = await p.request<{ levels: unknown[] }>(
+      `/v1/challenges/tracks/present_simple/levels?type=${type}`,
+    );
+    assert.equal(levels.levels.length, 13);
+    const ids = new Set<string>();
+    for (let variation = 0; variation < 3; variation++) {
+      let run = await p.request<RunView>(route, request(type, String(variation)));
+      assert.ok(run.question && run.question.id.startsWith('lisbon-challenge-'), run.question?.id);
+      ids.add(run.question.id);
+      const initial = p.saved().runs[run.runId];
+      assert.equal(
+        initial.hearts,
+        content.challengeLevels.find((row) => row.level === level)!.hearts,
+      );
+      assert.equal(
+        Date.parse(run.deadlineAt!) - Date.parse(run.serverNow),
+        timeBudget(content, type, level, initial.items) * 1_000,
+      );
+      while (run.status === 'active') {
+        const exercise = initial.items[run.questionPosition - 1];
+        const position = run.questionPosition;
+        run = await p.request<RunView>(`${route}/${run.runId}/answers`, {
+          clientSubmissionId: `${run.runId}-${position}`,
+          questionPosition: position,
+          answer: correct(exercise),
+        });
+        assert.equal(p.saved().runs[run.runId].answers.at(-1)?.correct, true, exercise.id);
+      }
+      assert.equal(run.status, 'passed');
+    }
+    assert.deepEqual(
+      [...ids].sort(),
+      pools
+        .find(([mode]) => mode === type)![1]
+        .map(({ id }) => id)
+        .sort(),
+    );
+  }
+  const scored = p
+    .saved()
+    .unifiedLearning.evidence.slice(evidenceBefore)
+    .filter(
+      ({ materialVersion, source }) => materialVersion === 'chile:21' && source === 'challenge',
+    );
+  assert.equal(scored.length, 9);
+  for (const event of scored) {
+    assert.equal(event.outcome, 'target');
+    assert.ok(event.targets.length);
+    assert.ok(
+      event.targets.every(({ dimension }) =>
+        ['grammar_production', 'grammar_understanding', 'reading'].includes(dimension),
+      ),
+    );
+    assert.notEqual(event.transfer, true);
+  }
+}

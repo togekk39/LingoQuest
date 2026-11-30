@@ -13,7 +13,12 @@ import { chapter as homeChapter, travelLesson } from './home-content';
 import type { TravelChapter, TravelStep } from './travel-content';
 import type { TravelExerciseStep } from './travel-content';
 import { advanceTeamTurn, teamTurnReady, teamScenarioStateSchema } from './team-scenario';
-import { continuePlanScenario, planScenarioStateSchema, planTurnReady } from './plan-scenario';
+import {
+  continuePlanScenario,
+  planChangeModel,
+  planScenarioStateSchema,
+  planTurnReady,
+} from './plan-scenario';
 import { eventScenarioReady } from './event-scenario';
 import { travelStepVocabulary } from './travel-vocabulary';
 import type { ReviewInstruction } from './learning-prerequisites';
@@ -279,7 +284,27 @@ export function upgradeTravelCheckpoints(
     }
     if (mission?.scenario) {
       const authoredScenario = mission.scenario;
-      const compatible = saved.scenario?.definitionDigest === rpgScenarioDigest(authoredScenario);
+      const currentDigest = rpgScenarioDigest(authoredScenario);
+      const compatible = saved.scenario?.definitionDigest === currentDigest;
+      if (
+        step >= 0 &&
+        'kind' in authoredScenario &&
+        authoredScenario.kind === 'plan' &&
+        saved.scenario &&
+        'kind' in saved.scenario &&
+        saved.scenario.kind === 'plan' &&
+        saved.scenario.scenarioId === authoredScenario.id &&
+        authoredScenario.resumeDigests?.includes(saved.scenario.definitionDigest)
+      ) {
+        return {
+          ...saved,
+          step,
+          stepId: currentId,
+          contentRevision: chapter.revision,
+          scenario: { ...saved.scenario, definitionDigest: currentDigest },
+          ...(mission.steps[step].type === 'teach' && { word: 0 }),
+        };
+      }
       if (
         saved.contentRevision === 16 &&
         chapter.id === 'brazil' &&
@@ -638,6 +663,17 @@ export function updateTravel(
           }),
         },
       );
+      if (
+        step.scenarioModel === 'plan-change' &&
+        plan &&
+        current.scenario &&
+        'kind' in current.scenario &&
+        current.scenario.kind === 'plan' &&
+        current.result.outcome === 'ungradable'
+      ) {
+        const model = planChangeModel(plan, current.scenario);
+        if (model) current.result.feedbackEs += ' ' + model;
+      }
       current.answer = input.answer;
       if (
         evaluation?.state &&

@@ -129,6 +129,15 @@ export const learningErrorFeedback: Record<LearningError, string> = {
   team_availability: 'Comprueba qué sabe hacer la persona y si está libre ahora.',
   team_state: 'Compara tu frase con las tareas y su estado en este momento.',
   team_order: 'First introduce el primer paso. Then o next introduce el paso que sigue.',
+  going_question_be: 'Incluye am, is o are antes del sujeto de la pregunta.',
+  going_question_agreement:
+    'Después de What, Where o When, usa la forma de be que concuerda con el sujeto.',
+  going_yes_no_agreement: 'Empieza con Is para una persona y Are para you, we o they.',
+  going_question_base: 'En la pregunta, después de going to usa el verbo base.',
+  going_yes_no_base: 'Con Is o Are al inicio, conserva el verbo base después de going to.',
+  going_yes_no_order:
+    'En una pregunta formal de sí o no, pon am, is o are antes del sujeto. En conversación, a veces se confirma un dato con la entonación.',
+  going_negative_agreement: 'Para negar el plan, el sujeto determina is not o are not.',
   going_base: 'Después de going to usa el verbo base, como visit.',
   going_negative: 'Pon not después de am, is o are. También puedes usar isn’t o aren’t.',
   will_base: 'Después de will o won’t usa el verbo base.',

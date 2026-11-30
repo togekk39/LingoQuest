@@ -43,7 +43,6 @@ export const lisbonScenarioPaths: Record<string, Probe[][]> = {
   'lisbon-belem-change': [
     [
       { input: 'The cultural exchange is cancelled.', outcome: 'context_mismatch' },
-      { input: "I'm going to text the group.", outcome: 'context_mismatch' },
       { input: "I'll text the group." },
     ],
   ],

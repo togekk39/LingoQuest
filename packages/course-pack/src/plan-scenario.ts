@@ -37,6 +37,10 @@ export const planScenarioDefinitionSchema = z
     kind: z.literal('plan'),
     id,
     carryFrom: id.optional(),
+    resumeDigests: z
+      .array(z.string().regex(/^[a-f0-9]{64}$/))
+      .max(4)
+      .optional(),
     entry: z.enum(['draft', 'confirmed', 'changed']),
     eventOnEntry: z.literal(true).optional(),
     day: z.enum(['tomorrow', 'saturday']),
@@ -53,6 +57,10 @@ export const planScenarioDefinitionSchema = z
             name: text,
             free: hours,
             schedule: line,
+            plans: z
+              .array(z.object({ action: text, reply: line }).strict())
+              .max(12)
+              .optional(),
           })
           .strict(),
       )

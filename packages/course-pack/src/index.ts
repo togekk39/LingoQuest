@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { equivalentAnswerText } from '@lingoquest/contracts';
+import { equivalentAnswerText, learningErrorSchema } from '@lingoquest/contracts';
 import { sha256Hex, utf8Bytes } from './hash.ts';
 import { scenarioDefinitionSchema, scenarioTurnSchema } from './scenario.ts';
 import { validTeamTurns } from './team-scenario.ts';
@@ -252,7 +252,7 @@ export type CourseLesson = CoursePayload['lessons'][string];
 
 export const CHAPTER_PACK_FORMAT = 'lingoquest-chapter-pack' as const;
 export const CHAPTER_PACK_SCHEMA_VERSION = 1 as const;
-export const CHAPTER_CATALOG_FILE = 'catalog-v15.json';
+export const CHAPTER_CATALOG_FILE = 'catalog-v16.json';
 export const MAX_CHAPTER_PACK_BYTES = 8 * 1024 * 1024;
 export const MAX_CHAPTER_CATALOG_BYTES = 64 * 1024;
 const chapterIdSchema = z.string().regex(/^[a-z][a-z-]{0,39}$/);
@@ -440,6 +440,8 @@ const storyStepSchema = z
     requires: storyRequirementsSchema.optional(),
     targets: rpgAssessmentTargetsSchema.optional(),
     answerEvidence: rpgAnswerEvidenceSchema.optional(),
+    errorTargets: z.record(learningErrorSchema, rpgAssessmentTargetsSchema).optional(),
+    scenarioModel: z.literal('plan-change').optional(),
     speech: z
       .object({
         selfCheck: z.literal(true).optional(),

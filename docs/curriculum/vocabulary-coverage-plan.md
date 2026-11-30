@@ -105,4 +105,4 @@ Revision 17 keeps the reviewed food and task senses and separates the grammar of
 
 ## Plans and invitations in Lisbon
 
-Revision 20 reuses U06 forms, the card’s forecast and venue language, and the shared numbers for clock times. It teaches be free, instead of, meeting point, still on, make it and works for me in different communicative functions. Compare opening hours, individual availability and the duration of the activity. Teach the complete phrases for recognizing a changed notice before assessing them. [Lisbon item ledger](../PHASE_5D_LISBON_VALIDATION.items.tsv)
+Revision 21 reuses U06 forms, the four exact card identities for inside, until six, text the group and library, and the shared numbers for clock times. It teaches be free, instead of, meeting point, still on, make it and works for me in different communicative functions. Compare opening hours, individual availability and the duration of the activity. Teach the complete phrases for recognizing a changed notice before assessing them. [Lisbon item ledger](../PHASE_5D_LISBON_VALIDATION.items.tsv)

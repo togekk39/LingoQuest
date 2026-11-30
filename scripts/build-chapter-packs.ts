@@ -31,7 +31,7 @@ import { loadAuthoredChapterAudio, loadChapterAudio, loadChapterImages } from '.
 
 const root = new URL('../apps/mobile/public/chapter-packs/', import.meta.url);
 const catalogPath = new URL(CHAPTER_CATALOG_FILE, root);
-const previousCatalogPath = new URL('catalog-v14.json', root);
+const previousCatalogPath = new URL('catalog-v15.json', root);
 const course = bundled.payload as CoursePayload;
 const source: Record<string, ChapterLessonSource> = {
   ...westernChapterLessons,
@@ -148,6 +148,7 @@ async function main() {
     await verifyCatalog(catalog);
     await verifyCatalog(previousCatalog, false);
     for (const name of [
+      'catalog-v14.json',
       'catalog-v13.json',
       'catalog-v12.json',
       'catalog-v11.json',

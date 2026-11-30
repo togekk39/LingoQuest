@@ -392,6 +392,7 @@ export const chapterAdventures = new Map<
     phrases: string[];
     properNames?: string[];
     reuseAudioFrom?: string[];
+    identityDeclarations?: RpgAdventureAudit['definitions'];
   }
 >([
   [
@@ -456,6 +457,7 @@ export const chapterAdventures = new Map<
     lisbonStory.chapter.id,
     {
       story: lisbonStory,
+      identityDeclarations: lisbonDefinitions,
       properNames: ['Belém', 'Lisbon', 'Bia', 'Noah', 'Mia', 'Eva', 'Leo'],
       reuseAudioFrom: ['home', 'mexico', 'colombia', 'peru', 'brazil'],
       phrases: adventurePhrases(lisbonStory),

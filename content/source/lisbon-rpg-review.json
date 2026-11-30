@@ -1,72 +1,95 @@
 {
   "teaching": {
     "lisbon-teach-recap": "f5e9b446ae1430ee64ea7fa98d978e2645bd798ea666f04022ff01fd0bf349d8",
-    "lisbon-teach-intentions": "4bead254433faec3824fcba062b68b6f5cb9fd973e473c10d8236f9a381efde8",
-    "lisbon-teach-questions": "c9dbd77ddbe1b5d33c0b5deda5d2448fe900ed2afd1e61f60e0866ed12373aa5",
-    "lisbon-teach-hours": "c8acdd033e284d05ebb2953dfdcf4287a2d1f8f1c010d800e73fa1fae327b179",
-    "lisbon-teach-offers": "b5d78a80a2835f929267dd36523197698a7432ab4d66d8fc8cc526fd137acc27",
-    "lisbon-teach-backups": "7730dfb2d30694d4e0f3992d2c8163fcd4f36a921b85e87b8841c4de48f9b973",
-    "lisbon-teach-compare": "1a8f4693c5a6df2890b7fbd58bc00acd1fee10ea463ba9c90bd689015b240cdb",
-    "lisbon-teach-club": "9a91cf5b12d2166d857652fcedc80413ab5ba119e79a57a3d6323f5a0bb62e8f"
+    "lisbon-teach-intentions": "f8547fcd5d20416cf764420440fa393c750a67cdbe50ba056ea330c94325060e",
+    "lisbon-teach-negative": "ebcb6400c91d1eb3162c3ab5006e1e2c62649c2ec8cb9e9364053f6369ab6467",
+    "lisbon-teach-questions": "896d6d5bb61b33bbbb174df5d3aae51a098387140d5991bbcc9d50384cb9f558",
+    "lisbon-teach-prediction": "da53fa50f69865d5f6c97bd5e72bf3010da4e98e6fc63719e189716140d0fb54",
+    "lisbon-teach-hours": "19c7d0ae3fbeb96e3d2a0c7f58999bf6ea7f2e81cabf8abe4cff18260489fcc0",
+    "lisbon-teach-invite": "5fbaa905ebe461494d0c255b7d7dce3855517365f9eaecd3c39dc2ee1caa178b",
+    "lisbon-teach-agreement": "9830d074ae6ad138c317feb044e3af12c9fa5915b25441c23dfe104304ba4044",
+    "lisbon-teach-notice": "06c025b61d1ef175d1add24228474391eb451193afc4998ef6342f199572dbf6",
+    "lisbon-teach-offers": "279b2c8e166ea1c89b739ae920cbf0326de4675c6abb27eb06783e6151b2aa54",
+    "lisbon-teach-wont": "a45d2f510d42d148f3ae33b4be9d0ebe2b6e8a68484c2c161f757ecd43366afc",
+    "lisbon-teach-backups": "f0570496915125f71895d49b420f4bd4260222056e1bff139cb241f328e759c4",
+    "lisbon-teach-reasons": "34859b40f5b7bbd74bca4d048501bf8a45c60de4d3298e81bc983d1f8671d5e9",
+    "lisbon-teach-compare": "392da05c0d2652cd9c1baf6c4a55e5e006fa91c41ee88fae2be69becd52c442c",
+    "lisbon-teach-messages": "89d3ca4818f09cb410b45c6e6f7c8ad383880029555eb1999ff3197eff22a94e",
+    "lisbon-teach-club": "5b94889b3229856c1adf096a259c67041e17cd1f61b032036a9719c7dc8635e2"
   },
   "assessments": {
     "lisbon-check-do": "25a2440473d77c70309959ef3654c4852c29c48e169d1f741b2fc8151fde84a0",
     "lisbon-check-be": "4badad770eb1e9f1de950fbe4228562c5e7c025ead2fe070c49cbcbb747a62db",
+    "lisbon-intention": "98389ad8b0c34f9c92b731b9eebbf9d38e37553ad9c34e4d5272e77512ea5931",
+    "lisbon-negative": "fd8a37587159c042f9410a92d9d2dde9768c0c896952ceaeae6bd327c7a67c5f",
     "lisbon-hear-original": "b9348618b153231d4dcda7932f9feefcf1791bf222db70fed9811312679792d7",
-    "lisbon-intention": "70958558aeb8b1158a2f0ee61ed274fe633b3a664b08e37d69dc9efc743fbb82",
-    "lisbon-negative": "cbf5c3d50290e92e968f2e6e861ce92d1e857e04173a7e6fffc55b33ca5765d3",
-    "lisbon-yes-no": "328875111872960e5fdd06cb3b0484ee20db7f6909fd3ee2b61d2a483935b8e7",
-    "lisbon-ask-plan": "1750605fa5d9154e289ed750cfa17f476f8ed8ea174cf1701f4d53662339ca3e",
+    "lisbon-yes-no": "65de9c599f23986f7449ad74e9f6e4c8dc31b1243fdea0fedfc5a997aaaa13aa",
+    "lisbon-predict-rain": "31d57e98099bf5e95d012a32adf05e6ba49efcab74cee99160115cde035938a7",
+    "lisbon-ask-plan": "31fd186d0648ddf9780928ec799b27011d1ab176bf0ad68c8fb3a4d0648d3a11",
     "lisbon-ask-availability": "c03291b3fa37837959bcbb1dd5f2939bcabb1bf9f05a8bbfd5e5d57f74855913",
-    "lisbon-read-schedules": "a232e408120de4f46c7c0291688c60290722b6c5cd3320c04dd1a04c103b6288",
+    "lisbon-read-schedules": "5aebd51a09db8d684f85169618e5fc25035933bf8f1cd5ed5b132ba06c6adbcd",
     "lisbon-invite": "3964f09c1aba6ddf3752ed5802d4685426c854e36f3d9e596ea47ea595f4c02c",
     "lisbon-original-proposal": "bcb194c55c234165bd3cfc89eaff5134419be1e4a1ead54935538dfc32976559",
-    "lisbon-original-agreement": "7abf969cfc145440005fc3633b835098853e07926fc35121c86054e1058869fa",
+    "lisbon-original-agreement": "33625fda195883dbbf512f54cee2ea733dbfdd24a02b8cff432cc6197d971dcb",
     "lisbon-original-confirm": "9adab12c9c5bb767cfa29586a37a2b05788b69f9e9a98d2db70cf4b314e141ff",
-    "lisbon-hear-offers": "9b5f912b91d72bbc16386d15a395b0d4486d0e97b91b0aeea4462327ed0c5dd8",
-    "lisbon-hear-wont": "5cf337fe22264ec7b481a17726aab25721de35f8bcccb866f27b79c173ea3620",
-    "lisbon-hear-cancelled": "e5a5ea2d2350b8a18f23b0a452d7dec6c1ef57a377af6f40cd42cfd52a8123d5",
-    "lisbon-read-change": "e0fbf0fa53a4eb3dd634171ca18455c301fbaa952f49d50ecad3be0081e2442d",
-    "lisbon-read-offer": "d48102e71b59529a75043e69432fc9cbcc0481cfdbe526e55bed686f705103ca",
-    "lisbon-offer-text": "a9060693d683e01d027cc8c8986328bda6aaf5df74cda61d64a2e997cd8e3067",
-    "lisbon-hear-compare": "48c6739d1b8ded35517e78a22e201257380e072d9e25cf32385d366067aeddf3",
-    "lisbon-compare-options": "9963f230cc032fd5047bda048da79e3a170327f2abfdf7984fdc318d9b118ffe",
-    "lisbon-read-final-location": "c685dda54c58e44e848920fe9e247e67bb51046275b0dab445bc59ad7f059344",
-    "lisbon-backup-agreement": "6aa044865cec8329ac0dd6591b98463d2f2e6623d8fd571cc46a70072cad3fa8",
+    "lisbon-hear-offers": "044765532cb58264616bf873d628f10ea2bcdbfe4c11c7dd34f807e3b6ed486e",
+    "lisbon-hear-wont": "dbd233b4ec66931c11e214ba92e414b370dbc1afdb15c4aea9af105a4f95ddc2",
+    "lisbon-hear-cancelled": "e4c067fb2dc4f0b1a0853dae3a5dfdc60ccfb0a2e92ac9ce72c5f840b4c2fbc4",
+    "lisbon-read-change": "25d13a33339cddd5e8f93b9f866ed5b5d0b2a045a5ad374b1cad168939592625",
+    "lisbon-read-offer": "95d1bb74ff4a1300508132d9284a44a0fabda75bb468253300b880549c3beb34",
+    "lisbon-offer-text": "5806af600afbd9d63f7ec758933db617b132ff96d748102ed9e684d3c94c4b98",
+    "lisbon-hear-compare": "88a68a7fd2def33079fa8326216ab18ead4f544d7c1b1cdcb7762eb291d967ee",
+    "lisbon-compare-options": "4435bb81d2e1a0e6a510f912557d29c075612d3c11066f209229691cff2f37cc",
+    "lisbon-read-final-location": "a885c4a921855b0b4ffc1899a11ece4549412b51b39dd7be0840769e50962fd3",
+    "lisbon-backup-agreement": "5ba9ad5f80dba8668e4d3c71e0f4d4cecd4f42ffd14317d982ce893a988cea42",
     "lisbon-backup-confirm": "d3f9a35ead63f3bee592bb64e382d2fb8f1328c770b20279af9b0e7ffd8a6cd2",
-    "lisbon-backup-notify": "c83e07ef8ae9593e2f6c429bf46f39294eaeb0df839e40098e9046186d918e35",
-    "lisbon-hear-final": "3e6aa39fec1b7d3edd58a6c0e53ddfc92b9e60c9664c7c7f72fa58343e9bbafe",
-    "lisbon-club-ask": "b9fb9bb8d941eec9e6f232daa24a6d8340fe68e6f9822ccce5b40742b3b82acb",
+    "lisbon-backup-notify": "ca0af9b00af397680afd69b9dbeb548572927af5ba10eb93ee5cc45bba93792e",
+    "lisbon-hear-final": "d69932e4f9305ff4d964a4191b4737189da3a6517e73e2bf6db8e660239f1bea",
+    "lisbon-club-ask": "9e344444aea39e24ae87b756a17f45013d96651b7d0794fb2fe139d76426f066",
     "lisbon-club-availability": "e86909dfc525819fcf42bc62a2b1874265a851e81754402826025057a4e6450a",
-    "lisbon-club-read": "b31dc42ad0f6c739fc673ba1ead3eb08c9d03d55c6372d3f83bb0865e6a3fb3b",
+    "lisbon-club-read": "708c404f947470c46a557a30a3855e75de1fba43762ee0cb522a9bf14b1e1d76",
     "lisbon-club-options": "1b887309cfbc8add735f435b3f88953a12c789a430182bb75f2a501f39ec1b57",
-    "lisbon-club-agreement": "0baaad3b0448219520bb4e371d6f4196502c2a82be2e0938faeae0e324f7bd13",
+    "lisbon-club-agreement": "e334c3975a3ae505433d1be8269044a44f11ec5ff6cc4fcfde551b86a73d2c83",
     "lisbon-club-confirm": "8396022ddca1e1fd5a2963551b91a286e13e543a40fde3f1bbc476db001655c2",
-    "lisbon-club-offer": "1f8c30fd58030de2f396120fabd9b5e490144c6b41cfa6f63b178d5ef52adbdc",
+    "lisbon-club-offer": "48feb968e6d15a26dc55c55f710c7783ec5407040a7b38b32740060f2afa51ed",
     "lisbon-club-notify": "22fc775d4022c59bf8b67094992afdbf7078c7659ae7724896d1b1cd850f242a",
-    "lisbon-club-writing": "127248ba78acd06a32f4fec418016fbb6d15c6a4b9b3ef121e836f6ce62df970",
+    "lisbon-club-writing": "fee8457c55d18d99dd4510e682c808eebc55e0c85953718867e2b8bc4679bd6c",
     "lisbon-repair-be": "c3c87542e5d9a5887e976fc83a2884c9d38318a960d4d5beb8c8c6dff528b6f1",
-    "lisbon-review-be": "44092ba2e9ae4e338af46ff502f4d3719306f40f42d0231ffe8d2a57cfad2509",
-    "lisbon-repair-agree": "af1d1a898cef482543bdb2cb374e446907547f9f9aa7fe2e2e02ace1913823fe",
-    "lisbon-review-agree": "7628bcc8fa993b40c5760823024af47ee22031c9d0aaed8ad9017bc124793ab8",
+    "lisbon-review-be": "73ceaeba8838f53aa50fd81a5ad461ef533efd9bfc194cd7da9491a1d246942e",
+    "lisbon-repair-agree": "fbd49682d8d3145c7818bb64fd75668b40e535d091dd64de90ddae14112d7946",
+    "lisbon-review-agree": "20b48294ef10c1486f6cb09d556f6676013fbd1547c4919b775fdd55ec08548a",
+    "lisbon-repair-positive-agreement": "187048b77685b6af7e7871273b40882fc83f9f1322dedb6e4824b4dc2d4bccab",
+    "lisbon-review-positive-agreement": "1dfec668346544667dede242a489d0d6ccb6ce165ae43a1252fd4377078f87fd",
+    "lisbon-repair-wh-be": "ce30b7d9cfa41a9345f048148c05d15d303724bc31bace9d809a3a457f1ed2e8",
+    "lisbon-review-wh-be": "c37632cef33a9dafce70eab2344becfe0ee9fe360eb183f7fbef13f187b90ca2",
+    "lisbon-repair-wh-agreement": "71d5e4a7310d70c247491842027a0044a014e54fad9fa61fe20d723237f7d375",
+    "lisbon-review-wh-agreement": "6c53a9d900fcd54a5722f8447bf6686b9d85caccb69451b705dc162712135c23",
+    "lisbon-repair-wh-base": "4ac25d2664d6136d0a5b6077e2a1b07bf7f600a99dfa0ee5a9cddbed0881b2f6",
+    "lisbon-review-wh-base": "390dbd24dd832c0ce6cb083d929679f9c3adc1335036633a8ef20a38d209f273",
+    "lisbon-repair-yes-no-order": "42ecf949802e3b9b57c62e5a6eaef8a13f4441c0b538b05df50ec3b6aa1217a4",
+    "lisbon-review-yes-no-order": "1e4d29baac00ba9b126fd8c7cba96f9f2d2dcd5be208a95175f1220fdb9eff4b",
+    "lisbon-repair-yes-no-agreement": "e3aa39106e5c6b53d72009e85fc73271a54683f5fefc0605a13f753eb366eb9f",
+    "lisbon-review-yes-no-agreement": "35a349e0983b893e2c44f12874b6ddddb94f4d339588e46fd4e854197499e9dd",
+    "lisbon-repair-yes-no-base": "e9add453369bb3525d9e47e1bd24eceea5d4ef2911476a4aeff6e3e38f1ea704",
+    "lisbon-review-yes-no-base": "619efa57f5b16f15114196f1120506a2acbdc18bb98c26ddc4fd07ddd3dffa84",
     "lisbon-repair-base": "01219575fc94b4c79893c5eb41aa10ef598c4cdeda83a4dcb9df404f6e4a410a",
-    "lisbon-review-base": "0536a542c81e85e576babb839b70c53134b1d68b9139395e3ce52497ea1bafb3",
+    "lisbon-review-base": "172d57ffbf51f45b0606ba9bcccb44320e8bd57cf5c75c6e489e8de98cf8d25d",
     "lisbon-repair-order": "3adbee226980bade9354fa25c226643b4442015c7e04e244106cb009d4d9d69b",
     "lisbon-review-order": "b41a68ce365703013e509c4203c86119eb6f6e84d010213b30dbd9f27afe805a",
     "lisbon-repair-negative": "7511eebb43bd877ccbc61798977d3de912f2d906b91d3717e698bc0f6e38b56a",
     "lisbon-review-negative": "32b799151e75d6888d921c14561af2bcfa363de16f789fa7845cbd6164993499",
-    "lisbon-repair-will-base": "319d3f302487366f77a661b86afa8096bf3dbd7a9e156051a0c079d38c96db4b",
+    "lisbon-repair-will-base": "831f7eb3bce03efbfe5575cd920cfc5c7d52f293f3035e801d02039b1ca5034d",
     "lisbon-review-will-base": "2b06679bb58a9adfc76a587d2fafacd20557a8d28bb4607d426d3fcbb1ca818c",
-    "lisbon-repair-lets": "d53165aca409dc97c97a967397d8390a20c8ca05b6638d0b24d0cc336db9e0a2",
-    "lisbon-review-lets": "3e1e209029dab86d4a5d380089be1231ac5fdb57f7e61d49eac2131bfa5795af",
+    "lisbon-repair-lets": "39ee7c9b330a4be41a594d6e1e254de6101221ab43f7cd16fc39193bed5570fe",
+    "lisbon-review-lets": "3b4cbd89eb6155848107ff23fdb81ff8c145f45cefa4775e81aea231b7895963",
     "lisbon-repair-how": "2661969d8b00842040db5419d4e99cb5986238ffe9b3773503ae508308e64aed",
     "lisbon-review-how": "8968a42629b8ff467efc6beb1dd89add6a419f55ffe2eadfe51465c37331442a",
-    "lisbon-repair-reason": "0edb559b9008ec4a1789e531eeb59f77fe6c259ab515cbd28545d2bc89983d50",
+    "lisbon-repair-reason": "6a6b9c7b3d9d67b62ce0a3315a3301352741ce76aa348a08a1b47c4b033c767a",
     "lisbon-review-reason": "d0c13ebe68289defb5bf96bc6ac3179f9dce84e7cabc423808feec773b30cba6",
     "lisbon-repair-time": "15d74c40be03bd681b0c699c34a5ddc27836e4e8f986aa38f4101bef4e5e324b",
     "lisbon-review-time": "8c82679878b526ea5abdd278c0d65caf29f22ff6e39eb5e417beddef7a46a677",
-    "lisbon-repair-available": "a39e84898953bbd435f28692beefbb3df9d1cc27255c6d9af3e6910d6e27eb91",
-    "lisbon-review-available": "bb3e1affb2277af37f64ec99be305166d350d366f8fb1b1a0399fa79e1243db6",
+    "lisbon-repair-available": "fa5b0ef3dd9888a127de55e5761066ea72ffc925ca5a5a2fec2c18d5742924d4",
+    "lisbon-review-available": "7652bf7a3fc74d901cfbb01e8d63b3e265ce9e3e1cba9a0ad514dbfd0233a7d7",
     "lisbon-repair-changed": "a652498e70ef90a46f75102976e8f73fcab87f11b1788fd5928a95043a9f3746",
     "lisbon-review-changed": "ea58bccd2953ddcfec1895b8726ab2afefcb860115029cfdff729bf2742f0527",
     "lisbon-repair-history": "6d225f1cad8ce7be8a5583ff2f4511f901f1678d283dfb3e832440604fd58542",
@@ -74,34 +97,38 @@
     "lisbon-repair-agreement": "71162172869010cb3055baebb81811c8a7277a34ba3186b7c6e463834fe4734a",
     "lisbon-review-agreement": "ba3404c45f6c395749b2d51e5913765503a0e8a534c6bb040e436341bc24b6f4",
     "lisbon-repair-choice": "9238e616911fd697082768fc1991be707c8fe42895f2e96ed2c55e981f96a7dc",
-    "lisbon-review-choice": "b9a5a925f364b7b0332451f89b5d1ebd65ba03d83da64f250da4fbd08dabc872",
+    "lisbon-review-choice": "99fbf766bc09e81be2287224afa7294ac489a378558cc9ad8ed1f82bc3bc0b51",
     "lisbon-repair-message-time": "030f17acb5a6cca9bc4ea356b7baf1fd10e4e0bc85747e40229d3e44eed48e6e",
     "lisbon-review-message-time": "99e252baded835b817197d6d278b8889f490b82017d179bb84cdeb2f4ebb6671",
-    "lisbon-repair-message-availability": "0030cdb120dbe4ef0191379edc543a460ae984b0496acbe4c53593f233856f32",
-    "lisbon-review-message-availability": "497f029eb656630b9e9e498ae396534b5ffd91fccdc74a19f5dfe51a65d4d247",
+    "lisbon-repair-message-availability": "3f497d2fe6e9d148e7353dbf70f9579eb90963669efe072f612284e7fdfa1f62",
+    "lisbon-review-message-availability": "a1067b1f73e32cdd09513262286a6274d376e7850056d179fdad2ae72a85c0cf",
     "lisbon-repair-message-current-plan": "c4a37703e2ec6956902e7229bdb117b44312bd95d63723ff4571e69653fed9af",
     "lisbon-review-message-current-plan": "3be4b7ebffb9363bd4e22d43f1e6a78b0aadb36b417a5241fffb1497d4137cc1",
     "lisbon-repair-message-valid-plan": "21888be2a9a1bc7654cf1adcec33b5e21ab7b0b4b38c4d8c3c2f4a0129c55be8",
     "lisbon-review-message-valid-plan": "3d12f17298ce70deb50a8425a01c56caf2f70ee1670f3c46c7e9aeab383021d4",
     "lisbon-repair-message-help-function": "9183e80a723f72f84ba51cb9f0b0647fa39f29d7d1100db4b66dffc5d203b0c7",
-    "lisbon-review-message-help-function": "3d7fd2ea61d13bb658e4770d783d2816244fe3051c2454adff44276091251ab6",
+    "lisbon-review-message-help-function": "70c4962c583e84ce741a67833b6eaa0131add6dfdee376f18f2e589d19286f65",
     "lisbon-repair-message-what-changed": "eddb753f473ae489bee8044a01f2e44fb78fa6b17be6b2c60dacd017a6210782",
     "lisbon-review-message-what-changed": "8ccb051f3dcbd6762b1272069f33fd20e0f014f75917e5e5ce596869fe092ed4",
-    "lisbon-repair-wont": "703e6bde046b610412831a5135149c80cdaf946e0da0c791403ba92a837f2d0d",
-    "lisbon-review-wont": "6959c79c3793b111091af45f9596732492993459eca558ff36508964be105e02",
-    "lisbon-review-offer": "7c8b0b36db4b2237cc44bf7701f085c13280139e63eebe993c51d6e587d49198",
+    "lisbon-repair-wont": "7d1d231396ed896a493f0b3fba930ee1806d484523c2b420d0187d510bf92682",
+    "lisbon-review-wont": "ff2458e4ee51c191ade1e20911373a450b923e0a65af9d018cd4d1b3a6ca1f6a",
+    "lisbon-review-offer": "e5890dfb5d88154eb396636f33ec5d4f4754cb4b8ad6965ea2bf23c4817276ff",
     "lisbon-review-question": "91d588ffb3fe5ca46a574dd13201cf16e754dcb3a742b472917e2305f64b01cd",
-    "lisbon-review-going-negative": "334f9523e669abdc629014a650fff2578eefb285f140b120f3b421fbd9ddda0c",
+    "lisbon-review-going-negative": "9c498b576ec22abbceed33ddee401eb8b287a8e65d014fc2b576e54890629f53",
     "lisbon-review-will-negative": "2e29650d957d83b5cb6842c509482a1fa5ddeee00a8e29495d9a0b43ce3a4f9d",
-    "lisbon-review-who-helps": "7bd52d03fb04d1365452ad769d327fde20ec0f8d9fc5157a1d15bf9968a29151",
+    "lisbon-review-prediction": "4d6d0a179e318667a341fb58db9481d7fe06aa267e04842a4273661748650076",
+    "lisbon-review-invite": "2543cafee461d8523298b03e5d46bb3f75f5602db2e27401b6a4e6b3cce9e5f8",
+    "lisbon-review-decline": "5484343fdd8f25d5b4fa1b3eedb2952393986eaad435b9092d5cfc0d0aece754",
+    "lisbon-review-instead": "0b5ef1bdddef4b17e2870326137e31b442c481d6c85b41bc62b56cf20d8ff296",
+    "lisbon-review-who-helps": "c9203e0a8cbfc8fda1fd7ae362086c64b60c9be062d1a17355e0fa0492c81fc4",
     "lisbon-review-new-message": "f7e5cef63bb00b541e9ad2abdcf5113cafd68cd1f904cad698e0d8f816ce2c0f"
   },
   "scenarios": {
-    "lisbon-belem-arrival": "01c575e14d2101b52d84caf43ea82cb56bc0fcb95c04dacaaa6fc58de669efff",
-    "lisbon-belem": "2991df9f3025b2ea9a279c0c390c69a52245527ba5bec054d172b5d7b2a518c2",
-    "lisbon-belem-change": "b0d0a8d10a3b4b8bb1af9b7a5c96acd41357cec46266897314dccaa177184a4e",
-    "lisbon-belem-backups": "48eb03da08a99c46eb1347b8cee644113cf559770f0c4e8de3107ef66ba60510",
-    "lisbon-book-club": "ebd455847e0b6080afaf85b9816ad2b3609a1f0fbfa1af381e397ac5afdc8f06"
+    "lisbon-belem-arrival": "811c3fde07057d246bf2d8076ca4756bb6e023123296f93c7eabdba2ea56f2d0",
+    "lisbon-belem": "ee0cd864bcb9b8aa08e3b25df669895fa31a4e619b294fa7a29066a6e253a831",
+    "lisbon-belem-change": "bf626fdba019af65b946ca2db2a1207a0849f84f8ea3d83007a814b6979c0e31",
+    "lisbon-belem-backups": "d03bf998fe185fd9d578762a8ff4d4e7465c5581b8710585bd65d26d4e20d8b8",
+    "lisbon-book-club": "72e3a55a55dd4d516f7f1e86b123d5844e20085ede2c950f0880b735dc7690f8"
   },
   "challenges": {
     "lisbon-challenge-going": {
@@ -278,7 +305,7 @@
           "form": "going"
         }
       ],
-      "digest": "050bbd2989a4ab048d6f2ac5b9dd8444af8dd098ee65a809de789b22642c1cab"
+      "digest": "d55a852712f69c6ba35bae56d6f48ca8331f570b8439cf3580727bd59827cffe"
     },
     "lisbon-challenge-cloze-will": {
       "requires": [
@@ -302,7 +329,7 @@
           "form": "will"
         },
         {
-          "id": "published.chile.card-1.word-2",
+          "id": "lex.scheduling.forecast",
           "form": "forecast"
         },
         {
@@ -310,7 +337,7 @@
           "form": "check"
         }
       ],
-      "digest": "90d583bcd2b6fdc345acca5438bf4d7ecffb29ad2d16a44faa52ab18faaa7f30"
+      "digest": "3576b81d0d7c5e1d81201d4243f4600a1a2fa286763d0b01d44d9fd2b71239ad"
     },
     "lisbon-challenge-cloze-reschedule": {
       "requires": [
@@ -354,7 +381,7 @@
           "form": "let's"
         }
       ],
-      "digest": "4ea3a1e6ac9ed62f70286afa556aaec69ffc9babff6f48133852ec49af42d769"
+      "digest": "29ed0342bc1014206e1d88f88d2ff5c54c4a20054f46a3fd1485ca2e26c26aa7"
     },
     "lisbon-challenge-read-schedule": {
       "requires": [
@@ -374,7 +401,7 @@
           "form": "after"
         },
         {
-          "id": "lex.u01_l04_v04",
+          "id": "lex.scheduling.from",
           "form": "from"
         },
         {
@@ -430,7 +457,7 @@
           "form": "I'll"
         },
         {
-          "id": "published.chile.card-1.word-2",
+          "id": "lex.scheduling.forecast",
           "form": "forecast"
         },
         {

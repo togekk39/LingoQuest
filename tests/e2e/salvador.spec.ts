@@ -48,6 +48,7 @@ async function play(
   page: Page,
   mission: TravelMission,
   override: (id: string) => Promise<boolean>,
+  readCheckpoint = checkpoint,
 ) {
   for (const step of mission.steps) {
     const wrapper = page.locator(`[id="travel-step-id-${step.id}"]`);
@@ -69,7 +70,7 @@ async function play(
       if (await override(step.id)) continue;
       if (step.audio) {
         await click(page, 'Escuchar el mensaje');
-        await expect.poll(async () => (await checkpoint(page))?.audioPlayed).toBe(true);
+        await expect.poll(async () => (await readCheckpoint(page))?.audioPlayed).toBe(true);
       }
       if (step.exercise.options?.length) {
         const option = step.exercise.options.find(
@@ -99,7 +100,7 @@ test('Salvador coordinates two offline teams and restores a selected teammate, s
   context,
   request,
 }) => {
-  test.setTimeout(300_000);
+  test.setTimeout(360_000);
   await page.setViewportSize({ width: 414, height: 850 });
   const catalog: ChapterCatalog = await (
     await request.get(`/chapter-packs/${CHAPTER_CATALOG_FILE}`)
@@ -261,6 +262,49 @@ test('Salvador coordinates two offline teams and restores a selected teammate, s
   await context.setOffline(false);
   await click(page, 'Continuar a Lisboa');
   await expect(page.getByRole('heading', exact('Un nuevo plan en Lisboa'))).toBeVisible();
+  const installedLisbon: ChapterPack = await (
+    await request.get(`/chapter-packs/${catalog.chapters.chile.revision}/chile.json`)
+  ).json();
+  const arrival = (installedLisbon.story!.chapter.missions as unknown as TravelMission[])[0];
+  const lisbonCheckpoint = async () =>
+    ((await state(page)) as OfflineState).chapterProgress?.chile?.travel.active;
+  await readyOfflineShell(page, context);
+  await page.setViewportSize({ width: 360, height: 780 });
+  await click(page, 'Explorar aventura de este capítulo');
+  await page.getByTestId('story-hotspot-lisbon-arrival-open').click();
+  await choice(page, 'lisbon-arrival-start');
+  await play(
+    page,
+    arrival,
+    async (id) => {
+      if (id !== 'lisbon-ask-plan') return false;
+      const draft = 'Where are we';
+      await input(page, id).fill(draft);
+      await expect.poll(async () => (await lisbonCheckpoint())?.answer.text).toBe(draft);
+      await page.reload();
+      await page.getByRole('tab', exact('Mapa')).click();
+      await click(page, '6. Lisboa');
+      await click(page, 'Abrir capítulo');
+      await click(page, 'Explorar aventura de este capítulo');
+      await expect(input(page, id)).toHaveValue(draft);
+      await answer(page, id, 'Where are we going to meet?');
+      await expect(page.getByTestId('travel-story-reply')).toContainText(/river/i);
+      await continueStory(page);
+      return true;
+    },
+    lisbonCheckpoint,
+  );
+  await choice(page, 'lisbon-arrival-continue');
+  const after = (await state(page)) as OfflineState;
+  expect(after.chapterProgress?.chile?.travel.completed['lisbon-arrival']).toBeTruthy();
+  expect(
+    after.unifiedLearning.evidence.filter(({ materialVersion }) =>
+      materialVersion.startsWith('brazil:'),
+    ),
+  ).toEqual(evidence.filter(({ materialVersion }) => materialVersion.startsWith('brazil:')));
+  expect(after.chapterProgress?.brazil?.travel.stamps.brazil).toEqual(
+    saved.chapterProgress?.brazil?.travel.stamps.brazil,
+  );
 });
 
 test('Brazil card evidence survives updating from catalog v10', async ({

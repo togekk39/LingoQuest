@@ -33,7 +33,12 @@ import {
   teachingReferenceKey,
   textbookFormalReferences,
 } from '../packages/offline-engine/src/learning-prerequisites';
-import { exerciseEvidenceTargets } from '../packages/offline-engine/src/learning-registry';
+import { inspectLearningIdentityClaims } from './learning-identities';
+import {
+  exerciseEvidenceTargets,
+  buildLearningRegistry,
+  canonicalLearningId,
+} from '../packages/offline-engine/src/learning-registry';
 import type { StoryDefinition } from '../packages/offline-engine/src/story';
 import {
   checkPrerequisites,
@@ -404,6 +409,38 @@ function verifyAdventure(
   );
   const content = { lessons };
   const definitions = formalDefinitions(content, [], story.audit.definitions);
+  // Immutable A1 packets have already passed their release-specific audits. Apply the
+  // declaration check to new packets before combining definitions into a first-wins map.
+  if (pack.revision >= 21) {
+    const prior = new Map(
+      [...formalDefinitions(content)].filter(([id]) => canonicalLearningId(id) === id),
+    );
+    for (const [id, entry] of chapterAdventures) {
+      if (
+        route.findIndex((stop) => stop.id === id) >=
+        route.findIndex((stop) => stop.id === pack.chapterId)
+      )
+        continue;
+      for (const definition of entry.story.audit.definitions)
+        if (canonicalLearningId(definition.id) === definition.id && !prior.has(definition.id))
+          prior.set(definition.id, definition);
+    }
+    for (const [id, definition] of buildLearningRegistry())
+      if (canonicalLearningId(id) === id && !prior.has(id) && definition.kind !== 'speech') {
+        const { kind } = definition;
+        prior.set(id, { ...definition, kind, forms: [...definition.forms], examples: [] });
+      }
+
+    const declarations = authored.identityDeclarations ?? story.audit.definitions;
+    const claims = story.chapter.missions.flatMap(({ vocabulary }) =>
+      vocabulary.flatMap(({ teaches }) => teaches ?? []),
+    );
+    const issues = inspectLearningIdentityClaims([...prior.values(), ...declarations], claims);
+    for (const definition of declarations)
+      if (definition.id.startsWith('published.') && !prior.has(definition.id))
+        issues.push(`${definition.id}: unregistered published identity`);
+    assert.deepEqual(issues, [], issues.join('\n'));
+  }
   const properNames = [
     ...story.adventure.npcs.map(({ name }) => name),
     ...(authored.properNames ?? []),

@@ -334,7 +334,8 @@ export function TravelFlow({
       ? travelStoryReply(step, current)
       : undefined;
   const replyPhrase = storyReply?.line.en;
-  const dynamicPhrase = (timeline || team) && current.scenarioReply ? replyPhrase : undefined;
+  const dynamicPhrase =
+    (timeline || team || plan) && current.scenarioReply ? replyPhrase : undefined;
   const [availableReply, setAvailableReply] = useState<string>();
   useEffect(() => {
     if (!dynamicPhrase) return;
@@ -556,7 +557,11 @@ export function TravelFlow({
         style={inline && [s.storyAction, !canSubmit && s.inactiveStoryAction]}
         onPress={submitAnswer}
       >
-        {selfCheck ? 'Revisar mi respuesta' : 'Comprobar respuesta'}
+        {selfCheck
+          ? 'Revisar mi respuesta'
+          : planTurn?.intent === 'notify'
+            ? 'Enviar aviso'
+            : 'Comprobar respuesta'}
       </Action>
     )
   ) : word ? (

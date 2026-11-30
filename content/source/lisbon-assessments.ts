@@ -37,6 +37,8 @@ type Options = {
   hint?: string;
   extra?: Ref[];
   turn?: PlanScenarioTurn;
+  scenarioModel?: TravelExerciseStep['scenarioModel'];
+  errorTargets?: TravelExerciseStep['errorTargets'];
 };
 
 export const target = ({ id }: Ref, dimension: Target['dimension']): Target => ({
@@ -57,7 +59,7 @@ export function activity(
   const conceptId = targets[0].targetId;
   const skill = audio
     ? 'listening'
-    : fields.options
+    : fields.type === 'cloze' || fields.options
       ? fields.passage
         ? 'reading'
         : 'grammar'
@@ -76,6 +78,8 @@ export function activity(
     lessonId: lessonIds[topic],
     situation: fields.promptEs,
     targets,
+    ...(options.scenarioModel && { scenarioModel: options.scenarioModel }),
+    ...(options.errorTargets && { errorTargets: options.errorTargets }),
     requires: refs(
       ...rules,
       ...(options.extra ?? []),
@@ -134,7 +138,14 @@ export function write(
     { type: 'short_text', promptEs, acceptedAnswers, feedbackEs },
     [ref, ...secondary],
     [...native(ref), ...secondary.map((entry) => target(entry, 'grammar_production'))],
-    options,
+    {
+      ...options,
+      ...(options.errors && {
+        errorTargets: Object.fromEntries(
+          Object.keys(options.errors).map((error) => [error, native(ref)]),
+        ),
+      }),
+    },
   );
 }
 
@@ -177,7 +188,9 @@ const scenarioForms = {
   'can-proposal': [f.can],
   lets: [f.lets],
   'how-about': [f.how],
-  agreement: [f.response],
+  accept: [f.response],
+  decline: [f.decline],
+  instead: [f.instead],
   will: [f.offer, f.will],
   because: [f.because],
   prediction: [f.prediction],
@@ -221,9 +234,12 @@ export function planTurn(
   const grammatical: Partial<Record<LearningError, Ref>> = {
     ...(intent === 'ask-plan' && {
       word_order: f.wh,
-      be_omission: f.wh,
-      be_agreement: f.wh,
-      going_base: f.wh,
+      going_question_be: f.wh,
+      going_question_agreement: f.wh,
+      going_question_base: f.wh,
+      going_yes_no_agreement: f.yesNo,
+      going_yes_no_order: f.yesNo,
+      going_yes_no_base: f.yesNo,
     }),
     ...(intent === 'offer' && { will_base: f.offer }),
     ...(intent === 'proposal' &&

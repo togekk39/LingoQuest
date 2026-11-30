@@ -7,7 +7,7 @@ import {
 } from '@lingoquest/course-pack';
 import type { LearningError } from '@lingoquest/contracts';
 import type { ScenarioEvaluation } from './scenario';
-import { readPlanLanguage } from './plan-language';
+import { normalizePlanText, planDayPeriods, readPlanLanguage } from './plan-language';
 
 const id = z.string().min(1).max(100);
 const status = z.enum(['draft', 'proposed', 'confirmed', 'cancelled', 'superseded']);
@@ -37,6 +37,7 @@ export const planScenarioStateSchema = z
         text: z.enum(['accepted', 'done']).optional(),
         carry: z.literal('accepted').optional(),
         check: z.literal('accepted').optional(),
+        bring: z.literal('accepted').optional(),
       })
       .strict(),
     notified: z.array(z.string().max(500)).max(8),
@@ -47,6 +48,14 @@ export type PlanScenarioState = z.infer<typeof planScenarioStateSchema>;
 export function formatPlanTime(minutes: number) {
   const hour = Math.floor(minutes / 60);
   return `${hour % 12 || 12}:${String(minutes % 60).padStart(2, '0')} ${hour >= 12 ? 'PM' : 'AM'}`;
+}
+
+export function planChangeModel(definition: PlanScenarioDefinition, state: PlanScenarioState) {
+  const original = definition.venues.find(({ id }) => id === definition.original.venueId);
+  const confirmed = definition.venues.find(({ id }) => id === state.confirmed?.venueId);
+  if (!original || !confirmed || !state.confirmed || !state.change) return;
+  const day = definition.day === 'saturday' ? 'on Saturday' : 'tomorrow';
+  return `Éste es el plan de tu libreta. We were going to meet at the ${original.name.en.toLowerCase()} ${day} at ${formatPlanTime(definition.original.start)}. We’re going to meet at the ${confirmed.name.en.toLowerCase()} ${day} at ${formatPlanTime(state.confirmed.start)} instead because ${definition.event.reason.en.toLowerCase().replace(/\.$/, '')}. ${state.help.text === 'done' ? 'I texted the group.' : 'I’ll text the group.'}`;
 }
 
 export function startPlanScenario(
@@ -173,18 +182,72 @@ export function evaluatePlanTurn(
       undefined,
       false,
     );
+  if ('mismatch' in parsed)
+    return reject('La frase no expresa la acción o un detalle que corresponde a este turno.');
   const person =
     definition.participants.find(({ id }) => id === personId) ?? definition.participants[0];
+  const venue = (id: string | undefined) => definition.venues.find((item) => item.id === id);
+  const requestedVenue = venue(parsed.venueId);
+  if (parsed.isIndoors && requestedVenue && !requestedVenue.indoors)
+    return reject('Ese lugar está al aire libre.', 'plan_availability');
+  const matchingTimes = parsed.time?.clock.candidates ?? [];
+  const arrival = (start: number, hours: readonly number[]) =>
+    start >= hours[0] && start + definition.duration <= hours[1];
+  const nearStoryHours = matchingTimes.filter((start) =>
+    definition.participants.some(
+      ({ free }) =>
+        start >= Math.floor(free[0] / 720) * 720 &&
+        start < (Math.floor((free[1] - 1) / 720) + 1) * 720,
+    ),
+  );
+  const isDecision = ['confirm', 'notify', 'agreement', 'proposal', 'invite'].includes(turn.intent);
+  if (parsed.time && parsed.time.relation !== 'at' && isDecision)
+    return reject('Indica una sola hora exacta para el encuentro.', undefined, false);
+  const matchingFeasible = matchingTimes.filter(
+    (time) =>
+      definition.participants.every(({ free }) => arrival(time, free)) &&
+      (!requestedVenue || arrival(time, requestedVenue.hours)),
+  );
+  const knownStarts = [
+    ...(turn.intent === 'agreement'
+      ? state.proposals.filter(({ status }) => status === 'proposed').map(({ start }) => start)
+      : []),
+    ...(turn.intent === 'confirm' && state.selected !== undefined
+      ? [state.proposals[state.selected]?.start]
+      : []),
+    ...(turn.intent === 'notify' ? [state.confirmed?.start] : []),
+  ];
+  const matchingKnown = matchingTimes.filter((time) => knownStarts.includes(time));
+  const requestedRange =
+    turn.intent === 'availability' && parsed.time?.relation === 'from'
+      ? matchingTimes.flatMap((begin) => {
+          const end = parsed.time?.through?.candidates.find((candidate) => candidate > begin);
+          return end === undefined ? [] : [{ begin, end }];
+        })
+      : [];
+  const coveredRanges = requestedRange.filter(
+    ({ begin, end }) => begin >= person.free[0] && end <= person.free[1],
+  );
+  const rangesOnStoryHours = requestedRange.filter(({ begin }) => nearStoryHours.includes(begin));
+  const range = [requestedRange, coveredRanges, rangesOnStoryHours].find(
+    (ranges) => ranges.length === 1,
+  )?.[0];
+  const start = [matchingTimes, matchingKnown, matchingFeasible, nearStoryHours].find(
+    (times) => times.length === 1,
+  )?.[0];
+  if (parsed.time && (parsed.time.relation === 'from' ? !range : start === undefined))
+    return reject('Indica si es a.m. o p.m. para aclarar la hora.', undefined, false);
   const succeed = (
     next: PlanScenarioState,
     en: string,
     es: string,
     feedbackEs?: string,
     speaker = person.name,
+    evidenceContext?: string,
   ): ScenarioEvaluation<PlanScenarioState> => {
     const targets = [
       ...new Map(
-        [...parsed.forms, ...(parsed.start !== undefined ? ['time'] : [])]
+        [...parsed.forms, ...(start !== undefined ? ['time'] : [])]
           .flatMap((form) => turn.targets[form] ?? [])
           .map((target) => [`${target.targetId}:${target.dimension}`, target]),
       ).values(),
@@ -196,6 +259,7 @@ export function evaluatePlanTurn(
           : 'communication_only',
         targets,
         feedbackEs,
+        ...(evidenceContext && { evidenceContext }),
       },
       state: next,
       reply: { speaker, line: { en, es } },
@@ -206,45 +270,141 @@ export function evaluatePlanTurn(
       'Consulta el aviso. Solo el aviso cambia la disponibilidad del lugar.',
       'plan_event',
     );
-  if (parsed.hasReason && !parsed.reason)
-    return reject(
-      'La oración da un motivo. Compáralo con el aviso de este encuentro.',
-      'plan_reason',
-    );
   const responding = turn.intent === 'agreement' && ['accept', 'decline'].includes(parsed.intent);
+  const sending = turn.intent === 'notify' && parsed.intent === 'describe';
+  const confirming = turn.intent === 'confirm' && parsed.intent === 'describe' && !parsed.greeting;
   if (parsed.negative && !responding)
     return reject(
       'La frase dice que el grupo no va a reunirse. Confirma el plan que sigue vigente.',
       'plan_history',
     );
-  if (parsed.intent !== turn.intent && !responding)
-    return reject(
-      parsed.intent === 'describe' || parsed.intent === 'confirm'
-        ? 'Estás contando un plan. En este turno el equipo espera otra acción.'
-        : 'Revisa qué necesita el grupo en este turno.',
-      turn.intent === 'offer' && parsed.intent === 'describe' ? 'future_intent' : 'plan_agreement',
-    );
+  if (parsed.intent !== turn.intent && !responding && !sending && !confirming)
+    return reject('Revisa qué necesita el grupo en este turno.', 'plan_agreement');
 
-  if (turn.intent === 'ask-plan') {
-    const subject = parsed.questionSubject;
-    if (subject && !['we', 'you', ...definition.participants.map(({ id }) => id)].includes(subject))
+  if (turn.intent === 'ask-plan' && parsed.question) {
+    const { subject, focus, action } = parsed.question;
+    const asked =
+      subject === 'you'
+        ? person
+        : definition.participants.find(
+            ({ id, name }) => subject === id || subject === normalizePlanText(name),
+          );
+    if (!asked && subject !== 'we' && subject !== 'i')
       return reject(
         'Aclara de quién hablas. Usa el nombre de la persona o pregunta por todo el grupo.',
       );
-    return succeed(state, definition.planReply.en, definition.planReply.es);
+    const known = asked?.plans?.find((fact) => normalizePlanText(fact.action) === action);
+    if (known)
+      return succeed(
+        state,
+        known.reply.en,
+        known.reply.es,
+        undefined,
+        asked?.name,
+        `question:${asked?.id}:${action}`,
+      );
+    if (subject !== 'we' || !['meet', 'do', 'arrive'].includes(action))
+      return succeed(
+        state,
+        "I don't know yet. Ask the person about their plan.",
+        'Todavía no lo sé. Pregúntale a la persona por su plan.',
+        undefined,
+        person.name,
+        `question:${subject}:${action}`,
+      );
+    const slot = state.confirmed ?? definition.original;
+    const place = venue(slot.venueId)!;
+    const context = `group-question:${focus ?? 'yes-no'}:${action}`;
+    if (focus === 'where')
+      return succeed(
+        state,
+        state.eventId && !state.confirmed
+          ? "We haven't picked a new place yet."
+          : `The meeting point is ${place.name.en}.`,
+        state.eventId && !state.confirmed
+          ? 'Todavía falta elegir un lugar.'
+          : `El punto de encuentro es ${place.name.es}.`,
+        undefined,
+        person.name,
+        context,
+      );
+    if (focus === 'when' || focus === 'what time')
+      return succeed(
+        state,
+        state.eventId && !state.confirmed
+          ? "We haven't picked a new time yet."
+          : `The meeting is at ${formatPlanTime(slot.start)}.`,
+        state.eventId && !state.confirmed
+          ? 'Todavía falta elegir una hora.'
+          : `El encuentro es a las ${formatPlanTime(slot.start)}.`,
+        undefined,
+        person.name,
+        context,
+      );
+    if (!focus && (parsed.venueId || start !== undefined)) {
+      const matches =
+        (!parsed.venueId || parsed.venueId === slot.venueId) &&
+        (start === undefined || start === slot.start);
+      return succeed(
+        state,
+        matches ? "Yes, that's the plan." : "No, that's a different plan.",
+        matches ? 'Sí, ese es el plan.' : 'No, ese es otro plan.',
+        undefined,
+        person.name,
+        context,
+      );
+    }
+    return succeed(
+      state,
+      definition.planReply.en,
+      definition.planReply.es,
+      undefined,
+      person.name,
+      context,
+    );
   }
   if (turn.intent === 'availability') {
-    if (parsed.venueId || parsed.activity)
+    if (parsed.venueId || parsed.activity || parsed.hasReason)
       return reject('Pregunta cuándo está libre esta persona.');
     const consulted = [...new Set([...state.consulted, person.id])];
-    return succeed({ ...state, consulted }, person.schedule.en, person.schedule.es);
+    const period = parsed.period && planDayPeriods[parsed.period];
+    const [begin, end] = person.free;
+    const overlaps = (lower: number, upper: number) =>
+      Math.min(upper, end) - Math.max(lower, begin) >= definition.duration;
+    const relation = parsed.time?.relation;
+    const free = range
+      ? range.begin >= begin && range.end <= end
+      : start !== undefined
+        ? relation === 'at'
+          ? arrival(start, person.free)
+          : relation === 'until'
+            ? end >= start && start - begin >= definition.duration
+            : relation === 'before'
+              ? overlaps(0, start)
+              : overlaps(start, 1440)
+        : period
+          ? overlaps(period[0], period[1])
+          : undefined;
+    const consultedState = { ...state, consulted };
+    return succeed(
+      consultedState,
+      free === undefined
+        ? person.schedule.en
+        : `${free ? "Yes, I'm free then." : "No, I can't make it then."} ${person.schedule.en}`,
+      free === undefined
+        ? person.schedule.es
+        : `${free ? 'Sí, estoy libre a esa hora.' : 'No, a esa hora no puedo.'} ${person.schedule.es}`,
+      undefined,
+      person.name,
+      `availability:${person.id}:${relation ?? parsed.period ?? 'schedule'}:${range ? `${range.begin}-${range.end}` : (start ?? 'any')}`,
+    );
   }
   if (turn.intent === 'invite') {
-    const start = parsed.start ?? definition.original.start;
+    const time = start ?? definition.original.start;
     const venueId = parsed.venueId ?? definition.original.venueId;
-    if (venueId !== definition.original.venueId || start !== definition.original.start)
+    if (venueId !== definition.original.venueId || time !== definition.original.start)
       return reject('Invita a tu compañero al encuentro del plan original.', 'plan_history');
-    const works = start >= person.free[0] && start + definition.duration <= person.free[1];
+    const works = arrival(time, person.free);
     return succeed(
       {
         ...state,
@@ -255,7 +415,7 @@ export function evaluatePlanTurn(
     );
   }
   if (turn.intent === 'offer') {
-    if (!parsed.offer || parsed.activity || parsed.start !== undefined || parsed.venueId)
+    if (!parsed.offer || parsed.activity || start !== undefined || parsed.venueId)
       return reject('Indica la ayuda que puedes ofrecer ahora.');
     const offer = parsed.offer;
     const answers = {
@@ -265,6 +425,7 @@ export function evaluatePlanTurn(
       ],
       carry: ['Thanks! I can carry the other one.', 'Gracias. Puedo cargar el otro.'],
       check: ['Thanks! We can check it together.', 'Gracias. Podemos revisarlo juntos.'],
+      bring: ['Thanks for offering to bring the books.', 'Gracias por ofrecer traer los libros.'],
     };
     const [en, es] = answers[offer];
     if (offer !== 'text')
@@ -281,14 +442,16 @@ export function evaluatePlanTurn(
     );
   }
   if (turn.intent === 'proposal') {
-    const carrier = state.proposals.filter(({ status }) => status === 'proposed').at(-1);
+    const candidates = state.proposals.filter(({ status }) => status === 'proposed');
+    const carrier = candidates.length === 1 ? candidates[0] : undefined;
     const venueId =
       parsed.venueId ?? (state.eventId ? carrier?.venueId : definition.original.venueId);
-    const start = parsed.start ?? (state.eventId ? carrier?.start : definition.original.start);
-    if (!venueId || start === undefined) return reject('Di la hora y el lugar de esta opción.');
-    if (!state.eventId && !sameSlot(definition.original, { venueId, start }))
+    const time = start ?? (state.eventId ? carrier?.start : definition.original.start);
+    if ((!parsed.venueId && start === undefined) || !venueId || time === undefined)
+      return reject('Di la hora y el lugar de esta opción.');
+    if (!state.eventId && !sameSlot(definition.original, { venueId, start: time }))
       return reject('Usa la hora y el lugar del encuentro original.', 'plan_history');
-    const candidate = { venueId, start };
+    const candidate = { venueId, start: time };
     const check = checkSlot(definition, state, candidate);
     const existed = state.proposals.some((entry) => sameSlot(entry, candidate));
     if (state.proposals.length >= 24 && !existed)
@@ -317,13 +480,14 @@ export function evaluatePlanTurn(
       'Nos sirve. Puedo confirmar el lugar.',
       undefined,
       contact?.name,
+      `proposal:${venueId}:${time}`,
     );
   }
   if (turn.intent === 'agreement') {
     const pending = state.proposals.flatMap((entry, index) =>
       entry.status === 'proposed' &&
       (!state.eventId || !definition.event.blockedVenues.includes(entry.venueId)) &&
-      (parsed.start === undefined || parsed.start === entry.start) &&
+      (start === undefined || start === entry.start) &&
       (!parsed.venueId || parsed.venueId === entry.venueId)
         ? [index]
         : [],
@@ -341,14 +505,16 @@ export function evaluatePlanTurn(
     return succeed(
       {
         ...state,
-        selected: declined ? undefined : selected,
+        selected: declined ? (state.selected === selected ? undefined : state.selected) : selected,
         proposals: state.proposals.map((entry, index) =>
           index === selected
             ? {
                 ...entry,
                 responses: { ...entry.responses, player: declined ? 'declined' : 'accepted' },
               }
-            : entry,
+            : !declined && entry.responses.player === 'accepted'
+              ? { ...entry, responses: { ...entry.responses, player: 'declined' } }
+              : entry,
         ),
       },
       reply[0],
@@ -357,18 +523,12 @@ export function evaluatePlanTurn(
   }
   const selected = state.selected === undefined ? undefined : state.proposals[state.selected];
   const slot = turn.intent === 'notify' ? state.confirmed : selected;
-  if (
-    !slot ||
-    !parsed.explicitDay ||
-    !parsed.activity ||
-    parsed.start === undefined ||
-    !parsed.venueId
-  )
+  if (!slot || !parsed.explicitDay || !parsed.activity || start === undefined || !parsed.venueId)
     return reject(
       'Incluye la fecha, la hora, el lugar y el nombre de la actividad que acordó el grupo.',
       'plan_history',
     );
-  if (!sameSlot(slot, { start: parsed.start, venueId: parsed.venueId }))
+  if (!sameSlot(slot, { start, venueId: parsed.venueId }))
     return reject(
       'Compara tu mensaje con la propuesta aceptada y el plan vigente.',
       'plan_history',
@@ -391,6 +551,13 @@ export function evaluatePlanTurn(
       'El mensaje de la historia llegó a las personas pendientes.',
     );
   }
+  if (
+    selected?.status !== 'proposed' ||
+    selected.responses.player !== 'accepted' ||
+    !definition.participants.every(({ id }) => selected.responses[id] === 'accepted') ||
+    checkSlot(definition, state, slot).problem
+  )
+    return reject('Primero elige una propuesta que acepte todo el grupo.', 'plan_agreement');
   const next: PlanScenarioState = {
     ...state,
     confirmed: { start: slot.start, venueId: slot.venueId },

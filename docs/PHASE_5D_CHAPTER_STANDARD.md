@@ -80,3 +80,7 @@ Author explicit referents for the player, addressee, third-party pronouns and gr
 ## Schedule agreement and continuity
 
 Define separate turns for gathering information, proposing, agreeing, confirming and sending an update. Check that each proposal fits the full interval and every required person and venue constraint. Keep the original plan and show the event that changes it. Save commitments and delivery receipts separately. Provide viable alternatives and a fresh transfer context. Use the common teaching ledger and require independent written or listening responses for those dimensions. Use oral rehearsal where a speaking prerequisite still awaits verification. [Lisbon evidence and test cases](PHASE_5D_LISBON_VALIDATION.md)
+
+Register language identities by stable meaning and form. Check new definitions for kind, form and sense conflicts before resolving them in the canonical registry. Store item-level references independently of display order. When repairing an old ID, use the actual receipt and revision, preserve the prior identity and require fresh evidence where the receipt is ambiguous.
+
+Consume the entire supported utterance before authorizing a state change. Test consent and delivery with contrary text, agreement with a different slot, and a duplicate after resuming a saved turn. Verify that each failed form maps to a repair in a different context. Alternate short explanations with meaningful action. [Lisbon validation](PHASE_5D_LISBON_VALIDATION.md)

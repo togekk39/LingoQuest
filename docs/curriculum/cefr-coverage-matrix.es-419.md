@@ -59,4 +59,4 @@ La auditoría de desarrollo registra los 26 objetivos de Pre-A1 y A1 hasta Salva
 
 ### Planificación A2 en Lisboa
 
-La revisión 20 comprueba tres objetivos con turnos conectados en inglés, cinco actividades de escucha sobre detalles, ofrecimientos, cancelación, comparación y confirmación, lectura de horarios y avisos y escritura estructurada. El club comprueba la aplicación en otro contexto. La conversación oral independiente y la retroalimentación sobre escritura libre más extensa siguen en aceptación. [Validación de Lisboa](../PHASE_5D_LISBON_VALIDATION.es-419.md)
+La revisión 21 comprueba tres objetivos con turnos conectados en inglés, cinco actividades de escucha sobre detalles, ofrecimientos, cancelación, comparación y confirmación, lectura de horarios y avisos y escritura estructurada. El club comprueba la aplicación en otro contexto. La conversación oral independiente y la retroalimentación sobre escritura libre más extensa siguen en aceptación. [Validación de Lisboa](../PHASE_5D_LISBON_VALIDATION.es-419.md)

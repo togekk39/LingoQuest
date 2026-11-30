@@ -80,3 +80,7 @@ Define referentes explícitos para la persona que juega, el interlocutor, los pr
 ## Acuerdos de horario y continuidad
 
 Define turnos separados para consultar, proponer, acordar, confirmar y enviar un aviso. Comprueba que toda la actividad cabe en los horarios de las personas necesarias y del lugar. Conserva el plan original y muestra el evento que lo cambia. Guarda los compromisos y la entrega por separado. Ofrece alternativas viables y un contexto distinto de aplicación. Usa el registro común de enseñanza y pide respuestas independientes de escritura o escucha para esas dimensiones. Usa un ensayo oral cuando un requisito oral siga pendiente de verificación. [Evidencia y casos de Lisboa](PHASE_5D_LISBON_VALIDATION.es-419.md)
+
+Registra las identidades de aprendizaje según un significado y una forma estables. Busca conflictos de tipo, forma y acepción antes de incorporar definiciones al registro canónico. Guarda las referencias por ítem independientemente del orden visual. Al corregir un ID anterior, usa el registro y la revisión reales, conserva su identidad anterior y pide evidencia nueva si el registro es ambiguo.
+
+Comprueba todo el enunciado admitido antes de autorizar un cambio. Prueba el consentimiento y el envío con texto contradictorio, acuerdos sobre otra opción y envíos repetidos al reanudar una partida. Comprueba que cada error tenga un refuerzo en otro contexto. Alterna explicaciones breves con tareas comunicativas. [Validación de Lisboa](PHASE_5D_LISBON_VALIDATION.es-419.md)

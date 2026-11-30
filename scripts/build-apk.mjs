@@ -159,7 +159,7 @@ if (
   throw new Error('APK embeds chapter art or audio. These files belong in chapter packs.');
 const bundle = await run('unzip', ['-p', apk, 'assets/index.android.bundle'], repo, true);
 const chapterPacks = join(mobile, 'public/chapter-packs');
-const chapterCatalog = 'catalog-v15.json';
+const chapterCatalog = 'catalog-v16.json';
 const bundleContains = (value) =>
   bundle.includes(Buffer.from(value)) || bundle.includes(Buffer.from(value, 'utf16le'));
 if (!bundleContains(chapterCatalog))
@@ -268,3 +268,4 @@ await writeFile(
   'LingoQuest standalone offline preview APK.\nInstall on an ARM Android device (Android 7 or newer). Metro, Expo Go and an account are not required.\nThe APK uses the public React Native preview signing key. It is for testing, not Play Store production distribution.\nKeep a local progress backup before switching to a future private production signing certificate.\n',
 );
 console.log(`Standalone APK ready: work/apk/${filename} (${bytes.length} bytes)`);
+console.log(`LingoQuest APK SHA-256: ${apkSha256}  ${filename}`);

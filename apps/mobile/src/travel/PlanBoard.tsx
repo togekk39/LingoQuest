@@ -48,7 +48,7 @@ export function PlanBoard({
       </View>
       {state.eventId && (
         <View style={styles.section}>
-          <Label style={styles.bold}>Último aviso</Label>
+          <Label style={styles.bold}>Cambió el lugar · La actividad sigue</Label>
           <Label>{definition.event.notice.en}</Label>
         </View>
       )}
@@ -95,6 +95,11 @@ export function PlanBoard({
               {name.en} · {formatPlanTime(hours[0])}–{formatPlanTime(hours[1])}. {note.en}
             </Label>
           ))}
+          {state.proposals
+            .filter(({ status }) => status === 'cancelled')
+            .map((slot) => (
+              <Label key={`${slot.venueId}:${slot.start}`}>{summary(slot)} · No disponible</Label>
+            ))}
           <Label>Horarios, lugares de encuentro y avisos ficticios.</Label>
         </View>
       )}

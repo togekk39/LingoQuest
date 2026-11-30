@@ -59,4 +59,4 @@ The A1 development audit records all 26 Pre-A1 and A1 objectives through Salvado
 
 ### A2 planning in Lisbon
 
-Revision 20 samples three objectives with connected English turns, five listening tasks on plan details, offers, cancellation, comparison and confirmation, schedule and notice reading, and structured writing. A club scenario checks transfer. Independent oral interaction and longer free-writing feedback remain open acceptance items. [Lisbon validation](../PHASE_5D_LISBON_VALIDATION.md)
+Revision 21 samples three objectives with connected English turns, five listening tasks on plan details, offers, cancellation, comparison and confirmation, schedule and notice reading, and structured writing. A club scenario checks transfer. Independent oral interaction and longer free-writing feedback remain open acceptance items. [Lisbon validation](../PHASE_5D_LISBON_VALIDATION.md)

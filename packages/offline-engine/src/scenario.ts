@@ -84,6 +84,7 @@ export type ScenarioState = z.infer<typeof scenarioStateSchema>;
 export type ScenarioReply = z.infer<typeof scenarioReplySchema>;
 export interface ScenarioVerdict {
   outcome: AnswerOutcome;
+  evidenceContext?: string;
   feedbackEs?: string;
   targets?: readonly UnifiedEvidenceTarget[];
   error?: LearningError;

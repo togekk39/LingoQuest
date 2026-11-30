@@ -1,5 +1,6 @@
 import { normalizeAnswerText, type Answer, type EvidenceDimension } from '@lingoquest/contracts';
 import type { RpgFormalDefinition } from '@lingoquest/course-pack';
+import { lisbonCardWords } from '../../../content/source/prerequisites/lisbon-identities';
 import earlyTravel from '../../../content/source/prerequisites/early-travel.json';
 import {
   chapterLexicalForms,
@@ -92,6 +93,15 @@ for (const [lessonId, { patterns }] of Object.entries(textbookPatterns)) {
     });
   }
 }
+function publishedWord(chapterId: string, cardNumber: number, term: string, index: number) {
+  if (chapterId === 'chile' && cardNumber === 1) {
+    const explicit = lisbonCardWords[term as keyof typeof lisbonCardWords];
+    if (!explicit) throw new Error(`Missing published word identity: ${term}`);
+    return { id: explicit.id, labelEs: explicit.senseEs };
+  }
+  return { id: `published.${chapterId}.card-${cardNumber}.word-${index + 1}`, labelEs: term };
+}
+
 for (const [chapterId, cards] of Object.entries(travelCards)) {
   for (const [index, card] of cards.entries()) {
     const prefix = `published.${chapterId}.card-${index + 1}`;
@@ -107,12 +117,8 @@ for (const [chapterId, cards] of Object.entries(travelCards)) {
     };
     for (const [position, term] of card.vocabulary.entries()) {
       if (card.canonical?.[term]) continue;
-      register(
-        `${prefix}.word-${position + 1}`,
-        'lexical',
-        term,
-        chapterLexicalForms[chapterId]?.[term] ?? [term],
-      );
+      const { id, labelEs } = publishedWord(chapterId, index + 1, term, position);
+      register(id, 'lexical', labelEs, chapterLexicalForms[chapterId]?.[term] ?? [term]);
     }
     for (const { id, descriptionEs } of card.grammar) {
       if (card.canonical?.[id]) continue;
@@ -393,7 +399,7 @@ export function chapterCardEvidenceTargets(
   const ids = new Map<string, string[]>();
   for (const [index, term] of source.vocabulary.entries())
     ids.set(term, [
-      source.canonical?.[term] ?? `${prefix}.word-${index + 1}`,
+      source.canonical?.[term] ?? publishedWord(chapterId, cardNumber, term, index).id,
       ...(chapterId === 'home' && term === 'Hi' ? [greetingLexemes.hi] : []),
     ]);
   for (const { id } of source.grammar) {

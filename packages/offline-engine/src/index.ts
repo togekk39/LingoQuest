@@ -1443,7 +1443,7 @@ export class OfflineEngine {
               targetId === learning?.conceptId && dimension === 'grammar_production',
           )
         : context.authored?.step.targets
-          ? rpgAnswerTargets(context.authored.step, parsed.answer, outcome)
+          ? rpgAnswerTargets(context.authored.step, parsed.answer, outcome, errorType)
           : exerciseEvidenceTargets(exercise, lesson.id, parsed.answer);
     const actualAlternative =
       !!scenarioVerdict?.targets?.length && outcome === 'communication_only';
@@ -1458,7 +1458,10 @@ export class OfflineEngine {
           ? `home:${chapter.revision}`
           : studyMaterialVersion(content, lesson.id)),
       timestamp: now,
-      contextId,
+      contextId: scenarioVerdict?.evidenceContext
+        ? `${contextId}:${scenarioVerdict.evidenceContext}`
+        : contextId,
+      ...(scenarioVerdict?.evidenceContext && { practiceKey: scenarioVerdict.evidenceContext }),
       format: exercise.type,
       activity: 'answer',
       outcome: evidenceOutcome ?? outcome,
@@ -1716,7 +1719,7 @@ export class OfflineEngine {
         reviewContent,
         reviewed.lesson,
         step.exercise,
-        formalTeachingKeys(state.unifiedLearning),
+        formalTeachingKeys(state.unifiedLearning, adventure.version),
         adventure.definitions,
         step.requires,
       );
