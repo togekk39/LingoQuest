@@ -113,7 +113,7 @@ test('Cartagena packs exact offline speech for mixed orders, replacements, and b
     voice(request, order);
     assert.deepEqual(voice(replace, change), phrases);
     voice(confirm, "That's right.");
-    voice(finish, 'Thank you.');
+    voice(finish, "That's all, thank you.");
     assert.deepEqual(voice(check, 'Can I have the check, please?'), [total]);
   }
 });
