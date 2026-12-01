@@ -9,7 +9,7 @@ import {
 } from '../features/offlineSpeech';
 import { audioClips } from './audioClips';
 
-type AudioCue = { phrase: string; slower?: boolean };
+type AudioCue = { phrase: string; slower?: boolean; downloaded?: true };
 
 export function useChapterAudio(chapterId = 'home', authoredAudio = false) {
   const player = useClipPlayer();
@@ -39,13 +39,13 @@ export function useChapterAudio(chapterId = 'home', authoredAudio = false) {
         player.stop();
         await stopOfflineSpeech();
         const savedPreferences = await getSpeechPreferences();
-        for (const [index, { phrase, slower }] of cues.entries()) {
+        for (const [index, { phrase, slower, downloaded }] of cues.entries()) {
           if (signal.aborted) return;
           onSelect?.(index);
           const preferences = slower
             ? { ...savedPreferences, rate: Math.max(0.55, (savedPreferences.rate ?? 1) * 0.75) }
             : savedPreferences;
-          if (authoredAudio) {
+          if (authoredAudio || downloaded) {
             const clip =
               (await getAvailableChapterAudio(chapterId, phrase)) ??
               (chapterId === 'home' ? audioClips[phrase] : undefined);
@@ -62,11 +62,11 @@ export function useChapterAudio(chapterId = 'home', authoredAudio = false) {
           if (result.played) continue;
           if (!result.message) return;
 
-          const downloaded = await getAvailableChapterAudio(chapterId, phrase);
+          const fallback = await getAvailableChapterAudio(chapterId, phrase);
           if (signal.aborted) return;
-          if (downloaded) {
+          if (fallback) {
             setSpeechMessage(DOWNLOADED_AUDIO_NOTICE);
-            if (await player.play(downloaded, preferences.rate ?? 1, signal).catch(() => false))
+            if (await player.play(fallback, preferences.rate ?? 1, signal).catch(() => false))
               continue;
             if (signal.aborted) return;
           }
@@ -109,6 +109,10 @@ export function useChapterAudio(chapterId = 'home', authoredAudio = false) {
       playSequence([phrase], undefined, useBundledIfUnavailable, onPlayed),
     [playSequence],
   );
+  const playDownloadedSequence = useCallback(
+    (keys: readonly string[]) => playCues(keys.map((phrase) => ({ phrase, downloaded: true }))),
+    [playCues],
+  );
   const playDialogueRequest = useCallback(
     (phrase: string, reply?: AudioCue) =>
       playCues(reply ? [{ phrase }, reply] : [{ phrase }], undefined, true),
@@ -120,5 +124,5 @@ export function useChapterAudio(chapterId = 'home', authoredAudio = false) {
     setSpeechMessage('');
     void stopOfflineSpeech();
   }, [player]);
-  return { play, playSequence, playDialogueRequest, stop, speechMessage };
+  return { play, playSequence, playDownloadedSequence, playDialogueRequest, stop, speechMessage };
 }

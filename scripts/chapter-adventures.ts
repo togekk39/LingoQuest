@@ -41,6 +41,7 @@ import { salvadorChallenges, salvadorPractice } from '../content/source/salvador
 import salvadorReview from '../content/source/salvador-rpg-review.json';
 import { teamScenarioPhrases } from '../packages/offline-engine/src/team-scenario';
 import { eventScenarioPhrases } from '../packages/offline-engine/src/event-scenario';
+import { menuScenarioPhrases } from '../packages/offline-engine/src/scenario';
 import cartagenaReview from '../content/source/cartagena-rpg-review.json';
 import {
   formalDefinitions,
@@ -132,12 +133,7 @@ function adventurePhrases({
   return [
     ...adventure.dialogues.flatMap(({ line }) => (line ? [line.en] : [])),
     ...(adventure.repairPhrases?.map(({ phrase }) => phrase.en) ?? []),
-    ...chapter.missions.flatMap(({ vocabulary, steps, scenario }) => [
-      ...(scenario && 'kind' in scenario
-        ? scenario.kind === 'team'
-          ? teamScenarioPhrases(scenario)
-          : eventScenarioPhrases(scenario)
-        : []),
+    ...chapter.missions.flatMap(({ vocabulary, steps }) => [
       ...vocabulary.flatMap(({ term, example }) => [term, example.en]),
       ...steps.flatMap((step) => {
         if (step.type === 'dialogue') return step.line ? [step.line.en] : [];
@@ -151,6 +147,29 @@ function adventurePhrases({
       }),
     ]),
     ...practice.flatMap(({ audio }) => (audio ? [audio] : [])),
+  ];
+}
+
+export function adventureNpcPhrases({ chapter }: { chapter: TravelChapter }) {
+  return [
+    ...new Set(
+      chapter.missions
+        .flatMap(({ scenario, steps }) => [
+          ...(scenario
+            ? !('kind' in scenario)
+              ? menuScenarioPhrases(scenario)
+              : scenario.kind === 'team'
+                ? teamScenarioPhrases(scenario)
+                : eventScenarioPhrases(scenario)
+            : []),
+          ...steps.flatMap((step) =>
+            step.type === 'exercise'
+              ? [step.storyReply?.line.en, ...(step.storyReplies?.map(({ line }) => line.en) ?? [])]
+              : [],
+          ),
+        ])
+        .filter((phrase): phrase is string => !!phrase),
+    ),
   ];
 }
 

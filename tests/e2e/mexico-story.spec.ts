@@ -158,6 +158,7 @@ async function submitWithEnter(page: Page, exercise: string, answer: string) {
     await expect(reply.getByRole('heading', exact(step.storyReply.speaker))).toBeVisible();
     await expect(reply).toContainText(step.storyReply.line.en);
     await expect(reply).toContainText(step.storyReply.line.es);
+    await expect(reply.getByRole('button', exact('Escuchar frase'))).toBeVisible();
   }
   await click(page, 'Seguir la historia');
 }
