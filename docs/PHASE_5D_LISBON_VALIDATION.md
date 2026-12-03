@@ -64,6 +64,8 @@ A revision 20 Lisbon Story, Study or Review receipt can be rebound when the stor
 - Shorter instruction breaks up intentions, negation, questions, prediction, availability, invitations, agreement, offers, won’t, proposals, reasons and the final message. Inês is named before the first-person offers recording. The distinct won’t repair uses a new listening prompt after guided support.
 - Positive be omission, affirmative and negative agreement, WH auxiliary omission, WH order, WH and yes/no agreement or base verb, yes/no order, will base, suggestions and reasons have separate repair mappings where assessed. Invalid slots use schedule comprehension. Independent review also includes predictions, invitations, refusals and instead of. The club’s open writing compares the chosen venue against the notebook. Oral recordings remain a self-check.
 
+Text review opens after media removal for missions completed through either Story or Study. When proposal history fills, a viable choice can replace a cancelled or redundant entry. A question about the cancelled meeting receives an explicit correction while a new plan is pending.
+
 ## Release and verification
 
 Catalog v16 points to immutable revision 21 of `chile` (**4,631,019 bytes**, SHA-256 `987ea70cbcd0deda141a477ef1a5ba28153c128f14799c5e1039436260c3c6dd`). Catalog v16 also carries over the five earlier chapters and their offline NPC voices from the published v15 catalog. The earlier Lisbon and Valparaíso packs remain available. The build packages offline US English audio and text. Dynamic NPC responses can fall back to text. [Catalog v16](../apps/mobile/public/chapter-packs/catalog-v16.json) · [Pack versions](CHAPTER_PACKS.md) · [Audio sources](../content/media/lisbon/index.json)

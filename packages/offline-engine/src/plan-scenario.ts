@@ -11,6 +11,7 @@ import { normalizePlanText, planDayPeriods, readPlanLanguage } from './plan-lang
 
 const id = z.string().min(1).max(100);
 const status = z.enum(['draft', 'proposed', 'confirmed', 'cancelled', 'superseded']);
+const proposalLimit = 24;
 const proposal = planSlotSchema.extend({
   status,
   responses: z.record(z.enum(['accepted', 'declined'])),
@@ -25,8 +26,13 @@ export const planScenarioStateSchema = z
     eventId: id.optional(),
     consulted: z.array(id).max(8),
     invitations: z.record(z.enum(['accepted', 'declined'])),
-    proposals: z.array(proposal).max(24),
-    selected: z.number().int().min(0).max(23).optional(),
+    proposals: z.array(proposal).max(proposalLimit),
+    selected: z
+      .number()
+      .int()
+      .min(0)
+      .max(proposalLimit - 1)
+      .optional(),
     confirmed: planSlotSchema.optional(),
     change: z
       .object({ before: planSlotSchema, after: planSlotSchema, eventId: id })
@@ -127,6 +133,25 @@ function checkSlot(definition: PlanScenarioDefinition, state: PlanScenarioState,
 
 function sameSlot(left: PlanSlot | undefined, right: PlanSlot) {
   return left?.venueId === right.venueId && left.start === right.start;
+}
+
+function replaceableProposal(state: PlanScenarioState, original: PlanSlot, candidate: PlanSlot) {
+  const cancelled = state.proposals.findIndex(
+    (entry, index) =>
+      entry.status === 'cancelled' && index !== state.selected && !sameSlot(entry, original),
+  );
+  if (cancelled >= 0) return cancelled;
+  return state.proposals.findIndex(
+    (entry, index) =>
+      entry.status === 'proposed' &&
+      index !== state.selected &&
+      entry.responses.player !== 'accepted' &&
+      (entry.venueId === candidate.venueId ||
+        state.proposals.some(
+          (other) =>
+            other !== entry && other.status === 'proposed' && other.venueId === entry.venueId,
+        )),
+  );
 }
 
 export function planTurnReady(
@@ -324,13 +349,14 @@ export function evaluatePlanTurn(
     const slot = state.confirmed ?? definition.original;
     const place = venue(slot.venueId)!;
     const context = `group-question:${focus ?? 'yes-no'}:${action}`;
+    const awaitingPlan = !!state.eventId && !state.confirmed;
     if (focus === 'where')
       return succeed(
         state,
-        state.eventId && !state.confirmed
+        awaitingPlan
           ? "We haven't picked a new place yet."
           : `The meeting point is ${place.name.en}.`,
-        state.eventId && !state.confirmed
+        awaitingPlan
           ? 'Todavía falta elegir un lugar.'
           : `El punto de encuentro es ${place.name.es}.`,
         undefined,
@@ -340,10 +366,10 @@ export function evaluatePlanTurn(
     if (focus === 'when' || focus === 'what time')
       return succeed(
         state,
-        state.eventId && !state.confirmed
+        awaitingPlan
           ? "We haven't picked a new time yet."
           : `The meeting is at ${formatPlanTime(slot.start)}.`,
-        state.eventId && !state.confirmed
+        awaitingPlan
           ? 'Todavía falta elegir una hora.'
           : `El encuentro es a las ${formatPlanTime(slot.start)}.`,
         undefined,
@@ -354,6 +380,19 @@ export function evaluatePlanTurn(
       const matches =
         (!parsed.venueId || parsed.venueId === slot.venueId) &&
         (start === undefined || start === slot.start);
+      if (awaitingPlan)
+        return succeed(
+          state,
+          matches
+            ? "No. The original meeting was cancelled. We haven't confirmed a new plan yet."
+            : "We haven't confirmed a new plan yet.",
+          matches
+            ? 'No. El encuentro original se canceló. Todavía no hemos confirmado otro plan.'
+            : 'Todavía no hemos confirmado otro plan.',
+          undefined,
+          person.name,
+          context,
+        );
       return succeed(
         state,
         matches ? "Yes, that's the plan." : "No, that's a different plan.",
@@ -463,21 +502,21 @@ export function evaluatePlanTurn(
     const candidate = { venueId, start: time };
     const check = checkSlot(definition, state, candidate);
     const existed = state.proposals.some((entry) => sameSlot(entry, candidate));
-    if (state.proposals.length >= 24 && !existed)
-      return reject('Compara las opciones que ya figuran en la libreta.');
-    const next: PlanScenarioState = existed
-      ? state
-      : {
-          ...state,
-          proposals: [
-            ...state.proposals,
-            {
-              ...candidate,
-              status: check.problem ? 'cancelled' : 'proposed',
-              responses: 'responses' in check ? check.responses : {},
-            },
-          ],
-        };
+    let next = state;
+    const historyFull = state.proposals.length >= proposalLimit;
+    if (!existed && (!historyFull || !check.problem)) {
+      const index = historyFull
+        ? replaceableProposal(state, definition.original, candidate)
+        : state.proposals.length;
+      if (index < 0) return reject('Compara las opciones que ya figuran en la libreta.');
+      const proposals = [...state.proposals];
+      proposals[index] = {
+        ...candidate,
+        status: check.problem ? 'cancelled' : 'proposed',
+        responses: 'responses' in check ? check.responses : {},
+      };
+      next = { ...state, proposals };
+    }
     if (check.problem) return reject(check.problem, 'plan_availability', true, next);
     const contact =
       'venue' in check

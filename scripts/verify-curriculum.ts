@@ -411,6 +411,8 @@ function verifyAdventure(
   const definitions = formalDefinitions(content, [], story.audit.definitions);
   // Immutable A1 packets have already passed their release-specific audits. Apply the
   // declaration check to new packets before combining definitions into a first-wins map.
+  // Los paquetes inmutables de A1 ya pasaron las auditorías de su publicación. Comprueba
+  // las declaraciones nuevas antes de combinarlas en un registro que conserva la primera definición.
   if (pack.revision >= 21) {
     const prior = new Map(
       [...formalDefinitions(content)].filter(([id]) => canonicalLearningId(id) === id),

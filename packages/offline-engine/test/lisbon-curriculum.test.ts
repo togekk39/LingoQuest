@@ -10,7 +10,7 @@ import {
   lisbonCardWords,
   lisbonRevision20Words,
 } from '../../../content/source/prerequisites/lisbon-identities';
-import { evaluatePlanTurn } from '../src/plan-scenario';
+import { evaluatePlanTurn, planTurnReady } from '../src/plan-scenario';
 import { startScenario } from '../src/scenario';
 import { describeLearningTarget } from '../src/learning-registry';
 import { formalDefinitions } from '../src/learning-prerequisites';
@@ -448,6 +448,103 @@ function planStep(name: string) {
   assert.ok(step?.type === 'exercise' && step.scenarioTurn?.action === 'plan');
   return step.scenarioTurn;
 }
+
+test('Lisbon Study preserves text review after the download is removed', async () => {
+  const p = player();
+  const study: Player = { ...p, travel: (operation) => p.travel(operation, 'study') };
+  const mission = missions[0];
+  const started = await study.travel({ action: 'start', missionId: mission.id });
+  await play(study, mission, started, 0);
+  assert.deepEqual((await p.travel()).completed, {});
+  p.delay();
+  p.changePack(null);
+  p.restart();
+
+  const key = `grammar_production:${f.positive.id}`;
+  const review = await p.review(key);
+  const authored = practice.find(({ exercise }) => exercise.id === review.exercise.id);
+  assert.ok(authored && !review.audio);
+  const result = await p.review(key, {
+    action: 'answer',
+    token: review.token,
+    answer: correct(authored.exercise),
+  });
+  assert.equal(result.result?.outcome, 'target');
+});
+
+test('Lisbon does not affirm the cancelled original meeting in Book Club questions', () => {
+  const definition = planDefinition('club');
+  const turn = planStep('club-ask');
+  const state = startScenario(definition);
+  assert.ok('kind' in state && state.kind === 'plan');
+  const question = 'Are we going to meet at the garden on Saturday at ten a.m.?';
+  const result = evaluatePlanTurn(definition, state, turn, question);
+  assert.equal(
+    result.reply?.line.en,
+    "No. The original meeting was cancelled. We haven't confirmed a new plan yet.",
+  );
+  assert.deepEqual(result.state, state);
+
+  const newPlan = {
+    ...state,
+    phase: 'settled' as const,
+    confirmed: { venueId: 'hall', start: 720 },
+  };
+  const newQuestion = 'Are we going to meet at the community hall on Saturday at noon?';
+  assert.equal(
+    evaluatePlanTurn(definition, newPlan, turn, newQuestion).reply?.line.en,
+    "Yes, that's the plan.",
+  );
+  assert.equal(
+    evaluatePlanTurn(definition, newPlan, turn, question).reply?.line.en,
+    "No, that's a different plan.",
+  );
+});
+
+test('Lisbon can compare different venues after the proposal history fills', () => {
+  const definition = planDefinition('backup');
+  const turn = planStep('compare-options');
+  const initial = startScenario(definition);
+  assert.ok('kind' in initial && initial.kind === 'plan');
+
+  for (const hour of ['00', '16']) {
+    let state = initial;
+    for (let minute = 0; minute < 24; minute++) {
+      const time = `${hour}:${String(minute).padStart(2, '0')}`;
+      const outcome = hour === '00' ? 'context_mismatch' : 'target';
+      const attempt = evaluatePlanTurn(
+        definition,
+        state,
+        turn,
+        `Let's meet at the cultural center at ${time}.`,
+      );
+      assert.equal(attempt.verdict.outcome, outcome, time);
+      assert.ok(attempt.state);
+      state = attempt.state;
+    }
+    assert.equal(state.proposals.length, 24);
+    assert.equal(planTurnReady(turn, definition, state), false);
+
+    const center = evaluatePlanTurn(
+      definition,
+      state,
+      turn,
+      "Let's meet at the cultural center at 16:00.",
+    );
+    assert.equal(center.verdict.outcome, 'target');
+    assert.ok(center.state);
+    const reading = evaluatePlanTurn(
+      definition,
+      center.state,
+      turn,
+      'How about meeting at the reading room at 17:00?',
+    );
+    assert.equal(reading.verdict.outcome, 'target');
+    assert.ok(reading.state);
+    assert.equal(reading.state.proposals.length, 24);
+    assert.equal(planTurnReady(turn, definition, reading.state), true);
+  }
+});
 
 test('canonical vocabulary keeps its published meaning and reports conflicts in either source order', () => {
   for (const [word, { id, senseEs }] of Object.entries(lisbonCardWords)) {

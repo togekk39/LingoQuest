@@ -276,9 +276,14 @@ export function rememberChapterReview(
   version: string,
   reviewedDefinitions: ReadonlyMap<string, RpgFormalDefinition>,
 ) {
-  const saved = chapter.id === 'home' ? state.travel : state.chapterProgress?.[chapter.id]?.travel;
-  if (!saved) return;
-  const completed = chapter.missions.filter(({ id }) => Object.hasOwn(saved.completed, id));
+  const progress = chapter.id === 'home' ? undefined : state.chapterProgress?.[chapter.id];
+  const story = chapter.id === 'home' ? state.travel : progress?.travel;
+  const study = progress?.study;
+  const completed = chapter.missions.filter(
+    ({ id }) =>
+      (story && Object.hasOwn(story.completed, id)) ||
+      (study && Object.hasOwn(study.completed, id)),
+  );
   if (!completed.length) return;
   const previous = state.chapterReviewArchive?.[chapter.id];
   if (
