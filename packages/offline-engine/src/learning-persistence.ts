@@ -10,7 +10,12 @@ import {
 } from '@lingoquest/course-pack';
 import { chapter, travelLesson } from './home-content';
 import type { CourseData, CourseLesson, OfflineState } from './index';
-import { emptyUnifiedLearning, type LegacyLearningSchedule } from './learning-evidence';
+import { lisbonRevision20Words } from '../../../content/source/prerequisites/lisbon-identities';
+import {
+  emptyUnifiedLearning,
+  type LearningEvidence,
+  type LegacyLearningSchedule,
+} from './learning-evidence';
 import {
   exactRpgAssessment,
   formalDefinitions,
@@ -66,8 +71,54 @@ export function freezeChallengeHistory(
   return [...saved.values()];
 }
 
+const lisbonRevision20AmbiguousWords = new Set([
+  'lex.u01_l04_v04',
+  'lex.u04_l02_v04',
+  'lex.u06_l03_v03',
+]);
+
+function migrateLisbonWordEvidence(event: LearningEvidence): LearningEvidence {
+  if (
+    event.materialVersion !== 'chile:20' ||
+    !event.exerciseId.startsWith('lisbon-') ||
+    event.previousIdentity
+  )
+    return event;
+  const affected = (id: string) =>
+    Object.hasOwn(lisbonRevision20Words, id) || lisbonRevision20AmbiguousWords.has(id);
+  if (
+    !event.targets.some(({ targetId }) => affected(targetId)) &&
+    !event.teaches?.some(({ id }) => affected(id))
+  )
+    return event;
+  const confirmed = new Map(
+    event.teaches?.flatMap(({ id, form }) => {
+      const fix = Object.hasOwn(lisbonRevision20Words, id) ? lisbonRevision20Words[id] : undefined;
+      return fix && form?.toLowerCase() === fix.form ? [[id, fix.id] as const] : [];
+    }),
+  );
+  return {
+    ...event,
+    previousIdentity: { targets: event.targets, teaches: event.teaches },
+    targets: event.targets.flatMap((target) => {
+      const id = confirmed.get(target.targetId);
+      return id ? [{ ...target, targetId: id }] : affected(target.targetId) ? [] : [target];
+    }),
+    ...(event.teaches && {
+      teaches: event.teaches.flatMap((reference) => {
+        const id = confirmed.get(reference.id);
+        return id ? [{ ...reference, id }] : affected(reference.id) ? [] : [reference];
+      }),
+    }),
+  };
+}
+
 export function migrateUnifiedLearning(state: LegacyState): OfflineState['unifiedLearning'] {
-  if (state.unifiedLearning) return state.unifiedLearning;
+  if (state.unifiedLearning)
+    return {
+      ...state.unifiedLearning,
+      evidence: state.unifiedLearning.evidence.map(migrateLisbonWordEvidence),
+    };
   const schedules = new Map<string, LegacyLearningSchedule>();
   const remember = (candidate: LegacyLearningSchedule) => {
     const key = JSON.stringify([candidate.targetId, candidate.dimension]);
@@ -225,9 +276,14 @@ export function rememberChapterReview(
   version: string,
   reviewedDefinitions: ReadonlyMap<string, RpgFormalDefinition>,
 ) {
-  const saved = chapter.id === 'home' ? state.travel : state.chapterProgress?.[chapter.id]?.travel;
-  if (!saved) return;
-  const completed = chapter.missions.filter(({ id }) => Object.hasOwn(saved.completed, id));
+  const progress = chapter.id === 'home' ? undefined : state.chapterProgress?.[chapter.id];
+  const story = chapter.id === 'home' ? state.travel : progress?.travel;
+  const study = progress?.study;
+  const completed = chapter.missions.filter(
+    ({ id }) =>
+      (story && Object.hasOwn(story.completed, id)) ||
+      (study && Object.hasOwn(study.completed, id)),
+  );
   if (!completed.length) return;
   const previous = state.chapterReviewArchive?.[chapter.id];
   if (

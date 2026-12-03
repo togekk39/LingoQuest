@@ -1,4 +1,4 @@
-import type { Translation } from '@lingoquest/contracts';
+import type { LearningError, Translation } from '@lingoquest/contracts';
 import type { PrerequisiteReference } from '../../course-pack/src/prerequisites';
 import type { CourseExercise, CourseLesson } from './index';
 import type { UnifiedEvidenceTarget } from './learning-evidence';
@@ -47,6 +47,8 @@ export interface TravelExerciseStep {
   requires?: readonly PrerequisiteReference[];
   targets?: readonly UnifiedEvidenceTarget[];
   answerEvidence?: readonly RpgAnswerEvidence[];
+  errorTargets?: Partial<Record<LearningError, readonly UnifiedEvidenceTarget[]>>;
+  scenarioModel?: 'plan-change';
   hint?: string;
   audio?: string;
   transcript?: string;
@@ -122,6 +124,7 @@ export interface TravelChapter {
   collectible: string;
   missions: TravelMission[];
   reviewedHomeCore?: true;
+  studySnapshots?: true;
 }
 
 export { travelStepVocabulary } from './travel-vocabulary';

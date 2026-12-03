@@ -102,3 +102,7 @@ Cusco recycles pronouns, places, clock time, numbers and market purchases. U04 r
 Salvador reuses U05 action forms, U02 routines, U03 requests, earlier food senses and sequence expressions. It adds distinct forms for the kitchen and photo display. The original Brazil card still provides the team lunch vocabulary and dialogue. In the adventure, cut/cutting and put/putting each have their own production and independent repair paths. Can for capability and the Can you request pattern are taught with their different purposes. [Salvador item audit](../PHASE_5D_SALVADOR_VALIDATION.items.tsv)
 
 Revision 17 keeps the reviewed food and task senses and separates the grammar of ability, availability and requests. Each spelling repair retains the exact form when a new place or object changes the context. The optional lunch note reuses taught food, time and activity vocabulary. [Salvador validation](../PHASE_5D_SALVADOR_VALIDATION.md)
+
+## Plans and invitations in Lisbon
+
+Revision 21 reuses U06 forms, the four exact card identities for inside, until six, text the group and library, and the shared numbers for clock times. It teaches be free, instead of, meeting point, still on, make it and works for me in different communicative functions. Compare opening hours, individual availability and the duration of the activity. Teach the complete phrases for recognizing a changed notice before assessing them. [Lisbon item ledger](../PHASE_5D_LISBON_VALIDATION.items.tsv)

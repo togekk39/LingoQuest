@@ -251,6 +251,21 @@ export function StoryAdventure({
       ? checkpoint
       : undefined;
   const encounterMission = chapter.missions.find(({ id }) => id === encounter?.missionId);
+  const plan = encounterMission?.scenario;
+  const world = checkpoint?.scenario;
+  const activePlanArt =
+    plan &&
+    'kind' in plan &&
+    plan.kind === 'plan' &&
+    world &&
+    'kind' in world &&
+    world.kind === 'plan' &&
+    world.eventId &&
+    world.confirmed
+      ? plan.venues.find(({ id }) => id === world.confirmed?.venueId)?.art
+      : undefined;
+  const sceneArt = activePlanArt ?? scene.art;
+
   const teachingSpeaker =
     activeCheckpoint && encounterMission
       ? travelStoryCue(encounterMission, activeCheckpoint)?.speaker
@@ -561,7 +576,7 @@ export function StoryAdventure({
           ref={lesson}
           chapter={chapter}
           portraits={portraits}
-          sceneImage={images?.[scene.art]}
+          sceneImage={images?.[sceneArt]}
           initial={activeCheckpoint}
           playerName={playerName}
           onEditName={onEditName}
@@ -624,7 +639,7 @@ export function StoryAdventure({
           <StoryScene
             chapterId={chapter.id}
             scene={scene}
-            sceneImage={images?.[scene.art]}
+            sceneImage={images?.[sceneArt]}
             hotspots={hotspots}
             activeNpc={
               dialogue?.npc?.id ??

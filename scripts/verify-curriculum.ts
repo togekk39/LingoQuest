@@ -33,7 +33,12 @@ import {
   teachingReferenceKey,
   textbookFormalReferences,
 } from '../packages/offline-engine/src/learning-prerequisites';
-import { exerciseEvidenceTargets } from '../packages/offline-engine/src/learning-registry';
+import { inspectLearningIdentityClaims } from './learning-identities';
+import {
+  exerciseEvidenceTargets,
+  buildLearningRegistry,
+  canonicalLearningId,
+} from '../packages/offline-engine/src/learning-registry';
 import type { StoryDefinition } from '../packages/offline-engine/src/story';
 import {
   checkPrerequisites,
@@ -50,6 +55,8 @@ import { inspectAdventureChallenges } from './published-adventure-challenges';
 import { evaluateScenarioTurn, startScenario } from '../packages/offline-engine/src/scenario';
 import { salvadorScenarioPaths } from '../content/source/salvador-scenario-review';
 import { advanceTeamTurn, teamTurnReady } from '../packages/offline-engine/src/team-scenario';
+import { lisbonScenarioPaths } from '../content/source/lisbon-scenario-review';
+import { planTurnReady } from '../packages/offline-engine/src/plan-scenario';
 import { cuscoScenarioPaths } from '../content/source/cusco-scenario-review';
 import type { TravelMission } from '../packages/offline-engine/src/travel-content';
 
@@ -288,6 +295,42 @@ function verifyScenarioAnswers({ scenario, steps }: TravelMission) {
     }
     return probes;
   }
+  if ('kind' in scenario && scenario.kind === 'plan') {
+    const paths = lisbonScenarioPaths[scenario.id];
+    assert.ok(paths?.length, scenario.id);
+    const turns = steps.flatMap((step) =>
+      step.type === 'exercise' && step.scenarioTurn?.action === 'plan' ? [step.scenarioTurn] : [],
+    );
+    let count = 0;
+    for (const path of paths) {
+      let state = startScenario(scenario);
+      let index = 0;
+      for (const { input, person, outcome = 'target', repeat } of path) {
+        const turn = turns[index];
+        assert.ok(turn, input);
+        const result = evaluateScenarioTurn(scenario, state, turn, input, person);
+        assert.equal(
+          result.verdict.outcome,
+          outcome,
+          `${scenario.id}: ${input} · ${result.verdict.feedbackEs}`,
+        );
+        if (result.state) {
+          assert.ok('kind' in result.state && result.state.kind === 'plan');
+          if (outcome === 'context_mismatch')
+            assert.deepEqual(result.state.confirmed, state.confirmed);
+          state = result.state;
+        }
+        if (outcome === 'target' || outcome === 'communication_only') {
+          assert.equal(planTurnReady(turn, scenario, state), !repeat, input);
+          if (!repeat) index++;
+        }
+        count++;
+      }
+      assert.equal(index, turns.length, scenario.id);
+      if (turns.at(-1)?.intent === 'notify') assert.equal(state.phase, 'complete', scenario.id);
+    }
+    return count;
+  }
   if ('kind' in scenario) {
     const paths = cuscoScenarioPaths[scenario.id];
     assert.ok(paths?.length >= 2, scenario.id);
@@ -366,6 +409,40 @@ function verifyAdventure(
   );
   const content = { lessons };
   const definitions = formalDefinitions(content, [], story.audit.definitions);
+  // Immutable A1 packets have already passed their release-specific audits. Apply the
+  // declaration check to new packets before combining definitions into a first-wins map.
+  // Los paquetes inmutables de A1 ya pasaron las auditorías de su publicación. Comprueba
+  // las declaraciones nuevas antes de combinarlas en un registro que conserva la primera definición.
+  if (pack.revision >= 21) {
+    const prior = new Map(
+      [...formalDefinitions(content)].filter(([id]) => canonicalLearningId(id) === id),
+    );
+    for (const [id, entry] of chapterAdventures) {
+      if (
+        route.findIndex((stop) => stop.id === id) >=
+        route.findIndex((stop) => stop.id === pack.chapterId)
+      )
+        continue;
+      for (const definition of entry.story.audit.definitions)
+        if (canonicalLearningId(definition.id) === definition.id && !prior.has(definition.id))
+          prior.set(definition.id, definition);
+    }
+    for (const [id, definition] of buildLearningRegistry())
+      if (canonicalLearningId(id) === id && !prior.has(id) && definition.kind !== 'speech') {
+        const { kind } = definition;
+        prior.set(id, { ...definition, kind, forms: [...definition.forms], examples: [] });
+      }
+
+    const declarations = authored.identityDeclarations ?? story.audit.definitions;
+    const claims = story.chapter.missions.flatMap(({ vocabulary }) =>
+      vocabulary.flatMap(({ teaches }) => teaches ?? []),
+    );
+    const issues = inspectLearningIdentityClaims([...prior.values(), ...declarations], claims);
+    for (const definition of declarations)
+      if (definition.id.startsWith('published.') && !prior.has(definition.id))
+        issues.push(`${definition.id}: unregistered published identity`);
+    assert.deepEqual(issues, [], issues.join('\n'));
+  }
   const properNames = [
     ...story.adventure.npcs.map(({ name }) => name),
     ...(authored.properNames ?? []),

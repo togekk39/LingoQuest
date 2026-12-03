@@ -176,6 +176,7 @@ export { chapter, installHomeContent, type HomeContent } from './home-content';
 export { homeContentFromPack } from './home-pack';
 export * from './learning-evidence';
 export * from './learning-registry';
+export { formatPlanTime, planTurnReady, type PlanScenarioState } from './plan-scenario';
 export { learningErrorFeedback } from './travel-learning';
 export { learningSkills, travelConcepts, travelCurriculum } from './travel-curriculum';
 export type { TravelReviewRow } from './travel-review';
@@ -479,7 +480,11 @@ function installedHomeAdventure() {
 }
 
 const chapterProgressSchema = z
-  .object({ travel: travelStateSchema, story: storyStateSchema.optional() })
+  .object({
+    travel: travelStateSchema,
+    story: storyStateSchema.optional(),
+    study: travelStateSchema.optional(),
+  })
   .strict();
 type ChapterProgress = z.infer<typeof chapterProgressSchema>;
 interface StoredRun {
@@ -1439,7 +1444,7 @@ export class OfflineEngine {
               targetId === learning?.conceptId && dimension === 'grammar_production',
           )
         : context.authored?.step.targets
-          ? rpgAnswerTargets(context.authored.step, parsed.answer, outcome)
+          ? rpgAnswerTargets(context.authored.step, parsed.answer, outcome, errorType)
           : exerciseEvidenceTargets(exercise, lesson.id, parsed.answer);
     const actualAlternative =
       !!scenarioVerdict?.targets?.length && outcome === 'communication_only';
@@ -1454,7 +1459,10 @@ export class OfflineEngine {
           ? `home:${chapter.revision}`
           : studyMaterialVersion(content, lesson.id)),
       timestamp: now,
-      contextId,
+      contextId: scenarioVerdict?.evidenceContext
+        ? `${contextId}:${scenarioVerdict.evidenceContext}`
+        : contextId,
+      ...(scenarioVerdict?.evidenceContext && { practiceKey: scenarioVerdict.evidenceContext }),
       format: exercise.type,
       activity: 'answer',
       outcome: evidenceOutcome ?? outcome,
@@ -1712,7 +1720,7 @@ export class OfflineEngine {
         reviewContent,
         reviewed.lesson,
         step.exercise,
-        formalTeachingKeys(state.unifiedLearning),
+        formalTeachingKeys(state.unifiedLearning, adventure.version),
         adventure.definitions,
         step.requires,
       );
@@ -1791,6 +1799,7 @@ export class OfflineEngine {
       operation: unknown,
       source: 'story' | 'study',
       entryStepId?: string,
+      studySnapshot = false,
     ) =>
       updateTravel(
         travel,
@@ -1906,6 +1915,7 @@ export class OfflineEngine {
             return true;
           },
         },
+        studySnapshot,
       );
     if (route.startsWith('/v1/auth/') || route.startsWith('/v1/sync/'))
       throw new LocalError(
@@ -1976,10 +1986,15 @@ export class OfflineEngine {
       return done({ placement, travel });
     }
     if (route === '/v1/travel') {
-      const travel = (journey().travel ??= emptyTravel());
+      const source = params.get('source') === 'story' ? 'story' : 'study';
+      const progress = journey();
+      const studySnapshot = source === 'study' && !!activeChapter.studySnapshots;
+      const travel =
+        studySnapshot && adventure && !isHomeChapter
+          ? ((progress as ChapterProgress).study ??= emptyTravel())
+          : (progress.travel ??= emptyTravel());
       upgradeTravelCheckpoints(travel, activeChapter, this.id);
-      if (method === 'POST')
-        changeTravel(travel, body, params.get('source') === 'story' ? 'story' : 'study');
+      if (method === 'POST') changeTravel(travel, body, source, undefined, studySnapshot);
       const view = travelView(travel);
       return done(
         method === 'GET' && isHomeChapter

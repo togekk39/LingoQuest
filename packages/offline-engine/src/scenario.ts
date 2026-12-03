@@ -13,6 +13,7 @@ import {
   type ScenarioLine,
   type ScenarioTurn,
   type TeamScenarioDefinition,
+  type PlanScenarioDefinition,
 } from '@lingoquest/course-pack';
 import { unifiedMasteryKey, type UnifiedEvidenceTarget } from './learning-evidence';
 import {
@@ -26,6 +27,12 @@ import {
   teamScenarioStateSchema,
   type TeamScenarioState,
 } from './team-scenario';
+import {
+  evaluatePlanTurn,
+  startPlanScenario,
+  planScenarioStateSchema,
+  type PlanScenarioState,
+} from './plan-scenario';
 import { parseScenarioLanguage } from './scenario-language';
 import type { LearningError } from './travel-learning';
 
@@ -70,12 +77,14 @@ export const scenarioStateSchema = z.union([
   menuScenarioStateSchema,
   eventScenarioStateSchema,
   teamScenarioStateSchema,
+  planScenarioStateSchema,
 ]);
 export type MenuScenarioState = z.infer<typeof menuScenarioStateSchema>;
 export type ScenarioState = z.infer<typeof scenarioStateSchema>;
 export type ScenarioReply = z.infer<typeof scenarioReplySchema>;
 export interface ScenarioVerdict {
   outcome: AnswerOutcome;
+  evidenceContext?: string;
   feedbackEs?: string;
   targets?: readonly UnifiedEvidenceTarget[];
   error?: LearningError;
@@ -88,11 +97,14 @@ export function rpgScenarioDigest(definition: ScenarioDefinition) {
 export function startScenario(definition: MenuScenarioDefinition): MenuScenarioState;
 export function startScenario(definition: EventScenarioDefinition): EventScenarioState;
 export function startScenario(definition: TeamScenarioDefinition): TeamScenarioState;
+export function startScenario(definition: PlanScenarioDefinition): PlanScenarioState;
 export function startScenario(definition: ScenarioDefinition): ScenarioState;
 export function startScenario(definition: ScenarioDefinition): ScenarioState {
   const identity = { scenarioId: definition.id, definitionDigest: rpgScenarioDigest(definition) };
   if ('kind' in definition && definition.kind === 'team')
     return startTeamScenario(definition, identity);
+  if ('kind' in definition && definition.kind === 'plan')
+    return startPlanScenario(definition, identity);
   if ('kind' in definition)
     return {
       ...identity,
@@ -611,10 +623,19 @@ export function evaluateScenarioTurn(
   )
     return evaluateEventTurn(definition, state, turn, input, personId);
   if (
+    'kind' in definition &&
+    definition.kind === 'plan' &&
+    'kind' in state &&
+    state.kind === 'plan' &&
+    turn.action === 'plan'
+  )
+    return evaluatePlanTurn(definition, state, turn, input, personId);
+  if (
     !('kind' in definition) &&
     !('kind' in state) &&
     !('focusEventIds' in turn) &&
-    turn.action !== 'team'
+    turn.action !== 'team' &&
+    turn.action !== 'plan'
   )
     return evaluateMenuTurn(definition, state, turn, input);
   return { verdict: { outcome: 'ungradable' } };

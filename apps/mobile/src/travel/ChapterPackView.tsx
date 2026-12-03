@@ -338,7 +338,7 @@ export function ChapterPackView({
                   <Button
                     key={mission.id}
                     variant="ghost"
-                    disabled={!canStartTravelMission(study, mission.id, travelChapter)}
+                    disabled={!canStartTravelMission(study, mission.id, travelChapter, true)}
                     onPress={() => {
                       setStudyError('');
                       void onStudyMission(travelChapter, mission.id).catch((error) =>

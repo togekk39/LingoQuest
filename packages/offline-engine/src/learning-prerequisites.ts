@@ -105,7 +105,10 @@ function legacyHomeLesson(event: LearningEvidence) {
     : [];
 }
 
-export function formalTeachingKeys(state: UnifiedLearningState): ReadonlySet<string> {
+export function formalTeachingKeys(
+  state: UnifiedLearningState,
+  materialVersion?: string,
+): ReadonlySet<string> {
   const keys = new Set<string>();
   for (const event of state.evidence) {
     if (
@@ -116,7 +119,9 @@ export function formalTeachingKeys(state: UnifiedLearningState): ReadonlySet<str
       continue;
     const chapterId = event.materialVersion.split(':')[0];
     if (chapterId !== 'home' && event.id.startsWith(`${chapterId}:`)) continue;
-    for (const ref of event.teaches ?? legacyHomeLesson(event)) {
+    const legacyReferences =
+      materialVersion === event.materialVersion && event.previousIdentity?.teaches;
+    for (const ref of legacyReferences || event.teaches || legacyHomeLesson(event)) {
       keys.add(teachingReferenceKey(ref));
       const equivalent =
         Object.hasOwn(textbookHomeEquivalences, ref.id) && textbookHomeEquivalences[ref.id];
@@ -236,14 +241,27 @@ export function exactRpgAssessment(
   const eventTurn =
     step.scenarioTurn && 'eventTargets' in step.scenarioTurn ? step.scenarioTurn : undefined;
   const errorTargets =
-    step.scenarioTurn && 'errorTargets' in step.scenarioTurn
-      ? (step.scenarioTurn.errorTargets ?? [])
+    step.scenarioTurn?.action === 'plan'
+      ? []
+      : step.scenarioTurn && 'errorTargets' in step.scenarioTurn
+        ? (step.scenarioTurn.errorTargets ?? [])
+        : [];
+  const planErrors =
+    step.scenarioTurn?.action === 'plan'
+      ? Object.values(step.scenarioTurn.errorTargets ?? {}).map((targets) => ({ targets }))
       : [];
   for (const { targets } of [
-    ...(step.scenarioTurn?.formTargets ?? []),
+    ...(step.scenarioTurn && 'formTargets' in step.scenarioTurn
+      ? (step.scenarioTurn.formTargets ?? [])
+      : []),
+    ...Object.values(step.scenarioTurn?.action === 'plan' ? step.scenarioTurn.targets : {}).map(
+      (targets) => ({ targets }),
+    ),
     ...(eventTurn?.eventTargets ?? []),
     ...(step.scenarioTurn?.action === 'team' ? (step.scenarioTurn.taskTargets ?? []) : []),
     ...errorTargets,
+    ...planErrors,
+    ...Object.values(step.errorTargets ?? {}).map((targets) => ({ targets })),
   ]) {
     const keys = targets.map(unifiedMasteryKey);
     if (new Set(keys).size !== keys.length || keys.some((key) => !declaredTargets.has(key)))

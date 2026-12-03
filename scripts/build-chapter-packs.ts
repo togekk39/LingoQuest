@@ -29,11 +29,17 @@ import {
   type ChapterPack,
   type CoursePayload,
 } from '@lingoquest/course-pack';
-import { loadChapterAudio, loadChapterImages, loadNpcVoice } from './chapter-media';
+import {
+  loadAuthoredChapterAudio,
+  loadChapterAudio,
+  loadChapterImages,
+  loadNpcVoice,
+} from './chapter-media';
 
 const root = new URL('../apps/mobile/public/chapter-packs/', import.meta.url);
 const catalogPath = new URL(CHAPTER_CATALOG_FILE, root);
-const previousCatalogPath = new URL('catalog-v14.json', root);
+const previousCatalogPath = new URL('catalog-v15.json', root);
+const beforeNpcVoiceCatalogPath = new URL('catalog-v14.json', root);
 const course = bundled.payload as CoursePayload;
 const source: Record<string, ChapterLessonSource> = {
   ...westernChapterLessons,
@@ -134,7 +140,7 @@ async function verifyCatalog(catalog: ChapterCatalog, checkAuthoredStory = true)
       (!pack.story || authored.phrases.some((phrase) => !Object.hasOwn(pack.audio, phrase)))
     )
       throw new Error(`Missing story data or audio for ${id}.`);
-    if (authored && entry.revision >= NPC_VOICE_PACK_REVISION)
+    if (authored && !authored.legacyNpcAudio && entry.revision >= NPC_VOICE_PACK_REVISION)
       for (const phrase of adventureNpcPhrases(authored.story))
         if (!Object.hasOwn(pack.audio, npcVoiceKey(phrase)))
           throw new Error(`Missing NPC voice for ${id}: ${phrase}`);
@@ -149,13 +155,25 @@ async function verifyVoiceOnlyRevisions(catalog: ChapterCatalog, previous: Chapt
     if (catalog.chapters[id].revision !== NPC_VOICE_PACK_REVISION) continue;
     const load = async (revision: number) =>
       parseChapterPack(await readFile(chapterPath(revision, id), 'utf8'), id);
-    const { audio, revision: _revision, sha256: _digest, ...current } =
-      await load(NPC_VOICE_PACK_REVISION);
-    const { audio: oldAudio, revision: _oldRevision, sha256: _oldDigest, ...prior } =
-      await load(previous.chapters[id].revision);
+    const {
+      audio,
+      revision: _revision,
+      sha256: _digest,
+      ...current
+    } = await load(NPC_VOICE_PACK_REVISION);
+    const {
+      audio: oldAudio,
+      revision: _oldRevision,
+      sha256: _oldDigest,
+      ...prior
+    } = await load(previous.chapters[id].revision);
     assert.deepEqual(current, prior, `Voice revision changes chapter data for ${id}.`);
     for (const [phrase, clip] of Object.entries(oldAudio))
-      assert.deepEqual(audio[phrase], clip, `Voice revision changes the original ${id} audio for ${phrase}.`);
+      assert.deepEqual(
+        audio[phrase],
+        clip,
+        `Voice revision changes the original ${id} audio for ${phrase}.`,
+      );
   }
 }
 
@@ -168,7 +186,16 @@ async function main() {
   if (verifyOnly) {
     await verifyCatalog(catalog);
     await verifyCatalog(previousCatalog, false);
-    await verifyVoiceOnlyRevisions(catalog, previousCatalog);
+    for (const { id } of route)
+      assert.ok(
+        catalog.chapters[id].revision >= previousCatalog.chapters[id].revision,
+        `Current catalog rolls back ${id}.`,
+      );
+    const beforeNpcVoiceCatalog = chapterCatalogSchema.parse(
+      JSON.parse(await readFile(beforeNpcVoiceCatalogPath, 'utf8')),
+    );
+    await verifyCatalog(beforeNpcVoiceCatalog, false);
+    await verifyVoiceOnlyRevisions(previousCatalog, beforeNpcVoiceCatalog);
     for (const name of [
       'catalog-v13.json',
       'catalog-v12.json',
@@ -238,12 +265,13 @@ async function main() {
       for (const phrase of phrases)
         if (Object.hasOwn(other.audio, phrase)) reusable[phrase] ??= other.audio[phrase];
     }
+    Object.assign(reusable, await loadAuthoredChapterAudio(id, phrases));
     const newPhrases = phrases.filter((phrase) => !Object.hasOwn(reusable, phrase));
     const generated = await loadChapterAudio(newPhrases);
     const audio = Object.fromEntries(
       phrases.map((phrase) => [phrase, reusable[phrase] ?? generated[phrase]]),
     );
-    if (authored && revision >= NPC_VOICE_PACK_REVISION) {
+    if (authored && !authored.legacyNpcAudio && revision >= NPC_VOICE_PACK_REVISION) {
       const npcPhrases = adventureNpcPhrases(authored.story);
       const rendered = await loadNpcVoice(
         npcPhrases.filter((phrase) => !Object.hasOwn(previous.audio, npcVoiceKey(phrase))),

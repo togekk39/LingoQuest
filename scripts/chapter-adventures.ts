@@ -39,6 +39,12 @@ import { salvadorAdventure } from '../content/source/salvador-story';
 import { salvadorDefinitions } from '../content/source/salvador-lessons';
 import { salvadorChallenges, salvadorPractice } from '../content/source/salvador-practice';
 import salvadorReview from '../content/source/salvador-rpg-review.json';
+import { lisbonChapter } from '../content/source/lisbon-missions';
+import { lisbonAdventure } from '../content/source/lisbon-story';
+import { lisbonDefinitions } from '../content/source/lisbon-lessons';
+import { lisbonPractice, lisbonChallenges } from '../content/source/lisbon-practice';
+import lisbonReview from '../content/source/lisbon-rpg-review.json';
+import { planScenarioPhrases } from '../packages/offline-engine/src/plan-scenario';
 import { teamScenarioPhrases } from '../packages/offline-engine/src/team-scenario';
 import { eventScenarioPhrases } from '../packages/offline-engine/src/event-scenario';
 import { menuScenarioPhrases } from '../packages/offline-engine/src/scenario';
@@ -133,7 +139,10 @@ function adventurePhrases({
   return [
     ...adventure.dialogues.flatMap(({ line }) => (line ? [line.en] : [])),
     ...(adventure.repairPhrases?.map(({ phrase }) => phrase.en) ?? []),
-    ...chapter.missions.flatMap(({ vocabulary, steps }) => [
+    ...chapter.missions.flatMap(({ vocabulary, steps, scenario }) => [
+      ...(scenario && 'kind' in scenario && scenario.kind === 'plan'
+        ? planScenarioPhrases(scenario)
+        : []),
       ...vocabulary.flatMap(({ term, example }) => [term, example.en]),
       ...steps.flatMap((step) => {
         if (step.type === 'dialogue') return step.line ? [step.line.en] : [];
@@ -160,7 +169,9 @@ export function adventureNpcPhrases({ chapter }: { chapter: TravelChapter }) {
               ? menuScenarioPhrases(scenario)
               : scenario.kind === 'team'
                 ? teamScenarioPhrases(scenario)
-                : eventScenarioPhrases(scenario)
+                : scenario.kind === 'plan'
+                  ? planScenarioPhrases(scenario)
+                  : eventScenarioPhrases(scenario)
             : []),
           ...steps.flatMap((step) =>
             step.type === 'exercise'
@@ -328,12 +339,60 @@ export const salvadorStory = {
   },
 };
 
+const lisbonSteps = [
+  ...lisbonChapter.missions.flatMap(({ steps }) => steps),
+  ...lisbonPractice,
+  ...Object.values(lisbonChallenges).flat(),
+];
+const lisbonReferenceIds = new Set(
+  lisbonSteps.flatMap(
+    (step) =>
+      (step.type === 'teach'
+        ? step.instruction?.references
+        : step.type === 'exercise'
+          ? step.requires
+          : undefined
+      )?.map(({ id }) => id) ?? [],
+  ),
+);
+const lisbonAudit: RpgAdventureAudit = {
+  ...lisbonReview,
+  definitions: [
+    ...lisbonDefinitions,
+    ...salvadorDefinitions.filter(({ id }) => lisbonReferenceIds.has(id)),
+    ...homeFoundationLearningDefinitions.filter(
+      ({ id }) => id.startsWith('lex.number.') && lisbonReferenceIds.has(id),
+    ),
+  ],
+};
+export const lisbonStory = {
+  chapter: lisbonChapter,
+  adventure: lisbonAdventure,
+  practice: lisbonPractice,
+  supportingLessons: [],
+  challenges: {
+    grammar_rush: lisbonChallenges.grammar_rush.map(({ exercise }) => exercise),
+    cloze_battle: lisbonChallenges.cloze_battle.map(({ exercise }) => exercise),
+    reading_quest: lisbonChallenges.reading_quest.map(({ exercise }) => exercise),
+  },
+  audit: {
+    ...lisbonAudit,
+    definitions: portableDefinitions(
+      lisbonChapter,
+      lisbonPractice,
+      courseUnits.find(({ id }) => id === 'u06')!.lessons.map(({ id }) => id),
+      lisbonAudit,
+    ),
+  },
+};
+
 type AuthoredAdventure =
   | typeof homeStory
   | typeof mexicoStory
   | typeof cartagenaStory
   | typeof cuscoStory
-  | typeof salvadorStory;
+  | typeof salvadorStory
+  | typeof lisbonStory;
 
 export function reviewedAdventure(story: AuthoredAdventure) {
   if (!('runtime' in story)) return story;
@@ -355,6 +414,8 @@ export const chapterAdventures = new Map<
     phrases: string[];
     properNames?: string[];
     reuseAudioFrom?: string[];
+    legacyNpcAudio?: true;
+    identityDeclarations?: RpgAdventureAudit['definitions'];
   }
 >([
   [
@@ -413,6 +474,17 @@ export const chapterAdventures = new Map<
       properNames: ['Cusco', 'Nora', 'Ana', 'Diego', 'Sam', 'Luz'],
       reuseAudioFrom: ['home', 'mexico', 'colombia'],
       phrases: adventurePhrases(cuscoStory),
+    },
+  ],
+  [
+    lisbonStory.chapter.id,
+    {
+      story: lisbonStory,
+      legacyNpcAudio: true,
+      identityDeclarations: lisbonDefinitions,
+      properNames: ['Belém', 'Lisbon', 'Bia', 'Noah', 'Mia', 'Eva', 'Leo'],
+      reuseAudioFrom: ['home', 'mexico', 'colombia', 'peru', 'brazil'],
+      phrases: adventurePhrases(lisbonStory),
     },
   ],
   [

@@ -3,6 +3,7 @@ import {
   judgeAnswer,
   type Answer,
   type AnswerOutcome,
+  type LearningError,
 } from '@lingoquest/contracts';
 import { unifiedMasteryKey, type UnifiedEvidenceTarget } from './learning-evidence';
 import type { TravelExerciseStep } from './travel-content';
@@ -49,7 +50,10 @@ export function rpgAnswerTargets(
   step: TravelExerciseStep,
   answer: Answer,
   outcome: AnswerOutcome,
+  error?: LearningError,
 ): UnifiedEvidenceTarget[] {
+  if (step.errorTargets && (outcome === 'incorrect' || outcome === 'context_mismatch'))
+    return [...(error ? (step.errorTargets[error] ?? []) : [])];
   const groups = step.answerEvidence;
   if (!groups) return [...(step.targets ?? [])];
   if (outcome === 'target') {

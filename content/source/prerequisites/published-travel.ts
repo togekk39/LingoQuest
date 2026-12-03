@@ -1,3 +1,4 @@
+import { lisbonCardWords } from './lisbon-identities';
 import type { PrerequisiteFile } from '../../../packages/course-pack/src/prerequisites';
 
 type Target = PrerequisiteFile['targets'][number];
@@ -393,7 +394,7 @@ export const travelCards: Record<string, readonly ChapterCard[]> = {
           evidence: ['going to', 'I’ll text the group'],
         },
       ],
-      vocabulary: ['inside', 'until six', 'text the group', 'library'],
+      vocabulary: Object.keys(lisbonCardWords),
       question: ['future', 'inside', 'until six'],
       practice: ['future', 'text the group', 'library'],
     },

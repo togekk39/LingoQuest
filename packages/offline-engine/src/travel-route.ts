@@ -158,6 +158,7 @@ export const route: Destination[] = [
     band: 'A2',
     position: [-9.1393, 38.7223],
     unitId: 'u06',
+    storyPublished: true,
   },
   {
     id: 'miami',
