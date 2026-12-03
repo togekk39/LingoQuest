@@ -105,7 +105,7 @@ test('an unfinished revision 12 order keeps its draft when the scenario is intro
   );
   assert.ok(firstTurn >= 0);
   assert.equal(travel.active?.stepId, mission.steps[firstTurn].id);
-  assert.equal(travel.active?.contentRevision, revision);
+  assert.equal(travel.active?.contentRevision, currentChapter.revision);
   assert.notEqual(travel.active?.token, oldToken);
   assert.deepEqual(
     travel.active?.scenario && 'lines' in travel.active.scenario

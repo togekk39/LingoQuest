@@ -271,7 +271,7 @@ test('Cusco upgrades a real revision 14 inquiry without losing its draft, witnes
   const before = player.saved().unifiedLearning.evidence;
   player.upgrade();
   const upgraded = await player.travel(undefined, 'story');
-  assert.equal(upgraded.active?.contentRevision, currentRevision);
+  assert.equal(upgraded.active?.contentRevision, packAt(currentRevision).story!.chapter.revision);
   assert.equal(upgraded.active?.token, original.active?.token);
   assert.equal(upgraded.active?.scenarioSpeaker, 'luz');
   assert.deepEqual(upgraded.active?.answer, { text: 'When did you take' });

@@ -4,6 +4,7 @@ import test from 'node:test';
 import {
   CHAPTER_CATALOG_FILE,
   chapterCatalogSchema,
+  npcVoiceKey,
   parseChapterPack,
 } from '@lingoquest/course-pack';
 import { g, p, w } from '../../../content/source/salvador-lessons';
@@ -161,6 +162,8 @@ async function play(player: Learner, mission: TravelMission, route = 0, checkRes
         state = await player.travel(response(activeToken, input));
         assert.equal(state.active?.result?.outcome, expected, `${step.id}: ${input}`);
         if (reply) assert.equal(state.active?.scenarioReply?.line.en, reply);
+        const replyPhrase = state.active?.scenarioReply?.line.en;
+        if (replyPhrase) assert.ok(pack.audio[npcVoiceKey(replyPhrase)]?.dataBase64, replyPhrase);
         if (expected === 'target' || expected === 'communication_only') {
           if (input.startsWith('Can Sam ')) assert.deepEqual(team(state).work, before.work);
           if (step.scenarioTurn.assign && expected === 'target') {

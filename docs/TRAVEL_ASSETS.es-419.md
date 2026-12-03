@@ -12,3 +12,5 @@
 - `Journal-SemiBold.ttf` es una versión estática con un nombre nuevo derivada de la fuente variable Lora bajo la Licencia de Fuentes Abiertas de SIL. [Fuente Lora](https://github.com/google/fonts/tree/main/ofl/lora) · [Licencia incluida](../apps/mobile/assets/travel/Lora-OFL.txt)
 
 Las cuatro portadas nuevas son ilustraciones originales de ImageGen para Lisboa, Hong Kong, Estambul y Sídney. Los nombres de archivo identifican las ciudades y el generador vincula cada recurso al ID existente del paquete. Las portadas anteriores siguen en sus paquetes históricos inmutables. [Validación de la ruta global](PHASE_5D_GLOBAL_ROUTE_REBALANCE.es-419.md)
+
+Las respuestas dinámicas de personajes de las primeras cinco aventuras usan audio generado sin conexión con el modelo LJSpeech medio de Piper en inglés estadounidense. Los datos de entrenamiento de LJ Speech son de dominio público. Los paquetes descargables incluyen únicamente los MP3 generados. [Procedencia e instrucciones](PHASE_5D_NPC_VOICE.es-419.md)

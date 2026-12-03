@@ -1,4 +1,12 @@
-import React, { useContext, useEffect, useImperativeHandle, useRef, useState } from 'react';
+import React, {
+  useCallback,
+  useContext,
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import {
   Image,
   Keyboard,
@@ -9,9 +17,11 @@ import {
   type ImageSourcePropType,
 } from 'react-native';
 import { Check, Compass, RotateCcw, Stamp, Volume2 } from 'lucide-react-native';
+import { npcVoiceKey } from '@lingoquest/course-pack';
 import {
   chapter as homeChapter,
   eventScenarioReady,
+  menuReplyAudio,
   teamTurnReady,
   travelStepVocabulary,
   travelStoryReply,
@@ -22,6 +32,7 @@ import {
   type TravelState,
 } from '@lingoquest/offline-engine';
 import { api } from '../lib/api';
+import { getInstalledChapter } from '../lib/chapterPacks';
 import {
   Action,
   ErrorCard,
@@ -46,7 +57,6 @@ import {
 } from '../Journal';
 import { useTheme } from '../theme';
 import { Celebration } from '../motion';
-import { getAvailableChapterAudio } from '../features/offlineSpeech';
 import { useChapterAudio } from './useChapterAudio';
 import { EventJournal } from './EventJournal';
 import { TeamBoard } from './TeamBoard';
@@ -264,7 +274,7 @@ export function TravelFlow({
     </View>
   );
   const Section = inline ? StoryActivity : Notebook;
-  const { play, playSequence, stop, speechMessage } = useChapterAudio(
+  const { play, playSequence, playDownloadedSequence, stop, speechMessage } = useChapterAudio(
     chapter.id,
     mission.authoredAudio,
   );
@@ -325,14 +335,32 @@ export function TravelFlow({
       ? travelStoryReply(step, current)
       : undefined;
   const replyPhrase = storyReply?.line.en;
-  const dynamicPhrase = (timeline || team) && current.scenarioReply ? replyPhrase : undefined;
-  const [availableReply, setAvailableReply] = useState<string>();
+  const replyKeys = useMemo(
+    () =>
+      replyPhrase
+        ? menuReplyAudio(scenario, current.scenario, scenarioTurn, replyPhrase).map(npcVoiceKey)
+        : undefined,
+    [current.scenario, replyPhrase, scenario, scenarioTurn],
+  );
+  const legacyReply = !current.scenarioReply;
+  const [availableReply, setAvailableReply] = useState<{
+    chapterId: string;
+    keys: readonly string[];
+    source: 'downloaded' | 'legacy';
+  }>();
   useEffect(() => {
-    if (!dynamicPhrase) return;
+    if (!replyKeys || !replyPhrase) return;
     let active = true;
-    void getAvailableChapterAudio(chapter.id, dynamicPhrase)
-      .then((clip) => {
-        if (active) setAvailableReply(clip ? dynamicPhrase : undefined);
+    void getInstalledChapter(chapter.id)
+      .then((pack) => {
+        if (!active) return;
+        const source =
+          pack && replyKeys.every((key) => Object.hasOwn(pack.audio, key))
+            ? 'downloaded'
+            : legacyReply || ((timeline || team) && pack && Object.hasOwn(pack.audio, replyPhrase))
+              ? 'legacy'
+              : undefined;
+        setAvailableReply(source && { chapterId: chapter.id, keys: replyKeys, source });
       })
       .catch(() => {
         if (active) setAvailableReply(undefined);
@@ -340,17 +368,19 @@ export function TravelFlow({
     return () => {
       active = false;
     };
-  }, [chapter.id, dynamicPhrase]);
-  const replyAudio = current.scenarioReply
-    ? dynamicPhrase && dynamicPhrase === availableReply
-      ? dynamicPhrase
-      : undefined
-    : replyPhrase;
+  }, [chapter.id, legacyReply, replyKeys, replyPhrase, team, timeline]);
+  const replySource =
+    availableReply?.keys === replyKeys && availableReply?.chapterId === chapter.id
+      ? availableReply.source
+      : undefined;
+  const playReply = useCallback(() => {
+    if (replySource === 'downloaded' && replyKeys) void playDownloadedSequence(replyKeys);
+    else if (replySource === 'legacy' && replyPhrase) void play(replyPhrase, inline);
+  }, [inline, play, playDownloadedSequence, replyKeys, replyPhrase, replySource]);
   const dialogueAudio = !current.finished && step.type === 'dialogue' ? step.line?.en : undefined;
-  const lineAudio = dialogueAudio ?? replyAudio;
   const referenceAudio =
     word?.term ??
-    lineAudio ??
+    dialogueAudio ??
     (!current.finished && !prerequisiteBlocked && step.type === 'exercise'
       ? step.audio
       : undefined);
@@ -360,9 +390,10 @@ export function TravelFlow({
   const { revealItem } = useContext(InputViewportContext);
   const hasFeedback = !!current.result;
   useEffect(() => {
-    const text = word?.term ?? lineAudio;
+    const text = word?.term ?? dialogueAudio;
     if (text) void play(text, inline);
-  }, [current.token, inline, lineAudio, play, word]);
+    else playReply();
+  }, [current.token, dialogueAudio, inline, play, playReply, word]);
   useEffect(() => {
     if (embedded?.translationsVisible && (step.type === 'teach' || step.type === 'dialogue'))
       lastTranslation.current = translationKey;
@@ -614,14 +645,11 @@ export function TravelFlow({
               line={storyReply.line}
               showTranslation={embedded.translationsVisible}
               onToggleTranslation={embedded.onToggleTranslation}
-              onListen={replyAudio ? () => void play(replyAudio, true) : undefined}
+              onListen={replySource ? playReply : undefined}
               disabled={busy}
             />
           ) : (
-            <Phrase
-              {...storyReply.line}
-              play={replyAudio ? (text) => void play(text) : undefined}
-            />
+            <Phrase {...storyReply.line} play={replySource ? playReply : undefined} />
           )}
         </View>
       )}
@@ -989,7 +1017,9 @@ export function TravelFlow({
         onListen: referenceAudio
           ? () =>
               step.type === 'exercise' ? listenExercise(referenceAudio) : void play(referenceAudio)
-          : undefined,
+          : replySource
+            ? playReply
+            : undefined,
       }}
       onVoiceSettings={
         step.type !== 'speak'

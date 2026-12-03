@@ -87,6 +87,14 @@ async function observeLocalMedia(page: Page) {
   });
 }
 
+async function replayScenarioReply(page: Page, clips: number) {
+  const before = await page.evaluate(() => window.cartagenaMedia.length);
+  await scenarioReply(page).getByRole('button', exact('Escuchar frase')).click();
+  await expect
+    .poll(() => page.evaluate(() => window.cartagenaMedia.length))
+    .toBeGreaterThanOrEqual(before + clips);
+}
+
 async function provideLocalRecordingInput(page: Page) {
   await page.addInitScript(() => {
     navigator.mediaDevices.getUserMedia = async () => {
@@ -723,6 +731,7 @@ test('a mobile learner completes Cartagena and two stateful orders offline', asy
           await expect(scenarioReply(page)).toContainText(/chicken with rice/i);
           await expect(scenarioReply(page)).toContainText(/a cup of coffee for Sam/i);
           await expect(scenarioReply(page)).toContainText(/is that right\?/i);
+          await replayScenarioReply(page, 3);
           const accepted = (await answerEvidence(page, step.id)).at(-1);
           expect(accepted).toMatchObject({ outcome: 'communication_only', independent: false });
           expect(accepted?.targets).not.toContainEqual(
@@ -793,6 +802,7 @@ test('a mobile learner completes Cartagena and two stateful orders offline', asy
           await expect(scenarioReply(page)).toContainText(/chicken with rice/i);
           await expect(scenarioReply(page)).toContainText(/water for Sam/i);
           await expect(scenarioReply(page)).not.toContainText(/coffee/i);
+          await replayScenarioReply(page, 3);
           const changed = await scenarioState(page);
           expect(changed?.lines.map(({ itemId }) => itemId).sort()).toEqual([
             'chicken-rice',
@@ -812,6 +822,7 @@ test('a mobile learner completes Cartagena and two stateful orders offline', asy
           await submitText(page, step.id, 'Can I have the check, please?');
           await expect(feedback(page)).toContainText('¡Muy bien!');
           await expect(scenarioBill(page)).toContainText(/COP\s*\$?\s*28[,.]000/i);
+          await replayScenarioReply(page, 1);
           expect(await scenarioState(page)).toMatchObject({ total: 28_000, phase: 'complete' });
           break;
         }
