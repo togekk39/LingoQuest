@@ -3,29 +3,29 @@
   "schemaVersion": 1,
   "chapters": {
     "home": {
-      "revision": 11,
-      "sizeBytes": 8169348,
-      "sha256": "98b8caa6b763c34afd43d6bfcf6301eea3397b697d2d2f7d5122e8ce755cebf4"
+      "revision": 20,
+      "sizeBytes": 8175382,
+      "sha256": "bfa35c8049d979e1a176f86235d2cf35358e7622acd572beebbbec6da0014ab4"
     },
     "mexico": {
-      "revision": 10,
-      "sizeBytes": 4392225,
-      "sha256": "01653051ee898d0374ba38ddfcadee138fdec7f2550822deb4385869d7df90ba"
+      "revision": 20,
+      "sizeBytes": 4475580,
+      "sha256": "2cd0cc799c2ae83d924b5d443b02da5f6088e2f2d942737fab30888474364c20"
     },
     "colombia": {
-      "revision": 13,
-      "sizeBytes": 4069366,
-      "sha256": "bfaf79f1f7268180037e6068e0c8be52acdcaf85d0f40605d56c161307c07882"
+      "revision": 20,
+      "sizeBytes": 6533072,
+      "sha256": "f8cbf82f51d9ea2bb7e336ace596ac1d773717ec164482c14639e26fe622ea20"
     },
     "peru": {
-      "revision": 15,
-      "sizeBytes": 3704087,
-      "sha256": "68c5e2442ef1d2ea4d6ee90d9ab423e297bd39d4fb1c31c817f644d9d0d787be"
+      "revision": 20,
+      "sizeBytes": 3830612,
+      "sha256": "ddcfbfdc1799eba13a5e77220d25e38b6c4aa14e3eb1b0a5c5b574312908a52d"
     },
     "brazil": {
-      "revision": 19,
-      "sizeBytes": 4374456,
-      "sha256": "04eade182c7c36f2c2f644d0b679298241eb880d52eec604c7471454121285f7"
+      "revision": 20,
+      "sizeBytes": 5235758,
+      "sha256": "1c0fb713810c649cc9e13363d9dc0acc3124a69d2cd8aa76c6b4ac195235234b"
     },
     "chile": {
       "revision": 21,

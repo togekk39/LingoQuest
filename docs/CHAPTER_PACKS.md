@@ -30,4 +30,6 @@ Catalog v9 serves Peru 14 to clients that understand event timelines. Catalog v8
 
 Catalog v14 serves revision 19 for Salvador and four replacement cards under the existing IDs. Keep catalog v13 and its revisions. The reader labels older downloaded cards and keeps them playable offline until the learner downloads their replacement. Evidence retains its original version. [Global route validation](PHASE_5D_GLOBAL_ROUTE_REBALANCE.md)
 
-Catalog v16 serves Lisbon 21 with corrected learning identities and plan parsing. Keep v15 and revision 20, v14 and Lisbon 19, and the historical Valparaíso packs immutable. [Lisbon validation](PHASE_5D_LISBON_VALIDATION.md)
+Catalog v15 serves revision 20 for the five adventures from Home to Salvador. NPC voice assets use separate audio keys. Update the installed chapter to get its voice clips. Catalogs v14 and earlier keep their existing bytes. See the build instructions and checksum register. [NPC voice validation](PHASE_5D_NPC_VOICE.md)
+
+Catalog v16 serves Lisbon 21 with corrected learning identities and plan parsing. It also serves the five earlier adventures with their offline NPC voices. Keep the published v15 catalog and all existing pack revisions immutable. The earlier Lisbon preview catalog remains at its pinned build commit. [Lisbon validation](PHASE_5D_LISBON_VALIDATION.md)

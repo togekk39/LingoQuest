@@ -11,12 +11,14 @@ import {
 import { rpgScenarioDigest } from '../packages/offline-engine/src/scenario';
 import { westernChapterLessons } from '../content/source/chapter-lessons-west';
 import { easternChapterLessons } from '../content/source/chapter-lessons-east';
-import { chapterAdventures, reviewedAdventure } from './chapter-adventures';
+import { adventureNpcPhrases, chapterAdventures, reviewedAdventure } from './chapter-adventures';
 import bundled from '../apps/mobile/src/content/bundled-course.json';
 import {
   CHAPTER_PACK_FORMAT,
   CHAPTER_PACK_SCHEMA_VERSION,
   CHAPTER_CATALOG_FILE,
+  NPC_VOICE_PACK_REVISION,
+  npcVoiceKey,
   chapterCatalogSchema,
   chapterLessonPhrases,
   parseChapterPack,
@@ -27,11 +29,17 @@ import {
   type ChapterPack,
   type CoursePayload,
 } from '@lingoquest/course-pack';
-import { loadAuthoredChapterAudio, loadChapterAudio, loadChapterImages } from './chapter-media';
+import {
+  loadAuthoredChapterAudio,
+  loadChapterAudio,
+  loadChapterImages,
+  loadNpcVoice,
+} from './chapter-media';
 
 const root = new URL('../apps/mobile/public/chapter-packs/', import.meta.url);
 const catalogPath = new URL(CHAPTER_CATALOG_FILE, root);
 const previousCatalogPath = new URL('catalog-v15.json', root);
+const beforeNpcVoiceCatalogPath = new URL('catalog-v14.json', root);
 const course = bundled.payload as CoursePayload;
 const source: Record<string, ChapterLessonSource> = {
   ...westernChapterLessons,
@@ -132,10 +140,41 @@ async function verifyCatalog(catalog: ChapterCatalog, checkAuthoredStory = true)
       (!pack.story || authored.phrases.some((phrase) => !Object.hasOwn(pack.audio, phrase)))
     )
       throw new Error(`Missing story data or audio for ${id}.`);
+    if (authored && !authored.legacyNpcAudio && entry.revision >= NPC_VOICE_PACK_REVISION)
+      for (const phrase of adventureNpcPhrases(authored.story))
+        if (!Object.hasOwn(pack.audio, npcVoiceKey(phrase)))
+          throw new Error(`Missing NPC voice for ${id}: ${phrase}`);
     for (const [key, media] of Object.entries(pack.images)) verifyMedia(media, `${id}/${key}`);
     for (const [text, media] of Object.entries(pack.audio)) verifyMedia(media, `${id}/${text}`);
   }
   console.log(`Verified ${route.length} chapter packs.`);
+}
+
+async function verifyVoiceOnlyRevisions(catalog: ChapterCatalog, previous: ChapterCatalog) {
+  for (const id of chapterAdventures.keys()) {
+    if (catalog.chapters[id].revision !== NPC_VOICE_PACK_REVISION) continue;
+    const load = async (revision: number) =>
+      parseChapterPack(await readFile(chapterPath(revision, id), 'utf8'), id);
+    const {
+      audio,
+      revision: _revision,
+      sha256: _digest,
+      ...current
+    } = await load(NPC_VOICE_PACK_REVISION);
+    const {
+      audio: oldAudio,
+      revision: _oldRevision,
+      sha256: _oldDigest,
+      ...prior
+    } = await load(previous.chapters[id].revision);
+    assert.deepEqual(current, prior, `Voice revision changes chapter data for ${id}.`);
+    for (const [phrase, clip] of Object.entries(oldAudio))
+      assert.deepEqual(
+        audio[phrase],
+        clip,
+        `Voice revision changes the original ${id} audio for ${phrase}.`,
+      );
+  }
 }
 
 async function main() {
@@ -147,8 +186,17 @@ async function main() {
   if (verifyOnly) {
     await verifyCatalog(catalog);
     await verifyCatalog(previousCatalog, false);
+    for (const { id } of route)
+      assert.ok(
+        catalog.chapters[id].revision >= previousCatalog.chapters[id].revision,
+        `Current catalog rolls back ${id}.`,
+      );
+    const beforeNpcVoiceCatalog = chapterCatalogSchema.parse(
+      JSON.parse(await readFile(beforeNpcVoiceCatalogPath, 'utf8')),
+    );
+    await verifyCatalog(beforeNpcVoiceCatalog, false);
+    await verifyVoiceOnlyRevisions(previousCatalog, beforeNpcVoiceCatalog);
     for (const name of [
-      'catalog-v14.json',
       'catalog-v13.json',
       'catalog-v12.json',
       'catalog-v11.json',
@@ -223,7 +271,17 @@ async function main() {
     const audio = Object.fromEntries(
       phrases.map((phrase) => [phrase, reusable[phrase] ?? generated[phrase]]),
     );
-    if (id === 'home')
+    if (authored && !authored.legacyNpcAudio && revision >= NPC_VOICE_PACK_REVISION) {
+      const npcPhrases = adventureNpcPhrases(authored.story);
+      const rendered = await loadNpcVoice(
+        npcPhrases.filter((phrase) => !Object.hasOwn(previous.audio, npcVoiceKey(phrase))),
+      );
+      for (const phrase of npcPhrases) {
+        const key = npcVoiceKey(phrase);
+        audio[key] = previous.audio[key] ?? rendered[key];
+      }
+    }
+    if (id === 'home' || (authored && revision === NPC_VOICE_PACK_REVISION))
       for (const [phrase, clip] of Object.entries(previous.audio)) audio[phrase] ??= clip;
     const text = serializeChapterPack({
       format: CHAPTER_PACK_FORMAT,

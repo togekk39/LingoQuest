@@ -253,6 +253,8 @@ export type CourseLesson = CoursePayload['lessons'][string];
 export const CHAPTER_PACK_FORMAT = 'lingoquest-chapter-pack' as const;
 export const CHAPTER_PACK_SCHEMA_VERSION = 1 as const;
 export const CHAPTER_CATALOG_FILE = 'catalog-v16.json';
+export const NPC_VOICE_PACK_REVISION = 20;
+export const npcVoiceKey = (phrase: string) => `NPC reply: ${phrase}`;
 export const MAX_CHAPTER_PACK_BYTES = 8 * 1024 * 1024;
 export const MAX_CHAPTER_CATALOG_BYTES = 64 * 1024;
 const chapterIdSchema = z.string().regex(/^[a-z][a-z-]{0,39}$/);

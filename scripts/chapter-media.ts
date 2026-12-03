@@ -1,10 +1,11 @@
 import { execFile } from 'node:child_process';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { promisify } from 'node:util';
+import { fileURLToPath } from 'node:url';
+import { MAX_CHAPTER_PACK_BYTES, npcVoiceKey, type ChapterMedia } from '@lingoquest/course-pack';
 import lisbonVoices from '../content/media/lisbon/index.json';
-import type { ChapterMedia } from '@lingoquest/course-pack';
 
 const run = promisify(execFile);
 const mobileAssets = new URL('../apps/mobile/assets/', import.meta.url);
@@ -302,4 +303,38 @@ export async function loadChapterAudio(
     );
   }
   return Object.fromEntries(entries);
+}
+
+export async function loadNpcVoice(
+  phrases: readonly string[],
+): Promise<Record<string, ChapterMedia>> {
+  if (!phrases.length) return {};
+  const model = process.env.NPC_VOICE_MODEL;
+  if (!model)
+    throw new Error(
+      'Set NPC_VOICE_MODEL to the Piper LJSpeech model / Define NPC_VOICE_MODEL con el modelo LJSpeech de Piper.',
+    );
+  const dir = await mkdtemp(join(tmpdir(), 'lingoquest-npc-voice-'));
+  try {
+    const source = join(dir, 'phrases.json');
+    await writeFile(source, JSON.stringify(phrases));
+    const renderer = fileURLToPath(new URL('render-npc-voice.py', import.meta.url));
+    const { stdout } = await run(
+      process.env.NPC_VOICE_PYTHON ?? 'python3',
+      [renderer, resolve(model), source],
+      { encoding: 'utf8', maxBuffer: MAX_CHAPTER_PACK_BYTES },
+    );
+    const clips = JSON.parse(stdout) as Record<string, string>;
+    return Object.fromEntries(
+      phrases.map((phrase) => [
+        npcVoiceKey(phrase),
+        {
+          mimeType: 'audio/mpeg',
+          dataBase64: clips[phrase],
+        },
+      ]),
+    );
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
 }

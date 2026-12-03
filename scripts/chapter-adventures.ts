@@ -47,6 +47,7 @@ import lisbonReview from '../content/source/lisbon-rpg-review.json';
 import { planScenarioPhrases } from '../packages/offline-engine/src/plan-scenario';
 import { teamScenarioPhrases } from '../packages/offline-engine/src/team-scenario';
 import { eventScenarioPhrases } from '../packages/offline-engine/src/event-scenario';
+import { menuScenarioPhrases } from '../packages/offline-engine/src/scenario';
 import cartagenaReview from '../content/source/cartagena-rpg-review.json';
 import {
   formalDefinitions,
@@ -139,12 +140,8 @@ function adventurePhrases({
     ...adventure.dialogues.flatMap(({ line }) => (line ? [line.en] : [])),
     ...(adventure.repairPhrases?.map(({ phrase }) => phrase.en) ?? []),
     ...chapter.missions.flatMap(({ vocabulary, steps, scenario }) => [
-      ...(scenario && 'kind' in scenario
-        ? scenario.kind === 'team'
-          ? teamScenarioPhrases(scenario)
-          : scenario.kind === 'plan'
-            ? planScenarioPhrases(scenario)
-            : eventScenarioPhrases(scenario)
+      ...(scenario && 'kind' in scenario && scenario.kind === 'plan'
+        ? planScenarioPhrases(scenario)
         : []),
       ...vocabulary.flatMap(({ term, example }) => [term, example.en]),
       ...steps.flatMap((step) => {
@@ -159,6 +156,31 @@ function adventurePhrases({
       }),
     ]),
     ...practice.flatMap(({ audio }) => (audio ? [audio] : [])),
+  ];
+}
+
+export function adventureNpcPhrases({ chapter }: { chapter: TravelChapter }) {
+  return [
+    ...new Set(
+      chapter.missions
+        .flatMap(({ scenario, steps }) => [
+          ...(scenario
+            ? !('kind' in scenario)
+              ? menuScenarioPhrases(scenario)
+              : scenario.kind === 'team'
+                ? teamScenarioPhrases(scenario)
+                : scenario.kind === 'plan'
+                  ? planScenarioPhrases(scenario)
+                  : eventScenarioPhrases(scenario)
+            : []),
+          ...steps.flatMap((step) =>
+            step.type === 'exercise'
+              ? [step.storyReply?.line.en, ...(step.storyReplies?.map(({ line }) => line.en) ?? [])]
+              : [],
+          ),
+        ])
+        .filter((phrase): phrase is string => !!phrase),
+    ),
   ];
 }
 
@@ -392,6 +414,7 @@ export const chapterAdventures = new Map<
     phrases: string[];
     properNames?: string[];
     reuseAudioFrom?: string[];
+    legacyNpcAudio?: true;
     identityDeclarations?: RpgAdventureAudit['definitions'];
   }
 >([
@@ -457,6 +480,7 @@ export const chapterAdventures = new Map<
     lisbonStory.chapter.id,
     {
       story: lisbonStory,
+      legacyNpcAudio: true,
       identityDeclarations: lisbonDefinitions,
       properNames: ['Belém', 'Lisbon', 'Bia', 'Noah', 'Mia', 'Eva', 'Leo'],
       reuseAudioFrom: ['home', 'mexico', 'colombia', 'peru', 'brazil'],

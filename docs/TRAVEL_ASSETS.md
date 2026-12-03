@@ -12,3 +12,5 @@
 - `Journal-SemiBold.ttf` is a renamed static derivative of the Lora variable font under the SIL Open Font License. [Upstream Lora](https://github.com/google/fonts/tree/main/ofl/lora) · [Included license](../apps/mobile/assets/travel/Lora-OFL.txt)
 
 The four route revision covers are original ImageGen postcard illustrations of Lisbon, Hong Kong, Istanbul and Sydney. Their file names identify the new cities, and the chapter build maps each source to the existing pack ID. Older covers remain in their immutable historical packs. [Global route validation](PHASE_5D_GLOBAL_ROUTE_REBALANCE.md)
+
+Dynamic NPC replies in the first five adventures use audio generated offline with the Piper US English LJSpeech medium model. Its public-domain training data comes from LJ Speech. The downloadable packs contain only the rendered MP3s. [Voice provenance and build instructions](PHASE_5D_NPC_VOICE.md)

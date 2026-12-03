@@ -190,25 +190,30 @@ function formatItemLine(item: ScenarioItem, line: ScenarioLine, locale: Scenario
     : `${line.quantity} porciones de ${label}`;
 }
 
+function selectionLabels(
+  definition: MenuScenarioDefinition,
+  state: Pick<MenuScenarioState, 'lines'>,
+  locale: ScenarioLocale = 'en',
+) {
+  return state.lines.flatMap((line) => {
+    const item = definition.menu.find(({ id }) => id === line.itemId);
+    if (!item) return [];
+    const party = definition.participants.find(({ id }) => id === line.participantId);
+    const group = definition.groups.find(({ id }) => id === item.group);
+    const recipient =
+      party && group && line.participantId !== group.participantIds[0]
+        ? (locale === 'en' ? ' for ' : ' para ') + party.name
+        : '';
+    return [formatItemLine(item, line, locale) + recipient];
+  });
+}
+
 export function formatScenarioSelection(
   definition: MenuScenarioDefinition,
   state: Pick<MenuScenarioState, 'lines'>,
   locale: ScenarioLocale = 'en',
 ) {
-  return formatJoin(
-    state.lines.flatMap((line) => {
-      const item = definition.menu.find(({ id }) => id === line.itemId);
-      if (!item) return [];
-      const party = definition.participants.find(({ id }) => id === line.participantId);
-      const group = definition.groups.find(({ id }) => id === item.group);
-      const recipient =
-        party && group && line.participantId !== group.participantIds[0]
-          ? (locale === 'en' ? ' for ' : ' para ') + party.name
-          : '';
-      return [formatItemLine(item, line, locale) + recipient];
-    }),
-    locale,
-  );
+  return formatJoin(selectionLabels(definition, state, locale), locale);
 }
 
 type SelectionCheck =
@@ -216,6 +221,23 @@ type SelectionCheck =
 
 function selectionProblem(feedbackEs: string): SelectionCheck {
   return { allowed: false, feedbackEs };
+}
+
+type MenuGroup = MenuScenarioDefinition['groups'][number];
+
+function ingredientRequirementsMet(group: MenuGroup, ingredients: ReadonlySet<string>) {
+  return (
+    !group.requiredIngredientIds?.some((id) => !ingredients.has(id)) &&
+    !group.forbiddenIngredientIds?.some((id) => ingredients.has(id))
+  );
+}
+
+function applyIngredientChange(
+  ingredients: Set<string>,
+  { ingredientId, operation }: Modifiers[number],
+) {
+  if (operation === 'with') ingredients.add(ingredientId);
+  else ingredients.delete(ingredientId);
 }
 
 function validateSelection(
@@ -247,17 +269,14 @@ function validateSelection(
 
     const ingredients = new Set(item.ingredients);
     const changed = new Set<string>();
-    for (const { ingredientId, operation } of line.modifiers ?? []) {
+    for (const change of line.modifiers ?? []) {
+      const { ingredientId } = change;
       if (changed.has(ingredientId) || !item.modifiers?.some(({ id }) => id === ingredientId))
         return selectionProblem('Revisa qué ingrediente se puede añadir o quitar.');
       changed.add(ingredientId);
-      if (operation === 'with') ingredients.add(ingredientId);
-      else ingredients.delete(ingredientId);
+      applyIngredientChange(ingredients, change);
     }
-    if (
-      group.requiredIngredientIds?.some((id) => !ingredients.has(id)) ||
-      group.forbiddenIngredientIds?.some((id) => ingredients.has(id))
-    )
+    if (!ingredientRequirementsMet(group, ingredients))
       return selectionProblem(
         'La preparación no cumple los requisitos. Comprueba los ingredientes.',
       );
@@ -297,14 +316,104 @@ export type ScenarioEvaluation<State = ScenarioState> = {
   reply?: ScenarioReply;
 };
 
+const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+const recapQuestion = 'Is that right?';
+const menuLines = {
+  menu: { en: 'Here is the menu.', es: 'Aquí está el menú.' },
+  confirm: { en: 'All right.', es: 'De acuerdo.' },
+  finish: { en: 'Thank you.', es: 'Gracias.' },
+};
+const billLine = (label: string) => `Your total is ${label}.`;
+
 function orderRecap(definition: MenuScenarioDefinition, state: MenuScenarioState): ScenarioReply {
   const en = formatScenarioSelection(definition, state, 'en');
   const es = formatScenarioSelection(definition, state, 'es');
-  const sentence = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
   return {
     speaker: definition.speaker,
-    line: { en: `${sentence(en)}. Is that right?`, es: `${sentence(es)}. ¿Está bien así?` },
+    line: { en: `${capitalize(en)}. ${recapQuestion}`, es: `${capitalize(es)}. ¿Está bien así?` },
   };
+}
+
+const recapItem = (label: string, last = false) => `${last ? `And ${label}` : capitalize(label)}.`;
+
+export function menuReplyAudio(
+  definition: ScenarioDefinition | undefined,
+  state: ScenarioState | undefined,
+  turn: ScenarioTurn | undefined,
+  reply: string,
+) {
+  if (
+    definition &&
+    !('kind' in definition) &&
+    state &&
+    !('kind' in state) &&
+    (turn?.action === 'request' || turn?.action === 'replace') &&
+    reply === orderRecap(definition, state).line.en
+  ) {
+    const labels = selectionLabels(definition, state);
+    return [
+      ...labels.map((label, i) => recapItem(label, i > 0 && i === labels.length - 1)),
+      recapQuestion,
+    ];
+  }
+  return [reply];
+}
+
+type Modifiers = NonNullable<ScenarioLine['modifiers']>;
+function modifierVariants(ids: readonly string[]): Modifiers[] {
+  return [
+    [],
+    ...ids.flatMap((ingredientId) => {
+      const remaining = modifierVariants(ids.filter((other) => other !== ingredientId));
+      return (['with', 'without'] as const).flatMap((operation) =>
+        remaining.map((rest) => [{ ingredientId, operation }, ...rest]),
+      );
+    }),
+  ];
+}
+
+export function menuScenarioPhrases(definition: MenuScenarioDefinition) {
+  const phrases = new Set([recapQuestion, ...Object.values(menuLines).map(({ en }) => en)]);
+  let totals = new Set([0]);
+  for (const group of definition.groups) {
+    const items = definition.menu.filter(({ id }) => group.allowedItemIds.includes(id));
+    const preparations = items.map((item) => ({
+      item,
+      variants: modifierVariants(item.modifiers?.map(({ id }) => id) ?? []).filter((changes) => {
+        const ingredients = new Set(item.ingredients);
+        for (const change of changes) applyIngredientChange(ingredients, change);
+        return ingredientRequirementsMet(group, ingredients);
+      }),
+    }));
+    let quantityTotals = new Set([0]);
+    const groupTotals = new Set(group.required ? [] : [0]);
+    for (let quantity = 1; quantity <= group.quantity.max; quantity++) {
+      quantityTotals = new Set(
+        [...quantityTotals].flatMap((total) => items.map(({ price }) => total + price)),
+      );
+      if (quantity >= group.quantity.min)
+        for (const total of quantityTotals) groupTotals.add(total);
+      for (const { item, variants } of preparations)
+        for (const unit of [undefined, ...(item.units ?? []).map(({ id }) => id)])
+          for (const participantId of group.participantIds.length
+            ? group.participantIds
+            : [undefined])
+            for (const modifiers of variants) {
+              const [label] = selectionLabels(definition, {
+                lines: [{ itemId: item.id, quantity, unit, participantId, modifiers }],
+              });
+              phrases.add(recapItem(label));
+              phrases.add(recapItem(label, true));
+            }
+    }
+    totals = new Set(
+      [...totals].flatMap((total) => [...groupTotals].map((amount) => total + amount)),
+    );
+  }
+  for (const total of totals)
+    if (definition.budget === undefined || total <= definition.budget)
+      phrases.add(billLine(formatScenarioAmount(definition, total)));
+  return [...phrases];
 }
 
 function errorTargets(turn: MenuScenarioTurn, error: LearningError, form?: ScenarioForm) {
@@ -364,7 +473,7 @@ function evaluateMenuTurn(
     case 'menu':
       if (state.phase !== 'initial') return reject('context_mismatch');
       next = { ...state, phase: 'menu' };
-      reply = { speaker, line: { en: 'Here is the menu.', es: 'Aquí está el menú.' } };
+      reply = { speaker, line: menuLines.menu };
       break;
     case 'request': {
       if (state.phase !== 'menu' || !parsed.lines?.length) return reject('context_mismatch');
@@ -439,19 +548,19 @@ function evaluateMenuTurn(
     case 'confirm':
       if (state.phase !== 'selected') return reject('context_mismatch');
       next = { ...state, phase: 'confirmed' };
-      reply = { speaker, line: { en: 'All right.', es: 'De acuerdo.' } };
+      reply = { speaker, line: menuLines.confirm };
       break;
     case 'finish':
       if (state.phase !== 'confirmed') return reject('context_mismatch');
       next = { ...state, phase: 'closed' };
-      reply = { speaker, line: { en: 'Thank you.', es: 'Gracias.' } };
+      reply = { speaker, line: menuLines.finish };
       break;
     case 'bill': {
       if (state.phase !== 'closed') return reject('context_mismatch');
       const total = scenarioSelectionTotal(definition, state.lines);
       const label = formatScenarioAmount(definition, total);
       next = { ...state, phase: 'complete', total };
-      reply = { speaker, line: { en: `Your total is ${label}.`, es: `El total es ${label}.` } };
+      reply = { speaker, line: { en: billLine(label), es: `El total es ${label}.` } };
       break;
     }
   }

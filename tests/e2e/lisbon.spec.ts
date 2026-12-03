@@ -102,6 +102,11 @@ test('Lisbon uses mobile English turns to keep a changed plan and send the simul
             await click(page, 'Intentar otra vez');
             continue;
           }
+          if (step.id === 'lisbon-original-proposal') {
+            const reply = page.getByTestId('travel-story-reply');
+            await expect(reply).toContainText('That works for us. I can check the venue.');
+            await expect(reply.getByRole('button', exact('Escuchar frase'))).toBeVisible();
+          }
           if (step.id === 'lisbon-offer-text') await expect(board).toContainText('Aviso pendiente');
           if (step.id === 'lisbon-backup-confirm')
             await expect(board).toContainText('5:00 PM · Reading room');

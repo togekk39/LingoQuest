@@ -167,23 +167,23 @@ const accept = (speaker: string) =>
   message(speaker, 'Sure. I can do that.', 'Claro. Puedo hacerlo.');
 const decline = (speaker: string) =>
   message(speaker, "Sorry, I can't right now.", 'Lo siento, ahora no puedo.');
-const statusReply = (speaker: TeamPerson, subject: TeamPerson, task?: TeamTask): ScenarioReply => {
+const statusLine = (task?: TeamTask, subject?: TeamPerson): ScenarioReply['line'] => {
   if (!task)
-    return message(
-      speaker.name,
-      subject === speaker
-        ? "I'm not working right now."
-        : `${subject.name} is not working right now.`,
-      subject === speaker
-        ? 'No estoy haciendo ninguna tarea ahora.'
-        : `${subject.name} no está haciendo ninguna tarea ahora.`,
-    );
-  return message(
-    speaker.name,
-    `${subject === speaker ? "I'm" : `${subject.name} is`} ${task.progressive.en}.`,
-    `${subject === speaker ? 'Estoy' : `${subject.name} está`} ${task.progressive.es}.`,
-  );
+    return {
+      en: subject ? `${subject.name} is not working right now.` : "I'm not working right now.",
+      es: subject
+        ? `${subject.name} no está haciendo ninguna tarea ahora.`
+        : 'No estoy haciendo ninguna tarea ahora.',
+    };
+  return {
+    en: `${subject ? `${subject.name} is` : "I'm"} ${task.progressive.en}.`,
+    es: `${subject ? `${subject.name} está` : 'Estoy'} ${task.progressive.es}.`,
+  };
 };
+const statusReply = (speaker: TeamPerson, subject: TeamPerson, task?: TeamTask): ScenarioReply => ({
+  speaker: speaker.name,
+  line: statusLine(task, subject === speaker ? undefined : subject),
+});
 
 export function teamRequiredWorkDone(definition: TeamScenarioDefinition, state: TeamScenarioState) {
   return (definition.requiredWork ?? []).every((id) =>
@@ -196,12 +196,27 @@ export function teamScenarioPhrases(definition: TeamScenarioDefinition) {
     unsure('').line.en,
     accept('').line.en,
     decline('').line.en,
-    "I'm not working right now.",
+    statusLine().en,
     'Yes, I can.',
     "No, I can't.",
     'Yes.',
     'No.',
-    ...definition.tasks.map((task) => `I'm ${task.progressive.en}.`),
+    'Thank you.',
+    'No task is in progress.',
+    'I can help now.',
+    'No one has that task yet.',
+    'Please check what the team is doing.',
+    'That task is done.',
+    'What is happening right now?',
+    ...definition.participants.flatMap((person) => [
+      `${person.name} has that task.`,
+      ...[undefined, ...definition.tasks].map((task) => statusLine(task, person).en),
+    ]),
+    ...definition.tasks.flatMap((task) => [
+      statusLine(task).en,
+      `They are ${task.progressive.en}.`,
+      `Can you ${task.command.en}?`,
+    ]),
   ];
 }
 

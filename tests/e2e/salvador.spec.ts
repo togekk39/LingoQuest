@@ -163,6 +163,10 @@ test('Salvador coordinates two offline teams and restores a selected teammate, s
       }
       if (id === 'salvador-lunch-bread') {
         await select(page, 'sam');
+        await answer(page, id, 'Can I help?');
+        await expect(reply(page)).toContainText('Can you cut the bread?');
+        await expect(reply(page).getByRole('button', exact('Escuchar frase'))).toBeVisible();
+        await click(page, 'Seguir conversando');
         await answer(page, id, 'Can Sam cut the bread?');
         await expect(reply(page)).toContainText('Yes, I can.');
         await expect(board(page)).toContainText('Sin asignar · cut the bread');

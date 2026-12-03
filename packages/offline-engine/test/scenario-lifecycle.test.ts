@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { NPC_VOICE_PACK_REVISION, npcVoiceKey, parseChapterPack } from '@lingoquest/course-pack';
 import { cartagenaAssessmentSteps } from '../../../content/source/cartagena-assessments';
 import {
   cartagenaCafeScenario,
@@ -7,6 +9,7 @@ import {
 } from '../../../content/source/cartagena-scenarios';
 import {
   evaluateScenarioTurn,
+  menuReplyAudio,
   scenarioStateSchema,
   startScenario,
   type MenuScenarioDefinition,
@@ -66,6 +69,54 @@ function conversation(definition: MenuScenarioDefinition) {
     read: (): MenuScenarioState => state,
   };
 }
+
+test('Cartagena packs exact offline speech for mixed orders, replacements, and bills', () => {
+  const pack = parseChapterPack(
+    readFileSync(
+      new URL(
+        `../../../apps/mobile/public/chapter-packs/${NPC_VOICE_PACK_REVISION}/colombia.json`,
+        import.meta.url,
+      ),
+      'utf8',
+    ),
+    'colombia',
+  );
+  for (const { definition, order, change, phrases, total } of [
+    {
+      definition: cartagenaCafeScenario,
+      order: "I'd like two cups of coffee for Sam and chicken with rice, no cheese, please.",
+      change: 'Can I have water instead of coffee?',
+      phrases: [
+        '2 portions of water for Sam.',
+        'And chicken with rice without cheese.',
+        'Is that right?',
+      ],
+      total: 'Your total is COP 31,000.',
+    },
+    {
+      definition: cartagenaSeaScenario,
+      order: "I'd like eggs with bread and a cup of tea for Luz, please.",
+      change: 'Can I have chicken with rice instead of eggs with bread?',
+      phrases: ['Chicken with rice.', 'And a cup of tea for Luz.', 'Is that right?'],
+      total: 'Your total is COP 26,000.',
+    },
+  ]) {
+    const player = conversation(definition);
+    const voice = (turn: MenuScenarioTurn, answer: string) => {
+      const result = player.turn(turn, answer);
+      assert.ok(result.reply, answer);
+      const audio = menuReplyAudio(definition, player.read(), turn, result.reply.line.en);
+      for (const phrase of audio) assert.ok(pack.audio[npcVoiceKey(phrase)]?.dataBase64, phrase);
+      return audio;
+    };
+    voice(menu, 'Can I see the menu, please?');
+    voice(request, order);
+    assert.deepEqual(voice(replace, change), phrases);
+    voice(confirm, "That's right.");
+    voice(finish, "That's all, thank you.");
+    assert.deepEqual(voice(check, 'Can I have the check, please?'), [total]);
+  }
+});
 
 test('a confirmed café order keeps the diner and exact quantities through a drink change', () => {
   const player = conversation(cartagenaCafeScenario);

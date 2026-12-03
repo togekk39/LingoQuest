@@ -1,4 +1,4 @@
-import { canonicalStringify, sha256Hex } from '@lingoquest/course-pack';
+import { canonicalStringify, NPC_VOICE_PACK_REVISION, sha256Hex } from '@lingoquest/course-pack';
 import { attemptSchema, judgeAnswer, normalizeAnswerText } from '@lingoquest/contracts';
 import {
   optionalCourseItems,
@@ -61,6 +61,17 @@ const productionDimensions = new Set<UnifiedEvidenceTarget['dimension']>([
   'writing',
   'grammar_production',
   'vocabulary_recall',
+]);
+
+// These package revisions share their reviewed exercises, prerequisites and scenario rules.
+// Estas revisiones de paquetes comparten ejercicios, requisitos y reglas de escenario revisados.
+const identicalAssessments = new Map([
+  ['brazil:19', ['brazil:18']],
+  [`home:${NPC_VOICE_PACK_REVISION}`, ['home:11']],
+  [`mexico:${NPC_VOICE_PACK_REVISION}`, ['mexico:10']],
+  [`colombia:${NPC_VOICE_PACK_REVISION}`, ['colombia:13']],
+  [`peru:${NPC_VOICE_PACK_REVISION}`, ['peru:15']],
+  [`brazil:${NPC_VOICE_PACK_REVISION}`, ['brazil:18', 'brazil:19']],
 ]);
 
 export function reviewedChallengeRequirements(
@@ -236,11 +247,11 @@ function reviewedAdventurePractice(
     const answer = savedAnswer(state, event);
     if (!answer || judgeAnswer(item.exercise, answer) !== 'target') return [];
     const lesson = content.lessons[item.lessonId];
-    // Brazil 19 revises the postcard. Its reviewed exercises and prerequisites match Brazil 18.
-    // Brasil 19 actualiza la postal. Sus ejercicios y requisitos revisados coinciden con Brasil 18.
-    const sameSalvadorAssessment =
-      item.version === 'brazil:19' && event.materialVersion === 'brazil:18';
-    if (item.version && event.materialVersion !== item.version && !sameSalvadorAssessment)
+    if (
+      item.version &&
+      event.materialVersion !== item.version &&
+      !identicalAssessments.get(item.version)?.includes(event.materialVersion)
+    )
       return [];
     const requires = item.version
       ? item.requires

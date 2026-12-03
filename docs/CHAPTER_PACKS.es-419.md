@@ -30,4 +30,6 @@ El catálogo v9 sirve Perú 14 a los clientes que entienden la cronología de ev
 
 El catálogo v14 ofrece la revisión 19 para Salvador y cuatro tarjetas nuevas con los mismos ID. Conserva el catálogo v13 y sus revisiones. El lector identifica las tarjetas anteriores descargadas y permite practicarlas sin conexión hasta que el estudiante descarga el reemplazo. Conserva la evidencia con su versión original. [Validación de la ruta global](PHASE_5D_GLOBAL_ROUTE_REBALANCE.es-419.md)
 
-El catálogo v16 sirve Lisboa 21 con la identidad canónica y el analizador de planes corregidos. Conserva v15 y la revisión 20, v14 y Lisboa 19, y los paquetes históricos de Valparaíso. [Validación de Lisboa](PHASE_5D_LISBON_VALIDATION.es-419.md)
+El catálogo v15 ofrece la revisión 20 para las cinco aventuras desde Mi lugar de origen hasta Salvador. Las voces de personajes tienen claves de audio propias. Actualiza el capítulo instalado para obtener esos clips. Los catálogos v14 y anteriores conservan sus archivos. Consulta las instrucciones de generación y el registro de sumas. [Validación de voces](PHASE_5D_NPC_VOICE.es-419.md)
+
+El catálogo v16 sirve Lisboa 21 con la identidad canónica y el analizador de planes corregidos. También incluye las cinco aventuras anteriores con sus voces sin conexión. Conserva el catálogo v15 publicado y todas las revisiones existentes. El catálogo de la vista previa de Lisboa sigue disponible en el commit fijado para esa compilación. [Validación de Lisboa](PHASE_5D_LISBON_VALIDATION.es-419.md)

@@ -190,6 +190,7 @@ export type {
   SpeechPractice,
   TravelLearningState,
 } from './travel-learning';
+export { menuReplyAudio } from './scenario';
 export {
   homeCountries,
   route,
