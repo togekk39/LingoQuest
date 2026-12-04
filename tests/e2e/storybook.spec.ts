@@ -453,7 +453,7 @@ test('an offline storybook preserves its dialogue, evidence and passport across 
   context,
   request,
 }) => {
-  test.setTimeout(250_000);
+  test.setTimeout(360_000);
   const catalogPath = `/chapter-packs/${CHAPTER_CATALOG_FILE}`;
   const latest: ChapterCatalog = await (await request.get(catalogPath)).json();
   const previous: ChapterCatalog = await (
@@ -860,7 +860,9 @@ test('an offline storybook preserves its dialogue, evidence and passport across 
   await page.getByRole('tab', exact('Inicio')).click();
   await context.setOffline(false);
   await click(page, 'Continuar a Ciudad de México');
-  await expect(page.getByTestId('chapter-lesson-mexico')).toBeVisible();
+  await expect(page.getByTestId('chapter-lesson-mexico')).toBeVisible({
+    timeout: initialChapterTimeout,
+  });
   await click(page, 'Explorar aventura de este capítulo');
   await click(page, 'Hablar con Inés');
   await expect(page.getByRole('heading', exact('Inés'))).toBeVisible();

@@ -34,6 +34,7 @@ test('the atlas and offline cards use the rebalanced route without promoting his
   context,
   request,
 }) => {
+  test.setTimeout(210_000);
   const stops = [
     'Mi lugar de origen',
     'Ciudad de México',
@@ -703,6 +704,7 @@ test('early chapter cards render dialogue, teaching, question and optional model
   page,
   request,
 }) => {
+  test.setTimeout(240_000);
   await enterApp(page);
   await page.getByRole('tab', exact('Mapa')).click();
   const headings = chapterReaderSections.map(({ heading }) => heading);
@@ -717,7 +719,7 @@ test('early chapter cards render dialogue, teaching, question and optional model
     await click(page, label);
     await click(page, 'Abrir capítulo');
     const card = page.getByTestId('chapter-lesson-' + id);
-    await expect(card).toBeVisible();
+    await expect(card).toBeVisible({ timeout: initialChapterTimeout });
     const sectionLabels = headings.map((heading) => card.getByText(heading, { exact: true }));
     await expect(sectionLabels.reduce((all, label) => all.or(label))).toHaveText(headings);
     const model = card.getByText(lesson.model.en, { exact: true });

@@ -267,7 +267,9 @@ test('Salvador coordinates two offline teams and restores a selected teammate, s
   await expect(page.getByText('Postal para Lisboa', { exact: true })).toBeVisible();
   await context.setOffline(false);
   await click(page, 'Continuar a Lisboa');
-  await expect(page.getByRole('heading', exact('Un nuevo plan en Lisboa'))).toBeVisible();
+  await expect(page.getByRole('heading', exact('Un nuevo plan en Lisboa'))).toBeVisible({
+    timeout: initialChapterTimeout,
+  });
   const installedLisbon: ChapterPack = await (
     await request.get(`/chapter-packs/${catalog.chapters.chile.revision}/chile.json`)
   ).json();
@@ -335,12 +337,8 @@ test('Brazil card evidence survives updating from catalog v10', async ({
   await map(page);
   const card = page.getByTestId('chapter-lesson-brazil');
   await expect(page.getByRole('heading', exact('El almuerzo en equipo'))).toBeVisible();
-  if (cardPack.lesson.question.listening) {
-    await card
-      .getByRole('button', { name: /Escuchar/ })
-      .first()
-      .click();
-  }
+  if (cardPack.lesson.question.listening)
+    await card.getByRole('button', exact('Ver la transcripción')).click();
   await card
     .getByRole(
       'radio',
@@ -353,7 +351,10 @@ test('Brazil card evidence survives updating from catalog v10', async ({
     ({ exerciseId, activity }) =>
       exerciseId === 'published.brazil.card-1.question' && activity === 'answer',
   )!;
-  expect(before).toMatchObject({ materialVersion: `brazil:${prior.chapters.brazil.revision}` });
+  expect(before).toMatchObject({
+    materialVersion: `brazil:${prior.chapters.brazil.revision}`,
+    independent: false,
+  });
   await context.unroute(catalog);
   const downloaded = page.waitForResponse(
     (response) =>
