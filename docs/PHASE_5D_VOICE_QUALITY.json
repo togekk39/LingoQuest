@@ -44021,6 +44021,1702 @@
       "voiceId": "af_heart",
       "status": "automated-verified",
       "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.vocabulary.128eb9c2dda26d84e7a0ffaca98bd2dc": {
+      "normalizedText": "Hi",
+      "phonemes": "hˈaɪ",
+      "audio": {
+        "durationSeconds": 0.624,
+        "peakDbfs": -7.02,
+        "rmsDbfs": -23.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ff0118e659c241015f6032fb70c7d2e7ae806e9a6f7adc65557aa010bbfb5f85",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.vocabulary.ab7bb6758d72a32c3ad50ee23cfc2948": {
+      "normalizedText": "I am",
+      "phonemes": "aɪˈæm",
+      "audio": {
+        "durationSeconds": 0.576,
+        "peakDbfs": -11.09,
+        "rmsDbfs": -23.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "9f554f871307bc122182aa580fca1f239280e6dd6b7c3d19289dc620d1edd7a3",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.vocabulary.cd3689cf0516779d6793d544c85e1a0c": {
+      "normalizedText": "My name is",
+      "phonemes": "maɪ nˈeɪm ɪz",
+      "audio": {
+        "durationSeconds": 0.888,
+        "peakDbfs": -7.93,
+        "rmsDbfs": -23.32,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "00c11ad2a992b972809f3112469b35822b89be817db6ecce0a98cb969b72a706",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.29527398d71404eb585736c408f004a2": {
+      "normalizedText": "I am Ana.",
+      "phonemes": "aɪɐm ˈɑːnə.",
+      "audio": {
+        "durationSeconds": 1.368,
+        "peakDbfs": -3.15,
+        "rmsDbfs": -35.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e02d6c7729af18bc9e528cc846572a515e6e6ba655116c2543b9e88c66550c8e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.cdd2ed88d5fa2e4cc8b22442cc700474": {
+      "normalizedText": "You are my friend.",
+      "phonemes": "juː ɑːɹ maɪ fɹˈɛnd.",
+      "audio": {
+        "durationSeconds": 1.08,
+        "peakDbfs": -8.04,
+        "rmsDbfs": -23.09,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6237b2849c3704d099cfdb1bb7a2d0660eaabc14f2cf7fc409edf845643096ba",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.6ee69b2f93d2bf2146b3d08f16b597ff": {
+      "normalizedText": "Hi, I'm Luis.",
+      "phonemes": "hˈaɪ, aɪm lˈuːɪs.",
+      "audio": {
+        "durationSeconds": 1.152,
+        "peakDbfs": -7.34,
+        "rmsDbfs": -23,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2b31915eab1c11d4a784e6479dc6626c9ef48226ffe9b543863a589c685f6cc1",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.58018961dc661911d49d23cf65d4682f": {
+      "normalizedText": "She is my sister.",
+      "phonemes": "ʃiː ɪz maɪ sˈɪstɚ.",
+      "audio": {
+        "durationSeconds": 1.224,
+        "peakDbfs": -7.03,
+        "rmsDbfs": -22.99,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "056645fc9a6a75dbbce3778318cc990db7847d352e66d88a5949645ccc0735ff",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.290b500ac66572eabe546ed294cec36f": {
+      "normalizedText": "He is a student.",
+      "phonemes": "hiː ɪz ɐ stˈuːdənt.",
+      "audio": {
+        "durationSeconds": 1.104,
+        "peakDbfs": -7.92,
+        "rmsDbfs": -23.09,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "fc0c28bc42b33f32a5539f545a2694863393f13b074d5253ee832920aa5fa0b2",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.30ee67aab51e52824dd46c511f03f200": {
+      "normalizedText": "It is a good book.",
+      "phonemes": "ɪɾ ɪz ɐ ɡˈʊd bˈʊk.",
+      "audio": {
+        "durationSeconds": 1.2,
+        "peakDbfs": -7.9,
+        "rmsDbfs": -23.06,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d51704e173a815ddd16d772db9c192b7f615c0ab336ba194d7e792a08335a8fb",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.aca0aedce5c5b7c6a128e9124eaad67f": {
+      "normalizedText": "They are happy.",
+      "phonemes": "ðeɪ ɑːɹ hˈæpi.",
+      "audio": {
+        "durationSeconds": 0.984,
+        "peakDbfs": -9.26,
+        "rmsDbfs": -23.15,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "732732d73f8482371651aa4e41d3229a175a727eb8b755275443b01d97f50997",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.a01dde20eeb8b497ec28a4c39db631be": {
+      "normalizedText": "Where are you from?",
+      "phonemes": "wˈɛɹ ɑːɹ juː fɹʌm?",
+      "audio": {
+        "durationSeconds": 1.416,
+        "peakDbfs": -2.48,
+        "rmsDbfs": -35.15,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1df34978f4361ee354ee0b45aeafcaf9832c4369f7917dfb55aeacf948c31f8f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.7618a9409f82d6bf9a9bd67c418246a8": {
+      "normalizedText": "My name is Ana.",
+      "phonemes": "maɪ nˈeɪm ɪz ˈɑːnə.",
+      "audio": {
+        "durationSeconds": 1.152,
+        "peakDbfs": -5.12,
+        "rmsDbfs": -23.04,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f357f24c4cb8540d85730361f758c90c6d640e87640b5533ee2253c3ed2f020c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.c95c4aa082fc7ff13bafe3b99a12204a": {
+      "normalizedText": "Are you a student?",
+      "phonemes": "ɑːɹ juː ɐ stˈuːdənt?",
+      "audio": {
+        "durationSeconds": 1.104,
+        "peakDbfs": -6.96,
+        "rmsDbfs": -23.06,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "964c8c40aa079690b49a5fea212982807b9743ad52d4e9f200e088afe908108e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.assessment.03e41388b73e17bd0eedf4abc72af3a6": {
+      "normalizedText": "Hi! My name is Sam. What's your name?",
+      "phonemes": "hˈaɪ! maɪ nˈeɪm ɪz sˈæm. wˌʌts jʊɹ nˈeɪm?",
+      "audio": {
+        "durationSeconds": 2.064,
+        "peakDbfs": -2.32,
+        "rmsDbfs": -24.42,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8711bcf54ab6cc52f27fcc03d5ef39d017606c20edc57b81edafaa0e0043878a",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.assessment.9c7ff5f82616a9f8b79e6c579aa8aa6e": {
+      "normalizedText": "Where is the bus stop?",
+      "phonemes": "wˌɛɹ ɪz ðə bˈʌs stˈɑːp?",
+      "audio": {
+        "durationSeconds": 1.344,
+        "peakDbfs": -6.78,
+        "rmsDbfs": -22.91,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6460b4cbc3b7970a2590f19312900a13e0d6cdd269e7320870c6ef85595a0431",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.assessment.2fcfe02edee80222c7058f13e1423a4c": {
+      "normalizedText": "It's next to the park.",
+      "phonemes": "ɪts nˈɛkst tə ðə pˈɑːɹk.",
+      "audio": {
+        "durationSeconds": 1.176,
+        "peakDbfs": -7.67,
+        "rmsDbfs": -23.01,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2be30e7cb4ee3a03eb647e535aea7c58d96e158e4b2431e103c34125d725fb3a",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.assessment.d3cc43359b98f9d21fdcb0a6268e1a6b": {
+      "normalizedText": "Hi",
+      "phonemes": "hˈaɪ",
+      "audio": {
+        "durationSeconds": 0.624,
+        "peakDbfs": -7.02,
+        "rmsDbfs": -23.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ff0118e659c241015f6032fb70c7d2e7ae806e9a6f7adc65557aa010bbfb5f85",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.assessment.6bd73409b7e98f25614ade921b72d1f8": {
+      "normalizedText": "ee",
+      "phonemes": "ˈiː",
+      "audio": {
+        "durationSeconds": 0.48,
+        "peakDbfs": -11.91,
+        "rmsDbfs": -24.0,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "483a7f21e71ecc952bd6003ba7947b36de22837d6731bba381c6380550645136",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.assessment.a934a01411ea38cef84ebf12087941e7": {
+      "normalizedText": "vee",
+      "phonemes": "vˈiː",
+      "audio": {
+        "durationSeconds": 0.528,
+        "peakDbfs": -9.37,
+        "rmsDbfs": -23.84,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "966ce4b523dab062791ce019b8e3c94328ec52deebd873964fbf5850e2704c1a",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.assessment.b430579af79c95269dfb58a5d02373d7": {
+      "normalizedText": "cue",
+      "phonemes": "kjˈuː",
+      "audio": {
+        "durationSeconds": 0.528,
+        "peakDbfs": -10.83,
+        "rmsDbfs": -23.98,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6be6a512ad19a3e58151e399cec18d4bca481caed74d1dee78ab66c40a1a8d37",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.assessment.47858c50df6bce99442b20224393d74b": {
+      "normalizedText": "em",
+      "phonemes": "ˈɛm",
+      "audio": {
+        "durationSeconds": 0.48,
+        "peakDbfs": -12.14,
+        "rmsDbfs": -23.88,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6f2c6195c20ff489ae2eb65834ea50eb31c6ed166f4549d7a7fd62f359bc8a0c",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.assessment.b5ed09b8d787fcca031715cdb5796d21": {
+      "normalizedText": "ell – you – zee.",
+      "phonemes": "ˈɛl juː zˈiː.",
+      "audio": {
+        "durationSeconds": 0.768,
+        "peakDbfs": -6.19,
+        "rmsDbfs": -23.45,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "928fefe1b74a5d9780337389e6c98b2dc271d3615bd72c1505606ef1db3f507c",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.assessment.8aa525f43d168e5dfabd0c6cafaabe1a": {
+      "normalizedText": "Eight",
+      "phonemes": "ˈeɪt",
+      "audio": {
+        "durationSeconds": 0.552,
+        "peakDbfs": -7.7,
+        "rmsDbfs": -23.77,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f9ec16341d35e4a91f63e9e9699a3a020392497892ca1cb556902eb5a08260b5",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.assessment.a663e5b5e85a48ad3d09e76f1a1c76b8": {
+      "normalizedText": "Five, oh, eight.",
+      "phonemes": "fˈaɪv, ˈoʊ, ˈeɪt.",
+      "audio": {
+        "durationSeconds": 1.152,
+        "peakDbfs": -5.51,
+        "rmsDbfs": -23.01,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c5e476a962d308163224596542e01c325ede8c7396b4efbb01dce6b375d1138e",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.assessment.db842d6031f080bc7d82a7e09088ef2e": {
+      "normalizedText": "Seat thirteen.",
+      "phonemes": "sˈiːt θˈɜːtiːn.",
+      "audio": {
+        "durationSeconds": 0.984,
+        "peakDbfs": -7.51,
+        "rmsDbfs": -23.17,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "91f61f3ac7a4cd7402cf751d7b9586cb308c6cc4a7a73d9f1af0e76c739cbc07",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.assessment.ad9c0a417bf5c76433df8bc10fd409e7": {
+      "normalizedText": "Read",
+      "phonemes": "ɹiːd",
+      "audio": {
+        "durationSeconds": 0.552,
+        "peakDbfs": -9.87,
+        "rmsDbfs": -23.83,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1303d5c62705127a46563288abe48eac862d00cfa8168a430d0de626ccf97d16",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.assessment.44f18d642cbef3c9d788f025115a448b": {
+      "normalizedText": "My bag is blue.",
+      "phonemes": "maɪ bˈæɡ ɪz blˈuː.",
+      "audio": {
+        "durationSeconds": 1.056,
+        "peakDbfs": -8.76,
+        "rmsDbfs": -23.13,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "548623d410cc335e8cd5f74966b6399b4484990511e932ad1d8a2d59e323b4cf",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.assessment.fa0f28639517bd18d31a0e889c5254aa": {
+      "normalizedText": "Sheep",
+      "phonemes": "ʃˈiːp",
+      "audio": {
+        "durationSeconds": 0.552,
+        "peakDbfs": -10.02,
+        "rmsDbfs": -23.73,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "04b10940f02ab5186affbb130c1624fe2c7b7992c9036ddf59bc57c9fc720cec",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.assessment.026dce4e2a98a3bbfdbccc11eeb59dfc": {
+      "normalizedText": "Stop",
+      "phonemes": "stˈɑːp",
+      "audio": {
+        "durationSeconds": 0.576,
+        "peakDbfs": -8.14,
+        "rmsDbfs": -23.89,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ad91f4c33e5daddd8904f4272d6b692c17c7cbe259d797d65482aa0340956733",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.assessment.b9300511483467e51e9fbc43f7a194fa": {
+      "normalizedText": "Bus eight.",
+      "phonemes": "bˈʌs ˈeɪt.",
+      "audio": {
+        "durationSeconds": 0.72,
+        "peakDbfs": -5.35,
+        "rmsDbfs": -23.35,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "31a7d09d5bee6b0210c8bab91e7b93368bc3c25983cc538cebef83c0cc7839b7",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.assessment.ddf64ea674eab2524cd28fad86a480a2": {
+      "normalizedText": "Eight",
+      "phonemes": "ˈeɪt",
+      "audio": {
+        "durationSeconds": 0.552,
+        "peakDbfs": -7.7,
+        "rmsDbfs": -23.77,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f9ec16341d35e4a91f63e9e9699a3a020392497892ca1cb556902eb5a08260b5",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.cbbce47fb22d0f64aa342f18806fda75": {
+      "normalizedText": "I study English every day.",
+      "phonemes": "aɪ stˈʌdi ˈɪŋɡlɪʃ ˈɛvɹi dˈeɪ.",
+      "audio": {
+        "durationSeconds": 1.656,
+        "peakDbfs": -5.63,
+        "rmsDbfs": -22.83,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "846fb66fa7ffdf25e65bcd4d1505d48a3f470d45fabfa0871a07106f264bbe3e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.4feff02284cb482325f57bdaadd803a2": {
+      "normalizedText": "You drink water.",
+      "phonemes": "juː dɹˈɪŋk wˈɔːɾɚ.",
+      "audio": {
+        "durationSeconds": 1.032,
+        "peakDbfs": -5.85,
+        "rmsDbfs": -23.04,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "904e246643c3867c4b53d78918e46a537437f5c9845f6aed65319d113d0f1315",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.34c4ed1937a1ca21b5cf535761dc65a9": {
+      "normalizedText": "She cooks dinner.",
+      "phonemes": "ʃiː kˈʊks dˈɪnɚ.",
+      "audio": {
+        "durationSeconds": 1.032,
+        "peakDbfs": -6.75,
+        "rmsDbfs": -23.06,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "eb2c41dd74c9aeba93ae6cdb236bf8e737dc21e020ccb2f8fc6f797c7f481151",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.5911f85d4d1246fc9cf73fcaa0838e58": {
+      "normalizedText": "He studies English at home.",
+      "phonemes": "hiː stˈʌdiz ˈɪŋɡlɪʃ æt hˈoʊm.",
+      "audio": {
+        "durationSeconds": 1.536,
+        "peakDbfs": -7.93,
+        "rmsDbfs": -22.89,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d8933a7e2d0a123b0ce5016d44d436ce0f8186444365ebb08d54e7512b83e4ab",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.ec22879feb84519f4815bb29106434e7": {
+      "normalizedText": "I usually study at night.",
+      "phonemes": "aɪ jˈuːʒuːəli stˈʌdi æt nˈaɪt.",
+      "audio": {
+        "durationSeconds": 1.56,
+        "peakDbfs": -8.1,
+        "rmsDbfs": -22.86,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "58f000122c44400c62543d973da9cc1d2533d94924e9c1601eebdc4647018928",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.1ae3ae79e0c8fca8b99ec05a8ab7c1a1": {
+      "normalizedText": "She always drinks water.",
+      "phonemes": "ʃiː ˈɔːlweɪz dɹˈɪŋks wˈɔːɾɚ.",
+      "audio": {
+        "durationSeconds": 1.392,
+        "peakDbfs": -7.58,
+        "rmsDbfs": -22.9,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6e4203d85891bb331f463db2101030148458b9a95442b8f6598e19ed17ee2a25",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.0766a2e023fa5cf99a1098c1b4e5a96b": {
+      "normalizedText": "Usually she eats at home.",
+      "phonemes": "jˈuːʒuːəli ʃiː ˈiːts æt hˈoʊm.",
+      "audio": {
+        "durationSeconds": 1.512,
+        "peakDbfs": -8.97,
+        "rmsDbfs": -22.87,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "756b5292093dfb2cdef0993ccb6bb7ac061c99f27a706d7a537f25ba786460d2",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.af729b36590016d57b4064d810681f05": {
+      "normalizedText": "I get up at six.",
+      "phonemes": "aɪ ɡɛt ˌʌp æt sˈɪks.",
+      "audio": {
+        "durationSeconds": 1.176,
+        "peakDbfs": -4.54,
+        "rmsDbfs": -23.04,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a08b427f06a3391a639b574fd2fc762d1bcffcf29abd446334ab5f0411be21c3",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.7a8510b531fca68735db2a88f739f594": {
+      "normalizedText": "She has breakfast at eight.",
+      "phonemes": "ʃiː hɐz bɹˈɛkfəst æɾ ˈeɪt.",
+      "audio": {
+        "durationSeconds": 1.512,
+        "peakDbfs": -8.05,
+        "rmsDbfs": -22.85,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8b434ea622e0261550262d947819a9dd3ff3d96dd981e47bbc72d7d3ceff468a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.91ce816b1133ffb9d966ca3e992bac94": {
+      "normalizedText": "At noon, I eat.",
+      "phonemes": "æt nˈuːn, aɪ ˈiːt.",
+      "audio": {
+        "durationSeconds": 1.104,
+        "peakDbfs": -9.22,
+        "rmsDbfs": -23.08,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f948a00676b108d77fe9f67fd421f80b32c2398a123d7576794c5c0a99c81e9e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.2b3d9e9b179604aceba7ffcc0db3634c": {
+      "normalizedText": "Do you like coffee?",
+      "phonemes": "dˈuː juː lˈaɪk kˈɔfi?",
+      "audio": {
+        "durationSeconds": 1.152,
+        "peakDbfs": -8.73,
+        "rmsDbfs": -23.07,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0352a7529b45156d6a73df65f826cf6556eee25ba0a0a7aad567de269604fba0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.b1ef312bf666df00af31a275ceb5d095": {
+      "normalizedText": "Does she like tea?",
+      "phonemes": "dˈʌz ʃiː lˈaɪk tˈiː?",
+      "audio": {
+        "durationSeconds": 1.08,
+        "peakDbfs": -6.97,
+        "rmsDbfs": -23.05,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1d6334b98bd9e00e7e35be6d8d0b9c89ad1508ebdfea1370891c451d759cce12",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.33a4f6bc7e8f4ebd3ddefc26206ab2da": {
+      "normalizedText": "I do not eat meat.",
+      "phonemes": "aɪ duːnˌɑːt ˈiːt mˈiːt.",
+      "audio": {
+        "durationSeconds": 1.368,
+        "peakDbfs": -7.55,
+        "rmsDbfs": -22.9,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "bc90da10a9dfdf04f7b7293e103984092767942e3edc1d04ce306cdc5f9799cc",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.1c441e6b5c5cc32a606853808fc7a30e": {
+      "normalizedText": "She does not drink milk.",
+      "phonemes": "ʃiː dʌznˌɑːt dɹˈɪŋk mˈɪlk.",
+      "audio": {
+        "durationSeconds": 1.416,
+        "peakDbfs": -7.72,
+        "rmsDbfs": -22.94,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c076723abcc68aef694c7ad302a447db553eaaf3b9cfe633e4aee92b4e3ea24a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.db74375d7522ec585406712d8953c6b3": {
+      "normalizedText": "I'd like tea, please.",
+      "phonemes": "aɪd lˈaɪk tˈiː, plˈiːz.",
+      "audio": {
+        "durationSeconds": 1.296,
+        "peakDbfs": -4.36,
+        "rmsDbfs": -22.91,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "185396eeb93a59f70fb1a390cf9b761d90ada3c648a3ffbd0482037a49ca8349",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.bc1115895a3b0fa76a145f183ec8c6cd": {
+      "normalizedText": "Can you speak slowly, please?",
+      "phonemes": "kæn juː spˈiːk slˈoʊli, plˈiːz?",
+      "audio": {
+        "durationSeconds": 1.632,
+        "peakDbfs": -7.25,
+        "rmsDbfs": -22.88,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "492626dd4aef47da3c654b14391c577b19cdef4eacd86dbbfc3e155e8d2ae8f3",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.0f0fce1498fc48aa4ab7b797451be278": {
+      "normalizedText": "Can you help me, please?",
+      "phonemes": "kæn juː hˈɛlp mˌiː, plˈiːz?",
+      "audio": {
+        "durationSeconds": 1.296,
+        "peakDbfs": -7.94,
+        "rmsDbfs": -22.97,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8805196a8e369730c612c6efdc1367930b48ccc616540305ba59a010319c49e8",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.d6dd61947731012f21931a93a2554c53": {
+      "normalizedText": "I can help.",
+      "phonemes": "aɪ kæn hˈɛlp.",
+      "audio": {
+        "durationSeconds": 0.912,
+        "peakDbfs": -6.79,
+        "rmsDbfs": -23.28,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b7842e0cbb7dc8b6f2fb5bb034efacb1c13c9ed7ad8e0e26f995a21fee6ec207",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.391e56db2bddb81016aa1c0db404b8fd": {
+      "normalizedText": "There is a park near my house.",
+      "phonemes": "ðɛɹ ɪz ɐ pˈɑːɹk nˌɪɹ maɪ hˈaʊs.",
+      "audio": {
+        "durationSeconds": 1.728,
+        "peakDbfs": -8.16,
+        "rmsDbfs": -22.85,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8f6a410fbafa28e589e5524e94c4f24d4f3159c69be5b2ecf2f11c13b0d7b669",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.5a8e94e7c1601ef36f99ee4e1096dee3": {
+      "normalizedText": "Is there a bank here?",
+      "phonemes": "ɪz ðɛɹ ɐ bˈæŋk hˈɪɹ?",
+      "audio": {
+        "durationSeconds": 1.152,
+        "peakDbfs": -7.75,
+        "rmsDbfs": -23.09,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4648f8006badde44682fd3e1bfdad139060ee15e70166e52acdf9ffbbdd9a759",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.784c2299f6ca6652dc2f2b555d706787": {
+      "normalizedText": "Where is the bus stop?",
+      "phonemes": "wˌɛɹ ɪz ðə bˈʌs stˈɑːp?",
+      "audio": {
+        "durationSeconds": 1.296,
+        "peakDbfs": -6.97,
+        "rmsDbfs": -22.95,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7872d9faa68c0509335f15b363387ff48a6ae5b909b28e15a3af2401b797c896",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.e1ef690fc514b85d1151975feeed91d7": {
+      "normalizedText": "I was at home yesterday.",
+      "phonemes": "aɪ wʌz æt hˈoʊm jˈɛstɚdˌeɪ.",
+      "audio": {
+        "durationSeconds": 1.488,
+        "peakDbfs": -7.48,
+        "rmsDbfs": -22.86,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "93955ed279655299900b5bba020fa9b8e42ca7f44dc6465c38c54a547cfdd6af",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.4c2df59151f1c93a0c656d5a62ccffb5": {
+      "normalizedText": "They were tired last night.",
+      "phonemes": "ðeɪ wɜː tˈaɪɚd lˈæst nˈaɪt.",
+      "audio": {
+        "durationSeconds": 1.392,
+        "peakDbfs": -7.96,
+        "rmsDbfs": -22.89,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "cb76dbf19de13e9f78ce4bef0d4005dc119d9cc9f203e197936e149c32fed63a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.18cb4eef2fb37b586368ab1c20840430": {
+      "normalizedText": "I cleaned my room yesterday.",
+      "phonemes": "aɪ klˈiːnd maɪ ɹˈuːm jˈɛstɚdˌeɪ.",
+      "audio": {
+        "durationSeconds": 1.656,
+        "peakDbfs": -2.9,
+        "rmsDbfs": -22.82,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "15d9815edccdfc383476df31f327d39af4b93cabcf4838ffb0ff4113f93a2c7e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.01b5811bef2ce333d1f33e45bf0da3d1": {
+      "normalizedText": "She visited my mother last week.",
+      "phonemes": "ʃiː vˈɪzɪɾᵻd maɪ mˈʌðɚ lˈæst wˈiːk.",
+      "audio": {
+        "durationSeconds": 1.872,
+        "peakDbfs": -7.43,
+        "rmsDbfs": -22.81,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "256d0d4a3f4393f703bad9e9a341153d50f1f4088bdbcc4c7d11077f1a5b038f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.f8b41a6620e2efd69a82a8e1a2b800ef": {
+      "normalizedText": "I went to the market yesterday.",
+      "phonemes": "aɪ wɛnt tə ðə mˈɑːɹkɪt jˈɛstɚdˌeɪ.",
+      "audio": {
+        "durationSeconds": 1.68,
+        "peakDbfs": -4.49,
+        "rmsDbfs": -22.8,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2561dd3d1b4ee01da1d80f71495101ded2a469ffde7d025582d2b03f29969ffb",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.d3cdcb16f33536b01cefc42fe780c5c7": {
+      "normalizedText": "She bought fruit.",
+      "phonemes": "ʃiː bˈɔːt fɹˈuːt.",
+      "audio": {
+        "durationSeconds": 1.056,
+        "peakDbfs": -7.55,
+        "rmsDbfs": -23.03,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8daa6b6f8260cf5083f3d433dacc545b3962c37b40bf2b331a6a53239d1d0f77",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.e7ad1648d9022ec9ec4c82c79bef1314": {
+      "normalizedText": "I took the bus.",
+      "phonemes": "aɪ tˈʊk ðə bˈʌs.",
+      "audio": {
+        "durationSeconds": 1.056,
+        "peakDbfs": -7.81,
+        "rmsDbfs": -23.07,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "41fe8ad6853bb8deb007d34145ce47a59c34f13b764b3e7fe44c8307e60c1c25",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.9ce84a8280f95b2bd737b33be0c50410": {
+      "normalizedText": "Did you watch a movie last weekend?",
+      "phonemes": "dˈɪd juː wˈɑːtʃ ɐ mˈuːvi lˈæst wˈiːkɛnd?",
+      "audio": {
+        "durationSeconds": 2.04,
+        "peakDbfs": -8.04,
+        "rmsDbfs": -22.74,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "dcdfbfa58adac4fa0069aae5fe668440ff34b700752394be4ce11af42e12553a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.d9a8850ce0eeeaaf58e319b67fc35ee8": {
+      "normalizedText": "I did not go to work.",
+      "phonemes": "aɪ dɪdnˌɑːt ɡˌoʊ tə wˈɜːk.",
+      "audio": {
+        "durationSeconds": 1.344,
+        "peakDbfs": -4.57,
+        "rmsDbfs": -22.89,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b25ac0a308c37c192d691193d5cf35059d71d6d71457b4265992d207675426ac",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.f503d0b078b35c8112c1d001f6bbafa5": {
+      "normalizedText": "I went home.",
+      "phonemes": "aɪ wɛnt hˈoʊm.",
+      "audio": {
+        "durationSeconds": 0.888,
+        "peakDbfs": -5.88,
+        "rmsDbfs": -23.24,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "62a76cfb22d49e6ac9c9505aa47185f18a703af7065c60bfbccb62ff52f8830b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.15618a1698be052ced35a78e406b63eb": {
+      "normalizedText": "I'm learning English now.",
+      "phonemes": "aɪm lˈɜːnɪŋ ˈɪŋɡlɪʃ nˈaʊ.",
+      "audio": {
+        "durationSeconds": 1.848,
+        "peakDbfs": -2.43,
+        "rmsDbfs": -30.18,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "303b8843c6741a8bb8910ea77274629af077602d257bcd0776ea1204d2be9093",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.42b0b8aca43c11433cfe3bf6047b5170": {
+      "normalizedText": "I am writing a message.",
+      "phonemes": "aɪɐm ɹˈaɪɾɪŋ ɐ mˈɛsɪdʒ.",
+      "audio": {
+        "durationSeconds": 1.44,
+        "peakDbfs": -7.78,
+        "rmsDbfs": -22.97,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4cf2bbc2200fb5a9bb4c52f6c1f4120b8a6218c1c1da02106bcd52e2b5726453",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.50da408dcc05dbd937492268f8dc93cc": {
+      "normalizedText": "I study every day.",
+      "phonemes": "aɪ stˈʌdi ˈɛvɹi dˈeɪ.",
+      "audio": {
+        "durationSeconds": 1.368,
+        "peakDbfs": -6.85,
+        "rmsDbfs": -22.92,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "443616008a52fbd2cce2c83d173e649163fb5444c76f2a9ab8f392be08c0c698",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.84eea7d11b12b33feaa3eb03817b1702": {
+      "normalizedText": "She is making a salad.",
+      "phonemes": "ʃiː ɪz mˌeɪkɪŋ ɐ sˈæləd.",
+      "audio": {
+        "durationSeconds": 1.296,
+        "peakDbfs": -7.74,
+        "rmsDbfs": -22.94,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6cec943d90526d8d7aaef43d83fa8233dba79cdd551d1c80f7072c0b0e0bf1f8",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.9337b62dab52aca2ca1bf9f3f3a9ca51": {
+      "normalizedText": "They are eating dinner.",
+      "phonemes": "ðeɪ ɑːɹ ˈiːɾɪŋ dˈɪnɚ.",
+      "audio": {
+        "durationSeconds": 1.176,
+        "peakDbfs": -3.39,
+        "rmsDbfs": -23.02,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b51e030b6216da897635c9c3a9bc07eb64be6ec849e5f804dab29c3bd4964458",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.4fcf5861c70c3a89a6865fd355efd3e5": {
+      "normalizedText": "I am not working now.",
+      "phonemes": "aɪɐm nˌɑːt wˈɜːkɪŋ nˈaʊ.",
+      "audio": {
+        "durationSeconds": 1.368,
+        "peakDbfs": -5.02,
+        "rmsDbfs": -22.91,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7e4cfdbcf8e233ee8b6a7094a4702c46990fad245d6fb9b7ed5d82851f3706a3",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.244ce8227c87ebcb1784d180e72f3f4a": {
+      "normalizedText": "She isn't waiting outside.",
+      "phonemes": "ʃiː ˌɪzənt wˈeɪɾɪŋ aʊtsˈaɪd.",
+      "audio": {
+        "durationSeconds": 1.344,
+        "peakDbfs": -7.47,
+        "rmsDbfs": -22.9,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2fe24813cf53aedc22cc97766c7ba4ce830546bea1da9dcc62ea8a8eb1cd976e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.51d2fde5e485b2ec2524e62080f61706": {
+      "normalizedText": "It's not raining.",
+      "phonemes": "ɪts nˌɑːt ɹˈeɪnɪŋ.",
+      "audio": {
+        "durationSeconds": 1.032,
+        "peakDbfs": -8.97,
+        "rmsDbfs": -23.14,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b2b601bdb6d4417842eafcff8b1264b733742e61df004d0dd6e213d827e18359",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.543331eb432ce5107c6e16ccf71a2ef1": {
+      "normalizedText": "What are you doing?",
+      "phonemes": "wˌʌt ɑːɹ juː dˈuːɪŋ?",
+      "audio": {
+        "durationSeconds": 0.984,
+        "peakDbfs": -6.15,
+        "rmsDbfs": -23.17,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "67b517c155045c5e753dd32bce3f51a5200c2401ff6c8e375102c5a4b1daf21c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.16176e20af44de14d0445d0afd6230a2": {
+      "normalizedText": "Is she talking to your brother?",
+      "phonemes": "ɪz ʃiː tˈɔːkɪŋ tə jʊɹ bɹˈʌðɚ?",
+      "audio": {
+        "durationSeconds": 1.464,
+        "peakDbfs": -7.84,
+        "rmsDbfs": -22.88,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e5631e1b89cead9a4be79b2a6a0596df208b9cc02618389af4fc6787859187de",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.588e1e2909d954662868223c21529de9": {
+      "normalizedText": "Are you looking for your phone?",
+      "phonemes": "ɑːɹ juː lˈʊkɪŋ fɔːɹ jʊɹ fˈoʊn?",
+      "audio": {
+        "durationSeconds": 1.368,
+        "peakDbfs": -3.04,
+        "rmsDbfs": -22.94,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "fcbab5e832afc2ec622e920cd103d8d7aa14a573d82c3e15c43d53bb4186ffa1",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.930559268d75b9d5eafd254a516645b1": {
+      "normalizedText": "I'm going to visit my family tomorrow.",
+      "phonemes": "aɪm ɡˌoʊɪŋ tə vˈɪzɪt maɪ fˈæmɪli təmˈɑːɹoʊ.",
+      "audio": {
+        "durationSeconds": 2.184,
+        "peakDbfs": -3.79,
+        "rmsDbfs": -22.72,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c573d40580e296480e4ccb649f937a9d202013ab61cdf24176bdc73c1c23c552",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.1d77bb3b5c74f5671f6eae1bdf0188cd": {
+      "normalizedText": "We're going to buy two tickets.",
+      "phonemes": "wɪɹ ɡˌoʊɪŋ tə bˈaɪ tˈuː tˈɪkɪts.",
+      "audio": {
+        "durationSeconds": 1.8,
+        "peakDbfs": -5.27,
+        "rmsDbfs": -22.8,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f25f1b9194f6d9c12deb25f77a081dc6ad603b42ff0be6e7658da552f859272b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.5f85eb2421bada95d637f984157b7236": {
+      "normalizedText": "She is going to travel next week.",
+      "phonemes": "ʃiː ɪz ɡˌoʊɪŋ tə tɹˈævəl nˈɛkst wˈiːk.",
+      "audio": {
+        "durationSeconds": 1.704,
+        "peakDbfs": -8.33,
+        "rmsDbfs": -22.87,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "20bf0c69ea1897eb1ca71163cb54ed5585836c1b4fbb5be23a9b1e81508f2b50",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.9cd00624e57e6398a4d774dba25fe74f": {
+      "normalizedText": "When are we going to meet?",
+      "phonemes": "wˌɛn ɑːɹ wiː ɡˌoʊɪŋ tə mˈiːt?",
+      "audio": {
+        "durationSeconds": 1.2,
+        "peakDbfs": -7.37,
+        "rmsDbfs": -23.08,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "367106b10f875a329eed8f3e7288ad69614e01ae20c559c3c57e931a7408d300",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.2ccb3c93c9bc978a0a229c83bba7bb06": {
+      "normalizedText": "Are you going to travel by bus?",
+      "phonemes": "ɑːɹ juː ɡˌoʊɪŋ tə tɹˈævəl baɪ bˈʌs?",
+      "audio": {
+        "durationSeconds": 1.824,
+        "peakDbfs": -4.95,
+        "rmsDbfs": -22.82,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b47934968ac61da5c38c309f6f9c68a7d6b61d2e3bdc62b5d5e98f193de564d2",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.d4702abe6ab3b0873856a2cf0a60b53e": {
+      "normalizedText": "Is she going to travel by train?",
+      "phonemes": "ɪz ʃiː ɡˌoʊɪŋ tə tɹˈævəl baɪ tɹˈeɪn?",
+      "audio": {
+        "durationSeconds": 1.776,
+        "peakDbfs": -8.18,
+        "rmsDbfs": -22.8,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c52cc29fcb1254ac5302da5bb5ba61cecec8d71ef2407fdb4d4f742457865c92",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.798e73a741d010a3532946286d301eff": {
+      "normalizedText": "I'll carry your bag.",
+      "phonemes": "aɪl kˈæɹi jʊɹ bˈæɡ.",
+      "audio": {
+        "durationSeconds": 1.128,
+        "peakDbfs": -4.11,
+        "rmsDbfs": -23.06,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "bf90a76f81472c159191430c13998956cdb82fee38fb15814b89e9e4442a5093",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.497a0f1a9e482ef7d294a96389dfe52f": {
+      "normalizedText": "She will open the door.",
+      "phonemes": "ʃiː wɪl ˈoʊpən ðə dˈɔːɹ.",
+      "audio": {
+        "durationSeconds": 1.2,
+        "peakDbfs": -6.67,
+        "rmsDbfs": -22.95,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7c3b3813640bffc4d2be3c7a50e444a87e58e7f28a467b0a4583080a549b2e6c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.e36fa072a109d65a4afe1dc09d471b56": {
+      "normalizedText": "I won't arrive early.",
+      "phonemes": "aɪ woʊnt ɚɹˈaɪv ˈɜːli.",
+      "audio": {
+        "durationSeconds": 1.272,
+        "peakDbfs": -6.52,
+        "rmsDbfs": -23.02,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4c7619c6e8b27efb0ba3870a1d3df5e0570d8ce6ac2de9dfb2f2d35be171e6a5",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.2ac0d044ca13061f28b9b3f1968d7fc4": {
+      "normalizedText": "I will not cancel the trip.",
+      "phonemes": "aɪ wɪl nˌɑːt kˈænsəl ðə tɹˈɪp.",
+      "audio": {
+        "durationSeconds": 1.488,
+        "peakDbfs": -2.92,
+        "rmsDbfs": -22.87,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4e110ec7f44201e6176e5a2b3c854fa83a34957b4e2e9d456ac53d19f70e1e6a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.ceed1dbf77f65b6d875a3b369da03116": {
+      "normalizedText": "I won't be late.",
+      "phonemes": "aɪ woʊnt biː lˈeɪt.",
+      "audio": {
+        "durationSeconds": 1.056,
+        "peakDbfs": -8.41,
+        "rmsDbfs": -23.16,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "15ef9938b69e42deaa6a3d9f8da2ea78de9f10049d8ebd8bd143b357fc242734",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.618d1ab1f54cdd0c95466f17320f1dc8": {
+      "normalizedText": "I've tried this food.",
+      "phonemes": "aɪv tɹˈaɪd ðɪs fˈuːd.",
+      "audio": {
+        "durationSeconds": 1.248,
+        "peakDbfs": -8.27,
+        "rmsDbfs": -22.99,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "56fa97d3b1b827d385611b71a1ef019acf8e83bb1f89a96cc26adf8a2cc79745",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.20e0a8b13ad8195b048923094827bb74": {
+      "normalizedText": "She has been to the beach twice.",
+      "phonemes": "ʃiː hˈæzbiːn tə ðə bˈiːtʃ twˈaɪs.",
+      "audio": {
+        "durationSeconds": 1.656,
+        "peakDbfs": -6.46,
+        "rmsDbfs": -22.83,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "9fef024398d5e1657795ced1d5b05818b698f2bcf0e67f0833b204c2d82c984d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.5b31819ba0cc40af862c6beaf9475690": {
+      "normalizedText": "I went to the beach yesterday.",
+      "phonemes": "aɪ wɛnt tə ðə bˈiːtʃ jˈɛstɚdˌeɪ.",
+      "audio": {
+        "durationSeconds": 1.584,
+        "peakDbfs": -7.87,
+        "rmsDbfs": -22.91,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "fa9b68e14f64db3a33dd96f384eb49dc690f833653a8f94537a21a37776ff249",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.c73a75a91db9ca20b50c306f7c973cb6": {
+      "normalizedText": "Have you ever traveled by train?",
+      "phonemes": "hæv juː ˈɛvɚ tɹˈævəld baɪ tɹˈeɪn?",
+      "audio": {
+        "durationSeconds": 1.776,
+        "peakDbfs": -3.42,
+        "rmsDbfs": -22.79,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d3f7063e1cca9b43b255b44ee615e21eeba9135ceb3c6ad6c9ed273b6d2b6d7c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.ba26b84f0bf5205aa68a8640b73bb14c": {
+      "normalizedText": "Has she ever been to this museum?",
+      "phonemes": "hɐz ʃiː ˈɛvɚ bˌɪn tə ðɪs mjuːzˈiəm?",
+      "audio": {
+        "durationSeconds": 1.8,
+        "peakDbfs": -2.52,
+        "rmsDbfs": -22.91,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e0e99d836d87e9edf3b2c3413ac1de4db55357fc32d3e0c337db8fbbdbd4fada",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.038414149b47aa97d7a59786c1723f06": {
+      "normalizedText": "No, I haven't.",
+      "phonemes": "nˈoʊ, aɪ hˈævənt.",
+      "audio": {
+        "durationSeconds": 1.08,
+        "peakDbfs": -4.54,
+        "rmsDbfs": -23.1,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "36e24098d3df21ac49b5e47a50c46460ff4a306ab5e7be7a7614ab0a6f761e69",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.0691a6bc90f587150abf658e5c073583": {
+      "normalizedText": "I haven't bought my ticket yet.",
+      "phonemes": "aɪ hˈævənt bˈɔːt maɪ tˈɪkɪt jˈɛt.",
+      "audio": {
+        "durationSeconds": 1.68,
+        "peakDbfs": -7.36,
+        "rmsDbfs": -22.82,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3e2d08442ae5f4af664687194899160a90ecd0c38b76f3711288079b80efe458",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.b5ea122952203fd3691dfee4c1e3de4b": {
+      "normalizedText": "She has not packed her suitcase yet.",
+      "phonemes": "ʃiː həznɑːt pˈækt hɜː sˈuːtkeɪs jˈɛt.",
+      "audio": {
+        "durationSeconds": 1.848,
+        "peakDbfs": -7.69,
+        "rmsDbfs": -22.82,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6f0daf8344baaf844847e93b0df414d6f71bdcc91b89dd9cbfab27f928cb4593",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.b4f80e6c3294752d8d8c8a80025e4acb": {
+      "normalizedText": "I've packed my bag.",
+      "phonemes": "aɪv pˈækt maɪ bˈæɡ.",
+      "audio": {
+        "durationSeconds": 1.224,
+        "peakDbfs": -3.72,
+        "rmsDbfs": -23.03,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3871cdb52ccd2d6c69ca72945277fa0d31bd088af649dd49379a2b296ffab17f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.93feff5184bab9c7c8c2e10ad5135c2f": {
+      "normalizedText": "I've been to this restaurant.",
+      "phonemes": "aɪv bˌɪn tə ðɪs ɹˈɛstɹɑːnt.",
+      "audio": {
+        "durationSeconds": 1.464,
+        "peakDbfs": -2.82,
+        "rmsDbfs": -23.07,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "cf2c1268a8604c4b17c89bdb8a19d13149768a9f5ee76f4e7666356cb57d3f8b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.5a3cdf37841573c8a671e89daa5b1988": {
+      "normalizedText": "I ate at this restaurant yesterday.",
+      "phonemes": "aɪ ˈeɪt æt ðɪs ɹˈɛstɹɑːnt jˈɛstɚdˌeɪ.",
+      "audio": {
+        "durationSeconds": 2.088,
+        "peakDbfs": -5.45,
+        "rmsDbfs": -22.75,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a3176671b94139ddb705a8b4443097ee563d080c33096d7007dab9f753756139",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.430431a35c068215a5198d56d9fb5718": {
+      "normalizedText": "I went to the beach last year.",
+      "phonemes": "aɪ wɛnt tə ðə bˈiːtʃ lˈæst jˈɪɹ.",
+      "audio": {
+        "durationSeconds": 1.656,
+        "peakDbfs": -4.43,
+        "rmsDbfs": -22.82,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1a0f5bcb42d99a87fab40e75d2f1eea46553a611606def9aa73308be1fba41ae",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.4ec2000888f185aec396772724acd81d": {
+      "normalizedText": "I'd like a glass of water, please.",
+      "phonemes": "aɪd lˈaɪk ɐ ɡlˈæs ʌv wˈɔːɾɚ, plˈiːz.",
+      "audio": {
+        "durationSeconds": 1.872,
+        "peakDbfs": -3.76,
+        "rmsDbfs": -22.77,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5d2842c20d7b59cd5417ef38eb6711cefb17159c512fb2c2efb335ed5e263d4b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.5e8d90a6dcdb4de19d1cd154647b1b7b": {
+      "normalizedText": "I would like an aisle seat.",
+      "phonemes": "aɪ wʊd lˈaɪk ɐn ˈaɪəl sˈiːt.",
+      "audio": {
+        "durationSeconds": 1.488,
+        "peakDbfs": -4.41,
+        "rmsDbfs": -22.84,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "03447e1594cea79835867dfba94bad4f6a58a6eff2b051bba51694b1b3fc2481",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.3e43cf5df5783bfb8fa1f73a9ebfb375": {
+      "normalizedText": "I'd like the check, please.",
+      "phonemes": "aɪd lˈaɪk ðə tʃˈɛk, plˈiːz.",
+      "audio": {
+        "durationSeconds": 1.44,
+        "peakDbfs": -6.51,
+        "rmsDbfs": -22.94,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "865b802f728a6ab3514a8b9aab7578d3ef7a7616b5418b01bc312412e9442a18",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.efad9da95b70098785ec78fafa891540": {
+      "normalizedText": "Go straight. Then turn left at the corner.",
+      "phonemes": "ɡˌoʊ stɹˈeɪt. ðˈɛn tˈɜːn lˈɛft æt ðə kˈɔːɹnɚ.",
+      "audio": {
+        "durationSeconds": 2.424,
+        "peakDbfs": -6.62,
+        "rmsDbfs": -22.69,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b1696e1e34ea09b8feff40ee565243d11090300b4a233c26552cd7bd589ddd97",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.f5fcf599abe2456fc56a0cb450af5759": {
+      "normalizedText": "Turn right, please.",
+      "phonemes": "tˈɜːn ɹˈaɪt, plˈiːz.",
+      "audio": {
+        "durationSeconds": 1.248,
+        "peakDbfs": -6.5,
+        "rmsDbfs": -22.99,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "fb995ef2d7dd995b2327454cf524f64fafaf4f0fc6965a1639c61a9bc60b96b6",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.b49ace0099d55d97959458fa2e5e0f9d": {
+      "normalizedText": "This ticket is cheaper than that ticket.",
+      "phonemes": "ðɪs tˈɪkɪt ɪz tʃˈiːpɚ ðɐn ðæt tˈɪkɪt.",
+      "audio": {
+        "durationSeconds": 1.992,
+        "peakDbfs": -5.97,
+        "rmsDbfs": -22.78,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6de52d235062659b48c7fa71fe2459f642f6b35d172b99994971e5535538cbe8",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.3d31451d806e25514c773c435eff3a69": {
+      "normalizedText": "This bus is slower than that train.",
+      "phonemes": "ðɪs bˈʌs ɪz slˈoʊɚ ðɐn ðæt tɹˈeɪn.",
+      "audio": {
+        "durationSeconds": 1.944,
+        "peakDbfs": -5.91,
+        "rmsDbfs": -22.76,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b5308346a5c362cfe818fc189b76ee7050ff97c15b547fd9c15687ecffbb88ec",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.d20132bcd4ad808a35e26be2848a9d2c": {
+      "normalizedText": "I'd like this job because I want to help customers.",
+      "phonemes": "aɪd lˈaɪk ðɪs dʒˈɑːb bɪkˈʌz aɪ wˈɔnt tə hˈɛlp kˈʌstəmɚz.",
+      "audio": {
+        "durationSeconds": 3.048,
+        "peakDbfs": -4.1,
+        "rmsDbfs": -22.65,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "dd6cc4b2a5522d2adda6ca0d4f5d70cdbf97ba9236373af4e8a6f9bd7b4b6cd2",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.73bc694970a084cd6dc120ac82a176b3": {
+      "normalizedText": "I study English because I want to learn.",
+      "phonemes": "aɪ stˈʌdi ˈɪŋɡlɪʃ bɪkˈʌz aɪ wˈɔnt tə lˈɜːn.",
+      "audio": {
+        "durationSeconds": 2.256,
+        "peakDbfs": -6.78,
+        "rmsDbfs": -22.74,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "749c1c6f47f6fff3ff9784abc4aba0d2617248b8ac133826da1dccd11b4304f7",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.reference.83c6bb41e666c13cc0d7a86a7a78d0bc": {
+      "normalizedText": "Because I want to help customers, I'd like this job.",
+      "phonemes": "bɪkˈʌz aɪ wˈɔnt tə hˈɛlp kˈʌstəmɚz, aɪd lˈaɪk ðɪs dʒˈɑːb.",
+      "audio": {
+        "durationSeconds": 3.048,
+        "peakDbfs": -6.1,
+        "rmsDbfs": -22.64,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a929cee2f2aa2732f98c14a4909c9007f807b224a1d666301cf00c14380a7888",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
     }
   },
   "exceptions": [

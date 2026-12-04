@@ -39,6 +39,7 @@ import {
 import { api } from '../lib/api';
 import { getInstalledChapter, getInstalledChapterVoice } from '../lib/chapterPacks';
 import { getVoiceCharacterId } from '../../../../content/voice/registry';
+import { travelListeningVoice, travelVocabularyVoice } from '../../../../content/voice/travel-voice';
 import type { VoiceCue } from '../features/voicePlayback';
 import {
   Action,
@@ -455,10 +456,12 @@ export function TravelFlow({
   const speaking = useRef<SpeakingPanelHandle>(null);
   const { revealItem } = useContext(InputViewportContext);
   const hasFeedback = !!current.result;
-  const wordContext = word?.teaches?.map(({ id }) => id).join(',');
-  const wordExampleCharacter = word?.exampleBy
-    ? getVoiceCharacterId(chapter.id, word.exampleBy)
-    : undefined;
+  const playWord = useCallback(
+    (phrase: string, kind: 'term' | 'example') => {
+      if (word) void play(phrase, travelVocabularyVoice(chapter.id, word, kind));
+    },
+    [chapter.id, play, word],
+  );
   const teachingCharacter =
     step.type === 'teach' && step.speaker
       ? getVoiceCharacterId(chapter.id, step.speaker)
@@ -469,11 +472,11 @@ export function TravelFlow({
     [playSequence, step.id, teachingCharacter],
   );
   useEffect(() => {
-    if (word) void play(word.term, { purpose: 'vocabulary', context: wordContext });
+    if (word) playWord(word.term, 'term');
     else if (dialogueAudio) void playDialogue(dialogueAudio, true);
     else playReply(true);
     return stop;
-  }, [current.token, dialogueAudio, play, playDialogue, playReply, stop, word, wordContext]);
+  }, [current.token, dialogueAudio, playDialogue, playReply, playWord, stop, word]);
   useEffect(() => {
     if (embedded?.translationsVisible && (step.type === 'teach' || step.type === 'dialogue'))
       lastTranslation.current = translationKey;
@@ -581,7 +584,8 @@ export function TravelFlow({
       translationShown: translationShown(),
     });
   function listenExercise(audio: string) {
-    void playAssessment(audio, step.id).then((assessment) => {
+    const recording = travelListeningVoice(chapter.id, step.id);
+    void playAssessment(audio, recording?.context ?? step.id).then((assessment) => {
       if (assessment && !current.audioPlayed && !current.result)
         void act({ action: 'listened', token: current.token });
     });
@@ -904,7 +908,7 @@ export function TravelFlow({
             <Button
               variant="secondary"
               icon={Volume2}
-              onPress={() => void play(word.term, { purpose: 'vocabulary', context: wordContext })}
+              onPress={() => playWord(word.term, 'term')}
             >
               Escuchar: {word.term}
             </Button>
@@ -912,12 +916,7 @@ export function TravelFlow({
               line={word.example}
               showTranslation={embedded.translationsVisible}
               onToggleTranslation={toggleTeachingTranslation}
-              onListen={() =>
-                void play(word.example.en, {
-                  purpose: 'vocabulary-example',
-                  characterId: wordExampleCharacter,
-                })
-              }
+              onListen={() => playWord(word.example.en, 'example')}
               disabled={busy}
               testID="travel-reference-phrase"
             />
@@ -933,13 +932,7 @@ export function TravelFlow({
             <VocabularyCard
               key={word.term}
               word={word}
-              play={(phrase) =>
-                void play(phrase, {
-                  purpose: phrase === word?.term ? 'vocabulary' : 'vocabulary-example',
-                  context: phrase === word?.term ? wordContext : undefined,
-                  characterId: phrase === word?.term ? undefined : wordExampleCharacter,
-                })
-              }
+              play={playWord}
               recall={chapter.id === 'home' && (!inline || mission.id !== 'hello')}
               inline={inline}
             />
@@ -1145,7 +1138,7 @@ export function TravelFlow({
                 ? listenExercise(referenceAudio)
                 : step.type === 'dialogue'
                   ? void playDialogue(referenceAudio)
-                  : void play(referenceAudio, { purpose: 'vocabulary', context: wordContext })
+                  : playWord(referenceAudio, 'term')
           : replyReady
             ? () => playReply()
             : undefined,

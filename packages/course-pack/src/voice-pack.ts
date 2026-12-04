@@ -62,11 +62,13 @@ const voiceAssetSchema = z
   .strict();
 export type VoiceAsset = z.infer<typeof voiceAssetSchema>;
 
-const voiceChunkSchema = z.object({
-  sha256: digest,
-  sizeBytes: z.number().int().min(16).max(MAX_VOICE_CHUNK_BYTES),
-  assets: z.array(digest).min(1).max(1000),
-}).strict();
+const voiceChunkSchema = z
+  .object({
+    sha256: digest,
+    sizeBytes: z.number().int().min(16).max(MAX_VOICE_CHUNK_BYTES),
+    assets: z.array(digest).min(1).max(1000),
+  })
+  .strict();
 export type VoiceChunk = z.infer<typeof voiceChunkSchema>;
 
 export const voicePackManifestSchema = z
@@ -127,6 +129,8 @@ export const voiceChunkPath = ({ sha256 }: Pick<VoiceChunk, 'sha256'>) =>
   `voice/chunks/${sha256}.bin`;
 const assessmentPrefix = 'Assessment: ';
 export const assessmentVoiceKey = (phrase: string) => assessmentPrefix + phrase;
+export const assessmentRecordingKey = (phrase: string, context: string) =>
+  `Assessment recording: ${JSON.stringify([context, phrase])}`;
 
 export function voicePackFiles(manifest: VoicePackManifest) {
   return new Map(Object.values(manifest.assets).map((asset) => [asset.sha256, asset]));
@@ -194,14 +198,21 @@ export function findVoiceAsset(
 ): { assetId: string; asset: VoiceAsset } | undefined {
   if (!Object.hasOwn(manifest.compatibleChapters, chapterId)) return undefined;
   const isAssessment = request.assessment || request.purpose === 'assessment';
+  const aliases = manifest.aliases[chapterId];
+  const recordingKey =
+    isAssessment && request.phrase && request.context && !request.key
+      ? assessmentRecordingKey(request.phrase, request.context)
+      : undefined;
+  const versionedRecording = recordingKey && aliases && Object.hasOwn(aliases, recordingKey);
   const assessmentKey = request.phrase
     ? assessmentVoiceKey(request.phrase)
     : request.key?.startsWith(assessmentPrefix)
       ? request.key
       : undefined;
   if (isAssessment && request.key && request.key !== assessmentKey) return undefined;
-  const key = isAssessment ? assessmentKey : (request.key ?? request.phrase);
-  const aliases = manifest.aliases[chapterId];
+  const key = isAssessment
+    ? (versionedRecording && recordingKey) || assessmentKey
+    : (request.key ?? request.phrase);
   const singleChapter = Object.keys(manifest.compatibleChapters).length === 1;
   const production = manifest.profileVersion === PRODUCTION_VOICE_PROFILE_VERSION;
   if (production && singleChapter && !isAssessment && request.phrase) {
@@ -222,7 +233,10 @@ export function findVoiceAsset(
       : [];
     const choices = exact.length ? exact : candidates;
     const [assetId] = choices;
-    if (assetId && choices.every((id) => manifest.assets[id].sha256 === manifest.assets[assetId].sha256))
+    if (
+      assetId &&
+      choices.every((id) => manifest.assets[id].sha256 === manifest.assets[assetId].sha256)
+    )
       return { assetId, asset: manifest.assets[assetId] };
     return undefined;
   }
@@ -240,9 +254,9 @@ export function findVoiceAsset(
     (!request.accent || request.accent === asset.accent) &&
     (!request.context ||
       request.context === asset.context ||
-      (isAssessment && assetId === aliasId && !asset.context)) &&
+      (isAssessment && !versionedRecording && assetId === aliasId && !asset.context)) &&
     (isAssessment
-      ? asset.purpose === 'assessment'
+      ? asset.purpose === 'assessment' && (!versionedRecording || asset.engine === 'kokoro-onnx')
       : asset.purpose !== 'assessment' &&
         (!request.purpose ||
           request.purpose === asset.purpose ||

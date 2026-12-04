@@ -82,6 +82,7 @@ type AuditRow = {
   materialRevision: string;
   baseline: Status;
   current: Status;
+  historical?: Status;
 };
 
 async function loadCatalog(name: string, verify: boolean) {
@@ -253,6 +254,7 @@ function resolve(
   characterId: string,
   sources: Awaited<ReturnType<typeof assetSources>>,
   isBaseline: boolean,
+  historical = false,
 ) {
   const { chapterId, text, purpose, context, priorPolicy, entry, category } = requirement;
   const pack = data.packs[chapterId];
@@ -261,8 +263,13 @@ function resolve(
   const assessment = purpose === 'assessment';
   const production = manifest?.profileVersion === PRODUCTION_VOICE_PROFILE_VERSION;
   const independent = !isBaseline && !!manifest;
+  const recordingContext = production && !historical ? requirement.recordingContext : undefined;
   const key =
-    assessment && independent ? assessmentVoiceKey(text) : dynamic ? npcVoiceKey(text) : undefined;
+    assessment && independent && !recordingContext
+      ? assessmentVoiceKey(text)
+      : dynamic
+        ? npcVoiceKey(text)
+        : undefined;
   let asset: Asset | undefined;
   if (manifest) {
     const options = { phrase: text, key, assessment, purpose: requestedPurpose(requirement) };
@@ -270,21 +277,22 @@ function resolve(
     const match =
       findVoiceAsset(manifest, chapterId, {
         ...options,
-        ...(!assessment && { characterId }),
+        ...((!assessment || recordingContext) && { characterId }),
         ...(production &&
-          !assessment &&
+          (!assessment || recordingContext) &&
           profile && {
             profileId: profile.voiceProfileId,
             locale: profile.locale,
             accent: profile.accent,
           }),
-        ...(!assessment && context && { context }),
+        context: assessment ? recordingContext : context,
       }) ??
       (!production &&
         !assessment &&
         findVoiceAsset(manifest, chapterId, { ...options, purpose: undefined })) ??
       (!production && dynamic && findVoiceAsset(manifest, chapterId, { phrase: text }));
-    if (match) asset = { id: match.assetId, ...match.asset, source: 'voice-pack' };
+    if (match && (!recordingContext || match.asset.context === recordingContext))
+      asset = { id: match.assetId, ...match.asset, source: 'voice-pack' };
   }
   if (!asset && !manifest) {
     const legacyKey = key && Object.hasOwn(pack.audio, key) ? key : text;
@@ -345,7 +353,8 @@ function totals(rows: AuditRow[], selector: 'baseline' | 'current') {
     ),
     approvedProductionOrHistorical: make(
       rows.filter((row) =>
-        row.requirement.purpose === 'assessment'
+        row.requirement.purpose === 'assessment' &&
+        (selector === 'baseline' || !row.requirement.recordingContext)
           ? !!row.baseline.asset && row[selector].asset?.sha256 === row.baseline.asset.sha256
           : row[selector].asset?.engine === 'kokoro-onnx' &&
             row[selector].asset?.characterId === row.characterId &&
@@ -353,7 +362,10 @@ function totals(rows: AuditRow[], selector: 'baseline' | 'current') {
       ).length,
     ),
     preservedHistoricalListening: assessments.filter(
-      (row) => !!row.baseline.asset && row[selector].asset?.sha256 === row.baseline.asset.sha256,
+      (row) =>
+        !!row.baseline.asset &&
+        (selector === 'current' ? (row.historical ?? row.current) : row.baseline).asset?.sha256 ===
+          row.baseline.asset.sha256,
     ).length,
     legacySystemFirst: assets.filter(({ preferSystem }) => preferSystem).length,
     missing: assets.filter(({ asset }) => !asset).length,
@@ -396,13 +408,16 @@ async function main() {
       materialRevision: materialRevision(current.packs[requirement.chapterId], requirement),
       baseline: resolve(baseline, requirement, characterId, data, true),
       current: resolve(current, requirement, characterId, data, isBaseline),
+      historical: requirement.recordingContext
+        ? resolve(current, requirement, characterId, data, isBaseline, true)
+        : undefined,
     };
   });
   if (verify)
-    for (const { requirement, baseline, current } of rows) {
+    for (const { requirement, baseline, current, historical } of rows) {
       if (requirement.purpose !== 'assessment' || !baseline.asset) continue;
       assert.equal(
-        current.asset?.sha256,
+        (historical ?? current).asset?.sha256,
         baseline.asset.sha256,
         `Historical assessment audio changed: ${requirement.chapterId}/${requirement.activityId}`,
       );
@@ -436,18 +451,25 @@ async function main() {
     for (const {
       requirement,
       current: { asset },
+      historical: previous,
       characterId,
     } of rows) {
       if (!asset) continue;
       if (requirement.purpose === 'assessment') {
+        const original = previous?.asset ?? asset;
         const matching = historical.has(
-          historicalKey(requirement.chapterId, requirement.activityId, asset.id, asset.sha256),
+          historicalKey(
+            requirement.chapterId,
+            requirement.activityId,
+            original.id,
+            original.sha256,
+          ),
         );
         assert.ok(
           matching,
           `Missing historical exception: ${requirement.chapterId}/${requirement.activityId}`,
         );
-        continue;
+        if (!requirement.recordingContext) continue;
       }
       if (checked.has(asset.id)) continue;
       const clip = quality.quality[asset.id];
@@ -492,6 +514,7 @@ async function main() {
           activityId: requirement.activityId,
           characterId,
           context: requirement.context,
+          recordingContext: requirement.recordingContext,
           text: requirement.text,
           purpose: requestedPurpose(requirement),
           entry: requirement.entry,
@@ -635,7 +658,7 @@ async function main() {
           row.speaker,
           characterId,
           profileId,
-          row.context,
+          row.recordingContext ?? row.context,
           row.scope,
           row.purpose === 'assessment',
           true,

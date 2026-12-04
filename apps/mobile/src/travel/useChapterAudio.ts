@@ -10,8 +10,11 @@ export function useChapterAudio(chapterId = 'home') {
     state,
   } = useVoicePlayback(chapterId);
   const play = useCallback(
-    (phrase: string, cue?: Omit<VoiceCue, 'phrase'>, autoplay = false) =>
-      playCues([{ phrase, purpose: 'reference', ...cue }], { autoplay }),
+    (
+      phrase: string,
+      cue: Omit<VoiceCue, 'phrase'> & { purpose: NonNullable<VoiceCue['purpose']> },
+      autoplay = false,
+    ) => playCues([{ phrase, ...cue }], { autoplay }),
     [playCues],
   );
   const playSequence = useCallback(

@@ -133,3 +133,11 @@ Los 2 786 MP3 distintos de los 20 manifiestos ocupan 28 427 440 bytes en t
 - Lisboa · respuesta de Inês a una propuesta · That works for us. I can check the venue. [MP3](../apps/mobile/public/chapter-packs/voice/assets/f21d2927c01c1409ebc0ee704adad5a66c7a7b7cf528b3d91a3569fdf2d85a43.mp3)
 
 El catálogo v19 fija la revisión 3 del paquete de voz de Mi lugar de origen. Los dos saludos de Luz usan la nueva grabación de `af_bella`, con una /t/ final audible en «meet». La prueba de reproducción comprueba el MP3 exacto en ambos diálogos sin conexión. [Catálogo v19](../apps/mobile/public/chapter-packs/catalog-v19.json) · [Manifiesto de Mi lugar de origen](../apps/mobile/public/chapter-packs/voice/home/3.json)
+
+## Auditoría de reproducción del catálogo v20
+
+El ejercicio del número del bus de Mi lugar de origen reproducía un MP3 histórico. El botón «I am» de Luz reproducía una voz de narración de Kokoro. El catálogo v20 asigna al ejercicio una grabación versionada de Sam y usa la voz de Luz para el vocabulario que ella presenta. El manual de gramática usa la voz de la persona indicada para audios individuales y secuencias. El inventario ahora incluye las tres muestras de Configuración y 85 ejemplos de los cursos que las tarjetas de capítulo ya ofrecían para escuchar.
+
+Dieciocho actividades de escucha de Mi lugar de origen seleccionan grabaciones versionadas de Sam o Luz por actividad y frase. Las 284 grabaciones de escucha originales conservan sus alias históricos y sus sumas de verificación. El inventario de cobertura registra el audio activo y el informe de calidad registra el original. El texto, las respuestas y la evidencia de aprendizaje mantienen sus revisiones de material.
+
+Las pruebas del navegador verifican las sumas del audio reproducido para el número del bus, «I am» de Luz y un ejemplo de una tarjeta de capítulo, con la preferencia de voz del dispositivo habilitada y el navegador sin conexión. También comprueban que el motor de voz del dispositivo reciba cero llamadas. Quedan pendientes la reproducción en un Android físico y la revisión auditiva individual. [Catálogo v20](../apps/mobile/public/chapter-packs/catalog-v20.json) · [Inventario de cobertura](PHASE_5D_VOICE_COVERAGE.tsv) · [Calidad de grabaciones y sumas históricas](PHASE_5D_VOICE_QUALITY.json)

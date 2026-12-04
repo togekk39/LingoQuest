@@ -2,6 +2,8 @@ import type { ChapterPack, CourseLesson, CoursePayload } from '@lingoquest/cours
 import { route } from '../packages/offline-engine/src/travel-route';
 import type { StoryDefinition } from '../packages/offline-engine/src/story';
 import { chapter } from '../packages/offline-engine/src/travel-content';
+import { voicePreviews } from '../content/voice/registry';
+import { travelListeningVoice, travelVocabularyVoice } from '../content/voice/travel-voice';
 import bundled from '../apps/mobile/src/content/bundled-course.json';
 import { chapterAdventures } from './chapter-adventures';
 import { scenarioVoiceLines } from './audit-voice-scenarios';
@@ -16,6 +18,7 @@ type VoiceEntry =
   | 'PronunciationFlow'
   | 'QuickReview'
   | 'StoryAdventure'
+  | 'SpeechSettings'
   | 'TravelFlow'
   | 'TravelGuide'
   | 'TravelPlacementFlow'
@@ -26,6 +29,7 @@ export type VoiceRequirement = {
   activityId: string;
   text: string;
   context?: string;
+  recordingContext?: string;
   characterIdHint?: string;
   speaker: string;
   purpose: VoicePurpose;
@@ -41,6 +45,7 @@ const reviewedPronunciations: Readonly<Record<string, string>> = {
   'home/foundation-repair-command': 'read.present',
   'home/foundation-repair-instructions-teach/example/2': 'read.present',
   'home/foundation-repair-instructions-more-teach/example/2': 'close.verb',
+  'home/foundation-names-order-listen': 'spelling',
   'home/luz-desk-greeting-reply': 'meet-you.clear-t',
   'home/luz-replies-to-traveler': 'meet-you.clear-t',
   'mexico/mexico-agreement/vocabulary/close': 'close.verb',
@@ -74,6 +79,7 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
       speaker?: string;
       characterIdHint?: string;
       context?: string;
+      recordingContext?: string;
       category?: string;
       scope?: VoiceRequirement['scope'];
     } = {},
@@ -89,6 +95,7 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
       speaker: options.speaker ?? 'narrator',
       characterIdHint: options.characterIdHint,
       context: options.context,
+      recordingContext: options.recordingContext,
       category: options.category ?? purpose,
       scope: options.scope ?? 'authored',
     });
@@ -100,6 +107,12 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
   ) {
     const policy = entry === 'ChapterPackView' ? 'authored-only' : 'system-first';
     const { id } = lesson;
+    if (entry === 'ChapterPackView')
+      for (const [index, example] of lesson.examples.entries())
+        add(`${id}/example/${index}`, example.en, 'teaching', entry, policy, {
+          context: `${id}:example:${index + 1}`,
+          category: 'reference',
+        });
     for (const word of lesson.vocabulary) {
       if (entry !== 'LessonReference')
         add(`${id}/${word.id}`, word.en, 'vocabulary', entry, policy, {
@@ -127,6 +140,18 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
     recordLesson(lesson, 'LearningFlow');
   }
   chapterId = 'home';
+  for (const cue of voicePreviews)
+    add(
+      `voice-preview/${cue.characterId}`,
+      cue.phrase,
+      cue.purpose === 'story-dialogue' ? 'dialogue' : 'vocabulary',
+      'SpeechSettings',
+      'authored-only',
+      {
+        characterIdHint: cue.characterId,
+        category: cue.purpose === 'story-dialogue' ? 'fixed-npc-dialogue' : 'vocabulary',
+      },
+    );
   const plazaLine = chapter.missions.find(({ id }) => id === 'hello')?.vocabulary[0]?.example;
   if (plazaLine)
     add('u01_l01/goal', plazaLine.en, 'guidance', 'LearningFlow', 'system-first', {
@@ -153,8 +178,13 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
     const pronunciation = new Set<string>();
     for (const word of mission.vocabulary) {
       const id = `home-guide/${mission.id}/${word.term}`;
-      add(id, word.term, 'vocabulary', 'TravelGuide', 'system-first');
+      const term = travelVocabularyVoice(chapterId, word, 'term');
+      add(id, word.term, 'vocabulary', 'TravelGuide', 'system-first', {
+        characterIdHint: term.characterId,
+        context: term.context,
+      });
       add(`${id}/example`, word.example.en, 'teaching', 'TravelGuide', 'system-first', {
+        speaker: word.exampleBy,
         category: 'vocabulary-example',
       });
       if (!pronunciation.has(word.example.en)) {
@@ -172,6 +202,8 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
             'TravelGuide',
             'system-first',
             {
+              speaker: step.speaker,
+              context: step.id,
               category: 'grammar-example',
             },
           );
@@ -237,8 +269,10 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
       const policy = mission.authoredAudio ? 'authored-only' : 'system-first';
       for (const word of mission.vocabulary) {
         const id = `${mission.id}/vocabulary/${word.term}`;
+        const term = travelVocabularyVoice(chapterId, word, 'term');
         add(id, word.term, 'vocabulary', 'TravelFlow', policy, {
-          context: word.teaches?.map(({ id }) => id).join(','),
+          characterIdHint: term.characterId,
+          context: term.context,
         });
         add(`${id}/example`, word.example.en, 'teaching', 'TravelFlow', policy, {
           speaker: word.exampleBy,
@@ -259,7 +293,13 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
             });
         if (step.type === 'speak') add(step.id, step.phrase, 'pronunciation', 'TravelFlow', policy);
         if (step.type !== 'exercise') continue;
-        if (step.audio) add(step.id, step.audio, 'assessment', 'TravelFlow', policy);
+        if (step.audio) {
+          const recording = travelListeningVoice(chapterId, step.id);
+          add(step.id, step.audio, 'assessment', 'TravelFlow', policy, {
+            characterIdHint: recording?.characterId,
+            recordingContext: recording?.context,
+          });
+        }
         if (step.storyReply)
           add(step.id, step.storyReply.line.en, 'dialogue', 'TravelFlow', 'npc-fixed', {
             speaker: step.storyReply.speaker,
@@ -284,11 +324,15 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
       }
     }
     for (const { id, audio, reviewMissionId } of story.practice)
-      if (audio)
+      if (audio) {
+        const recording = travelListeningVoice(chapterId, id);
         add(id, audio, 'assessment', 'QuickReview', 'authored-only', {
           category: 'review-listening',
           context: reviewMissionId,
+          characterIdHint: recording?.characterId,
+          recordingContext: recording?.context,
         });
+      }
   }
   return requirements;
 }

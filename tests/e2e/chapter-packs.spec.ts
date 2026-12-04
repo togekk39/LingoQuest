@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import {
   CHAPTER_CATALOG_FILE,
   chapterMaterialRevision,
+  findVoiceAsset,
   serializeChapterPack,
   voiceAssetPath,
   voiceChunkPath,
@@ -26,6 +27,8 @@ import {
   readyOfflineShell,
   state,
   test,
+  traceUnexpectedSystemVoice,
+  traceVoiceMedia,
 } from './helpers';
 
 const catalogUrl = `/chapter-packs/${CHAPTER_CATALOG_FILE}`;
@@ -708,9 +711,12 @@ test('opening a destination downloads its lessons and media when needed', async 
 
 test('early chapter cards render dialogue, teaching, question and optional model in the audited order', async ({
   page,
+  context,
   request,
 }) => {
   test.setTimeout(240_000);
+  const played = await traceVoiceMedia(page);
+  const systemCalls = await traceUnexpectedSystemVoice(page);
   await enterApp(page);
   await page.getByRole('tab', exact('Mapa')).click();
   const headings = chapterReaderSections.map(({ heading }) => heading);
@@ -721,7 +727,7 @@ test('early chapter cards render dialogue, teaching, question and optional model
     ['peru', '4. Cusco'],
   ]) {
     const packPath = `/chapter-packs/${catalog.chapters[id].revision}/${id}.json`;
-    const { lesson }: ChapterPack = await (await request.get(packPath)).json();
+    const { lesson, unit }: ChapterPack = await (await request.get(packPath)).json();
     await click(page, label);
     await click(page, 'Abrir capítulo');
     const card = page.getByTestId('chapter-lesson-' + id);
@@ -732,6 +738,29 @@ test('early chapter cards render dialogue, teaching, question and optional model
     await expect(model).toHaveCount(0);
     await card.getByRole('button', exact('Ver un modelo')).click();
     await expect(model).toBeVisible();
+    if (id === 'mexico') {
+      const reference = unit!.lessons[0];
+      const phrase = reference.examples[0].en;
+      const voice: VoicePackManifest = await (
+        await request.get(`/chapter-packs/${voiceManifestPath(catalog.chapters[id].voicePack!)}`)
+      ).json();
+      const example = findVoiceAsset(voice, id, {
+        phrase,
+        purpose: 'reference',
+        context: `${reference.id}:example:1`,
+        characterId: 'narrator',
+      })?.asset;
+      expect(example?.engine).toBe('kokoro-onnx');
+      await readyOfflineShell(page, context);
+      await card.getByRole('button', exact(reference.title)).click();
+      await card
+        .getByRole('button', exact(`Escuchar ${phrase}`))
+        .first()
+        .click();
+      await expect.poll(played).toContain(example!.sha256);
+      expect(await systemCalls()).toBe(0);
+      await context.setOffline(false);
+    }
     await click(page, 'Cerrar y volver');
   }
 });

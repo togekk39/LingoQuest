@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Keyboard, Text, View } from 'react-native';
 import type { QuickReviewState } from '@lingoquest/offline-engine';
+import { travelListeningVoice } from '../../../../content/voice/travel-voice';
 import { api } from '../lib/api';
 import { useTheme } from '../theme';
 import { Action, ErrorCard, FlowFrame, useFeatureStyles } from '../features/FeatureUI';
@@ -35,7 +36,8 @@ export function QuickReview({
   const { colors } = useTheme();
   const f = useFeatureStyles();
   const [review, setReview] = useState<QuickReviewState | null>(null);
-  const { playAssessment, stop, speechMessage } = useChapterAudio(review?.chapterId ?? chapterId);
+  const voiceChapterId = review?.chapterId ?? chapterId ?? 'home';
+  const { playAssessment, stop, speechMessage } = useChapterAudio(voiceChapterId);
   const [answer, setAnswer] = useState<ExerciseAnswer>({});
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -213,11 +215,14 @@ export function QuickReview({
                 <Button
                   variant="secondary"
                   icon={Volume2}
-                  onPress={() =>
-                    void playAssessment(audio, exercise.id).then((assessment) => {
-                      if (assessment) void act('listened');
-                    })
-                  }
+                  onPress={() => {
+                    const recording = travelListeningVoice(voiceChapterId, exercise.id);
+                    void playAssessment(audio, recording?.context ?? exercise.id).then(
+                      (assessment) => {
+                        if (assessment) void act('listened');
+                      },
+                    );
+                  }}
                 >
                   Escuchar el mensaje
                 </Button>

@@ -74,7 +74,7 @@ export function VocabularyCard({
   inline = false,
 }: {
   word: TravelVocabulary;
-  play: (value: string) => void;
+  play: (value: string, kind: 'term' | 'example') => void;
   recall?: boolean;
   inline?: boolean;
 }) {
@@ -101,7 +101,7 @@ export function VocabularyCard({
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={`Escuchar: ${word.term}`}
-            onPress={() => play(word.term)}
+            onPress={() => play(word.term, 'term')}
             style={({ pressed }) => [
               styles.speaker,
               { backgroundColor: C.mint, opacity: pressed ? 0.7 : 1 },
@@ -125,7 +125,7 @@ export function VocabularyCard({
         <Button
           variant="secondary"
           icon={Volume2}
-          onPress={() => play(word.example.en)}
+          onPress={() => play(word.example.en, 'example')}
           style={{ alignSelf: 'flex-start' }}
         >
           Escuchar ejemplo

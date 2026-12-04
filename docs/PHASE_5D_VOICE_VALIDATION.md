@@ -133,3 +133,11 @@ The 2,786 distinct MP3s across the 20 manifests total 28,427,440 bytes. Home del
 - Lisbon · Inês’s proposal reply · That works for us. I can check the venue. [MP3](../apps/mobile/public/chapter-packs/voice/assets/f21d2927c01c1409ebc0ee704adad5a66c7a7b7cf528b3d91a3569fdf2d85a43.mp3)
 
 Catalog v19 pins Home Voice Pack revision 3. Both Luz greetings use the new `af_bella` recording with an audible final /t/ in “meet.” The playback regression checks the exact MP3 in both dialogues while offline. [Catalog v19](../apps/mobile/public/chapter-packs/catalog-v19.json) · [Home manifest](../apps/mobile/public/chapter-packs/voice/home/3.json)
+
+## Catalog v20 playback audit
+
+The Home bus-number exercise played a historical MP3. Luz’s “I am” button played a Kokoro narration clip. Catalog v20 gives the exercise a versioned Sam recording and uses Luz for the vocabulary she introduces. The grammar guide uses the authored speaker for single clips and sequences. The audit now includes the three voice previews and 85 course examples that the chapter cards already offered to play.
+
+Eighteen Home listening activities select versioned Sam or Luz recordings by activity and phrase. The original 284 listening recordings remain addressable through their historical aliases with the same checksums. The active stimulus is listed in the coverage inventory and the original is listed in the quality report. The lesson text, answers, and learning evidence use the existing material revisions.
+
+The browser tests observe the actual media digests for the bus number, Luz’s “I am,” and a chapter-card example with the device-voice preference enabled and the browser offline. They also check that the device speech engine receives zero calls. Physical Android playback and individual listening review remain pending. [Catalog v20](../apps/mobile/public/chapter-packs/catalog-v20.json) · [Coverage inventory](PHASE_5D_VOICE_COVERAGE.tsv) · [Recording quality and historical checksums](PHASE_5D_VOICE_QUALITY.json)

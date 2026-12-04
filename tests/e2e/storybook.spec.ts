@@ -1,5 +1,11 @@
 import type { Locator, Page } from '@playwright/test';
-import { CHAPTER_CATALOG_FILE, type ChapterCatalog } from '@lingoquest/course-pack';
+import {
+  CHAPTER_CATALOG_FILE,
+  findVoiceAsset,
+  voiceManifestPath,
+  type ChapterCatalog,
+  type VoicePackManifest,
+} from '@lingoquest/course-pack';
 import type { OfflineState } from '@lingoquest/offline-engine';
 import {
   answerTravelChoice,
@@ -21,6 +27,7 @@ import {
   readyOfflineShell,
   state,
   test,
+  traceUnexpectedSystemVoice,
   traceVoiceMedia,
 } from './helpers';
 
@@ -305,11 +312,26 @@ test('the first chapter guide stays hidden once skipped', async ({ page }) => {
   expect((await storyProgress(page)).story?.turn).toBe(0);
 });
 
-test('Luz plays the corrected greeting from both Home dialogues offline', async ({
+test('Luz plays both corrected greetings and the Home vocabulary model offline', async ({
   page,
   context,
+  request,
 }) => {
   const played = await traceVoiceMedia(page);
+  const systemCalls = await traceUnexpectedSystemVoice(page);
+  const catalog: ChapterCatalog = await (
+    await request.get(`/chapter-packs/${CHAPTER_CATALOG_FILE}`)
+  ).json();
+  const manifest: VoicePackManifest = await (
+    await request.get(`/chapter-packs/${voiceManifestPath(catalog.chapters.home.voicePack!)}`)
+  ).json();
+  const vocabulary = findVoiceAsset(manifest, 'home', {
+    phrase: 'I am',
+    purpose: 'vocabulary',
+    characterId: 'luz',
+    profileId: 'luz.us.v1',
+  })?.asset;
+  expect(vocabulary?.engine).toBe('kokoro-onnx');
   const greetingDigest = 'a90cf9f1642855274f56f7369cf96b5105b92bf8a68a7f75bc0dc2aca48ac4e7';
   const greetingsPlayed = async () =>
     (await played()).filter((digest) => digest === greetingDigest).length;
@@ -329,6 +351,18 @@ test('Luz plays the corrected greeting from both Home dialogues offline', async 
   await choice(page, 'reply-to-luz');
   await expect(dialogue(page, 'luz-replies-to-traveler')).toContainText('Nice to meet you, too!');
   await expect.poll(greetingsPlayed).toBe(2);
+
+  await choice(page, 'continue-opening-with-sam');
+  await choice(page, 'introduce-yourself');
+  await click(page, 'Siguiente palabra');
+  const word = page.getByRole('button', exact('Escuchar: I am'));
+  await expect(word).toBeVisible();
+  const before = (await played()).filter((digest) => digest === vocabulary!.sha256).length;
+  await word.click();
+  await expect
+    .poll(async () => (await played()).filter((digest) => digest === vocabulary!.sha256).length)
+    .toBeGreaterThan(before);
+  expect(await systemCalls()).toBe(0);
 });
 
 test('a saved Luz dialogue from the previous guide stays open before guiding to Sam', async ({

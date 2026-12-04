@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { test } from 'node:test';
 import {
+  assessmentRecordingKey,
   assessmentVoiceKey,
   chapterMaterialRevision,
   findVoiceAsset,
@@ -200,4 +201,36 @@ test('formal listening only resolves its designated media and retains material r
   );
   assert.equal(chapterMaterialRevision({ revision: 22, voicePack: { materialRevision: 20 } }), 20);
   assert.equal(chapterMaterialRevision({ revision: 21 }), 21);
+});
+
+test('a versioned listening recording only replaces the original for its own activity', () => {
+  const context = 'home/bus-ticket@voice-1';
+  const key = assessmentRecordingKey(media.text, context);
+  const production: VoicePackManifest = {
+    ...manifest,
+    profileVersion: PRODUCTION_VOICE_PROFILE_VERSION,
+    assets: {
+      ...manifest.assets,
+      'sam-bus': { ...media, purpose: 'assessment', context, engine: 'kokoro-onnx' },
+    },
+    aliases: { home: { ...manifest.aliases.home, [key]: 'sam-bus' } },
+  };
+  const request = { phrase: media.text, purpose: 'assessment', context };
+  assert.equal(findVoiceAsset(production, 'home', request)?.assetId, 'sam-bus');
+  assert.equal(findVoiceAsset(manifest, 'home', request)?.assetId, 'approved-listening');
+  assert.equal(
+    findVoiceAsset(production, 'home', { ...request, context: 'home/another-listening-item' })
+      ?.assetId,
+    'approved-listening',
+  );
+  assert.equal(findVoiceAsset(production, 'home', { ...request, characterId: 'luz' }), undefined);
+  assert.equal(
+    findVoiceAsset(production, 'home', { ...request, assetId: 'approved-listening' }),
+    undefined,
+  );
+  assert.equal(
+    findVoiceAsset(production, 'home', { ...request, key: assessmentVoiceKey(media.text) })
+      ?.assetId,
+    'approved-listening',
+  );
 });

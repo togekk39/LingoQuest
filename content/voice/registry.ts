@@ -2,6 +2,27 @@ import registry from './profiles.v1.json';
 
 export type VoiceProfile = (typeof registry.profiles)[keyof typeof registry.profiles];
 
+export const voicePreviews = [
+  {
+    label: 'Escuchar a Sam',
+    phrase: 'Hi! My name is Sam.',
+    characterId: 'sam',
+    purpose: 'story-dialogue',
+  },
+  {
+    label: 'Escuchar a Luz',
+    phrase: 'Hello! I’m Luz. Welcome!',
+    characterId: 'luz',
+    purpose: 'story-dialogue',
+  },
+  {
+    label: 'Escuchar la narración',
+    phrase: 'hello',
+    characterId: 'narrator',
+    purpose: 'vocabulary',
+  },
+] as const;
+
 const characters: Readonly<Record<string, { profileIds: string[]; aliases: string[] }>> =
   registry.characters;
 const profiles: Readonly<Record<string, VoiceProfile>> = registry.profiles;

@@ -10,6 +10,7 @@ import {
   View,
 } from 'react-native';
 import { Button, Heading, Label } from '../ui';
+import { voicePreviews } from '../../../../content/voice/registry';
 import {
   getOfflineVoices,
   getSpeechPreferences,
@@ -75,12 +76,6 @@ export function SpeechSettings({
       ? `${chapterName} · Audio incluido en el capítulo`
       : `${chapterName} · Audio no disponible`;
   }, [chapterId, chapterName]);
-
-  const playPreview = (
-    phrase: string,
-    characterId: string,
-    purpose: 'story-dialogue' | 'vocabulary',
-  ) => playReference([{ phrase, characterId, purpose }], { preferences });
 
   const refreshVoices = useCallback(async () => {
     try {
@@ -174,24 +169,15 @@ export function SpeechSettings({
         usan el audio indicado en la actividad a velocidad normal.
       </Label>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-        <Button
-          variant="secondary"
-          onPress={() => void playPreview('Hi! My name is Sam.', 'sam', 'story-dialogue')}
-        >
-          Escuchar a Sam
-        </Button>
-        <Button
-          variant="secondary"
-          onPress={() => void playPreview('Hello! I’m Luz. Welcome!', 'luz', 'story-dialogue')}
-        >
-          Escuchar a Luz
-        </Button>
-        <Button
-          variant="secondary"
-          onPress={() => void playPreview('hello', 'narrator', 'vocabulary')}
-        >
-          Escuchar la narración
-        </Button>
+        {voicePreviews.map(({ label, ...cue }) => (
+          <Button
+            key={cue.characterId}
+            variant="secondary"
+            onPress={() => void playReference([cue], { preferences })}
+          >
+            {label}
+          </Button>
+        ))}
       </View>
       {!!speechMessage && (
         <View accessibilityLiveRegion="polite">

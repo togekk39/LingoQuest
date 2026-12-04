@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import {
   ArrowRight,
@@ -14,6 +14,8 @@ import {
   Volume2,
 } from 'lucide-react-native';
 import { canStartTravelMission, chapter, type TravelState } from '@lingoquest/offline-engine';
+import { getVoiceCharacterId } from '../../../../content/voice/registry';
+import { travelVocabularyVoice } from '../../../../content/voice/travel-voice';
 import { FlowFrame } from '../features/FeatureUI';
 import { SpeakingPanel } from '../features/SpeakingPractice';
 import { drillFeedback } from './speakingFeedback';
@@ -237,10 +239,8 @@ export function TravelGuide({
               <VocabularyCard
                 key={word.term}
                 word={word}
-                play={(value) =>
-                  void play(value, {
-                    purpose: value === word.term ? 'vocabulary' : 'vocabulary-example',
-                  })
+                play={(value, kind) =>
+                  void play(value, travelVocabularyVoice(chapter.id, word, kind))
                 }
               />
             ))}
@@ -274,6 +274,14 @@ export function TravelGrammar({
     .filter(({ optional }) => !optional)
     .flatMap(({ steps }) => steps.filter((step) => step.type === 'teach'));
   const topic = grammarTopics[index];
+  const grammarCharacter = topic.speaker
+    ? getVoiceCharacterId(chapter.id, topic.speaker)
+    : undefined;
+  const playGrammarSequence = useCallback(
+    (phrases: readonly string[], onSelect?: (index: number) => void) =>
+      playSequence(phrases, onSelect, { characterId: grammarCharacter, context: topic.id }),
+    [grammarCharacter, playSequence, topic.id],
+  );
   return (
     <FlowFrame
       journal={{}}
@@ -310,8 +318,14 @@ export function TravelGrammar({
       <GrammarWorkbench
         key={topic.id}
         step={topic}
-        play={(value) => void play(value, { purpose: 'grammar-example' })}
-        playSequence={playSequence}
+        play={(value) =>
+          void play(value, {
+            purpose: 'grammar-example',
+            characterId: grammarCharacter,
+            context: topic.id,
+          })
+        }
+        playSequence={playGrammarSequence}
         stop={stop}
       />
       {!!speechMessage && (

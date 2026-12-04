@@ -150,7 +150,7 @@ function voiceMessage(state: VoicePlaybackState) {
         case 'voice-pack':
           return state.source.profileId && !state.source.profileId.startsWith('legacy-')
             ? 'Voz de LingoQuest · Audio descargado'
-            : 'Audio descargado';
+            : 'Grabación original · Audio descargado';
         case 'embedded':
           return 'Audio descargado';
         case 'bundled':
@@ -288,7 +288,7 @@ export function useVoicePlayback(chapterId = 'home') {
             continue;
           }
           if (selection.status === 'corrupted') return setStatus({ status: 'corrupted' });
-          if (!assessment && cue.allowSystemFallback && settings.systemFallback) {
+          if (cue.purpose === 'reference' && cue.allowSystemFallback && settings.systemFallback) {
             const system: VoiceSource = { kind: 'system', reason: 'eligible-recording-missing' };
             setStatus({ status: 'playing', source: system, rate });
             const played = await playSystemVoice(cue.phrase, { ...settings, rate }, run).catch(

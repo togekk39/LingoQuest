@@ -341,6 +341,24 @@ export async function traceVoiceMedia(page: Page) {
     );
 }
 
+export async function traceUnexpectedSystemVoice(page: Page) {
+  await page.addInitScript(() => {
+    const session = window as Window & { systemVoiceCalls: number };
+    session.systemVoiceCalls = 0;
+    localStorage.setItem('lq_setting:speech', JSON.stringify({ systemFallback: true }));
+    if (window.speechSynthesis) {
+      window.speechSynthesis.getVoices = () => [
+        { name: 'English test', lang: 'en-US', localService: true, default: true, voiceURI: 'en' },
+      ];
+      window.speechSynthesis.speak = () => {
+        session.systemVoiceCalls++;
+      };
+    }
+  });
+  return () =>
+    page.evaluate(() => (window as Window & { systemVoiceCalls: number }).systemVoiceCalls);
+}
+
 export async function capture(page: Page, name: string) {
   const dir = process.env.SCREENSHOTS_DIR;
   if (!dir) return;
