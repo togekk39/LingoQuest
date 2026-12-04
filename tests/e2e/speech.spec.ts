@@ -4,11 +4,19 @@ import {
   enterApp,
   labelFirstChapterAudio,
   openLessons,
+  openHomeFoundationStudy,
+  finishVocabulary,
+  state,
   readyOfflineShell,
   click,
   exact,
 } from './helpers';
 import type { Page } from '@playwright/test';
+import {
+  CHAPTER_CATALOG_FILE,
+  type ChapterCatalog,
+  type VoicePackManifest,
+} from '@lingoquest/course-pack';
 
 async function installSpeechFixture(page: Page, noVoices = false) {
   await page.addInitScript((noVoices) => {
@@ -88,7 +96,7 @@ async function installSpeechFixture(page: Page, noVoices = false) {
     });
   }, noVoices);
 }
-test('travel sentences and words autoplay downloaded audio when a system voice is unavailable', async ({
+test('travel sentences and words use downloaded audio with zero system TTS calls', async ({
   page,
   context,
   request,
@@ -134,7 +142,7 @@ test('travel sentences and words autoplay downloaded audio when a system voice i
   await expect.poll(() => clipPlays('word-1')).toBe(1);
   await click(page, 'Revelar significado');
   await expect(page.getByText('hola', { exact: true })).toBeVisible();
-  await expect(page.getByText(/Estás escuchando el audio descargado/)).toBeVisible();
+  await expect(page.getByText(/Audio descargado/)).toBeVisible();
   expect(await clipPlays('sam-greeting')).toBe(2);
   await click(page, 'Escuchar ejemplo');
   await expect.poll(() => clipPlays('line-1')).toBe(1);
@@ -146,100 +154,236 @@ test('travel sentences and words autoplay downloaded audio when a system voice i
   const beforeGrammar = (await playback()).length;
   await click(page, 'Ver la explicación');
   await expect
-    .poll(async () =>
-      (await playback())
-        .slice(beforeGrammar)
-        .flatMap(({ event, clip }) =>
-          clip === 'word-2' || clip === 'word-3' ? [`${clip} ${event}`] : [],
-        ),
-    )
+    .poll(async () => {
+      const events = (await playback()).slice(beforeGrammar);
+      const start = events.findIndex(({ event, clip }) => event === 'start' && clip === 'word-2');
+      return start < 0
+        ? []
+        : events
+            .slice(start)
+            .flatMap(({ event, clip }) =>
+              clip === 'word-2' || clip === 'word-3' ? [`${clip} ${event}`] : [],
+            );
+    })
     .toEqual(['word-2 start', 'word-2 end', 'word-3 start', 'word-3 end']);
   await expect(page.getByRole('tab', exact('Ejemplo 2'))).toHaveAttribute('aria-selected', 'true');
+  expect(await page.evaluate(() => (window as any).__speechCalls)).toEqual([]);
+  expect(await page.evaluate(() => (window as any).__voiceReads)).toBe(0);
 });
 
-test('manually selecting a grammar example cancels the remaining autoplay', async ({ page }) => {
+test('selecting a grammar example cancels the remaining downloaded sequence', async ({
+  page,
+  request,
+}) => {
   await installSpeechFixture(page);
+  await labelFirstChapterAudio(page, request, { first: 'I am', next: 'My name is' });
+  await page.addInitScript(() => {
+    const session = window as any;
+    session.__voiceEvents = [];
+    session.__holdVoice = true;
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      const hold = session.__holdVoice;
+      const source = this.src;
+      return play.call(this).then(async () => {
+        if (hold) this.pause();
+        const label = await window.chapterAudioLabel(source);
+        if (label) session.__voiceEvents.push(label);
+      });
+    };
+  });
   await enterApp(page);
-  await page.evaluate(() => ((window as any).__holdSpeech = true));
-  const spoken = () =>
-    page.evaluate(() => (window as any).__speechCalls.map((call: { text: string }) => call.text));
+  const events = () => page.evaluate(() => (window as any).__voiceEvents as string[]);
   await page.getByRole('tab', exact('Aprender')).click();
   await click(page, 'Manual de gramática');
-  await expect.poll(spoken).toEqual(['I am']);
+  await expect.poll(events).toEqual(['first']);
   await page.getByRole('tab', exact('Ejemplo 2')).click();
-  await page.evaluate(() => {
-    const fixture = window as any;
-    fixture.__finishSpeech();
-    fixture.__holdSpeech = false;
-  });
-  expect(await spoken()).toEqual(['I am']);
+  await page.evaluate(() => ((window as any).__holdVoice = false));
+  expect(await events()).toEqual(['first']);
   await click(page, 'Escuchar frase');
-  await expect.poll(spoken).toEqual(['I am', 'My name is']);
-  await page.getByRole('tab', exact('Ubicar un lugar')).click();
-  await expect
-    .poll(spoken)
-    .toEqual(['I am', 'My name is', 'Where is the bus stop?', 'It’s next to the park.']);
+  await expect.poll(events).toEqual(['first', 'next']);
+  expect(await page.evaluate(() => (window as any).__speechCalls)).toEqual([]);
 });
 
 async function previewVoice(page: Page) {
   await click(page, 'Configuración');
-  await click(page, 'Probar voz');
+  await click(page, 'Probar voz del sistema');
 }
 
-test('the mission uses the system TTS and applies in-mission voice changes to actual words and examples', async ({
+test('the system fallback is opt-in and packaged examples still use the saved playback rate', async ({
   page,
   context,
+  request,
 }) => {
   await installSpeechFixture(page);
+  await labelFirstChapterAudio(page, request, { example: 'Hi! My name is Sam.' });
+  await page.addInitScript(() => {
+    const session = window as any;
+    session.__exampleRates = [];
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      const rate = this.playbackRate;
+      const source = this.src;
+      return play.call(this).then(async () => {
+        if ((await window.chapterAudioLabel(source)) === 'example')
+          session.__exampleRates.push(rate);
+      });
+    };
+  });
   await enterApp(page);
   await readyOfflineShell(page, context);
-  const lastSpeech = () => page.evaluate(() => (window as any).__speechCalls.at(-1));
+  const speechCalls = () => page.evaluate(() => (window as any).__speechCalls);
+  const lastRate = () => page.evaluate(() => (window as any).__exampleRates.at(-1));
   await openLessons(page);
   await click(page, 'Continuar');
   await click(page, 'Continuar');
-  await expect.poll(lastSpeech).toMatchObject({
-    text: 'Hi',
-    voice: 'local-gb',
-    language: 'en-GB',
-    rate: 1,
-  });
+  expect(await speechCalls()).toEqual([]);
   await click(page, 'Configuración de voz');
-  await expect(
-    page.getByRole('radio', { name: 'Predeterminada del sistema', exact: true }),
-  ).toBeChecked();
+  const fallback = page.getByRole('switch', exact('Permitir voz del sistema como respaldo'));
+  await expect(fallback).not.toBeChecked();
+  await fallback.click();
+  await expect(fallback).toBeChecked();
+  await expect(page.getByRole('radio', exact('Predeterminada del sistema'))).toBeChecked();
   await expect(page.getByRole('radio', { name: /Remote English|Español local/ })).toHaveCount(0);
   await page.getByRole('radio', { name: /English US local/ }).click();
-  await page.getByRole('radio', { name: 'Velocidad 0.75×', exact: true }).click();
-  await page.getByRole('button', { name: 'Probar voz', exact: true }).click();
-  await expect.poll(lastSpeech).toMatchObject({ voice: 'local-us', language: 'en-US', rate: 0.75 });
-  await page.getByRole('button', { name: 'Guardar configuración de voz', exact: true }).click();
+  await page.getByRole('radio', exact('Velocidad 0.75×')).click();
+  await click(page, 'Probar voz del sistema');
+  await expect
+    .poll(async () => (await speechCalls()).at(-1))
+    .toMatchObject({
+      voice: 'local-us',
+      language: 'en-US',
+      rate: 0.75,
+    });
+  await click(page, 'Guardar configuración de voz');
   await expect(
     page.getByText('Configuración de voz guardada en este dispositivo.', { exact: true }),
   ).toBeVisible();
   await click(page, 'Cerrar configuración');
   await click(page, 'Escuchar ejemplo');
-  await expect.poll(lastSpeech).toMatchObject({
-    text: 'Hi! My name is Sam.',
-    voice: 'local-us',
-    language: 'en-US',
-    rate: 0.75,
-  });
+  await expect.poll(lastRate).toBe(0.75);
+  expect(await speechCalls()).toHaveLength(1);
   await page.reload();
   await click(page, 'Palabras del viaje');
-  await click(page, 'Escuchar: Hi');
-  await expect.poll(lastSpeech).toMatchObject({ text: 'Hi', voice: 'local-us', rate: 0.75 });
   await click(page, 'Configuración de voz');
   await expect(page.getByRole('radio', { name: /English US local/ })).toBeChecked();
-  await expect(page.getByRole('radio', { name: 'Velocidad 0.75×', exact: true })).toBeChecked();
-  await page.getByRole('radio', { name: 'Predeterminada del sistema', exact: true }).click();
-  await page.getByRole('radio', { name: 'Velocidad Del sistema', exact: true }).click();
-  await page.getByRole('button', { name: 'Guardar configuración de voz', exact: true }).click();
+  await expect(page.getByRole('radio', exact('Velocidad 0.75×'))).toBeChecked();
+  await expect(fallback).toBeChecked();
+});
+
+test('an explicitly enabled system voice can read a practice phrase whose media is missing', async ({
+  page,
+  context,
+  request,
+}) => {
+  await installSpeechFixture(page);
+  const catalog: ChapterCatalog = await (
+    await request.get(`/chapter-packs/${CHAPTER_CATALOG_FILE}`)
+  ).json();
+  const voicePack = catalog.chapters.home.voicePack!;
+  const manifest: VoicePackManifest = await (
+    await request.get(`/chapter-packs/voice/${voicePack.id}/${voicePack.revision}.json`)
+  ).json();
+  const asset = manifest.assets[manifest.aliases.home.Hello];
+  await enterApp(page);
+  await readyOfflineShell(page, context);
+  await page.evaluate(
+    (digest) =>
+      new Promise<void>((resolve, reject) => {
+        const open = indexedDB.open('lingoquest-voice-assets');
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const database = open.result;
+          const transaction = database.transaction('audio', 'readwrite');
+          transaction.objectStore('audio').delete(digest);
+          transaction.oncomplete = () => {
+            database.close();
+            resolve();
+          };
+          transaction.onerror = () => reject(transaction.error);
+        };
+      }),
+    asset.sha256,
+  );
+  await openHomeFoundationStudy(page, 'foundation-greetings');
+  const grammar = page.getByTestId('grammar-workbench');
+  const hello = grammar.getByRole('button', exact('Escuchar frase')).nth(1);
+  await hello.click();
+  await expect(page.getByText(/Audio no disponible/)).toBeVisible();
+  const calls = () => page.evaluate(() => (window as any).__speechCalls);
+  expect(await calls()).toEqual([]);
+  await click(page, 'Configuración de voz');
+  await page.getByRole('switch', exact('Permitir voz del sistema como respaldo')).click();
+  await click(page, 'Guardar configuración de voz');
   await expect(
     page.getByText('Configuración de voz guardada en este dispositivo.', { exact: true }),
   ).toBeVisible();
   await click(page, 'Cerrar configuración');
-  await click(page, 'Escuchar: Hi');
-  await expect.poll(lastSpeech).toMatchObject({ text: 'Hi', voice: 'local-gb', rate: 1 });
+  await hello.click();
+  await expect
+    .poll(async () => (await calls()).at(-1))
+    .toMatchObject({ text: 'Hello', voice: 'local-gb' });
+  await expect(page.getByText('Voz del sistema', { exact: true })).toBeVisible();
+});
+
+test('failed or cancelled assessment playback never records listening', async ({
+  page,
+  context,
+  request,
+}) => {
+  await installSpeechFixture(page, true);
+  await labelFirstChapterAudio(page, request, {
+    stimulus: "Hi! My name is Sam. What's your name?",
+  });
+  await page.addInitScript(() => {
+    const session = window as any;
+    session.__stimulusEvents = [];
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      const mode = session.__stimulusMode;
+      const source = this.src;
+      return window.chapterAudioLabel(source).then(async (label) => {
+        if (mode === 'fail' && label === 'stimulus') throw new Error('Playback failed');
+        await play.call(this);
+        if (label === 'stimulus') {
+          const rate = this.playbackRate;
+          session.__stimulusEvents.push({ status: 'started', rate });
+          if (mode === 'hold') this.pause();
+          this.addEventListener(
+            'ended',
+            () => session.__stimulusEvents.push({ status: 'ended', rate }),
+            { once: true },
+          );
+        }
+      });
+    };
+  });
+  await enterApp(page);
+  await readyOfflineShell(page, context);
+  await openLessons(page);
+  await click(page, 'Continuar');
+  await click(page, 'Continuar');
+  await finishVocabulary(page);
+  const heard = async () => !!(await state(page)).travel.active?.audioPlayed;
+  await page.evaluate(() => ((window as any).__stimulusMode = 'fail'));
+  await click(page, 'Escuchar el saludo de Sam');
+  await expect(page.getByText(/^No pudimos reproducir el audio/)).toBeVisible();
+  expect(await heard()).toBe(false);
+  const events = () => page.evaluate(() => (window as any).__stimulusEvents);
+  await page.evaluate(() => ((window as any).__stimulusMode = 'hold'));
+  await click(page, 'Escuchar el saludo de Sam');
+  await expect.poll(async () => (await events()).at(-1)).toEqual({ status: 'started', rate: 1 });
+  await click(page, 'Configuración de voz');
+  await click(page, 'Cerrar configuración');
+  expect(await heard()).toBe(false);
+  await page.evaluate(() => {
+    (window as any).__stimulusMode = 'play';
+    localStorage.setItem('lq_setting:speech', JSON.stringify({ rate: 0.75, systemFallback: true }));
+  });
+  await click(page, 'Escuchar el saludo de Sam');
+  await expect.poll(heard).toBe(true);
+  await expect.poll(async () => (await events()).at(-1)).toEqual({ status: 'ended', rate: 1 });
+  expect(await page.evaluate(() => (window as any).__speechCalls)).toEqual([]);
 });
 
 test('Spanish system defaults cannot change English playback or enable Spanish-only voices', async ({
@@ -261,7 +405,7 @@ test('Spanish system defaults cannot change English playback or enable Spanish-o
     fixture.__speechVoices = fixture.__speechVoices.filter((voice: any) => voice.lang === 'es-MX');
   });
   await click(page, 'Actualizar voces instaladas');
-  await expect(page.getByRole('button', exact('Probar voz'))).toBeDisabled();
+  await expect(page.getByRole('button', exact('Probar voz del sistema'))).toBeDisabled();
   expect(await page.evaluate(() => (window as any).__speechCalls.length)).toBe(1);
 });
 
@@ -276,17 +420,19 @@ test('removed or network-only saved voices are not silently replaced; playback e
   await click(page, 'Configuración');
   expect(await page.evaluate(() => (window as any).__speechCalls)).toEqual([]);
   await expect(page.getByText(/La voz guardada ya no está disponible/)).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Probar voz', exact: true })).toBeDisabled();
+  await expect(
+    page.getByRole('button', { name: 'Probar voz del sistema', exact: true }),
+  ).toBeDisabled();
   await page.getByRole('radio', { name: 'Predeterminada del sistema', exact: true }).click();
   await page.evaluate(() => {
     (window as any).__speechFailure = true;
   });
-  await page.getByRole('button', { name: 'Probar voz', exact: true }).click();
+  await page.getByRole('button', { name: 'Probar voz del sistema', exact: true }).click();
   await expect(page.getByText(/No pudimos usar una voz de inglés sin conexión/)).toBeVisible();
   await click(page, 'Cerrar configuración');
   await click(page, 'Palabras del viaje');
   await click(page, 'Escuchar: Hi');
-  await expect(page.getByText(/Estás escuchando el audio descargado/)).toBeVisible();
+  await expect(page.getByText(/Audio descargado/)).toBeVisible();
   expect(await page.evaluate(() => (window as any).__speechCalls.length)).toBe(1);
 });
 

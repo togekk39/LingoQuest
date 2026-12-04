@@ -5,16 +5,24 @@ export interface OfflineVoice {
   isDefault: boolean;
 }
 export interface SpeechPreferences {
-  /** null follows the system's English voice and rate. */
   voice: string | null;
   rate: number | null;
+  systemFallback: boolean;
+  npcAutoplay: boolean;
 }
-export const DEFAULT_SPEECH_PREFERENCES: SpeechPreferences = { voice: null, rate: null };
+export const DEFAULT_SPEECH_PREFERENCES: SpeechPreferences = {
+  voice: null,
+  rate: 1,
+  systemFallback: false,
+  npcAutoplay: true,
+};
 export function normalizeSpeechPreferences(value: unknown): SpeechPreferences {
   const data = value && typeof value === 'object' ? (value as Partial<SpeechPreferences>) : {};
   return {
     voice: typeof data.voice === 'string' && data.voice.length > 0 ? data.voice : null,
-    rate: typeof data.rate === 'number' && [0.75, 1, 1.25].includes(data.rate) ? data.rate : null,
+    rate: typeof data.rate === 'number' && [0.75, 1, 1.25].includes(data.rate) ? data.rate : 1,
+    systemFallback: data.systemFallback === true,
+    npcAutoplay: data.npcAutoplay !== false,
   };
 }
 export function selectOfflineVoice(voices: OfflineVoice[], identifier: string | null) {

@@ -21,6 +21,7 @@ import {
   exact,
   expect,
   homeMission,
+  initialChapterTimeout,
   openHomeFoundationStudy,
   readTravelInstruction,
   readyOfflineShell,
@@ -33,7 +34,7 @@ async function openMexicoReader(page: Page) {
   await click(page, '2. Ciudad de México');
   await click(page, 'Abrir capítulo');
   const reader = page.getByTestId('chapter-lesson-mexico');
-  await expect(reader).toBeVisible();
+  await expect(reader).toBeVisible({ timeout: initialChapterTimeout });
   return reader;
 }
 
@@ -560,7 +561,9 @@ test('an old Mexico draft survives the audit update and waits for the missing fo
 
   await context.setOffline(false);
   await page.reload();
-  await expect.poll(() => storedMexicoRevision(page)).toBe(latest.chapters.mexico.revision);
+  await expect
+    .poll(() => storedMexicoRevision(page), { timeout: initialChapterTimeout })
+    .toBe(latest.chapters.mexico.revision);
   await readyOfflineShell(page, context);
   await page.reload();
   await resumeMexicoStory(page);

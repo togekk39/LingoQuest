@@ -1,4 +1,4 @@
-import type { ChapterPack } from '@lingoquest/course-pack';
+import { chapterMaterialRevision, type ChapterPack } from '@lingoquest/course-pack';
 import { z } from 'zod';
 import {
   recordUnifiedEvidence,
@@ -25,7 +25,7 @@ export const chapterCardEventSchema = z
 
 export function recordChapterCardEvent(
   state: UnifiedLearningState,
-  pack: Pick<ChapterPack, 'chapterId' | 'revision' | 'lesson' | 'additionalLessons'>,
+  pack: Pick<ChapterPack, 'chapterId' | 'revision' | 'lesson' | 'additionalLessons' | 'voicePack'>,
   input: z.infer<typeof chapterCardEventSchema>,
   now: number,
 ) {
@@ -47,9 +47,10 @@ export function recordChapterCardEvent(
   if (input.stage === 'practice') aids.push('answer_shown');
   if (input.stage === 'vocabulary') aids.push('translation');
   const materialId = `published.${pack.chapterId}.card-${input.cardNumber}`;
+  const materialRevision = chapterMaterialRevision(pack);
   const update = routeCardUpdate(pack.chapterId);
   const contextId =
-    update && pack.revision >= update.revision
+    update && materialRevision >= update.revision
       ? `${materialId}.route-${update.revision}`
       : materialId;
   const recorded = recordUnifiedEvidence(state, {
@@ -58,7 +59,7 @@ export function recordChapterCardEvent(
     materialId,
     exerciseId: `${materialId}.${input.stage}`,
     contextId,
-    materialVersion: `${pack.chapterId}:${pack.revision}`,
+    materialVersion: `${pack.chapterId}:${materialRevision}`,
     timestamp: now,
     format: question ? 'single_choice' : 'instruction',
     activity: question ? 'answer' : 'introduced',

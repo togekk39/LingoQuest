@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import {
   CHAPTER_CATALOG_FILE,
+  chapterMaterialRevision,
   type ChapterCatalog,
   type ChapterPack,
 } from '@lingoquest/course-pack';
@@ -404,7 +405,9 @@ async function learnMexico(page: Page, id: string) {
 }
 
 async function finishMexico(page: Page) {
-  await expect(page.getByTestId('chapter-lesson-mexico')).toBeVisible();
+  await expect(page.getByTestId('chapter-lesson-mexico')).toBeVisible({
+    timeout: initialChapterTimeout,
+  });
   await click(page, 'Explorar aventura de este capítulo');
   await click(page, 'Hablar con Inés');
   await click(page, 'Ver mi agenda con Inés');
@@ -518,7 +521,7 @@ test('a mobile learner completes Cartagena and two stateful orders offline', asy
 
   await click(page, 'Continuar a Cartagena');
   const reader = page.getByTestId('chapter-lesson-colombia');
-  await expect(reader).toBeVisible();
+  await expect(reader).toBeVisible({ timeout: initialChapterTimeout });
   await reader.getByRole('button', exact('Explorar aventura de este capítulo')).click();
   const street = scene(page, 'cartagena-street');
   await expect(street).toBeVisible();
@@ -1012,7 +1015,7 @@ test('a mobile learner completes Cartagena and two stateful orders offline', asy
       source: 'review',
       independent: true,
       outcome: 'target',
-      materialVersion: `colombia:${pack.revision}`,
+      materialVersion: `colombia:${chapterMaterialRevision(pack)}`,
     }),
   );
   expect(
@@ -1032,7 +1035,9 @@ test('a mobile learner completes Cartagena and two stateful orders offline', asy
   const peru = await publishedPack(request, 'peru');
   await context.setOffline(false);
   await click(page, 'Continuar a Cusco');
-  await expect(page.getByTestId('chapter-lesson-peru')).toBeVisible();
+  await expect(page.getByTestId('chapter-lesson-peru')).toBeVisible({
+    timeout: initialChapterTimeout,
+  });
   await click(page, 'Explorar aventura de este capítulo');
   await expect(scene(page, 'cusco-past-be-scene')).toBeVisible();
   await expect(page.getByText(/postal de Alba/)).toBeVisible();

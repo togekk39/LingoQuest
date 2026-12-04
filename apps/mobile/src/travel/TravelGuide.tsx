@@ -234,7 +234,15 @@ export function TravelGuide({
           </JournalLeaf>
           <View style={{ gap: 18 }}>
             {mission.vocabulary.map((word) => (
-              <VocabularyCard key={word.term} word={word} play={(value) => void play(value)} />
+              <VocabularyCard
+                key={word.term}
+                word={word}
+                play={(value) =>
+                  void play(value, {
+                    purpose: value === word.term ? 'travel-vocabulary' : 'vocabulary-example',
+                  })
+                }
+              />
             ))}
           </View>
         </>
@@ -302,7 +310,7 @@ export function TravelGrammar({
       <GrammarWorkbench
         key={topic.id}
         step={topic}
-        play={play}
+        play={(value) => void play(value, { purpose: 'grammar-example' })}
         playSequence={playSequence}
         stop={stop}
       />
@@ -357,7 +365,6 @@ export function TravelPronunciation({
           chapterId="home"
           onDone={leave}
           onStopReference={stop}
-          onPlay={() => void play(selected.text)}
           feedback={(transcript) => drillFeedback(transcript, selected.text)}
           evidenceScope={{
             source: 'travel-guide',
@@ -395,7 +402,7 @@ export function TravelPronunciation({
             <Pressable
               accessibilityRole="button"
               accessibilityLabel={`Escuchar: ${drill.text}`}
-              onPress={() => void play(drill.text)}
+              onPress={() => void play(drill.text, { purpose: 'pronunciation' })}
               style={[styles.tab, { backgroundColor: C.mint, borderColor: C.line }]}
             >
               <Volume2 color={C.teal} size={20} />

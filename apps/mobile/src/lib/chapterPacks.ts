@@ -5,10 +5,19 @@ import {
   CHAPTER_CATALOG_FILE,
   MAX_CHAPTER_CATALOG_BYTES,
   chapterCatalogSchema,
+  findVoiceAsset,
   parseChapterPack,
+  parseVoicePackManifest,
   sha256Hex,
+  verifyVoiceAsset,
+  voiceAssetPath,
+  voiceManifestPath,
+  voicePackFiles,
   type ChapterCatalog,
   type ChapterPack,
+  type VoiceAssetLookup,
+  type VoicePackManifest,
+  type VoicePackReference,
 } from '@lingoquest/course-pack';
 import {
   chapterMediaUri,
@@ -18,6 +27,21 @@ import {
   writeChapterPack,
   writeCurrentChapter,
 } from './chapterStorage';
+import {
+  collectUnusedVoiceAssets,
+  readChapterVoicePack,
+  recoverVoiceStorage,
+  removeChapterVoicePacks,
+  saveChapterVoicePack,
+} from './installedVoicePacks';
+import {
+  hasVoiceAsset,
+  lockVoiceStorage,
+  openVoiceAsset,
+  storeVoiceAsset,
+} from './voiceAssetStorage';
+
+export type { VoiceAssetLookup } from '@lingoquest/course-pack';
 
 const web = Platform.OS === 'web';
 const previewRef = process.env.EXPO_PUBLIC_CHAPTER_PACK_REF;
@@ -36,10 +60,20 @@ const baseUrl = web
 const destinations = new Map(route.map((destination) => [destination.id, destination]));
 export const [firstChapter, secondChapter] = route;
 export class ChapterDownloadError extends Error {}
+export class ChapterDownloadCancelled extends ChapterDownloadError {
+  constructor() {
+    super('Cancelaste la descarga del capítulo.');
+  }
+}
+
+function requireActive(signal?: AbortSignal) {
+  if (signal?.aborted) throw new ChapterDownloadCancelled();
+}
 
 export type ChapterDownloadProgress = { receivedBytes: number; totalBytes: number };
 type ProgressListener = (progress: ChapterDownloadProgress) => void;
 type Download = {
+  controller: AbortController;
   operation: Promise<ChapterPack>;
   progress?: ChapterDownloadProgress;
   listeners: Set<ProgressListener>;
@@ -95,14 +129,19 @@ async function fetchChapterFile(
   maxBytes: number,
   expectedBytes?: number,
   onBytesReceived?: (receivedBytes: number) => void,
+  signal?: AbortSignal,
+  accept = 'application/json',
 ) {
+  requireActive(signal);
   const url = baseUrl + path;
   const controller = new AbortController();
+  const cancel = () => controller.abort();
+  signal?.addEventListener('abort', cancel, { once: true });
   const timeout = setTimeout(() => controller.abort(), 30_000);
   const options = {
     credentials: 'omit',
     redirect: 'error',
-    headers: { Accept: 'application/json' },
+    headers: { Accept: accept },
     signal: controller.signal,
   } as const;
   try {
@@ -134,6 +173,7 @@ async function fetchChapterFile(
     } finally {
       await reader.cancel().catch(() => {});
     }
+    requireActive(signal);
     if (expectedBytes !== undefined && length !== expectedBytes)
       throw new ChapterDownloadError('La descarga del capítulo está incompleta.');
     const bytes = new Uint8Array(length);
@@ -144,17 +184,25 @@ async function fetchChapterFile(
     }
     return bytes;
   } catch (error) {
+    requireActive(signal);
     if (controller.signal.aborted)
       throw new ChapterDownloadError('La descarga tardó demasiado. Revisa tu conexión a internet.');
     if (error instanceof ChapterDownloadError) throw error;
     throw new ChapterDownloadError('Revisa tu conexión a internet y vuelve a intentarlo.');
   } finally {
+    signal?.removeEventListener('abort', cancel);
     clearTimeout(timeout);
   }
 }
 
-async function fetchCatalog() {
-  const source = await fetchChapterFile(CHAPTER_CATALOG_FILE, MAX_CHAPTER_CATALOG_BYTES);
+async function fetchCatalog(signal?: AbortSignal) {
+  const source = await fetchChapterFile(
+    CHAPTER_CATALOG_FILE,
+    MAX_CHAPTER_CATALOG_BYTES,
+    undefined,
+    undefined,
+    signal,
+  );
   let value: unknown;
   try {
     value = JSON.parse(new TextDecoder().decode(source));
@@ -167,27 +215,19 @@ async function fetchCatalog() {
   return catalog.data;
 }
 
-async function fetchChapter(
-  id: string,
-  onProgress: ProgressListener,
-  catalog: ChapterCatalog | undefined,
-  installedOnly: boolean,
+async function fetchCoreChapter(
+  destination: NonNullable<ReturnType<typeof destinations.get>>,
+  entry: ChapterCatalog['chapters'][string],
+  onBytes: (receivedBytes: number) => void,
+  signal: AbortSignal,
 ) {
-  const destination = destinations.get(id);
-  if (!destination) throw new ChapterDownloadError('No encontramos este capítulo.');
-  const entry = (catalog ?? (await fetchCatalog())).chapters[id];
-  if (!entry) throw new ChapterDownloadError('Este capítulo no está disponible para descargar.');
-  const installed = await getInstalledChapter(id);
-  if (!installed && installedOnly)
-    throw new ChapterDownloadError('Descarga el capítulo para actualizarlo.');
-  if (installed && installed.revision >= entry.revision) return installed;
-  const totalBytes = entry.sizeBytes;
-  onProgress({ receivedBytes: 0, totalBytes });
+  const { id } = destination;
   const bytes = await fetchChapterFile(
     `${entry.revision}/${id}.json`,
-    totalBytes,
-    totalBytes,
-    (receivedBytes) => onProgress({ receivedBytes, totalBytes }),
+    entry.sizeBytes,
+    entry.sizeBytes,
+    onBytes,
+    signal,
   );
   if (sha256Hex(bytes) !== entry.sha256)
     throw new ChapterDownloadError('La descarga del capítulo está dañada.');
@@ -204,7 +244,174 @@ async function fetchChapter(
     );
   if (pack.unit?.id !== destination.unitId)
     throw new ChapterDownloadError('El contenido del paquete no corresponde a este capítulo.');
-  return saveChapter(id, text, pack, installedOnly);
+  return { text, pack };
+}
+
+async function downloadVoiceAssets(
+  files: ReturnType<typeof voicePackFiles>,
+  onBytes: (receivedBytes: number) => void,
+  signal: AbortSignal,
+) {
+  const controller = new AbortController();
+  const cancel = () => controller.abort();
+  signal.addEventListener('abort', cancel, { once: true });
+  const assets = files.values();
+  let received = 0;
+  let failure: unknown;
+  try {
+    requireActive(signal);
+    await Promise.all(
+      Array.from({ length: Math.min(files.size, 6) }, async () => {
+        try {
+          for (const asset of assets) {
+            requireActive(controller.signal);
+            let previous = 0;
+            const report = (bytes: number) => {
+              received += bytes - previous;
+              previous = bytes;
+              onBytes(received);
+            };
+            if (await hasVoiceAsset(asset)) {
+              report(asset.sizeBytes);
+              continue;
+            }
+            const bytes = await fetchChapterFile(
+              voiceAssetPath(asset),
+              asset.sizeBytes,
+              asset.sizeBytes,
+              report,
+              controller.signal,
+              'audio/mpeg',
+            );
+            if (!verifyVoiceAsset(bytes, asset))
+              throw new ChapterDownloadError('Un archivo del paquete de voz está dañado.');
+            requireActive(controller.signal);
+            await storeVoiceAsset(asset, bytes);
+          }
+        } catch (error) {
+          failure ??= error;
+          controller.abort();
+        }
+      }),
+    );
+    requireActive(signal);
+    if (failure) throw failure;
+  } finally {
+    signal.removeEventListener('abort', cancel);
+  }
+}
+
+async function installVoiceChapter(
+  pack: ChapterPack,
+  reference: VoicePackReference,
+  commitChapter: () => Promise<ChapterPack>,
+  onBytes: (receivedBytes: number) => void,
+  signal: AbortSignal,
+) {
+  const { chapterId: id, revision } = pack;
+  return lockVoiceStorage(async () => {
+    requireActive(signal);
+    await recoverVoiceStorage().catch(() => {});
+    const active = await getInstalledChapter(id);
+    if (active && active.revision > revision) return active;
+    const previous = await readChapterVoicePack(id, revision);
+    const installed = previous.status === 'ready' ? previous.value : undefined;
+    if (
+      installed?.reference.id === reference.id &&
+      installed.reference.revision > reference.revision
+    )
+      return commitChapter();
+    if (
+      installed?.reference.id === reference.id &&
+      installed.reference.revision === reference.revision &&
+      installed.reference.sha256 !== reference.sha256
+    )
+      throw new ChapterDownloadError('Ya tienes un paquete de voz diferente con esta versión.');
+    const source =
+      installed?.reference.sha256 === reference.sha256
+        ? installed.source
+        : new TextDecoder().decode(
+            await fetchChapterFile(
+              voiceManifestPath(reference),
+              reference.sizeBytes,
+              reference.sizeBytes,
+              onBytes,
+              signal,
+            ),
+          );
+    let manifest: VoicePackManifest;
+    try {
+      manifest = parseVoicePackManifest(source, reference);
+    } catch {
+      throw new ChapterDownloadError('El índice del paquete de voz está incompleto o dañado.');
+    }
+    const aliases = manifest.aliases[id];
+    if (
+      !manifest.compatibleChapters[id]?.includes(revision) ||
+      (pack.voicePack &&
+        pack.voicePack.audioKeys.some((key) => !aliases || !Object.hasOwn(aliases, key)))
+    )
+      throw new ChapterDownloadError('El paquete de voz no corresponde a este capítulo.');
+    onBytes(reference.sizeBytes);
+    const files = voicePackFiles(manifest);
+    let saved = false;
+    try {
+      await downloadVoiceAssets(
+        files,
+        (received) => onBytes(reference.sizeBytes + received),
+        signal,
+      );
+      requireActive(signal);
+      await saveChapterVoicePack(id, revision, { source, reference, manifest });
+      saved = true;
+      const result = await commitChapter();
+      await removeChapterVoicePacks(id, result.revision).catch(() => {});
+      if (installed)
+        await collectUnusedVoiceAssets(voicePackFiles(installed.manifest).keys()).catch(() => {});
+      return result;
+    } catch (error) {
+      if (saved) await saveChapterVoicePack(id, revision, installed).catch(() => {});
+      await collectUnusedVoiceAssets(files.keys()).catch(() => {});
+      throw error;
+    }
+  });
+}
+
+async function fetchChapter(
+  id: string,
+  onProgress: ProgressListener,
+  catalog: ChapterCatalog | undefined,
+  installedOnly: boolean,
+  signal: AbortSignal,
+) {
+  const destination = destinations.get(id);
+  if (!destination) throw new ChapterDownloadError('No encontramos este capítulo.');
+  const entry = (catalog ?? (await fetchCatalog(signal))).chapters[id];
+  if (!entry) throw new ChapterDownloadError('Este capítulo no está disponible para descargar.');
+  const installed = await getInstalledChapter(id);
+  if (!installed && installedOnly)
+    throw new ChapterDownloadError('Descarga el capítulo para actualizarlo.');
+  if (
+    installed &&
+    (installed.revision > entry.revision ||
+      (installed.revision === entry.revision && !entry.voicePack))
+  )
+    return installed;
+  const coreBytes = installed?.revision === entry.revision ? 0 : entry.sizeBytes;
+  const voice = entry.voicePack;
+  const totalBytes = coreBytes + (voice ? voice.sizeBytes + voice.totalAssetBytes : 0);
+  const report = (receivedBytes: number) => onProgress({ receivedBytes, totalBytes });
+  report(0);
+  const fresh = coreBytes ? await fetchCoreChapter(destination, entry, report, signal) : undefined;
+  const pack = fresh?.pack ?? installed;
+  requireActive(signal);
+  if (!pack || (pack.voicePack && pack.voicePack.id !== voice?.id))
+    throw new ChapterDownloadError('El catálogo no incluye el paquete de voz de este capítulo.');
+  const commit = () =>
+    fresh ? saveChapter(id, fresh.text, pack, installedOnly) : Promise.resolve(pack);
+  return voice
+    ? installVoiceChapter(pack, voice, commit, (received) => report(coreBytes + received), signal)
+    : commit();
 }
 
 export function downloadChapter(
@@ -226,7 +433,9 @@ function startChapterDownload(
   let download = downloads.get(id);
   if (!download) {
     const listeners = new Set<ProgressListener>();
+    const controller = new AbortController();
     const transfer: Download = {
+      controller,
       listeners,
       operation: fetchChapter(
         id,
@@ -236,6 +445,7 @@ function startChapterDownload(
         },
         catalog,
         installedOnly,
+        controller.signal,
       ).finally(() => downloads.delete(id)),
     };
     download = transfer;
@@ -248,6 +458,10 @@ function startChapterDownload(
   return download.operation;
 }
 
+export function cancelChapterDownload(id: string) {
+  downloads.get(id)?.controller.abort();
+}
+
 export function removeInstalledChapter(id: string): Promise<void> {
   if (id === firstChapter.id || !destinations.has(id))
     return Promise.reject(
@@ -256,9 +470,15 @@ export function removeInstalledChapter(id: string): Promise<void> {
   const removal = removals.get(id);
   if (removal) return removal;
   const pending = downloads.get(id)?.operation;
+  cancelChapterDownload(id);
   const operation = (pending ?? Promise.resolve())
     .catch(() => {})
-    .then(() => removeChapterPack(id))
+    .then(() =>
+      lockVoiceStorage(async () => {
+        await removeChapterPack(id);
+        await removeChapterVoicePacks(id);
+      }),
+    )
     .finally(() => {
       if (lastRead?.pack.chapterId === id) lastRead = undefined;
       removals.delete(id);
@@ -268,6 +488,7 @@ export function removeInstalledChapter(id: string): Promise<void> {
 }
 
 export async function refreshInstalledChapters() {
+  await lockVoiceStorage(recoverVoiceStorage).catch(() => {});
   if (web && typeof navigator !== 'undefined' && !navigator.onLine) return;
   const installed = new Map<string, number>();
   for (const { id } of route) {
@@ -278,12 +499,20 @@ export async function refreshInstalledChapters() {
 
   const catalog = await fetchCatalog();
   for (const [id, revision] of installed) {
+    const entry = catalog.chapters[id];
     const routeUpdate = routeCardUpdate(id);
-    if (
-      (catalog.chapters[id]?.revision ?? 0) <= revision ||
-      (routeUpdate && revision < routeUpdate.revision)
-    )
+    if (!entry || entry.revision < revision || (routeUpdate && revision < routeUpdate.revision))
       continue;
+    if (entry.revision === revision) {
+      if (!entry.voicePack) continue;
+      const existing = await readChapterVoicePack(id, revision);
+      if (
+        existing.status === 'ready' &&
+        existing.value.reference.id === entry.voicePack.id &&
+        existing.value.reference.revision >= entry.voicePack.revision
+      )
+        continue;
+    }
     await startChapterDownload(id, undefined, catalog, true).catch(() => {});
   }
 }
@@ -292,9 +521,101 @@ export function chapterForUnit(unitId: string) {
   return route.find((destination) => destination.unitId === unitId)?.id;
 }
 
-export async function getChapterAudio(id: string, phrase: string) {
+export async function getInstalledChapterVoice(id: string) {
   const pack = await getInstalledChapter(id);
-  const media =
-    pack && !removals.has(id) && Object.hasOwn(pack.audio, phrase) ? pack.audio[phrase] : undefined;
-  return media ? chapterMediaUri(id, media.mimeType, media.dataBase64) : undefined;
+  if (!pack) return null;
+  const installed = await readChapterVoicePack(id, pack.revision);
+  return installed.status === 'ready' &&
+    !removals.has(id) &&
+    (!pack.voicePack || pack.voicePack.id === installed.value.reference.id)
+    ? installed.value.manifest
+    : null;
+}
+
+export type ChapterVoiceResult =
+  | {
+      status: 'ready';
+      uri: string;
+      assetId: string;
+      source: 'voice-pack' | 'embedded';
+      revision: number;
+      profileId?: string;
+      locale?: string;
+      accent?: string;
+      purpose?: string;
+      release?: () => void;
+    }
+  | { status: 'missing' | 'corrupted' };
+
+export async function getChapterVoice(
+  id: string,
+  request: VoiceAssetLookup,
+): Promise<ChapterVoiceResult> {
+  const pack = await getInstalledChapter(id);
+  if (!pack) return { status: 'missing' };
+  const installed = await readChapterVoicePack(id, pack.revision);
+  if (removals.has(id)) return { status: 'missing' };
+  if (installed.status === 'ready') {
+    if (pack.voicePack && pack.voicePack.id !== installed.value.reference.id)
+      return { status: 'corrupted' };
+    const found = findVoiceAsset(installed.value.manifest, id, request);
+    if (found) {
+      const { assetId, asset } = found;
+      try {
+        const stored = await openVoiceAsset(asset);
+        if (stored.status !== 'ready') return stored;
+        const result: ChapterVoiceResult = {
+          ...stored,
+          assetId,
+          source: 'voice-pack',
+          revision: installed.value.manifest.revision,
+          profileId: asset.profileId,
+          locale: asset.locale,
+          accent: asset.accent,
+          purpose: asset.purpose,
+        };
+        if (removals.has(id)) {
+          result.release?.();
+          return { status: 'missing' };
+        }
+        return result;
+      } catch {
+        return { status: 'corrupted' };
+      }
+    }
+  }
+  const assessment = request.assessment || request.purpose === 'assessment';
+  const phrase = assessment ? (request.phrase ?? request.key) : (request.key ?? request.phrase);
+  if (
+    phrase &&
+    !(assessment && pack.voicePack) &&
+    !request.assetId &&
+    !request.characterId &&
+    !request.profileId &&
+    !request.locale &&
+    !request.accent &&
+    Object.hasOwn(pack.audio, phrase)
+  ) {
+    const media = pack.audio[phrase];
+    try {
+      return {
+        status: 'ready',
+        uri: await chapterMediaUri(id, media.mimeType, media.dataBase64),
+        assetId: `embedded:${id}:${sha256Hex(phrase)}`,
+        source: 'embedded',
+        revision: pack.revision,
+        purpose: 'legacy',
+      };
+    } catch {
+      return { status: 'corrupted' };
+    }
+  }
+  return { status: installed.status === 'corrupted' ? 'corrupted' : 'missing' };
+}
+
+export async function getChapterAudio(id: string, phrase: string) {
+  const voice = await getChapterVoice(id, { key: phrase });
+  if (voice.status !== 'ready') return undefined;
+  if (voice.release) setTimeout(voice.release, 120_000);
+  return voice.uri;
 }

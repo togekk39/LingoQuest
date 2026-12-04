@@ -1,0 +1,38 @@
+# Phase 5D unified offline voice
+
+[Español (Latinoamérica)](PHASE_5D_UNIFIED_VOICE_ARCHITECTURE.es-419.md)
+
+Story, Study, Review, Pronunciation, placement and challenges use the same asset selection and playback policy in `apps/mobile/src/features/voicePlayback.ts`. The app plays recordings from the installed chapter or voice pack. It can use bundled recordings where the content already defines them. Model inference runs during media preparation. Android and Web need the recordings and their indexes for offline playback.
+
+## Playback and evidence
+
+1. Resolve the assigned resource using the chapter, English line, stable speaker ID, usage and pronunciation context available at the entry point. Prefer the verified recording for that role and purpose. Keep historical package aliases addressable for content that refers to them.
+2. For practice that allows alternatives, use the approved bundled or historical recording where appropriate. An optional system voice is available for eligible practice after the learner turns it on. `Voces de LingoQuest` is the default. The voice controls offer Sam and Luz previews from the installed or bundled recordings, pronunciation speed, NPC autoplay, downloaded audio status and a chapter download or retry.
+3. When a recording is missing or playback fails, report the result and offer retry or chapter download. The written route remains available where the activity includes text support. The app reports the actual source and distinguishes a cancelled run from a completed run.
+
+Formal listening requires the assigned recording at normal speed and tracks completion separately from response grading. A system voice, a substitute recording, early cancellation and playback errors cannot satisfy the audio prerequisite. A transcript or hint can support practice and remains subject to the activity's support policy. The session result carries the asset ID, revision, source and rate. Successful playback updates the activity's existing `listened` or `audioPlayed` state and keeps its existing evidence format. Keep the assessment version and digest tied to the exact reviewed stimulus. A voice-only update can keep the story checkpoint and canonical skill IDs. [Learning evidence](PHASE_5C_LEARNING_EVIDENCE.md)
+
+A playback run owns its current clip and any subsequent clips in the sequence. A new request cancels the previous run. Stop playback on route changes, before recording and when the app leaves the foreground. The caller uses the final result and source for the currently requested item. Cartagena menu recap sequences reuse item and qualifier phrases selected from the current order and place the confirmation at the end. Event, Team and Plan replies use the facts and transitions visible in the current encounter.
+
+## Character profiles and pronunciation
+
+A versioned profile carries the character ID, voice ID, locale and accent, normal rate, engine, model and lexicon version. Sam and Luz have global character IDs. Destination-specific characters have chapter-scoped IDs. Dialogue for a new chapter reuses the profile of an existing character. A change to the character's voice gets a new profile version while historical aliases and assets keep their identities. [Profile registry](../content/voice/profiles.v1.json)
+
+Voice asset identity includes the profile, model version, purpose, authored wording and any context that affects stress, meaning or pronunciation. The two pronunciations of `read` require distinct contexts. An isolated letter and an English word require separate references even when their spellings match. Stable learning IDs continue to identify what the learner practices or demonstrates.
+
+The pronunciation lexicon records spoken forms and the authored text they represent. It covers letter names and spelling, numbers and prices, times and dates, names and places, and important contractions. Review the displayed and spoken text together for high-impact distinctions such as `can` and `can't`, currency and bill totals, and the three regular `-ed` endings. [Pronunciation entries](../content/voice/pronunciation.v1.json)
+
+Clear American English is the core accent for Pre-A1 and A1. Introduce intelligible varieties at A2 when the scene and teaching support them. B1 and B2 can add more accents, speeds and multiple speakers as suitable reviewed resources become available. British English is represented in the candidate comparison. Canadian, Australian and other accent recordings require their own verified models and teaching review before they enter the curriculum. [Third-party voice resources](THIRD_PARTY_VOICE_RESOURCES.md)
+
+## Pack lifecycle
+
+The core chapter package keeps the story, lesson and assessment definitions and references the required voice assets. The versioned catalog identifies compatible voice manifests. Each manifest lists its supported core revisions and each MP3's byte length and SHA-256. In a voice-only migration, `voicePack.materialRevision` retains the formal material revision. Retrying that material after installing the delivery revision uses the same challenge eligibility and evidence rules. Voice asset IDs preserve character and assessment distinctions. Equal media bytes may share a single file at the SHA-256 path. Previous core packs retain their embedded audio and can continue playing offline.
+
+Installation stages compatible voice media before switching the active manifest. A failed transfer or checksum keeps the previously verified installation. Reference tracking protects media shared by installed chapters. Report text and voice availability from their actual installation state. Keep released catalog, core and voice manifest revisions immutable. [Chapter packs](CHAPTER_PACKS.md)
+
+## Prepare and verify media
+
+1. Inventory authored playback requirements and enumerate the supported state-dependent replies using the scenario engine. Preserve speaker and purpose as part of each requirement. An arbitrary typed name or unsupported question can use an authored generic reply or a text clarification.
+2. Apply the versioned lexicon and use the pinned model and profile to render audio. Verify format, duration, audible signal and checksums. Use the same sentences to compare model candidates. Record changes in stress, sound clarity, breath and silence, names, letters, numbers, contrastive forms and sequencing in the listening review.
+3. Build compatible manifests and run `npm run voices:audit`, `npm run voices:verify` and `npm run packs:chapters -- --verify`. Review the asset, neural, normal-entry playback, dynamic and system-independent counts. The strict check can identify incomplete coverage while profiles and recordings are in review. Daily verification uses existing assets without model downloads.
+4. Confirm actual received media, cancellation, correct audio, offline independent listening and supporting text paths from the app. Record physical Android and human listening results separately. [Coverage summary](PHASE_5D_VOICE_COVERAGE.json) · [Voice validation](PHASE_5D_VOICE_VALIDATION.md) · [Chapter standard](PHASE_5D_CHAPTER_STANDARD.md)

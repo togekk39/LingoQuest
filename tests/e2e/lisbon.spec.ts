@@ -47,7 +47,9 @@ test('Lisbon uses mobile English turns to keep a changed plan and send the simul
     await page.getByRole('tab', exact('Mapa')).click();
     await click(page, '6. Lisboa');
     await click(page, 'Abrir capítulo');
-    await expect(page.getByTestId('chapter-lesson-chile')).toBeVisible();
+    await expect(page.getByTestId('chapter-lesson-chile')).toBeVisible({
+      timeout: initialChapterTimeout,
+    });
   };
   await page.goto('/');
   await page

@@ -1,22 +1,14 @@
 import { JournalArt, Notebook, JournalLeaf } from '../Journal';
 import { illustrations } from '../travel/illustrations';
-import { audioClips } from '../travel/audioClips';
 import { matchesSpeechTarget } from '../travel/speakingFeedback';
 import { StoryActivity } from '../travel/StoryDialogueAppearance';
-import { useClipPlayer } from '../travel/useClipPlayer';
 import { useTheme } from '../theme';
 import { useLocalSpeechRecording } from './useLocalSpeechRecording';
 import { useSystemSTT } from './useSystemSTT';
 import React, { useContext, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { setAudioModeAsync } from 'expo-audio';
-import {
-  getAvailableChapterAudio,
-  getSpeechPreferences,
-  speakOffline,
-  stopOfflineSpeech,
-  useOfflineSpeech,
-} from './offlineSpeech';
+import { stopOfflineSpeech, useOfflineSpeech } from './offlineSpeech';
 import { ShieldCheck, Volume2 } from 'lucide-react-native';
 import { Action, useFeatureStyles, FlowFrame, InputViewportContext } from './FeatureUI';
 import { api } from '../lib/api';
@@ -40,7 +32,7 @@ export function SpeakingPanel({
   story,
   selfCheck = false,
   allowSystemRecognition,
-  authoredAudio,
+  referenceText = text,
   feedback,
   acceptedPhrases,
   exampleLabel,
@@ -61,7 +53,7 @@ export function SpeakingPanel({
   exampleLabel?: string;
   matchesTranscript?: (transcript: string) => boolean;
   allowSystemRecognition?: boolean;
-  authoredAudio?: boolean;
+  referenceText?: string;
   feedback?: (transcript: string) => { content: string; grammar: string };
   evidenceScope?: SpeechEvidenceScope;
   inline?: boolean;
@@ -85,9 +77,13 @@ export function SpeakingPanel({
       Platform.OS === 'web' &&
       !!globalThis.navigator?.mediaDevices?.getUserMedia &&
       typeof MediaRecorder === 'function');
-  const player = useClipPlayer();
   const [message, setMessage] = useState('');
-  const { playOffline, speechMessage, stop: stopAudio } = useOfflineSpeech(chapterId);
+  const {
+    playOffline,
+    playRecording,
+    speechMessage,
+    stop: stopAudio,
+  } = useOfflineSpeech(chapterId, 'pronunciation');
   const [comparing, setComparing] = useState(false);
   const comparison = useRef<AbortController | null>(null);
   const sent = useRef<string | undefined>(undefined);
@@ -119,7 +115,6 @@ export function SpeakingPanel({
   useEffect(
     () => () => {
       comparison.current?.abort();
-      void stopOfflineSpeech();
     },
     [],
   );
@@ -175,8 +170,7 @@ export function SpeakingPanel({
     comparison.current?.abort();
     comparison.current = null;
     setComparing(false);
-    player.stop();
-    void stopOfflineSpeech();
+    stopAudio();
   }
 
   function stopPractice() {
@@ -202,7 +196,7 @@ export function SpeakingPanel({
 
   function playReference() {
     if (onPlay) onPlay();
-    else void playOffline(text);
+    else void playOffline(referenceText);
   }
 
   async function compareRecording(uri: string) {
@@ -217,26 +211,11 @@ export function SpeakingPanel({
       if (run.signal.aborted) return;
       await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true });
       if (run.signal.aborted) return;
-      const [downloaded, preferences] = await Promise.all([
-        getAvailableChapterAudio(chapterId, text),
-        getSpeechPreferences().catch(() => ({ rate: null })),
-      ]);
-      if (run.signal.aborted) return;
-      const rate = preferences.rate ?? 1;
-      const downloadedPlayed =
-        downloaded && (await player.play(downloaded, rate, run.signal).catch(() => false));
-      if (run.signal.aborted) return;
-      const bundled = audioClips[text];
-      const played =
-        downloadedPlayed ||
-        (bundled
-          ? await player.play(bundled, rate, run.signal).catch(() => false)
-          : !authoredAudio && (await speakOffline(text)));
-      if (!run.signal.aborted) {
-        if (!played) setMessage('Por ahora solo podemos reproducir tu grabación.');
-        const recordingPlayed = await player.play(uri, 1, run.signal);
-        if (!recordingPlayed && !run.signal.aborted) throw new Error('Recording unavailable');
-      }
+      const sample = await playOffline(referenceText, undefined, run.signal);
+      if (run.signal.aborted || sample?.status === 'cancelled') return;
+      if (sample?.status !== 'completed' && sample?.status !== 'fallback')
+        setMessage('Por ahora solo podemos reproducir tu grabación.');
+      await playRecording(uri, run.signal);
     } catch {
       if (!run.signal.aborted) {
         setMessage('No pudimos reproducir la comparación. Vuelve a intentarlo.');
@@ -277,11 +256,6 @@ export function SpeakingPanel({
           <Text style={s.listenText}>Escuchar ejemplo</Text>
         </Pressable>
       </Section>
-      {!!speechMessage && (
-        <Text accessibilityRole="alert" style={f.quiet}>
-          {speechMessage}
-        </Text>
-      )}
       {canRecord && (
         <Action
           secondary
@@ -294,7 +268,7 @@ export function SpeakingPanel({
               void local.start(() => {
                 stopAudio();
                 onStopReference?.();
-                player.stop(true);
+                void stopOfflineSpeech();
               });
             }
           }}
@@ -320,7 +294,7 @@ export function SpeakingPanel({
                 void stt.start(() => {
                   stopAudio();
                   onStopReference?.();
-                  player.stop(true);
+                  void stopOfflineSpeech();
                 });
               }
             }}
@@ -460,6 +434,11 @@ export function SpeakingPanel({
             ? 'Ocultar la opción de reconocimiento'
             : 'Ver opción de reconocimiento que puede usar internet'}
         </Action>
+      )}
+      {!!speechMessage && (
+        <Text accessibilityRole="alert" style={f.quiet}>
+          {speechMessage}
+        </Text>
       )}
     </View>
   );

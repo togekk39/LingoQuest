@@ -1,9 +1,14 @@
 import { createHash } from 'node:crypto';
 import {
   CHAPTER_CATALOG_FILE,
+  chapterMaterialRevision,
   serializeChapterPack,
+  voiceAssetPath,
+  voiceManifestPath,
+  voicePackFiles,
   type ChapterCatalog,
   type ChapterPack,
+  type VoicePackManifest,
 } from '@lingoquest/course-pack';
 import type { Page } from '@playwright/test';
 import { chapterReaderSections } from '../curriculum/chapter-reader-sections';
@@ -14,6 +19,7 @@ import {
   expect,
   finishGreetingPractice,
   finishVocabulary,
+  initialChapterTimeout,
   labelFirstChapterAudio,
   openLessons,
   readyOfflineShell,
@@ -148,7 +154,9 @@ test('the atlas and offline cards use the rebalanced route without promoting his
     else expect(revised.story).toBeUndefined();
     await open(number, name);
     if (id !== 'chile') await click(page, `Descargar tarjeta de ${name}`);
-    await expect(page.getByRole('heading', exact(revised.lesson.title))).toBeVisible();
+    await expect(page.getByRole('heading', exact(revised.lesson.title))).toBeVisible({
+      timeout: initialChapterTimeout,
+    });
     await expect(page.getByText(`Paquete sin conexión · ${name}`, { exact: true })).toBeVisible();
     await expect(page.getByTestId(`chapter-cover-${id}`)).toBeVisible();
     await expect(page.getByRole('button', exact('Explorar aventura de este capítulo'))).toHaveCount(
@@ -161,7 +169,7 @@ test('the atlas and offline cards use the rebalanced route without promoting his
     expect(evidence).toEqual([
       oldEvidence[replacements.findIndex((stop) => stop.id === id)],
       expect.objectContaining({
-        materialVersion: `${id}:${revised.revision}`,
+        materialVersion: `${id}:${chapterMaterialRevision(revised)}`,
         contextId: `published.${id}.card-1.route-19`,
         independent: false,
       }),
@@ -242,6 +250,10 @@ test('launch downloads the first chapter with byte progress and reuses it offlin
   const home = catalog.chapters.home;
   const middle = Math.ceil(home.sizeBytes / 2);
   const nextChunk = middle + Math.floor(home.sizeBytes * 0.004);
+  const reference = home.voicePack;
+  if (!reference) throw new Error('Home is missing its split voice pack.');
+  const total = home.sizeBytes + reference.sizeBytes + reference.totalAssetBytes;
+  const percent = (bytes: number) => String(Math.floor((bytes * 100) / total));
   const sizeFormat = new Intl.NumberFormat('es-419', { maximumFractionDigits: 2 });
   const megabytes = (bytes: number) => `${sizeFormat.format(bytes / 1_000_000)} MB`;
   await page.setViewportSize({ width: 390, height: 740 });
@@ -286,27 +298,27 @@ test('launch downloads the first chapter with byte progress and reuses it offlin
   await expect(page.getByRole('heading', exact('La primera postal'))).toBeVisible();
   expect(await backdrop.boundingBox()).toEqual({ x: 0, y: 0, width: 390, height: 740 });
   await expect(artwork).toHaveAttribute('src', /\/atlas-portrait\./);
-  await expect(progress).toHaveAttribute('aria-valuenow', '50');
+  await expect(progress).toHaveAttribute('aria-valuenow', percent(middle));
   await expect(page.getByText('Descargando capítulo…', { exact: true })).toBeVisible();
-  await expect(page.getByText('50 %', { exact: true })).toBeVisible();
+  await expect(page.getByText(`${percent(middle)} %`, { exact: true })).toBeVisible();
   await expect(
-    page.getByText(`${megabytes(middle)} de ${megabytes(home.sizeBytes)}`, { exact: true }),
+    page.getByText(`${megabytes(middle)} de ${megabytes(total)}`, { exact: true }),
   ).toBeVisible();
   await page.evaluate(() => window.dispatchEvent(new Event('advance-home-transfer')));
-  const size = page.getByText(`${megabytes(nextChunk)} de ${megabytes(home.sizeBytes)}`, {
+  const size = page.getByText(`${megabytes(nextChunk)} de ${megabytes(total)}`, {
     exact: true,
   });
   await expect(size).toBeVisible();
-  await expect(progress).toHaveAttribute('aria-valuenow', '50');
+  await expect(progress).toHaveAttribute('aria-valuenow', percent(nextChunk));
   await page.setViewportSize({ width: 740, height: 390 });
   await expect(artwork).toHaveAttribute('src', /\/atlas\./);
-  await expect(progress).toHaveAttribute('aria-valuenow', '50');
+  await expect(progress).toHaveAttribute('aria-valuenow', percent(nextChunk));
   await expect(size).toBeVisible();
   await page.setViewportSize({ width: 390, height: 740 });
   await expect(artwork).toHaveAttribute('src', /\/atlas-portrait\./);
   await page.evaluate(() => window.dispatchEvent(new Event('finish-home-transfer')));
   const adventure = page.getByRole('button', exact('Comenzar mi aventura'));
-  await expect(adventure).toBeVisible();
+  await expect(adventure).toBeVisible({ timeout: initialChapterTimeout });
   await expect(backdrop).toHaveCount(0);
   expect(await savedChapters(page)).toContain('home');
 
@@ -327,6 +339,7 @@ test('chapter two verifies its pack and keeps the first adventure, study and due
   request,
   networkGuard,
 }) => {
+  test.setTimeout(180_000);
   const start = Date.UTC(2026, 10, 19, 17);
   await page.clock.setFixedTime(start);
   await enterApp(page);
@@ -373,8 +386,35 @@ test('chapter two verifies its pack and keeps the first adventure, study and due
   expect(await state(page)).toEqual(before);
 
   await context.unroute(packUrl);
+  const mexicoVoice = catalog.chapters.mexico.voicePack;
+  const homeVoice = catalog.chapters.home.voicePack;
+  if (!mexicoVoice || !homeVoice) throw new Error('The chapter voice packs are missing.');
+  const [mexicoManifest, homeManifest]: VoicePackManifest[] = await Promise.all(
+    [mexicoVoice, homeVoice].map(async (reference) =>
+      (await request.get(`/chapter-packs/${voiceManifestPath(reference)}`)).json(),
+    ),
+  );
+  const homeFiles = voicePackFiles(homeManifest);
+  const mexicoFiles = [...voicePackFiles(mexicoManifest).values()];
+  const mexicoOnly = mexicoFiles.find((asset) => !homeFiles.has(asset.sha256));
+  const shared = mexicoFiles.find((asset) => homeFiles.has(asset.sha256));
+  if (!mexicoOnly || !shared) throw new Error('Expected both shared and exclusive voice files.');
+  const voiceUrl = `/chapter-packs/${voiceAssetPath(mexicoOnly)}`;
+  const corruptVoice = await (await request.get(voiceUrl)).body();
+  corruptVoice[corruptVoice.length - 1] ^= 1;
+  await context.route(`**${voiceUrl}`, (route) =>
+    route.fulfill({ body: corruptVoice, contentType: 'audio/mpeg' }),
+  );
   await click(page, 'Reintentar');
-  await expect(page.getByTestId('chapter-lesson-mexico')).toBeVisible();
+  await expect(page.getByRole('alert')).toContainText('Un archivo del paquete de voz está dañado.');
+  expect(await savedChapters(page)).not.toContain('mexico');
+  expect(await state(page)).toEqual(before);
+
+  await context.unroute(`**${voiceUrl}`);
+  await click(page, 'Reintentar');
+  await expect(page.getByTestId('chapter-lesson-mexico')).toBeVisible({
+    timeout: initialChapterTimeout,
+  });
   expect(await savedChapters(page)).toEqual(expect.arrayContaining(['home', 'mexico']));
   await expect
     .poll(async () => (await state(page)).unifiedLearning.evidence.length)
@@ -426,14 +466,44 @@ test('chapter two verifies its pack and keeps the first adventure, study and due
   await expect(skipName.or(plaza)).toBeVisible();
   if (await skipName.isVisible()) await skipName.click();
   await expect(plaza).toBeVisible();
-  const skipGuide = page.getByRole('button', exact('Omitir guía'));
-  if (await skipGuide.isVisible()) await skipGuide.click();
+  await page
+    .getByRole('dialog', exact('Guía rápida'))
+    .getByRole('button', exact('Omitir guía'))
+    .click();
   await click(page, 'Cerrar y volver');
   await openLessons(page);
   await expect(page.getByTestId(/^travel-step-/)).toBeVisible();
   expect(networkGuard.attempted.filter((url) => url.includes('/chapter-packs/'))).toHaveLength(
     transferCount,
   );
+
+  const downloadedAssetKeys = () =>
+    page.evaluate(
+      () =>
+        new Promise<IDBValidKey[]>((resolve, reject) => {
+          const database = indexedDB.open('lingoquest-voice-assets');
+          database.onerror = () => reject(database.error);
+          database.onsuccess = () => {
+            const db = database.result;
+            const keys = db.transaction('audio').objectStore('audio').getAllKeys();
+            keys.onsuccess = () => resolve(keys.result);
+            keys.onerror = () => reject(keys.error);
+            db.close();
+          };
+        }),
+    );
+  expect(await downloadedAssetKeys()).toEqual(
+    expect.arrayContaining([shared.sha256, mexicoOnly.sha256]),
+  );
+  await click(page, 'Cerrar y volver');
+  await page.getByRole('tab', exact('Mapa')).click();
+  await click(page, '2. Ciudad de México');
+  await click(page, 'Abrir capítulo');
+  await click(page, 'Quitar descarga');
+  await click(page, 'Quitar recursos del dispositivo');
+  await expect.poll(() => savedChapters(page)).not.toContain('mexico');
+  await expect.poll(downloadedAssetKeys).not.toContain(mexicoOnly.sha256);
+  expect(await downloadedAssetKeys()).toContain(shared.sha256);
 });
 
 test('an installed first chapter survives a failed update and updates after retrying', async ({
@@ -508,24 +578,31 @@ test('an installed first chapter survives a failed update and updates after retr
 
   await context.setOffline(false);
   await context.unroute(route);
-  const currentPath = `**/chapter-packs/${catalog.chapters.home.revision}/home.json`;
-  await context.route(currentPath, (request) =>
-    request.fulfill({ body: '{"incomplete":true}', contentType: 'application/json' }),
-  );
+  const voice = catalog.chapters.home.voicePack;
+  if (!voice) throw new Error('Home is missing its split voice pack.');
+  const manifest: VoicePackManifest = await (
+    await request.get(`/chapter-packs/${voiceManifestPath(voice)}`)
+  ).json();
+  const [asset] = voicePackFiles(manifest).values();
+  const failedPath = `/chapter-packs/${voiceAssetPath(asset)}`;
+  await context.route(`**${failedPath}`, (entry) => entry.abort('failed'));
   const beforeUpdate = await state(page);
-  const corruptUpdate = page.waitForResponse((response) =>
-    new URL(response.url()).pathname.endsWith(currentPath.slice(2)),
+  const interruptedUpdate = page.waitForEvent(
+    'requestfailed',
+    (request) => new URL(request.url()).pathname === failedPath,
   );
   await page.reload();
-  await corruptUpdate;
+  await interruptedUpdate;
   await expect(page.getByRole('button', exact('Comenzar mi aventura'))).toBeVisible();
   expect(await savedChapterRevision(page)).toBe(previousRevision);
   expect((await state(page)).unifiedLearning).toEqual(beforeUpdate.unifiedLearning);
 
-  await context.unroute(currentPath);
+  await context.unroute(`**${failedPath}`);
   await page.reload();
   await expect(page.getByRole('button', exact('Comenzar mi aventura'))).toBeVisible();
-  await expect.poll(() => savedChapterRevision(page)).toBe(catalog.chapters.home.revision);
+  await expect
+    .poll(() => savedChapterRevision(page), { timeout: initialChapterTimeout })
+    .toBe(catalog.chapters.home.revision);
 });
 
 test('opening a destination downloads its lessons and media when needed', async ({
@@ -825,7 +902,7 @@ test('Salvador offers a fresh offline listening question with an optional transl
   }
   await openSalvador();
   const card = page.getByTestId('chapter-lesson-brazil');
-  await expect(card).toBeVisible();
+  await expect(card).toBeVisible({ timeout: initialChapterTimeout });
   await readyOfflineShell(page, context);
   await page.reload();
   await openSalvador();

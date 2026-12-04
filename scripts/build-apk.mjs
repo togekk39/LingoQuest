@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
+import { CHAPTER_CATALOG_FILE } from '../packages/course-pack/src/chapter-catalog.ts';
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const mobile = join(repo, 'apps/mobile');
@@ -159,14 +160,13 @@ if (
   throw new Error('APK embeds chapter art or audio. These files belong in chapter packs.');
 const bundle = await run('unzip', ['-p', apk, 'assets/index.android.bundle'], repo, true);
 const chapterPacks = join(mobile, 'public/chapter-packs');
-const chapterCatalog = 'catalog-v16.json';
 const bundleContains = (value) =>
   bundle.includes(Buffer.from(value)) || bundle.includes(Buffer.from(value, 'utf16le'));
-if (!bundleContains(chapterCatalog))
+if (!bundleContains(CHAPTER_CATALOG_FILE))
   throw new Error('APK bundle is missing the current chapter catalog reference.');
 if (packRef && /^[a-f0-9]{40}$/.test(packRef) && !bundleContains(packRef))
   throw new Error('APK bundle is missing the pinned chapter catalog commit.');
-const catalog = JSON.parse(await readFile(join(chapterPacks, chapterCatalog), 'utf8'));
+const catalog = JSON.parse(await readFile(join(chapterPacks, CHAPTER_CATALOG_FILE), 'utf8'));
 const home = JSON.parse(
   await readFile(join(chapterPacks, String(catalog.chapters.home.revision), 'home.json'), 'utf8'),
 ).story;

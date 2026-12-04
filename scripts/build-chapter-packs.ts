@@ -1,6 +1,5 @@
-import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { route } from '@lingoquest/offline-engine';
 import { chapter, travelPracticeSteps } from '../packages/offline-engine/src/travel-content';
 import { travelStepVocabulary } from '../packages/offline-engine/src/travel-vocabulary';
@@ -21,6 +20,7 @@ import {
   npcVoiceKey,
   chapterCatalogSchema,
   chapterLessonPhrases,
+  chapterMaterialRevision,
   parseChapterPack,
   serializeChapterPack,
   type ChapterCatalog,
@@ -35,20 +35,51 @@ import {
   loadChapterImages,
   loadNpcVoice,
 } from './chapter-media';
+import {
+  buildSplitVoicePack,
+  checkSplitVoicePack,
+  digest,
+  writeImmutable,
+} from './chapter-voice-packs';
 
 const root = new URL('../apps/mobile/public/chapter-packs/', import.meta.url);
 const catalogPath = new URL(CHAPTER_CATALOG_FILE, root);
-const previousCatalogPath = new URL('catalog-v15.json', root);
-const beforeNpcVoiceCatalogPath = new URL('catalog-v14.json', root);
+const catalogVersion = Number(/^catalog-v(\d+)\.json$/.exec(CHAPTER_CATALOG_FILE)?.[1]);
+const catalogFile = (version: number) =>
+  version === 1 ? 'catalog.json' : `catalog-v${version}.json`;
+const splitVoiceCatalog = 17;
+const splitVoiceChapters = new Set(['home', 'mexico', 'colombia', 'peru', 'brazil', 'chile']);
 const course = bundled.payload as CoursePayload;
 const source: Record<string, ChapterLessonSource> = {
   ...westernChapterLessons,
   ...easternChapterLessons,
 };
 const { units: courseUnits, lessons: courseLessons } = course;
-const digest = (bytes: string) => createHash('sha256').update(bytes).digest('hex');
 const chapterPath = (revision: number, chapterId: string) =>
   new URL(`${revision}/${chapterId}.json`, root);
+
+async function readChapter(revision: number, id: string) {
+  return parseChapterPack(await readFile(chapterPath(revision, id), 'utf8'), id);
+}
+
+async function publishChapter(
+  catalog: ChapterCatalog,
+  pack: Omit<ChapterPack, 'sha256'>,
+  voice?: Parameters<typeof buildSplitVoicePack>[2],
+) {
+  const { chapterId: id, revision } = pack;
+  const split = voice && (await buildSplitVoicePack(root, pack, voice));
+  const text = serializeChapterPack(split ? split.core : pack);
+  parseChapterPack(text, id);
+  await writeImmutable(chapterPath(revision, id), text);
+  catalog.chapters[id] = {
+    revision,
+    sizeBytes: Buffer.byteLength(text),
+    sha256: digest(text),
+    ...(split && { voicePack: split.reference }),
+  };
+  console.log(`Built ${id} revision ${revision} (${Buffer.byteLength(text)} core bytes).`);
+}
 
 function checkReviewLedger(authored: NonNullable<ReturnType<typeof chapterAdventures.get>>) {
   const story = reviewedAdventure(authored.story);
@@ -105,12 +136,18 @@ function verifyMedia(media: ChapterMedia, name: string) {
     throw new Error(`Invalid ${media.mimeType} resource: ${name}`);
 }
 
-async function readCatalog(creatingCatalog: boolean): Promise<ChapterCatalog> {
+async function readCatalog(version: number): Promise<ChapterCatalog> {
+  return chapterCatalogSchema.parse(
+    JSON.parse(await readFile(new URL(catalogFile(version), root), 'utf8')),
+  );
+}
+
+async function currentCatalog(verifyOnly: boolean, previous: ChapterCatalog) {
   try {
-    return chapterCatalogSchema.parse(JSON.parse(await readFile(catalogPath, 'utf8')));
+    return await readCatalog(catalogVersion);
   } catch (error) {
-    if (!creatingCatalog || (error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
-    return chapterCatalogSchema.parse(JSON.parse(await readFile(previousCatalogPath, 'utf8')));
+    if (verifyOnly || (error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+    return structuredClone(previous);
   }
 }
 
@@ -134,15 +171,19 @@ async function verifyCatalog(catalog: ChapterCatalog, checkAuthoredStory = true)
     const pack = parseChapterPack(text, id);
     if (pack.revision !== entry.revision || pack.unit?.id !== unitId)
       throw new Error(`Incorrect revision or course unit for ${id}.`);
+    assert.ok(!pack.voicePack || entry.voicePack, `${id}: missing voice pack reference`);
+    const audio = entry.voicePack
+      ? await checkSplitVoicePack(root, pack, entry.voicePack)
+      : pack.audio;
     const authored = checkAuthoredStory ? chapterAdventures.get(id) : undefined;
     if (
       authored &&
-      (!pack.story || authored.phrases.some((phrase) => !Object.hasOwn(pack.audio, phrase)))
+      (!pack.story || authored.phrases.some((phrase) => !Object.hasOwn(audio, phrase)))
     )
       throw new Error(`Missing story data or audio for ${id}.`);
     if (authored && !authored.legacyNpcAudio && entry.revision >= NPC_VOICE_PACK_REVISION)
       for (const phrase of adventureNpcPhrases(authored.story))
-        if (!Object.hasOwn(pack.audio, npcVoiceKey(phrase)))
+        if (!Object.hasOwn(audio, npcVoiceKey(phrase)))
           throw new Error(`Missing NPC voice for ${id}: ${phrase}`);
     for (const [key, media] of Object.entries(pack.images)) verifyMedia(media, `${id}/${key}`);
     for (const [text, media] of Object.entries(pack.audio)) verifyMedia(media, `${id}/${text}`);
@@ -177,57 +218,94 @@ async function verifyVoiceOnlyRevisions(catalog: ChapterCatalog, previous: Chapt
   }
 }
 
+async function verifySplitVoiceMigration(catalog: ChapterCatalog, previous: ChapterCatalog) {
+  for (const [id, entry] of Object.entries(catalog.chapters)) {
+    if (!splitVoiceChapters.has(id)) {
+      assert.deepEqual(entry, previous.chapters[id], `${id}: catalog entry changed`);
+      continue;
+    }
+    assert.ok(entry.voicePack, `${id}: split voice pack missing`);
+    const current = await readChapter(entry.revision, id);
+    const prior = await readChapter(previous.chapters[id].revision, id);
+    const withoutVoice = ({
+      revision: _revision,
+      sha256: _sha256,
+      voicePack: _voicePack,
+      audio: _audio,
+      ...core
+    }: ChapterPack) => core;
+    assert.deepEqual(withoutVoice(current), withoutVoice(prior), `${id}: core content changed`);
+    assert.deepEqual(current.audio, {}, `${id}: core still embeds voice`);
+    assert.equal(
+      chapterMaterialRevision(current),
+      chapterMaterialRevision(prior),
+      `${id}: material revision changed`,
+    );
+    assert.deepEqual(
+      await checkSplitVoicePack(root, current, entry.voicePack),
+      prior.audio,
+      `${id}: published audio bytes changed`,
+    );
+  }
+}
+
 async function main() {
-  const verifyOnly = process.argv.includes('--verify');
-  const catalog = await readCatalog(!verifyOnly);
-  const previousCatalog = chapterCatalogSchema.parse(
-    JSON.parse(await readFile(previousCatalogPath, 'utf8')),
+  assert.ok(
+    Number.isSafeInteger(catalogVersion) && catalogVersion >= splitVoiceCatalog,
+    'Choose a numbered chapter catalog.',
   );
+  const verifyOnly = process.argv.includes('--verify');
+  const previousCatalog = await readCatalog(catalogVersion - 1);
+  const catalog = await currentCatalog(verifyOnly, previousCatalog);
   if (verifyOnly) {
     await verifyCatalog(catalog);
-    await verifyCatalog(previousCatalog, false);
     for (const { id } of route)
       assert.ok(
         catalog.chapters[id].revision >= previousCatalog.chapters[id].revision,
         `Current catalog rolls back ${id}.`,
       );
-    const beforeNpcVoiceCatalog = chapterCatalogSchema.parse(
-      JSON.parse(await readFile(beforeNpcVoiceCatalogPath, 'utf8')),
-    );
-    await verifyCatalog(beforeNpcVoiceCatalog, false);
-    await verifyVoiceOnlyRevisions(previousCatalog, beforeNpcVoiceCatalog);
-    for (const name of [
-      'catalog-v13.json',
-      'catalog-v12.json',
-      'catalog-v11.json',
-      'catalog-v10.json',
-      'catalog-v9.json',
-      'catalog-v8.json',
-      'catalog-v7.json',
-      'catalog-v6.json',
-      'catalog-v5.json',
-      'catalog-v4.json',
-      'catalog-v3.json',
-      'catalog-v2.json',
-      'catalog.json',
-    ])
-      await verifyCatalog(
-        chapterCatalogSchema.parse(JSON.parse(await readFile(new URL(name, root), 'utf8'))),
-        false,
-      );
+    let later = catalog;
+    for (let version = catalogVersion - 1; version >= 1; version--) {
+      const earlier = version === catalogVersion - 1 ? previousCatalog : await readCatalog(version);
+      await verifyCatalog(earlier, false);
+      if (version === splitVoiceCatalog - 1) await verifySplitVoiceMigration(later, earlier);
+      if (version === 14) await verifyVoiceOnlyRevisions(later, earlier);
+      later = earlier;
+    }
     return;
   }
   const requested = process.argv.find((arg) => arg.startsWith('--chapter='))?.slice(10);
   const targets = requested ? route.filter(({ id }) => id === requested) : route;
-  const revision = Number(process.env.CHAPTER_PACK_REVISION ?? '1');
+  const splitVoice = process.argv.includes('--split-voice');
+  if (splitVoice && (catalogVersion !== splitVoiceCatalog || requested))
+    throw new Error('Build the catalog v17 voice migration for all six adventures together.');
+  const revision = Number(process.env.CHAPTER_PACK_REVISION ?? (splitVoice ? '22' : '1'));
   if (!targets.length || !Number.isInteger(revision) || revision < 1 || revision > 999999)
     throw new Error('Provide a route chapter ID and an integer revision between 1 and 999999.');
+  const voiceRevision = Number(process.env.VOICE_PACK_REVISION ?? '1');
+  if (!Number.isInteger(voiceRevision) || voiceRevision < 1 || voiceRevision > 999999)
+    throw new Error('Provide an integer voice pack revision between 1 and 999999.');
 
-  await mkdir(new URL(`${revision}/`, root), { recursive: true });
   for (const { id, unitId } of targets) {
     const current = catalog.chapters[id];
     if (current && revision < current.revision)
       throw new Error(`Revision ${revision} is older than the published revision for ${id}.`);
+    if (splitVoice) {
+      if (!splitVoiceChapters.has(id)) continue;
+      const priorRevision = previousCatalog.chapters[id].revision;
+      assert.ok(revision > priorRevision, `${id}: choose a new core revision`);
+      const { sha256: _previousDigest, ...prior } = await readChapter(priorRevision, id);
+      await publishChapter(
+        catalog,
+        { ...prior, revision },
+        {
+          revision: voiceRevision,
+          materialRevision: chapterMaterialRevision(prior),
+          compatibleCoreRevisions: [priorRevision, revision],
+        },
+      );
+      continue;
+    }
     const chapterSource = source[id];
     if (!chapterSource) throw new Error(`Missing authored lessons for ${id}.`);
     const [lesson, ...additionalLessons] = Array.isArray(chapterSource)
@@ -255,15 +333,21 @@ async function main() {
       ),
       id,
     );
-    const reusable = { ...previous.audio };
+    const previousAudio = current.voicePack
+      ? await checkSplitVoicePack(root, previous, current.voicePack)
+      : previous.audio;
+    const reusable = { ...previousAudio };
     for (const otherId of authored?.reuseAudioFrom ?? []) {
       const entry = catalog.chapters[otherId];
       const other = parseChapterPack(
         await readFile(chapterPath(entry.revision, otherId), 'utf8'),
         otherId,
       );
+      const otherAudio = entry.voicePack
+        ? await checkSplitVoicePack(root, other, entry.voicePack)
+        : other.audio;
       for (const phrase of phrases)
-        if (Object.hasOwn(other.audio, phrase)) reusable[phrase] ??= other.audio[phrase];
+        if (Object.hasOwn(otherAudio, phrase)) reusable[phrase] ??= otherAudio[phrase];
     }
     Object.assign(reusable, await loadAuthoredChapterAudio(id, phrases));
     const newPhrases = phrases.filter((phrase) => !Object.hasOwn(reusable, phrase));
@@ -274,43 +358,37 @@ async function main() {
     if (authored && !authored.legacyNpcAudio && revision >= NPC_VOICE_PACK_REVISION) {
       const npcPhrases = adventureNpcPhrases(authored.story);
       const rendered = await loadNpcVoice(
-        npcPhrases.filter((phrase) => !Object.hasOwn(previous.audio, npcVoiceKey(phrase))),
+        npcPhrases.filter((phrase) => !Object.hasOwn(previousAudio, npcVoiceKey(phrase))),
       );
       for (const phrase of npcPhrases) {
         const key = npcVoiceKey(phrase);
-        audio[key] = previous.audio[key] ?? rendered[key];
+        audio[key] = previousAudio[key] ?? rendered[key];
       }
     }
     if (id === 'home' || (authored && revision === NPC_VOICE_PACK_REVISION))
-      for (const [phrase, clip] of Object.entries(previous.audio)) audio[phrase] ??= clip;
-    const text = serializeChapterPack({
-      format: CHAPTER_PACK_FORMAT,
-      schemaVersion: CHAPTER_PACK_SCHEMA_VERSION,
-      revision,
-      chapterId: id,
-      lesson,
-      additionalLessons,
-      ...(unit && { unit }),
-      ...(authored && { story: authored.story as unknown as ChapterPack['story'] }),
-      images: await loadChapterImages(id),
-      audio,
-    });
-    parseChapterPack(text, id);
-    const sha256 = digest(text);
-    const target = chapterPath(revision, id);
-    try {
-      await writeFile(target, text, { flag: 'wx' });
-    } catch (error) {
-      if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error;
-      if ((await readFile(target, 'utf8')) !== text)
-        throw new Error(`Revision ${revision} of ${id} already exists. Choose a newer revision.`);
-    }
-    catalog.chapters[id] = { revision, sizeBytes: Buffer.byteLength(text), sha256 };
-    console.log(`Built ${id} revision ${revision} (${catalog.chapters[id].sizeBytes} bytes).`);
+      for (const [phrase, clip] of Object.entries(previousAudio)) audio[phrase] ??= clip;
+    await publishChapter(
+      catalog,
+      {
+        format: CHAPTER_PACK_FORMAT,
+        schemaVersion: CHAPTER_PACK_SCHEMA_VERSION,
+        revision,
+        chapterId: id,
+        lesson,
+        additionalLessons,
+        ...(unit && { unit }),
+        ...(authored && { story: authored.story as unknown as ChapterPack['story'] }),
+        images: await loadChapterImages(id),
+        audio,
+      },
+      current.voicePack ? { revision: voiceRevision } : undefined,
+    );
   }
 
   await verifyCatalog(catalog);
-  await writeFile(catalogPath, `${JSON.stringify(catalog, null, 2)}\n`);
+  if (catalogVersion === splitVoiceCatalog)
+    await verifySplitVoiceMigration(catalog, previousCatalog);
+  await writeImmutable(catalogPath, `${JSON.stringify(catalog, null, 2)}\n`);
 }
 
 void main().catch((error) => {

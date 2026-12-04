@@ -568,7 +568,7 @@ function AppContent({ onMotionPreference }: { onMotionPreference: (value: boolea
         </Pressable>
       </View>
       <JournalLeaf tint="mint">
-        <SpeechSettings />
+        <SpeechSettings chapterId={currentChapter.id} chapterName={currentChapter.name} />
       </JournalLeaf>
       {settings === 'general' && (
         <>

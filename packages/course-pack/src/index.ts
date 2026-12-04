@@ -1,9 +1,12 @@
 import { z } from 'zod';
 import { equivalentAnswerText, learningErrorSchema } from '@lingoquest/contracts';
 import { sha256Hex, utf8Bytes } from './hash.ts';
+import { chapterVoiceIndexSchema, voicePackReferenceSchema } from './voice-pack.ts';
 import { scenarioDefinitionSchema, scenarioTurnSchema } from './scenario.ts';
 import { validTeamTurns } from './team-scenario.ts';
 export { sha256Hex, utf8Bytes } from './hash.ts';
+export { CHAPTER_CATALOG_FILE } from './chapter-catalog.ts';
+export * from './voice-pack.ts';
 export * from './scenario.ts';
 export * from './plan-scenario.ts';
 export const COURSE_PACK_FORMAT = 'lingoquest-course-pack' as const;
@@ -252,7 +255,6 @@ export type CourseLesson = CoursePayload['lessons'][string];
 
 export const CHAPTER_PACK_FORMAT = 'lingoquest-chapter-pack' as const;
 export const CHAPTER_PACK_SCHEMA_VERSION = 1 as const;
-export const CHAPTER_CATALOG_FILE = 'catalog-v16.json';
 export const NPC_VOICE_PACK_REVISION = 20;
 export const npcVoiceKey = (phrase: string) => `NPC reply: ${phrase}`;
 export const MAX_CHAPTER_PACK_BYTES = 8 * 1024 * 1024;
@@ -597,9 +599,21 @@ export const chapterPackSchema = z
       .optional(),
     images: z.record(id, chapterMediaSchema),
     audio: z.record(text, chapterMediaSchema),
+    voicePack: chapterVoiceIndexSchema.optional(),
   })
   .strict()
-  .refine(({ chapterId, revision, lesson, additionalLessons, unit, story, images, audio }) => {
+  .refine((pack) => {
+    const {
+      chapterId,
+      revision,
+      lesson,
+      additionalLessons,
+      unit,
+      story,
+      images,
+      audio,
+      voicePack,
+    } = pack;
     const requiredImages =
       chapterId === 'home'
         ? [
@@ -692,12 +706,14 @@ export const chapterPackSchema = z
         if (new Set(practiceIds).size !== practiceIds.length) return false;
       }
     }
+    const externalKeys = new Set(voicePack?.audioKeys);
     return (
       requiredImages.every((key) => Object.hasOwn(images, key)) &&
+      (voicePack?.materialRevision ?? revision) <= revision &&
       Object.values(images).every((media) => media.mimeType !== 'audio/mpeg') &&
       Object.values(audio).every((media) => media.mimeType === 'audio/mpeg') &&
-      chapterLessonPhrases([lesson, ...additionalLessons], unit?.lessons).every((phrase) =>
-        Object.hasOwn(audio, phrase),
+      chapterLessonPhrases([lesson, ...additionalLessons], unit?.lessons).every(
+        (phrase) => Object.hasOwn(audio, phrase) || externalKeys.has(phrase),
       ) &&
       (unit?.lessons.every((item) => item.unitId === unit.id) ?? true) &&
       (chapterId !== 'home' ||
@@ -776,6 +792,7 @@ export const chapterCatalogSchema = z
           revision: chapterRevisionSchema,
           sizeBytes: z.number().int().min(1).max(MAX_CHAPTER_PACK_BYTES),
           sha256: chapterDigestSchema,
+          voicePack: voicePackReferenceSchema.optional(),
         })
         .strict(),
     ),

@@ -4,6 +4,7 @@ import test from 'node:test';
 import {
   CHAPTER_CATALOG_FILE,
   chapterCatalogSchema,
+  chapterMaterialRevision,
   parseChapterPack,
 } from '@lingoquest/course-pack';
 import { g, p } from '../../../content/source/cusco-lessons';
@@ -147,7 +148,7 @@ test('Cusco story permits Who and When, offers the missing Did form, and qualifi
           {
             lessonId: step.lessonId,
             exercise: step.exercise,
-            version: `peru:${currentRevision}`,
+            version: `peru:${chapterMaterialRevision(player.pack)}`,
             requires: step.requires,
             targets: step.targets,
           },

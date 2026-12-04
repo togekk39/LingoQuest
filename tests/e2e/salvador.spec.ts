@@ -35,7 +35,9 @@ async function map(page: Page) {
   await page.getByRole('tab', exact('Mapa')).click();
   await click(page, '5. Salvador');
   await click(page, 'Abrir capítulo');
-  await expect(page.getByTestId('chapter-lesson-brazil')).toBeVisible();
+  await expect(page.getByTestId('chapter-lesson-brazil')).toBeVisible({
+    timeout: initialChapterTimeout,
+  });
 }
 
 async function answer(page: Page, id: string, text: string) {
@@ -357,27 +359,30 @@ test('Brazil card evidence survives updating from catalog v10', async ({
     (response) =>
       new URL(response.url()).pathname ===
       `/chapter-packs/${current.chapters.brazil.revision}/brazil.json`,
+    { timeout: initialChapterTimeout },
   );
   await page.reload();
   expect((await downloaded).ok()).toBe(true);
   await expect
-    .poll(async () =>
-      page.evaluate(
-        () =>
-          new Promise<number>((resolve, reject) => {
-            const open = indexedDB.open('lingoquest-chapter-packs');
-            open.onerror = () => reject(open.error);
-            open.onsuccess = () => {
-              const database = open.result;
-              const fetch = database.transaction('packs').objectStore('packs').get('brazil');
-              fetch.onerror = () => reject(fetch.error);
-              fetch.onsuccess = () => {
-                resolve(JSON.parse(fetch.result).revision);
-                database.close();
+    .poll(
+      async () =>
+        page.evaluate(
+          () =>
+            new Promise<number>((resolve, reject) => {
+              const open = indexedDB.open('lingoquest-chapter-packs');
+              open.onerror = () => reject(open.error);
+              open.onsuccess = () => {
+                const database = open.result;
+                const fetch = database.transaction('packs').objectStore('packs').get('brazil');
+                fetch.onerror = () => reject(fetch.error);
+                fetch.onsuccess = () => {
+                  resolve(JSON.parse(fetch.result).revision);
+                  database.close();
+                };
               };
-            };
-          }),
-      ),
+            }),
+        ),
+      { timeout: initialChapterTimeout },
     )
     .toBe(current.chapters.brazil.revision);
   await page.reload();

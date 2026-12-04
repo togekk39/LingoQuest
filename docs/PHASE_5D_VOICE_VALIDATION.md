@@ -1,0 +1,97 @@
+# Phase 5D Voice validation
+
+[Español (Latinoamérica)](PHASE_5D_VOICE_VALIDATION.es-419.md)
+
+Use the [per-requirement TSV](PHASE_5D_VOICE_COVERAGE.tsv) and [JSON summary](PHASE_5D_VOICE_COVERAGE.json) to review playback coverage. Requirements are counted by the places learners can actually use voice, including the speaker, purpose and reviewable state-dependent outcome. File counts describe media size and provenance. Approval requires all necessary entries, successful playback in the regular app, reviewed audio quality and offline device checks.
+
+## Integration and baseline
+
+PR [#38](https://github.com/togekk39/LingoQuest/pull/38) merged at `7365271b41b9f544cba0f24e46e3147fa3df9953`. PR [#37](https://github.com/togekk39/LingoQuest/pull/37) followed at `a18d66323b09fb97077e1affc4e4990782f02261`, the starting point for this work. Catalog v16 already combines Lisbon revision 21 with the five revision 20 voice updates. Its core material includes the corrected vocabulary identities, Plan Scenario, Story and Study state separation and targeted remediation.
+
+The PR #37 preview at `8c10e59` had its own commit-pinned v15 catalog with Lisbon content. The v15 catalog on main came from PR #38 and kept the prior Lisbon card. The v16 catalog on main serves Lisbon revision 21. GitHub lists `v2.1.0` and `v1.0.0` as stable app releases. Development APKs can still read their exact historical catalogs at the pinned commits. Catalog v17 uses new revision 22 core packages and revision 1 voice manifests for the six adventures. The other 14 chapter entries retain their v16 contents. [Stable releases](https://github.com/togekk39/LingoQuest/releases) · [Chapter packs](CHAPTER_PACKS.md)
+
+The starting v16 rows describe embedded audio keys and packaged bytes. Multiple keys can identify the same recording. The NPC column describes the recently added Piper reply keys. The rest include Flite, authored recordings and other earlier packaged clips. The starting app used system speech first in some Story and Study entry points, even when a recording existed.
+
+| Chapter                | Revision | Package bytes | Embedded audio keys | Piper NPC reply keys |
+| ---------------------- | -------: | ------------: | ------------------: | -------------------: |
+| Home (`home`)          |       20 |     8,175,382 |                 341 |                    1 |
+| Mexico City (`mexico`) |       20 |     4,475,580 |                 298 |                    7 |
+| Cartagena (`colombia`) |       20 |     6,533,072 |                 518 |                  281 |
+| Cusco (`peru`)         |       20 |     3,830,612 |                 208 |                   28 |
+| Salvador (`brazil`)    |       20 |     5,235,758 |                 416 |                  127 |
+| Lisbon (`chile`)       |       21 |     4,631,019 |                 216 |                    0 |
+
+The audit reports separate rates for an existing asset, a neural recording, availability in the regular playback path, supported dynamic replies, and assets playable without system speech. Review the missing rows by chapter and purpose before accepting coverage. Distinguish compatibility recordings from the final candidate voices when reading the results. [Historical NPC media](PHASE_5D_NPC_VOICE.md) · [Voice architecture](PHASE_5D_UNIFIED_VOICE_ARCHITECTURE.md)
+
+## Coverage audit results
+
+The static inventory includes all 20 published travel cards, 32 Study lessons, RPG Story, Review, placement and pronunciation. It excludes text-only activities and arbitrary learner text. Team and Plan use their actual evaluators over bounded supported cases. The 285 observed Team replies still require regular app acceptance.
+
+| Requirement measure                                                    |  Baseline v16 |   Current v17 |
+| ---------------------------------------------------------------------- | ------------: | ------------: |
+| Six RPG chapters with a packaged asset                                 | 3,795 / 3,897 | 3,795 / 3,897 |
+| Six RPG chapters with known neural audio                               |   653 / 3,897 |   653 / 3,897 |
+| Six RPG chapters with profile-matched neural audio                     |     0 / 3,897 |     0 / 3,897 |
+| Six RPG chapters on the packaged playback path without system speech   | 2,713 / 3,897 | 3,795 / 3,897 |
+| Supported dynamic replies with media                                   |     695 / 745 |     695 / 745 |
+| Formal listening entries with the exact recording in the playback path |     277 / 284 |     284 / 284 |
+| Entire inventory on the packaged playback path without system speech   | 3,072 / 4,386 | 4,284 / 4,386 |
+
+The 102 missing rows comprise 40 pronunciation drill entries and 12 original course mission dialogue entries in Home, and 50 dynamic speaker-and-text combinations in Lisbon. Resolve these gaps before accepting complete offline audio. The migrated neural audio contributes to resource availability. The candidate character profiles and their samples are awaiting approval and are separate from the migrated catalog. [Per-item coverage](PHASE_5D_VOICE_COVERAGE.tsv) · [Coverage totals](PHASE_5D_VOICE_COVERAGE.json)
+
+## Catalog v17 media sizes
+
+| Chapter     | Core bytes | Voice manifest bytes | MP3 bytes | Distinct MP3s in pack |
+| ----------- | ---------: | -------------------: | --------: | --------------------: |
+| Home        |  5,446,887 |              231,010 | 1,968,508 |                   326 |
+| Mexico City |  1,145,689 |              173,194 | 2,479,576 |                   296 |
+| Cartagena   |  1,464,611 |              309,146 | 3,780,196 |                   517 |
+| Cusco       |  1,572,103 |              126,524 | 1,687,352 |                   208 |
+| Salvador    |  1,491,635 |              244,824 | 2,768,134 |                   413 |
+| Lisbon      |  1,463,043 |              132,557 | 2,369,208 |                   216 |
+
+The v17 migration copies the released audio bytes into separate files. There are 1,760 distinct MP3s totaling 13,873,129 bytes across the six packs. Storing each pack's files separately would use 15,052,974 media bytes. The migration adds zero newly synthesized teaching recordings. Core revision 22 carries the prior `voicePack.materialRevision` of 20 or 21 so voice delivery can advance while existing evidence and challenge requirements continue to use the same formal version. [Catalog v17](../apps/mobile/public/chapter-packs/catalog-v17.json)
+
+## Checks and release records
+
+Run this set on the candidate revision and record its commit and actual results. The audio integrity command checks the recorded inventory and media while the strict command also checks coverage. A suite run from an earlier PR validates that earlier revision.
+
+```sh
+npm run curriculum:verify
+npm run packs:verify
+npm run packs:chapters -- --verify
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npm run check
+npm test
+npm run build:web
+npm run build:android
+npm run build:apk
+npm run test:e2e
+```
+
+Use `npm run --silent voices:audit -- --requirements` to export the structured requirements for profile and audio preparation.
+
+Run `npm run preview` before Playwright and use the default localhost origin or the configured `E2E_BASE_URL`. Record Push CI, Pull Request CI and Android APK run URLs for the same changes, the Android APK signature result, its SHA-256 and whether the APK reads the corresponding v17 catalog and voice assets. Candidate profiles and samples have their own review and release record. [Third-party voice resources](THIRD_PARTY_VOICE_RESOURCES.md)
+
+The migration was reproduced from v16 and matched the committed v17 bytes. The curriculum, course-pack release, chapter packs, type checking, lint and voice integrity checks passed. A targeted suite passed 57 tests on review, scenario progression, learning evidence and challenge eligibility. The voice check verified the bytes of all 284 formal listening requirements. The strict coverage check failed on the remaining audio and profile coverage targets listed above.
+
+Web and Android Expo exports completed. The native APK prebuild verified the standalone configuration, offline backup setting and the pinned preview certificate. The commit's [GitHub Actions checks](https://github.com/togekk39/LingoQuest/actions?query=branch%3Acodex%2Fphase-5d-unified-voice) record the full suites and the signed APK artifact when the build succeeds.
+
+## Candidate voice review
+
+The comparison uses Kokoro v1.0 for the provisional US and UK voices and the US narration candidate, and the published Piper LJSpeech medium model as a reference. Kokoro offers multiple voices within the same accent through a pinned offline rendering workflow. Compare each track on the same dialogue and instructional phrases. Confirm the characters and teaching voice through listening and complete the source review before using these profiles across the curriculum. [Listen to the comparison](THIRD_PARTY_VOICE_RESOURCES.md#evaluation-files) · [Candidate profile registry](../content/voice/profiles.v1.json)
+
+## Listening and device acceptance
+
+| Area               | Observe and record                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Source and speaker | Play fixed Story lines, Home self-introduction replies, Study vocabulary and grammar, Review, Pronunciation, placement and challenges with system speech unavailable. Repeat with system speech enabled and verify the actual source. Compare Sam and Luz across chapters and between fixed lines and replies. Compare equivalent lines from distinct speakers and US and UK candidates.                                                                                   |
+| Scenario replies   | Check current orders, quantities, recipients, added or removed ingredients, substitutions and the final bill in Cartagena. Exercise witness knowledge and uncertainty in Cusco, then assignment, availability, ability, progress and completion in Salvador. Exercise confirmed and unconfirmed schedules, availability responses, venue alternatives, offers and notices in Lisbon. Use the actual state and check the complete sequence after editing an earlier answer. |
+| Listening evidence | Play the exact approved asset to the end, then submit an independent response. Repeat with missing media, an interrupted or failed play, the transcript, a hint or a fallback request and inspect the resulting evidence. Check archived evidence, challenge eligibility and backups after installing and removing a voice pack.                                                                                                                                           |
+| Audio quality      | Listen to each candidate on the same corpus. Review clear letter names, numeric values and times, names and place names, contractions, `can` and `can't`, and the three regular `-ed` endings. Review loudness, silence, clipping, stitching and intelligibility at normal and slow speeds. Record reviewer, profile, sample and disposition.                                                                                                                              |
+| Physical Android   | Complete Home through Lisbon with downloads installed and English system speech unavailable. Restart in airplane mode. Exercise a cancelled or corrupt transfer, retry, retention of the old compatible version and removal of one chapter with shared media in use. Check playback cancellation on navigation, backgrounding and the start of a recording, and check replay from a new character after cancellation.                                                      |
+| Integration        | Exercise a previous chapter installation and backup, Lisbon Revision 21 material and checkpoint continuation, the first five adventures' dynamic replies, and the canonical 20 chapters and 83 goals. Confirm Miami still opens its existing card.                                                                                                                                                                                                                         |
+
+Human voice selection, language and pronunciation review, and physical Android acceptance require separate results. Keep the final mass voice publication pending until the role voices and key teaching samples are approved. [Chapter standard](PHASE_5D_CHAPTER_STANDARD.md)

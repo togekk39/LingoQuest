@@ -1,6 +1,10 @@
 import { foundationPath } from './foundation-path';
 import { z, ZodError } from 'zod';
-import type { ChapterPack, RpgAdventureAudit } from '@lingoquest/course-pack';
+import {
+  chapterMaterialRevision,
+  type ChapterPack,
+  type RpgAdventureAudit,
+} from '@lingoquest/course-pack';
 import {
   answerSchema,
   attemptSchema,
@@ -300,7 +304,7 @@ export interface OfflineEngineOptions {
 }
 type ChapterContent = Pick<
   ChapterPack,
-  'chapterId' | 'revision' | 'lesson' | 'additionalLessons' | 'story' | 'unit'
+  'chapterId' | 'revision' | 'lesson' | 'additionalLessons' | 'story' | 'unit' | 'voicePack'
 >;
 
 interface InstalledAdventure {
@@ -458,7 +462,7 @@ function installedAdventure(pack: ChapterContent | null): InstalledAdventure | u
     definition,
     [...pack.unit.lessons, ...(pack.story.supportingLessons ?? [])],
     pack.story.practice as TravelExerciseStep[],
-    `${pack.chapterId}:${pack.revision}`,
+    `${pack.chapterId}:${chapterMaterialRevision(pack)}`,
     pack.story.audit,
     pack.story.challenges as CourseData['challengePools'] | undefined,
   );

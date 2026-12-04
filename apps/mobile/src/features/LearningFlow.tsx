@@ -140,7 +140,14 @@ export default function LearningFlow({
         }[stage?.type ?? 'goal'];
   const onListen = audioText
     ? () => {
-        void playOffline(audioText);
+        void playOffline(audioText, {
+          purpose:
+            stage?.type === 'grammar'
+              ? 'grammar-example'
+              : stage?.type === 'dialogue'
+                ? 'lesson-dialogue'
+                : 'vocabulary-example',
+        });
       }
     : undefined;
   function afterFeedback(): LessonCheckpoint {
@@ -387,11 +394,6 @@ export default function LearningFlow({
       {!loading && lesson && stage && (
         <View testID={`lesson-stage-${stage.type}`} style={{ gap: 14 }}>
           {stage.type !== 'goal' && <StageProgress lesson={lesson} position={stagePosition} />}
-          {!!audioText && stage.type !== 'vocabulary' && !!speechMessage && (
-            <Text accessibilityRole="alert" style={f.quiet}>
-              {speechMessage}
-            </Text>
-          )}
           {exercise ? (
             <View testID="lesson-exercise" style={{ gap: 22 }}>
               <Text style={f.eyebrow}>
@@ -403,7 +405,10 @@ export default function LearningFlow({
                   key={exercise.id}
                   exercise={exercise}
                   answer={answer}
-                  setAnswer={(value: ExerciseAnswer) => save({ ...latest.current, answer: value })}
+                  setAnswer={(value: ExerciseAnswer) => {
+                    if (value.text !== latest.current.answer.text) stopAudio();
+                    save({ ...latest.current, answer: value });
+                  }}
                   onSubmit={check}
                   disabled={!!result || busy}
                 />
@@ -469,7 +474,7 @@ export default function LearningFlow({
           ) : stage.type === 'grammar' ? (
             <GrammarStage lesson={lesson} playOffline={playOffline} />
           ) : stage.type === 'dialogue' ? (
-            <DialogueStage lesson={lesson} playOffline={playOffline} />
+            <DialogueStage lesson={lesson} playOffline={playOffline} chapterId={chapterId} />
           ) : stage.type === 'speaking' ? (
             <>
               <SpeakingPanel
@@ -499,6 +504,11 @@ export default function LearningFlow({
               {learning && <StudyAbilitySummary learning={learning} intro={isPlaza} />}
             </>
           ) : null}
+          {!!audioText && stage.type !== 'vocabulary' && !!speechMessage && (
+            <Text accessibilityRole="alert" style={f.quiet}>
+              {speechMessage}
+            </Text>
+          )}
         </View>
       )}
     </FlowFrame>

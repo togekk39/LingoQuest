@@ -2,7 +2,7 @@ import { JournalLeaf } from '../Journal';
 import { useTheme } from '../theme';
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
-import { stopOfflineSpeech, useOfflineSpeech } from './offlineSpeech';
+import { useOfflineSpeech } from './offlineSpeech';
 import { ArrowRight, AudioLines, Info, Volume2 } from 'lucide-react-native';
 import { api } from '../lib/api';
 import { ErrorCard, useFeatureStyles, FlowFrame } from './FeatureUI';
@@ -19,7 +19,7 @@ export default function PronunciationFlow({ onClose }: { onClose: () => void }) 
   const s = useStyles();
   const f = useFeatureStyles();
 
-  const { playOffline, speechMessage } = useOfflineSpeech();
+  const { playOffline, speechMessage, stop } = useOfflineSpeech('home', 'pronunciation');
   const [drills, setDrills] = useState<SpeechDrill[]>([]);
   const [category, setCategory] = useState('');
   const [selected, setSelected] = useState<SpeechDrill | null>(null);
@@ -40,10 +40,8 @@ export default function PronunciationFlow({ onClose }: { onClose: () => void }) 
   }
   useEffect(() => {
     void load();
-    return () => {
-      void stopOfflineSpeech();
-    };
-  }, []);
+    return stop;
+  }, [stop]);
   if (selected)
     return (
       <SpeakingPractice
@@ -98,7 +96,10 @@ export default function PronunciationFlow({ onClose }: { onClose: () => void }) 
                 accessibilityRole="tab"
                 accessibilityState={{ selected: category === group.category }}
                 key={group.category}
-                onPress={() => setCategory(group.category)}
+                onPress={() => {
+                  stop();
+                  setCategory(group.category);
+                }}
                 style={[s.category, category === group.category && s.activeCategory]}
               >
                 <Text
@@ -140,7 +141,7 @@ export default function PronunciationFlow({ onClose }: { onClose: () => void }) 
                     accessibilityRole="button"
                     accessibilityLabel={`Practicar: ${drill.textEn}`}
                     onPress={() => {
-                      void stopOfflineSpeech();
+                      stop();
                       setSelected(drill);
                     }}
                     style={[s.control, { backgroundColor: palette.primary }]}

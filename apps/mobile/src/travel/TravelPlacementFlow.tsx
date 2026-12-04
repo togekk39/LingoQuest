@@ -28,7 +28,7 @@ export function TravelPlacementFlow({
 }) {
   const { colors: C } = useTheme();
   const f = useFeatureStyles();
-  const { play, stop, speechMessage } = useChapterAudio(chapter.id, true);
+  const { playAssessment, stop, speechMessage } = useChapterAudio(chapter.id);
   const [questions, setQuestions] = useState<TravelPlacementQuestion[]>([]);
   const [answers, setAnswers] = useState<TravelPlacementResponse[]>([]);
   const [answer, setAnswer] = useState<ExerciseAnswer>({});
@@ -163,14 +163,24 @@ export function TravelPlacementFlow({
               <Button
                 variant="secondary"
                 icon={Volume2}
-                onPress={() => void play(item.audio!, true, () => setAudioPlayed(true))}
+                onPress={() =>
+                  void playAssessment(item.audio!, item.exercise.id).then((assessment) => {
+                    if (assessment) setAudioPlayed(true);
+                  })
+                }
               >
                 Escuchar a Sam
               </Button>
               {transcript ? (
                 <Text style={f.cardTitle}>{item.audio}</Text>
               ) : (
-                <Button variant="ghost" onPress={() => setTranscript(true)}>
+                <Button
+                  variant="ghost"
+                  onPress={() => {
+                    stop();
+                    setTranscript(true);
+                  }}
+                >
                   Leer la transcripción
                 </Button>
               )}
@@ -183,7 +193,10 @@ export function TravelPlacementFlow({
               key={item.exercise.id}
               exercise={item.exercise}
               answer={answer}
-              setAnswer={setAnswer}
+              setAnswer={(next) => {
+                if (next.text !== answer.text) stop();
+                setAnswer(next);
+              }}
               onSubmit={submitAnswer}
               disabled={busy}
             />

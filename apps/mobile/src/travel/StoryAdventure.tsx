@@ -41,6 +41,7 @@ import { StoryGuide, type GuideStep, type StoryGuideStage } from './StoryGuide';
 import { StoryScene } from './StoryScene';
 import { TravelFlow, travelStoryCue, type TravelFlowHandle } from './TravelFlow';
 import { useChapterAudio } from './useChapterAudio';
+import { getVoiceCharacterId } from '../../../../content/voice/registry';
 
 const itemKinds = { story: 'Historia', quest: 'Misión', souvenir: 'Recuerdo' };
 const questStatuses = {
@@ -236,6 +237,11 @@ export function StoryAdventure({
   const guidedQuest = questsOpen && journal.guided ? journal.questId : undefined;
   const inventoryOpen = journal?.type === 'inventory';
   const dialogueAudio = dialogue?.line?.en;
+  const dialogueCharacter = dialogue?.npc
+    ? getVoiceCharacterId(chapter.id, dialogue.npc.id)
+    : 'narrator';
+  const dialoguePurpose = dialogue?.npc ? 'story-dialogue' : 'story-guide';
+  const dialogueId = dialogue?.id;
   const mainChoices = dialogue?.choices.filter(({ supplemental }) => !supplemental) ?? [];
   const repairOpen = repair?.turn === turn;
   const selectedRepair = repairOpen
@@ -279,8 +285,19 @@ export function StoryAdventure({
   const locked = busy || finishing;
 
   useEffect(() => {
-    if (dialogueAudio) void play(dialogueAudio, true);
-  }, [dialogueAudio, play]);
+    if (!dialogueAudio) return;
+    void play(
+      dialogueAudio,
+      {
+        purpose: dialoguePurpose,
+        characterId: dialogueCharacter,
+        context: dialogueId,
+        allowSystemFallback: false,
+      },
+      true,
+    );
+    return stop;
+  }, [dialogueAudio, dialogueCharacter, dialogueId, dialoguePurpose, play, stop]);
 
   useEffect(() => {
     if (dialogueAudio && translationsVisible) translatedDialogueTurn.current = turn;
@@ -325,7 +342,15 @@ export function StoryAdventure({
     if (choice === 'meaning') translatedDialogueTurn.current = turn;
     void playDialogueRequest(
       phrase,
-      choice === 'meaning' ? undefined : { phrase: dialogueAudio, slower: choice === 'slower' },
+      choice === 'meaning'
+        ? undefined
+        : {
+            phrase: dialogueAudio,
+            purpose: dialoguePurpose,
+            characterId: dialogueCharacter,
+            context: dialogueId,
+            slower: choice === 'slower',
+          },
     );
   }
 
@@ -447,7 +472,15 @@ export function StoryAdventure({
           exampleLabel={dialogue.exampleLabel}
           showTranslation={translationsVisible}
           onToggleTranslation={toggleTranslation}
-          onListen={() => dialogue.line && void play(dialogue.line.en, true)}
+          onListen={() =>
+            dialogue.line &&
+            void play(dialogue.line.en, {
+              purpose: dialoguePurpose,
+              characterId: dialogueCharacter,
+              context: dialogueId,
+              allowSystemFallback: false,
+            })
+          }
           disabled={locked}
         />
       )}
@@ -459,11 +492,6 @@ export function StoryAdventure({
             {dialogue.tip}
           </Text>
         </View>
-      )}
-      {!!speechMessage && (
-        <Text accessibilityLiveRegion="polite" style={s.small}>
-          {speechMessage}
-        </Text>
       )}
       {dialogue.recommendation && (
         <View style={s.actions} testID="story-learning-recommendation">
@@ -561,6 +589,11 @@ export function StoryAdventure({
             </View>
           )}
         </View>
+      )}
+      {!!speechMessage && (
+        <Text accessibilityLiveRegion="polite" style={s.small}>
+          {speechMessage}
+        </Text>
       )}
     </JournalLeaf>
   ) : hasPanel && encounter ? (

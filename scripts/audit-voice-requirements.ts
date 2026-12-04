@@ -1,0 +1,271 @@
+import type { ChapterPack, CourseLesson, CoursePayload } from '@lingoquest/course-pack';
+import { route } from '../packages/offline-engine/src/travel-route';
+import type { StoryDefinition } from '../packages/offline-engine/src/story';
+import { chapter } from '../packages/offline-engine/src/travel-content';
+import bundled from '../apps/mobile/src/content/bundled-course.json';
+import { chapterAdventures } from './chapter-adventures';
+import { scenarioVoiceLines } from './audit-voice-scenarios';
+
+export type VoicePurpose =
+  'assessment' | 'dialogue' | 'guidance' | 'pronunciation' | 'repair' | 'teaching' | 'vocabulary';
+type VoiceEntry =
+  | 'ChapterPackView'
+  | 'LearningFlow'
+  | 'LessonReference'
+  | 'MissionsFlow'
+  | 'PronunciationFlow'
+  | 'QuickReview'
+  | 'StoryAdventure'
+  | 'TravelFlow'
+  | 'TravelGuide'
+  | 'TravelPlacementFlow'
+  | 'TravelPronunciation';
+type PriorPolicy = 'system-first' | 'authored-only' | 'npc-download' | 'npc-fixed' | 'text-only';
+export type VoiceRequirement = {
+  chapterId: string;
+  activityId: string;
+  text: string;
+  context?: string;
+  characterIdHint?: string;
+  speaker: string;
+  purpose: VoicePurpose;
+  category: string;
+  entry: VoiceEntry;
+  priorPolicy: PriorPolicy;
+  scope: 'authored' | 'bounded';
+};
+
+export function voiceRequirements(packs: Record<string, ChapterPack>) {
+  const course = bundled.payload as CoursePayload;
+  const requirements: VoiceRequirement[] = [];
+  let chapterId = 'home';
+  function add(
+    activityId: string,
+    text: string,
+    purpose: VoicePurpose,
+    entry: VoiceEntry,
+    priorPolicy: PriorPolicy,
+    options: {
+      speaker?: string;
+      characterIdHint?: string;
+      context?: string;
+      category?: string;
+      scope?: VoiceRequirement['scope'];
+    } = {},
+  ) {
+    if (!text.trim()) return;
+    requirements.push({
+      chapterId,
+      activityId,
+      text,
+      purpose,
+      entry,
+      priorPolicy,
+      speaker: options.speaker ?? 'narrator',
+      characterIdHint: options.characterIdHint,
+      context: options.context,
+      category: options.category ?? purpose,
+      scope: options.scope ?? 'authored',
+    });
+  }
+
+  function recordLesson(
+    lesson: CourseLesson,
+    entry: 'LearningFlow' | 'LessonReference' | 'ChapterPackView',
+  ) {
+    const policy = entry === 'ChapterPackView' ? 'authored-only' : 'system-first';
+    const { id } = lesson;
+    for (const word of lesson.vocabulary) {
+      if (entry !== 'LessonReference')
+        add(`${id}/${word.id}`, word.en, 'vocabulary', entry, policy, {
+          context: word.id,
+        });
+      if (entry !== 'LearningFlow')
+        add(`${id}/${word.id}/example`, word.example.en, 'teaching', entry, policy, {
+          category: 'vocabulary-example',
+        });
+    }
+    for (const [index, example] of lesson.grammar.examples.entries())
+      add(`${id}/grammar/${index}`, example.en, 'teaching', entry, policy, {
+        category: 'grammar-example',
+      });
+    for (const [index, line] of lesson.dialogue.entries())
+      add(`${id}/dialogue/${index}`, line.en, 'dialogue', entry, policy, {
+        speaker: line.speaker,
+        category: 'lesson-dialogue',
+      });
+    if (entry !== 'LessonReference')
+      add(`${id}/speaking`, lesson.speakingText, 'pronunciation', entry, policy);
+  }
+
+  for (const lesson of Object.values(course.lessons)) {
+    chapterId = route.find(({ unitId }) => unitId === lesson.unitId)?.id ?? 'home';
+    recordLesson(lesson, 'LearningFlow');
+  }
+  chapterId = 'home';
+  const plazaLine = chapter.missions.find(({ id }) => id === 'hello')?.vocabulary[0]?.example;
+  if (plazaLine)
+    add('u01_l01/goal', plazaLine.en, 'guidance', 'LearningFlow', 'system-first', {
+      speaker: 'Sam',
+    });
+  for (const { id, textEn, category } of course.speechDrills)
+    add(`course-drill/${id}`, textEn, 'pronunciation', 'PronunciationFlow', 'system-first', {
+      context: category,
+    });
+  for (const mission of course.missions)
+    for (const { id, speaker, promptEn } of mission.steps)
+      add(
+        `course-mission/${mission.id}/${id}`,
+        promptEn,
+        'dialogue',
+        'MissionsFlow',
+        'system-first',
+        {
+          speaker,
+        },
+      );
+  for (const mission of chapter.missions.filter(({ optional }) => !optional)) {
+    const pronunciation = new Set<string>();
+    for (const word of mission.vocabulary) {
+      const id = `home-guide/${mission.id}/${word.term}`;
+      add(id, word.term, 'vocabulary', 'TravelGuide', 'system-first');
+      add(`${id}/example`, word.example.en, 'teaching', 'TravelGuide', 'system-first', {
+        category: 'vocabulary-example',
+      });
+      if (!pronunciation.has(word.example.en)) {
+        pronunciation.add(word.example.en);
+        add(id, word.example.en, 'pronunciation', 'TravelPronunciation', 'system-first');
+      }
+    }
+    for (const step of mission.steps)
+      if (step.type === 'teach')
+        for (const [index, { en }] of step.examples.entries())
+          add(
+            `home-guide/${mission.id}/${step.id}/${index}`,
+            en,
+            'teaching',
+            'TravelGuide',
+            'system-first',
+            {
+              category: 'grammar-example',
+            },
+          );
+  }
+
+  for (const pack of Object.values(packs)) {
+    chapterId = pack.chapterId;
+    for (const [index, lesson] of [pack.lesson, ...pack.additionalLessons].entries()) {
+      const id = `travel-card/${index}`;
+      for (const [turn, line] of lesson.dialogue.entries())
+        add(`${id}/dialogue/${turn}`, line.en, 'dialogue', 'ChapterPackView', 'authored-only', {
+          speaker: line.speaker,
+          category: 'travel-dialogue',
+        });
+      for (const [word, line] of lesson.vocabulary.entries())
+        add(`${id}/vocabulary/${word}`, line.en, 'vocabulary', 'ChapterPackView', 'authored-only', {
+          category: 'travel-vocabulary',
+        });
+      add(`${id}/model`, lesson.model.en, 'pronunciation', 'ChapterPackView', 'authored-only', {
+        category: 'travel-model',
+      });
+      if (lesson.question.listening)
+        add(
+          `${id}/question`,
+          lesson.question.listening.en,
+          'assessment',
+          'ChapterPackView',
+          'authored-only',
+        );
+    }
+    for (const lesson of pack.unit?.lessons ?? []) recordLesson(lesson, 'ChapterPackView');
+
+    const story = chapterAdventures.get(chapterId)?.story;
+    if (!story) continue;
+    for (const lesson of pack.unit?.lessons ?? []) recordLesson(lesson, 'LessonReference');
+    if ('supportingLessons' in story)
+      for (const lesson of story.supportingLessons) recordLesson(lesson, 'LessonReference');
+    if ('runtime' in story)
+      for (const [index, { audio }] of story.runtime.placement.entries())
+        if (audio)
+          add(`placement/${index}`, audio, 'assessment', 'TravelPlacementFlow', 'authored-only');
+    const adventure: StoryDefinition = story.adventure;
+    for (const dialogue of adventure.dialogues) {
+      if (!dialogue.line) continue;
+      const npc = adventure.npcs.find(({ id }) => id === dialogue.npcId);
+      add(
+        dialogue.id,
+        dialogue.line.en,
+        npc ? 'dialogue' : 'guidance',
+        'StoryAdventure',
+        'system-first',
+        {
+          speaker: npc?.name,
+          characterIdHint: npc?.id,
+          category: npc ? 'fixed-npc-dialogue' : 'story-guide',
+        },
+      );
+    }
+    for (const { kind, phrase } of adventure.repairPhrases ?? [])
+      add(`repair/${kind}`, phrase.en, 'repair', 'StoryAdventure', 'system-first');
+
+    for (const mission of story.chapter.missions) {
+      const policy = mission.authoredAudio ? 'authored-only' : 'system-first';
+      for (const word of mission.vocabulary) {
+        const id = `${mission.id}/vocabulary/${word.term}`;
+        add(id, word.term, 'vocabulary', 'TravelFlow', policy, {
+          context: word.teaches?.map(({ id }) => id).join(','),
+        });
+        add(`${id}/example`, word.example.en, 'teaching', 'TravelFlow', policy, {
+          speaker: word.exampleBy,
+          category: 'vocabulary-example',
+        });
+      }
+      for (const step of mission.steps) {
+        if (step.type === 'dialogue' && step.line)
+          add(step.id, step.line.en, 'dialogue', 'TravelFlow', policy, {
+            speaker: step.speaker,
+            category: 'fixed-npc-dialogue',
+          });
+        if (step.type === 'teach')
+          for (const [index, { en }] of step.examples.entries())
+            add(`${step.id}/example/${index}`, en, 'teaching', 'TravelFlow', policy, {
+              speaker: step.speaker,
+              category: 'grammar-example',
+            });
+        if (step.type === 'speak') add(step.id, step.phrase, 'pronunciation', 'TravelFlow', policy);
+        if (step.type !== 'exercise') continue;
+        if (step.audio) add(step.id, step.audio, 'assessment', 'TravelFlow', policy);
+        if (step.storyReply)
+          add(step.id, step.storyReply.line.en, 'dialogue', 'TravelFlow', 'npc-fixed', {
+            speaker: step.storyReply.speaker,
+            category: 'npc-reply',
+          });
+        for (const [index, { speaker, line }] of (step.storyReplies ?? []).entries())
+          add(`${step.id}/reply/${index}`, line.en, 'dialogue', 'TravelFlow', 'npc-fixed', {
+            speaker,
+            category: 'npc-reply',
+          });
+      }
+      const seen = new Set<string>();
+      for (const { speaker, text, scope } of scenarioVoiceLines(mission)) {
+        const key = JSON.stringify([speaker, text]);
+        if (seen.has(key)) continue;
+        seen.add(key);
+        add(mission.scenario!.id, text, 'dialogue', 'TravelFlow', 'npc-download', {
+          speaker,
+          category: 'npc-reply',
+          scope,
+        });
+      }
+    }
+    for (const { id, audio, reviewMissionId } of story.practice)
+      if (audio)
+        add(id, audio, 'assessment', 'QuickReview', 'authored-only', {
+          category: 'review-listening',
+          context: reviewMissionId,
+        });
+  }
+  return requirements;
+}
+
+export const originalCourse = bundled;

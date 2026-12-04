@@ -44,7 +44,12 @@ import {
 } from '../src/challenge-learning';
 import { mexicoChallengePools } from '../../../content/source/mexico-challenges';
 import { mexicoChallengeReviews } from '../../../content/source/prerequisites/mexico-challenges';
-import { CHAPTER_CATALOG_FILE, chapterCatalogSchema, parseChapterPack } from '@lingoquest/course-pack';
+import {
+  CHAPTER_CATALOG_FILE,
+  chapterCatalogSchema,
+  chapterMaterialRevision,
+  parseChapterPack,
+} from '@lingoquest/course-pack';
 import { travelChallengeItems } from '../src/travel-challenges';
 const source: CourseData = {
   units,
@@ -846,7 +851,7 @@ test('an installed Mexico pack supplies eligible variations to new runs and pres
   assert.equal(
     saved.unifiedLearning.evidence.find(({ exerciseId }) => exerciseId === item.id)
       ?.materialVersion,
-    `mexico:${revision}`,
+    `mexico:${chapterMaterialRevision(pack)}`,
   );
   const resumed = await reopen().request<RunView>(path, request);
   assert.equal(resumed.runId, first.runId);

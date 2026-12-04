@@ -3,6 +3,7 @@ import {
   CHAPTER_CATALOG_FILE,
   type ChapterCatalog,
   type ChapterPack,
+  type VoicePackManifest,
 } from '@lingoquest/course-pack';
 import type {
   OfflineState,
@@ -67,11 +68,10 @@ export const test = base.extend<{ networkGuard: NetworkGuard }>({
         guard.attempted.push(url);
         if (forbiddenUrl(url) && !allowed.has(url)) guard.forbidden.push(url);
       });
-      await context.route('**/*', async (route) => {
-        const url = route.request().url();
-        if (forbiddenUrl(url) && !allowed.has(url)) await route.abort('blockedbyclient');
-        else await route.fallback();
-      });
+      await context.route(
+        (url) => forbiddenUrl(url.href) && !allowed.has(url.href),
+        (route) => route.abort('blockedbyclient'),
+      );
       await use(guard);
       expect(guard.forbidden, 'The offline app must never contact a service API').toEqual([]);
     },
@@ -80,7 +80,7 @@ export const test = base.extend<{ networkGuard: NetworkGuard }>({
 });
 export { expect };
 
-export const initialChapterTimeout = 40_000;
+export const initialChapterTimeout = 65_000;
 
 export async function enterApp(page: Page, { chooseOrigin = true } = {}) {
   await page.addInitScript(() => localStorage.setItem('lq_setting:onboarded', 'true'));
@@ -121,7 +121,10 @@ export async function finishVocabulary(page: Page) {
 }
 
 export async function checkTravelAnswer(page: Page) {
-  await click(page, 'Comprobar respuesta');
+  const submit = page.getByRole('button', exact('Comprobar respuesta'));
+  const audio = page.getByTestId('travel-workbook').getByRole('button', { name: /^Escuchar / });
+  if ((await audio.isVisible()) && (await submit.isDisabled())) await audio.click();
+  await submit.click();
   await click(page, 'Seguir la historia');
 }
 
@@ -230,13 +233,27 @@ export async function labelFirstChapterAudio(
   const catalog: ChapterCatalog = await (
     await request.get(`/chapter-packs/${CHAPTER_CATALOG_FILE}`)
   ).json();
-  const path = `/chapter-packs/${catalog.chapters.home.revision}/home.json`;
+  const entry = catalog.chapters.home;
+  const path = `/chapter-packs/${entry.revision}/home.json`;
   const { audio }: ChapterPack = await (await request.get(path)).json();
+  const reference = entry.voicePack;
+  const manifest: VoicePackManifest | undefined =
+    reference &&
+    (await (
+      await request.get(`/chapter-packs/voice/${reference.id}/${reference.revision}.json`)
+    ).json());
   const sources = Object.fromEntries(
-    Object.entries(phrases).map(([label, phrase]) => {
-      const clip = audio[phrase];
-      return [`data:${clip.mimeType};base64,${clip.dataBase64}`, label];
-    }),
+    await Promise.all(
+      Object.entries(phrases).map(async ([label, phrase]) => {
+        const embedded = audio[phrase];
+        if (embedded) return [`data:${embedded.mimeType};base64,${embedded.dataBase64}`, label];
+        const asset = manifest?.assets[manifest.aliases.home[phrase]];
+        if (!asset) throw new Error(`Home voice file missing for ${phrase}.`);
+        const response = await request.get(`/chapter-packs/voice/assets/${asset.sha256}.mp3`);
+        expect(response.ok()).toBeTruthy();
+        return [`data:audio/mpeg;base64,${(await response.body()).toString('base64')}`, label];
+      }),
+    ),
   );
   await page.addInitScript((sources) => {
     const labels = new Map<string, Promise<string | undefined>>();

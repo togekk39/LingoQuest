@@ -1,0 +1,172 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import {
+  assessmentVoiceKey,
+  npcVoiceKey,
+  parseVoicePackManifest,
+  verifyVoiceAsset,
+  voiceAssetPath,
+  voiceManifestPath,
+  voicePackFiles,
+  voicePackManifestSchema,
+  type ChapterMedia,
+  type ChapterPack,
+  type VoicePackManifest,
+  type VoicePackReference,
+} from '@lingoquest/course-pack';
+
+export const digest = (bytes: string | Uint8Array) =>
+  createHash('sha256').update(bytes).digest('hex');
+
+export async function writeImmutable(path: URL, bytes: string | Buffer) {
+  await mkdir(new URL('.', path), { recursive: true });
+  try {
+    await writeFile(path, bytes, { flag: 'wx' });
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error;
+    if (!(await readFile(path)).equals(Buffer.from(bytes)))
+      throw new Error(`Choose a new version for the existing artifact ${path.pathname}.`);
+  }
+}
+
+const assetPath = (root: URL, sha256: string) => new URL(voiceAssetPath({ sha256 }), root);
+const npcPrefix = npcVoiceKey('');
+
+export function assessmentPhrases(
+  pack: Pick<ChapterPack, 'lesson' | 'additionalLessons' | 'story'>,
+) {
+  const phrases = new Set<string>();
+  for (const lesson of [pack.lesson, ...pack.additionalLessons]) {
+    if (lesson.question.listening) phrases.add(lesson.question.listening.en);
+  }
+  const steps = [
+    ...(pack.story?.chapter.missions.flatMap(({ steps }) => steps) ?? []),
+    ...(pack.story?.practice ?? []),
+  ];
+  for (const step of steps) {
+    if (
+      typeof step === 'object' &&
+      step &&
+      'type' in step &&
+      step.type === 'exercise' &&
+      'audio' in step &&
+      typeof step.audio === 'string'
+    )
+      phrases.add(step.audio);
+  }
+  for (const item of pack.story?.runtime?.placement ?? []) {
+    if (item.audio) phrases.add(item.audio);
+  }
+  return phrases;
+}
+
+export async function buildSplitVoicePack(
+  root: URL,
+  pack: Omit<ChapterPack, 'sha256'>,
+  {
+    revision,
+    materialRevision = pack.revision,
+    compatibleCoreRevisions = [pack.revision],
+  }: {
+    revision: number;
+    materialRevision?: number;
+    compatibleCoreRevisions?: number[];
+  },
+) {
+  const id = pack.chapterId;
+  const assessments = assessmentPhrases(pack);
+  const assets: VoicePackManifest['assets'] = {};
+  const aliases: Record<string, string> = {};
+  const assetSizes = new Map<string, number>();
+  const audioKeys = Object.keys(pack.audio).sort();
+  for (const key of audioKeys) {
+    const source = pack.audio[key];
+    const audio = Buffer.from(source.dataBase64, 'base64');
+    const sha256 = digest(audio);
+    if (!assetSizes.has(sha256)) {
+      await writeImmutable(assetPath(root, sha256), audio);
+      assetSizes.set(sha256, audio.length);
+    }
+    const npc = key.startsWith(npcPrefix);
+    const identity = {
+      text: npc ? key.slice(npcPrefix.length) : key,
+      profileId: npc ? 'legacy-piper-ljspeech' : 'legacy-chapter-audio',
+      locale: 'en-US',
+      accent: 'american',
+      modelVersion: npc ? 'ljspeech-medium-pr38' : 'legacy',
+      lexiconVersion: 'legacy',
+      engine: npc ? 'piper' : 'legacy-unknown',
+      sha256,
+      sizeBytes: audio.length,
+    };
+    const asset = { ...identity, purpose: npc ? 'npc-reply' : 'legacy' };
+    const assetId = `voice.${digest(JSON.stringify(asset))}`;
+    assets[assetId] = asset;
+    aliases[key] = assetId;
+    if (assessments.has(key)) {
+      const assessment = { ...identity, purpose: 'assessment' };
+      const assessmentId = `voice.${digest(JSON.stringify([id, materialRevision, assessment]))}`;
+      assets[assessmentId] = assessment;
+      aliases[assessmentVoiceKey(key)] = assessmentId;
+    }
+  }
+  const manifest = voicePackManifestSchema.parse({
+    format: 'lingoquest-voice-pack',
+    schemaVersion: 1,
+    id,
+    revision,
+    profileVersion: 'legacy-migration-v1',
+    compatibleChapters: { [id]: compatibleCoreRevisions },
+    assets,
+    aliases: { [id]: aliases },
+  });
+  const manifestBytes = `${JSON.stringify(manifest, null, 2)}\n`;
+  const reference: VoicePackReference = {
+    id,
+    revision,
+    sizeBytes: Buffer.byteLength(manifestBytes),
+    sha256: digest(manifestBytes),
+    totalAssetBytes: [...assetSizes.values()].reduce((sum, bytes) => sum + bytes, 0),
+  };
+  await writeImmutable(new URL(voiceManifestPath(reference), root), manifestBytes);
+  return {
+    core: { ...pack, voicePack: { id, audioKeys, materialRevision }, audio: {} },
+    reference,
+  };
+}
+
+export async function checkSplitVoicePack(root: URL, pack: ChapterPack, entry: VoicePackReference) {
+  if (pack.voicePack)
+    assert.equal(pack.voicePack.id, entry.id, `${pack.chapterId}: core voice pack ID`);
+  const source = await readFile(new URL(voiceManifestPath(entry), root), 'utf8');
+  const manifest = parseVoicePackManifest(source, entry);
+  assert.ok(manifest.compatibleChapters[pack.chapterId]?.includes(pack.revision));
+  const files = new Map<string, Buffer>();
+  for (const [sha256, asset] of voicePackFiles(manifest)) {
+    const audio = await readFile(assetPath(root, sha256));
+    assert.ok(verifyVoiceAsset(audio, asset), `${pack.chapterId}: invalid voice asset ${sha256}`);
+    files.set(sha256, audio);
+  }
+  const aliases = manifest.aliases[pack.chapterId] ?? {};
+  const audio = Object.fromEntries(
+    (pack.voicePack?.audioKeys ?? []).map((key): [string, ChapterMedia] => {
+      const asset = manifest.assets[aliases[key]];
+      assert.ok(asset, `${pack.chapterId}: missing independent voice ${key}`);
+      assert.equal(asset.text, key.startsWith(npcPrefix) ? key.slice(npcPrefix.length) : key);
+      return [
+        key,
+        { mimeType: 'audio/mpeg', dataBase64: files.get(asset.sha256)!.toString('base64') },
+      ];
+    }),
+  );
+  for (const phrase of assessmentPhrases(pack)) {
+    const ordinary = manifest.assets[aliases[phrase]];
+    if (!ordinary) continue;
+    const assessment = manifest.assets[aliases[assessmentVoiceKey(phrase)]];
+    assert.equal(assessment?.purpose, 'assessment', `${pack.chapterId}: assessment ${phrase}`);
+    assert.equal(assessment?.text, phrase);
+    assert.equal(assessment?.sha256, ordinary.sha256, `${pack.chapterId}: assessment changed`);
+  }
+  return { ...pack.audio, ...audio };
+}

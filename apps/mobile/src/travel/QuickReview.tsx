@@ -35,10 +35,7 @@ export function QuickReview({
   const { colors } = useTheme();
   const f = useFeatureStyles();
   const [review, setReview] = useState<QuickReviewState | null>(null);
-  const { play, stop, speechMessage } = useChapterAudio(
-    review?.chapterId ?? chapterId,
-    review?.authoredAudio,
-  );
+  const { playAssessment, stop, speechMessage } = useChapterAudio(review?.chapterId ?? chapterId);
   const [answer, setAnswer] = useState<ExerciseAnswer>({});
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -58,6 +55,7 @@ export function QuickReview({
     void load();
   }, [load]);
   function draft(next: ExerciseAnswer) {
+    if (next.text !== answer.text) stop();
     setAnswer(next);
     if (!review) return;
     const token = review.token;
@@ -71,6 +69,7 @@ export function QuickReview({
       'answer' | 'hint' | 'transcript' | 'listened' | 'prepare' | 'continue' | 'retry' | 'close',
   ) {
     if (pending.current) return;
+    if (action !== 'listened') stop();
     pending.current = true;
     setBusy(true);
     setError('');
@@ -214,7 +213,11 @@ export function QuickReview({
                 <Button
                   variant="secondary"
                   icon={Volume2}
-                  onPress={() => void play(audio, true, () => void act('listened'))}
+                  onPress={() =>
+                    void playAssessment(audio, exercise.id).then((assessment) => {
+                      if (assessment) void act('listened');
+                    })
+                  }
                 >
                   Escuchar el mensaje
                 </Button>
@@ -229,11 +232,6 @@ export function QuickReview({
                     Leer la transcripción
                   </Button>
                 ))}
-              {!!speechMessage && (
-                <Text accessibilityRole="alert" style={f.quiet}>
-                  {speechMessage}
-                </Text>
-              )}
               <ExerciseInput
                 journal
                 exercise={exercise}
@@ -254,6 +252,11 @@ export function QuickReview({
                     Pedir una pista
                   </Button>
                 ))}
+              {!!speechMessage && (
+                <Text accessibilityRole="alert" style={f.quiet}>
+                  {speechMessage}
+                </Text>
+              )}
             </Notebook>
           )}
         </View>

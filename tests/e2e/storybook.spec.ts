@@ -13,6 +13,7 @@ import {
   finishGreetingPractice,
   finishVocabulary,
   homeMission,
+  initialChapterTimeout,
   labelFirstChapterAudio,
   openHomeFoundationStudy,
   openLessons,
@@ -633,10 +634,6 @@ test('an offline storybook preserves its dialogue, evidence and passport across 
   await expect(model).toBeVisible();
   await expect(learning.getByText('Tu modelo para responder', { exact: true })).toBeVisible();
   await capture(page, 'storybook-mobile-speaking');
-  await click(page, 'Escuchar ejemplo');
-  await expect(learning.getByText(/No pudimos usar una voz de inglés sin conexión/)).toBeVisible();
-  expect(await clipPlays('introduction-starter')).toBe(0);
-
   await page.evaluate(() => {
     const voice = {
       voiceURI: 'local-us',
@@ -659,7 +656,8 @@ test('an offline storybook preserves its dialogue, evidence and passport across 
     });
   });
   await click(page, 'Escuchar ejemplo');
-  await expect(page.locator('body')).toHaveAttribute('data-spoken', (await model.textContent())!);
+  await expect.poll(() => clipPlays('introduction-starter')).toBe(1);
+  await expect(page.locator('body')).not.toHaveAttribute('data-spoken');
   await page.evaluate(() => (window.speechSynthesis.getVoices = () => []));
   await click(page, 'Ahora no puedo hablar');
   await expect
@@ -871,7 +869,9 @@ test('an offline storybook preserves its dialogue, evidence and passport across 
 
   await context.unroute(catalogRoute);
   await page.reload();
-  await expect.poll(() => savedHomeRevision(page)).toBe(latest.chapters.home.revision);
+  await expect
+    .poll(() => savedHomeRevision(page), { timeout: initialChapterTimeout })
+    .toBe(latest.chapters.home.revision);
   await readyOfflineShell(page, context);
   await page.reload();
   await expect(page.getByRole('button', exact('Continuar capítulo 2'))).toBeVisible();

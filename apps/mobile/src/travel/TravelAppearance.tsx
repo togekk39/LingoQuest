@@ -148,11 +148,7 @@ export function GrammarWorkbench({
 }: {
   step: Extract<TravelMission['steps'][number], { type: 'teach' }>;
   play: (value: string) => void;
-  playSequence: (
-    phrases: readonly string[],
-    onSelect?: (index: number) => void,
-    useBundledIfUnavailable?: boolean,
-  ) => Promise<void>;
+  playSequence: (phrases: readonly string[], onSelect?: (index: number) => void) => Promise<void>;
   stop: () => void;
   embedded?: StoryTranslation;
   onTranslationShown?: () => void;
@@ -183,9 +179,8 @@ export function GrammarWorkbench({
     void playSequence(
       step.examples.map(({ en }) => en),
       showAllExamples ? undefined : showExample,
-      inline,
     );
-  }, [inline, playSequence, replyBriefing, showAllExamples, showExample, step.examples]);
+  }, [playSequence, replyBriefing, showAllExamples, showExample, step.examples]);
   return (
     <View testID="grammar-workbench" style={{ gap: 12 }}>
       {!inline && <JournalArt source={illustrations.writing} aspectRatio={3.1} taped />}

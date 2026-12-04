@@ -4,8 +4,14 @@ import test from 'node:test';
 import {
   CHAPTER_CATALOG_FILE,
   chapterCatalogSchema,
+  chapterMaterialRevision,
+  findVoiceAsset,
   npcVoiceKey,
   parseChapterPack,
+  parseVoicePackManifest,
+  verifyVoiceAsset,
+  voiceAssetPath,
+  voiceManifestPath,
 } from '@lingoquest/course-pack';
 import { g, p, w } from '../../../content/source/salvador-lessons';
 import { salvadorScenarioPaths } from '../../../content/source/salvador-scenario-review';
@@ -32,6 +38,13 @@ const catalog = chapterCatalogSchema.parse(
 const packAt = (revision: number) =>
   parseChapterPack(readFileSync(new URL(`${revision}/brazil.json`, root), 'utf8'), 'brazil');
 const pack = packAt(catalog.chapters.brazil.revision);
+const voiceReference = catalog.chapters.brazil.voicePack;
+const voicePack =
+  voiceReference &&
+  parseVoicePackManifest(
+    readFileSync(new URL(voiceManifestPath(voiceReference), root), 'utf8'),
+    voiceReference,
+  );
 const bundled = JSON.parse(
   readFileSync(
     new URL('../../../apps/mobile/src/content/bundled-course.json', import.meta.url),
@@ -49,7 +62,7 @@ const practice = [
         {
           lessonId: step.lessonId,
           exercise: step.exercise,
-          version: `brazil:${pack.revision}`,
+          version: `brazil:${chapterMaterialRevision(pack)}`,
           requires: step.requires,
           targets: step.targets,
         },
@@ -163,7 +176,17 @@ async function play(player: Learner, mission: TravelMission, route = 0, checkRes
         assert.equal(state.active?.result?.outcome, expected, `${step.id}: ${input}`);
         if (reply) assert.equal(state.active?.scenarioReply?.line.en, reply);
         const replyPhrase = state.active?.scenarioReply?.line.en;
-        if (replyPhrase) assert.ok(pack.audio[npcVoiceKey(replyPhrase)]?.dataBase64, replyPhrase);
+        if (replyPhrase) {
+          const key = npcVoiceKey(replyPhrase);
+          const match = voicePack && findVoiceAsset(voicePack, 'brazil', { key });
+          const available = match
+            ? verifyVoiceAsset(
+                readFileSync(new URL(voiceAssetPath(match.asset), root)),
+                match.asset,
+              )
+            : !!pack.audio[key]?.dataBase64;
+          assert.ok(available, replyPhrase);
+        }
         if (expected === 'target' || expected === 'communication_only') {
           if (input.startsWith('Can Sam ')) assert.deepEqual(team(state).work, before.work);
           if (step.scenarioTurn.assign && expected === 'target') {

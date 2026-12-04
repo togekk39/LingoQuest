@@ -15,9 +15,8 @@ export function LessonReference({ id, onClose }: { id: string; onClose: () => vo
   const f = useFeatureStyles();
   const [lesson, setLesson] = useState<IntegratedLesson | null>(null);
   const [error, setError] = useState('');
-  const { playOffline, speechMessage, stop } = useOfflineSpeech(
-    lesson ? chapterForUnit(lesson.unitId) : undefined,
-  );
+  const chapterId = lesson ? chapterForUnit(lesson.unitId) : undefined;
+  const { playOffline, speechMessage, stop } = useOfflineSpeech(chapterId);
   const load = () => {
     setError('');
     void api<IntegratedLesson>(`/v1/lessons/${id}`)
@@ -60,7 +59,12 @@ export function LessonReference({ id, onClose }: { id: string; onClose: () => vo
               <Button
                 variant="secondary"
                 icon={Volume2}
-                onPress={() => void playOffline(item.example.en)}
+                onPress={() =>
+                  void playOffline(item.example.en, {
+                    purpose: 'vocabulary-example',
+                    context: item.id,
+                  })
+                }
               >
                 Escuchar ejemplo
               </Button>
@@ -72,7 +76,7 @@ export function LessonReference({ id, onClose }: { id: string; onClose: () => vo
             </Text>
           )}
           <GrammarStage lesson={lesson} playOffline={playOffline} />
-          <DialogueStage lesson={lesson} playOffline={playOffline} />
+          <DialogueStage lesson={lesson} playOffline={playOffline} chapterId={chapterId} />
         </View>
       )}
     </FlowFrame>

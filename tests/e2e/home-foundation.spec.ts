@@ -499,7 +499,9 @@ test('Home repair stays reviewable offline from Mexico after removing the Home m
   await page.getByRole('tab', exact('Mapa')).click();
   await click(page, '2. Ciudad de México');
   await click(page, 'Abrir capítulo');
-  await expect(page.getByTestId('chapter-lesson-mexico')).toBeVisible();
+  await expect(page.getByTestId('chapter-lesson-mexico')).toBeVisible({
+    timeout: initialChapterTimeout,
+  });
   await readyOfflineShell(page, context);
   await removeHomePack(page);
   const requestsBefore = networkGuard.attempted.filter((url) =>

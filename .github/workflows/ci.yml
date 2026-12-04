@@ -24,6 +24,7 @@ jobs:
       - run: npm run curriculum:verify
       - run: npm run packs:verify
       - run: npm run packs:chapters -- --verify
+      - run: npm run voices:verify-integrity
       - run: npm run check
       - run: npm test
       - run: npm run build:web
@@ -36,4 +37,4 @@ jobs:
             if curl -fsS http://127.0.0.1:3000/ > /dev/null; then break; fi
             sleep 1
           done
-          npm run test:e2e
+          npm run test:e2e -- --workers=2

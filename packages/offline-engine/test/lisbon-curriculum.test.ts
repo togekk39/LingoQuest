@@ -2,7 +2,11 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { challengeRequiredUnit, type Answer, type RunView } from '@lingoquest/contracts';
-import { CHAPTER_CATALOG_FILE, parseChapterPack } from '@lingoquest/course-pack';
+import {
+  CHAPTER_CATALOG_FILE,
+  chapterMaterialRevision,
+  parseChapterPack,
+} from '@lingoquest/course-pack';
 import { lisbonScenarioPaths } from '../../../content/source/lisbon-scenario-review';
 import { challengeLearningGate, type ChallengeType } from '../src/challenge-learning';
 import { inspectLearningIdentityClaims } from '../../../scripts/learning-identities';
@@ -53,7 +57,7 @@ const practice = [
         {
           lessonId: step.lessonId,
           exercise: step.exercise,
-          version: `chile:${pack.revision}`,
+          version: `chile:${chapterMaterialRevision(pack)}`,
           requires: step.requires,
           targets: step.targets,
         },
@@ -162,7 +166,7 @@ async function play(
         if (
           step.id === 'lisbon-ask-availability' &&
           person === 'luz' &&
-          next.active!.contentRevision === pack.revision
+          next.active!.contentRevision === pack.story!.chapter.revision
         ) {
           await p.travel({
             action: 'draft',

@@ -56,6 +56,7 @@ jobs:
       - run: npm run curriculum:verify
       - run: npm run packs:verify
       - run: npm run packs:chapters -- --verify
+      - run: npm run voices:verify-integrity
       - run: npm run check
       - run: npm test
       - name: Build standalone preview APK
