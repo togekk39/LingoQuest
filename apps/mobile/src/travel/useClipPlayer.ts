@@ -7,8 +7,8 @@ import { playPracticeClip } from '../features/playPracticeClip';
 export function useClipPlayer() {
   const player = useAudioPlayer(null);
   const current = useRef<AbortController | null>(null);
-  useEffect(() => () => current.current?.abort(), []);
-  return useMemo(() => {
+
+  const controller = useMemo(() => {
     const stop = (reset = false) => {
       const playback = current.current;
       if (playback && !playback.signal.aborted) playback.abort();
@@ -17,7 +17,12 @@ export function useClipPlayer() {
     };
     return {
       stop,
-      async play(clip: number | string, rate: number, signal: AbortSignal) {
+      async play(
+        clip: number | string,
+        rate: number,
+        signal: AbortSignal,
+        onRate?: (rate: number) => void,
+      ) {
         if (signal.aborted) return false;
         stop();
         const playback = new AbortController();
@@ -27,7 +32,7 @@ export function useClipPlayer() {
         };
         signal.addEventListener('abort', cancel, { once: true });
         try {
-          return await playPracticeClip(player, clip, rate, playback.signal);
+          return await playPracticeClip(player, clip, rate, playback.signal, onRate);
         } finally {
           signal.removeEventListener('abort', cancel);
           if (current.current === playback) current.current = null;
@@ -35,4 +40,15 @@ export function useClipPlayer() {
       },
     };
   }, [player]);
+  useEffect(
+    () => () => {
+      try {
+        controller.stop(true);
+      } catch {
+        // Native release can finish first. / La liberación nativa puede terminar primero.
+      }
+    },
+    [controller],
+  );
+  return controller;
 }

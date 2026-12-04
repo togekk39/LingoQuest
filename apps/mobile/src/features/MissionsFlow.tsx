@@ -1,8 +1,10 @@
+import { PlaybackSpeedControl } from './PlaybackSpeedControl';
 import { JournalLeaf } from '../Journal';
 import { useTheme } from '../theme';
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { BriefcaseBusiness, CheckCheck, MessageCircle, Plane, Volume2 } from 'lucide-react-native';
+import { getVoiceCharacterId } from '../../../../content/voice/registry';
 import { stopOfflineSpeech, useOfflineSpeech } from './offlineSpeech';
 import { api } from '../lib/api';
 import { Action, ErrorCard, useFeatureStyles, FlowFrame } from './FeatureUI';
@@ -35,10 +37,10 @@ export default function MissionsFlow({
   const s = useStyles();
   const f = useFeatureStyles();
 
-  const { playOffline, speechMessage } = useOfflineSpeech();
   const [missions, setMissions] = useState<Mission[]>([]);
   const [selected, setSelected] = useState<Mission | null>(null);
   const [step, setStep] = useState<MissionStep | null>(null);
+  const { playOffline, speechMessage, speed } = useOfflineSpeech('home', 'reference', step?.id);
   const [history, setHistory] = useState<Exchange[]>([]);
   const [done, setDone] = useState(false);
   const [started, setStarted] = useState(false);
@@ -108,6 +110,7 @@ export default function MissionsFlow({
         ) : undefined
       }
     >
+      {started && !!step && !done && <PlaybackSpeedControl key={step.id} speed={speed} />}
       {!!speechMessage && (
         <Text accessibilityRole="alert" style={f.quiet}>
           {speechMessage}
@@ -201,7 +204,11 @@ export default function MissionsFlow({
                 accessibilityRole="button"
                 style={s.sound}
                 onPress={() => {
-                  void playOffline(step.promptEn);
+                  void playOffline(step.promptEn, {
+                    purpose: 'lesson-dialogue',
+                    characterId: getVoiceCharacterId('home', step.speaker),
+                    context: step.id,
+                  });
                 }}
               >
                 <Volume2 color={palette.teal} size={19} />

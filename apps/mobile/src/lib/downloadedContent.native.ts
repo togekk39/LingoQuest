@@ -4,7 +4,11 @@ import {
   route,
   type CourseData,
 } from '@lingoquest/offline-engine';
-import { parseCoursePack, type ChapterPack } from '@lingoquest/course-pack';
+import {
+  chapterMaterialRevision,
+  parseCoursePack,
+  type ChapterPack,
+} from '@lingoquest/course-pack';
 import { applyHomeImages } from '../travel/illustrations.native';
 import { getInstalledChapter } from './chapterPacks';
 import { isPreviousBuiltInCourse } from './previousCourse';
@@ -22,7 +26,7 @@ const emptyCourse: CourseData = {
 
 const installedUnits = new Map<
   string,
-  { unit: NonNullable<ChapterPack['unit']>; revision: number }
+  { unit: NonNullable<ChapterPack['unit']>; materialRevision: number }
 >();
 let originalCourse: CourseData = emptyCourse;
 let keepImportedActivities = false;
@@ -43,7 +47,7 @@ function refreshCourse() {
   for (const destination of route) {
     const installed = installedUnits.get(destination.id);
     if (!installed) continue;
-    const { unit, revision } = installed;
+    const { unit, materialRevision } = installed;
     const original = units.get(unit.id);
     units.set(unit.id, {
       id: unit.id,
@@ -61,7 +65,7 @@ function refreshCourse() {
     });
     for (const lesson of unit.lessons) {
       lessons[lesson.id] = lesson;
-      lessonVersions[lesson.id] = `${destination.id}:${revision}`;
+      lessonVersions[lesson.id] = `${destination.id}:${materialRevision}`;
     }
   }
   const activities = homeReady && !keepImportedActivities ? homeActivities : originalCourse;
@@ -77,17 +81,18 @@ async function activate(pack: ChapterPack) {
   if ((activated.get(pack.chapterId) ?? 0) >= pack.revision) return homeReady;
   if (pack.chapterId !== 'home' && !(await getInstalledChapter(pack.chapterId))) return homeReady;
   const { story, unit } = pack;
+  const materialRevision = chapterMaterialRevision(pack);
   const home = homeContentFromPack(pack);
   if (home && story?.runtime) {
     await applyHomeImages(pack.chapterId, pack.images).catch(() => {});
     installHomeContent(home);
     homeActivities = {
       ...story.runtime.course,
-      courseVersion: `${pack.chapterId}:${pack.revision}`,
+      courseVersion: `${pack.chapterId}:${materialRevision}`,
     };
     homeReady = true;
   }
-  if (unit) installedUnits.set(pack.chapterId, { unit, revision: pack.revision });
+  if (unit) installedUnits.set(pack.chapterId, { unit, materialRevision });
   refreshCourse();
   activated.set(pack.chapterId, pack.revision);
   return homeReady;

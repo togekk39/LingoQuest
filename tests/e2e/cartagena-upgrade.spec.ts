@@ -128,10 +128,13 @@ test('the installed Cartagena guide works offline and keeps its learning after t
   const newPackResponse = page.waitForResponse(
     (response) =>
       new URL(response.url()).pathname === `/chapter-packs/${newRevision}/colombia.json`,
+    { timeout: initialChapterTimeout },
   );
   await page.reload();
   expect((await newPackResponse).ok()).toBe(true);
-  await expect.poll(() => installedCartagenaRevision(page)).toBe(newRevision);
+  await expect
+    .poll(() => installedCartagenaRevision(page), { timeout: initialChapterTimeout })
+    .toBe(newRevision);
 
   await context.setOffline(true);
   await page.reload();

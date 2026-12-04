@@ -1,3 +1,4 @@
+import { listeningPlaybackSchema } from './listening-playback';
 import {
   answerOutcomeSchema,
   learningErrorSchema,
@@ -91,6 +92,7 @@ export const learningEvidenceSchema = z
     errors: z.array(learningErrorSchema).max(learningErrorSchema.options.length).optional(),
     remediates: z.array(learningErrorSchema).max(learningErrorSchema.options.length).optional(),
     transfer: z.boolean().optional(),
+    listening: listeningPlaybackSchema.optional(),
   })
   .strict()
   .refine((event) => event.activity !== 'answer' || event.outcome !== undefined);
@@ -160,6 +162,7 @@ export type UnifiedReviewCandidate = {
   contextId: string;
   targets: UnifiedEvidenceTarget[];
   guided?: boolean;
+  listeningText?: string;
   errors?: LearningError[];
   remediates?: LearningError[];
 };
@@ -221,6 +224,7 @@ export function recordUnifiedEvidence(state: UnifiedLearningState, input: Learni
     ...new Map(event.targets.map((target) => [unifiedMasteryKey(target), target])).values(),
   ].map(({ targetId, dimension }) => ({ targetId: canonicalLearningId(targetId), dimension }));
   const aids = new Set(event.aids);
+  if (event.listening?.mode === 'supported') aids.add('guided');
   if (event.format === 'reorder' || event.activity === 'speech_transcript') aids.add('guided');
   if (event.retry) aids.add('retry');
   if (
@@ -488,6 +492,26 @@ export function rankUnifiedReviewCandidates<T extends UnifiedReviewCandidate>(
       learningEvidenceOutcome(event) !== 'ungradable' &&
       event.targets.some((target) => unifiedMasteryKey(target) === key),
   );
+  const awaitingListeningConfirmation =
+    mastery.dimension === 'listening' && !mastery.pendingErrors.length
+      ? prior.reduce<LearningEvidence | undefined>((pending, event) => {
+          if (event.listening?.mode === 'supported' && learningEvidenceOutcome(event) === 'target')
+            return event;
+          if (
+            pending &&
+            event.listening?.mode === 'independent' &&
+            event.exerciseId !== pending.exerciseId &&
+            event.contextId !== pending.contextId &&
+            event.listening.assetId !== pending.listening?.assetId &&
+            event.listening.phrase !== pending.listening?.phrase &&
+            event.timestamp > pending.timestamp &&
+            canCountIndependently(event) &&
+            learningEvidenceOutcome(event) === 'target'
+          )
+            return undefined;
+          return pending;
+        }, undefined)
+      : undefined;
   const contexts = new Set(prior.map(({ contextId }) => contextId));
   const recentIds = new Set(
     prior.filter((event) => now - event.timestamp < dayMs).map(({ exerciseId }) => exerciseId),
@@ -509,6 +533,15 @@ export function rankUnifiedReviewCandidates<T extends UnifiedReviewCandidate>(
     );
   };
   return candidates
-    .filter(({ targets }) => targets.some((target) => unifiedMasteryKey(target) === key))
+    .filter(
+      (item) =>
+        item.targets.some((target) => unifiedMasteryKey(target) === key) &&
+        (!awaitingListeningConfirmation ||
+          (!item.guided &&
+            !!item.listeningText &&
+            item.exerciseId !== awaitingListeningConfirmation.exerciseId &&
+            item.contextId !== awaitingListeningConfirmation.contextId &&
+            item.listeningText !== awaitingListeningConfirmation.listening?.phrase)),
+    )
     .sort((a, b) => score(a) - score(b));
 }

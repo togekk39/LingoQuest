@@ -1,0 +1,161 @@
+{
+  "format": "lingoquest-voice-pack",
+  "schemaVersion": 1,
+  "id": "tokyo",
+  "revision": 2,
+  "profileVersion": "kokoro-production-v1",
+  "compatibleChapters": {
+    "tokyo": [
+      6
+    ]
+  },
+  "assets": {
+    "voice.tokyo.eva.us.v1.lesson-dialogue.8207f62e695bd47bbc7310d4637e3d23": {
+      "text": "May I take a photo of the origami display for my travel journal?",
+      "profileId": "tokyo.eva.us.v1",
+      "characterId": "tokyo.eva",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "c34421cd25041f9043d2e1b11703503981a4de31012cc96f63de5e2577418bf5",
+      "sizeBytes": 23184
+    },
+    "voice.tokyo.haru.us.v1.lesson-dialogue.49ead0902b34eebe0524edf3f29de6d2": {
+      "text": "Yes, but please turn off the flash and make sure no other visitors are in the picture.",
+      "profileId": "tokyo.haru.us.v1",
+      "characterId": "tokyo.haru",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "71bf6880b811bb37d95f00fbcc35eabba65b7b7a3e3fe92fd9fc3142a2d3244d",
+      "sizeBytes": 26640
+    },
+    "voice.tokyo.eva.us.v1.lesson-dialogue.412f3fc4c6c29d440ca7e29050131a2d": {
+      "text": "I’d rather wait until the room is empty. Could I come back after the workshop?",
+      "profileId": "tokyo.eva.us.v1",
+      "characterId": "tokyo.eva",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "8a07872616a1a11d87d33ce3a32ac26569ab26805f5d92966f7828a783ea276d",
+      "sizeBytes": 27072
+    },
+    "voice.tokyo.haru.us.v1.lesson-dialogue.0d3ecc90e220f1307dba8825bb3f85d6": {
+      "text": "Of course. The exhibit will still be open, and there are usually fewer people then.",
+      "profileId": "tokyo.haru.us.v1",
+      "characterId": "tokyo.haru",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "db092edaa2d0571b2f1ea4cc3e537d6689cb51396d723e757ea89dd1a0982892",
+      "sizeBytes": 27504
+    },
+    "voice.narrator.us.v1.travel-vocabulary.aa599ed400e7fa98ab1e755f03073f5e": {
+      "text": "display",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "1d6f9d9ae9d298c41689422131d6f0dd76899a61e61bf058a1bd003398bd4fe1",
+      "sizeBytes": 5040
+    },
+    "voice.narrator.us.v1.travel-vocabulary.bef4d3e64c7aeea6b138306a4517f23f": {
+      "text": "turn off the flash",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "76200113a2520632b2285ddaa764b12e76ec49d0e4afcce0067aa2fc777efda6",
+      "sizeBytes": 6624
+    },
+    "voice.narrator.us.v1.travel-vocabulary.48f71c0eee4c2322da4726245e54fa4c": {
+      "text": "workshop",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "b7fcf27d7ff5429ada59476f35bd53d08e690c992fedaf749f6217f0fe2bac64",
+      "sizeBytes": 5184
+    },
+    "voice.narrator.us.v1.travel-vocabulary.87fd7c214a28df340920cab40e1b384f": {
+      "text": "I’d rather wait",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "cd73f06068c2b45d1f4f7cb9b2af4de97c811635319504c214fd35482876b889",
+      "sizeBytes": 6336
+    },
+    "voice.narrator.us.v1.pronunciation.a84f830532ab8f5704bc72e4fed916fd": {
+      "text": "Could I record your instructions? I’d rather wait until after the workshop so I don’t record anyone else. Would that be okay?",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "pronunciation",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "2fe0bab6a52751e3eb10451796efc7df96a53397c59c530ce6722048cc7731d1",
+      "sizeBytes": 44064
+    }
+  },
+  "aliases": {
+    "tokyo": {
+      "May I take a photo of the origami display for my travel journal?": "voice.tokyo.eva.us.v1.lesson-dialogue.8207f62e695bd47bbc7310d4637e3d23",
+      "Yes, but please turn off the flash and make sure no other visitors are in the picture.": "voice.tokyo.haru.us.v1.lesson-dialogue.49ead0902b34eebe0524edf3f29de6d2",
+      "I’d rather wait until the room is empty. Could I come back after the workshop?": "voice.tokyo.eva.us.v1.lesson-dialogue.412f3fc4c6c29d440ca7e29050131a2d",
+      "Of course. The exhibit will still be open, and there are usually fewer people then.": "voice.tokyo.haru.us.v1.lesson-dialogue.0d3ecc90e220f1307dba8825bb3f85d6",
+      "display": "voice.narrator.us.v1.travel-vocabulary.aa599ed400e7fa98ab1e755f03073f5e",
+      "turn off the flash": "voice.narrator.us.v1.travel-vocabulary.bef4d3e64c7aeea6b138306a4517f23f",
+      "workshop": "voice.narrator.us.v1.travel-vocabulary.48f71c0eee4c2322da4726245e54fa4c",
+      "I’d rather wait": "voice.narrator.us.v1.travel-vocabulary.87fd7c214a28df340920cab40e1b384f",
+      "Could I record your instructions? I’d rather wait until after the workshop so I don’t record anyone else. Would that be okay?": "voice.narrator.us.v1.pronunciation.a84f830532ab8f5704bc72e4fed916fd"
+    }
+  },
+  "chunks": [
+    {
+      "assets": [
+        "1d6f9d9ae9d298c41689422131d6f0dd76899a61e61bf058a1bd003398bd4fe1",
+        "2fe0bab6a52751e3eb10451796efc7df96a53397c59c530ce6722048cc7731d1",
+        "71bf6880b811bb37d95f00fbcc35eabba65b7b7a3e3fe92fd9fc3142a2d3244d",
+        "76200113a2520632b2285ddaa764b12e76ec49d0e4afcce0067aa2fc777efda6",
+        "8a07872616a1a11d87d33ce3a32ac26569ab26805f5d92966f7828a783ea276d",
+        "b7fcf27d7ff5429ada59476f35bd53d08e690c992fedaf749f6217f0fe2bac64",
+        "c34421cd25041f9043d2e1b11703503981a4de31012cc96f63de5e2577418bf5",
+        "cd73f06068c2b45d1f4f7cb9b2af4de97c811635319504c214fd35482876b889",
+        "db092edaa2d0571b2f1ea4cc3e537d6689cb51396d723e757ea89dd1a0982892"
+      ],
+      "sha256": "f8dba19089eeefae45fd245e347f4d37b70b8e327c4e2c082dcb8ebfcfcafc8c",
+      "sizeBytes": 171648
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import test from 'node:test';
 import {
   CHAPTER_CATALOG_FILE,
   chapterCatalogSchema,
+  chapterMaterialRevision,
   parseChapterPack,
 } from '@lingoquest/course-pack';
 import {
@@ -46,7 +47,7 @@ test('Cartagena normal Study activities qualify the corresponding chapter challe
             {
               lessonId: step.lessonId,
               exercise: step.exercise,
-              version: `colombia:${revision}`,
+              version: `colombia:${chapterMaterialRevision(pack)}`,
               requires: step.requires,
               targets: step.targets,
             },

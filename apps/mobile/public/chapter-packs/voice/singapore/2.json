@@ -1,0 +1,161 @@
+{
+  "format": "lingoquest-voice-pack",
+  "schemaVersion": 1,
+  "id": "singapore",
+  "revision": 2,
+  "profileVersion": "kokoro-production-v1",
+  "compatibleChapters": {
+    "singapore": [
+      6
+    ]
+  },
+  "assets": {
+    "voice.singapore.noah.us.v1.lesson-dialogue.322c8f630f1f22d6836da27171ab3396": {
+      "text": "I’ve had a sore throat since Tuesday, and I’ve been coughing at night for two days.",
+      "profileId": "singapore.noah.us.v1",
+      "characterId": "singapore.noah",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "2773f9f944e42bd8e393df1bfa4baee8eb92c8932a24adcbab37baf9ffe0b232",
+      "sizeBytes": 25632
+    },
+    "voice.singapore.aisha.us.v1.lesson-dialogue.0bb37a8bb1057804ed10b40e324be718": {
+      "text": "Let’s book a follow-up for Friday morning. Bring your symptom notes to the front desk.",
+      "profileId": "singapore.aisha.us.v1",
+      "characterId": "singapore.aisha",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "a1528ba7b6b057f8f7ae99aefc7b41a176e6612349134e792d1188ecd8791836",
+      "sizeBytes": 27216
+    },
+    "voice.singapore.noah.us.v1.lesson-dialogue.4be3d31740feb3a826d3d1f25babd5b3": {
+      "text": "Just to make sure I understood, should I check in at the front desk with my notes on Friday morning?",
+      "profileId": "singapore.noah.us.v1",
+      "characterId": "singapore.noah",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "aa9925cc627d794af345277ec84cd057347f6407d3d3a8b13309493d3560114a",
+      "sizeBytes": 31248
+    },
+    "voice.singapore.aisha.us.v1.lesson-dialogue.e2ce4f9b467a31e343576893d8202e1a": {
+      "text": "That’s right. Ask for me when you arrive.",
+      "profileId": "singapore.aisha.us.v1",
+      "characterId": "singapore.aisha",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "cca4cc77be12954e595682527b87800f68149388fc035cb00afbd74c40b37ecf",
+      "sizeBytes": 13104
+    },
+    "voice.narrator.us.v1.travel-vocabulary.2461fa906dd601d22781309e96621ab4": {
+      "text": "sore throat",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "95f746cfb9b740e6838631df1537d08937d9b4fdda227644cd00531770c81ec6",
+      "sizeBytes": 5472
+    },
+    "voice.narrator.us.v1.travel-vocabulary.f8cde51708a126660a843a9979316417": {
+      "text": "cough",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "93ccf511736863615ca651741d76ab73c2b62903dec992307fd8513e9e7ce99c",
+      "sizeBytes": 6192
+    },
+    "voice.narrator.us.v1.travel-vocabulary.a2625ec52ee7375222e711f0fa38ffdf": {
+      "text": "follow-up",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "ce89c043f9f06ef0ee3d28c448a04667fee7b7d29f1164d53e10be758bcc6cff",
+      "sizeBytes": 4608
+    },
+    "voice.narrator.us.v1.travel-vocabulary.1b41aa17f9c96093cf7196b7e8b3ace4": {
+      "text": "check in",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "53b0b6b6ed7dc2b970cda530d44d37cd295ea76625c68780b0296833acc7399c",
+      "sizeBytes": 4464
+    },
+    "voice.narrator.us.v1.pronunciation.afe0f5457c04f9a9e68cb295f56ef0ac": {
+      "text": "I’ve had a headache since Monday, and I’ve been sleeping poorly for two nights. Just to make sure, should I bring my notes on Thursday afternoon?",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "pronunciation",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "12b5f2c19d40469488d3cc726de441a93fbd677f6a39c8a862a6054c16f996ed",
+      "sizeBytes": 49824
+    }
+  },
+  "aliases": {
+    "singapore": {
+      "I’ve had a sore throat since Tuesday, and I’ve been coughing at night for two days.": "voice.singapore.noah.us.v1.lesson-dialogue.322c8f630f1f22d6836da27171ab3396",
+      "Let’s book a follow-up for Friday morning. Bring your symptom notes to the front desk.": "voice.singapore.aisha.us.v1.lesson-dialogue.0bb37a8bb1057804ed10b40e324be718",
+      "Just to make sure I understood, should I check in at the front desk with my notes on Friday morning?": "voice.singapore.noah.us.v1.lesson-dialogue.4be3d31740feb3a826d3d1f25babd5b3",
+      "That’s right. Ask for me when you arrive.": "voice.singapore.aisha.us.v1.lesson-dialogue.e2ce4f9b467a31e343576893d8202e1a",
+      "sore throat": "voice.narrator.us.v1.travel-vocabulary.2461fa906dd601d22781309e96621ab4",
+      "cough": "voice.narrator.us.v1.travel-vocabulary.f8cde51708a126660a843a9979316417",
+      "follow-up": "voice.narrator.us.v1.travel-vocabulary.a2625ec52ee7375222e711f0fa38ffdf",
+      "check in": "voice.narrator.us.v1.travel-vocabulary.1b41aa17f9c96093cf7196b7e8b3ace4",
+      "I’ve had a headache since Monday, and I’ve been sleeping poorly for two nights. Just to make sure, should I bring my notes on Thursday afternoon?": "voice.narrator.us.v1.pronunciation.afe0f5457c04f9a9e68cb295f56ef0ac"
+    }
+  },
+  "chunks": [
+    {
+      "assets": [
+        "12b5f2c19d40469488d3cc726de441a93fbd677f6a39c8a862a6054c16f996ed",
+        "2773f9f944e42bd8e393df1bfa4baee8eb92c8932a24adcbab37baf9ffe0b232",
+        "53b0b6b6ed7dc2b970cda530d44d37cd295ea76625c68780b0296833acc7399c",
+        "93ccf511736863615ca651741d76ab73c2b62903dec992307fd8513e9e7ce99c",
+        "95f746cfb9b740e6838631df1537d08937d9b4fdda227644cd00531770c81ec6",
+        "a1528ba7b6b057f8f7ae99aefc7b41a176e6612349134e792d1188ecd8791836",
+        "aa9925cc627d794af345277ec84cd057347f6407d3d3a8b13309493d3560114a",
+        "cca4cc77be12954e595682527b87800f68149388fc035cb00afbd74c40b37ecf",
+        "ce89c043f9f06ef0ee3d28c448a04667fee7b7d29f1164d53e10be758bcc6cff"
+      ],
+      "sha256": "d05108f3641ce0e2f3177d8d2f4c09ad2491a5b8c49e6a7b297f07edf6c4ea43",
+      "sizeBytes": 167760
+    }
+  ]
+}

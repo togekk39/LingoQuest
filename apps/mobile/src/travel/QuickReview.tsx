@@ -1,12 +1,14 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Keyboard, Text, View } from 'react-native';
-import type { QuickReviewState } from '@lingoquest/offline-engine';
+import type { ListeningPlayback, QuickReviewState } from '@lingoquest/offline-engine';
+import { travelListeningVoice } from '../../../../content/voice/travel-voice';
 import { api } from '../lib/api';
 import { useTheme } from '../theme';
 import { Action, ErrorCard, FlowFrame, useFeatureStyles } from '../features/FeatureUI';
 import { ExerciseInput, hasAnswer, type ExerciseAnswer } from '../features/ExerciseInput';
 import { JournalArt, Notebook } from '../Journal';
-import { Volume2 } from 'lucide-react-native';
+import { listeningProof } from '../features/voicePlayback';
+import { ListeningPlaybackControls } from '../features/ListeningPlaybackControls';
 import { Button } from '../ui';
 import { illustrations } from './illustrations';
 import { AnswerFeedback } from '../features/LessonStages';
@@ -35,9 +37,10 @@ export function QuickReview({
   const { colors } = useTheme();
   const f = useFeatureStyles();
   const [review, setReview] = useState<QuickReviewState | null>(null);
-  const { play, stop, speechMessage } = useChapterAudio(
-    review?.chapterId ?? chapterId,
-    review?.authoredAudio,
+  const voiceChapterId = review?.chapterId ?? chapterId ?? 'home';
+  const { playAssessment, stop, speechMessage, speed } = useChapterAudio(
+    voiceChapterId,
+    review?.token,
   );
   const [answer, setAnswer] = useState<ExerciseAnswer>({});
   const [busy, setBusy] = useState(false);
@@ -58,6 +61,7 @@ export function QuickReview({
     void load();
   }, [load]);
   function draft(next: ExerciseAnswer) {
+    if (next.text !== answer.text) stop();
     setAnswer(next);
     if (!review) return;
     const token = review.token;
@@ -68,9 +72,19 @@ export function QuickReview({
   }
   async function act(
     action:
-      'answer' | 'hint' | 'transcript' | 'listened' | 'prepare' | 'continue' | 'retry' | 'close',
+      | 'answer'
+      | 'hint'
+      | 'transcript'
+      | 'listenWithHelp'
+      | 'listened'
+      | 'prepare'
+      | 'continue'
+      | 'retry'
+      | 'close',
+    playback?: ListeningPlayback,
   ) {
     if (pending.current) return;
+    if (action !== 'listened' && action !== 'listenWithHelp') stop();
     pending.current = true;
     setBusy(true);
     setError('');
@@ -94,6 +108,7 @@ export function QuickReview({
         action,
         token: review.token,
         ...(action === 'answer' ? { answer } : {}),
+        ...(playback && { playback }),
       });
       if (
         !next ||
@@ -105,6 +120,7 @@ export function QuickReview({
       }
       setReview(next);
       setAnswer(next.answer);
+      return true;
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -211,13 +227,26 @@ export function QuickReview({
                 <Text style={f.body}>{starterGreetingInstruction}</Text>
               ) : null}
               {audio && (
-                <Button
-                  variant="secondary"
-                  icon={Volume2}
-                  onPress={() => void play(audio, true, () => void act('listened'))}
-                >
-                  Escuchar el mensaje
-                </Button>
+                <ListeningPlaybackControls
+                  key={review.token}
+                  label="Escuchar el mensaje"
+                  speed={speed}
+                  stop={stop}
+                  listen={(rate) => {
+                    const recording = travelListeningVoice(voiceChapterId, exercise.id);
+                    return playAssessment(audio, recording?.context ?? exercise.id, rate);
+                  }}
+                  onStartSupport={async () => !!review.result || !!(await act('listenWithHelp'))}
+                  onComplete={(assessment) =>
+                    void act('listened', listeningProof(assessment, exercise.id, audio))
+                  }
+                  suggested={guided || !!review.retry}
+                  suggestNormal={review.normalListeningSuggested}
+                  alreadySupported={
+                    review.guidedListening || review.listening?.mode === 'supported'
+                  }
+                  disabled={busy}
+                />
               )}
               {review.transcriptText &&
                 (review.transcript || review.result ? (
@@ -229,11 +258,6 @@ export function QuickReview({
                     Leer la transcripción
                   </Button>
                 ))}
-              {!!speechMessage && (
-                <Text accessibilityRole="alert" style={f.quiet}>
-                  {speechMessage}
-                </Text>
-              )}
               <ExerciseInput
                 journal
                 exercise={exercise}
@@ -254,6 +278,11 @@ export function QuickReview({
                     Pedir una pista
                   </Button>
                 ))}
+              {!!speechMessage && (
+                <Text accessibilityRole="alert" style={f.quiet}>
+                  {speechMessage}
+                </Text>
+              )}
             </Notebook>
           )}
         </View>

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Image, Pressable, Text, View } from 'react-native';
 import { BookOpen, Compass, Square, Volume2 } from 'lucide-react-native';
-import type { ChapterPack } from '@lingoquest/course-pack';
+import { chapterMaterialRevision, type ChapterPack } from '@lingoquest/course-pack';
 import {
   canStartTravelMission,
   route,
@@ -10,14 +10,24 @@ import {
   type TravelState,
 } from '@lingoquest/offline-engine';
 import { ErrorCard, FlowFrame, useFeatureStyles } from '../features/FeatureUI';
-import { getSpeechPreferences } from '../features/offlineSpeech';
+import {
+  listeningProof,
+  type AssessmentPlayback,
+  type PlaybackSpeed,
+  type VoiceCue,
+} from '../features/voicePlayback';
+import { PlaybackSpeedControl } from '../features/PlaybackSpeedControl';
+import { ListeningPlaybackControls } from '../features/ListeningPlaybackControls';
+import type { SupportedListeningRate } from '../features/tts/playbackRates';
+import type { ListeningPlayback } from '@lingoquest/offline-engine';
+import { getVoiceCharacterId } from '../../../../content/voice/registry';
 import { JournalLeaf, JournalPostcardFrame } from '../Journal';
 import { api, newId } from '../lib/api';
 import { downloadChapter, getInstalledChapter } from '../lib/chapterPacks';
 import { chapterMediaUri } from '../lib/chapterStorage';
 import { useTheme } from '../theme';
 import { Button, Heading, Label } from '../ui';
-import { useClipPlayer } from './useClipPlayer';
+import { useChapterAudio } from './useChapterAudio';
 import { chapterReaderSections } from './chapterReaderSections';
 
 type SpokenPhrase = { en: string; es: string; speaker?: string };
@@ -25,7 +35,14 @@ type PlayPhrase = (phrase: string) => void;
 type CardActivity =
   | { stage: 'grammar' | 'practice' }
   | { stage: 'vocabulary'; word: string }
-  | { stage: 'question'; selected: number; transcript: boolean; heard: boolean; retry: boolean };
+  | {
+      stage: 'question';
+      selected: number;
+      transcript: boolean;
+      heard: boolean;
+      retry: boolean;
+      listening?: ListeningPlayback;
+    };
 const sectionLayout = { gap: 14 };
 
 export function ChapterPackView({
@@ -50,14 +67,16 @@ export function ChapterPackView({
   onUpdate: (pack: ChapterPack) => Promise<void>;
 }) {
   const { colors } = useTheme();
-  const player = useClipPlayer();
-  const playback = useRef<AbortController | null>(null);
+  const request = useRef(0);
   const [content, setContent] = useState<{ pack: ChapterPack; cover?: string }>();
   const [failure, setFailure] = useState('');
-  const [audioError, setAudioError] = useState('');
   const [playing, setPlaying] = useState<string>();
   const [reload, setReload] = useState(0);
   const [lessonIndex, setLessonIndex] = useState(0);
+  const { playCues, playAssessment, speechMessage, stop, speed } = useChapterAudio(
+    chapterId,
+    lessonIndex,
+  );
   const [study, setStudy] = useState<TravelState>();
   const [studyBusy, setStudyBusy] = useState(false);
   const [studyError, setStudyError] = useState('');
@@ -71,7 +90,6 @@ export function ChapterPackView({
     let current = true;
     setFailure('');
     setContent(undefined);
-    setAudioError('');
     setPlaying(undefined);
     setLessonIndex(0);
     void (async () => {
@@ -93,42 +111,24 @@ export function ChapterPackView({
     })();
     return () => {
       current = false;
-      playback.current?.abort();
+      request.current++;
+      stop();
     };
-  }, [chapterId, reload]);
+  }, [chapterId, reload, stop]);
 
-  async function play(phrase: string) {
-    playback.current?.abort();
-    player.stop();
-    setAudioError('');
+  async function play(phrase: string, cue: Omit<VoiceCue, 'phrase'>) {
+    const ticket = ++request.current;
     if (playing === phrase) {
+      stop();
       setPlaying(undefined);
       return false;
     }
-    const clip = content?.pack.audio[phrase];
-    if (!clip) {
-      setPlaying(undefined);
-      setAudioError('No encontramos el audio de esta frase en el capítulo.');
-      return false;
-    }
-    const controller = new AbortController();
-    const { signal } = controller;
-    playback.current = controller;
     setPlaying(phrase);
     try {
-      const [uri, preferences] = await Promise.all([
-        chapterMediaUri(chapterId, clip.mimeType, clip.dataBase64),
-        getSpeechPreferences(),
-      ]);
-      return !signal.aborted && (await player.play(uri, preferences.rate ?? 1, signal));
-    } catch {
-      if (!signal.aborted) setAudioError('No pudimos reproducir la frase. Inténtalo de nuevo.');
-      return false;
+      const result = await playCues([{ phrase, ...cue }]);
+      return result?.status === 'completed';
     } finally {
-      if (playback.current === controller) {
-        playback.current = null;
-        setPlaying(undefined);
-      }
+      if (request.current === ticket) setPlaying(undefined);
     }
   }
 
@@ -142,7 +142,7 @@ export function ChapterPackView({
   useEffect(() => {
     if (!pack) return;
     void api('/v1/learning/chapter-card', {
-      id: `${chapterId}-${pack.revision}-card-${lessonIndex + 1}-grammar`,
+      id: `${chapterId}-${chapterMaterialRevision(pack)}-card-${lessonIndex + 1}-grammar`,
       chapterId,
       revision: pack.revision,
       cardNumber: lessonIndex + 1,
@@ -173,19 +173,24 @@ export function ChapterPackView({
     }
   }
 
-  const renderLine = (line: SpokenPhrase, index: number) => (
+  const renderLine = (line: SpokenPhrase, purpose: VoiceCue['purpose'], context: string) => (
     <ChapterPhrase
-      key={`${index}-${line.en}`}
+      key={`${context}-${line.en}`}
       phrase={line}
       playing={playing === line.en}
-      onPlay={(phrase) => void play(phrase)}
+      onPlay={(phrase) =>
+        void play(phrase, {
+          purpose,
+          characterId: line.speaker ? getVoiceCharacterId(chapterId, line.speaker) : undefined,
+          context,
+        })
+      }
     />
   );
   function switchLesson(index: number) {
-    playback.current?.abort();
-    player.stop();
+    request.current++;
+    stop();
     setPlaying(undefined);
-    setAudioError('');
     setLessonIndex(index);
   }
 
@@ -208,14 +213,19 @@ export function ChapterPackView({
 
   function renderSections(card: ChapterPack['lesson']) {
     const sections = {
-      dialogue: card.dialogue.map(renderLine),
-      vocabulary: card.vocabulary.map((line) => (
+      dialogue: card.dialogue.map((line, index) =>
+        renderLine(line, 'lesson-dialogue', `card-${lessonIndex + 1}:dialogue:${index + 1}`),
+      ),
+      vocabulary: card.vocabulary.map((line, index) => (
         <ChapterPhrase
           key={line.en}
           phrase={line}
           playing={playing === line.en}
           onPlay={(word) => {
-            void play(word);
+            void play(word, {
+              purpose: 'travel-vocabulary',
+              context: `card-${lessonIndex + 1}:vocabulary:${index + 1}`,
+            });
             void recordActivity({ stage: 'vocabulary', word }).catch(() => {});
           }}
         />
@@ -224,8 +234,12 @@ export function ChapterPackView({
       question: (
         <ChapterQuestion
           question={card.question}
-          listeningPlaying={playing === card.question.listening?.en}
-          onPlay={play}
+          activityId={`published.${chapterId}.card-${lessonIndex + 1}.question`}
+          speed={speed}
+          onPlay={(phrase, rate) =>
+            playAssessment(phrase, `card-${lessonIndex + 1}:question`, rate)
+          }
+          onStop={stop}
           onSubmit={(answer, id) => recordActivity({ stage: 'question', ...answer }, id)}
         />
       ),
@@ -233,7 +247,7 @@ export function ChapterPackView({
         <>
           <Label>{card.practiceEs}</Label>
           <ChapterPracticeModel
-            model={renderLine(card.model, 0)}
+            model={renderLine(card.model, 'pronunciation', `card-${lessonIndex + 1}:model:1`)}
             onReveal={() => void recordActivity({ stage: 'practice' }).catch(() => {})}
           />
         </>
@@ -261,9 +275,9 @@ export function ChapterPackView({
       stepKey={String(lessonIndex)}
       journal={{}}
       footer={
-        audioError ? (
+        speechMessage ? (
           <Text accessibilityRole="alert" style={{ color: colors.red }}>
-            {audioError}
+            {speechMessage}
           </Text>
         ) : undefined
       }
@@ -274,6 +288,7 @@ export function ChapterPackView({
         <ActivityIndicator color={colors.teal} accessibilityLabel="Abriendo capítulo" />
       ) : (
         <View testID={`chapter-lesson-${chapterId}`} style={sectionLayout}>
+          <PlaybackSpeedControl key={lessonIndex} speed={speed} />
           {archived && destination && (
             <JournalLeaf style={sectionLayout}>
               <Label>
@@ -466,15 +481,28 @@ function ChapterPracticeModel({
 
 function ChapterQuestion({
   question,
-  listeningPlaying,
+  activityId,
+  speed,
   onPlay,
+  onStop,
   onSubmit,
 }: {
   question: ChapterPack['lesson']['question'];
-  listeningPlaying: boolean;
-  onPlay: (phrase: string) => Promise<boolean>;
+  activityId: string;
+  speed: PlaybackSpeed;
+  onPlay: (
+    phrase: string,
+    rate?: SupportedListeningRate,
+  ) => Promise<AssessmentPlayback | undefined>;
+  onStop: () => void;
   onSubmit: (
-    answer: { selected: number; transcript: boolean; heard: boolean; retry: boolean },
+    answer: {
+      selected: number;
+      transcript: boolean;
+      heard: boolean;
+      retry: boolean;
+      listening?: ListeningPlayback;
+    },
     id: string,
   ) => Promise<void>;
 }) {
@@ -487,19 +515,22 @@ function ChapterQuestion({
   const [saveError, setSaveError] = useState('');
   const attempt = useRef(newId());
   const pending = useRef(false);
-  const transcript = useRef(false);
-  const heard = useRef(false);
+  const [transcript, setTranscript] = useState(false);
+  const [playback, setPlayback] = useState<ListeningPlayback>();
+  const [guidedListening, setGuidedListening] = useState<true>();
   const tried = useRef(false);
   const correct = selected === question.answerIndex;
   const listening = question.listening;
+  const canSubmit = selected !== undefined && (!listening || playback || transcript);
   async function submit() {
-    if (selected === undefined || pending.current || submitted) return;
+    if (!canSubmit || pending.current || submitted) return;
+    onStop();
     pending.current = true;
     setSaving(true);
     setSaveError('');
     try {
       await onSubmit(
-        { selected, transcript: transcript.current, heard: heard.current, retry: tried.current },
+        { selected, transcript, heard: !!playback, retry: tried.current, listening: playback },
         attempt.current,
       );
       tried.current = true;
@@ -516,21 +547,31 @@ function ChapterQuestion({
       <Label>{question.promptEs}</Label>
       {listening && (
         <>
-          <Button
-            icon={listeningPlaying ? Square : Volume2}
-            variant="secondary"
-            onPress={() =>
-              void onPlay(listening.en).then((played) => {
-                if (played) heard.current = true;
-              })
+          <ListeningPlaybackControls
+            label="Escuchar el mensaje"
+            speed={speed}
+            stop={onStop}
+            listen={(rate) => onPlay(listening.en, rate)}
+            onStartSupport={() => {
+              setGuidedListening(true);
+              return true;
+            }}
+            onComplete={(result) =>
+              setPlayback((previous) =>
+                previous?.mode === 'supported'
+                  ? previous
+                  : listeningProof(result, activityId, listening.en),
+              )
             }
-          >
-            {listeningPlaying ? 'Detener el mensaje' : 'Escuchar el mensaje'}
-          </Button>
+            alreadySupported={guidedListening || playback?.mode === 'supported'}
+          />
           <Button
             variant="ghost"
             onPress={() => {
-              if (!showTranscript) transcript.current = true;
+              if (!showTranscript) {
+                onStop();
+                setTranscript(true);
+              }
               setShowTranscript(!showTranscript);
             }}
           >
@@ -575,7 +616,7 @@ function ChapterQuestion({
       </View>
       <Button
         variant="secondary"
-        disabled={selected === undefined || saving || submitted}
+        disabled={!canSubmit || saving || submitted}
         onPress={() => void submit()}
       >
         Comprobar respuesta
@@ -603,7 +644,11 @@ function ChapterUnit({
   onOpen,
 }: {
   unit: NonNullable<ChapterPack['unit']>;
-  renderLine: (line: SpokenPhrase, index: number) => React.ReactNode;
+  renderLine: (
+    line: SpokenPhrase,
+    purpose: VoiceCue['purpose'],
+    context: string,
+  ) => React.ReactNode;
   onOpen?: (unitId: string) => void;
 }) {
   const [expanded, setExpanded] = useState<string>();
@@ -622,21 +667,31 @@ function ChapterUnit({
           {expanded === lesson.id && (
             <View style={sectionLayout}>
               <Label>{lesson.objectiveEs}</Label>
-              {lesson.examples.map(renderLine)}
+              {lesson.examples.map((example, index) =>
+                renderLine(example, 'reference', `${lesson.id}:example:${index + 1}`),
+              )}
               <Heading style={{ fontSize: 19 }}>Vocabulario</Heading>
-              {lesson.vocabulary.map((word, index) => (
+              {lesson.vocabulary.map((word) => (
                 <View key={word.id} style={sectionLayout}>
-                  {renderLine(word, index)}
-                  {renderLine(word.example, index)}
+                  {renderLine(word, 'vocabulary', word.id)}
+                  {renderLine(word.example, 'vocabulary-example', word.id)}
                 </View>
               ))}
               <Heading style={{ fontSize: 19 }}>Gramática</Heading>
               <Label>{lesson.grammar.explanationEs}</Label>
-              {lesson.grammar.examples.map(renderLine)}
+              {lesson.grammar.examples.map((example, index) =>
+                renderLine(example, 'grammar-example', `${lesson.id}:grammar:${index + 1}`),
+              )}
               <Heading style={{ fontSize: 19 }}>Conversación</Heading>
-              {lesson.dialogue.map(renderLine)}
+              {lesson.dialogue.map((turn, index) =>
+                renderLine(turn, 'lesson-dialogue', `${lesson.id}:dialogue:${index + 1}`),
+              )}
               <Heading style={{ fontSize: 19 }}>Modelo para hablar</Heading>
-              {renderLine({ en: lesson.speakingText, es: '' }, 0)}
+              {renderLine(
+                { en: lesson.speakingText, es: '' },
+                'pronunciation',
+                `${lesson.id}:speaking`,
+              )}
             </View>
           )}
         </View>

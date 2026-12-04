@@ -75,9 +75,7 @@ async function reachTextbookWriting(page: Page, storyWritingVerified = false) {
     await expect(status.getByTestId('study-status-writing')).toHaveText(
       'Escritura · 1 objetivo demostrado',
     );
-    await expect(status.getByTestId('study-status-listening')).toHaveText(
-      'Escucha · Por comprobar',
-    );
+    await expect(status.getByTestId('study-status-listening')).toHaveText('Escucha · En práctica');
     await expect(status.getByTestId('study-status-speaking')).toHaveText('Habla · Por comprobar');
   }
   await click(page, 'Conocer las palabras');

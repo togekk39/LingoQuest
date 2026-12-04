@@ -1,5 +1,13 @@
 import type { APIRequestContext, Page } from '@playwright/test';
 import {
+  CHAPTER_CATALOG_FILE,
+  assessmentVoiceKey,
+  findVoiceAsset,
+  voiceManifestPath,
+  type ChapterCatalog,
+  type VoicePackManifest,
+} from '@lingoquest/course-pack';
+import {
   answerTravelChoice,
   click,
   enterApp,
@@ -13,6 +21,8 @@ import {
   readyOfflineShell,
   state,
   test,
+  traceUnexpectedSystemVoice,
+  traceVoiceMedia,
 } from './helpers';
 
 const studyOrStoryAnswer = (page: Page, exerciseId: string) =>
@@ -424,7 +434,23 @@ test('a missed bus number offers specific listening reinforcement offline', asyn
   context,
   request,
 }) => {
-  await observeAudio(page, request, { busEight: 'Eight' });
+  const played = await traceVoiceMedia(page);
+  const systemCalls = await traceUnexpectedSystemVoice(page);
+  const catalog: ChapterCatalog = await (
+    await request.get(`/chapter-packs/${CHAPTER_CATALOG_FILE}`)
+  ).json();
+  const voice: VoicePackManifest = await (
+    await request.get(`/chapter-packs/${voiceManifestPath(catalog.chapters.home.voicePack!)}`)
+  ).json();
+  const busNumber = findVoiceAsset(voice, 'home', {
+    phrase: 'Eight',
+    context: 'home/foundation-digits-listen@voice-1',
+    purpose: 'assessment',
+  })?.asset;
+  expect(busNumber).toMatchObject({ engine: 'kokoro-onnx', profileId: 'sam.us.v1' });
+  expect(busNumber!.sha256).not.toBe(
+    voice.assets[voice.aliases.home[assessmentVoiceKey('Eight')]].sha256,
+  );
   await enterApp(page);
   await readyOfflineShell(page, context);
   const id = 'foundation-digits';
@@ -435,7 +461,7 @@ test('a missed bus number offers specific listening reinforcement offline', asyn
   await answerTravelChoice(page, 'foundation-digits-quantity', '2');
   await readTravelInstruction(page, mission, 2);
   await listen(page);
-  await expect(page.locator('body')).toHaveAttribute('data-completed-audio', 'busEight');
+  await expect.poll(played).toContain(busNumber!.sha256);
   const quizId = 'foundation-digits-listen';
   await studyOrStoryAnswer(page, quizId).getByRole('radio', exact('9')).click();
   await click(page, 'Comprobar respuesta');
@@ -451,6 +477,7 @@ test('a missed bus number offers specific listening reinforcement offline', asyn
   await expect(submit).toBeEnabled();
   await submit.click();
   await expect(page.getByTestId('answer-feedback')).toContainText('¡Muy bien!');
+  expect(await systemCalls()).toBe(0);
   expect((await state(page)).unifiedLearning.evidence).toEqual(
     expect.arrayContaining([
       expect.objectContaining({
@@ -499,7 +526,9 @@ test('Home repair stays reviewable offline from Mexico after removing the Home m
   await page.getByRole('tab', exact('Mapa')).click();
   await click(page, '2. Ciudad de México');
   await click(page, 'Abrir capítulo');
-  await expect(page.getByTestId('chapter-lesson-mexico')).toBeVisible();
+  await expect(page.getByTestId('chapter-lesson-mexico')).toBeVisible({
+    timeout: initialChapterTimeout,
+  });
   await readyOfflineShell(page, context);
   await removeHomePack(page);
   const requestsBefore = networkGuard.attempted.filter((url) =>

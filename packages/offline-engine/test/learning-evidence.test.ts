@@ -382,3 +382,62 @@ test('a first assisted result is scheduled for the next day and wins a due-date 
   assert.equal(mastery(state).nextReviewAt, new Date(start + day).toISOString());
   assert.equal(unifiedReviewQueue(state, start + day)[0].dimension, writing.dimension);
 });
+
+test('supported listening schedules a distinct recording without claiming independent transfer', () => {
+  const state = emptyUnifiedLearning();
+  const target = { targetId: 'home.greeting-word', dimension: 'listening' } as const;
+  const assisted = answer('welcome-message', {
+    contextId: 'plaza',
+    targets: [target],
+    transfer: true,
+    listening: {
+      activityId: 'welcome-message',
+      assetId: 'home.sam.asset',
+      revision: 4,
+      runId: 'complete-run',
+      phrase: 'Hello! My name is Sam.',
+      mode: 'supported',
+      rate: 0.6,
+    },
+  });
+  assert.equal(recordUnifiedEvidence(state, assisted), true);
+  assert.equal(state.evidence[0].independent, false);
+  assert.deepEqual(state.evidence[0].aids, ['guided']);
+  const listening = getUnifiedMastery(state, target.targetId, target.dimension);
+  assert.equal(listening.independentSuccesses, 0);
+  assert.equal(listening.assistedSuccesses, 1);
+  assert.equal(listening.transferSuccesses, 0);
+  const candidate = {
+    exerciseId: 'another-message',
+    contextId: 'hotel',
+    listeningText: 'Hi! I am Luz.',
+    targets: [target],
+  };
+  const ranked = rankUnifiedReviewCandidates(
+    state,
+    listening,
+    [
+      { ...candidate, exerciseId: assisted.exerciseId },
+      { ...candidate, contextId: assisted.contextId },
+      { ...candidate, listeningText: assisted.listening!.phrase },
+      { ...candidate, guided: true },
+      candidate,
+    ],
+    start + day,
+  );
+  assert.deepEqual(ranked, [candidate]);
+
+  recordUnifiedEvidence(
+    state,
+    answer('same-question-at-normal-speed', {
+      exerciseId: assisted.exerciseId,
+      contextId: assisted.contextId,
+      targets: [target],
+      timestamp: start + 1000,
+      transfer: true,
+      listening: { ...assisted.listening!, mode: 'independent', rate: 1, runId: 'another-run' },
+    }),
+  );
+  assert.equal(state.evidence[1].independent, false);
+  assert.equal(getUnifiedMastery(state, target.targetId, target.dimension).transferSuccesses, 0);
+});

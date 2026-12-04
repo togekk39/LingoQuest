@@ -72,6 +72,7 @@ export function reviewCandidate(
   prerequisites: ReturnType<typeof reviewPrerequisites>,
   targets: readonly UnifiedEvidenceTarget[] = exerciseEvidenceTargets(exercise, lesson.id),
   recommendUnverified = false,
+  listeningText?: string,
 ) {
   return {
     lesson,
@@ -87,6 +88,7 @@ export function reviewCandidate(
     remediates: exercise.learning?.remediates,
     prerequisites,
     recommendUnverified,
+    listeningText,
   };
 }
 

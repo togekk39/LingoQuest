@@ -23,6 +23,16 @@ Trace all available Story and Study paths from their real entry points. A return
 
 For a chapter that starts from zero, introduce print, sound and meaning together in short es-419 explanations with English audio. Teach fixed expressions as complete units before expecting the learner to analyze their parts. Give a directly selectable module all the prior teaching its checks need on that route. Use the same module and item IDs at its Story and Study entrances. Keep optional modules reachable after the main quest ends and preserve the player's place when they pause. [Home foundation validation](PHASE_5D_HOME_FOUNDATION_VALIDATION.md)
 
+## Offline voice
+
+1. Inventory each playable English line in Story, Study, Review, Pronunciation, placement and challenges. Include dialogue, scenario replies, instruction, vocabulary, examples, repair phrases and exact listening stimuli. Record the chapter revision, authored ID, purpose, speaker, context and reference audio for each requirement.
+2. Enumerate the supported outcomes for Menu, Event, Team and Plan exchanges. Derive replies from the actual order, recorded facts, work status or plan. Account for every supported branch and retain text clarification for unsupported input. Write an authored reply for an open field such as the learner's name.
+3. Assign stable character and voice profile IDs. Use the same versioned voice for the character's fixed lines and dynamic replies across chapters. Apply the pronunciation lexicon and keep the spoken and displayed forms traceable. Use clear American English for Pre-A1 and A1 and introduce other accents with a defined instructional purpose.
+4. Bundle reviewed recordings for fixed and dynamic exchanges, formal instruction, pronunciation and listening. Publish a compatible voice manifest and verified media alongside the chapter revision. Reuse identical resources only when the voice, pronunciation, context and purpose match. Pin the exact file and version for formal listening.
+5. Run the coverage audit and verification through actual playback entry points, including an Android-compatible offline path with English system speech disabled. Exercise cancellation, replay, speed, recording, failed transfers and a retained prior installation. Verify that incomplete playback and use of assistance lead to the appropriate evidence. Record human listening and device checks separately from automated media checks.
+
+[Voice architecture](PHASE_5D_UNIFIED_VOICE_ARCHITECTURE.md) · [Voice validation](PHASE_5D_VOICE_VALIDATION.md)
+
 ## Assessment and evidence
 
 Use natural English and clear es-419 instructions. For controlled answers, combine the form target with the prompt's necessary facts, such as who, when, where and which event. Enumerate or parse supported alternatives within those limits and verify contractions, spelling, date and time formats and equivalent word order where appropriate. Test fluent answers with the wrong person or time along with malformed versions of a correct fact. An independent item must use the actual audio, reading or scene it claims to assess. Explain an error in terms of the learner's answer and give a practical next attempt. [Answer grading](../packages/contracts/src/answer-grading.ts) · [Evidence rules](PHASE_5C_LEARNING_EVIDENCE.md)
@@ -84,3 +94,11 @@ Define separate turns for gathering information, proposing, agreeing, confirming
 Register language identities by stable meaning and form. Check new definitions for kind, form and sense conflicts before resolving them in the canonical registry. Store item-level references independently of display order. When repairing an old ID, use the actual receipt and revision, preserve the prior identity and require fresh evidence where the receipt is ambiguous.
 
 Consume the entire supported utterance before authorizing a state change. Test consent and delivery with contrary text, agreement with a different slot, and a duplicate after resuming a saved turn. Verify that each failed form maps to a repair in a different context. Alternate short explanations with meaningful action. [Lisbon validation](PHASE_5D_LISBON_VALIDATION.md)
+
+## Offline production voice for new chapters
+
+From Phase 5D-3B onward, deliver the character profiles, fixed lines, finite supported replies, teaching, reviews, reference pronunciation and designated listening alongside the chapter. Include the paths through each supported scenario in the voice inventory. Run the strict voice gate and confirm normal offline playback with system speech unavailable. Record context-sensitive pronunciation, audio quality and listening-review results. Changing an assessment stimulus requires a new reviewed identity and digest. [Unified voice](PHASE_5D_UNIFIED_VOICE_ARCHITECTURE.md)
+
+## Playback speed and listening accessibility
+
+Give ordinary dialogue, vocabulary, examples, and pronunciation a compact offline speed control. Maintain pitch and the assigned voice with a single set of installed recordings. Give beginners replay, transcript and slow playback options for supported listening, with normal story progression. Record supported listening as guided practice. An independent confirmation uses its designated recording at the required speed and respects the existing limits on aids. Review selects another authored listening item before crediting transfer. Verify long playback, interruption and recovery on Android. Apply this standard to future chapters from Miami through Antarctica. [Validation](PHASE_5D_VOICE_VALIDATION.md)

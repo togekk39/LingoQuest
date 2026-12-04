@@ -3,6 +3,7 @@ import {
   CHAPTER_CATALOG_FILE,
   type ChapterCatalog,
   type ChapterPack,
+  type VoicePackManifest,
 } from '@lingoquest/course-pack';
 import type {
   OfflineState,
@@ -15,6 +16,7 @@ import {
   test as base,
   type APIRequestContext,
   type BrowserContext,
+  type Locator,
   type Page,
 } from '@playwright/test';
 import { travelStepVocabulary } from '../../packages/offline-engine/src/travel-vocabulary';
@@ -67,11 +69,10 @@ export const test = base.extend<{ networkGuard: NetworkGuard }>({
         guard.attempted.push(url);
         if (forbiddenUrl(url) && !allowed.has(url)) guard.forbidden.push(url);
       });
-      await context.route('**/*', async (route) => {
-        const url = route.request().url();
-        if (forbiddenUrl(url) && !allowed.has(url)) await route.abort('blockedbyclient');
-        else await route.fallback();
-      });
+      await context.route(
+        (url) => forbiddenUrl(url.href) && !allowed.has(url.href),
+        (route) => route.abort('blockedbyclient'),
+      );
       await use(guard);
       expect(guard.forbidden, 'The offline app must never contact a service API').toEqual([]);
     },
@@ -80,7 +81,7 @@ export const test = base.extend<{ networkGuard: NetworkGuard }>({
 });
 export { expect };
 
-export const initialChapterTimeout = 40_000;
+export const initialChapterTimeout = 65_000;
 
 export async function enterApp(page: Page, { chooseOrigin = true } = {}) {
   await page.addInitScript(() => localStorage.setItem('lq_setting:onboarded', 'true'));
@@ -114,35 +115,46 @@ export async function openLessons(page: Page) {
 }
 
 export async function finishVocabulary(page: Page) {
-  await click(page, 'Siguiente palabra');
-  await click(page, 'Siguiente palabra');
-  await click(page, 'Ver la explicación');
-  await click(page, 'Probar en la historia');
+  for (const label of ['Siguiente palabra', 'Siguiente palabra', 'Ver la explicación']) {
+    const action = page.getByRole('button', exact(label));
+    await expect(action).toBeEnabled();
+    await action.press('Enter');
+  }
+  await expect(page.getByTestId('grammar-workbench')).toBeVisible();
+  const practice = page.getByRole('button', exact('Probar en la historia'));
+  await expect(practice).toBeEnabled();
+  await practice.press('Enter');
 }
 
-export async function checkTravelAnswer(page: Page) {
-  await click(page, 'Comprobar respuesta');
-  await click(page, 'Seguir la historia');
+async function checkTravelAnswer(page: Page, exercise: Locator) {
+  const submit = page.getByRole('button', exact('Comprobar respuesta'));
+  const audio = page.getByTestId('travel-workbook').getByRole('button', { name: /^Escuchar / });
+  if ((await audio.isVisible()) && (await submit.isDisabled())) await audio.click();
+  await submit.click();
+  await expect(page.getByTestId('answer-feedback')).toBeVisible();
+  const advance = page.getByRole('button', exact('Seguir la historia'));
+  await expect(advance).toBeEnabled();
+  await advance.press('Enter');
+  await expect(exercise).toBeHidden();
 }
 
 export async function answerTravelChoice(page: Page, id: string, option: string) {
-  await page.getByTestId(`exercise-${id}`).getByRole('radio', exact(option)).click();
-  await checkTravelAnswer(page);
+  const exercise = page.getByTestId(`exercise-${id}`);
+  await exercise.getByRole('radio', exact(option)).click();
+  await checkTravelAnswer(page, exercise);
 }
 
 export async function answerTravelReorder(page: Page, id: string, words: string[]) {
   const exercise = page.getByTestId(`exercise-${id}`);
   for (const word of words)
     await exercise.getByRole('button', exact(`Agregar palabra: ${word}`)).click();
-  await checkTravelAnswer(page);
+  await checkTravelAnswer(page, exercise);
 }
 
 export async function answerTravelText(page: Page, id: string, answer: string) {
-  await page
-    .getByTestId(`exercise-${id}`)
-    .getByRole('textbox', exact('Tu respuesta en inglés'))
-    .fill(answer);
-  await checkTravelAnswer(page);
+  const exercise = page.getByTestId(`exercise-${id}`);
+  await exercise.getByRole('textbox', exact('Tu respuesta en inglés')).fill(answer);
+  await checkTravelAnswer(page, exercise);
 }
 
 export async function finishGreetingPractice(page: Page, name = '[tu nombre]') {
@@ -226,17 +238,51 @@ export async function labelFirstChapterAudio(
   page: Page,
   request: APIRequestContext,
   phrases: Record<string, string>,
+  legacyChapterRevision?: number,
 ) {
   const catalog: ChapterCatalog = await (
     await request.get(`/chapter-packs/${CHAPTER_CATALOG_FILE}`)
   ).json();
-  const path = `/chapter-packs/${catalog.chapters.home.revision}/home.json`;
+  const entry = catalog.chapters.home;
+  const path = `/chapter-packs/${entry.revision}/home.json`;
   const { audio }: ChapterPack = await (await request.get(path)).json();
+  const reference = entry.voicePack;
+  const manifest: VoicePackManifest | undefined =
+    reference &&
+    (await (
+      await request.get(`/chapter-packs/voice/${reference.id}/${reference.revision}.json`)
+    ).json());
+  const legacy: ChapterPack | undefined = legacyChapterRevision
+    ? await (await request.get(`/chapter-packs/${legacyChapterRevision}/home.json`)).json()
+    : undefined;
   const sources = Object.fromEntries(
-    Object.entries(phrases).map(([label, phrase]) => {
-      const clip = audio[phrase];
-      return [`data:${clip.mimeType};base64,${clip.dataBase64}`, label];
-    }),
+    (
+      await Promise.all(
+        Object.entries(phrases).map(async ([label, phrase]) => {
+          const digests = new Set(
+            Object.values(manifest?.assets ?? {})
+              .filter((asset) => asset.text === phrase)
+              .map((asset) => asset.sha256),
+          );
+          const embedded = [audio[phrase], legacy?.audio[phrase]].flatMap((asset) =>
+            asset ? [[`data:${asset.mimeType};base64,${asset.dataBase64}`, label]] : [],
+          );
+          if (!embedded.length && !digests.size)
+            throw new Error(`Home voice file missing for ${phrase}.`);
+          const packaged = await Promise.all(
+            [...digests].map(async (sha256) => {
+              const response = await request.get(`/chapter-packs/voice/assets/${sha256}.mp3`);
+              expect(response.ok()).toBeTruthy();
+              return [
+                `data:audio/mpeg;base64,${(await response.body()).toString('base64')}`,
+                label,
+              ];
+            }),
+          );
+          return [...embedded, ...packaged];
+        }),
+      )
+    ).flat(),
   );
   await page.addInitScript((sources) => {
     const labels = new Map<string, Promise<string | undefined>>();
@@ -258,6 +304,59 @@ export async function labelFirstChapterAudio(
     };
     window.chapterAudioLabel = async (uri) => labels.get(uri) ?? sources[uri];
   }, sources);
+}
+
+export async function traceVoiceMedia(page: Page) {
+  await page.addInitScript(() => {
+    const session = window as Window & { completedVoiceDigests: string[] };
+    session.completedVoiceDigests = [];
+    const original = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      if (this.src.startsWith('blob:')) {
+        const checksum = fetch(this.src)
+          .then((source) => source.arrayBuffer())
+          .then((buffer) => crypto.subtle.digest('SHA-256', buffer))
+          .then((buffer) =>
+            Array.from(new Uint8Array(buffer), (byte) => byte.toString(16).padStart(2, '0')).join(
+              '',
+            ),
+          )
+          .catch(() => undefined);
+        this.addEventListener(
+          'ended',
+          () => {
+            void checksum.then((digest) => {
+              if (digest) session.completedVoiceDigests.push(digest);
+            });
+          },
+          { once: true },
+        );
+      }
+      return original.call(this);
+    };
+  });
+  return () =>
+    page.evaluate(
+      () => (window as Window & { completedVoiceDigests: string[] }).completedVoiceDigests,
+    );
+}
+
+export async function traceUnexpectedSystemVoice(page: Page) {
+  await page.addInitScript(() => {
+    const session = window as Window & { systemVoiceCalls: number };
+    session.systemVoiceCalls = 0;
+    localStorage.setItem('lq_setting:speech', JSON.stringify({ systemFallback: true }));
+    if (window.speechSynthesis) {
+      window.speechSynthesis.getVoices = () => [
+        { name: 'English test', lang: 'en-US', localService: true, default: true, voiceURI: 'en' },
+      ];
+      window.speechSynthesis.speak = () => {
+        session.systemVoiceCalls++;
+      };
+    }
+  });
+  return () =>
+    page.evaluate(() => (window as Window & { systemVoiceCalls: number }).systemVoiceCalls);
 }
 
 export async function capture(page: Page, name: string) {
