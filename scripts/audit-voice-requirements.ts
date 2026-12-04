@@ -35,6 +35,28 @@ export type VoiceRequirement = {
   scope: 'authored' | 'bounded';
 };
 
+export function pronunciationContext({ activityId, text }: VoiceRequirement) {
+  switch (
+    text
+      .trim()
+      .replace(/[.!?]+$/, '')
+      .toLowerCase()
+  ) {
+    case 'read':
+      return 'read.present';
+    case 'live':
+      return 'live.verb';
+    case 'close':
+      return 'close.verb';
+    case 'present':
+      return activityId.includes('verb') ? 'present.verb' : 'present.noun';
+    case 'record':
+      return activityId.includes('noun') ? 'record.noun' : 'record.verb';
+    default:
+      return /^[A-Z](?:[ -][A-Z])+[.!?]?$/.test(text) ? 'spelling' : undefined;
+  }
+}
+
 export function voiceRequirements(packs: Record<string, ChapterPack>) {
   const course = bundled.payload as CoursePayload;
   const requirements: VoiceRequirement[] = [];
@@ -122,6 +144,7 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
         'system-first',
         {
           speaker,
+          context: id,
         },
       );
   for (const mission of chapter.missions.filter(({ optional }) => !optional)) {

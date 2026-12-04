@@ -6,6 +6,7 @@ import json
 import math
 from pathlib import Path
 import re
+import sqlite3
 import subprocess
 import sys
 import wave
@@ -48,7 +49,8 @@ def checked_model_files(directory, model):
 
 
 def ffmpeg(arguments, data):
-    command = ['ffmpeg', '-hide_banner', '-loglevel', 'error', '-nostdin', *arguments]
+    command = ['ffmpeg', '-hide_banner', '-loglevel', 'error', '-nostdin',
+               '-filter_threads', '1', *arguments]
     return subprocess.run(command, input=data, capture_output=True, check=True).stdout
 
 
@@ -134,34 +136,42 @@ class VoiceRenderer:
         self.models[key] = model
         return model
 
-    def utterance(self, profile, text, context=None, uniform_rate=False):
+    def pronunciation(self, profile, text, context):
         if profile['pronunciationLexiconVersion'] != self.lexicon.version:
             raise ValueError('Voice profile refers to a different pronunciation lexicon')
         if context and context not in self.lexicon.contexts and context not in ('spelling', 'phone-number'):
             raise ValueError(f'Unknown pronunciation context {context!r}')
         locale = profile['locale']
-        speed = 1 if uniform_rate else profile['defaultRate']
         normalized = self.lexicon.normalize(text, locale, context)
-        model = self.model(profile)
         if profile['engine'] == 'kokoro-onnx':
+            model = self.model(profile)
             phonemes = self.lexicon.phonemes(normalized, locale, context, model.tokenizer.phonemize)
             if not phonemes or len(phonemes) >= 510:
                 raise ValueError(f'Phoneme length requires an authored split: {len(phonemes)}')
+            return normalized, phonemes
+        return self.lexicon.for_piper(normalized, context), None
+
+    def synthesize(self, profile, normalized, phonemes, uniform_rate=False):
+        speed = 1 if uniform_rate else profile['defaultRate']
+        model = self.model(profile)
+        if phonemes is not None:
             samples, rate = model.create(phonemes, profile['voiceId'], speed=speed, is_phonemes=True)
         else:
             from piper import SynthesisConfig
 
-            spoken = self.lexicon.for_piper(normalized, context)
             config = SynthesisConfig(noise_scale=0, noise_w_scale=0, length_scale=1 / speed)
             with io.BytesIO() as buffer:
                 with wave.open(buffer, 'wb') as wav:
-                    model.synthesize_wav(spoken, wav, config)
+                    model.synthesize_wav(normalized, wav, config)
                 buffer.seek(0)
                 with wave.open(buffer, 'rb') as wav:
                     rate = wav.getframerate()
                     samples = np.frombuffer(wav.readframes(wav.getnframes()), dtype='<i2') / 32768
-            return condition_audio(samples, rate), spoken, None
-        return condition_audio(samples, rate), normalized, phonemes
+        return condition_audio(samples, rate)
+
+    def utterance(self, profile, text, context=None, uniform_rate=False):
+        normalized, phonemes = self.pronunciation(profile, text, context)
+        return self.synthesize(profile, normalized, phonemes, uniform_rate), normalized, phonemes
 
 
 def comparison(renderer, output):
@@ -239,6 +249,18 @@ def requirements(renderer, output, inventory):
     previous = load_json(report_path)['assets'] if report_path.is_file() else {}
     assets = {}
     outcomes = []
+    (output / 'assets').mkdir(exist_ok=True)
+    with sqlite3.connect(output / 'render-cache.sqlite3', isolation_level=None) as cache:
+        cache.execute('CREATE TABLE IF NOT EXISTS clips (identity TEXT PRIMARY KEY, record TEXT)')
+        render_requirements(renderer, output, inventory, previous, assets, outcomes, cache)
+    write_json(report_path, {'version': RENDERER_VERSION, 'status': 'candidate',
+                             'assets': assets, 'requirements': outcomes})
+    missing = sum('error' in outcome for outcome in outcomes)
+    print(f'{len(assets)} candidate assets, {len(outcomes)} requests, {missing} unavailable')
+    return int(missing > 0)
+
+
+def render_requirements(renderer, output, inventory, previous, assets, outcomes, cache):
     for request in inventory:
         try:
             character = renderer.registry['characters'].get(request['characterId'])
@@ -261,26 +283,36 @@ def requirements(renderer, output, inventory):
                 ):
                     assets[asset_id] = old
                 else:
-                    samples, normalized, phonemes = renderer.utterance(
+                    normalized, phonemes = renderer.pronunciation(
                         profile, metadata['text'], request.get('pronunciationContext'),
                     )
-                    data, metrics = encode_mp3(samples, '48k')
-                    checksum = sha256(data)
-                    audio_path = output / 'assets' / f'{checksum}.mp3'
-                    audio_path.parent.mkdir(exist_ok=True)
-                    audio_path.write_bytes(data)
+                    identity = json.dumps([RENDERER_VERSION, profile['modelKey'], character['profileIds'],
+                                           profile['voiceId'], profile['locale'], profile['defaultRate'],
+                                           phonemes if phonemes is not None else normalized], ensure_ascii=False)
+                    cached = cache.execute('SELECT record FROM clips WHERE identity = ?', (identity,)).fetchone()
+                    clip = json.loads(cached[0]) if cached else None
+                    if clip:
+                        cached_path = output / 'assets' / f"{clip['sha256']}.mp3"
+                        if not cached_path.is_file() or sha256(cached_path.read_bytes()) != clip['sha256']:
+                            clip = None
+                    if clip is None:
+                        samples = renderer.synthesize(profile, normalized, phonemes)
+                        data, metrics = encode_mp3(samples, '48k')
+                        checksum = sha256(data)
+                        (output / 'assets' / f'{checksum}.mp3').write_bytes(data)
+                        clip = {'sha256': checksum, 'sizeBytes': len(data), 'audio': metrics}
+                        cache.execute('INSERT OR REPLACE INTO clips VALUES (?, ?)', (identity, json.dumps(clip)))
                     assets[asset_id] = {
-                        'status': 'candidate', 'asset': {**metadata, 'sha256': checksum, 'sizeBytes': len(data)},
-                        'normalizedText': normalized, 'phonemes': phonemes, 'audio': metrics,
+                        'status': 'candidate',
+                        'asset': {**metadata, 'sha256': clip['sha256'], 'sizeBytes': clip['sizeBytes']},
+                        'normalizedText': normalized, 'phonemes': phonemes, 'audio': clip['audio'],
                     }
             outcomes.append({**request, 'assetId': asset_id})
         except (ValueError, subprocess.CalledProcessError) as error:
+            print(f"{request['chapterId']}/{request['activityId']}: {error}", flush=True)
             outcomes.append({**request, 'error': str(error)})
-    write_json(report_path, {'version': RENDERER_VERSION, 'status': 'candidate',
-                             'assets': assets, 'requirements': outcomes})
-    missing = sum('error' in outcome for outcome in outcomes)
-    print(f'{len(assets)} candidate assets, {len(outcomes)} requests, {missing} unavailable')
-    return int(missing > 0)
+        if len(outcomes) % 25 == 0:
+            print(f'{len(outcomes)}/{len(inventory)} requirements processed', flush=True)
 
 
 def main():
@@ -290,6 +322,9 @@ def main():
     source.add_argument('--requirements', type=Path)
     parser.add_argument('--models-dir', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--production', action='store_true')
+    parser.add_argument('--shard-index', type=int, default=0)
+    parser.add_argument('--shard-count', type=int, default=1)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     registry = load_json(VOICE_ROOT / 'profiles.v1.json')
@@ -298,7 +333,20 @@ def main():
     if args.comparison:
         comparison(renderer, args.output)
         return 0
-    return requirements(renderer, args.output, load_json(args.requirements))
+    inventory = load_json(args.requirements)
+    if args.production:
+        if not 0 <= args.shard_index < args.shard_count:
+            parser.error('Shard index must be within the configured shard count')
+        inventory = [
+            request for request in inventory if request['purpose'] != 'assessment'
+            and int(sha256(json.dumps(
+                [request['characterId'], request['text']], ensure_ascii=False,
+            ).encode('utf-8'))[:8], 16) % args.shard_count == args.shard_index
+        ]
+        inventory.sort(key=lambda request: (
+            bool(request.get('previousAssetSha256')), request['chapterId'] != 'home',
+        ))
+    return requirements(renderer, args.output, inventory)
 
 
 if __name__ == '__main__':

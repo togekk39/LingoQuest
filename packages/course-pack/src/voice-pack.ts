@@ -5,7 +5,9 @@ export const VOICE_PACK_FORMAT = 'lingoquest-voice-pack' as const;
 export const VOICE_PACK_SCHEMA_VERSION = 1 as const;
 export const MAX_VOICE_MANIFEST_BYTES = 2 * 1024 * 1024;
 export const MAX_VOICE_ASSET_BYTES = 1024 * 1024;
+export const MAX_VOICE_CHUNK_BYTES = MAX_VOICE_ASSET_BYTES;
 export const MAX_VOICE_PACK_ASSET_BYTES = 128 * 1024 * 1024;
+export const PRODUCTION_VOICE_PROFILE_VERSION = 'kokoro-production-v1';
 
 const chapterId = z.string().regex(/^[a-z][a-z-]{0,39}$/);
 const packId = z.string().regex(/^[a-z][a-z0-9-]{0,63}$/);
@@ -60,6 +62,13 @@ const voiceAssetSchema = z
   .strict();
 export type VoiceAsset = z.infer<typeof voiceAssetSchema>;
 
+const voiceChunkSchema = z.object({
+  sha256: digest,
+  sizeBytes: z.number().int().min(16).max(MAX_VOICE_CHUNK_BYTES),
+  assets: z.array(digest).min(1).max(1000),
+}).strict();
+export type VoiceChunk = z.infer<typeof voiceChunkSchema>;
+
 export const voicePackManifestSchema = z
   .object({
     format: z.literal(VOICE_PACK_FORMAT),
@@ -70,9 +79,10 @@ export const voicePackManifestSchema = z
     compatibleChapters: z.record(chapterId, z.array(revision).min(1).max(100)),
     assets: z.record(identity, voiceAssetSchema),
     aliases: z.record(chapterId, z.record(phrase, identity)),
+    chunks: z.array(voiceChunkSchema).min(1).max(1000).optional(),
   })
   .strict()
-  .refine(({ compatibleChapters, assets, aliases }) => {
+  .refine(({ compatibleChapters, assets, aliases, chunks }) => {
     const chapters = Object.keys(compatibleChapters);
     const files = Object.values(assets);
     if (!chapters.length || !files.length || files.length > 10000) return false;
@@ -80,6 +90,23 @@ export const voicePackManifestSchema = z
     for (const { sha256, sizeBytes } of files) {
       if (sizes.has(sha256) && sizes.get(sha256) !== sizeBytes) return false;
       sizes.set(sha256, sizeBytes);
+    }
+    if (chunks) {
+      const indexed = new Set<string>();
+      const chunkIds = new Set<string>();
+      for (const chunk of chunks) {
+        if (chunkIds.has(chunk.sha256)) return false;
+        chunkIds.add(chunk.sha256);
+        let bytes = 0;
+        for (const sha of chunk.assets) {
+          const size = sizes.get(sha);
+          if (!size || indexed.has(sha)) return false;
+          bytes += size;
+          indexed.add(sha);
+        }
+        if (bytes !== chunk.sizeBytes) return false;
+      }
+      if (indexed.size !== sizes.size) return false;
     }
     return (
       [...sizes.values()].reduce((total, size) => total + size, 0) <= MAX_VOICE_PACK_ASSET_BYTES &&
@@ -96,6 +123,8 @@ export const voiceManifestPath = ({ id, revision }: Pick<VoicePackReference, 'id
   `voice/${id}/${revision}.json`;
 export const voiceAssetPath = ({ sha256 }: Pick<VoiceAsset, 'sha256'>) =>
   `voice/assets/${sha256}.mp3`;
+export const voiceChunkPath = ({ sha256 }: Pick<VoiceChunk, 'sha256'>) =>
+  `voice/chunks/${sha256}.bin`;
 const assessmentPrefix = 'Assessment: ';
 export const assessmentVoiceKey = (phrase: string) => assessmentPrefix + phrase;
 
@@ -141,6 +170,23 @@ export type VoiceAssetLookup = {
   assessment?: boolean;
 };
 
+const productionIndexes = new WeakMap<VoicePackManifest, Map<string, string[]>>();
+
+function productionAssetsByText(manifest: VoicePackManifest, text: string) {
+  let index = productionIndexes.get(manifest);
+  if (!index) {
+    index = new Map();
+    for (const [id, asset] of Object.entries(manifest.assets)) {
+      if (asset.engine !== 'kokoro-onnx' || !asset.characterId) continue;
+      const group = index.get(asset.text) ?? [];
+      group.push(id);
+      index.set(asset.text, group);
+    }
+    productionIndexes.set(manifest, index);
+  }
+  return index.get(text) ?? [];
+}
+
 export function findVoiceAsset(
   manifest: VoicePackManifest,
   chapterId: string,
@@ -157,6 +203,29 @@ export function findVoiceAsset(
   const key = isAssessment ? assessmentKey : (request.key ?? request.phrase);
   const aliases = manifest.aliases[chapterId];
   const singleChapter = Object.keys(manifest.compatibleChapters).length === 1;
+  const production = manifest.profileVersion === PRODUCTION_VOICE_PROFILE_VERSION;
+  if (production && singleChapter && !isAssessment && request.phrase) {
+    const character = request.characterId ?? 'narrator';
+    const candidates = productionAssetsByText(manifest, request.phrase).filter((id) => {
+      const asset = manifest.assets[id];
+      return (
+        asset.characterId === character &&
+        (!request.assetId || id === request.assetId) &&
+        (!request.profileId || asset.profileId === request.profileId) &&
+        (!request.purpose || asset.purpose === request.purpose) &&
+        (!request.locale || asset.locale === request.locale) &&
+        (!request.accent || asset.accent === request.accent)
+      );
+    });
+    const exact = request.context
+      ? candidates.filter((id) => manifest.assets[id].context === request.context)
+      : [];
+    const choices = exact.length ? exact : candidates;
+    const [assetId] = choices;
+    if (assetId && choices.every((id) => manifest.assets[id].sha256 === manifest.assets[assetId].sha256))
+      return { assetId, asset: manifest.assets[assetId] };
+    return undefined;
+  }
   const candidateIds = new Set(Object.values(aliases ?? {}));
   const aliasId = aliases && key && Object.hasOwn(aliases, key) ? aliases[key] : undefined;
   if (isAssessment && (!aliasId || (request.assetId && request.assetId !== aliasId)))

@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import {
   CHAPTER_CATALOG_FILE,
+  PRODUCTION_VOICE_PROFILE_VERSION,
   assessmentVoiceKey,
   chapterCatalogSchema,
   chapterMaterialRevision,
@@ -19,9 +20,11 @@ import {
   type VoicePackManifest,
 } from '@lingoquest/course-pack';
 import sourceLisbonAudio from '../content/media/lisbon/index.json';
+import registry from '../content/voice/profiles.v1.json';
 import { getVoiceCharacterId, getVoiceProfile } from '../content/voice/registry';
 import {
   originalCourse,
+  pronunciationContext,
   voiceRequirements,
   type VoiceRequirement,
 } from './audit-voice-requirements';
@@ -45,6 +48,20 @@ type Asset = {
   characterId?: string;
   sha256: string;
   source: 'embedded' | 'voice-pack' | 'bundled';
+};
+type QualityReport = {
+  profileVersion: string;
+  model: typeof registry.models['kokoro-v1.0-int8'];
+  quality: Record<string, {
+    sha256: string;
+    voiceProfileId: string;
+    voiceId: string;
+    normalizedText: string;
+    phonemes: string;
+    status: string;
+    audio: { durationSeconds: number; peakDbfs: number; rmsDbfs: number; sampleRateHz: number; bitrate: string };
+  }>;
+  exceptions: { chapterId: string; activityId: string; assetId: string; sha256: string }[];
 };
 type Catalog = Awaited<ReturnType<typeof loadCatalog>>;
 type Status = ReturnType<typeof status>;
@@ -75,12 +92,13 @@ async function loadCatalog(name: string, verify: boolean) {
       loadedManifests.get(path) ??
       parseVoicePackManifest(await readFile(file(path), 'utf8'), entry.voicePack);
     loadedManifests.set(path, manifest);
-    assert.equal(pack.voicePack?.id, manifest.id, `Chapter voice index differs: ${id}`);
+    if (pack.voicePack)
+      assert.equal(pack.voicePack.id, manifest.id, `Chapter voice index differs: ${id}`);
     assert.ok(
       manifest.compatibleChapters[id]?.includes(pack.revision),
       `Chapter incompatible: ${id}`,
     );
-    for (const key of pack.voicePack!.audioKeys)
+    for (const key of pack.voicePack?.audioKeys ?? [])
       assert.ok(
         Object.hasOwn(manifest.aliases[id] ?? {}, key),
         `Missing asset alias: ${id}/${key}`,
@@ -162,6 +180,7 @@ async function assetSources() {
 }
 
 function voicePurpose({ purpose, category }: VoiceRequirement) {
+  if (category === 'dialogue') return 'lesson-dialogue';
   if (category === 'fixed-npc-dialogue') return 'story-dialogue';
   if (category === 'travel-dialogue') return 'lesson-dialogue';
   if (category === 'travel-model') return 'pronunciation';
@@ -227,20 +246,31 @@ function resolve(
   const manifest = data.manifests[chapterId];
   const dynamic = category === 'npc-reply';
   const assessment = purpose === 'assessment';
+  const production = manifest?.profileVersion === PRODUCTION_VOICE_PROFILE_VERSION;
   const independent = !isBaseline && !!manifest;
   const key =
     assessment && independent ? assessmentVoiceKey(text) : dynamic ? npcVoiceKey(text) : undefined;
   let asset: Asset | undefined;
   if (manifest) {
     const options = { phrase: text, key, assessment, purpose: requestedPurpose(requirement) };
+    const profile = getVoiceProfile(characterId);
     const match =
       findVoiceAsset(manifest, chapterId, {
         ...options,
-        ...(characterId !== 'narrator' && { characterId }),
+        ...(!assessment && { characterId }),
+        ...(production &&
+          !assessment &&
+          profile && {
+            profileId: profile.voiceProfileId,
+            locale: profile.locale,
+            accent: profile.accent,
+          }),
         ...(!assessment && context && { context }),
       }) ??
-      (!assessment && findVoiceAsset(manifest, chapterId, { ...options, purpose: undefined })) ??
-      (dynamic && findVoiceAsset(manifest, chapterId, { phrase: text }));
+      (!production &&
+        !assessment &&
+        findVoiceAsset(manifest, chapterId, { ...options, purpose: undefined })) ??
+      (!production && dynamic && findVoiceAsset(manifest, chapterId, { phrase: text }));
     if (match) asset = { id: match.assetId, ...match.asset, source: 'voice-pack' };
   }
   if (!asset && !manifest) {
@@ -250,6 +280,7 @@ function resolve(
   }
   if (
     !asset &&
+    !production &&
     chapterId === 'home' &&
     (!assessment || isBaseline) &&
     (isBaseline
@@ -299,6 +330,18 @@ function totals(rows: AuditRow[], selector: 'baseline' | 'current') {
       assessments.filter((row) => row[selector].assetFirst).length,
       assessments.length,
     ),
+    approvedProductionOrHistorical: make(
+      rows.filter((row) =>
+        row.requirement.purpose === 'assessment'
+          ? !!row.baseline.asset && row[selector].asset?.sha256 === row.baseline.asset.sha256
+          : row[selector].asset?.engine === 'kokoro-onnx' &&
+            row[selector].asset?.characterId === row.characterId &&
+            row[selector].asset?.profileId === row.profileId,
+      ).length,
+    ),
+    preservedHistoricalListening: assessments.filter(
+      (row) => !!row.baseline.asset && row[selector].asset?.sha256 === row.baseline.asset.sha256,
+    ).length,
     legacySystemFirst: assets.filter(({ preferSystem }) => preferSystem).length,
     missing: assets.filter(({ asset }) => !asset).length,
   };
@@ -351,17 +394,60 @@ async function main() {
         `Historical assessment audio changed: ${requirement.chapterId}/${requirement.activityId}`,
       );
     }
+  if (verify && CHAPTER_CATALOG_FILE === 'catalog-v18.json') {
+    const quality = JSON.parse(await readFile(new URL('PHASE_5D_VOICE_QUALITY.json', docs), 'utf8')) as QualityReport;
+    assert.equal(quality.profileVersion, PRODUCTION_VOICE_PROFILE_VERSION);
+    assert.deepEqual(quality.model, registry.models['kokoro-v1.0-int8']);
+    const checked = new Set<string>();
+    const historical = new Map(quality.exceptions.map((item) => [JSON.stringify(item), item]));
+    for (const { requirement, current: { asset }, characterId } of rows) {
+      if (!asset) continue;
+      if (requirement.purpose === 'assessment') {
+        const matching = quality.exceptions.some((exception) =>
+          exception.chapterId === requirement.chapterId &&
+          exception.activityId === requirement.activityId &&
+          exception.assetId === asset.id &&
+          exception.sha256 === asset.sha256,
+        );
+        assert.ok(matching, `Missing historical exception: ${requirement.chapterId}/${requirement.activityId}`);
+        continue;
+      }
+      if (checked.has(asset.id)) continue;
+      const clip = quality.quality[asset.id];
+      const profile = getVoiceProfile(characterId);
+      assert.ok(clip && profile && 'approval' in profile, `Missing production provenance: ${asset.id}`);
+      assert.equal(clip.status, 'automated-verified');
+      assert.equal(clip.sha256, asset.sha256);
+      assert.equal(clip.voiceProfileId, profile.voiceProfileId);
+      assert.equal(clip.voiceId, profile.voiceId);
+      assert.ok(clip.normalizedText && clip.phonemes && clip.audio.sampleRateHz === 24000
+        && clip.audio.bitrate === '48k' && clip.audio.durationSeconds >= 0.12 &&
+        clip.audio.durationSeconds <= 120 && clip.audio.peakDbfs < 0 && clip.audio.peakDbfs >= -32 &&
+        clip.audio.rmsDbfs >= -45 && clip.audio.rmsDbfs <= -8, `Invalid clip metrics: ${asset.id}`);
+      checked.add(asset.id);
+    }
+    assert.equal(historical.size, rows.filter(({ requirement }) => requirement.purpose === 'assessment').length);
+  }
   if (process.argv.includes('--requirements')) {
     console.log(
       JSON.stringify(
-        rows.map(({ requirement, characterId, materialRevision }) => ({
+        rows.map(({ requirement, characterId, materialRevision, baseline, current }) => ({
           chapterId: requirement.chapterId,
           activityId: requirement.activityId,
           characterId,
           context: requirement.context,
           text: requirement.text,
-          purpose: voicePurpose(requirement),
+          purpose: requestedPurpose(requirement),
+          entry: requirement.entry,
+          category: requirement.category,
           materialRevision,
+          pronunciationContext: pronunciationContext(requirement),
+          previousAssetSha256: current.asset?.sha256,
+          ...(requirement.purpose === 'assessment' && {
+            historicalSha256: baseline.asset?.sha256,
+            historicalEngine: baseline.asset?.engine,
+            historicalModelVersion: baseline.asset?.modelVersion,
+          }),
         })),
         null,
         2,
@@ -521,16 +607,19 @@ async function main() {
     ),
   );
   if (strict) {
-    const rpg = summary.rpg.current;
-    const failures = Object.entries({
-      packaged: rpg.resourceCoverage,
-      neural: rpg.neuralCoverage,
-      roleMatchedNeural: rpg.roleMatchedNeuralCoverage,
-      defaultPackaged: rpg.defaultPackagedPlayback,
-      dynamic: rpg.dynamicPlayable,
-      systemIndependent: rpg.independentOfSystemTts,
-      formalListening: rpg.formalListeningCoverage,
-    }).filter(([, { numerator, denominator }]) => numerator !== denominator);
+    const failures = (['rpg', 'overall'] as const).flatMap((scope) => {
+      const measure = summary[scope].current;
+      return Object.entries({
+        packaged: measure.resourceCoverage,
+        approvedVoice: measure.approvedProductionOrHistorical,
+        defaultPackaged: measure.defaultPackagedPlayback,
+        dynamic: measure.dynamicPlayable,
+        systemIndependent: measure.independentOfSystemTts,
+        formalListening: measure.formalListeningCoverage,
+      })
+        .filter(([, { numerator, denominator }]) => numerator !== denominator)
+        .map(([key, metric]) => [`${scope}.${key}`, metric] as const);
+    });
     assert.equal(
       failures.length,
       0,

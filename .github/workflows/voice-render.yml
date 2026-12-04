@@ -1,0 +1,60 @@
+name: Render pinned chapter voices
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/voice-render.yml
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      VOICE_SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scripts/requirements-voice.txt
+      - run: npm ci
+      - run: python -m pip install -r scripts/requirements-voice.txt
+      - name: Fetch the pinned model and styles
+        shell: bash
+        run: |
+          mkdir -p work/models
+          jq -r '.models["kokoro-v1.0-int8"].files[] | [.path, .url, .sha256] | @tsv' content/voice/profiles.v1.json |
+          while IFS=$'\t' read -r name url digest; do
+            curl --fail --location --retry 3 --output "work/models/$name" "$url"
+            printf '%s  %s\n' "$digest" "work/models/$name" | sha256sum --check
+          done
+      - run: npm run --silent voices:audit -- --requirements > work/voice-requirements.json
+      - name: Render and decode each unique clip
+        shell: bash
+        run: |
+          python scripts/render-voice.py --production --requirements work/voice-requirements.json \
+            --shard-count 16 --shard-index "$VOICE_SHARD" --models-dir work/models --output "work/voice-$VOICE_SHARD"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: voice-shard-${{ matrix.shard }}
+          path: |
+            work/voice-${{ matrix.shard }}/candidate-manifest.json
+            work/voice-${{ matrix.shard }}/assets
+          if-no-files-found: error
+          retention-days: 7

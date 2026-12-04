@@ -45,7 +45,7 @@
   "profiles": {
     "sam.us.v1": {
       "voiceProfileId": "sam.us.v1",
-      "status": "candidate",
+      "status": "approved",
       "engine": "kokoro-onnx",
       "modelId": "kokoro-82m",
       "modelVersion": "1.0-int8",
@@ -55,11 +55,16 @@
       "defaultRate": 1,
       "pronunciationLexiconVersion": "en.v1",
       "licenseReference": "kokoro-v1.0",
-      "modelKey": "kokoro-v1.0-int8"
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "listened-voice"
+      },
+      "licenseReview": "upstream-apache-2.0"
     },
     "luz.us.v1": {
       "voiceProfileId": "luz.us.v1",
-      "status": "candidate",
+      "status": "approved",
       "engine": "kokoro-onnx",
       "modelId": "kokoro-82m",
       "modelVersion": "1.0-int8",
@@ -69,11 +74,16 @@
       "defaultRate": 1,
       "pronunciationLexiconVersion": "en.v1",
       "licenseReference": "kokoro-v1.0",
-      "modelKey": "kokoro-v1.0-int8"
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "listened-voice"
+      },
+      "licenseReview": "upstream-apache-2.0"
     },
     "narrator.us.v1": {
       "voiceProfileId": "narrator.us.v1",
-      "status": "candidate",
+      "status": "approved",
       "engine": "kokoro-onnx",
       "modelId": "kokoro-82m",
       "modelVersion": "1.0-int8",
@@ -83,7 +93,12 @@
       "defaultRate": 0.93,
       "pronunciationLexiconVersion": "en.v1",
       "licenseReference": "kokoro-v1.0",
-      "modelKey": "kokoro-v1.0-int8"
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "listened-voice"
+      },
+      "licenseReview": "upstream-apache-2.0"
     },
     "mexico.ines.us.v1": {
       "voiceProfileId": "mexico.ines.us.v1",
@@ -97,7 +112,12 @@
       "defaultRate": 1,
       "pronunciationLexiconVersion": "en.v1",
       "licenseReference": "kokoro-v1.0",
-      "modelKey": "kokoro-v1.0-int8"
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
     },
     "colombia.mar.us.v1": {
       "voiceProfileId": "colombia.mar.us.v1",
@@ -111,7 +131,12 @@
       "defaultRate": 1,
       "pronunciationLexiconVersion": "en.v1",
       "licenseReference": "kokoro-v1.0",
-      "modelKey": "kokoro-v1.0-int8"
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
     },
     "colombia.alba.us.v1": {
       "voiceProfileId": "colombia.alba.us.v1",
@@ -125,7 +150,12 @@
       "defaultRate": 1,
       "pronunciationLexiconVersion": "en.v1",
       "licenseReference": "kokoro-v1.0",
-      "modelKey": "kokoro-v1.0-int8"
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
     },
     "peru.nora.us.v1": {
       "voiceProfileId": "peru.nora.us.v1",
@@ -139,7 +169,12 @@
       "defaultRate": 1,
       "pronunciationLexiconVersion": "en.v1",
       "licenseReference": "kokoro-v1.0",
-      "modelKey": "kokoro-v1.0-int8"
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
     },
     "peru.diego.us.v1": {
       "voiceProfileId": "peru.diego.us.v1",
@@ -153,7 +188,12 @@
       "defaultRate": 1,
       "pronunciationLexiconVersion": "en.v1",
       "licenseReference": "kokoro-v1.0",
-      "modelKey": "kokoro-v1.0-int8"
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
     },
     "peru.ana.us.v1": {
       "voiceProfileId": "peru.ana.us.v1",
@@ -167,7 +207,12 @@
       "defaultRate": 1,
       "pronunciationLexiconVersion": "en.v1",
       "licenseReference": "kokoro-v1.0",
-      "modelKey": "kokoro-v1.0-int8"
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
     },
     "brazil.jo.us.v1": {
       "voiceProfileId": "brazil.jo.us.v1",
@@ -181,7 +226,12 @@
       "defaultRate": 1,
       "pronunciationLexiconVersion": "en.v1",
       "licenseReference": "kokoro-v1.0",
-      "modelKey": "kokoro-v1.0-int8"
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
     },
     "brazil.rafa.us.v1": {
       "voiceProfileId": "brazil.rafa.us.v1",
@@ -195,7 +245,12 @@
       "defaultRate": 1,
       "pronunciationLexiconVersion": "en.v1",
       "licenseReference": "kokoro-v1.0",
-      "modelKey": "kokoro-v1.0-int8"
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
     },
     "brazil.bia.us.v1": {
       "voiceProfileId": "brazil.bia.us.v1",
@@ -209,7 +264,12 @@
       "defaultRate": 1,
       "pronunciationLexiconVersion": "en.v1",
       "licenseReference": "kokoro-v1.0",
-      "modelKey": "kokoro-v1.0-int8"
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
     },
     "brazil.leo.us.v1": {
       "voiceProfileId": "brazil.leo.us.v1",
@@ -223,7 +283,12 @@
       "defaultRate": 1,
       "pronunciationLexiconVersion": "en.v1",
       "licenseReference": "kokoro-v1.0",
-      "modelKey": "kokoro-v1.0-int8"
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
     },
     "brazil.nina.us.v1": {
       "voiceProfileId": "brazil.nina.us.v1",
@@ -237,7 +302,12 @@
       "defaultRate": 1,
       "pronunciationLexiconVersion": "en.v1",
       "licenseReference": "kokoro-v1.0",
-      "modelKey": "kokoro-v1.0-int8"
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
     },
     "brazil.noah.us.v1": {
       "voiceProfileId": "brazil.noah.us.v1",
@@ -251,7 +321,12 @@
       "defaultRate": 1,
       "pronunciationLexiconVersion": "en.v1",
       "licenseReference": "kokoro-v1.0",
-      "modelKey": "kokoro-v1.0-int8"
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
     },
     "brazil.alex.us.v1": {
       "voiceProfileId": "brazil.alex.us.v1",
@@ -265,7 +340,12 @@
       "defaultRate": 1,
       "pronunciationLexiconVersion": "en.v1",
       "licenseReference": "kokoro-v1.0",
-      "modelKey": "kokoro-v1.0-int8"
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
     },
     "chile.ines.us.v1": {
       "voiceProfileId": "chile.ines.us.v1",
@@ -279,11 +359,16 @@
       "defaultRate": 1,
       "pronunciationLexiconVersion": "en.v1",
       "licenseReference": "kokoro-v1.0",
-      "modelKey": "kokoro-v1.0-int8"
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
     },
     "comparison.uk-male.v1": {
       "voiceProfileId": "comparison.uk-male.v1",
-      "status": "candidate",
+      "status": "approved",
       "engine": "kokoro-onnx",
       "modelId": "kokoro-82m",
       "modelVersion": "1.0-int8",
@@ -293,11 +378,16 @@
       "defaultRate": 1,
       "pronunciationLexiconVersion": "en.v1",
       "licenseReference": "kokoro-v1.0",
-      "modelKey": "kokoro-v1.0-int8"
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "listened-voice"
+      },
+      "licenseReview": "upstream-apache-2.0"
     },
     "comparison.uk-female.v1": {
       "voiceProfileId": "comparison.uk-female.v1",
-      "status": "candidate",
+      "status": "approved",
       "engine": "kokoro-onnx",
       "modelId": "kokoro-82m",
       "modelVersion": "1.0-int8",
@@ -307,7 +397,12 @@
       "defaultRate": 1,
       "pronunciationLexiconVersion": "en.v1",
       "licenseReference": "kokoro-v1.0",
-      "modelKey": "kokoro-v1.0-int8"
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "listened-voice"
+      },
+      "licenseReview": "upstream-apache-2.0"
     },
     "comparison.piper-ljspeech.v1": {
       "voiceProfileId": "comparison.piper-ljspeech.v1",
@@ -322,6 +417,1013 @@
       "pronunciationLexiconVersion": "en.v1",
       "licenseReference": "piper-ljspeech-medium",
       "modelKey": "piper-ljspeech-medium"
+    },
+    "antarctica.inez.us.v1": {
+      "voiceProfileId": "antarctica.inez.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "af_sarah",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "australia.guia.gb.v1": {
+      "voiceProfileId": "australia.guia.gb.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "bf_emma",
+      "locale": "en-GB",
+      "accent": "en-GB",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "australia.radio.gb.v1": {
+      "voiceProfileId": "australia.radio.gb.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "bm_george",
+      "locale": "en-GB",
+      "accent": "en-GB",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "brazil.ana.us.v1": {
+      "voiceProfileId": "brazil.ana.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "af_aoede",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "brazil.luis.us.v1": {
+      "voiceProfileId": "brazil.luis.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "am_adam",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "cairo.jules.us.v1": {
+      "voiceProfileId": "cairo.jules.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "am_echo",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "cairo.salma.us.v1": {
+      "voiceProfileId": "cairo.salma.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "af_sarah",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "chile.ana.us.v1": {
+      "voiceProfileId": "chile.ana.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "af_nova",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "chile.joel.us.v1": {
+      "voiceProfileId": "chile.joel.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "am_echo",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "chile.luis.us.v1": {
+      "voiceProfileId": "chile.luis.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "am_onyx",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "chile.rita.us.v1": {
+      "voiceProfileId": "chile.rita.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "af_sarah",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "colombia.ana.us.v1": {
+      "voiceProfileId": "colombia.ana.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "af_aoede",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "colombia.elena.us.v1": {
+      "voiceProfileId": "colombia.elena.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "af_sarah",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "colombia.june.us.v1": {
+      "voiceProfileId": "colombia.june.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "af_kore",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "colombia.luis.us.v1": {
+      "voiceProfileId": "colombia.luis.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "am_echo",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "colombia.mateo.us.v1": {
+      "voiceProfileId": "colombia.mateo.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "am_onyx",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "home.agente.us.v1": {
+      "voiceProfileId": "home.agente.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "am_echo",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "home.ana.us.v1": {
+      "voiceProfileId": "home.ana.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "af_sarah",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "home.entrevistadora.us.v1": {
+      "voiceProfileId": "home.entrevistadora.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "af_nova",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "home.luis.us.v1": {
+      "voiceProfileId": "home.luis.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "am_puck",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "kenya.amina.gb.v1": {
+      "voiceProfileId": "kenya.amina.gb.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "bf_emma",
+      "locale": "en-GB",
+      "accent": "en-GB",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "kenya.david.gb.v1": {
+      "voiceProfileId": "kenya.david.gb.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "bm_george",
+      "locale": "en-GB",
+      "accent": "en-GB",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "kenya.wanjiku.us.v1": {
+      "voiceProfileId": "kenya.wanjiku.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "af_nova",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "london.aviso-del-bus.gb.v1": {
+      "voiceProfileId": "london.aviso-del-bus.gb.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "bm_lewis",
+      "locale": "en-GB",
+      "accent": "en-GB",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "london.aviso-del-metro.gb.v1": {
+      "voiceProfileId": "london.aviso-del-metro.gb.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "bf_isabella",
+      "locale": "en-GB",
+      "accent": "en-GB",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "london.ellis.gb.v1": {
+      "voiceProfileId": "london.ellis.gb.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "bm_george",
+      "locale": "en-GB",
+      "accent": "en-GB",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "london.robin.gb.v1": {
+      "voiceProfileId": "london.robin.gb.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "bf_emma",
+      "locale": "en-GB",
+      "accent": "en-GB",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "mexico.ana.us.v1": {
+      "voiceProfileId": "mexico.ana.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "af_nova",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "mexico.eva.us.v1": {
+      "voiceProfileId": "mexico.eva.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "af_aoede",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "mexico.leo.us.v1": {
+      "voiceProfileId": "mexico.leo.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "am_fenrir",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "mexico.luis.us.v1": {
+      "voiceProfileId": "mexico.luis.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "am_echo",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "miami.ana.us.v1": {
+      "voiceProfileId": "miami.ana.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "af_nova",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "miami.kim.us.v1": {
+      "voiceProfileId": "miami.kim.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "af_sarah",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "miami.luis.us.v1": {
+      "voiceProfileId": "miami.luis.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "am_echo",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "miami.nico.us.v1": {
+      "voiceProfileId": "miami.nico.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "am_puck",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "new-york.ana.us.v1": {
+      "voiceProfileId": "new-york.ana.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "af_sarah",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "new-york.luis.us.v1": {
+      "voiceProfileId": "new-york.luis.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "am_echo",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "new-york.mei.us.v1": {
+      "voiceProfileId": "new-york.mei.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "af_nova",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "new-zealand.mere.gb.v1": {
+      "voiceProfileId": "new-zealand.mere.gb.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "bf_emma",
+      "locale": "en-GB",
+      "accent": "en-GB",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "new-zealand.riley.gb.v1": {
+      "voiceProfileId": "new-zealand.riley.gb.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "bm_george",
+      "locale": "en-GB",
+      "accent": "en-GB",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "paris.alex.us.v1": {
+      "voiceProfileId": "paris.alex.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "am_echo",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "paris.nina.us.v1": {
+      "voiceProfileId": "paris.nina.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "af_nova",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "peru.luis.us.v1": {
+      "voiceProfileId": "peru.luis.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "am_echo",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "rome.deniz.us.v1": {
+      "voiceProfileId": "rome.deniz.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "am_onyx",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "rome.maya.us.v1": {
+      "voiceProfileId": "rome.maya.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "af_nova",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "singapore.aisha.us.v1": {
+      "voiceProfileId": "singapore.aisha.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "af_nova",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "singapore.noah.us.v1": {
+      "voiceProfileId": "singapore.noah.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "am_echo",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "south-africa.lebo.gb.v1": {
+      "voiceProfileId": "south-africa.lebo.gb.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "bm_george",
+      "locale": "en-GB",
+      "accent": "en-GB",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "south-africa.sofia.gb.v1": {
+      "voiceProfileId": "south-africa.sofia.gb.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "bf_emma",
+      "locale": "en-GB",
+      "accent": "en-GB",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "tokyo.eva.us.v1": {
+      "voiceProfileId": "tokyo.eva.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "af_nova",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "tokyo.haru.us.v1": {
+      "voiceProfileId": "tokyo.haru.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "am_echo",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "toronto.cruz.us.v1": {
+      "voiceProfileId": "toronto.cruz.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "am_echo",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "toronto.taylor.us.v1": {
+      "voiceProfileId": "toronto.taylor.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "af_nova",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "approval": {
+        "date": "2026-12-04",
+        "scope": "batch-direction"
+      },
+      "licenseReview": "upstream-apache-2.0"
     }
   },
   "characters": {
@@ -392,6 +1494,218 @@
     "chile.ines": {
       "profileIds": ["chile.ines.us.v1"],
       "aliases": ["Inês"]
+    },
+    "antarctica.inez": {
+      "profileIds": ["antarctica.inez.us.v1"],
+      "aliases": []
+    },
+    "australia.guia": {
+      "profileIds": ["australia.guia.gb.v1"],
+      "aliases": []
+    },
+    "australia.radio": {
+      "profileIds": ["australia.radio.gb.v1"],
+      "aliases": []
+    },
+    "brazil.ana": {
+      "profileIds": ["brazil.ana.us.v1"],
+      "aliases": []
+    },
+    "brazil.luis": {
+      "profileIds": ["brazil.luis.us.v1"],
+      "aliases": []
+    },
+    "cairo.jules": {
+      "profileIds": ["cairo.jules.us.v1"],
+      "aliases": []
+    },
+    "cairo.salma": {
+      "profileIds": ["cairo.salma.us.v1"],
+      "aliases": []
+    },
+    "chile.ana": {
+      "profileIds": ["chile.ana.us.v1"],
+      "aliases": []
+    },
+    "chile.joel": {
+      "profileIds": ["chile.joel.us.v1"],
+      "aliases": []
+    },
+    "chile.luis": {
+      "profileIds": ["chile.luis.us.v1"],
+      "aliases": []
+    },
+    "chile.rita": {
+      "profileIds": ["chile.rita.us.v1"],
+      "aliases": []
+    },
+    "colombia.ana": {
+      "profileIds": ["colombia.ana.us.v1"],
+      "aliases": []
+    },
+    "colombia.elena": {
+      "profileIds": ["colombia.elena.us.v1"],
+      "aliases": []
+    },
+    "colombia.june": {
+      "profileIds": ["colombia.june.us.v1"],
+      "aliases": []
+    },
+    "colombia.luis": {
+      "profileIds": ["colombia.luis.us.v1"],
+      "aliases": []
+    },
+    "colombia.mateo": {
+      "profileIds": ["colombia.mateo.us.v1"],
+      "aliases": []
+    },
+    "home.agente": {
+      "profileIds": ["home.agente.us.v1"],
+      "aliases": []
+    },
+    "home.ana": {
+      "profileIds": ["home.ana.us.v1"],
+      "aliases": []
+    },
+    "home.entrevistadora": {
+      "profileIds": ["home.entrevistadora.us.v1"],
+      "aliases": []
+    },
+    "home.luis": {
+      "profileIds": ["home.luis.us.v1"],
+      "aliases": []
+    },
+    "kenya.amina": {
+      "profileIds": ["kenya.amina.gb.v1"],
+      "aliases": []
+    },
+    "kenya.david": {
+      "profileIds": ["kenya.david.gb.v1"],
+      "aliases": []
+    },
+    "kenya.wanjiku": {
+      "profileIds": ["kenya.wanjiku.us.v1"],
+      "aliases": []
+    },
+    "london.aviso-del-bus": {
+      "profileIds": ["london.aviso-del-bus.gb.v1"],
+      "aliases": []
+    },
+    "london.aviso-del-metro": {
+      "profileIds": ["london.aviso-del-metro.gb.v1"],
+      "aliases": []
+    },
+    "london.ellis": {
+      "profileIds": ["london.ellis.gb.v1"],
+      "aliases": []
+    },
+    "london.robin": {
+      "profileIds": ["london.robin.gb.v1"],
+      "aliases": []
+    },
+    "mexico.ana": {
+      "profileIds": ["mexico.ana.us.v1"],
+      "aliases": []
+    },
+    "mexico.eva": {
+      "profileIds": ["mexico.eva.us.v1"],
+      "aliases": []
+    },
+    "mexico.leo": {
+      "profileIds": ["mexico.leo.us.v1"],
+      "aliases": []
+    },
+    "mexico.luis": {
+      "profileIds": ["mexico.luis.us.v1"],
+      "aliases": []
+    },
+    "miami.ana": {
+      "profileIds": ["miami.ana.us.v1"],
+      "aliases": []
+    },
+    "miami.kim": {
+      "profileIds": ["miami.kim.us.v1"],
+      "aliases": []
+    },
+    "miami.luis": {
+      "profileIds": ["miami.luis.us.v1"],
+      "aliases": []
+    },
+    "miami.nico": {
+      "profileIds": ["miami.nico.us.v1"],
+      "aliases": []
+    },
+    "new-york.ana": {
+      "profileIds": ["new-york.ana.us.v1"],
+      "aliases": []
+    },
+    "new-york.luis": {
+      "profileIds": ["new-york.luis.us.v1"],
+      "aliases": []
+    },
+    "new-york.mei": {
+      "profileIds": ["new-york.mei.us.v1"],
+      "aliases": []
+    },
+    "new-zealand.mere": {
+      "profileIds": ["new-zealand.mere.gb.v1"],
+      "aliases": []
+    },
+    "new-zealand.riley": {
+      "profileIds": ["new-zealand.riley.gb.v1"],
+      "aliases": []
+    },
+    "paris.alex": {
+      "profileIds": ["paris.alex.us.v1"],
+      "aliases": []
+    },
+    "paris.nina": {
+      "profileIds": ["paris.nina.us.v1"],
+      "aliases": []
+    },
+    "peru.luis": {
+      "profileIds": ["peru.luis.us.v1"],
+      "aliases": []
+    },
+    "rome.deniz": {
+      "profileIds": ["rome.deniz.us.v1"],
+      "aliases": []
+    },
+    "rome.maya": {
+      "profileIds": ["rome.maya.us.v1"],
+      "aliases": []
+    },
+    "singapore.aisha": {
+      "profileIds": ["singapore.aisha.us.v1"],
+      "aliases": []
+    },
+    "singapore.noah": {
+      "profileIds": ["singapore.noah.us.v1"],
+      "aliases": []
+    },
+    "south-africa.lebo": {
+      "profileIds": ["south-africa.lebo.gb.v1"],
+      "aliases": []
+    },
+    "south-africa.sofia": {
+      "profileIds": ["south-africa.sofia.gb.v1"],
+      "aliases": []
+    },
+    "tokyo.eva": {
+      "profileIds": ["tokyo.eva.us.v1"],
+      "aliases": []
+    },
+    "tokyo.haru": {
+      "profileIds": ["tokyo.haru.us.v1"],
+      "aliases": []
+    },
+    "toronto.cruz": {
+      "profileIds": ["toronto.cruz.us.v1"],
+      "aliases": []
+    },
+    "toronto.taylor": {
+      "profileIds": ["toronto.taylor.us.v1"],
+      "aliases": []
     }
   }
 }
