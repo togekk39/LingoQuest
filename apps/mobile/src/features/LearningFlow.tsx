@@ -3,6 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Keyboard, Text, View } from 'react-native';
 import type { AttemptResult } from '@lingoquest/contracts';
 import type { LessonCheckpoint, StudyLearningStatus } from '@lingoquest/offline-engine';
+import { getVoiceCharacterId } from '../../../../content/voice/registry';
 import { useOfflineSpeech } from './offlineSpeech';
 import { api } from '../lib/api';
 import { chapterForUnit } from '../lib/chapterPacks';
@@ -146,7 +147,17 @@ export default function LearningFlow({
               ? 'grammar-example'
               : stage?.type === 'dialogue'
                 ? 'lesson-dialogue'
-                : 'vocabulary-example',
+                : stage?.type === 'goal'
+                  ? 'story-guide'
+                  : 'vocabulary',
+          characterId:
+            stage?.type === 'dialogue' && lesson?.dialogue[0]
+              ? getVoiceCharacterId(chapterId ?? 'home', lesson.dialogue[0].speaker)
+              : stage?.type === 'goal'
+                ? 'sam'
+                : undefined,
+          context:
+            stage?.type === 'vocabulary' ? lesson?.vocabulary[vocabularyPosition]?.id : undefined,
         });
       }
     : undefined;

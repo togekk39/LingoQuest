@@ -111,6 +111,7 @@ test('system STT receives English, displays interim/final text, stops, retries a
 for (const [code, feedback] of [
   ['not-allowed', /Permite el micrófono y el reconocimiento/],
   ['audio-capture', /otra aplicación no lo esté usando/],
+  ['audio-preparation', /No pudimos preparar el audio/],
   ['network', /necesita conexión/],
   ['no-speech', /No reconocimos palabras/],
   ['language-not-supported', /Instala o activa inglés/],

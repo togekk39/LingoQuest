@@ -2,11 +2,15 @@ import { readFileSync } from 'node:fs';
 import {
   CHAPTER_CATALOG_FILE,
   chapterMaterialRevision,
+  findVoiceAsset,
+  voiceManifestPath,
   type ChapterCatalog,
   type ChapterPack,
+  type VoicePackManifest,
 } from '@lingoquest/course-pack';
 import {
   getUnifiedMastery,
+  menuReplyAudio,
   type OfflineState,
   type TravelMission,
   type TravelStep,
@@ -27,6 +31,7 @@ import {
   readyOfflineShell,
   state,
   test,
+  traceVoiceMedia,
 } from './helpers';
 
 test.use({ actionTimeout: 15_000 });
@@ -502,6 +507,32 @@ test('a mobile learner completes Cartagena and two stateful orders offline', asy
   const missions = pack.story.chapter.missions as unknown as TravelMission[];
   await page.setViewportSize({ width: 390, height: 844 });
   await observeLocalMedia(page);
+  const digests = await traceVoiceMedia(page);
+  const catalog: ChapterCatalog = await (
+    await request.get(`/chapter-packs/${CHAPTER_CATALOG_FILE}`)
+  ).json();
+  const voices: VoicePackManifest = await (
+    await request.get(`/chapter-packs/${voiceManifestPath(catalog.chapters.colombia.voicePack!)}`)
+  ).json();
+  const order = findMission(missions, 'cartagena-order');
+  async function verifyOrderAudio(step: ExerciseStep, clips: number) {
+    const active = await cartagenaCheckpoint(page);
+    const phrase = active?.scenarioReply?.line.en;
+    expect(phrase).toBeTruthy();
+    const expected = menuReplyAudio(order.scenario, active?.scenario, step.scenarioTurn, phrase!);
+    const expectedDigests = expected.map((phrase) => {
+      const asset = findVoiceAsset(voices, 'colombia', {
+        phrase,
+        characterId: 'colombia.alba',
+        purpose: 'npc-reply',
+      })?.asset;
+      expect(asset?.engine).toBe('kokoro-onnx');
+      return asset!.sha256;
+    });
+    const before = (await digests()).length;
+    await replayScenarioReply(page, clips);
+    await expect.poll(async () => (await digests()).slice(before)).toEqual(expectedDigests);
+  }
   await provideLocalRecordingInput(page);
   await page.goto('/');
   await page
@@ -734,7 +765,7 @@ test('a mobile learner completes Cartagena and two stateful orders offline', asy
           await expect(scenarioReply(page)).toContainText(/chicken with rice/i);
           await expect(scenarioReply(page)).toContainText(/a cup of coffee for Sam/i);
           await expect(scenarioReply(page)).toContainText(/is that right\?/i);
-          await replayScenarioReply(page, 3);
+          await verifyOrderAudio(step, 3);
           const accepted = (await answerEvidence(page, step.id)).at(-1);
           expect(accepted).toMatchObject({ outcome: 'communication_only', independent: false });
           expect(accepted?.targets).not.toContainEqual(
@@ -805,7 +836,7 @@ test('a mobile learner completes Cartagena and two stateful orders offline', asy
           await expect(scenarioReply(page)).toContainText(/chicken with rice/i);
           await expect(scenarioReply(page)).toContainText(/water for Sam/i);
           await expect(scenarioReply(page)).not.toContainText(/coffee/i);
-          await replayScenarioReply(page, 3);
+          await verifyOrderAudio(step, 3);
           const changed = await scenarioState(page);
           expect(changed?.lines.map(({ itemId }) => itemId).sort()).toEqual([
             'chicken-rice',
@@ -825,7 +856,7 @@ test('a mobile learner completes Cartagena and two stateful orders offline', asy
           await submitText(page, step.id, 'Can I have the check, please?');
           await expect(feedback(page)).toContainText('¡Muy bien!');
           await expect(scenarioBill(page)).toContainText(/COP\s*\$?\s*28[,.]000/i);
-          await replayScenarioReply(page, 1);
+          await verifyOrderAudio(step, 1);
           expect(await scenarioState(page)).toMatchObject({ total: 28_000, phase: 'complete' });
           break;
         }

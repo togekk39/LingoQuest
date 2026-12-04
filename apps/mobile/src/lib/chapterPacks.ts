@@ -4,6 +4,7 @@ import { route, routeCardUpdate } from '@lingoquest/offline-engine';
 import {
   CHAPTER_CATALOG_FILE,
   MAX_CHAPTER_CATALOG_BYTES,
+  PRODUCTION_VOICE_PROFILE_VERSION,
   chapterCatalogSchema,
   findVoiceAsset,
   parseChapterPack,
@@ -11,6 +12,7 @@ import {
   sha256Hex,
   verifyVoiceAsset,
   voiceAssetPath,
+  voiceChunkPath,
   voiceManifestPath,
   voicePackFiles,
   type ChapterCatalog,
@@ -301,6 +303,44 @@ async function downloadVoiceAssets(
   }
 }
 
+async function downloadVoiceChunks(
+  manifest: VoicePackManifest,
+  files: ReturnType<typeof voicePackFiles>,
+  onBytes: (receivedBytes: number) => void,
+  signal: AbortSignal,
+) {
+  let received = 0;
+  for (const chunk of manifest.chunks ?? []) {
+    requireActive(signal);
+    const assets = chunk.assets.map((sha) => files.get(sha)!);
+    const missing = await Promise.all(assets.map(async (asset) => !(await hasVoiceAsset(asset))));
+    if (missing.some(Boolean)) {
+      const body = await fetchChapterFile(
+        voiceChunkPath(chunk),
+        chunk.sizeBytes,
+        chunk.sizeBytes,
+        (bytes) => onBytes(received + bytes),
+        signal,
+        'application/octet-stream',
+      );
+      if (sha256Hex(body) !== chunk.sha256)
+        throw new ChapterDownloadError('Un archivo del paquete de voz está dañado.');
+      let offset = 0;
+      for (const [index, asset] of assets.entries()) {
+        const bytes = body.subarray(offset, offset + asset.sizeBytes);
+        offset += asset.sizeBytes;
+        if (!missing[index]) continue;
+        if (!verifyVoiceAsset(bytes, asset))
+          throw new ChapterDownloadError('Un archivo del paquete de voz está dañado.');
+        requireActive(signal);
+        await storeVoiceAsset(asset, bytes);
+      }
+    }
+    received += chunk.sizeBytes;
+    onBytes(received);
+  }
+}
+
 async function installVoiceChapter(
   pack: ChapterPack,
   reference: VoicePackReference,
@@ -356,11 +396,9 @@ async function installVoiceChapter(
     const files = voicePackFiles(manifest);
     let saved = false;
     try {
-      await downloadVoiceAssets(
-        files,
-        (received) => onBytes(reference.sizeBytes + received),
-        signal,
-      );
+      const reportAssets = (received: number) => onBytes(reference.sizeBytes + received);
+      if (manifest.chunks) await downloadVoiceChunks(manifest, files, reportAssets, signal);
+      else await downloadVoiceAssets(files, reportAssets, signal);
       requireActive(signal);
       await saveChapterVoicePack(id, revision, { source, reference, manifest });
       saved = true;
@@ -545,7 +583,7 @@ export type ChapterVoiceResult =
       purpose?: string;
       release?: () => void;
     }
-  | { status: 'missing' | 'corrupted' };
+  | { status: 'missing' | 'corrupted'; production?: boolean };
 
 export async function getChapterVoice(
   id: string,
@@ -556,6 +594,7 @@ export async function getChapterVoice(
   const installed = await readChapterVoicePack(id, pack.revision);
   if (removals.has(id)) return { status: 'missing' };
   if (installed.status === 'ready') {
+    const production = installed.value.manifest.profileVersion === PRODUCTION_VOICE_PROFILE_VERSION;
     if (pack.voicePack && pack.voicePack.id !== installed.value.reference.id)
       return { status: 'corrupted' };
     const found = findVoiceAsset(installed.value.manifest, id, request);
@@ -563,7 +602,7 @@ export async function getChapterVoice(
       const { assetId, asset } = found;
       try {
         const stored = await openVoiceAsset(asset);
-        if (stored.status !== 'ready') return stored;
+        if (stored.status !== 'ready') return { ...stored, production };
         const result: ChapterVoiceResult = {
           ...stored,
           assetId,
@@ -583,6 +622,7 @@ export async function getChapterVoice(
         return { status: 'corrupted' };
       }
     }
+    if (production) return { status: 'missing', production: true };
   }
   const assessment = request.assessment || request.purpose === 'assessment';
   const phrase = assessment ? (request.phrase ?? request.key) : (request.key ?? request.phrase);

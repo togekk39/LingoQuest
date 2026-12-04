@@ -4,6 +4,7 @@ import {
   chapterMaterialRevision,
   serializeChapterPack,
   voiceAssetPath,
+  voiceChunkPath,
   voiceManifestPath,
   voicePackFiles,
   type ChapterCatalog,
@@ -529,7 +530,7 @@ test('an installed first chapter survives a failed update and updates after retr
   };
   const route = `**${catalogUrl}`;
   await context.route(route, (entry) => entry.fulfill({ json: previousCatalog }));
-  await labelFirstChapterAudio(page, request, { 'introduction-model': 'I am' });
+  await labelFirstChapterAudio(page, request, { 'introduction-model': 'I am' }, previousRevision);
   await page.addInitScript(() => {
     if (window.speechSynthesis) window.speechSynthesis.getVoices = () => [];
     const play = HTMLMediaElement.prototype.play;
@@ -585,7 +586,8 @@ test('an installed first chapter survives a failed update and updates after retr
     await request.get(`/chapter-packs/${voiceManifestPath(voice)}`)
   ).json();
   const [asset] = voicePackFiles(manifest).values();
-  const failedPath = `/chapter-packs/${voiceAssetPath(asset)}`;
+  const path = manifest.chunks ? voiceChunkPath(manifest.chunks[0]) : voiceAssetPath(asset);
+  const failedPath = `/chapter-packs/${path}`;
   await context.route(`**${failedPath}`, (entry) => entry.abort('failed'));
   const beforeUpdate = await state(page);
   const interruptedUpdate = page.waitForEvent(

@@ -1,0 +1,161 @@
+{
+  "format": "lingoquest-voice-pack",
+  "schemaVersion": 1,
+  "id": "antarctica",
+  "revision": 2,
+  "profileVersion": "kokoro-production-v1",
+  "compatibleChapters": {
+    "antarctica": [
+      6
+    ]
+  },
+  "assets": {
+    "voice.sam.us.v1.lesson-dialogue.5334d17ffc45e241605b1c0fefde4e6d": {
+      "text": "The protocol says visitors must stay on the marked route. The landing may go ahead only after the lead guide has confirmed that the route is clear.",
+      "profileId": "sam.us.v1",
+      "characterId": "sam",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "e19e9bdefc17622ce30672adb8d90c9019580168817f7f67d1e6f039df672310",
+      "sizeBytes": 55008
+    },
+    "voice.antarctica.inez.us.v1.lesson-dialogue.a329544f50ea4081599b87af36f1fe81": {
+      "text": "The field team reports that the morning’s snowfall has covered some of the route markers.",
+      "profileId": "antarctica.inez.us.v1",
+      "characterId": "antarctica.inez",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "2ed64d8339240ce1327fe7d16e99ba9eb6e4404171bfc209230edc20b161a6cc",
+      "sizeBytes": 27936
+    },
+    "voice.sam.us.v1.lesson-dialogue.b830a99e31729ee5b531c8a8cd862e8d": {
+      "text": "Given that report, the landing should be delayed. If the lead guide clears the route, we can review the plan at the next briefing.",
+      "profileId": "sam.us.v1",
+      "characterId": "sam",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "f5091e98ed75f89a77404d3304115080a6b5aa00b5f9229546e68e4629a4f873",
+      "sizeBytes": 47520
+    },
+    "voice.antarctica.inez.us.v1.lesson-dialogue.9686cc2b9e962f2e0fdc21938bef5166": {
+      "text": "I’ll record the decision and ask the lead guide to update us before the briefing.",
+      "profileId": "antarctica.inez.us.v1",
+      "characterId": "antarctica.inez",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "e4fd2159cbb32c3b82bf6f8015177275229dcc1480ddd7fb991f008cca14642b",
+      "sizeBytes": 27216
+    },
+    "voice.narrator.us.v1.travel-vocabulary.2965051d27a232c3084a28f69bcc48b4": {
+      "text": "landing",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "2c96ee5943e477135bf1896e116fc51ce3f9ed43139357391802c59fa3fa9c85",
+      "sizeBytes": 4464
+    },
+    "voice.narrator.us.v1.travel-vocabulary.880b93a743a45b3ba8cf982507fdfd82": {
+      "text": "marked route",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "6be5138887c4e51fefeef7380840c84128b55ff8a5ef63c024d7b301c6eef245",
+      "sizeBytes": 5760
+    },
+    "voice.narrator.us.v1.travel-vocabulary.8677c34ff42e51ef80ac15a9ee8a2e9e": {
+      "text": "snowfall",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "6292f22c538fa7810e34b95501a9a21af85483440e17b51d8af703e7c8fe44ff",
+      "sizeBytes": 4896
+    },
+    "voice.narrator.us.v1.travel-vocabulary.0ee159cd746f213dad13d0ab44e0c5e2": {
+      "text": "briefing",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "b8c6f43bfa94d13d2658cc4afa69bb5f24bc5ea42fecb5f52364d0b1e68d26f3",
+      "sizeBytes": 4752
+    },
+    "voice.narrator.us.v1.pronunciation.a0c62afb1df0ce24a60739d67bcac2cf": {
+      "text": "The field team reports that the markers are visible again. The landing must stay on hold until the lead guide confirms that the route is clear. I’ll ask for an update before we review the plan.",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "pronunciation",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "48725368093823fa08703addd74e2cca4593fc2cbd13ffa8f30637e396f965f9",
+      "sizeBytes": 70560
+    }
+  },
+  "aliases": {
+    "antarctica": {
+      "The protocol says visitors must stay on the marked route. The landing may go ahead only after the lead guide has confirmed that the route is clear.": "voice.sam.us.v1.lesson-dialogue.5334d17ffc45e241605b1c0fefde4e6d",
+      "The field team reports that the morning’s snowfall has covered some of the route markers.": "voice.antarctica.inez.us.v1.lesson-dialogue.a329544f50ea4081599b87af36f1fe81",
+      "Given that report, the landing should be delayed. If the lead guide clears the route, we can review the plan at the next briefing.": "voice.sam.us.v1.lesson-dialogue.b830a99e31729ee5b531c8a8cd862e8d",
+      "I’ll record the decision and ask the lead guide to update us before the briefing.": "voice.antarctica.inez.us.v1.lesson-dialogue.9686cc2b9e962f2e0fdc21938bef5166",
+      "landing": "voice.narrator.us.v1.travel-vocabulary.2965051d27a232c3084a28f69bcc48b4",
+      "marked route": "voice.narrator.us.v1.travel-vocabulary.880b93a743a45b3ba8cf982507fdfd82",
+      "snowfall": "voice.narrator.us.v1.travel-vocabulary.8677c34ff42e51ef80ac15a9ee8a2e9e",
+      "briefing": "voice.narrator.us.v1.travel-vocabulary.0ee159cd746f213dad13d0ab44e0c5e2",
+      "The field team reports that the markers are visible again. The landing must stay on hold until the lead guide confirms that the route is clear. I’ll ask for an update before we review the plan.": "voice.narrator.us.v1.pronunciation.a0c62afb1df0ce24a60739d67bcac2cf"
+    }
+  },
+  "chunks": [
+    {
+      "assets": [
+        "2c96ee5943e477135bf1896e116fc51ce3f9ed43139357391802c59fa3fa9c85",
+        "2ed64d8339240ce1327fe7d16e99ba9eb6e4404171bfc209230edc20b161a6cc",
+        "48725368093823fa08703addd74e2cca4593fc2cbd13ffa8f30637e396f965f9",
+        "6292f22c538fa7810e34b95501a9a21af85483440e17b51d8af703e7c8fe44ff",
+        "6be5138887c4e51fefeef7380840c84128b55ff8a5ef63c024d7b301c6eef245",
+        "b8c6f43bfa94d13d2658cc4afa69bb5f24bc5ea42fecb5f52364d0b1e68d26f3",
+        "e19e9bdefc17622ce30672adb8d90c9019580168817f7f67d1e6f039df672310",
+        "e4fd2159cbb32c3b82bf6f8015177275229dcc1480ddd7fb991f008cca14642b",
+        "f5091e98ed75f89a77404d3304115080a6b5aa00b5f9229546e68e4629a4f873"
+      ],
+      "sha256": "145b4f047e83cd3a085aa9f2d1e9103f77683ff198be6284bbd0344bdc2dcb87",
+      "sizeBytes": 248112
+    }
+  ]
+}

@@ -261,17 +261,22 @@ def requirements(renderer, output, inventory):
     assets = {}
     outcomes = []
     (output / 'assets').mkdir(exist_ok=True)
+    def checkpoint():
+        draft = report_path.with_suffix('.tmp')
+        write_json(draft, {'version': RENDERER_VERSION, 'status': 'candidate',
+                           'assets': assets, 'requirements': outcomes})
+        draft.replace(report_path)
+
     with sqlite3.connect(output / 'render-cache.sqlite3', isolation_level=None) as cache:
         cache.execute('CREATE TABLE IF NOT EXISTS clips (identity TEXT PRIMARY KEY, record TEXT)')
-        render_requirements(renderer, output, inventory, previous, assets, outcomes, cache)
-    write_json(report_path, {'version': RENDERER_VERSION, 'status': 'candidate',
-                             'assets': assets, 'requirements': outcomes})
+        render_requirements(renderer, output, inventory, previous, assets, outcomes, cache, checkpoint)
+    checkpoint()
     missing = sum('error' in outcome for outcome in outcomes)
     print(f'{len(assets)} candidate assets, {len(outcomes)} requests, {missing} unavailable')
     return int(missing > 0)
 
 
-def render_requirements(renderer, output, inventory, previous, assets, outcomes, cache):
+def render_requirements(renderer, output, inventory, previous, assets, outcomes, cache, checkpoint):
     for request in inventory:
         try:
             character = renderer.registry['characters'].get(request['characterId'])
@@ -323,6 +328,7 @@ def render_requirements(renderer, output, inventory, previous, assets, outcomes,
             print(f"{request['chapterId']}/{request['activityId']}: {error}", flush=True)
             outcomes.append({**request, 'error': str(error)})
         if len(outcomes) % 25 == 0:
+            checkpoint()
             print(f'{len(outcomes)}/{len(inventory)} requirements processed', flush=True)
 
 

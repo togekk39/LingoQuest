@@ -48,7 +48,18 @@ export function SpeechSettings({
   const [voicePack, setVoicePack] = useState('');
   const [downloading, setDownloading] = useState(false);
   const [progress, setProgress] = useState<ChapterDownloadProgress>();
-  const { play: playReference, speechMessage, stop } = useVoicePlayback('home');
+  const { play: playReference, speechMessage, state: playback, stop } = useVoicePlayback('home');
+  const diagnosticSource = 'source' in playback ? playback.source : undefined;
+  const diagnostic =
+    diagnosticSource?.kind === 'system'
+      ? [playback.status, diagnosticSource.kind, diagnosticSource.reason]
+      : [
+          playback.status,
+          diagnosticSource?.kind,
+          diagnosticSource?.profileId,
+          diagnosticSource?.id,
+          diagnosticSource?.revision,
+        ];
 
   const describePack = useCallback(async () => {
     const manifest = await getInstalledChapterVoice(chapterId);
@@ -65,8 +76,11 @@ export function SpeechSettings({
       : `${chapterName} · Audio no disponible`;
   }, [chapterId, chapterName]);
 
-  const playPreview = (phrase: string, characterId: string) =>
-    playReference([{ phrase, characterId, purpose: 'story-dialogue' }], { preferences });
+  const playPreview = (
+    phrase: string,
+    characterId: string,
+    purpose: 'story-dialogue' | 'vocabulary',
+  ) => playReference([{ phrase, characterId, purpose }], { preferences });
 
   const refreshVoices = useCallback(async () => {
     try {
@@ -162,21 +176,30 @@ export function SpeechSettings({
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
         <Button
           variant="secondary"
-          onPress={() => void playPreview("Hi! My name is Sam. What's your name?", 'sam')}
+          onPress={() => void playPreview('Hi! My name is Sam.', 'sam', 'story-dialogue')}
         >
           Escuchar a Sam
         </Button>
         <Button
           variant="secondary"
-          onPress={() => void playPreview('Hello! I’m Luz. Welcome!', 'luz')}
+          onPress={() => void playPreview('Hello! I’m Luz. Welcome!', 'luz', 'story-dialogue')}
         >
           Escuchar a Luz
+        </Button>
+        <Button
+          variant="secondary"
+          onPress={() => void playPreview('hello', 'narrator', 'vocabulary')}
+        >
+          Escuchar la narración
         </Button>
       </View>
       {!!speechMessage && (
         <View accessibilityLiveRegion="polite">
           <Label>{speechMessage}</Label>
         </View>
+      )}
+      {__DEV__ && playback.status !== 'ready' && (
+        <Label>{diagnostic.filter(Boolean).join(' · ')}</Label>
       )}
       {!!voicePack && <Label>{voicePack}</Label>}
       <Button

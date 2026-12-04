@@ -1,7 +1,10 @@
 import {
   CHAPTER_CATALOG_FILE,
+  findVoiceAsset,
+  voiceManifestPath,
   type ChapterCatalog,
   type ChapterPack,
+  type VoicePackManifest,
 } from '@lingoquest/course-pack';
 import {
   travelStepVocabulary,
@@ -17,6 +20,7 @@ import {
   readyOfflineShell,
   state,
   test,
+  traceVoiceMedia,
 } from './helpers';
 
 test('Lisbon uses mobile English turns to keep a changed plan and send the simulated notice offline', async ({
@@ -32,6 +36,13 @@ test('Lisbon uses mobile English turns to keep a changed plan and send the simul
   const pack: ChapterPack = await (
     await request.get(`/chapter-packs/${catalog.chapters.chile.revision}/chile.json`)
   ).json();
+  const voices: VoicePackManifest = await (
+    await request.get(`/chapter-packs/${voiceManifestPath(catalog.chapters.chile.voicePack!)}`)
+  ).json();
+  const heard = await traceVoiceMedia(page);
+  await page.addInitScript(() => {
+    if (window.speechSynthesis) window.speechSynthesis.getVoices = () => [];
+  });
   const missions = pack.story!.chapter.missions as unknown as TravelMission[];
   const checkpoint = async () =>
     ((await state(page)) as OfflineState).chapterProgress?.chile?.travel.active;
@@ -107,7 +118,15 @@ test('Lisbon uses mobile English turns to keep a changed plan and send the simul
           if (step.id === 'lisbon-original-proposal') {
             const reply = page.getByTestId('travel-story-reply');
             await expect(reply).toContainText('That works for us. I can check the venue.');
-            await expect(reply.getByRole('button', exact('Escuchar frase'))).toBeVisible();
+            const clip = findVoiceAsset(voices, 'chile', {
+              phrase: 'That works for us. I can check the venue.',
+              characterId: 'chile.ines',
+              purpose: 'npc-reply',
+            })?.asset;
+            expect(clip?.engine).toBe('kokoro-onnx');
+            const before = (await heard()).length;
+            await reply.getByRole('button', exact('Escuchar frase')).click();
+            await expect.poll(async () => (await heard()).slice(before)).toContain(clip!.sha256);
           }
           if (step.id === 'lisbon-offer-text') await expect(board).toContainText('Aviso pendiente');
           if (step.id === 'lisbon-backup-confirm')

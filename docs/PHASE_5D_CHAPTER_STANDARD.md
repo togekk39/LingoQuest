@@ -94,3 +94,7 @@ Define separate turns for gathering information, proposing, agreeing, confirming
 Register language identities by stable meaning and form. Check new definitions for kind, form and sense conflicts before resolving them in the canonical registry. Store item-level references independently of display order. When repairing an old ID, use the actual receipt and revision, preserve the prior identity and require fresh evidence where the receipt is ambiguous.
 
 Consume the entire supported utterance before authorizing a state change. Test consent and delivery with contrary text, agreement with a different slot, and a duplicate after resuming a saved turn. Verify that each failed form maps to a repair in a different context. Alternate short explanations with meaningful action. [Lisbon validation](PHASE_5D_LISBON_VALIDATION.md)
+
+## Offline production voice for new chapters
+
+From Phase 5D-3B onward, deliver the character profiles, fixed lines, finite supported replies, teaching, reviews, reference pronunciation and designated listening alongside the chapter. Include the paths through each supported scenario in the voice inventory. Run the strict voice gate and confirm normal offline playback with system speech unavailable. Record context-sensitive pronunciation, audio quality and listening-review results. Changing an assessment stimulus requires a new reviewed identity and digest. [Unified voice](PHASE_5D_UNIFIED_VOICE_ARCHITECTURE.md)

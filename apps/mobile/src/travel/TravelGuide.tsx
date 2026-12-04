@@ -239,7 +239,7 @@ export function TravelGuide({
                 word={word}
                 play={(value) =>
                   void play(value, {
-                    purpose: value === word.term ? 'travel-vocabulary' : 'vocabulary-example',
+                    purpose: value === word.term ? 'vocabulary' : 'vocabulary-example',
                   })
                 }
               />

@@ -10,10 +10,13 @@ import {
   readyOfflineShell,
   click,
   exact,
+  traceVoiceMedia,
 } from './helpers';
 import type { Page } from '@playwright/test';
 import {
   CHAPTER_CATALOG_FILE,
+  findVoiceAsset,
+  voiceManifestPath,
   type ChapterCatalog,
   type VoicePackManifest,
 } from '@lingoquest/course-pack';
@@ -305,7 +308,7 @@ test('the system fallback is opt-in and packaged examples still use the saved pl
   await expect(fallback).toBeChecked();
 });
 
-test('an explicitly enabled system voice can read a practice phrase whose media is missing', async ({
+test('a missing formal grammar clip stays unavailable when system fallback is enabled', async ({
   page,
   context,
   request,
@@ -318,7 +321,13 @@ test('an explicitly enabled system voice can read a practice phrase whose media 
   const manifest: VoicePackManifest = await (
     await request.get(`/chapter-packs/voice/${voicePack.id}/${voicePack.revision}.json`)
   ).json();
-  const asset = manifest.assets[manifest.aliases.home.Hello];
+  const asset =
+    findVoiceAsset(manifest, 'home', {
+      phrase: 'Hello',
+      purpose: 'grammar-example',
+      characterId: 'narrator',
+    })?.asset ?? manifest.assets[manifest.aliases.home.Hello];
+  expect(asset).toBeDefined();
   await enterApp(page);
   await readyOfflineShell(page, context);
   await page.evaluate(
@@ -354,10 +363,56 @@ test('an explicitly enabled system voice can read a practice phrase whose media 
   ).toBeVisible();
   await click(page, 'Cerrar configuración');
   await hello.click();
-  await expect
-    .poll(async () => (await calls()).at(-1))
-    .toMatchObject({ text: 'Hello', voice: 'local-gb' });
-  await expect(page.getByText('Voz del sistema', { exact: true })).toBeVisible();
+  await expect(page.getByText(/Audio no disponible/)).toBeVisible();
+  expect(await calls()).toEqual([]);
+});
+
+test('Home settings play the released Sam, Luz and narrator recordings offline', async ({
+  page,
+  context,
+  request,
+}) => {
+  await installSpeechFixture(page, true);
+  const digests = await traceVoiceMedia(page);
+  const catalog: ChapterCatalog = await (
+    await request.get(`/chapter-packs/${CHAPTER_CATALOG_FILE}`)
+  ).json();
+  const manifest: VoicePackManifest = await (
+    await request.get(`/chapter-packs/${voiceManifestPath(catalog.chapters.home.voicePack!)}`)
+  ).json();
+  await enterApp(page);
+  await readyOfflineShell(page, context);
+  await click(page, 'Configuración');
+  for (const item of [
+    {
+      button: 'Escuchar a Sam',
+      phrase: 'Hi! My name is Sam.',
+      characterId: 'sam',
+      purpose: 'story-dialogue',
+      profileId: 'sam.us.v1',
+    },
+    {
+      button: 'Escuchar a Luz',
+      phrase: 'Hello! I’m Luz. Welcome!',
+      characterId: 'luz',
+      purpose: 'story-dialogue',
+      profileId: 'luz.us.v1',
+    },
+    {
+      button: 'Escuchar la narración',
+      phrase: 'hello',
+      characterId: 'narrator',
+      purpose: 'vocabulary',
+      profileId: 'narrator.us.v1',
+    },
+  ]) {
+    const clip = findVoiceAsset(manifest, 'home', item)?.asset;
+    expect(clip?.engine).toBe('kokoro-onnx');
+    const before = (await digests()).length;
+    await click(page, item.button);
+    await expect.poll(async () => (await digests()).slice(before)).toEqual([clip!.sha256]);
+  }
+  expect(await page.evaluate(() => (window as any).__speechCalls)).toEqual([]);
 });
 
 test('failed or cancelled assessment playback never records listening', async ({

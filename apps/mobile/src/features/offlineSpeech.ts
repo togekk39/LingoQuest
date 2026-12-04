@@ -15,7 +15,7 @@ export function useOfflineSpeech(chapterId?: string, purpose: VoiceCue['purpose'
     useVoicePlayback(chapterId);
   const playOffline = useCallback(
     async (text: string, cue?: Omit<VoiceCue, 'phrase'>, signal?: AbortSignal) => {
-      return play([{ phrase: text, purpose, allowSystemFallback: true, ...cue }], { signal });
+      return play([{ phrase: text, purpose, ...cue }], { signal });
     },
     [play, purpose],
   );

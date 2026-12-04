@@ -6,6 +6,7 @@ import {
   chapterMaterialRevision,
   findVoiceAsset,
   parseVoicePackManifest,
+  PRODUCTION_VOICE_PROFILE_VERSION,
   verifyVoiceAsset,
   voicePackFiles,
   voicePackManifestSchema,
@@ -73,6 +74,53 @@ test('voice manifests verify immutable bytes and count shared media only once', 
     voicePackManifestSchema.safeParse({
       ...manifest,
       aliases: { home: { 'Unknown audio': 'missing-asset' } },
+    }).success,
+    false,
+  );
+});
+
+test('production resolves the requested role and pronunciation ahead of a legacy alias', () => {
+  const pastSha = hash(mp3.slice(1));
+  const production: VoicePackManifest = {
+    ...manifest,
+    profileVersion: PRODUCTION_VOICE_PROFILE_VERSION,
+    assets: {
+      present: { ...media, engine: 'kokoro-onnx' },
+      past: { ...media, context: 'past', sha256: pastSha, engine: 'kokoro-onnx' },
+      luz: { ...media, characterId: 'luz', profileId: 'luz.v1', engine: 'kokoro-onnx' },
+      historical: { ...media, purpose: 'legacy', engine: 'historical' },
+    },
+    aliases: { home: { [media.text]: 'historical' } },
+  };
+  const request = { phrase: media.text, purpose: media.purpose };
+  assert.equal(findVoiceAsset(production, 'home', request), undefined);
+  assert.equal(findVoiceAsset(production, 'home', { ...request, characterId: 'sam' }), undefined);
+  assert.equal(
+    findVoiceAsset(production, 'home', { ...request, characterId: 'sam', context: 'past' })?.asset
+      .sha256,
+    pastSha,
+  );
+  assert.equal(
+    findVoiceAsset(production, 'home', { ...request, characterId: 'luz' })?.assetId,
+    'luz',
+  );
+  assert.equal(
+    findVoiceAsset(production, 'home', { ...request, characterId: 'luz', purpose: 'assessment' }),
+    undefined,
+  );
+});
+
+test('delivery chunks index every unique file once and account for all bytes', () => {
+  const chunk = { sha256: hash(mp3), sizeBytes: mp3.length, assets: [media.sha256] };
+  assert.equal(voicePackManifestSchema.safeParse({ ...manifest, chunks: [chunk] }).success, true);
+  assert.equal(
+    voicePackManifestSchema.safeParse({ ...manifest, chunks: [chunk, chunk] }).success,
+    false,
+  );
+  assert.equal(
+    voicePackManifestSchema.safeParse({
+      ...manifest,
+      chunks: [{ ...chunk, sizeBytes: mp3.length + 1 }],
     }).success,
     false,
   );

@@ -11,16 +11,20 @@ export function useChapterAudio(chapterId = 'home') {
   } = useVoicePlayback(chapterId);
   const play = useCallback(
     (phrase: string, cue?: Omit<VoiceCue, 'phrase'>, autoplay = false) =>
-      playCues([{ phrase, purpose: 'reference', allowSystemFallback: true, ...cue }], { autoplay }),
+      playCues([{ phrase, purpose: 'reference', ...cue }], { autoplay }),
     [playCues],
   );
   const playSequence = useCallback(
-    async (phrases: readonly string[], onSelect?: (index: number) => void) => {
+    async (
+      phrases: readonly string[],
+      onSelect?: (index: number) => void,
+      cue?: Omit<VoiceCue, 'phrase'>,
+    ) => {
       await playCues(
         phrases.map((phrase) => ({
           phrase,
           purpose: 'grammar-example',
-          allowSystemFallback: true,
+          ...cue,
         })),
         { onSelect },
       );

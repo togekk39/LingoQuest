@@ -129,7 +129,11 @@
           "phonemes": "ɹɛd.",
           "startSeconds": 35.268
         }
-      ]
+      ],
+      "voiceApproval": {
+        "date": "2026-12-04",
+        "scope": "listened-voice"
+      }
     },
     {
       "path": "us-female.mp3",
@@ -258,7 +262,11 @@
           "phonemes": "ɹɛd.",
           "startSeconds": 33.166
         }
-      ]
+      ],
+      "voiceApproval": {
+        "date": "2026-12-04",
+        "scope": "listened-voice"
+      }
     },
     {
       "path": "uk-male.mp3",
@@ -387,7 +395,11 @@
           "phonemes": "ɹɛd.",
           "startSeconds": 41.435
         }
-      ]
+      ],
+      "voiceApproval": {
+        "date": "2026-12-04",
+        "scope": "listened-voice"
+      }
     },
     {
       "path": "uk-female.mp3",
@@ -516,7 +528,11 @@
           "phonemes": "ɹɛd.",
           "startSeconds": 35.231
         }
-      ]
+      ],
+      "voiceApproval": {
+        "date": "2026-12-04",
+        "scope": "listened-voice"
+      }
     },
     {
       "path": "us-narrator.mp3",
@@ -645,7 +661,11 @@
           "phonemes": "ɹɛd.",
           "startSeconds": 32.916
         }
-      ]
+      ],
+      "voiceApproval": {
+        "date": "2026-12-04",
+        "scope": "listened-voice"
+      }
     },
     {
       "path": "piper-reference.mp3",

@@ -205,7 +205,7 @@ export function ChapterPackView({
           playing={playing === line.en}
           onPlay={(word) => {
             void play(word, {
-              purpose: 'vocabulary',
+              purpose: 'travel-vocabulary',
               context: `card-${lessonIndex + 1}:vocabulary:${index + 1}`,
             });
             void recordActivity({ stage: 'vocabulary', word }).catch(() => {});

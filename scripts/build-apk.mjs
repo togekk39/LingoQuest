@@ -166,7 +166,8 @@ if (!bundleContains(CHAPTER_CATALOG_FILE))
   throw new Error('APK bundle is missing the current chapter catalog reference.');
 if (packRef && /^[a-f0-9]{40}$/.test(packRef) && !bundleContains(packRef))
   throw new Error('APK bundle is missing the pinned chapter catalog commit.');
-const catalog = JSON.parse(await readFile(join(chapterPacks, CHAPTER_CATALOG_FILE), 'utf8'));
+const catalogBody = await readFile(join(chapterPacks, CHAPTER_CATALOG_FILE), 'utf8');
+const catalog = JSON.parse(catalogBody);
 const home = JSON.parse(
   await readFile(join(chapterPacks, String(catalog.chapters.home.revision), 'home.json'), 'utf8'),
 ).story;
@@ -252,6 +253,14 @@ await writeFile(
       version: releaseVersion || null,
       versionCode,
       commit,
+      catalog: {
+        filename: CHAPTER_CATALOG_FILE,
+        commit: packRef || null,
+        sha256: createHash('sha256').update(catalogBody).digest('hex'),
+        voicePacks: Object.fromEntries(
+          Object.entries(catalog.chapters).map(([id, entry]) => [id, entry.voicePack ?? null]),
+        ),
+      },
       architectures: architectures.split(','),
       standalone: true,
       signing: 'public-template-preview-key-not-for-store-release',

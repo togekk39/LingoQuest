@@ -268,12 +268,27 @@ async function main() {
     for (let version = catalogVersion - 1; version >= 1; version--) {
       const earlier = version === catalogVersion - 1 ? previousCatalog : await readCatalog(version);
       await verifyCatalog(earlier, false);
+      if (version === 17) {
+        for (const [id, entry] of Object.entries(later.chapters)) {
+          const { voicePack, ...core } = entry;
+          const { voicePack: _priorVoice, ...priorCore } = earlier.chapters[id];
+          assert.deepEqual(core, priorCore, `${id}: production voice changed the core artifact`);
+          assert.ok(voicePack && voicePack.revision === 2, `${id}: missing production voice`);
+        }
+      }
       if (version === splitVoiceCatalog - 1) await verifySplitVoiceMigration(later, earlier);
       if (version === 14) await verifyVoiceOnlyRevisions(later, earlier);
       later = earlier;
     }
     return;
   }
+  if (
+    catalogVersion > splitVoiceCatalog &&
+    !process.argv.some((arg) => arg.startsWith('--chapter='))
+  )
+    throw new Error(
+      'Use voices:publish to assemble the production catalog from verified neural renders.',
+    );
   const requested = process.argv.find((arg) => arg.startsWith('--chapter='))?.slice(10);
   const targets = requested ? route.filter(({ id }) => id === requested) : route;
   const splitVoice = process.argv.includes('--split-voice');

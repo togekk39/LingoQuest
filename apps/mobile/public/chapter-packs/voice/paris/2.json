@@ -1,0 +1,191 @@
+{
+  "format": "lingoquest-voice-pack",
+  "schemaVersion": 1,
+  "id": "paris",
+  "revision": 2,
+  "profileVersion": "kokoro-production-v1",
+  "compatibleChapters": {
+    "paris": [
+      6
+    ]
+  },
+  "assets": {
+    "voice.paris.nina.us.v1.lesson-dialogue.4557570437bf7b10f15f40378a42c795": {
+      "text": "I like art that shows what everyday life is like. Which exhibit would you recommend?",
+      "profileId": "paris.nina.us.v1",
+      "characterId": "paris.nina",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "1ece2e7e2444de518c3c335c96c5fa471fdabb814ef893e3d36fe1a9dc8ab9d6",
+      "sizeBytes": 28224
+    },
+    "voice.paris.alex.us.v1.lesson-dialogue.e7029e0b92b204c6e883b410c695e948": {
+      "text": "Try the photo exhibit, which shows what Paris looked like a hundred years ago.",
+      "profileId": "paris.alex.us.v1",
+      "characterId": "paris.alex",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "cfb17bc948521afc2bb8416c078c68d98e1e6d6a7cd83dd13b20f32e318ba5b7",
+      "sizeBytes": 26352
+    },
+    "voice.paris.nina.us.v1.lesson-dialogue.067d045782591900b15d1823d63ad103": {
+      "text": "What about the sculpture gallery? My brother likes artists who work with wood.",
+      "profileId": "paris.nina.us.v1",
+      "characterId": "paris.nina",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "a37ade8379d4903068f544e6e61ad02b756713f2a345fe5300e9c9a84c3995dc",
+      "sizeBytes": 23616
+    },
+    "voice.paris.alex.us.v1.lesson-dialogue.0fa37bd7f798b82b1fc865e0f8ce841f": {
+      "text": "He might enjoy that one. I would start with the photos because you can see how people lived.",
+      "profileId": "paris.alex.us.v1",
+      "characterId": "paris.alex",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "d0d5ceff02e9b9c2c2f15b9d9ea8c42f1353c54b865df80cda1bc6200e521129",
+      "sizeBytes": 29952
+    },
+    "voice.narrator.us.v1.travel-vocabulary.7cca22574f004adc039a1773e1d54cf7": {
+      "text": "exhibit",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "5dd326bc53e1f1dddb9c1c036b0d8fde728aac6eca3dde5832758e3a1dba06e5",
+      "sizeBytes": 4752
+    },
+    "voice.narrator.us.v1.travel-vocabulary.713e76a29b918cdb46e64b2928a3ae8d": {
+      "text": "sculpture",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "69d0516d9a2cbda885810777d3193d43a8ce5ddb19d9118d8d68d655c67786f8",
+      "sizeBytes": 5328
+    },
+    "voice.narrator.us.v1.travel-vocabulary.565776acd731a5ce6b22cf467fdd1b2c": {
+      "text": "everyday life",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "4868239d7ff73ed12cde9abb5479ed5713110b16a5baba44fa3cbb7f034ed44c",
+      "sizeBytes": 6192
+    },
+    "voice.narrator.us.v1.travel-vocabulary.709c6b6bcad4e3b702743dd16f856334": {
+      "text": "recommend",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "400e3d64bc21756d1358da98fd51bfc6ee17cbd74ebe79235b124574a9d57282",
+      "sizeBytes": 4896
+    },
+    "voice.narrator.us.v1.travel-vocabulary.289a16927dd3da280368a2d640ec7835": {
+      "text": "art market",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "1bebc9a4593fdb59ec16f855fd8c4b438ba6bf5b421d5638d0b21f2ac9cad46c",
+      "sizeBytes": 5760
+    },
+    "voice.narrator.us.v1.travel-vocabulary.7f72c8c3b8a785082e590d842512834f": {
+      "text": "local artists",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "ef93e1f4f097dbee5f00b59b4311ca453bdfc18fa4d8bbca3b7e4733bd974684",
+      "sizeBytes": 6768
+    },
+    "voice.narrator.us.v1.pronunciation.5bd0bafe5a0914c21ac3fb18fb923271": {
+      "text": "I would recommend the weekend art market because you like being outdoors. You can meet artists who live in the neighborhood.",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "pronunciation",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "00bb0943684c7db68806bc95c23652431dbb6be840a9974c0013228bdbbea408",
+      "sizeBytes": 41616
+    }
+  },
+  "aliases": {
+    "paris": {
+      "I like art that shows what everyday life is like. Which exhibit would you recommend?": "voice.paris.nina.us.v1.lesson-dialogue.4557570437bf7b10f15f40378a42c795",
+      "Try the photo exhibit, which shows what Paris looked like a hundred years ago.": "voice.paris.alex.us.v1.lesson-dialogue.e7029e0b92b204c6e883b410c695e948",
+      "What about the sculpture gallery? My brother likes artists who work with wood.": "voice.paris.nina.us.v1.lesson-dialogue.067d045782591900b15d1823d63ad103",
+      "He might enjoy that one. I would start with the photos because you can see how people lived.": "voice.paris.alex.us.v1.lesson-dialogue.0fa37bd7f798b82b1fc865e0f8ce841f",
+      "exhibit": "voice.narrator.us.v1.travel-vocabulary.7cca22574f004adc039a1773e1d54cf7",
+      "sculpture": "voice.narrator.us.v1.travel-vocabulary.713e76a29b918cdb46e64b2928a3ae8d",
+      "everyday life": "voice.narrator.us.v1.travel-vocabulary.565776acd731a5ce6b22cf467fdd1b2c",
+      "recommend": "voice.narrator.us.v1.travel-vocabulary.709c6b6bcad4e3b702743dd16f856334",
+      "art market": "voice.narrator.us.v1.travel-vocabulary.289a16927dd3da280368a2d640ec7835",
+      "local artists": "voice.narrator.us.v1.travel-vocabulary.7f72c8c3b8a785082e590d842512834f",
+      "I would recommend the weekend art market because you like being outdoors. You can meet artists who live in the neighborhood.": "voice.narrator.us.v1.pronunciation.5bd0bafe5a0914c21ac3fb18fb923271"
+    }
+  },
+  "chunks": [
+    {
+      "assets": [
+        "00bb0943684c7db68806bc95c23652431dbb6be840a9974c0013228bdbbea408",
+        "1bebc9a4593fdb59ec16f855fd8c4b438ba6bf5b421d5638d0b21f2ac9cad46c",
+        "1ece2e7e2444de518c3c335c96c5fa471fdabb814ef893e3d36fe1a9dc8ab9d6",
+        "400e3d64bc21756d1358da98fd51bfc6ee17cbd74ebe79235b124574a9d57282",
+        "4868239d7ff73ed12cde9abb5479ed5713110b16a5baba44fa3cbb7f034ed44c",
+        "5dd326bc53e1f1dddb9c1c036b0d8fde728aac6eca3dde5832758e3a1dba06e5",
+        "69d0516d9a2cbda885810777d3193d43a8ce5ddb19d9118d8d68d655c67786f8",
+        "a37ade8379d4903068f544e6e61ad02b756713f2a345fe5300e9c9a84c3995dc",
+        "cfb17bc948521afc2bb8416c078c68d98e1e6d6a7cd83dd13b20f32e318ba5b7",
+        "d0d5ceff02e9b9c2c2f15b9d9ea8c42f1353c54b865df80cda1bc6200e521129",
+        "ef93e1f4f097dbee5f00b59b4311ca453bdfc18fa4d8bbca3b7e4733bd974684"
+      ],
+      "sha256": "185ec9b47ff5aded2730697fedaa322e5fb83db903e71f410db17350a55095e8",
+      "sizeBytes": 183456
+    }
+  ]
+}

@@ -103,7 +103,7 @@ test('Salvador coordinates two offline teams and restores a selected teammate, s
   context,
   request,
 }) => {
-  test.setTimeout(480_000);
+  test.setTimeout(360_000);
   await page.setViewportSize({ width: 414, height: 850 });
   const catalog: ChapterCatalog = await (
     await request.get(`/chapter-packs/${CHAPTER_CATALOG_FILE}`)
@@ -338,15 +338,18 @@ test('Brazil card evidence survives updating from catalog v10', async ({
   await map(page);
   const card = page.getByTestId('chapter-lesson-brazil');
   await expect(page.getByRole('heading', exact('El almuerzo en equipo'))).toBeVisible();
-  if (cardPack.lesson.question.listening)
-    await card.getByRole('button', exact('Ver la transcripción')).click();
+  expect(cardPack.lesson.question.listening).toBeDefined();
   await card
     .getByRole(
       'radio',
       exact(cardPack.lesson.question.options[cardPack.lesson.question.answerIndex]),
     )
     .click();
-  await card.getByRole('button', exact('Comprobar respuesta')).click();
+  const submit = card.getByRole('button', exact('Comprobar respuesta'));
+  await expect(submit).toBeDisabled();
+  await card.getByRole('button', exact('Escuchar el mensaje')).click();
+  await expect(submit).toBeEnabled();
+  await submit.click();
   await expect(card.getByText(/^¡Muy bien!/)).toBeVisible();
   const before = ((await state(page)) as OfflineState).unifiedLearning.evidence.find(
     ({ exerciseId, activity }) =>
@@ -354,7 +357,9 @@ test('Brazil card evidence survives updating from catalog v10', async ({
   )!;
   expect(before).toMatchObject({
     materialVersion: `brazil:${prior.chapters.brazil.revision}`,
+    outcome: 'target',
     independent: false,
+    aids: ['guided'],
   });
   await context.unroute(catalog);
   const downloaded = page.waitForResponse(

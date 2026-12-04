@@ -95,3 +95,38 @@ The comparison uses Kokoro v1.0 for the provisional US and UK voices and the US 
 | Integration        | Exercise a previous chapter installation and backup, Lisbon Revision 21 material and checkpoint continuation, the first five adventures' dynamic replies, and the canonical 20 chapters and 83 goals. Confirm Miami still opens its existing card.                                                                                                                                                                                                                         |
 
 Human voice selection, language and pronunciation review, and physical Android acceptance require separate results. Keep the final mass voice publication pending until the role voices and key teaching samples are approved. [Chapter standard](PHASE_5D_CHAPTER_STANDARD.md)
+
+## Production batch and how to read the reports
+
+The December 4, 2026 approval covers the five auditioned Kokoro styles and the general NPC batch direction. The profile registry records the exact locale, voice ID, generation rate and scope for each character. The production batch uses Kokoro-82M 1.0 INT8 and the pinned styles. Piper remains a historical reference.
+
+The quality report lists normalized English, phonemes, decoded duration, peak and RMS in dBFS, sample rate, checksums and review state. Checks validate signal presence, sample format, duration and clipping. Isolated heteronyms use explicit pronunciation contexts. A voice approval and an automated audio check leave the individual listening review pending.
+
+The 284 historical formal listening occurrences retain their audio digests. The exceptions in the quality report have a chapter, activity, source, assigned recording ID and checksum. A newer assessment would require a separately reviewed recording, identity and digest. The coverage report counts these exact listening clips in packaged playback and separately reports raw Kokoro and approved-or-historical coverage. The latter describes the applicable release target. [Catalog v18](../apps/mobile/public/chapter-packs/catalog-v18.json) · [Quality and exceptions](PHASE_5D_VOICE_QUALITY.json) · [Voice profiles](../content/voice/profiles.v1.json)
+
+### Browser regressions
+
+| Journey            | Regression check                                                                                                                                                     |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Phase 5C progress  | Guided listening explains the practice state. The evidence ledger asserts that writing and dialogue playback never add independent listening evidence.               |
+| Salvador           | Advance after the expected vocabulary step is rendered. Exercise the normal team journey and streamed chapter download within the existing 360-second budget.        |
+| Brazil catalog v10 | Start with the original embedded listening. Confirm submission is disabled until the clip finishes, then verify the guided answer evidence survives the update.      |
+| STT                | Start from idle, release a playing reference before recognition, exercise a failed media pause and confirm the audio-preparation error leaves recognition retryable. |
+| Home origin        | Complete the real origin and story entry after the first-chapter initialization. Let the chapter download and save before taking the browser offline.                |
+
+Review actual Home first-use, Cartagena's replaced order and final bill, and Lisbon plan replies at both playback speeds. On a physical Android device, check startup with English system TTS unavailable, airplane-mode playback after a restart, recording after an active clip, and interruptions from Home through Lisbon. Browser and Android build runs, individual listening, and physical-device trials are distinct results.
+
+## Verified v18 coverage
+
+The inventory covers 4,676 playback occurrences, including 4,113 in the six adventures and 745 state-dependent replies. The 4,392 Kokoro production occurrences use 2,340 distinct MP3s. All 284 historical listening occurrences retain their exact recording. The inventory adds 290 existing Study vocabulary-example playback locations.
+
+The 2,786 distinct MP3s across the 20 manifests total 28,427,440 bytes. Home delivers 562 files in 4 chunk requests. Revision 1 used up to 326 individual MP3 requests on a cold download. The chapter breakdown gives the total cold download and voice media size. [Chapter breakdown](PHASE_5D_VOICE_COVERAGE.json)
+
+### Samples from the distributed recordings
+
+- Home · Sam · Hi! My name is Sam. [MP3](../apps/mobile/public/chapter-packs/voice/assets/1b6eb39459ac72413088c27d0c2bebbd028d3cedfdcefb5b22431087f4dcc673.mp3)
+- Home · Luz · Hello! I’m Luz. Welcome! [MP3](../apps/mobile/public/chapter-packs/voice/assets/87ab11fbe938f01b5dfc43d6badd2fba007c218199405541fbaa0be62884fe2f.mp3)
+- Home · narrator · The ship is near the sheep. [MP3](../apps/mobile/public/chapter-packs/voice/assets/e940ab6de41d5ffa52f1707f9af6f9224863961dc9748f4e843f34ae26fc16f2.mp3)
+- Cartagena · Alba’s order recap · And a bottle of water. [MP3](../apps/mobile/public/chapter-packs/voice/assets/2e494142c2e313a7ec479735711f2810e4364d5acbeb1007a407f6a1df08765c.mp3)
+- Cartagena · Alba’s bill · Your total is COP 31,000. [MP3](../apps/mobile/public/chapter-packs/voice/assets/1d3de1faa12f83e4875f7ceb359ba972349485fa68c6dd5d9a6ee77074ca3af0.mp3)
+- Lisbon · Inês’s proposal reply · That works for us. I can check the venue. [MP3](../apps/mobile/public/chapter-packs/voice/assets/f21d2927c01c1409ebc0ee704adad5a66c7a7b7cf528b3d91a3569fdf2d85a43.mp3)

@@ -43,3 +43,9 @@ The voice manifest is at `voice/<id>/<revision>.json`, and an MP3 is at `voice/a
 Run the chapter pack verifier and the voice audit before creating the APK. Preserve old catalog and revision URLs and use the explicit development commit for each APK and its matching resources. Keep reviewed listening stimuli on their assigned recording. [Voice architecture](PHASE_5D_UNIFIED_VOICE_ARCHITECTURE.md) · [Voice validation](PHASE_5D_VOICE_VALIDATION.md)
 
 To reproduce the v17 migration from v16, use `npm run packs:chapters -- --split-voice`. It preserves the original audio bytes and moves them out of the six core packages while retaining the reviewed content. [Voice validation](PHASE_5D_VOICE_VALIDATION.md)
+
+### Production voice revision
+
+Catalog v18 retains the v17 core bytes and ships voice revision 2 for all destinations. Clients fetch the MP3 sequence listed in each chunk at `voice/chunks/<sha256>.bin`. The manifest pins each chunk and each MP3 by digest and length. Older catalogs continue to use their published delivery format. The MP3 URLs also support inspection and representative samples.
+
+Export the current inventory with `npm run --silent voices:audit -- --requirements`. Use the pinned renderer with `--production` to render the non-assessment requests, or download the shard artifacts from the **Render pinned chapter voices** workflow. To assemble v18, run `npm run voices:publish -- <inventory.json> <candidate-directories...>`. The assembler checks the exact requests, PCM-derived measurements and media checksums, preserves historical assessment bytes and writes immutable manifests and chunks. After updating the catalog pointer, refresh and verify the coverage reports. [Voice validation](PHASE_5D_VOICE_VALIDATION.md)

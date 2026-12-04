@@ -51,16 +51,25 @@ type Asset = {
 };
 type QualityReport = {
   profileVersion: string;
-  model: typeof registry.models['kokoro-v1.0-int8'];
-  quality: Record<string, {
-    sha256: string;
-    voiceProfileId: string;
-    voiceId: string;
-    normalizedText: string;
-    phonemes: string;
-    status: string;
-    audio: { durationSeconds: number; peakDbfs: number; rmsDbfs: number; sampleRateHz: number; bitrate: string };
-  }>;
+  model: (typeof registry.models)['kokoro-v1.0-int8'];
+  quality: Record<
+    string,
+    {
+      sha256: string;
+      voiceProfileId: string;
+      voiceId: string;
+      normalizedText: string;
+      phonemes: string;
+      status: string;
+      audio: {
+        durationSeconds: number;
+        peakDbfs: number;
+        rmsDbfs: number;
+        sampleRateHz: number;
+        bitrate: string;
+      };
+    }
+  >;
   exceptions: { chapterId: string; activityId: string; assetId: string; sha256: string }[];
 };
 type Catalog = Awaited<ReturnType<typeof loadCatalog>>;
@@ -394,39 +403,82 @@ async function main() {
         `Historical assessment audio changed: ${requirement.chapterId}/${requirement.activityId}`,
       );
     }
-  if (verify && CHAPTER_CATALOG_FILE === 'catalog-v18.json') {
-    const quality = JSON.parse(await readFile(new URL('PHASE_5D_VOICE_QUALITY.json', docs), 'utf8')) as QualityReport;
+  if (
+    verify &&
+    Object.values(current.manifests).some(
+      (manifest) => manifest.profileVersion === PRODUCTION_VOICE_PROFILE_VERSION,
+    )
+  ) {
+    const quality = JSON.parse(
+      await readFile(new URL('PHASE_5D_VOICE_QUALITY.json', docs), 'utf8'),
+    ) as QualityReport;
     assert.equal(quality.profileVersion, PRODUCTION_VOICE_PROFILE_VERSION);
     assert.deepEqual(quality.model, registry.models['kokoro-v1.0-int8']);
     const checked = new Set<string>();
-    const historical = new Map(quality.exceptions.map((item) => [JSON.stringify(item), item]));
-    for (const { requirement, current: { asset }, characterId } of rows) {
+    const historicalBytes = new Set(
+      rows.flatMap(({ baseline }) => (baseline.asset ? [baseline.asset.sha256] : [])),
+    );
+    const historicalKey = (
+      chapterId: string,
+      activityId: string,
+      assetId: string,
+      sha256: string,
+    ) => JSON.stringify([chapterId, activityId, assetId, sha256]);
+    const historical = new Set(
+      quality.exceptions.map((item) =>
+        historicalKey(item.chapterId, item.activityId, item.assetId, item.sha256),
+      ),
+    );
+    for (const {
+      requirement,
+      current: { asset },
+      characterId,
+    } of rows) {
       if (!asset) continue;
       if (requirement.purpose === 'assessment') {
-        const matching = quality.exceptions.some((exception) =>
-          exception.chapterId === requirement.chapterId &&
-          exception.activityId === requirement.activityId &&
-          exception.assetId === asset.id &&
-          exception.sha256 === asset.sha256,
+        const matching = historical.has(
+          historicalKey(requirement.chapterId, requirement.activityId, asset.id, asset.sha256),
         );
-        assert.ok(matching, `Missing historical exception: ${requirement.chapterId}/${requirement.activityId}`);
+        assert.ok(
+          matching,
+          `Missing historical exception: ${requirement.chapterId}/${requirement.activityId}`,
+        );
         continue;
       }
       if (checked.has(asset.id)) continue;
       const clip = quality.quality[asset.id];
       const profile = getVoiceProfile(characterId);
-      assert.ok(clip && profile && 'approval' in profile, `Missing production provenance: ${asset.id}`);
+      assert.ok(
+        clip && profile && 'approval' in profile,
+        `Missing production provenance: ${asset.id}`,
+      );
       assert.equal(clip.status, 'automated-verified');
       assert.equal(clip.sha256, asset.sha256);
+      assert.ok(
+        !historicalBytes.has(asset.sha256),
+        `Historical bytes assigned a production profile: ${asset.id}`,
+      );
       assert.equal(clip.voiceProfileId, profile.voiceProfileId);
       assert.equal(clip.voiceId, profile.voiceId);
-      assert.ok(clip.normalizedText && clip.phonemes && clip.audio.sampleRateHz === 24000
-        && clip.audio.bitrate === '48k' && clip.audio.durationSeconds >= 0.12 &&
-        clip.audio.durationSeconds <= 120 && clip.audio.peakDbfs < 0 && clip.audio.peakDbfs >= -32 &&
-        clip.audio.rmsDbfs >= -45 && clip.audio.rmsDbfs <= -8, `Invalid clip metrics: ${asset.id}`);
+      assert.ok(
+        clip.normalizedText &&
+          clip.phonemes &&
+          clip.audio.sampleRateHz === 24000 &&
+          clip.audio.bitrate === '48k' &&
+          clip.audio.durationSeconds >= 0.12 &&
+          clip.audio.durationSeconds <= 120 &&
+          clip.audio.peakDbfs < 0 &&
+          clip.audio.peakDbfs >= -32 &&
+          clip.audio.rmsDbfs >= -45 &&
+          clip.audio.rmsDbfs <= -8,
+        `Invalid clip metrics: ${asset.id}`,
+      );
       checked.add(asset.id);
     }
-    assert.equal(historical.size, rows.filter(({ requirement }) => requirement.purpose === 'assessment').length);
+    assert.equal(
+      historical.size,
+      rows.filter(({ requirement }) => requirement.purpose === 'assessment').length,
+    );
   }
   if (process.argv.includes('--requirements')) {
     console.log(
@@ -462,17 +514,26 @@ async function main() {
   const six = rows.filter(({ requirement }) => coreRpg.includes(requirement.chapterId));
   const versionInfo = (catalog: Catalog) =>
     Object.fromEntries(
-      Object.entries(catalog.catalog.chapters).map(([id, entry]) => [
-        id,
-        {
-          coreRevision: entry.revision,
-          materialRevision: chapterMaterialRevision(catalog.packs[id]),
-          coreBytes: entry.sizeBytes,
-          embeddedClips: Object.keys(catalog.packs[id].audio).length,
-          voiceAssets: Object.keys(catalog.manifests[id]?.aliases[id] ?? {}).length,
-          voicePack: entry.voicePack ?? null,
-        },
-      ]),
+      Object.entries(catalog.catalog.chapters).map(([id, entry]) => {
+        const manifest = catalog.manifests[id];
+        return [
+          id,
+          {
+            coreRevision: entry.revision,
+            materialRevision: chapterMaterialRevision(catalog.packs[id]),
+            coreBytes: entry.sizeBytes,
+            embeddedClips: Object.keys(catalog.packs[id].audio).length,
+            voiceAssets: Object.keys(manifest?.aliases[id] ?? {}).length,
+            voiceAssetIdentities: manifest ? Object.keys(manifest.assets).length : 0,
+            uniqueVoiceFiles: manifest ? voicePackFiles(manifest).size : 0,
+            deliveryChunks: manifest?.chunks?.length ?? 0,
+            totalDownloadBytes:
+              entry.sizeBytes +
+              (entry.voicePack ? entry.voicePack.sizeBytes + entry.voicePack.totalAssetBytes : 0),
+            voicePack: entry.voicePack ?? null,
+          },
+        ];
+      }),
     );
   const summary = {
     schemaVersion: 1,
@@ -515,7 +576,7 @@ async function main() {
     'formal_text',
     'speaker',
     'character_id',
-    'candidate_profile_id',
+    'assigned_profile_id',
     'context',
     'scope',
     'formal_assessment',
@@ -565,7 +626,7 @@ async function main() {
           row.activityId,
           row.entry,
           row.category,
-          voicePurpose(row),
+          requestedPurpose(row),
           row.text,
           row.speaker,
           characterId,

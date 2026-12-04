@@ -95,3 +95,38 @@ La comparación usa Kokoro v1.0 para las voces provisionales de EE. UU. y Reino 
 | Integración              | Prueba con una instalación y un respaldo anteriores, el material de Lisboa revisión 21 y la continuación desde un punto guardado, las respuestas dinámicas de las primeras cinco aventuras y los 20 capítulos y 83 objetivos canónicos. Comprueba que Miami siga abriendo la tarjeta existente.                                                                                                                                                                                                                                                                      |
 
 La elección humana de las voces, la revisión de lengua y pronunciación y la aceptación en Android físico se registran por separado. La publicación de las voces en todo el material queda pendiente hasta aprobar las de cada papel y las muestras didácticas clave. [Estándar de capítulos](PHASE_5D_CHAPTER_STANDARD.es-419.md)
+
+## Lote de producción y lectura de los informes
+
+La aprobación del 4 de diciembre de 2026 abarca las cinco muestras de Kokoro y la selección general de voces para el lote de personajes. El registro indica la variedad, el ID de la voz, la velocidad de generación y el alcance para cada personaje. El lote usa Kokoro-82M 1.0 INT8 y los estilos fijados. Piper sigue como referencia histórica.
+
+El informe de calidad enumera el inglés normalizado, los fonemas, la duración decodificada, el pico y nivel RMS en dBFS, la frecuencia de muestreo, las sumas y el estado de revisión. Las comprobaciones verifican señal audible, formato, duración y saturación. Los heterónimos aislados usan contextos de pronunciación explícitos. La aprobación de una voz y una comprobación automatizada mantienen pendiente la revisión auditiva de cada archivo.
+
+Las 284 apariciones de escucha formal histórica conservan sus sumas de audio. Las excepciones del informe de calidad incluyen capítulo, actividad, fuente, grabación asignada y suma. Una evaluación nueva requeriría una grabación, identidad y suma revisadas por separado. El informe cuenta los audios exactos al medir la reproducción empaquetada e informa por separado la cobertura de Kokoro y la de producción o excepción histórica. Esta última corresponde a la meta aplicable. [Catálogo v18](../apps/mobile/public/chapter-packs/catalog-v18.json) · [Calidad y excepciones](PHASE_5D_VOICE_QUALITY.json) · [Perfiles de voz](../content/voice/profiles.v1.json)
+
+### Regresiones en el navegador
+
+| Recorrido               | Comprobación                                                                                                                                                                                          |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Progreso de la fase 5C  | La escucha guiada explica el estado de práctica. El registro verifica que escribir o reproducir un diálogo deje intacta la evidencia de escucha independiente.                                        |
+| Salvador                | Avanza una vez que se muestra el paso de vocabulario esperado. Recorre la experiencia habitual del equipo y la descarga del capítulo dentro del límite de 360 segundos.                               |
+| Brasil con catálogo v10 | Empieza con la escucha integrada original. Confirma que el envío se habilita al terminar el audio y verifica que la evidencia guiada persista después de actualizar.                                  |
+| Reconocimiento          | Inicia sin reproducción activa, libera una referencia en reproducción antes de iniciar el reconocimiento, provoca un fallo al pausar y confirma que el error al preparar el audio permite reintentar. |
+| Lugar de origen         | Completa la selección de origen y la entrada a la historia tras la inicialización del primer capítulo. Deja que el capítulo termine de descargar y guardar antes de desconectar el navegador.         |
+
+Revisa el primer uso de Mi lugar de origen, el reemplazo del pedido y la cuenta final de Cartagena, y las respuestas de planificación de Lisboa a ambas velocidades. En Android físico, prueba el inicio sin voz del sistema en inglés, la reproducción en modo avión después de reiniciar, la grabación tras un audio activo y las interrupciones desde Mi lugar de origen hasta Lisboa. Los resultados del navegador, la compilación de Android, la revisión auditiva y las pruebas en dispositivos físicos se registran por separado.
+
+## Cobertura verificada de v18
+
+El inventario cubre 4 676 apariciones, incluidas 4 113 en las seis aventuras y 745 respuestas dinámicas. Las 4 392 apariciones de producción de Kokoro usan 2 340 MP3 distintos. Las 284 apariciones de escucha histórica conservan su grabación exacta. Se agregaron 290 ubicaciones de ejemplos de vocabulario de Aprender que ya existían en el currículo.
+
+Los 2 786 MP3 distintos de los 20 manifiestos ocupan 28 427 440 bytes en total. En Mi lugar de origen, los 562 archivos se entregan en 4 solicitudes de bloque. La revisión 1 usaba hasta 326 solicitudes de MP3 al descargar desde cero. El registro por capítulo incluye el total de la descarga en frío y el tamaño del paquete de voz. [Datos por capítulo](PHASE_5D_VOICE_COVERAGE.json)
+
+### Muestras de las grabaciones distribuidas
+
+- Mi lugar de origen · Sam · Hi! My name is Sam. [MP3](../apps/mobile/public/chapter-packs/voice/assets/1b6eb39459ac72413088c27d0c2bebbd028d3cedfdcefb5b22431087f4dcc673.mp3)
+- Mi lugar de origen · Luz · Hello! I’m Luz. Welcome! [MP3](../apps/mobile/public/chapter-packs/voice/assets/87ab11fbe938f01b5dfc43d6badd2fba007c218199405541fbaa0be62884fe2f.mp3)
+- Mi lugar de origen · narración · The ship is near the sheep. [MP3](../apps/mobile/public/chapter-packs/voice/assets/e940ab6de41d5ffa52f1707f9af6f9224863961dc9748f4e843f34ae26fc16f2.mp3)
+- Cartagena · resumen del pedido de Alba · And a bottle of water. [MP3](../apps/mobile/public/chapter-packs/voice/assets/2e494142c2e313a7ec479735711f2810e4364d5acbeb1007a407f6a1df08765c.mp3)
+- Cartagena · la cuenta de Alba · Your total is COP 31,000. [MP3](../apps/mobile/public/chapter-packs/voice/assets/1d3de1faa12f83e4875f7ceb359ba972349485fa68c6dd5d9a6ee77074ca3af0.mp3)
+- Lisboa · respuesta de Inês a una propuesta · That works for us. I can check the venue. [MP3](../apps/mobile/public/chapter-packs/voice/assets/f21d2927c01c1409ebc0ee704adad5a66c7a7b7cf528b3d91a3569fdf2d85a43.mp3)

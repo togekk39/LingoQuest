@@ -48,7 +48,7 @@ class VoicePronunciationTest(unittest.TestCase):
         self.assertEqual(self.lexicon.normalize('A book.', 'en-US'), 'A book.')
 
     def test_heteronyms_need_explicit_context_when_isolated(self):
-        for text in ('read', 'Live?', 'Close.'):
+        for text in ('read', 'Live?', 'Close.', 'present', 'record'):
             with self.subTest(text=text), self.assertRaises(ValueError):
                 self.lexicon.normalize(text, 'en-US')
         letter_transcript = lambda fragment, locale: fragment.strip()
@@ -56,6 +56,17 @@ class VoicePronunciationTest(unittest.TestCase):
         present = self.lexicon.phonemes('Read.', 'en-US', 'read.present', letter_transcript)
         self.assertEqual(past, 'ɹɛd.')
         self.assertEqual(present, 'ɹiːd.')
+        for word, noun, verb in (
+            ('present', 'ˈpɹɛzənt', 'pɹɪˈzɛnt'),
+            ('record', 'ˈɹɛkɔːd', 'ɹɪˈkɔːd'),
+        ):
+            with self.subTest(word=word):
+                self.assertEqual(
+                    self.lexicon.phonemes(word, 'en-GB', f'{word}.noun', letter_transcript), noun,
+                )
+                self.assertEqual(
+                    self.lexicon.phonemes(word, 'en-GB', f'{word}.verb', letter_transcript), verb,
+                )
 
     def test_decomposed_place_and_person_names(self):
         normalized = self.lexicon.normalize('Inês is in Belém.', 'en-US')

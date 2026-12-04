@@ -43,3 +43,9 @@ El manifiesto de voz se encuentra en `voice/<id>/<revision>.json`, y un MP3 en `
 Ejecuta el verificador de paquetes y la auditoría de voz antes de crear el APK. Conserva las URL de catálogos y revisiones anteriores y usa el commit de desarrollo correspondiente para cada APK y sus recursos. Conserva la grabación asignada a cada estímulo de escucha revisado. [Arquitectura de voz](PHASE_5D_UNIFIED_VOICE_ARCHITECTURE.es-419.md) · [Validación de voz](PHASE_5D_VOICE_VALIDATION.es-419.md)
 
 Para reproducir la migración de v16 a v17, usa `npm run packs:chapters -- --split-voice`. Conserva los bytes del audio original y los mueve fuera de los seis capítulos base sin alterar el contenido revisado. [Validación de voz](PHASE_5D_VOICE_VALIDATION.es-419.md)
+
+### Revisión de voz de producción
+
+El catálogo v18 conserva los archivos base de v17 y distribuye la revisión de voz 2 para todos los destinos. La app obtiene la secuencia de MP3 de cada bloque en `voice/chunks/<sha256>.bin`. El manifiesto fija la suma y el tamaño de cada bloque y MP3. Los catálogos anteriores siguen usando el formato con el que se publicaron. Las direcciones de los MP3 también permiten inspeccionarlos y compartir muestras.
+
+Exporta el inventario vigente con `npm run --silent voices:audit -- --requirements`. Usa el generador fijado con `--production` para generar las solicitudes ajenas a la evaluación, o descarga los resultados de **Render pinned chapter voices**. Para armar v18, ejecuta `npm run voices:publish -- <inventory.json> <candidate-directories...>`. El ensamblador comprueba las solicitudes exactas, las mediciones derivadas de la señal PCM y las sumas de verificación, conserva los archivos históricos de evaluación y escribe bloques y manifiestos inmutables. Después de cambiar el enlace al catálogo, actualiza y verifica los informes de cobertura. [Validación de voz](PHASE_5D_VOICE_VALIDATION.es-419.md)

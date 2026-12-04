@@ -1,0 +1,191 @@
+{
+  "format": "lingoquest-voice-pack",
+  "schemaVersion": 1,
+  "id": "london",
+  "revision": 2,
+  "profileVersion": "kokoro-production-v1",
+  "compatibleChapters": {
+    "london": [
+      6
+    ]
+  },
+  "assets": {
+    "voice.london.aviso-del-metro.gb.v1.lesson-dialogue.9476a75892a37c6c598b32a1eb75493e": {
+      "text": "Service to the town center is suspended until ten. Use the replacement bus from Exit Two.",
+      "profileId": "london.aviso-del-metro.gb.v1",
+      "characterId": "london.aviso-del-metro",
+      "locale": "en-GB",
+      "accent": "en-GB",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "49e8e6a15d6d17329b5bf61de3bef32d767c42cf080d22fea9e8c5fe4f58a4be",
+      "sizeBytes": 32544
+    },
+    "voice.london.aviso-del-bus.gb.v1.lesson-dialogue.40e254791710b4a767e8510d46cda569": {
+      "text": "The next replacement bus leaves at nine thirty and arrives downtown at nine fifty.",
+      "profileId": "london.aviso-del-bus.gb.v1",
+      "characterId": "london.aviso-del-bus",
+      "locale": "en-GB",
+      "accent": "en-GB",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "8f8dd298dea953e4156201e7c5f3166718f026ebab686920b21a895ada1174ea",
+      "sizeBytes": 31536
+    },
+    "voice.london.ellis.gb.v1.lesson-dialogue.c5c5c2845611f1d5953ccdf395428be6": {
+      "text": "My interview starts at nine forty-five. If I take the bus, I’ll be late.",
+      "profileId": "london.ellis.gb.v1",
+      "characterId": "london.ellis",
+      "locale": "en-GB",
+      "accent": "en-GB",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "3050ac36e187f8c9e71d0a2341d66c09a3de2e21200e8ca9b6bafb92d822054d",
+      "sizeBytes": 30672
+    },
+    "voice.london.robin.gb.v1.lesson-dialogue.93fe4f4f93e2a7a030433da666c67640": {
+      "text": "It’s a fifteen-minute walk from Exit One. When you reach the library, turn left.",
+      "profileId": "london.robin.gb.v1",
+      "characterId": "london.robin",
+      "locale": "en-GB",
+      "accent": "en-GB",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "fa5d1bea67271b7697f2e64b051e251033477afb11ebf1e8fb47fd22b00c81bf",
+      "sizeBytes": 26784
+    },
+    "voice.london.ellis.gb.v1.lesson-dialogue.156d26843437a22fb9cf359f2f4de06f": {
+      "text": "It’s nine twenty-five now. I’ll walk and text the office when I get there.",
+      "profileId": "london.ellis.gb.v1",
+      "characterId": "london.ellis",
+      "locale": "en-GB",
+      "accent": "en-GB",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "f1b1392576f08dd4b06259c6404d55dce6e27fb6b771762d588d51ca7e3dbc98",
+      "sizeBytes": 27504
+    },
+    "voice.narrator.us.v1.travel-vocabulary.7e181e700f317b81b8065d584c5a3fc0": {
+      "text": "service is suspended",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "b4c184d3202456aaff08e9ac16e6d14757bd7393739188c43502af4e2a407b81",
+      "sizeBytes": 11520
+    },
+    "voice.narrator.us.v1.travel-vocabulary.cd278da9e4d2f5389f6d19efd807b19d": {
+      "text": "replacement bus",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "d786459955dbbb7055ea7b71fda3f9f8442d256bbaef800d3351e91f8e94912c",
+      "sizeBytes": 7056
+    },
+    "voice.narrator.us.v1.travel-vocabulary.effbca608ecc1334c2c2a4a4047ef2c9": {
+      "text": "exit",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "c7c5b7beb20df01027fba16d54f5204798e67ebbd5ecb4eceb1ee5b929561b14",
+      "sizeBytes": 4320
+    },
+    "voice.narrator.us.v1.travel-vocabulary.216c9149aa1f41763634669f142bca8a": {
+      "text": "a fifteen-minute walk",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "19637185a305c76987e9447bc7ea08169b73f0776dce46fc5a599a7c181646f1",
+      "sizeBytes": 8064
+    },
+    "voice.narrator.us.v1.travel-vocabulary.562a8810ac415b3c8b8c58755dcebb83": {
+      "text": "turn left",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "ee847ca4c2a1e97f3a7de7bf331d4803aeaefdf64a1908c2c03aa33b50b64385",
+      "sizeBytes": 5040
+    },
+    "voice.narrator.us.v1.pronunciation.c07084629151d33cda7d90d2ac46931b": {
+      "text": "Subway service is suspended, so I’ll walk. If I leave now, I’ll arrive at nine forty. I’ll text when I get there.",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "pronunciation",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "1062782817dbbe2b97c0478ee23a340b838ee736f940175e5914d5fec0df2595",
+      "sizeBytes": 42768
+    }
+  },
+  "aliases": {
+    "london": {
+      "Service to the town center is suspended until ten. Use the replacement bus from Exit Two.": "voice.london.aviso-del-metro.gb.v1.lesson-dialogue.9476a75892a37c6c598b32a1eb75493e",
+      "The next replacement bus leaves at nine thirty and arrives downtown at nine fifty.": "voice.london.aviso-del-bus.gb.v1.lesson-dialogue.40e254791710b4a767e8510d46cda569",
+      "My interview starts at nine forty-five. If I take the bus, I’ll be late.": "voice.london.ellis.gb.v1.lesson-dialogue.c5c5c2845611f1d5953ccdf395428be6",
+      "It’s a fifteen-minute walk from Exit One. When you reach the library, turn left.": "voice.london.robin.gb.v1.lesson-dialogue.93fe4f4f93e2a7a030433da666c67640",
+      "It’s nine twenty-five now. I’ll walk and text the office when I get there.": "voice.london.ellis.gb.v1.lesson-dialogue.156d26843437a22fb9cf359f2f4de06f",
+      "service is suspended": "voice.narrator.us.v1.travel-vocabulary.7e181e700f317b81b8065d584c5a3fc0",
+      "replacement bus": "voice.narrator.us.v1.travel-vocabulary.cd278da9e4d2f5389f6d19efd807b19d",
+      "exit": "voice.narrator.us.v1.travel-vocabulary.effbca608ecc1334c2c2a4a4047ef2c9",
+      "a fifteen-minute walk": "voice.narrator.us.v1.travel-vocabulary.216c9149aa1f41763634669f142bca8a",
+      "turn left": "voice.narrator.us.v1.travel-vocabulary.562a8810ac415b3c8b8c58755dcebb83",
+      "Subway service is suspended, so I’ll walk. If I leave now, I’ll arrive at nine forty. I’ll text when I get there.": "voice.narrator.us.v1.pronunciation.c07084629151d33cda7d90d2ac46931b"
+    }
+  },
+  "chunks": [
+    {
+      "assets": [
+        "1062782817dbbe2b97c0478ee23a340b838ee736f940175e5914d5fec0df2595",
+        "19637185a305c76987e9447bc7ea08169b73f0776dce46fc5a599a7c181646f1",
+        "3050ac36e187f8c9e71d0a2341d66c09a3de2e21200e8ca9b6bafb92d822054d",
+        "49e8e6a15d6d17329b5bf61de3bef32d767c42cf080d22fea9e8c5fe4f58a4be",
+        "8f8dd298dea953e4156201e7c5f3166718f026ebab686920b21a895ada1174ea",
+        "b4c184d3202456aaff08e9ac16e6d14757bd7393739188c43502af4e2a407b81",
+        "c7c5b7beb20df01027fba16d54f5204798e67ebbd5ecb4eceb1ee5b929561b14",
+        "d786459955dbbb7055ea7b71fda3f9f8442d256bbaef800d3351e91f8e94912c",
+        "ee847ca4c2a1e97f3a7de7bf331d4803aeaefdf64a1908c2c03aa33b50b64385",
+        "f1b1392576f08dd4b06259c6404d55dce6e27fb6b771762d588d51ca7e3dbc98",
+        "fa5d1bea67271b7697f2e64b051e251033477afb11ebf1e8fb47fd22b00c81bf"
+      ],
+      "sha256": "f081f9d2675b13e0f81f95ad03e12d036897517abc6f1da75a42705bdd9598fa",
+      "sizeBytes": 227808
+    }
+  ]
+}

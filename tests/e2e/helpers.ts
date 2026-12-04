@@ -229,6 +229,7 @@ export async function labelFirstChapterAudio(
   page: Page,
   request: APIRequestContext,
   phrases: Record<string, string>,
+  legacyChapterRevision?: number,
 ) {
   const catalog: ChapterCatalog = await (
     await request.get(`/chapter-packs/${CHAPTER_CATALOG_FILE}`)
@@ -242,18 +243,37 @@ export async function labelFirstChapterAudio(
     (await (
       await request.get(`/chapter-packs/voice/${reference.id}/${reference.revision}.json`)
     ).json());
+  const legacy: ChapterPack | undefined = legacyChapterRevision
+    ? await (await request.get(`/chapter-packs/${legacyChapterRevision}/home.json`)).json()
+    : undefined;
   const sources = Object.fromEntries(
-    await Promise.all(
-      Object.entries(phrases).map(async ([label, phrase]) => {
-        const embedded = audio[phrase];
-        if (embedded) return [`data:${embedded.mimeType};base64,${embedded.dataBase64}`, label];
-        const asset = manifest?.assets[manifest.aliases.home[phrase]];
-        if (!asset) throw new Error(`Home voice file missing for ${phrase}.`);
-        const response = await request.get(`/chapter-packs/voice/assets/${asset.sha256}.mp3`);
-        expect(response.ok()).toBeTruthy();
-        return [`data:audio/mpeg;base64,${(await response.body()).toString('base64')}`, label];
-      }),
-    ),
+    (
+      await Promise.all(
+        Object.entries(phrases).map(async ([label, phrase]) => {
+          const digests = new Set(
+            Object.values(manifest?.assets ?? {})
+              .filter((asset) => asset.text === phrase)
+              .map((asset) => asset.sha256),
+          );
+          const embedded = [audio[phrase], legacy?.audio[phrase]].flatMap((asset) =>
+            asset ? [[`data:${asset.mimeType};base64,${asset.dataBase64}`, label]] : [],
+          );
+          if (!embedded.length && !digests.size)
+            throw new Error(`Home voice file missing for ${phrase}.`);
+          const packaged = await Promise.all(
+            [...digests].map(async (sha256) => {
+              const response = await request.get(`/chapter-packs/voice/assets/${sha256}.mp3`);
+              expect(response.ok()).toBeTruthy();
+              return [
+                `data:audio/mpeg;base64,${(await response.body()).toString('base64')}`,
+                label,
+              ];
+            }),
+          );
+          return [...embedded, ...packaged];
+        }),
+      )
+    ).flat(),
   );
   await page.addInitScript((sources) => {
     const labels = new Map<string, Promise<string | undefined>>();
@@ -275,6 +295,41 @@ export async function labelFirstChapterAudio(
     };
     window.chapterAudioLabel = async (uri) => labels.get(uri) ?? sources[uri];
   }, sources);
+}
+
+export async function traceVoiceMedia(page: Page) {
+  await page.addInitScript(() => {
+    const session = window as Window & { completedVoiceDigests: string[] };
+    session.completedVoiceDigests = [];
+    const original = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      if (this.src.startsWith('blob:')) {
+        const checksum = fetch(this.src)
+          .then((source) => source.arrayBuffer())
+          .then((buffer) => crypto.subtle.digest('SHA-256', buffer))
+          .then((buffer) =>
+            Array.from(new Uint8Array(buffer), (byte) => byte.toString(16).padStart(2, '0')).join(
+              '',
+            ),
+          )
+          .catch(() => undefined);
+        this.addEventListener(
+          'ended',
+          () => {
+            void checksum.then((digest) => {
+              if (digest) session.completedVoiceDigests.push(digest);
+            });
+          },
+          { once: true },
+        );
+      }
+      return original.call(this);
+    };
+  });
+  return () =>
+    page.evaluate(
+      () => (window as Window & { completedVoiceDigests: string[] }).completedVoiceDigests,
+    );
 }
 
 export async function capture(page: Page, name: string) {

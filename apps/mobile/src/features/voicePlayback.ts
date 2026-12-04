@@ -44,7 +44,8 @@ export type VoiceCue = {
 
 type ClipSource = 'voice-pack' | 'embedded' | 'bundled';
 type VoiceSource =
-  { kind: ClipSource; id: string; revision: number; profileId?: string } | { kind: 'system' };
+  | { kind: ClipSource; id: string; revision: number; profileId?: string }
+  | { kind: 'system'; reason: 'eligible-recording-missing' };
 export type VoicePlaybackState =
   | { status: 'ready' | 'cancelled' | 'missing' | 'corrupted' }
   | { status: 'failed'; source?: VoiceSource }
@@ -226,7 +227,12 @@ export function useVoicePlayback(chapterId = 'home') {
             accent: cue.accent,
             assessment,
           });
-          const mayUseHistorical = !cue.assetId && !cue.profileId && !cue.locale && !cue.accent;
+          const mayUseHistorical =
+            !(media.status === 'missing' && media.production) &&
+            !cue.assetId &&
+            !cue.profileId &&
+            !cue.locale &&
+            !cue.accent;
           const historical =
             media.status === 'missing' &&
             !assessment &&
@@ -283,7 +289,7 @@ export function useVoicePlayback(chapterId = 'home') {
           }
           if (selection.status === 'corrupted') return setStatus({ status: 'corrupted' });
           if (!assessment && cue.allowSystemFallback && settings.systemFallback) {
-            const system: VoiceSource = { kind: 'system' };
+            const system: VoiceSource = { kind: 'system', reason: 'eligible-recording-missing' };
             setStatus({ status: 'playing', source: system, rate });
             const played = await playSystemVoice(cue.phrase, { ...settings, rate }, run).catch(
               () => false,

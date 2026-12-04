@@ -94,3 +94,7 @@ Define turnos separados para consultar, proponer, acordar, confirmar y enviar un
 Registra las identidades de aprendizaje según un significado y una forma estables. Busca conflictos de tipo, forma y acepción antes de incorporar definiciones al registro canónico. Guarda las referencias por ítem independientemente del orden visual. Al corregir un ID anterior, usa el registro y la revisión reales, conserva su identidad anterior y pide evidencia nueva si el registro es ambiguo.
 
 Comprueba todo el enunciado admitido antes de autorizar un cambio. Prueba el consentimiento y el envío con texto contradictorio, acuerdos sobre otra opción y envíos repetidos al reanudar una partida. Comprueba que cada error tenga un refuerzo en otro contexto. Alterna explicaciones breves con tareas comunicativas. [Validación de Lisboa](PHASE_5D_LISBON_VALIDATION.es-419.md)
+
+## Voz de producción sin conexión para capítulos nuevos
+
+A partir de la fase 5D-3B, entrega con cada capítulo los perfiles de los personajes, diálogos fijos, respuestas admitidas, enseñanza, repaso, pronunciación de referencia y escucha asignada. Incluye las rutas de cada escenario admitido en el inventario de voz. Ejecuta la verificación estricta y comprueba la reproducción habitual sin conexión con la voz del sistema deshabilitada. Registra la pronunciación contextual, la calidad del audio y la revisión auditiva. Cambiar un estímulo de evaluación requiere una identidad y una suma nuevas y revisadas. [Voz unificada](PHASE_5D_UNIFIED_VOICE_ARCHITECTURE.es-419.md)

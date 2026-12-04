@@ -1,0 +1,191 @@
+{
+  "format": "lingoquest-voice-pack",
+  "schemaVersion": 1,
+  "id": "australia",
+  "revision": 2,
+  "profileVersion": "kokoro-production-v1",
+  "compatibleChapters": {
+    "australia": [
+      19
+    ]
+  },
+  "assets": {
+    "voice.australia.radio.gb.v1.lesson-dialogue.9a332d324a6a7118f69ed30bb5e484d4": {
+      "text": "Here’s the morning forecast for Bondi. Showers are likely after noon, but winds should stay light along the coast.",
+      "profileId": "australia.radio.gb.v1",
+      "characterId": "australia.radio",
+      "locale": "en-GB",
+      "accent": "en-GB",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "a22177f89c121973299e2ed8a8e642124b0d1593cf715bf51b8604a6e67ac907",
+      "sizeBytes": 43200
+    },
+    "voice.australia.guia.gb.v1.lesson-dialogue.2bd92d222972c4e4117dd5d22b8d4047": {
+      "text": "The latest advisory says gusts could hit the coast at eleven. The exposed part of the trail is closed, but the sheltered trail is still open.",
+      "profileId": "australia.guia.gb.v1",
+      "characterId": "australia.guia",
+      "locale": "en-GB",
+      "accent": "en-GB",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "d74f9a4196420bdfd9332c4ce442b46928769369bb6cb6cc54d79b8c1fd8d3c6",
+      "sizeBytes": 51984
+    },
+    "voice.sam.us.v1.lesson-dialogue.ee50485b7687e0d8c2591381ef606984": {
+      "text": "Although we may miss the rain, I’m worried about the wind. Even if the sky clears, part of the trail is still closed.",
+      "profileId": "sam.us.v1",
+      "characterId": "sam",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "43837ab2e5904623671d1c86ae38ebe735d629fb34765776ded3d84acb9c440b",
+      "sizeBytes": 44352
+    },
+    "voice.luz.us.v1.lesson-dialogue.35b3977d6ad962ae779af1ed5469a810": {
+      "text": "I see your point. Given the advisory and how tired the group is, I’d recommend taking a harbor ferry from Circular Quay if it’s running.",
+      "profileId": "luz.us.v1",
+      "characterId": "luz",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "d32877277e662e607641dcfd99962e7b939e1972e04b5dfd0626a3aae8565ca4",
+      "sizeBytes": 53712
+    },
+    "voice.australia.guia.gb.v1.lesson-dialogue.f9e300577b7298c21b5a5b3fc4c0fa5e": {
+      "text": "I’ll check the ferry service. If it’s suspended, let’s postpone the outing.",
+      "profileId": "australia.guia.gb.v1",
+      "characterId": "australia.guia",
+      "locale": "en-GB",
+      "accent": "en-GB",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "9cc077dea7cfb9ae0ae211ff9ca3af4a0eaa110853ddfa14e54e523031cd2bb6",
+      "sizeBytes": 24624
+    },
+    "voice.narrator.us.v1.travel-vocabulary.02f21f0cb81e4cb6052e78f5a007c5a9": {
+      "text": "gust",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "306252a1fba4797566ed83ce7614be0f0f205fc7edaf72751770efc4ddbd4271",
+      "sizeBytes": 3888
+    },
+    "voice.narrator.us.v1.travel-vocabulary.4f3a523cd63480315a78ceb19c14d9b7": {
+      "text": "sheltered trail",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "1a9958cc346dd061dd53a1b06875267136094e79d43495ecfd82610d3e0be738",
+      "sizeBytes": 6192
+    },
+    "voice.narrator.us.v1.travel-vocabulary.13f91092665c4be5a29a2d7b8423c372": {
+      "text": "postpone",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "c8813f79fd40b1a4948fd5b285c1c78b3fff89e6a36910af2d9aacfde4805a2e",
+      "sizeBytes": 5040
+    },
+    "voice.narrator.us.v1.travel-vocabulary.04dc5a015ceb36c25a44f4c170781400": {
+      "text": "advisory",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "2237d213a8ed4f7fdd7138438970a0963beba03e4d2d1259fa9550972b407694",
+      "sizeBytes": 5184
+    },
+    "voice.narrator.us.v1.travel-vocabulary.d20a8880865cd7ebfe5e707ec6065a3a": {
+      "text": "harbor ferry",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "d1214cb0d8066d3aeec5d91cf42ac080610b9c13596ebe0445efe4c8cb84fe34",
+      "sizeBytes": 8640
+    },
+    "voice.narrator.us.v1.pronunciation.2ee0468df59aefa669c7abbf7b2e56d5": {
+      "text": "Although the lower trail has better views, it could flood. Given the guide’s report, I’d recommend the higher trail. If that trail closes too, I’ll postpone the walk.",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "pronunciation",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "dcf4da4ccdf076965a575d6e4ff014d7a3318001dc870f080dd83a1367834849",
+      "sizeBytes": 60048
+    }
+  },
+  "aliases": {
+    "australia": {
+      "Here’s the morning forecast for Bondi. Showers are likely after noon, but winds should stay light along the coast.": "voice.australia.radio.gb.v1.lesson-dialogue.9a332d324a6a7118f69ed30bb5e484d4",
+      "The latest advisory says gusts could hit the coast at eleven. The exposed part of the trail is closed, but the sheltered trail is still open.": "voice.australia.guia.gb.v1.lesson-dialogue.2bd92d222972c4e4117dd5d22b8d4047",
+      "Although we may miss the rain, I’m worried about the wind. Even if the sky clears, part of the trail is still closed.": "voice.sam.us.v1.lesson-dialogue.ee50485b7687e0d8c2591381ef606984",
+      "I see your point. Given the advisory and how tired the group is, I’d recommend taking a harbor ferry from Circular Quay if it’s running.": "voice.luz.us.v1.lesson-dialogue.35b3977d6ad962ae779af1ed5469a810",
+      "I’ll check the ferry service. If it’s suspended, let’s postpone the outing.": "voice.australia.guia.gb.v1.lesson-dialogue.f9e300577b7298c21b5a5b3fc4c0fa5e",
+      "gust": "voice.narrator.us.v1.travel-vocabulary.02f21f0cb81e4cb6052e78f5a007c5a9",
+      "sheltered trail": "voice.narrator.us.v1.travel-vocabulary.4f3a523cd63480315a78ceb19c14d9b7",
+      "postpone": "voice.narrator.us.v1.travel-vocabulary.13f91092665c4be5a29a2d7b8423c372",
+      "advisory": "voice.narrator.us.v1.travel-vocabulary.04dc5a015ceb36c25a44f4c170781400",
+      "harbor ferry": "voice.narrator.us.v1.travel-vocabulary.d20a8880865cd7ebfe5e707ec6065a3a",
+      "Although the lower trail has better views, it could flood. Given the guide’s report, I’d recommend the higher trail. If that trail closes too, I’ll postpone the walk.": "voice.narrator.us.v1.pronunciation.2ee0468df59aefa669c7abbf7b2e56d5"
+    }
+  },
+  "chunks": [
+    {
+      "assets": [
+        "1a9958cc346dd061dd53a1b06875267136094e79d43495ecfd82610d3e0be738",
+        "2237d213a8ed4f7fdd7138438970a0963beba03e4d2d1259fa9550972b407694",
+        "306252a1fba4797566ed83ce7614be0f0f205fc7edaf72751770efc4ddbd4271",
+        "43837ab2e5904623671d1c86ae38ebe735d629fb34765776ded3d84acb9c440b",
+        "9cc077dea7cfb9ae0ae211ff9ca3af4a0eaa110853ddfa14e54e523031cd2bb6",
+        "a22177f89c121973299e2ed8a8e642124b0d1593cf715bf51b8604a6e67ac907",
+        "c8813f79fd40b1a4948fd5b285c1c78b3fff89e6a36910af2d9aacfde4805a2e",
+        "d1214cb0d8066d3aeec5d91cf42ac080610b9c13596ebe0445efe4c8cb84fe34",
+        "d32877277e662e607641dcfd99962e7b939e1972e04b5dfd0626a3aae8565ca4",
+        "d74f9a4196420bdfd9332c4ce442b46928769369bb6cb6cc54d79b8c1fd8d3c6",
+        "dcf4da4ccdf076965a575d6e4ff014d7a3318001dc870f080dd83a1367834849"
+      ],
+      "sha256": "946219c52033c06033a0baa516dfff859c6b00a5e615830e835adc0790212245",
+      "sizeBytes": 306864
+    }
+  ]
+}

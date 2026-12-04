@@ -23,6 +23,7 @@
     "packs:build": "tsx scripts/build-course-pack.ts",
     "packs:chapters": "tsx scripts/build-chapter-packs.ts",
     "voices:audit": "tsx scripts/audit-voice-coverage.ts",
+    "voices:publish": "tsx scripts/publish-neural-voice.ts",
     "voices:verify": "tsx scripts/audit-voice-coverage.ts --verify",
     "voices:verify-integrity": "tsx scripts/audit-voice-coverage.ts --verify-integrity",
     "curriculum:verify": "tsx scripts/verify-curriculum.ts",

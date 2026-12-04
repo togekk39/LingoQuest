@@ -131,7 +131,7 @@ export default function PronunciationFlow({ onClose }: { onClose: () => void }) 
                     accessibilityRole="button"
                     accessibilityLabel={`Escuchar: ${drill.textEn}`}
                     onPress={() => {
-                      void playOffline(drill.textEn);
+                      void playOffline(drill.textEn, { context: drill.category });
                     }}
                     style={s.control}
                   >

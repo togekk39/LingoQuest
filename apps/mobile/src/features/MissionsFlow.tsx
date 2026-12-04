@@ -3,6 +3,7 @@ import { useTheme } from '../theme';
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { BriefcaseBusiness, CheckCheck, MessageCircle, Plane, Volume2 } from 'lucide-react-native';
+import { getVoiceCharacterId } from '../../../../content/voice/registry';
 import { stopOfflineSpeech, useOfflineSpeech } from './offlineSpeech';
 import { api } from '../lib/api';
 import { Action, ErrorCard, useFeatureStyles, FlowFrame } from './FeatureUI';
@@ -201,7 +202,11 @@ export default function MissionsFlow({
                 accessibilityRole="button"
                 style={s.sound}
                 onPress={() => {
-                  void playOffline(step.promptEn);
+                  void playOffline(step.promptEn, {
+                    purpose: 'lesson-dialogue',
+                    characterId: getVoiceCharacterId('home', step.speaker),
+                    context: step.id,
+                  });
                 }}
               >
                 <Volume2 color={palette.teal} size={19} />

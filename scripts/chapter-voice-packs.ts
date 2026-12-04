@@ -5,8 +5,10 @@ import {
   assessmentVoiceKey,
   npcVoiceKey,
   parseVoicePackManifest,
+  PRODUCTION_VOICE_PROFILE_VERSION,
   verifyVoiceAsset,
   voiceAssetPath,
+  voiceChunkPath,
   voiceManifestPath,
   voicePackFiles,
   voicePackManifestSchema,
@@ -18,6 +20,17 @@ import {
 
 export const digest = (bytes: string | Uint8Array) =>
   createHash('sha256').update(bytes).digest('hex');
+
+export function isProductionMp3(bytes: Uint8Array) {
+  // The renderer emits raw 24 kHz mono MPEG-2 Layer III frames.
+  // El generador emite tramas MPEG-2 capa III mono de 24 kHz.
+  return (
+    bytes[0] === 0xff &&
+    (bytes[1] & 0xfe) === 0xf2 &&
+    (bytes[2] & 0x0c) === 0x04 &&
+    (bytes[3] & 0xc0) === 0xc0
+  );
+}
 
 export async function writeImmutable(path: URL, bytes: string | Buffer) {
   await mkdir(new URL('.', path), { recursive: true });
@@ -146,7 +159,15 @@ export async function checkSplitVoicePack(root: URL, pack: ChapterPack, entry: V
   for (const [sha256, asset] of voicePackFiles(manifest)) {
     const audio = await readFile(assetPath(root, sha256));
     assert.ok(verifyVoiceAsset(audio, asset), `${pack.chapterId}: invalid voice asset ${sha256}`);
+    if (asset.engine === 'kokoro-onnx' && asset.modelVersion === '1.0-int8')
+      assert.ok(isProductionMp3(audio), `${pack.chapterId}: wrong MP3 format ${sha256}`);
     files.set(sha256, audio);
+  }
+  for (const chunk of manifest.chunks ?? []) {
+    const bytes = await readFile(new URL(voiceChunkPath(chunk), root));
+    assert.equal(bytes.length, chunk.sizeBytes, `${pack.chapterId}: voice chunk size`);
+    assert.equal(digest(bytes), chunk.sha256, `${pack.chapterId}: voice chunk checksum`);
+    assert.ok(bytes.equals(Buffer.concat(chunk.assets.map((sha) => files.get(sha)!))));
   }
   const aliases = manifest.aliases[pack.chapterId] ?? {};
   const audio = Object.fromEntries(
@@ -166,7 +187,8 @@ export async function checkSplitVoicePack(root: URL, pack: ChapterPack, entry: V
     const assessment = manifest.assets[aliases[assessmentVoiceKey(phrase)]];
     assert.equal(assessment?.purpose, 'assessment', `${pack.chapterId}: assessment ${phrase}`);
     assert.equal(assessment?.text, phrase);
-    assert.equal(assessment?.sha256, ordinary.sha256, `${pack.chapterId}: assessment changed`);
+    if (manifest.profileVersion !== PRODUCTION_VOICE_PROFILE_VERSION)
+      assert.equal(assessment?.sha256, ordinary.sha256, `${pack.chapterId}: assessment changed`);
   }
   return { ...pack.audio, ...audio };
 }

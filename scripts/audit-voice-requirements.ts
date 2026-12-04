@@ -35,26 +35,27 @@ export type VoiceRequirement = {
   scope: 'authored' | 'bounded';
 };
 
-export function pronunciationContext({ activityId, text }: VoiceRequirement) {
-  switch (
-    text
-      .trim()
-      .replace(/[.!?]+$/, '')
-      .toLowerCase()
-  ) {
-    case 'read':
-      return 'read.present';
-    case 'live':
-      return 'live.verb';
-    case 'close':
-      return 'close.verb';
-    case 'present':
-      return activityId.includes('verb') ? 'present.verb' : 'present.noun';
-    case 'record':
-      return activityId.includes('noun') ? 'record.noun' : 'record.verb';
-    default:
-      return /^[A-Z](?:[ -][A-Z])+[.!?]?$/.test(text) ? 'spelling' : undefined;
-  }
+const reviewedPronunciations: Readonly<Record<string, string>> = {
+  'brazil/salvador-now/vocabulary/read': 'read.present',
+  'brazil/salvador-now/vocabulary/read/example': 'read.present',
+  'home/foundation-repair-command': 'read.present',
+  'home/foundation-repair-instructions-teach/example/2': 'read.present',
+  'home/foundation-repair-instructions-more-teach/example/2': 'close.verb',
+  'mexico/mexico-agreement/vocabulary/close': 'close.verb',
+  'mexico/mexico-others/vocabulary/read': 'read.present',
+  'mexico/mexico-routine/vocabulary/live': 'live.verb',
+  'mexico/travel-card/1/vocabulary/2': 'live.verb',
+  'mexico/travel-card/2/vocabulary/3': 'read.present',
+  'mexico/travel-card/3/vocabulary/9': 'close.verb',
+  'mexico/u02_l01/u02_l01_v03': 'live.verb',
+  'mexico/u02_l02/u02_l02_v02': 'read.present',
+};
+
+export function pronunciationContext({ chapterId, activityId, text }: VoiceRequirement) {
+  return (
+    reviewedPronunciations[`${chapterId}/${activityId}`] ??
+    (/^[A-Z](?:[ -][A-Z])+[.!?]?$/.test(text) ? 'spelling' : undefined)
+  );
 }
 
 export function voiceRequirements(packs: Record<string, ChapterPack>) {
@@ -102,10 +103,9 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
         add(`${id}/${word.id}`, word.en, 'vocabulary', entry, policy, {
           context: word.id,
         });
-      if (entry !== 'LearningFlow')
-        add(`${id}/${word.id}/example`, word.example.en, 'teaching', entry, policy, {
-          category: 'vocabulary-example',
-        });
+      add(`${id}/${word.id}/example`, word.example.en, 'teaching', entry, policy, {
+        category: 'vocabulary-example',
+      });
     }
     for (const [index, example] of lesson.grammar.examples.entries())
       add(`${id}/grammar/${index}`, example.en, 'teaching', entry, policy, {
