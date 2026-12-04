@@ -2,11 +2,16 @@ name: Render pinned chapter voices
 
 on:
   workflow_dispatch:
+    inputs:
+      retry_run:
+        description: 'Optional run ID with existing shard results'
+        type: string
   push:
     paths:
       - .github/workflows/voice-render.yml
 
 permissions:
+  actions: read
   contents: read
 
 jobs:
@@ -21,6 +26,7 @@ jobs:
       OPENBLAS_NUM_THREADS: '1'
       OMP_NUM_THREADS: '1'
       VOICE_SHARD: ${{ matrix.shard }}
+      VOICE_RETRY_RUN: ${{ inputs.retry_run || '47362815054' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -48,11 +54,19 @@ jobs:
             printf '%s  %s\n' "$digest" "work/models/$name" | sha256sum --check
           done
       - run: npm run --silent voices:audit -- --requirements > work/voice-requirements.json
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: voice-shard-${{ matrix.shard }}
+          path: work/prior
+          run-id: ${{ env.VOICE_RETRY_RUN }}
+          github-token: ${{ github.token }}
       - name: Render and decode each unique clip
         shell: bash
         run: |
           python scripts/render-voice.py --production --requirements work/voice-requirements.json \
-            --shard-count 16 --shard-index "$VOICE_SHARD" --models-dir work/models --output "work/voice-$VOICE_SHARD"
+            --shard-count 16 --shard-index "$VOICE_SHARD" --models-dir work/models \
+            --retry-manifest work/prior/candidate-manifest.json --output "work/voice-$VOICE_SHARD"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -111,11 +111,11 @@ class VoiceRenderer:
         self.lexicon = lexicon
         self.models = {}
 
-    def model(self, profile):
-        key = profile['modelKey']
+    def model(self, profile, basic=False):
+        key = (profile['modelKey'], basic)
         if key in self.models:
             return self.models[key]
-        model_path, config_path = checked_model_files(self.directory, self.registry['models'][key])
+        model_path, config_path = checked_model_files(self.directory, self.registry['models'][key[0]])
         if profile['engine'] == 'kokoro-onnx':
             from kokoro_onnx import Kokoro
             import onnxruntime
@@ -123,6 +123,8 @@ class VoiceRenderer:
             settings = onnxruntime.SessionOptions()
             settings.intra_op_num_threads = 1
             settings.inter_op_num_threads = 1
+            if basic:
+                settings.graph_optimization_level = onnxruntime.GraphOptimizationLevel.ORT_ENABLE_BASIC
             session = onnxruntime.InferenceSession(str(model_path), settings, ['CPUExecutionProvider'])
             model = Kokoro.from_session(session, str(config_path))
             for entry in [*self.lexicon.proper_names.values(), *self.lexicon.contexts.values()]:
@@ -156,6 +158,14 @@ class VoiceRenderer:
         model = self.model(profile)
         if phonemes is not None:
             samples, rate = model.create(phonemes, profile['voiceId'], speed=speed, is_phonemes=True)
+            try:
+                return condition_audio(samples, rate)
+            except ValueError:
+                # Retry the same model with unfused operators after an invalid signal.
+                # Reintenta el mismo modelo sin fusionar operadores si la señal es inválida.
+                samples, rate = self.model(profile, basic=True).create(
+                    phonemes, profile['voiceId'], speed=speed, is_phonemes=True,
+                )
         else:
             from piper import SynthesisConfig
 
@@ -197,6 +207,7 @@ def comparison(renderer, output):
         (output / filename).write_bytes(data)
         index['tracks'].append({
             'path': filename, 'voiceProfileId': profile_id, 'status': profile['status'],
+            **({'voiceApproval': profile['approval']} if 'approval' in profile else {}),
             'engine': profile['engine'], 'modelVersion': profile['modelVersion'],
             'voiceId': profile['voiceId'], 'locale': profile['locale'], 'sha256': sha256(data),
             'sizeBytes': len(data), **metrics, 'lines': lines,
@@ -325,6 +336,7 @@ def main():
     parser.add_argument('--production', action='store_true')
     parser.add_argument('--shard-index', type=int, default=0)
     parser.add_argument('--shard-count', type=int, default=1)
+    parser.add_argument('--retry-manifest', type=Path)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     registry = load_json(VOICE_ROOT / 'profiles.v1.json')
@@ -346,6 +358,15 @@ def main():
         inventory.sort(key=lambda request: (
             bool(request.get('previousAssetSha256')), request['chapterId'] != 'home',
         ))
+    if args.retry_manifest and args.retry_manifest.exists():
+        def key(request):
+            return tuple(request.get(field) for field in (
+                'chapterId', 'activityId', 'text', 'characterId', 'purpose', 'context',
+                'pronunciationContext',
+            ))
+        completed = {key(request) for request in load_json(args.retry_manifest)['requirements']
+                     if request.get('assetId') and 'error' not in request}
+        inventory = [request for request in inventory if key(request) not in completed]
     return requirements(renderer, args.output, inventory)
 
 
