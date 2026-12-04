@@ -55,6 +55,8 @@ const answerEvidence = async (page: Page, exerciseId: string) =>
 const scenarioState = async (page: Page) => (await cartagenaCheckpoint(page))?.scenario;
 const scenarioReply = (page: Page) => page.getByTestId('travel-story-reply');
 const scenarioBill = (page: Page) => page.getByTestId('travel-scenario-bill');
+const advanceStoryAnswer = (page: Page) =>
+  page.getByRole('button', exact('Seguir la historia')).press('Enter');
 const requestPatterns = {
   wouldLike: 'pattern.u08_l01.request',
   canSee: 'pattern.cartagena.request-can-see',
@@ -295,7 +297,7 @@ async function playCartagenaMission(
       await expect(feedback(page)).toContainText(
         step.exercise.ungradable ? 'Revisa tu respuesta' : '¡Muy bien!',
       );
-      await click(page, 'Seguir la historia');
+      await advanceStoryAnswer(page);
     }
   }
   if (finishStory) {
@@ -424,7 +426,7 @@ async function finishMexico(page: Page) {
   await answerTravelText(page, 'mexico-routine-write', 'Every day, I study English.');
   await submitText(page, 'mexico-routine-self-check', 'I walk in the morning.');
   await expect(feedback(page)).toContainText('Revisa tu respuesta');
-  await click(page, 'Seguir la historia');
+  await advanceStoryAnswer(page);
   await click(page, 'Ya revisé mi respuesta');
 
   await click(page, 'Dar vuelta a la página');
@@ -621,7 +623,7 @@ test('a mobile learner completes Cartagena and two stateful orders offline', asy
       ).toBeGreaterThan(4);
       await submitText(page, step.id, 'She likes chicken.');
       await expect(feedback(page)).toContainText('¡Muy bien!');
-      await click(page, 'Seguir la historia');
+      await advanceStoryAnswer(page);
       return true;
     },
   });
@@ -653,7 +655,7 @@ test('a mobile learner completes Cartagena and two stateful orders offline', asy
       await click(page, 'Intentar otra vez');
       await submitText(page, step.id, 'How many bottles of water?');
       await expect(feedback(page)).toContainText('¡Muy bien!');
-      await click(page, 'Seguir la historia');
+      await advanceStoryAnswer(page);
       return true;
     },
   });
@@ -685,7 +687,7 @@ test('a mobile learner completes Cartagena and two stateful orders offline', asy
           aids: expect.arrayContaining(['transcript']),
         }),
       ]);
-      await click(page, 'Seguir la historia');
+      await advanceStoryAnswer(page);
       return true;
     },
   });
@@ -878,7 +880,7 @@ test('a mobile learner completes Cartagena and two stateful orders offline', asy
         default:
           return;
       }
-      await click(page, 'Seguir la historia');
+      await advanceStoryAnswer(page);
       return true;
     },
   });
@@ -933,7 +935,7 @@ test('a mobile learner completes Cartagena and two stateful orders offline', asy
         default:
           return;
       }
-      await click(page, 'Seguir la historia');
+      await advanceStoryAnswer(page);
       return true;
     },
   });
