@@ -58,13 +58,14 @@ async function play(
     if (step.type === 'dialogue') {
       await page.getByRole('button', { name: /^(Continuar|Escuchar la conversación)$/ }).click();
     } else if (step.type === 'teach') {
-      for (const [index] of travelStepVocabulary(mission, step).entries())
+      const vocabulary = travelStepVocabulary(mission, step);
+      for (const [index, word] of vocabulary.entries()) {
+        await expect(page.getByRole('button', exact(`Escuchar: ${word.term}`))).toBeVisible();
         await click(
           page,
-          index === travelStepVocabulary(mission, step).length - 1
-            ? 'Ver la explicación'
-            : 'Siguiente palabra',
+          index === vocabulary.length - 1 ? 'Ver la explicación' : 'Siguiente palabra',
         );
+      }
       await click(page, 'Probar en la historia');
     } else if (step.type === 'speak') {
       await click(page, 'Ahora no puedo hablar');

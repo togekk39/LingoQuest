@@ -243,31 +243,77 @@ test('travel speaking on an unsupported platform skips directly without opening 
   expect(await page.evaluate(() => (window as any).__microphoneRequests)).toBe(0);
 });
 
-test('audio preparation failure is recoverable instead of escaping the speaking button', async ({
+test('recognition starts with idle audio and stops a playing reference before recording', async ({
   page,
 }) => {
   const uncaught: string[] = [];
   page.on('pageerror', (error) => uncaught.push(error.message));
   await installRecognition(page);
   await page.addInitScript(() => {
+    const fixture = window as any;
+    const play = HTMLMediaElement.prototype.play;
     const pause = HTMLMediaElement.prototype.pause;
+    HTMLMediaElement.prototype.play = function () {
+      fixture.__playingReference = this;
+      this.loop = true;
+      return play.call(this);
+    };
     HTMLMediaElement.prototype.pause = function () {
-      if ((window as any).__failPracticePause) throw new Error('Audio preparation failed');
+      if (fixture.__guardIdlePause) throw new Error('Unexpected idle audio pause');
+      if (fixture.__failReferencePause && this === fixture.__playingReference) {
+        fixture.__failReferencePause = false;
+        fixture.__referencePauseFailed = true;
+        throw new Error('Reference audio pause failed');
+      }
       pause.call(this);
     };
   });
   await openPractice(page);
   await page.evaluate(() => {
-    (window as any).__failPracticePause = true;
+    const fixture = window as any;
+    fixture.__guardIdlePause = true;
+    fixture.__referenceStateAtRecognitionStart = [];
+    const prototype = fixture.SpeechRecognition.prototype;
+    const start = prototype.start;
+    prototype.start = function () {
+      const reference: HTMLMediaElement | undefined = fixture.__playingReference;
+      fixture.__referenceStateAtRecognitionStart.push(
+        reference ? { paused: reference.paused, loaded: reference.hasAttribute('src') } : 'idle',
+      );
+      start.call(this);
+    };
   });
-  await page.getByRole('button', { name: 'Practicar con mi voz', exact: true }).click();
-  await expect(page.getByText(/No pudimos preparar el audio/)).toBeVisible();
-  expect(uncaught).toEqual([]);
+  const start = page.getByRole('button', { name: 'Practicar con mi voz', exact: true });
+  const stop = page.getByRole('button', { name: 'Terminar reconocimiento', exact: true });
+  const referenceStates = () =>
+    page.evaluate(() => (window as any).__referenceStateAtRecognitionStart);
+  const startOverReference = async () => {
+    await click(page, 'Escuchar ejemplo');
+    await page.waitForFunction(() => {
+      const reference = (window as any).__playingReference;
+      return reference && !reference.paused;
+    });
+    await start.click();
+    await expect(stop).toBeVisible();
+  };
+  await start.click();
+  await expect(stop).toBeVisible();
+  expect(await referenceStates()).toEqual(['idle']);
+  await stop.click();
+  await expect(start).toBeVisible();
   await page.evaluate(() => {
-    (window as any).__failPracticePause = false;
+    (window as any).__guardIdlePause = false;
   });
-  await page.getByRole('button', { name: 'Practicar con mi voz', exact: true }).click();
-  await expect(
-    page.getByRole('button', { name: 'Terminar reconocimiento', exact: true }),
-  ).toBeVisible();
+  await startOverReference();
+  const releasedReference = { paused: true, loaded: false };
+  expect(await referenceStates()).toEqual(['idle', releasedReference]);
+  await stop.click();
+  await expect(start).toBeVisible();
+  await page.evaluate(() => {
+    (window as any).__failReferencePause = true;
+  });
+  await startOverReference();
+  expect(await page.evaluate(() => (window as any).__referencePauseFailed)).toBe(true);
+  expect(await referenceStates()).toEqual(['idle', releasedReference, releasedReference]);
+  expect(uncaught).toEqual([]);
 });

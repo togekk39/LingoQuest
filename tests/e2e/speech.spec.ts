@@ -171,38 +171,72 @@ test('travel sentences and words use downloaded audio with zero system TTS calls
   expect(await page.evaluate(() => (window as any).__voiceReads)).toBe(0);
 });
 
-test('selecting a grammar example cancels the remaining downloaded sequence', async ({
+test('selecting a grammar example unloads the prior clip when pausing fails', async ({
   page,
   request,
 }) => {
+  const uncaught: string[] = [];
+  page.on('pageerror', (error) => uncaught.push(error.message));
   await installSpeechFixture(page);
   await labelFirstChapterAudio(page, request, { first: 'I am', next: 'My name is' });
   await page.addInitScript(() => {
     const session = window as any;
     session.__voiceEvents = [];
     session.__holdVoice = true;
+    session.__pauseFailures = 0;
     const play = HTMLMediaElement.prototype.play;
+    const pause = HTMLMediaElement.prototype.pause;
     HTMLMediaElement.prototype.play = function () {
-      const hold = session.__holdVoice;
       const source = this.src;
+      if (session.__holdVoice) {
+        this.loop = true;
+        session.__heldAudio = this;
+        session.__heldSource = source;
+      }
       return play.call(this).then(async () => {
-        if (hold) this.pause();
         const label = await window.chapterAudioLabel(source);
         if (label) session.__voiceEvents.push(label);
       });
     };
+    HTMLMediaElement.prototype.pause = function () {
+      if (session.__holdVoice && session.__heldAudio === this) {
+        session.__pauseFailures++;
+        throw new Error('Could not pause the active clip');
+      }
+      pause.call(this);
+    };
   });
   await enterApp(page);
   const events = () => page.evaluate(() => (window as any).__voiceEvents as string[]);
+  const sourceIsPlayable = () =>
+    page.evaluate(async () => {
+      const source = (window as any).__heldSource as string;
+      return (
+        source.startsWith('blob:') &&
+        (await fetch(source).then(
+          (r) => r.ok,
+          () => false,
+        ))
+      );
+    });
   await page.getByRole('tab', exact('Aprender')).click();
   await click(page, 'Manual de gramática');
   await expect.poll(events).toEqual(['first']);
+  expect(await sourceIsPlayable()).toBe(true);
   await page.getByRole('tab', exact('Ejemplo 2')).click();
+  await expect.poll(sourceIsPlayable).toBe(false);
+  expect(
+    await page.evaluate(() => {
+      const session = window as any;
+      return { failures: session.__pauseFailures, source: session.__heldAudio.getAttribute('src') };
+    }),
+  ).toEqual({ failures: 1, source: null });
   await page.evaluate(() => ((window as any).__holdVoice = false));
   expect(await events()).toEqual(['first']);
   await click(page, 'Escuchar frase');
   await expect.poll(events).toEqual(['first', 'next']);
   expect(await page.evaluate(() => (window as any).__speechCalls)).toEqual([]);
+  expect(uncaught).toEqual([]);
 });
 
 async function previewVoice(page: Page) {

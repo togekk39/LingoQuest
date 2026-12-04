@@ -268,7 +268,6 @@ export function SpeakingPanel({
               void local.start(() => {
                 stopAudio();
                 onStopReference?.();
-                void stopOfflineSpeech();
               });
             }
           }}

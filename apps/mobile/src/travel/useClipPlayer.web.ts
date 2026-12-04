@@ -36,7 +36,12 @@ export function useClipPlayer() {
             audio.removeEventListener('error', failed);
             signal.removeEventListener('abort', cancelled);
             if (unload) {
-              audio.pause();
+              try {
+                audio.pause();
+              } catch {
+                // Reloading without a source also stops the clip.
+                // Volver a cargar sin una fuente también detiene el audio.
+              }
               audio.removeAttribute('src');
               audio.load();
             }

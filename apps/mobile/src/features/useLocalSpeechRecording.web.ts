@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { newId } from '../lib/api';
+import { stopOfflineSpeech } from './offlineSpeech';
 
 type Capture = { id: string; retry: boolean; uri: string; timestamp: number };
 type Session = {
@@ -48,6 +49,8 @@ export function useLocalSpeechRecording() {
     let stream: MediaStream | undefined;
     try {
       prepareAudio();
+      await stopOfflineSpeech();
+      if (active.current !== session) return;
       stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       if (active.current !== session) {
         stream.getTracks().forEach((track) => track.stop());
