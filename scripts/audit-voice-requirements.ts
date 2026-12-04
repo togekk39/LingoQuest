@@ -41,6 +41,8 @@ const reviewedPronunciations: Readonly<Record<string, string>> = {
   'home/foundation-repair-command': 'read.present',
   'home/foundation-repair-instructions-teach/example/2': 'read.present',
   'home/foundation-repair-instructions-more-teach/example/2': 'close.verb',
+  'home/luz-desk-greeting-reply': 'meet-you.clear-t',
+  'home/luz-replies-to-traveler': 'meet-you.clear-t',
   'mexico/mexico-agreement/vocabulary/close': 'close.verb',
   'mexico/mexico-others/vocabulary/read': 'read.present',
   'mexico/mexico-routine/vocabulary/live': 'live.verb',

@@ -7,7 +7,7 @@
     "textOnlyChallengeItems": 124
   },
   "baselineCatalog": "catalog-v16.json",
-  "currentCatalog": "catalog-v18.json",
+  "currentCatalog": "catalog-v19.json",
   "scope": {
     "inventoryBasis": "playback occurrences by material, entry point, speaker, and text",
     "measuresAreStatic": true,
@@ -4100,13 +4100,13 @@
         "voiceAssetIdentities": 664,
         "uniqueVoiceFiles": 562,
         "deliveryChunks": 4,
-        "totalDownloadBytes": 9196148,
+        "totalDownloadBytes": 9197012,
         "voicePack": {
           "id": "home",
-          "revision": 2,
+          "revision": 3,
           "sizeBytes": 400238,
-          "sha256": "2c1ea1ffcfe6d4a80da44ebb049e9a7b9780c0629a0362b5c04b8fdfa8a3dfa6",
-          "totalAssetBytes": 3349023
+          "sha256": "927031458bc531733e1aa726aa48bb07312430e66b778e17873ba26de001a21d",
+          "totalAssetBytes": 3349887
         }
       },
       "mexico": {

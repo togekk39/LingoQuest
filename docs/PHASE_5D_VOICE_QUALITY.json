@@ -2886,17 +2886,17 @@
       "status": "automated-verified",
       "listeningReview": "pending"
     },
-    "voice.luz.us.v1.story-dialogue.d3071bae8a43b5fc3f47d8b7b01377cd": {
+    "voice.luz.us.v1.story-dialogue.b43acdbbdce1b47f59268aed3a9d4ae3": {
       "normalizedText": "Nice to meet you, too!",
-      "phonemes": "nˈaɪs tə mˈiːt juː, tˈuː!",
+      "phonemes": "nˈaɪs tə mˈiːtʰ juː, tˈuː!",
       "audio": {
-        "durationSeconds": 1.152,
-        "peakDbfs": -9.27,
-        "rmsDbfs": -23.09,
+        "durationSeconds": 1.296,
+        "peakDbfs": -7.87,
+        "rmsDbfs": -22.93,
         "sampleRateHz": 24000,
         "bitrate": "48k"
       },
-      "sha256": "47d7992ea5467b3b07243c7ac23bfaed110edbab5a2c3954d8ddd6103b153bbb",
+      "sha256": "a90cf9f1642855274f56f7369cf96b5105b92bf8a68a7f75bc0dc2aca48ac4e7",
       "voiceProfileId": "luz.us.v1",
       "voiceId": "af_bella",
       "status": "automated-verified",

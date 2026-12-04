@@ -21,6 +21,7 @@ import {
   readyOfflineShell,
   state,
   test,
+  traceVoiceMedia,
 } from './helpers';
 
 declare global {
@@ -302,6 +303,32 @@ test('the first chapter guide stays hidden once skipped', async ({ page }) => {
   await openAdventure(page);
   await expect(guide).toHaveCount(0);
   expect((await storyProgress(page)).story?.turn).toBe(0);
+});
+
+test('Luz plays the corrected greeting from both Home dialogues offline', async ({
+  page,
+  context,
+}) => {
+  const played = await traceVoiceMedia(page);
+  const greetingDigest = 'a90cf9f1642855274f56f7369cf96b5105b92bf8a68a7f75bc0dc2aca48ac4e7';
+  const greetingsPlayed = async () =>
+    (await played()).filter((digest) => digest === greetingDigest).length;
+  await enterApp(page);
+  await openAdventure(page);
+  await readyOfflineShell(page, context);
+
+  await spot(page, 'plaza-luz').click();
+  await choice(page, 'reply-to-luz-at-desk');
+  await expect(dialogue(page, 'luz-desk-greeting-reply')).toContainText('Nice to meet you, too!');
+  await expect.poll(greetingsPlayed).toBe(1);
+
+  await closeDialogue(page);
+  await spot(page, 'plaza-sam').click();
+  await choice(page, 'greet-sam-in-english');
+  await choice(page, 'greet-luz-in-english');
+  await choice(page, 'reply-to-luz');
+  await expect(dialogue(page, 'luz-replies-to-traveler')).toContainText('Nice to meet you, too!');
+  await expect.poll(greetingsPlayed).toBe(2);
 });
 
 test('a saved Luz dialogue from the previous guide stays open before guiding to Sam', async ({

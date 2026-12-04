@@ -40,6 +40,12 @@
     "USD": ["US dollar", "US dollars", "cent", "cents"]
   },
   "contextOverrides": {
+    "meet-you.clear-t": {
+      "text": "nice to meet you",
+      "spoken": "nice to meet you",
+      "phonemes": "nˈaɪs tə mˈiːtʰ juː",
+      "requireContext": false
+    },
     "read.present": { "text": "read", "spoken": "reed", "phonemes": "ɹiːd" },
     "read.past": { "text": "read", "spoken": "red", "phonemes": "ɹɛd" },
     "live.verb": { "text": "live", "spoken": "live", "phonemes": "lɪv" },

@@ -126,7 +126,10 @@ The 2,786 distinct MP3s across the 20 manifests total 28,427,440 bytes. Home del
 
 - Home · Sam · Hi! My name is Sam. [MP3](../apps/mobile/public/chapter-packs/voice/assets/1b6eb39459ac72413088c27d0c2bebbd028d3cedfdcefb5b22431087f4dcc673.mp3)
 - Home · Luz · Hello! I’m Luz. Welcome! [MP3](../apps/mobile/public/chapter-packs/voice/assets/87ab11fbe938f01b5dfc43d6badd2fba007c218199405541fbaa0be62884fe2f.mp3)
+- Home · Luz · Nice to meet you, too! [MP3](../apps/mobile/public/chapter-packs/voice/assets/a90cf9f1642855274f56f7369cf96b5105b92bf8a68a7f75bc0dc2aca48ac4e7.mp3)
 - Home · narrator · The ship is near the sheep. [MP3](../apps/mobile/public/chapter-packs/voice/assets/e940ab6de41d5ffa52f1707f9af6f9224863961dc9748f4e843f34ae26fc16f2.mp3)
 - Cartagena · Alba’s order recap · And a bottle of water. [MP3](../apps/mobile/public/chapter-packs/voice/assets/2e494142c2e313a7ec479735711f2810e4364d5acbeb1007a407f6a1df08765c.mp3)
 - Cartagena · Alba’s bill · Your total is COP 31,000. [MP3](../apps/mobile/public/chapter-packs/voice/assets/1d3de1faa12f83e4875f7ceb359ba972349485fa68c6dd5d9a6ee77074ca3af0.mp3)
 - Lisbon · Inês’s proposal reply · That works for us. I can check the venue. [MP3](../apps/mobile/public/chapter-packs/voice/assets/f21d2927c01c1409ebc0ee704adad5a66c7a7b7cf528b3d91a3569fdf2d85a43.mp3)
+
+Catalog v19 pins Home Voice Pack revision 3. Both Luz greetings use the new `af_bella` recording with an audible final /t/ in “meet.” The playback regression checks the exact MP3 in both dialogues while offline. [Catalog v19](../apps/mobile/public/chapter-packs/catalog-v19.json) · [Home manifest](../apps/mobile/public/chapter-packs/voice/home/3.json)

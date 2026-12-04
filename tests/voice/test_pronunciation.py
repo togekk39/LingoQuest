@@ -74,6 +74,19 @@ class VoicePronunciationTest(unittest.TestCase):
         phonemes = self.lexicon.phonemes(normalized, 'en-US', None, lambda fragment, locale: fragment.strip())
         self.assertEqual(phonemes, 'iˈnɛʃ is in bɛˈlɛŋ.')
 
+    def test_clear_greeting_releases_t_only_when_requested(self):
+        phrase = 'Nice to meet you'
+        context = 'meet-you.clear-t'
+        original = 'nˈaɪs tə mˈiːt juː'
+        phonemize = lambda fragment, locale: original
+        self.assertEqual(self.lexicon.normalize(phrase, 'en-US', context), phrase)
+        self.assertEqual(self.lexicon.normalize(phrase, 'en-US'), phrase)
+        self.assertEqual(self.lexicon.phonemes(phrase, 'en-US', None, phonemize), original)
+        self.assertEqual(
+            self.lexicon.phonemes(phrase, 'en-US', context, phonemize),
+            'nˈaɪs tə mˈiːtʰ juː',
+        )
+
 
 if __name__ == '__main__':
     unittest.main()

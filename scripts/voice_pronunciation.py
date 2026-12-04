@@ -68,7 +68,9 @@ class PronunciationLexicon:
         self.proper_names = {key.casefold(): value for key, value in definition['properNames'].items()}
         codes = '|'.join(self.currencies)
         self.currency_pattern = re.compile(rf'\b({codes})\s+({NUMBER_PATTERN})\b')
-        self.ambiguous_words = {entry['text'] for entry in self.contexts.values()}
+        self.ambiguous_words = {
+            entry['text'] for entry in self.contexts.values() if entry.get('requireContext', True)
+        }
 
     def normalize(self, text, locale, context=None):
         text = unicodedata.normalize('NFC', text.strip()).replace('’', "'").replace('→', ', ')
