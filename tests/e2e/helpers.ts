@@ -115,10 +115,15 @@ export async function openLessons(page: Page) {
 }
 
 export async function finishVocabulary(page: Page) {
-  await click(page, 'Siguiente palabra');
-  await click(page, 'Siguiente palabra');
-  await click(page, 'Ver la explicación');
-  await click(page, 'Probar en la historia');
+  for (const label of ['Siguiente palabra', 'Siguiente palabra', 'Ver la explicación']) {
+    const action = page.getByRole('button', exact(label));
+    await expect(action).toBeEnabled();
+    await action.press('Enter');
+  }
+  await expect(page.getByTestId('grammar-workbench')).toBeVisible();
+  const practice = page.getByRole('button', exact('Probar en la historia'));
+  await expect(practice).toBeEnabled();
+  await practice.press('Enter');
 }
 
 async function checkTravelAnswer(page: Page, exercise: Locator) {
