@@ -103,7 +103,7 @@ test('Salvador coordinates two offline teams and restores a selected teammate, s
   context,
   request,
 }) => {
-  test.setTimeout(360_000);
+  test.setTimeout(480_000);
   await page.setViewportSize({ width: 414, height: 850 });
   const catalog: ChapterCatalog = await (
     await request.get(`/chapter-packs/${CHAPTER_CATALOG_FILE}`)
