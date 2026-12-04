@@ -29,7 +29,13 @@ const input = (page: Page, id: string) =>
   exercise(page, id).getByRole('textbox', exact('Tu respuesta en inglés'));
 const select = (page: Page, id: string) => page.getByTestId(`travel-team-talk-${id}`).click();
 const choice = (page: Page, id: string) => page.getByTestId(`story-choice-${id}`).click();
-const continueStory = (page: Page) => click(page, 'Seguir la historia');
+async function storyAction(page: Page, label: string) {
+  const action = page.getByRole('button', exact(label));
+  await expect(action).toBeEnabled();
+  await action.press('Enter');
+}
+
+const continueStory = (page: Page) => storyAction(page, 'Seguir la historia');
 
 async function map(page: Page) {
   await page.getByRole('tab', exact('Mapa')).click();
@@ -66,7 +72,8 @@ async function play(
           index === vocabulary.length - 1 ? 'Ver la explicación' : 'Siguiente palabra',
         );
       }
-      await click(page, 'Probar en la historia');
+      await expect(wrapper.getByTestId('grammar-workbench')).toBeVisible();
+      await storyAction(page, 'Probar en la historia');
     } else if (step.type === 'speak') {
       await click(page, 'Ahora no puedo hablar');
     } else {
@@ -136,7 +143,7 @@ test('Salvador coordinates two offline teams and restores a selected teammate, s
             ? 'Jo is washing the vegetables.'
             : 'Bia is hanging the pictures.',
         );
-        await click(page, 'Seguir conversando');
+        await storyAction(page, 'Seguir conversando');
         await answer(
           page,
           id,
@@ -169,11 +176,11 @@ test('Salvador coordinates two offline teams and restores a selected teammate, s
         await answer(page, id, 'Can I help?');
         await expect(reply(page)).toContainText('Can you cut the bread?');
         await expect(reply(page).getByRole('button', exact('Escuchar frase'))).toBeVisible();
-        await click(page, 'Seguir conversando');
+        await storyAction(page, 'Seguir conversando');
         await answer(page, id, 'Can Sam cut the bread?');
         await expect(reply(page)).toContainText('Yes, I can.');
         await expect(board(page)).toContainText('Sin asignar · cut the bread');
-        await click(page, 'Seguir conversando');
+        await storyAction(page, 'Seguir conversando');
         const draft = 'Can you cut the';
         await input(page, id).fill(draft);
         await expect.poll(async () => (await checkpoint(page))?.answer.text).toBe(draft);
