@@ -1,8 +1,9 @@
-import type { AudioPlayer, AudioSource } from 'expo-audio';
+import type { AudioPlayer, AudioSource, AudioStatus } from 'expo-audio';
+import { watchPlayback } from './playbackWatchdog';
 
 type PracticeAudioPlayer = Pick<
   AudioPlayer,
-  'addListener' | 'replace' | 'setPlaybackRate' | 'play'
+  'addListener' | 'replace' | 'shouldCorrectPitch' | 'setPlaybackRate' | 'play' | 'pause'
 >;
 
 export function playPracticeClip(
@@ -10,38 +11,58 @@ export function playPracticeClip(
   source: AudioSource,
   rate: number,
   signal: AbortSignal,
+  onRate?: (rate: number) => void,
 ): Promise<boolean> {
   if (signal.aborted) return Promise.resolve(false);
 
   return new Promise((resolve, reject) => {
+    let subscription: ReturnType<PracticeAudioPlayer['addListener']> | undefined;
+    let settled = false;
     const cleanup = () => {
-      subscription.remove();
-      clearTimeout(timeout);
+      settled = true;
+      subscription?.remove();
+      watchdog.clear();
       signal.removeEventListener('abort', cancelled);
     };
     const cancelled = () => {
       cleanup();
       resolve(false);
     };
-    const subscription = player.addListener('playbackStatusUpdate', (status) => {
+    const fail = (error: unknown) => {
+      if (settled) return;
+      cleanup();
+      try {
+        player.pause();
+      } catch {
+        // Preserve the original playback error. / Conserva el error original de reproducción.
+      }
+      reject(error);
+    };
+    const watchdog = watchPlayback(rate, () => fail(new Error('Audio playback did not finish')));
+    const update = (status: AudioStatus) => {
+      if (settled || signal.aborted) return;
       if (status.didJustFinish) {
+        onRate?.(status.playbackRate);
         cleanup();
         resolve(true);
+        return;
       }
-    });
-    const timeout = setTimeout(() => {
-      cleanup();
-      reject(new Error('Audio playback did not finish'));
-    }, 30000);
+      if (status.playbackState === 'error') {
+        fail(new Error('Audio could not be loaded'));
+        return;
+      }
+      watchdog.observe(status.currentTime, status.duration);
+    };
     signal.addEventListener('abort', cancelled, { once: true });
 
     try {
       player.replace(source);
+      subscription = player.addListener('playbackStatusUpdate', update);
+      player.shouldCorrectPitch = true;
       player.setPlaybackRate(rate, 'high');
       player.play();
     } catch (error) {
-      cleanup();
-      reject(error);
+      fail(error);
     }
   });
 }

@@ -33,6 +33,7 @@ import type {
   TravelState,
 } from '@lingoquest/offline-engine';
 import { FlowFrame, InputViewportContext } from '../features/FeatureUI';
+import { slowerPlaybackRate } from '../features/tts/playbackRates';
 import { JournalLeaf, PaperGrain } from '../Journal';
 import { localSettings } from '../lib/api';
 import { useTheme } from '../theme';
@@ -194,8 +195,11 @@ export function StoryAdventure({
   const s = useStyles();
   const { colors } = useTheme();
   const { width, fontScale } = useWindowDimensions();
-  const { play, stop, playDialogueRequest, speechMessage } = useChapterAudio(chapter.id);
   const { scene, dialogue, encounter, hotspots, inventory, quests, turn, origin } = story;
+  const { play, stop, playDialogueRequest, speechMessage, speed } = useChapterAudio(
+    chapter.id,
+    turn,
+  );
   const lesson = useRef<TravelFlowHandle>(null);
   const [guideAnchor, setGuideAnchor] = useState<View | null>(null);
   const guidePending = chapter.id === 'home' && scene.id === 'plaza' && guideStage !== 'done';
@@ -340,6 +344,11 @@ export function StoryAdventure({
     if (!dialogueAudio) return;
     setRepair({ turn, choice });
     if (choice === 'meaning') translatedDialogueTurn.current = turn;
+    const nextRate = choice === 'slower' ? slowerPlaybackRate(speed.rate) : speed.rate;
+    if (choice === 'slower') {
+      stop();
+      speed.select(nextRate);
+    }
     void playDialogueRequest(
       phrase,
       choice === 'meaning'
@@ -349,7 +358,7 @@ export function StoryAdventure({
             purpose: dialoguePurpose,
             characterId: dialogueCharacter,
             context: dialogueId,
-            slower: choice === 'slower',
+            rate: nextRate,
           },
     );
   }
@@ -482,6 +491,7 @@ export function StoryAdventure({
             })
           }
           disabled={locked}
+          speed={speed}
         />
       )}
       {!!dialogue.tip && (

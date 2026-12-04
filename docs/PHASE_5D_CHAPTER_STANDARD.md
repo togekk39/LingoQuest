@@ -98,3 +98,7 @@ Consume the entire supported utterance before authorizing a state change. Test c
 ## Offline production voice for new chapters
 
 From Phase 5D-3B onward, deliver the character profiles, fixed lines, finite supported replies, teaching, reviews, reference pronunciation and designated listening alongside the chapter. Include the paths through each supported scenario in the voice inventory. Run the strict voice gate and confirm normal offline playback with system speech unavailable. Record context-sensitive pronunciation, audio quality and listening-review results. Changing an assessment stimulus requires a new reviewed identity and digest. [Unified voice](PHASE_5D_UNIFIED_VOICE_ARCHITECTURE.md)
+
+## Playback speed and listening accessibility
+
+Give ordinary dialogue, vocabulary, examples, and pronunciation a compact offline speed control. Maintain pitch and the assigned voice with a single set of installed recordings. Give beginners replay, transcript and slow playback options for supported listening, with normal story progression. Record supported listening as guided practice. An independent confirmation uses its designated recording at the required speed and respects the existing limits on aids. Review selects another authored listening item before crediting transfer. Verify long playback, interruption and recovery on Android. Apply this standard to future chapters from Miami through Antarctica. [Validation](PHASE_5D_VOICE_VALIDATION.md)

@@ -1,3 +1,4 @@
+import { PlaybackSpeedControl } from './PlaybackSpeedControl';
 import { JournalLeaf } from '../Journal';
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, Text, View } from 'react-native';
@@ -16,7 +17,7 @@ export function LessonReference({ id, onClose }: { id: string; onClose: () => vo
   const [lesson, setLesson] = useState<IntegratedLesson | null>(null);
   const [error, setError] = useState('');
   const chapterId = lesson ? chapterForUnit(lesson.unitId) : undefined;
-  const { playOffline, speechMessage, stop } = useOfflineSpeech(chapterId);
+  const { playOffline, speechMessage, stop, speed } = useOfflineSpeech(chapterId, 'reference', id);
   const load = () => {
     setError('');
     void api<IntegratedLesson>(`/v1/lessons/${id}`)
@@ -43,6 +44,7 @@ export function LessonReference({ id, onClose }: { id: string; onClose: () => vo
         <ActivityIndicator color={colors.teal} />
       ) : (
         <View style={{ gap: 15 }}>
+          <PlaybackSpeedControl speed={speed} />
           <Text style={f.title}>Vocabulario</Text>
           {lesson.vocabulary.map((item) => (
             <JournalLeaf compact kind="postcard" key={item.id} style={f.card}>

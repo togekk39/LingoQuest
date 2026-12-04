@@ -39,8 +39,14 @@ import {
 import { api } from '../lib/api';
 import { getInstalledChapter, getInstalledChapterVoice } from '../lib/chapterPacks';
 import { getVoiceCharacterId } from '../../../../content/voice/registry';
-import { travelListeningVoice, travelVocabularyVoice } from '../../../../content/voice/travel-voice';
-import type { VoiceCue } from '../features/voicePlayback';
+import {
+  travelListeningVoice,
+  travelVocabularyVoice,
+} from '../../../../content/voice/travel-voice';
+import { listeningProof, type VoiceCue, type AssessmentPlayback } from '../features/voicePlayback';
+import { PlaybackSpeedControl } from '../features/PlaybackSpeedControl';
+import { ListeningPlaybackControls } from '../features/ListeningPlaybackControls';
+import type { SupportedListeningRate } from '../features/tts/playbackRates';
 import {
   Action,
   ErrorCard,
@@ -283,9 +289,8 @@ export function TravelFlow({
     </View>
   );
   const Section = inline ? StoryActivity : Notebook;
-  const { play, playSequence, playCues, playAssessment, stop, speechMessage } = useChapterAudio(
-    chapter.id,
-  );
+  const { play, playSequence, playCues, playAssessment, stop, speechMessage, speed } =
+    useChapterAudio(chapter.id, `${current.token}:${current.word ?? 0}`);
   const wordIndex = current.word ?? 0;
   const vocabulary = step.type === 'teach' ? travelStepVocabulary(mission, step) : [];
   const word = current.finished ? undefined : vocabulary[wordIndex];
@@ -583,12 +588,17 @@ export function TravelFlow({
       token: current.token,
       translationShown: translationShown(),
     });
-  function listenExercise(audio: string) {
+  function listenExercise(audio: string, rate?: SupportedListeningRate) {
     const recording = travelListeningVoice(chapter.id, step.id);
-    void playAssessment(audio, recording?.context ?? step.id).then((assessment) => {
-      if (assessment && !current.audioPlayed && !current.result)
-        void act({ action: 'listened', token: current.token });
-    });
+    return playAssessment(audio, recording?.context ?? step.id, rate);
+  }
+  function recordListening(audio: string, assessment: AssessmentPlayback) {
+    if (!current.result)
+      void act({
+        action: 'listened',
+        token: current.token,
+        playback: listeningProof(assessment, step.id, audio),
+      });
   }
   const review = onReview ? () => void close(() => onReview(mission.id)) : undefined;
   const lastStep = current.step === mission.steps.length - 1;
@@ -743,6 +753,12 @@ export function TravelFlow({
           )}
         </View>
       )}
+      {current.result.correct && current.listening?.mode === 'supported' && (
+        <Label>
+          Práctica con ayuda completada. En el repaso puedes comprobar tu comprensión con otro
+          mensaje.
+        </Label>
+      )}
       {review &&
         !selfCheck &&
         !current.result.correct &&
@@ -772,6 +788,15 @@ export function TravelFlow({
           />
         </View>
       )}
+      {!current.finished &&
+        !prerequisiteBlocked &&
+        (word || dialogueAudio || step.type === 'teach' || replyReady) && (
+          <PlaybackSpeedControl
+            key={`${current.token}:${wordIndex}`}
+            speed={speed}
+            disabled={busy}
+          />
+        )}
       {returning && (
         <JournalLeaf compact kind="notebook" style={s.recap}>
           <Compass size={19} color={C.teal} />
@@ -905,11 +930,7 @@ export function TravelFlow({
           )
         ) : word && embedded && storyPrompt && chapter.id === 'home' ? (
           <>
-            <Button
-              variant="secondary"
-              icon={Volume2}
-              onPress={() => playWord(word.term, 'term')}
-            >
+            <Button variant="secondary" icon={Volume2} onPress={() => playWord(word.term, 'term')}>
               Escuchar: {word.term}
             </Button>
             <StoryPhrase
@@ -992,14 +1013,20 @@ export function TravelFlow({
 
                 {step.audio && (
                   <JournalLeaf compact kind="notebook" style={s.audioClue}>
-                    <Button
-                      variant="secondary"
-                      icon={Volume2}
-                      onPress={() => listenExercise(step.audio!)}
-                    >
-                      {step.listeningButton ??
-                        (chapter.id === 'home' ? 'Escuchar a Sam' : 'Escuchar el mensaje')}
-                    </Button>
+                    <ListeningPlaybackControls
+                      key={current.token}
+                      label={
+                        step.listeningButton ??
+                        (chapter.id === 'home' ? 'Escuchar a Sam' : 'Escuchar el mensaje')
+                      }
+                      speed={speed}
+                      stop={stop}
+                      listen={(rate) => listenExercise(step.audio!, rate)}
+                      onComplete={(assessment) => recordListening(step.audio!, assessment)}
+                      suggested={!!current.retry}
+                      alreadySupported={current.listening?.mode === 'supported'}
+                      disabled={busy}
+                    />
                     {current.transcript || current.result ? (
                       <Text {...english} style={f.body}>
                         {step.transcript}
@@ -1132,16 +1159,15 @@ export function TravelFlow({
       stepKey={`${current.token}-${wordIndex}`}
       onClose={() => void close()}
       journal={{
-        onListen: referenceAudio
-          ? () =>
-              step.type === 'exercise'
-                ? listenExercise(referenceAudio)
-                : step.type === 'dialogue'
+        onListen:
+          referenceAudio && step.type !== 'exercise'
+            ? () =>
+                step.type === 'dialogue'
                   ? void playDialogue(referenceAudio)
                   : playWord(referenceAudio, 'term')
-          : replyReady
-            ? () => playReply()
-            : undefined,
+            : replyReady
+              ? () => playReply()
+              : undefined,
       }}
       onVoiceSettings={
         step.type !== 'speak'

@@ -1,3 +1,4 @@
+import { PlaybackSpeedControl } from './PlaybackSpeedControl';
 import { JournalLeaf } from '../Journal';
 import { useTheme } from '../theme';
 import React, { useEffect, useState } from 'react';
@@ -36,10 +37,10 @@ export default function MissionsFlow({
   const s = useStyles();
   const f = useFeatureStyles();
 
-  const { playOffline, speechMessage } = useOfflineSpeech();
   const [missions, setMissions] = useState<Mission[]>([]);
   const [selected, setSelected] = useState<Mission | null>(null);
   const [step, setStep] = useState<MissionStep | null>(null);
+  const { playOffline, speechMessage, speed } = useOfflineSpeech('home', 'reference', step?.id);
   const [history, setHistory] = useState<Exchange[]>([]);
   const [done, setDone] = useState(false);
   const [started, setStarted] = useState(false);
@@ -109,6 +110,7 @@ export default function MissionsFlow({
         ) : undefined
       }
     >
+      {started && !!step && !done && <PlaybackSpeedControl key={step.id} speed={speed} />}
       {!!speechMessage && (
         <Text accessibilityRole="alert" style={f.quiet}>
           {speechMessage}

@@ -7,6 +7,7 @@ import {
 } from './learning-evidence';
 import { chapterCardEvidenceTargets } from './learning-registry';
 import { routeCardUpdate } from './travel-route';
+import { belongsToListeningItem, listeningPlaybackSchema } from './listening-playback';
 
 export const chapterCardEventSchema = z
   .object({
@@ -19,6 +20,7 @@ export const chapterCardEventSchema = z
     selected: z.number().int().nonnegative().optional(),
     transcript: z.boolean().optional(),
     heard: z.boolean().optional(),
+    listening: listeningPlaybackSchema.optional(),
     retry: z.boolean().optional(),
   })
   .strict();
@@ -47,6 +49,15 @@ export function recordChapterCardEvent(
   if (input.stage === 'practice') aids.push('answer_shown');
   if (input.stage === 'vocabulary') aids.push('translation');
   const materialId = `published.${pack.chapterId}.card-${input.cardNumber}`;
+  const stimulus = card.question.listening?.en;
+  const proof =
+    question &&
+    stimulus &&
+    input.listening &&
+    belongsToListeningItem(input.listening, `${materialId}.question`, stimulus)
+      ? input.listening
+      : undefined;
+  const heard = input.listening ? !!proof : input.heard;
   const materialRevision = chapterMaterialRevision(pack);
   const update = routeCardUpdate(pack.chapterId);
   const contextId =
@@ -64,7 +75,7 @@ export function recordChapterCardEvent(
     format: question ? 'single_choice' : 'instruction',
     activity: question ? 'answer' : 'introduced',
     outcome: question
-      ? listening && !input.heard && !input.transcript
+      ? listening && !heard && !input.transcript
         ? 'ungradable'
         : input.selected === card.question.answerIndex
           ? 'target'
@@ -74,6 +85,7 @@ export function recordChapterCardEvent(
     retry: !!input.retry,
     aids,
     targets,
+    ...(proof && { listening: proof }),
   });
   return { recorded };
 }

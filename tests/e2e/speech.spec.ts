@@ -11,6 +11,7 @@ import {
   click,
   exact,
   traceVoiceMedia,
+  capture,
 } from './helpers';
 import type { Page } from '@playwright/test';
 import {
@@ -469,9 +470,14 @@ test('failed or cancelled assessment playback never records listening', async ({
     (window as any).__stimulusMode = 'play';
     localStorage.setItem('lq_setting:speech', JSON.stringify({ rate: 0.75, systemFallback: true }));
   });
+  await capture(page, 'phase-5d-d-independent-listening');
   await click(page, 'Escuchar el saludo de Sam');
   await expect.poll(heard).toBe(true);
   await expect.poll(async () => (await events()).at(-1)).toEqual({ status: 'ended', rate: 1 });
+  expect((await state(page)).travel.active?.listening).toMatchObject({
+    mode: 'independent',
+    rate: 1,
+  });
   expect(await page.evaluate(() => (window as any).__speechCalls)).toEqual([]);
 });
 
@@ -542,4 +548,167 @@ test('voice settings are reachable and scrollable on a phone without horizontal 
   ).toBeTruthy();
   await page.getByRole('button', { name: 'Cerrar configuración', exact: true }).click();
   await expect(page.getByRole('button', exact('Comenzar mi aventura'))).toBeVisible();
+});
+
+test('mobile Story changes playback speed, restarts the current clip and keeps the saved default', async ({
+  page,
+  context,
+  request,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await installSpeechFixture(page, true);
+  await labelFirstChapterAudio(page, request, { sam: 'Hi! My name is Sam.' });
+  await page.addInitScript(() => {
+    const session = window as any;
+    session.__voiceStarts = [];
+    session.__voiceEnds = [];
+    const original = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      const source = this.src;
+      const media = this;
+      const details = {
+        rate: media.playbackRate,
+        pitch: media.preservesPitch,
+      };
+      if (session.__holdNormalSam && details.rate === 1) {
+        media.loop = true;
+        session.__heldSam = media;
+      }
+      media.addEventListener(
+        'ended',
+        () => {
+          void window.chapterAudioLabel(source).then((name) => {
+            if (name === 'sam') session.__voiceEnds.push(details);
+          });
+        },
+        { once: true },
+      );
+      return original.call(media).then(async () => {
+        if ((await window.chapterAudioLabel(source)) === 'sam') session.__voiceStarts.push(details);
+      });
+    };
+  });
+  await enterApp(page);
+  await readyOfflineShell(page, context);
+  await click(page, 'Comenzar mi aventura');
+  const noName = page.getByRole('button', exact('Continuar sin nombre'));
+  const plaza = page.getByTestId('story-scene-plaza');
+  await expect(noName.or(plaza)).toBeVisible();
+  if (await noName.isVisible()) await noName.click();
+  await expect(plaza).toBeVisible();
+  const guide = page.getByRole('button', exact('Omitir guía'));
+  if (await guide.isVisible()) await guide.click();
+  await page.getByTestId('story-hotspot-plaza-sam').click();
+  const panel = page.getByTestId('story-dialogue-sam-introduction');
+  const hear = panel.getByRole('button', exact('Escuchar frase'));
+  const control = panel.getByRole('button', { name: /^Velocidad de reproducción/ });
+  const ended = () => page.evaluate(() => (window as any).__voiceEnds);
+  const started = () => page.evaluate(() => (window as any).__voiceStarts);
+  await expect.poll(ended).toContainEqual({ rate: 1, pitch: true });
+  await page.evaluate(() => {
+    (window as any).__holdNormalSam = true;
+  });
+  await hear.click();
+  await expect.poll(async () => (await started()).length).toBe(2);
+  await control.click();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  if (process.env.SCREENSHOTS_DIR) {
+    await page.getByRole('radio', exact('Rápida 1.25×')).scrollIntoViewIfNeeded();
+  }
+  await capture(page, 'phase-5d-d-speed-control');
+  await page.getByRole('radio', exact('Muy lenta 0.6×')).click();
+  await page.evaluate(() => {
+    (window as any).__holdNormalSam = false;
+  });
+  await expect.poll(async () => (await ended()).at(-1)).toEqual({ rate: 0.6, pitch: true });
+  expect(await page.evaluate(() => (window as any).__heldSam.getAttribute('src'))).toBeNull();
+
+  for (const [label, rate] of [
+    ['Un poco más lenta 0.9×', 0.9],
+    ['Lenta 0.75×', 0.75],
+    ['Rápida 1.25×', 1.25],
+  ] as const) {
+    await control.click();
+    await page.getByRole('radio', exact(label)).click();
+    await hear.click();
+    await expect.poll(async () => (await ended()).at(-1)).toEqual({ rate, pitch: true });
+  }
+  expect(
+    await page.evaluate(
+      () => JSON.parse(localStorage.getItem('lq_setting:speech') || '{}').rate ?? 1,
+    ),
+  ).toBe(1);
+  expect(await page.evaluate(() => (window as any).__speechCalls)).toEqual([]);
+});
+
+test('slow listening completes normal practice with supported evidence', async ({
+  page,
+  context,
+  request,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await installSpeechFixture(page, true);
+  await labelFirstChapterAudio(page, request, {
+    stimulus: "Hi! My name is Sam. What's your name?",
+  });
+  await page.addInitScript(() => {
+    const session = window as any;
+    session.__listeningEnds = [];
+    const original = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      const source = this.src;
+      const details = { rate: this.playbackRate, pitch: this.preservesPitch };
+      this.addEventListener(
+        'ended',
+        () => {
+          void window.chapterAudioLabel(source).then((label) => {
+            if (label === 'stimulus') session.__listeningEnds.push(details);
+          });
+        },
+        { once: true },
+      );
+      return original.call(this);
+    };
+  });
+  await enterApp(page);
+  await readyOfflineShell(page, context);
+  await openLessons(page);
+  await click(page, 'Continuar');
+  await click(page, 'Continuar');
+  await finishVocabulary(page);
+  await click(page, 'Practicar con ayuda');
+  await expect(page.getByRole('button', exact('Comprobar mi comprensión'))).toBeVisible();
+  await click(page, 'Velocidad de reproducción 0.75×');
+  await page.getByRole('radio', exact('Muy lenta 0.6×')).click();
+  await capture(page, 'phase-5d-d-supported-listening');
+  await click(page, 'Escuchar el saludo de Sam');
+  await expect
+    .poll(() => page.evaluate(() => (window as any).__listeningEnds))
+    .toEqual([{ rate: 0.6, pitch: true }]);
+  await expect
+    .poll(async () => (await state(page)).travel.active?.listening)
+    .toMatchObject({
+      activityId: 'travel_hello_recognize',
+      mode: 'supported',
+      rate: 0.6,
+    });
+  await expect(page.getByRole('button', exact('Comprobar mi comprensión'))).toHaveCount(0);
+  await page
+    .getByTestId('exercise-travel_hello_recognize')
+    .getByRole('radio', exact('Hola'))
+    .click();
+  await click(page, 'Comprobar respuesta');
+  await expect(page.getByTestId('answer-feedback')).toContainText('¡Muy bien!');
+  const answer = (await state(page)).unifiedLearning.evidence.find(
+    ({ exerciseId, activity }) => exerciseId === 'travel_hello_recognize' && activity === 'answer',
+  );
+  expect(answer).toMatchObject({
+    independent: false,
+    aids: expect.arrayContaining(['guided']),
+    listening: { mode: 'supported', rate: 0.6 },
+  });
+  await page.getByRole('button', exact('Seguir la historia')).press('Enter');
+  await expect(page.getByTestId('exercise-travel_hello_build')).toBeVisible();
+  expect((await state(page)).travel.active?.listening).toBeUndefined();
+  expect(await page.evaluate(() => (window as any).__speechCalls)).toEqual([]);
 });

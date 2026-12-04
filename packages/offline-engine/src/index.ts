@@ -1,3 +1,10 @@
+import {
+  belongsToListeningItem,
+  keepListeningPlayback,
+  listeningPlaybackSchema,
+  type ListeningPlayback,
+} from './listening-playback';
+export type { ListeningPlayback } from './listening-playback';
 import { foundationPath } from './foundation-path';
 import { z, ZodError } from 'zod';
 import {
@@ -793,6 +800,9 @@ function createUnifiedReviewCandidates(
           lesson,
           exercise,
           reviewPrerequisites(content, lesson, exercise, taught, definitions),
+          undefined,
+          undefined,
+          travelPracticeStep(exercise.id)?.audio,
         ),
       ];
     }),
@@ -821,6 +831,7 @@ function createUnifiedReviewCandidates(
           ),
           step.targets,
           step.recommendUnverified,
+          step.audio,
         ),
       ];
     }),
@@ -954,6 +965,7 @@ const quickCheckpointSchema = z
     hint: z.boolean().optional(),
     transcript: z.boolean().optional(),
     listened: z.boolean().optional(),
+    listening: listeningPlaybackSchema.optional(),
     retry: z.boolean().optional(),
     prerequisite: z.literal('prepared').optional(),
     reason: reviewReasonSchema.optional(),
@@ -978,6 +990,7 @@ export type QuickReviewState = QuickCheckpoint & {
   transcriptText?: string;
   explanation?: string;
   guidedSuccess?: true;
+  normalListeningSuggested?: true;
   waitingForConfirmation?: true;
   prerequisiteInstruction?: Pick<ReviewInstruction, 'sections'>;
   prerequisiteUnavailable?: true;
@@ -1335,6 +1348,7 @@ export class OfflineEngine {
       remediates?: LearningError[];
       errors?: LearningError[];
       evidenceOutcome?: AnswerOutcome;
+      listening?: ListeningPlayback;
       authored?: ChapterPractice;
       scenarioVerdict?: ScenarioVerdict;
     } = {},
@@ -1483,6 +1497,7 @@ export class OfflineEngine {
       errors: checksErrors,
       remediates: context.remediates ?? learning?.remediates,
       transfer: learning?.evidence === 'transfer',
+      ...(context.listening && { listening: context.listening }),
     });
     const identityFeedback = `Usa tu propio nombre para presentarte: ${playerName}.`;
     const model = scenarioVerdict
@@ -1831,6 +1846,7 @@ export class OfflineEngine {
             contentVersion: adventure?.version ?? homeVersion,
             authored,
             retry: conditions.retry,
+            listening: conditions.listening,
             scenarioVerdict: conditions.scenarioVerdict,
             ...(conditions.referenceAnswer && { aids: ['answer_shown'] }),
             ...(conditions.missingAudio &&
@@ -2269,11 +2285,17 @@ export class OfflineEngine {
                   .strict(),
                 z
                   .object({
+                    action: z.literal('listened'),
+                    token: z.string(),
+                    playback: listeningPlaybackSchema.optional(),
+                  })
+                  .strict(),
+                z
+                  .object({
                     action: z.enum([
                       'dismiss',
                       'hint',
                       'transcript',
-                      'listened',
                       'prepare',
                       'continue',
                       'retry',
@@ -2475,9 +2497,23 @@ export class OfflineEngine {
               event.aids.includes('guided') &&
               event.remediates?.includes(saved.remediation!.error),
           );
+        const normalListeningSuggested =
+          step?.audio &&
+          (authored?.step.targets ?? exerciseEvidenceTargets(exercise, saved.lessonId)).some(
+            ({ targetId, dimension }) => {
+              if (dimension !== 'listening') return false;
+              const mastery = getUnifiedMastery(state.unifiedLearning, targetId, dimension);
+              return (
+                mastery.assistedSuccesses >= 2 &&
+                mastery.independentSuccesses === 0 &&
+                !mastery.pendingErrors.length
+              );
+            },
+          );
         return {
           ...saved,
           chapterId: authored?.chapterId,
+          ...(normalListeningSuggested && { normalListeningSuggested: true }),
           exercise: publicExercise(
             word
               ? {
@@ -2597,7 +2633,14 @@ export class OfflineEngine {
             )
               previous.hint = true;
             if (update.action === 'transcript' && step?.transcript) previous.transcript = true;
-            if (update.action === 'listened' && step?.audio) previous.listened = true;
+            if (
+              update.action === 'listened' &&
+              step?.audio &&
+              (!update.playback || belongsToListeningItem(update.playback, existing.id, step.audio))
+            ) {
+              previous.listened = true;
+              previous.listening = keepListeningPlayback(previous.listening, update.playback);
+            }
             const archivedVersion = archiveById.get(previous.lessonId);
             const isArchived = savedLesson === archivedVersion?.lesson;
             const prerequisites =
@@ -2636,7 +2679,11 @@ export class OfflineEngine {
               if (previous.starter) aids.push('starter');
               if (previous.hint) aids.push('hint');
               if (previous.transcript) aids.push('transcript');
-              if (previous.remediation?.phase === 'support') aids.push('guided');
+              if (
+                previous.remediation?.phase === 'support' ||
+                previous.listening?.mode === 'supported'
+              )
+                aids.push('guided');
               if (previous.retry) aids.push('retry');
               const gradingContent =
                 isArchived && savedLesson
@@ -2656,6 +2703,7 @@ export class OfflineEngine {
                 undefined,
                 {
                   source: previous.reason === 'remediation' ? 'remediation' : 'review',
+                  listening: previous.listening,
                   ...(savedAuthored && {
                     authored: savedAuthored,
                     contentVersion: savedAuthored.version,

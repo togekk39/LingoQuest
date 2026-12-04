@@ -23,7 +23,7 @@ Las filas iniciales de v16 describen las claves de audio integradas y el tamaño
 
 La auditoría informa por separado de la existencia de un recurso, la disponibilidad de una grabación neuronal, su disponibilidad en los puntos de reproducción habituales, las respuestas dinámicas admitidas y los recursos que se pueden reproducir sin voz del sistema. Revisa las filas pendientes por capítulo y uso antes de aceptar la cobertura. Distingue las grabaciones de compatibilidad de las voces candidatas finales al leer los resultados. [Audio histórico de personajes](PHASE_5D_NPC_VOICE.es-419.md) · [Arquitectura de voz](PHASE_5D_UNIFIED_VOICE_ARCHITECTURE.es-419.md)
 
-## Resultados de la auditoría de cobertura
+## Auditoría histórica del catálogo v17
 
 El inventario estático incluye las 20 tarjetas de viaje publicadas, 32 lecciones de Aprender, Historia de los RPG, Repaso, la prueba de orientación y Pronunciación. Excluye las actividades de solo texto y el texto libre del estudiante. Los escenarios de equipo y planificación usan sus evaluadores reales sobre casos admitidos y acotados. Las 285 respuestas de equipo observadas siguen pendientes de aceptación en la app habitual.
 
@@ -52,7 +52,7 @@ Las 102 filas pendientes incluyen 40 ejercicios de pronunciación y 12 diálogos
 
 La migración a v17 copia los bytes de los audios publicados en archivos independientes. Los seis paquetes contienen 1,760 MP3 distintos que suman 13,873,129 bytes. Guardar los archivos de cada paquete por separado ocuparía 15,052,974 bytes de audio. La migración agrega cero grabaciones didácticas sintetizadas nuevas. La revisión base 22 conserva en `voicePack.materialRevision` el valor anterior, 20 o 21, para que avance la entrega de audio mientras la evidencia existente y los requisitos de los desafíos siguen usando la misma versión formal. [Catálogo v17](../apps/mobile/public/chapter-packs/catalog-v17.json)
 
-## Pruebas y datos de publicación
+## Pruebas iniciales y publicación de v17
 
 Ejecuta este conjunto sobre la revisión candidata y registra el commit y los resultados observados. El comando de integridad comprueba el inventario y los audios. El comando estricto comprueba también la cobertura. Una ejecución de un PR anterior valida esa revisión anterior.
 
@@ -116,7 +116,7 @@ Las 284 apariciones de escucha formal histórica conservan sus sumas de audio. L
 
 Revisa el primer uso de Mi lugar de origen, el reemplazo del pedido y la cuenta final de Cartagena, y las respuestas de planificación de Lisboa a ambas velocidades. En Android físico, prueba el inicio sin voz del sistema en inglés, la reproducción en modo avión después de reiniciar, la grabación tras un audio activo y las interrupciones desde Mi lugar de origen hasta Lisboa. Los resultados del navegador, la compilación de Android, la revisión auditiva y las pruebas en dispositivos físicos se registran por separado.
 
-## Cobertura verificada de v18
+## Cobertura de producción de v18
 
 El inventario cubre 4 676 apariciones, incluidas 4 113 en las seis aventuras y 745 respuestas dinámicas. Las 4 392 apariciones de producción de Kokoro usan 2 340 MP3 distintos. Las 284 apariciones de escucha histórica conservan su grabación exacta. Se agregaron 290 ubicaciones de ejemplos de vocabulario de Aprender que ya existían en el currículo.
 
@@ -141,3 +141,25 @@ El ejercicio del número del bus de Mi lugar de origen reproducía un MP3 histó
 Dieciocho actividades de escucha de Mi lugar de origen seleccionan grabaciones versionadas de Sam o Luz por actividad y frase. Las 284 grabaciones de escucha originales conservan sus alias históricos y sus sumas de verificación. El inventario de cobertura registra el audio activo y el informe de calidad registra el original. El texto, las respuestas y la evidencia de aprendizaje mantienen sus revisiones de material.
 
 Las pruebas del navegador verifican las sumas del audio reproducido para el número del bus, «I am» de Luz y un ejemplo de una tarjeta de capítulo, con la preferencia de voz del dispositivo habilitada y el navegador sin conexión. También comprueban que el motor de voz del dispositivo reciba cero llamadas. Quedan pendientes la reproducción en un Android físico y la revisión auditiva individual. [Catálogo v20](../apps/mobile/public/chapter-packs/catalog-v20.json) · [Inventario de cobertura](PHASE_5D_VOICE_COVERAGE.tsv) · [Calidad de grabaciones y sumas históricas](PHASE_5D_VOICE_QUALITY.json)
+
+## Fase 5D-Voice D · Catálogo v20
+
+La base actual es el catálogo v20 con la revisión 4 del paquete de voz de Mi lugar de origen. El inventario estricto cubre 4,764 entradas y 745 respuestas acotadas de personajes. Las 284 apariciones originales de escucha conservan sus sumas exactas. El control usa la grabación instalada y el perfil aprobado.
+
+En 390 px, el control compacto abre cinco opciones y se cierra al seleccionar. La selección local se aplica al audio o secuencia actual y se reinicia al cambiar de actividad. Cambiar la velocidad durante un audio ajustable cancela la reproducción y vuelve a iniciar la grabación. La escala de reparación en Historia es 1.25 → 0.90, 1.00 o 0.90 → 0.75 y 0.75 o 0.60 → 0.60.
+
+Las pruebas en Chromium observan la velocidad real del medio, la configuración de tono, la cancelación y la preferencia guardada. Verifican una respuesta con ayuda después de escuchar a 0.60×, sin crédito independiente, y una escucha independiente a 1.00×. En una prueba separada, Chromium reprodujo un MP3 de 24 segundos a 0.60× en 46.8 segundos de tiempo real, incluidos el inicio y la carga del navegador sin interfaz. La prueba del reproductor nativo simula los 40 segundos de reproducción esperados y confirma que un audio detenido se pausa al vencer el plazo. La verificación de sumas y las pruebas de evidencia se ejecutan junto con las regresiones del currículo y los desafíos.
+
+[Control de velocidad en Historia](screenshots/phase-5d-d-speed-control.jpg) · [Escucha con ayuda](screenshots/phase-5d-d-supported-listening.jpg) · [Escucha independiente](screenshots/phase-5d-d-independent-listening.jpg)
+
+### Aceptación en Android físico · Pendiente
+
+| Comprobación | Qué observar |
+| --- | --- |
+| Personaje y tono | Comparar a Sam a 1.00× y 0.60× y a Luz a 0.75×. Escuchar contrastes vocálicos, consonantes finales, acento, contracciones, A–Z, `read` y la terminación regular `-ed`. |
+| Secuencias y reparación | Pedir a un personaje que hable más despacio varias veces. Repetir un pedido modificado de Cartagena y una respuesta de planificación de Lisboa. Verificar personajes, orden, velocidad y cancelación entre audios. |
+| Grabación y segundo plano | Iniciar una grabación local después de un audio lento, cambiar de actividad y enviar la app a segundo plano mientras suena. Confirmar que el audio se detenga y se pueda reintentar. |
+| Actualización sin conexión | Reiniciar en modo avión tras instalar el paquete. Desactivar la voz del sistema en inglés y el respaldo. Completar la escucha con ayuda y comprobar que la siguiente actividad independiente use su grabación designada a velocidad normal. |
+| Grabaciones largas | Reproducir la grabación más larga disponible a 0.60×. En el entorno de pruebas nativo usar también un audio de 24 segundos y comprobar que termine cerca de los 40 segundos. |
+
+Quedan pendientes la reproducción en un Android físico y la revisión auditiva del tono, los acentos y la claridad. Las pruebas del navegador y la compilación del APK cubren sus propios entornos.

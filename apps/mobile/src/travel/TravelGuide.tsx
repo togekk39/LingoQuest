@@ -1,3 +1,4 @@
+import { PlaybackSpeedControl } from '../features/PlaybackSpeedControl';
 import React, { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import {
@@ -55,7 +56,7 @@ export function TravelGuide({
   const [index, select] = useState(0);
   const [foundationOpen, setFoundationOpen] = useState(false);
   const [workshop, setWorkshop] = useState<'matching' | 'cloze'>();
-  const { play, stop, speechMessage } = useChapterAudio();
+  const { play, stop, speechMessage, speed } = useChapterAudio();
   const missions = chapter.missions.filter(({ optional }) => !optional);
   const foundation = chapter.missions.filter(({ optional }) => optional);
   const path = travel.foundationPath ?? [];
@@ -235,6 +236,7 @@ export function TravelGuide({
             )}
           </JournalLeaf>
           <View style={{ gap: 18 }}>
+            <PlaybackSpeedControl key={mission.id} speed={speed} />
             {mission.vocabulary.map((word) => (
               <VocabularyCard
                 key={word.term}
@@ -269,7 +271,7 @@ export function TravelGrammar({
 }) {
   const { colors: C } = useTheme();
   const [index, select] = useState(0);
-  const { play, playSequence, stop, speechMessage } = useChapterAudio();
+  const { play, playSequence, stop, speechMessage, speed } = useChapterAudio(chapter.id, index);
   const grammarTopics = chapter.missions
     .filter(({ optional }) => !optional)
     .flatMap(({ steps }) => steps.filter((step) => step.type === 'teach'));
@@ -315,6 +317,7 @@ export function TravelGrammar({
           </Pressable>
         ))}
       </View>
+      <PlaybackSpeedControl key={topic.id} speed={speed} />
       <GrammarWorkbench
         key={topic.id}
         step={topic}
@@ -356,7 +359,7 @@ export function TravelPronunciation({
         .map((word) => ({ mission, itemId: word.term, text: word.example.en })),
     );
   const [selected, select] = useState<(typeof drills)[number]>();
-  const { play, stop, speechMessage } = useChapterAudio();
+  const { play, stop, speechMessage, speed } = useChapterAudio();
   const configureVoice = () => {
     stop();
     onVoiceSettings();
@@ -403,6 +406,7 @@ export function TravelPronunciation({
         title="Escucha y repite"
         detail="Elige una frase y practica con tu voz."
       />
+      <PlaybackSpeedControl speed={speed} />
       {drills.map((drill) => (
         <JournalLeaf style={{ gap: 8 }} key={`${drill.mission.id}:${drill.itemId}`}>
           <View style={{ flexDirection: 'row', gap: 6, alignItems: 'center' }}>

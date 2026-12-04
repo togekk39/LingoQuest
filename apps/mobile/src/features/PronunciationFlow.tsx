@@ -1,3 +1,4 @@
+import { PlaybackSpeedControl } from './PlaybackSpeedControl';
 import { JournalLeaf } from '../Journal';
 import { useTheme } from '../theme';
 import React, { useEffect, useState } from 'react';
@@ -19,9 +20,13 @@ export default function PronunciationFlow({ onClose }: { onClose: () => void }) 
   const s = useStyles();
   const f = useFeatureStyles();
 
-  const { playOffline, speechMessage, stop } = useOfflineSpeech('home', 'pronunciation');
   const [drills, setDrills] = useState<SpeechDrill[]>([]);
   const [category, setCategory] = useState('');
+  const { playOffline, speechMessage, stop, speed } = useOfflineSpeech(
+    'home',
+    'pronunciation',
+    category,
+  );
   const [selected, setSelected] = useState<SpeechDrill | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -117,6 +122,7 @@ export default function PronunciationFlow({ onClose }: { onClose: () => void }) 
             </View>
           )}
           <View style={{ gap: 13 }}>
+            <PlaybackSpeedControl key={category} speed={speed} />
             {current.map((drill, index) => (
               <JournalLeaf compact kind="postcard" key={drill.id} style={s.drill}>
                 <View style={s.index}>

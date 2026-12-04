@@ -23,7 +23,7 @@ The starting v16 rows describe embedded audio keys and packaged bytes. Multiple 
 
 The audit reports separate rates for an existing asset, a neural recording, availability in the regular playback path, supported dynamic replies, and assets playable without system speech. Review the missing rows by chapter and purpose before accepting coverage. Distinguish compatibility recordings from the final candidate voices when reading the results. [Historical NPC media](PHASE_5D_NPC_VOICE.md) · [Voice architecture](PHASE_5D_UNIFIED_VOICE_ARCHITECTURE.md)
 
-## Coverage audit results
+## Historical catalog v17 coverage audit
 
 The static inventory includes all 20 published travel cards, 32 Study lessons, RPG Story, Review, placement and pronunciation. It excludes text-only activities and arbitrary learner text. Team and Plan use their actual evaluators over bounded supported cases. The 285 observed Team replies still require regular app acceptance.
 
@@ -52,7 +52,7 @@ The 102 missing rows comprise 40 pronunciation drill entries and 12 original cou
 
 The v17 migration copies the released audio bytes into separate files. There are 1,760 distinct MP3s totaling 13,873,129 bytes across the six packs. Storing each pack's files separately would use 15,052,974 media bytes. The migration adds zero newly synthesized teaching recordings. Core revision 22 carries the prior `voicePack.materialRevision` of 20 or 21 so voice delivery can advance while existing evidence and challenge requirements continue to use the same formal version. [Catalog v17](../apps/mobile/public/chapter-packs/catalog-v17.json)
 
-## Checks and release records
+## Initial v17 checks and release records
 
 Run this set on the candidate revision and record its commit and actual results. The audio integrity command checks the recorded inventory and media while the strict command also checks coverage. A suite run from an earlier PR validates that earlier revision.
 
@@ -116,7 +116,7 @@ The 284 historical formal listening occurrences retain their audio digests. The 
 
 Review actual Home first-use, Cartagena's replaced order and final bill, and Lisbon plan replies at both playback speeds. On a physical Android device, check startup with English system TTS unavailable, airplane-mode playback after a restart, recording after an active clip, and interruptions from Home through Lisbon. Browser and Android build runs, individual listening, and physical-device trials are distinct results.
 
-## Verified v18 coverage
+## Catalog v18 production coverage
 
 The inventory covers 4,676 playback occurrences, including 4,113 in the six adventures and 745 state-dependent replies. The 4,392 Kokoro production occurrences use 2,340 distinct MP3s. All 284 historical listening occurrences retain their exact recording. The inventory adds 290 existing Study vocabulary-example playback locations.
 
@@ -141,3 +141,25 @@ The Home bus-number exercise played a historical MP3. Luz’s “I am” button 
 Eighteen Home listening activities select versioned Sam or Luz recordings by activity and phrase. The original 284 listening recordings remain addressable through their historical aliases with the same checksums. The active stimulus is listed in the coverage inventory and the original is listed in the quality report. The lesson text, answers, and learning evidence use the existing material revisions.
 
 The browser tests observe the actual media digests for the bus number, Luz’s “I am,” and a chapter-card example with the device-voice preference enabled and the browser offline. They also check that the device speech engine receives zero calls. Physical Android playback and individual listening review remain pending. [Catalog v20](../apps/mobile/public/chapter-packs/catalog-v20.json) · [Coverage inventory](PHASE_5D_VOICE_COVERAGE.tsv) · [Recording quality and historical checksums](PHASE_5D_VOICE_QUALITY.json)
+
+## Phase 5D-Voice D · Catalog v20
+
+The current baseline is catalog v20 with Home Voice Pack revision 4. The strict inventory covers 4,764 playback entries and 745 bounded NPC replies. The 284 original listening occurrences retain their exact digests. Rate control uses the installed recording and the approved voice profile.
+
+At 390 px, the compact control opens five choices and closes after selection. A local selection applies to the current clip or sequence and resets when the activity changes. A rate change during an adjustable clip cancels the current run and restarts that recording. The Story repair ladder is 1.25 → 0.90, 1.00 or 0.90 → 0.75, and 0.75 or 0.60 → 0.60.
+
+The Chromium tests observe actual media speed, pitch-preservation configuration, cancellation and saved preferences. They cover a supported answer with a 0.60× completion and no independent credit, plus independent listening at 1.00×. A separate Chromium run completed a 24-second MP3 at 0.60× in 46.8 seconds of wall-clock time, including startup and headless browser load. The native player test simulates the expected 40 seconds of playback and confirms that a stalled clip is paused. Checksum verification and the playback evidence tests run alongside curriculum and challenge regressions.
+
+[Story speed control](screenshots/phase-5d-d-speed-control.jpg) · [Supported listening](screenshots/phase-5d-d-supported-listening.jpg) · [Independent listening](screenshots/phase-5d-d-independent-listening.jpg)
+
+### Physical Android acceptance · Pending
+
+| Check | Observe |
+| --- | --- |
+| Character and pitch | Compare Sam at 1.00× and 0.60× and Luz at 0.75×. Listen for vowel contrast, consonant endings, stress, contractions, A–Z, `read` and regular `-ed`. |
+| Sequences and repair | Ask an NPC to slow down repeatedly. Replay a modified Cartagena order and a Lisbon plan reply. Verify expected speakers, order, speed and cancellation between clips. |
+| Recording and background | Start local recording after a slow clip, change activity and send the app to the background during playback. Confirm playback stops and can be retried. |
+| Offline update | Restart in airplane mode after the existing pack is installed. Disable English system voice and fallback. Complete supported listening and verify the next independent item uses its designated normal-rate recording. |
+| Longer recordings | Play the longest available recording at 0.60×. In the native test harness also use a 24-second source and check successful playback at about 40 seconds. |
+
+Physical Android playback and human comparison of pitch, accents and intelligibility are pending. The browser evidence and the Android APK build cover their own environments.

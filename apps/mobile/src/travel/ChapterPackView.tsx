@@ -10,7 +10,16 @@ import {
   type TravelState,
 } from '@lingoquest/offline-engine';
 import { ErrorCard, FlowFrame, useFeatureStyles } from '../features/FeatureUI';
-import type { VoiceCue } from '../features/voicePlayback';
+import {
+  listeningProof,
+  type AssessmentPlayback,
+  type PlaybackSpeed,
+  type VoiceCue,
+} from '../features/voicePlayback';
+import { PlaybackSpeedControl } from '../features/PlaybackSpeedControl';
+import { ListeningPlaybackControls } from '../features/ListeningPlaybackControls';
+import type { SupportedListeningRate } from '../features/tts/playbackRates';
+import type { ListeningPlayback } from '@lingoquest/offline-engine';
 import { getVoiceCharacterId } from '../../../../content/voice/registry';
 import { JournalLeaf, JournalPostcardFrame } from '../Journal';
 import { api, newId } from '../lib/api';
@@ -26,7 +35,14 @@ type PlayPhrase = (phrase: string) => void;
 type CardActivity =
   | { stage: 'grammar' | 'practice' }
   | { stage: 'vocabulary'; word: string }
-  | { stage: 'question'; selected: number; transcript: boolean; heard: boolean; retry: boolean };
+  | {
+      stage: 'question';
+      selected: number;
+      transcript: boolean;
+      heard: boolean;
+      retry: boolean;
+      listening?: ListeningPlayback;
+    };
 const sectionLayout = { gap: 14 };
 
 export function ChapterPackView({
@@ -51,13 +67,16 @@ export function ChapterPackView({
   onUpdate: (pack: ChapterPack) => Promise<void>;
 }) {
   const { colors } = useTheme();
-  const { playCues, playAssessment, speechMessage, stop } = useChapterAudio(chapterId);
   const request = useRef(0);
   const [content, setContent] = useState<{ pack: ChapterPack; cover?: string }>();
   const [failure, setFailure] = useState('');
   const [playing, setPlaying] = useState<string>();
   const [reload, setReload] = useState(0);
   const [lessonIndex, setLessonIndex] = useState(0);
+  const { playCues, playAssessment, speechMessage, stop, speed } = useChapterAudio(
+    chapterId,
+    lessonIndex,
+  );
   const [study, setStudy] = useState<TravelState>();
   const [studyBusy, setStudyBusy] = useState(false);
   const [studyError, setStudyError] = useState('');
@@ -106,7 +125,6 @@ export function ChapterPackView({
     }
     setPlaying(phrase);
     try {
-      if (cue.purpose === 'assessment') return !!(await playAssessment(phrase, cue.context));
       const result = await playCues([{ phrase, ...cue }]);
       return result?.status === 'completed';
     } finally {
@@ -216,9 +234,10 @@ export function ChapterPackView({
       question: (
         <ChapterQuestion
           question={card.question}
-          listeningPlaying={playing === card.question.listening?.en}
-          onPlay={(phrase) =>
-            play(phrase, { purpose: 'assessment', context: `card-${lessonIndex + 1}:question` })
+          activityId={`published.${chapterId}.card-${lessonIndex + 1}.question`}
+          speed={speed}
+          onPlay={(phrase, rate) =>
+            playAssessment(phrase, `card-${lessonIndex + 1}:question`, rate)
           }
           onStop={stop}
           onSubmit={(answer, id) => recordActivity({ stage: 'question', ...answer }, id)}
@@ -269,6 +288,7 @@ export function ChapterPackView({
         <ActivityIndicator color={colors.teal} accessibilityLabel="Abriendo capítulo" />
       ) : (
         <View testID={`chapter-lesson-${chapterId}`} style={sectionLayout}>
+          <PlaybackSpeedControl key={lessonIndex} speed={speed} />
           {archived && destination && (
             <JournalLeaf style={sectionLayout}>
               <Label>
@@ -461,17 +481,28 @@ function ChapterPracticeModel({
 
 function ChapterQuestion({
   question,
-  listeningPlaying,
+  activityId,
+  speed,
   onPlay,
   onStop,
   onSubmit,
 }: {
   question: ChapterPack['lesson']['question'];
-  listeningPlaying: boolean;
-  onPlay: (phrase: string) => Promise<boolean>;
+  activityId: string;
+  speed: PlaybackSpeed;
+  onPlay: (
+    phrase: string,
+    rate?: SupportedListeningRate,
+  ) => Promise<AssessmentPlayback | undefined>;
   onStop: () => void;
   onSubmit: (
-    answer: { selected: number; transcript: boolean; heard: boolean; retry: boolean },
+    answer: {
+      selected: number;
+      transcript: boolean;
+      heard: boolean;
+      retry: boolean;
+      listening?: ListeningPlayback;
+    },
     id: string,
   ) => Promise<void>;
 }) {
@@ -485,11 +516,11 @@ function ChapterQuestion({
   const attempt = useRef(newId());
   const pending = useRef(false);
   const [transcript, setTranscript] = useState(false);
-  const [heard, setHeard] = useState(false);
+  const [playback, setPlayback] = useState<ListeningPlayback>();
   const tried = useRef(false);
   const correct = selected === question.answerIndex;
   const listening = question.listening;
-  const canSubmit = selected !== undefined && (!listening || heard || transcript);
+  const canSubmit = selected !== undefined && (!listening || playback || transcript);
   async function submit() {
     if (!canSubmit || pending.current || submitted) return;
     onStop();
@@ -497,7 +528,10 @@ function ChapterQuestion({
     setSaving(true);
     setSaveError('');
     try {
-      await onSubmit({ selected, transcript, heard, retry: tried.current }, attempt.current);
+      await onSubmit(
+        { selected, transcript, heard: !!playback, retry: tried.current, listening: playback },
+        attempt.current,
+      );
       tried.current = true;
       setSubmitted(true);
     } catch (error) {
@@ -512,17 +546,20 @@ function ChapterQuestion({
       <Label>{question.promptEs}</Label>
       {listening && (
         <>
-          <Button
-            icon={listeningPlaying ? Square : Volume2}
-            variant="secondary"
-            onPress={() =>
-              void onPlay(listening.en).then((played) => {
-                if (played) setHeard(true);
-              })
+          <ListeningPlaybackControls
+            label="Escuchar el mensaje"
+            speed={speed}
+            stop={onStop}
+            listen={(rate) => onPlay(listening.en, rate)}
+            onComplete={(result) =>
+              setPlayback((previous) =>
+                previous?.mode === 'supported'
+                  ? previous
+                  : listeningProof(result, activityId, listening.en),
+              )
             }
-          >
-            {listeningPlaying ? 'Detener el mensaje' : 'Escuchar el mensaje'}
-          </Button>
+            alreadySupported={playback?.mode === 'supported'}
+          />
           <Button
             variant="ghost"
             onPress={() => {

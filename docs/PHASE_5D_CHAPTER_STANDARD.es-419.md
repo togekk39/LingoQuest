@@ -98,3 +98,7 @@ Comprueba todo el enunciado admitido antes de autorizar un cambio. Prueba el con
 ## Voz de producción sin conexión para capítulos nuevos
 
 A partir de la fase 5D-3B, entrega con cada capítulo los perfiles de los personajes, diálogos fijos, respuestas admitidas, enseñanza, repaso, pronunciación de referencia y escucha asignada. Incluye las rutas de cada escenario admitido en el inventario de voz. Ejecuta la verificación estricta y comprueba la reproducción habitual sin conexión con la voz del sistema deshabilitada. Registra la pronunciación contextual, la calidad del audio y la revisión auditiva. Cambiar un estímulo de evaluación requiere una identidad y una suma nuevas y revisadas. [Voz unificada](PHASE_5D_UNIFIED_VOICE_ARCHITECTURE.es-419.md)
+
+## Velocidad de reproducción y accesibilidad de escucha
+
+Ofrece un control compacto y sin conexión para diálogos, vocabulario, ejemplos y pronunciación. Conserva el tono y la voz asignada con un solo conjunto de grabaciones instaladas. Permite a principiantes repetir, consultar la transcripción y escuchar despacio con ayuda para avanzar normalmente en Historia. Registra esa escucha como práctica guiada. La comprobación independiente usa su grabación designada a la velocidad exigida y respeta los límites de ayudas. Repaso selecciona otra actividad de escucha del currículo antes de acreditar la transferencia. Verifica la reproducción larga, las interrupciones y la recuperación en Android. Aplica esta norma a los próximos capítulos, desde Miami hasta Antártida. [Validación](PHASE_5D_VOICE_VALIDATION.es-419.md)

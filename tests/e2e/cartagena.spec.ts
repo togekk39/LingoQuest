@@ -515,7 +515,7 @@ test('a mobile learner completes Cartagena and two stateful orders offline', asy
     await request.get(`/chapter-packs/${voiceManifestPath(catalog.chapters.colombia.voicePack!)}`)
   ).json();
   const order = findMission(missions, 'cartagena-order');
-  async function verifyOrderAudio(step: ExerciseStep, clips: number) {
+  async function verifyOrderAudio(step: ExerciseStep, clips: number, slow = false) {
     const active = await cartagenaCheckpoint(page);
     const phrase = active?.scenarioReply?.line.en;
     expect(phrase).toBeTruthy();
@@ -529,9 +529,24 @@ test('a mobile learner completes Cartagena and two stateful orders offline', asy
       expect(asset?.engine).toBe('kokoro-onnx');
       return asset!.sha256;
     });
+    if (slow) {
+      const control = page
+        .getByTestId('story-learning')
+        .getByRole('button', { name: /^Velocidad de reproducción/ });
+      await control.click();
+      await page.getByRole('radio', exact('Muy lenta 0.6×')).click();
+    }
     const before = (await digests()).length;
+    const beforeAudio = await page.evaluate(() => window.cartagenaMedia.length);
     await replayScenarioReply(page, clips);
     await expect.poll(async () => (await digests()).slice(before)).toEqual(expectedDigests);
+    if (slow)
+      expect(
+        await page.evaluate(
+          (start) => window.cartagenaMedia.slice(start).map(({ rate }) => rate),
+          beforeAudio,
+        ),
+      ).toEqual(expectedDigests.map(() => 0.6));
   }
   await provideLocalRecordingInput(page);
   await page.goto('/');
@@ -765,7 +780,7 @@ test('a mobile learner completes Cartagena and two stateful orders offline', asy
           await expect(scenarioReply(page)).toContainText(/chicken with rice/i);
           await expect(scenarioReply(page)).toContainText(/a cup of coffee for Sam/i);
           await expect(scenarioReply(page)).toContainText(/is that right\?/i);
-          await verifyOrderAudio(step, 3);
+          await verifyOrderAudio(step, 3, true);
           const accepted = (await answerEvidence(page, step.id)).at(-1);
           expect(accepted).toMatchObject({ outcome: 'communication_only', independent: false });
           expect(accepted?.targets).not.toContainEqual(

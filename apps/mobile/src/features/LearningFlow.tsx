@@ -1,3 +1,4 @@
+import { PlaybackSpeedControl } from './PlaybackSpeedControl';
 import { useTheme } from '../theme';
 import React, { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Keyboard, Text, View } from 'react-native';
@@ -41,7 +42,6 @@ export default function LearningFlow({
   const [lesson, setLesson] = useState<IntegratedLesson | null>(null);
   const [learning, setLearning] = useState<StudyLearningStatus>();
   const chapterId = lesson ? chapterForUnit(lesson.unitId) : undefined;
-  const { playOffline, speechMessage, stop: stopAudio } = useOfflineSpeech(chapterId);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -59,6 +59,16 @@ export default function LearningFlow({
     reviewAt: null,
   });
   const [checkpoint, setCheckpoint] = useState(fresh);
+  const {
+    playOffline,
+    speechMessage,
+    stop: stopAudio,
+    speed,
+  } = useOfflineSpeech(
+    chapterId,
+    'reference',
+    `${lessonId}:${checkpoint.stage}:${checkpoint.vocabulary}`,
+  );
   const latest = useRef(checkpoint);
   const [result, setResult] = useState<AttemptResult | null>(null);
   const writeCount = useRef(0);
@@ -384,6 +394,9 @@ export default function LearningFlow({
         ) : null
       }
     >
+      {audioText && (
+        <PlaybackSpeedControl key={`${stagePosition}:${vocabularyPosition}`} speed={speed} />
+      )}
       {loading && (
         <View style={{ alignItems: 'center', paddingVertical: 70, gap: 20 }}>
           <ActivityIndicator color={palette.teal} size="large" />

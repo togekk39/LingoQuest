@@ -1,3 +1,9 @@
+import {
+  belongsToListeningItem,
+  keepListeningPlayback,
+  listeningPlaybackSchema,
+  type ListeningPlayback,
+} from './listening-playback';
 import type { FoundationPathEntry } from './foundation-path';
 import { z } from 'zod';
 import {
@@ -76,6 +82,7 @@ const checkpointSchema = z
     hint: z.boolean(),
     transcript: z.boolean(),
     audioPlayed: z.literal(true).optional(),
+    listening: listeningPlaybackSchema.optional(),
     answerShown: z.literal(true).optional(),
     identityRetry: z.literal(true).optional(),
     retry: z.boolean().optional(),
@@ -202,15 +209,14 @@ const operationSchema = z.discriminatedUnion('action', [
   z.object({ action: z.literal('draft'), token: z.string(), answer: draftAnswerSchema }).strict(),
   z
     .object({
-      action: z.enum([
-        'hint',
-        'transcript',
-        'listened',
-        'retry',
-        'dismiss',
-        'prepare',
-        'skipKnown',
-      ]),
+      action: z.literal('listened'),
+      token: z.string(),
+      playback: listeningPlaybackSchema.optional(),
+    })
+    .strict(),
+  z
+    .object({
+      action: z.enum(['hint', 'transcript', 'retry', 'dismiss', 'prepare', 'skipKnown']),
       token: z.string(),
     })
     .strict(),
@@ -239,6 +245,7 @@ export interface TravelLearningActivity {
 
 export interface TravelAttemptConditions {
   missingAudio: boolean;
+  listening?: ListeningPlayback;
   referenceAnswer: boolean;
   retry: boolean;
   scenarioVerdict?: ScenarioVerdict;
@@ -619,9 +626,11 @@ export function updateTravel(
     if (input.action === 'hint' && step.hint && !current.result) current.hint = true;
     if (input.action === 'transcript' && step.transcript && !current.result)
       current.transcript = true;
-    if (input.action === 'listened' && step.audio && !current.result && !current.audioPlayed) {
+    if (input.action === 'listened' && step.audio && !current.result) {
+      if (input.playback && !belongsToListeningItem(input.playback, step.id, step.audio)) return;
+      if (!current.audioPlayed) introduce(`${current.token}:audio`);
       current.audioPlayed = true;
-      introduce(`${current.token}:audio`);
+      current.listening = keepListeningPlayback(current.listening, input.playback);
     }
     if (input.action === 'answer' && !current.result) {
       if (mission.authoredAudio && step.audio && !current.audioPlayed && !current.transcript)
@@ -630,7 +639,8 @@ export function updateTravel(
       if (current.hint) aids.push('hint');
       if (current.transcript) aids.push('transcript');
       if (current.retry) aids.push('retry');
-      if (current.prerequisitePrepared) aids.push('guided');
+      if (current.prerequisitePrepared || current.listening?.mode === 'supported')
+        aids.push('guided');
       const evaluation =
         step.scenarioTurn && mission.scenario && current.scenario
           ? evaluateScenarioTurn(
@@ -652,6 +662,7 @@ export function updateTravel(
         aids,
         {
           missingAudio: !!step.audio && !current.audioPlayed,
+          listening: current.listening,
           referenceAnswer: !!current.answerShown,
           retry: !!(current.retry || current.identityRetry),
           ...(step.scenarioTurn && {
@@ -694,6 +705,7 @@ export function updateTravel(
         retry: current.result.identityMismatch ? current.retry : true,
         transcript: current.transcript,
         ...(current.audioPlayed && { audioPlayed: current.audioPlayed }),
+        ...(current.listening && { listening: current.listening }),
         ...((current.answerShown || current.result.acceptedAnswer) && { answerShown: true }),
         ...(current.result.identityMismatch && { identityRetry: true }),
       };

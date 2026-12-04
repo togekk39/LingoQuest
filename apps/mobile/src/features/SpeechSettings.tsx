@@ -21,6 +21,7 @@ import {
 } from './offlineSpeech';
 import { openDeviceSpeechSettings } from './tts/deviceSpeech';
 import { useVoicePlayback } from './voicePlayback';
+import { PLAYBACK_RATES, playbackRateLabels } from './tts/playbackRates';
 import { DEFAULT_SPEECH_PREFERENCES, type OfflineVoice, type SpeechPreferences } from './tts/types';
 import {
   cancelChapterDownload,
@@ -202,7 +203,7 @@ export function SpeechSettings({
         accessibilityLabel="Velocidad de pronunciación"
         style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}
       >
-        {[0.75, 1, 1.25].map((rate) => (
+        {PLAYBACK_RATES.map((rate) => (
           <Pressable
             key={rate}
             accessibilityRole="radio"
@@ -217,7 +218,9 @@ export function SpeechSettings({
               backgroundColor: preferences.rate === rate ? C.mint : C.paper,
             }}
           >
-            <Text style={{ color: C.teal, fontFamily: 'ManropeBold', fontSize: 12 }}>{rate}×</Text>
+            <Text style={{ color: C.teal, fontFamily: 'ManropeBold', fontSize: 12 }}>
+              {rate}× · {playbackRateLabels[rate]}
+            </Text>
           </Pressable>
         ))}
       </View>

@@ -1,11 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
+import type { ListeningPlayback } from '@lingoquest/offline-engine';
 import { localSettings } from '../lib/api';
 import { getChapterVoice } from '../lib/chapterPacks';
 import { audioClips } from '../travel/audioClips';
 import { useClipPlayer } from '../travel/useClipPlayer';
 import { getVoiceProfile } from '../../../../content/voice/registry';
 import { getOfflineVoices, playDeviceSpeech, stopDeviceSpeech } from './tts/deviceSpeech';
+import {
+  supportedListeningRate,
+  type PlaybackRate,
+  type SupportedListeningRate,
+} from './tts/playbackRates';
 import {
   DEFAULT_SPEECH_PREFERENCES,
   normalizeSpeechPreferences,
@@ -38,7 +44,7 @@ export type VoiceCue = {
   locale?: string;
   accent?: string;
   purpose?: VoicePurpose;
-  slower?: boolean;
+  rate?: PlaybackRate;
   allowSystemFallback?: boolean;
 };
 
@@ -49,19 +55,31 @@ type VoiceSource =
 export type VoicePlaybackState =
   | { status: 'ready' | 'cancelled' | 'missing' | 'corrupted' }
   | { status: 'failed'; source?: VoiceSource }
-  | { status: 'playing' | 'completed' | 'fallback'; source: VoiceSource; rate: number };
+  | { status: 'playing' | 'completed' | 'fallback'; source: VoiceSource; rate: PlaybackRate };
 export type AssessmentPlayback = {
   assetId: string;
   revision: number;
   source: 'voice-pack' | 'embedded';
-  rate: 1;
+  mode: 'independent' | 'supported';
+  rate: SupportedListeningRate;
+  runId: string;
 };
+
+export function listeningProof(
+  { assetId, revision, runId, mode, rate }: AssessmentPlayback,
+  activityId: string,
+  phrase: string,
+): ListeningPlayback {
+  return { assetId, revision, runId, mode, rate, activityId, phrase };
+}
 
 type PlaybackOptions = {
   onSelect?: (index: number) => void;
   autoplay?: boolean;
   signal?: AbortSignal;
   preferences?: SpeechPreferences;
+  rate?: PlaybackRate;
+  listening?: 'supported';
 };
 
 export const OFFLINE_AUDIO_NOTICE =
@@ -73,8 +91,12 @@ export async function getSpeechPreferences() {
   );
 }
 
+const preferenceListeners = new Set<(rate: PlaybackRate) => void>();
+
 export async function saveSpeechPreferences(value: SpeechPreferences) {
-  await localSettings.set('speech', normalizeSpeechPreferences(value));
+  const preferences = normalizeSpeechPreferences(value);
+  await localSettings.set('speech', preferences);
+  preferenceListeners.forEach((listener) => listener(preferences.rate ?? 1));
 }
 
 let activePlayback: AbortController | undefined;
@@ -163,10 +185,61 @@ function voiceMessage(state: VoicePlaybackState) {
   }
 }
 
-export function useVoicePlayback(chapterId = 'home') {
+export type PlaybackSpeed = { rate: PlaybackRate; select: (rate: PlaybackRate) => void };
+let listeningRun = 0;
+
+export function useVoicePlayback(chapterId = 'home', scope?: string | number) {
   const player = useClipPlayer();
   const active = useRef<AbortController | undefined>(undefined);
   const [state, setState] = useState<VoicePlaybackState>({ status: 'ready' });
+  const [defaultRate, setDefaultRate] = useState<PlaybackRate>(1);
+  const speedScope = `${chapterId}:${scope ?? ''}`;
+  const [selection, setSelection] = useState<{ scope: string; rate: PlaybackRate; key?: string }>();
+  const selected = useRef(selection);
+  const replay = useRef<
+    { run: AbortController; key: string; restart: (rate: PlaybackRate) => void } | undefined
+  >(undefined);
+
+  useEffect(() => {
+    let mounted = true;
+    const refresh = () => {
+      void getSpeechPreferences()
+        .then(({ rate }) => {
+          if (mounted) setDefaultRate(rate ?? 1);
+        })
+        .catch(() => {});
+    };
+    refresh();
+    preferenceListeners.add(setDefaultRate);
+    const subscription = AppState.addEventListener('change', (next) => {
+      if (next === 'active') refresh();
+    });
+    return () => {
+      mounted = false;
+      preferenceListeners.delete(setDefaultRate);
+      subscription.remove();
+    };
+  }, []);
+  useEffect(() => {
+    if (selected.current && selected.current.scope !== speedScope) {
+      selected.current = undefined;
+      setSelection(undefined);
+    }
+  }, [speedScope]);
+  const selectRate = useCallback(
+    (rate: PlaybackRate) => {
+      const playing = replay.current;
+      const canRestart = playing && activePlayback === playing.run && !playing.run.signal.aborted;
+      selected.current = { scope: speedScope, rate, key: canRestart ? playing.key : undefined };
+      setSelection(selected.current);
+      if (canRestart) playing.restart(rate);
+    },
+    [speedScope],
+  );
+  const speed = {
+    rate: selection?.scope === speedScope ? selection.rate : defaultRate,
+    select: selectRate,
+  };
   const cancel = useCallback(() => active.current?.abort(), []);
   useEffect(() => {
     const subscription = AppState.addEventListener('change', (next) => {
@@ -184,11 +257,28 @@ export function useVoicePlayback(chapterId = 'home') {
     setState({ status: 'ready' });
   }, [cancel]);
   const play = useCallback(
-    async (cues: readonly VoiceCue[], options?: PlaybackOptions) => {
+    async function runCues(cues: readonly VoiceCue[], options?: PlaybackOptions) {
       if (options?.signal?.aborted || !cues.length) return undefined;
       const run = beginPlayback();
       active.current = run;
       const { signal } = run;
+      const adjustable = cues.every(({ purpose }) => purpose !== 'assessment');
+      const key = JSON.stringify(
+        cues
+          .filter(({ purpose }) => purpose !== 'repair')
+          .map(({ phrase, purpose, context, characterId }) => [
+            phrase,
+            purpose,
+            context,
+            characterId,
+          ]),
+      );
+      if (adjustable)
+        replay.current = {
+          run,
+          key,
+          restart: (rate) => void runCues(cues, { ...options, rate, autoplay: false }),
+        };
       const cancelRun = () => run.abort();
       const setStatus = (value: VoicePlaybackState) => {
         if (active.current === run) setState(value);
@@ -202,15 +292,29 @@ export function useVoicePlayback(chapterId = 'home') {
         setStatus({ status: 'ready' });
         const settings = options?.preferences ?? (await getSpeechPreferences());
         if (options?.autoplay && !settings.npcAutoplay) return;
+        setDefaultRate(settings.rate ?? 1);
+        let localRate: PlaybackRate | undefined;
+        if (adjustable && selected.current?.scope === speedScope && key !== '[]') {
+          if (!selected.current.key || selected.current.key === key) {
+            selected.current = { ...selected.current, key };
+            localRate = selected.current.rate;
+          } else {
+            selected.current = undefined;
+            setSelection(undefined);
+          }
+        }
+        const playbackRate = options?.rate ?? localRate ?? settings.rate ?? 1;
         for (const [index, cue] of cues.entries()) {
           if (signal.aborted) return { status: 'cancelled' } as const;
           options?.onSelect?.(index);
           const assessment = cue.purpose === 'assessment';
           const rate = assessment
-            ? 1
-            : cue.slower
-              ? Math.max(0.55, (settings.rate ?? 1) * 0.75)
-              : (settings.rate ?? 1);
+            ? options?.listening === 'supported'
+              ? supportedListeningRate(playbackRate)
+              : 1
+            : cue.purpose === 'repair'
+              ? (options?.rate ?? settings.rate ?? 1)
+              : (options?.rate ?? localRate ?? cue.rate ?? playbackRate);
           const registeredProfile =
             cue.characterId && !cue.locale && !cue.accent
               ? getVoiceProfile(cue.characterId)
@@ -278,9 +382,19 @@ export function useVoicePlayback(chapterId = 'home') {
               await systemStopping;
               if (signal.aborted) return { status: 'cancelled' } as const;
               const uri = selection.status === 'ready' ? selection.uri : bundled!;
-              const completed = await player.play(uri, rate, signal);
+              let effectiveRate: number | undefined;
+              const completed = await player.play(uri, rate, signal, (actual) => {
+                effectiveRate = actual;
+              });
               if (signal.aborted) return { status: 'cancelled' } as const;
-              if (!completed) return setStatus({ status: 'failed' });
+              if (
+                !completed ||
+                (assessment &&
+                  (effectiveRate === undefined ||
+                    !Number.isFinite(effectiveRate) ||
+                    Math.abs(effectiveRate - rate) > 0.001))
+              )
+                return setStatus({ status: 'failed', source });
               result = setStatus({ status: 'completed', source, rate });
             } finally {
               if (selection.status === 'ready') selection.release?.();
@@ -314,18 +428,34 @@ export function useVoicePlayback(chapterId = 'home') {
         signal.removeEventListener('abort', handleCancellation);
         options?.signal?.removeEventListener('abort', cancelRun);
         if (active.current === run) active.current = undefined;
+        if (replay.current?.run === run) replay.current = undefined;
         endPlayback(run);
       }
     },
-    [chapterId, player],
+    [chapterId, player, speedScope],
   );
   const playAssessment = useCallback(
-    async (phrase: string, context?: string): Promise<AssessmentPlayback | undefined> => {
-      const result = await play([{ phrase, purpose: 'assessment', context }]);
+    async (
+      phrase: string,
+      context?: string,
+      rate?: SupportedListeningRate,
+    ): Promise<AssessmentPlayback | undefined> => {
+      const runId = `${Date.now().toString(36)}-${++listeningRun}`;
+      const result = await play(
+        [{ phrase, purpose: 'assessment', context }],
+        rate === undefined ? undefined : { listening: 'supported', rate },
+      );
       if (result?.status !== 'completed') return;
       const { source } = result;
       if (source.kind !== 'voice-pack' && source.kind !== 'embedded') return;
-      return { assetId: source.id, revision: source.revision, source: source.kind, rate: 1 };
+      return {
+        assetId: source.id,
+        revision: source.revision,
+        source: source.kind,
+        mode: rate === undefined ? 'independent' : 'supported',
+        rate: supportedListeningRate(result.rate),
+        runId,
+      };
     },
     [play],
   );
@@ -347,5 +477,13 @@ export function useVoicePlayback(chapterId = 'home') {
     },
     [player],
   );
-  return { play, playAssessment, playRecording, stop, state, speechMessage: voiceMessage(state) };
+  return {
+    play,
+    playAssessment,
+    playRecording,
+    stop,
+    state,
+    speed,
+    speechMessage: voiceMessage(state),
+  };
 }

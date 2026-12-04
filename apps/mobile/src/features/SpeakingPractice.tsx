@@ -1,3 +1,4 @@
+import { PlaybackSpeedControl } from './PlaybackSpeedControl';
 import { JournalArt, Notebook, JournalLeaf } from '../Journal';
 import { illustrations } from '../travel/illustrations';
 import { matchesSpeechTarget } from '../travel/speakingFeedback';
@@ -83,7 +84,8 @@ export function SpeakingPanel({
     playRecording,
     speechMessage,
     stop: stopAudio,
-  } = useOfflineSpeech(chapterId, 'pronunciation');
+    speed,
+  } = useOfflineSpeech(chapterId, 'pronunciation', referenceText);
   const [comparing, setComparing] = useState(false);
   const comparison = useRef<AbortController | null>(null);
   const sent = useRef<string | undefined>(undefined);
@@ -255,6 +257,7 @@ export function SpeakingPanel({
           <Volume2 color={palette.teal} size={19} />
           <Text style={s.listenText}>Escuchar ejemplo</Text>
         </Pressable>
+        {!onPlay && <PlaybackSpeedControl speed={speed} disabled={audioBusy} />}
       </Section>
       {canRecord && (
         <Action

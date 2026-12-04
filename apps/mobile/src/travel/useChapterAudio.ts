@@ -1,14 +1,15 @@
 import { useCallback } from 'react';
 import { useVoicePlayback, type VoiceCue } from '../features/voicePlayback';
 
-export function useChapterAudio(chapterId = 'home') {
+export function useChapterAudio(chapterId = 'home', scope?: string | number) {
   const {
     play: playCues,
     playAssessment,
     stop,
     speechMessage,
     state,
-  } = useVoicePlayback(chapterId);
+    speed,
+  } = useVoicePlayback(chapterId, scope);
   const play = useCallback(
     (
       phrase: string,
@@ -48,5 +49,6 @@ export function useChapterAudio(chapterId = 'home') {
     stop,
     speechMessage,
     state,
+    speed,
   };
 }
