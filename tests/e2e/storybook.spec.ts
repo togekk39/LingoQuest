@@ -791,7 +791,10 @@ test('an offline storybook preserves its dialogue, evidence and passport across 
   await answerTravelText(page, 'travel_bus_dictation', 'It’s next to the park.');
   await answerTravelText(page, 'travel_bus_ask', 'Where is the bus stop?');
   await answerTravelText(page, 'travel_bus_transfer', 'The park is next to the bus stop.');
-  await click(page, 'Completar misión');
+  const finishBusMission = learning.getByRole('button', exact('Completar misión'));
+  await expect(finishBusMission).toBeEnabled();
+  await finishBusMission.press('Enter');
+  await expect.poll(async () => (await state(page)).travel.completed.bus).toBeTruthy();
   await expect(learning).toBeHidden();
 
   await spot(page, 'stop-sam-search').click();
