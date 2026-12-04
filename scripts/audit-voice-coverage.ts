@@ -22,6 +22,7 @@ import {
 import sourceLisbonAudio from '../content/media/lisbon/index.json';
 import registry from '../content/voice/profiles.v1.json';
 import { getVoiceCharacterId, getVoiceProfile } from '../content/voice/registry';
+import { checkSplitVoicePack } from './chapter-voice-packs';
 import {
   originalCourse,
   pronunciationContext,
@@ -113,7 +114,9 @@ async function loadCatalog(name: string, verify: boolean) {
         `Missing asset alias: ${id}/${key}`,
       );
     manifests[id] = manifest;
-    if (verify)
+    if (verify && manifest.chunks) {
+      await checkSplitVoicePack(root, pack, entry.voicePack);
+    } else if (verify) {
       for (const asset of voicePackFiles(manifest).values()) {
         if (checkedAssets.has(asset.sha256)) continue;
         checkedAssets.add(asset.sha256);
@@ -122,6 +125,7 @@ async function loadCatalog(name: string, verify: boolean) {
           `Missing or invalid asset: ${asset.sha256}`,
         );
       }
+    }
   }
   return { catalog, packs, manifests };
 }

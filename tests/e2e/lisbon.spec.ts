@@ -86,12 +86,17 @@ test('Lisbon uses mobile English turns to keep a changed plan and send the simul
       }
       if (step.type === 'teach') {
         const words = travelStepVocabulary(mission, step);
-        for (const [index] of words.entries())
+        for (const [index, word] of words.entries()) {
+          await expect(wrapper.getByRole('button', exact(`Escuchar: ${word.term}`))).toBeVisible();
           await click(
             page,
             index === words.length - 1 ? 'Ver la explicación' : 'Siguiente palabra',
           );
-        await click(page, 'Probar en la historia');
+        }
+        await expect(wrapper.getByTestId('grammar-workbench')).toBeVisible();
+        const apply = page.getByRole('button', exact('Probar en la historia'));
+        await expect(apply).toBeEnabled();
+        await apply.click();
         continue;
       }
       if (step.type === 'speak') {
