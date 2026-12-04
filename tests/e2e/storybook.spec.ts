@@ -463,21 +463,26 @@ test('an offline storybook preserves its dialogue, evidence and passport across 
   const catalogRoute = `**${catalogPath}`;
   await context.route(catalogRoute, (entry) => entry.fulfill({ json: previous }));
   await page.setViewportSize({ width: 390, height: 844 });
-  await labelFirstChapterAudio(page, request, {
-    'line-4': 'Where is the bus stop?',
-    'sam-opening': 'Hi! My name is Sam.',
-    'sam-introduces-luz': 'This is Luz.',
-    'luz-welcome': 'Hello! I’m Luz. Welcome!',
-    'luz-reply': 'Nice to meet you, too!',
-    'sam-question': "What's your name?",
-    'sam-listening': "Hi! My name is Sam. What's your name?",
-    Hi: 'Hi',
-    'I am': 'I am',
-    'My name is': 'My name is',
-    'sam-reply': "It's nice to meet you.",
-    'sam-directions': 'Can you help me find the bus stop?',
-    'introduction-starter': 'Hi! I am',
-  });
+  await labelFirstChapterAudio(
+    page,
+    request,
+    {
+      'line-4': 'Where is the bus stop?',
+      'sam-opening': 'Hi! My name is Sam.',
+      'sam-introduces-luz': 'This is Luz.',
+      'luz-welcome': 'Hello! I’m Luz. Welcome!',
+      'luz-reply': 'Nice to meet you, too!',
+      'sam-question': "What's your name?",
+      'sam-listening': "Hi! My name is Sam. What's your name?",
+      Hi: 'Hi',
+      'I am': 'I am',
+      'My name is': 'My name is',
+      'sam-reply': "It's nice to meet you.",
+      'sam-directions': 'Can you help me find the bus stop?',
+      'introduction-starter': 'Hi! I am',
+    },
+    previous.chapters.home.revision,
+  );
   await page.addInitScript(() => {
     if (window.speechSynthesis) window.speechSynthesis.getVoices = () => [];
     const playback: string[] = [];

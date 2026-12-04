@@ -16,6 +16,7 @@ import {
   test as base,
   type APIRequestContext,
   type BrowserContext,
+  type Locator,
   type Page,
 } from '@playwright/test';
 import { travelStepVocabulary } from '../../packages/offline-engine/src/travel-vocabulary';
@@ -120,32 +121,35 @@ export async function finishVocabulary(page: Page) {
   await click(page, 'Probar en la historia');
 }
 
-export async function checkTravelAnswer(page: Page) {
+async function checkTravelAnswer(page: Page, exercise: Locator) {
   const submit = page.getByRole('button', exact('Comprobar respuesta'));
   const audio = page.getByTestId('travel-workbook').getByRole('button', { name: /^Escuchar / });
   if ((await audio.isVisible()) && (await submit.isDisabled())) await audio.click();
   await submit.click();
-  await click(page, 'Seguir la historia');
+  await expect(page.getByTestId('answer-feedback')).toBeVisible();
+  const advance = page.getByRole('button', exact('Seguir la historia'));
+  await expect(advance).toBeEnabled();
+  await advance.press('Enter');
+  await expect(exercise).toBeHidden();
 }
 
 export async function answerTravelChoice(page: Page, id: string, option: string) {
-  await page.getByTestId(`exercise-${id}`).getByRole('radio', exact(option)).click();
-  await checkTravelAnswer(page);
+  const exercise = page.getByTestId(`exercise-${id}`);
+  await exercise.getByRole('radio', exact(option)).click();
+  await checkTravelAnswer(page, exercise);
 }
 
 export async function answerTravelReorder(page: Page, id: string, words: string[]) {
   const exercise = page.getByTestId(`exercise-${id}`);
   for (const word of words)
     await exercise.getByRole('button', exact(`Agregar palabra: ${word}`)).click();
-  await checkTravelAnswer(page);
+  await checkTravelAnswer(page, exercise);
 }
 
 export async function answerTravelText(page: Page, id: string, answer: string) {
-  await page
-    .getByTestId(`exercise-${id}`)
-    .getByRole('textbox', exact('Tu respuesta en inglés'))
-    .fill(answer);
-  await checkTravelAnswer(page);
+  const exercise = page.getByTestId(`exercise-${id}`);
+  await exercise.getByRole('textbox', exact('Tu respuesta en inglés')).fill(answer);
+  await checkTravelAnswer(page, exercise);
 }
 
 export async function finishGreetingPractice(page: Page, name = '[tu nombre]') {

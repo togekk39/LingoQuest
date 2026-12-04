@@ -401,11 +401,15 @@ test('chapter two verifies its pack and keeps the first adventure, study and due
   const mexicoOnly = mexicoFiles.find((asset) => !homeFiles.has(asset.sha256));
   const shared = mexicoFiles.find((asset) => homeFiles.has(asset.sha256));
   if (!mexicoOnly || !shared) throw new Error('Expected both shared and exclusive voice files.');
-  const voiceUrl = `/chapter-packs/${voiceAssetPath(mexicoOnly)}`;
+  const chunk = mexicoManifest.chunks?.find(({ assets }) => assets.includes(mexicoOnly.sha256));
+  const voiceUrl = `/chapter-packs/${chunk ? voiceChunkPath(chunk) : voiceAssetPath(mexicoOnly)}`;
   const corruptVoice = await (await request.get(voiceUrl)).body();
   corruptVoice[corruptVoice.length - 1] ^= 1;
   await context.route(`**${voiceUrl}`, (route) =>
-    route.fulfill({ body: corruptVoice, contentType: 'audio/mpeg' }),
+    route.fulfill({
+      body: corruptVoice,
+      contentType: chunk ? 'application/octet-stream' : 'audio/mpeg',
+    }),
   );
   await click(page, 'Reintentar');
   await expect(page.getByRole('alert')).toContainText('Un archivo del paquete de voz está dañado.');
