@@ -682,6 +682,7 @@ test('slow listening completes normal practice with supported evidence', async (
   await page.getByRole('radio', exact('Muy lenta 0.6×')).click();
   await capture(page, 'phase-5d-d-supported-listening');
   await click(page, 'Escuchar el saludo de Sam');
+  await expect.poll(async () => (await state(page)).travel.active?.guidedListening).toBe(true);
   await expect
     .poll(() => page.evaluate(() => (window as any).__listeningEnds))
     .toEqual([{ rate: 0.6, pitch: true }]);

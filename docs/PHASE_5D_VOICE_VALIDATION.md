@@ -148,6 +148,8 @@ The current baseline is catalog v20 with Home Voice Pack revision 4. The strict 
 
 At 390 px, the compact control opens five choices and closes after selection. A local selection applies to the current clip or sequence and resets when the activity changes. A rate change during an adjustable clip cancels the current run and restarts that recording. The Story repair ladder is 1.25 → 0.90, 1.00 or 0.90 → 0.75, and 0.75 or 0.60 → 0.60.
 
+Starting supported playback marks the answer as guided. Cancelling that playback leaves only earlier completed runs available as playback evidence for the same question.
+
 The Chromium tests observe actual media speed, pitch-preservation configuration, cancellation and saved preferences. They cover a supported answer with a 0.60× completion and no independent credit, plus independent listening at 1.00×. A separate Chromium run completed a 24-second MP3 at 0.60× in 46.8 seconds of wall-clock time, including startup and headless browser load. The native player test simulates the expected 40 seconds of playback and confirms that a stalled clip is paused. Checksum verification and the playback evidence tests run alongside curriculum and challenge regressions.
 
 [Story speed control](screenshots/phase-5d-d-speed-control.jpg) · [Supported listening](screenshots/phase-5d-d-supported-listening.jpg) · [Independent listening](screenshots/phase-5d-d-independent-listening.jpg)

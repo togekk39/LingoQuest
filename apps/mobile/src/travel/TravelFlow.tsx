@@ -1022,9 +1022,16 @@ export function TravelFlow({
                       speed={speed}
                       stop={stop}
                       listen={(rate) => listenExercise(step.audio!, rate)}
+                      onStartSupport={() =>
+                        current.result
+                          ? true
+                          : act({ action: 'listenWithHelp', token: current.token })
+                      }
                       onComplete={(assessment) => recordListening(step.audio!, assessment)}
                       suggested={!!current.retry}
-                      alreadySupported={current.listening?.mode === 'supported'}
+                      alreadySupported={
+                        current.guidedListening || current.listening?.mode === 'supported'
+                      }
                       disabled={busy}
                     />
                     {current.transcript || current.result ? (

@@ -517,6 +517,7 @@ function ChapterQuestion({
   const pending = useRef(false);
   const [transcript, setTranscript] = useState(false);
   const [playback, setPlayback] = useState<ListeningPlayback>();
+  const [guidedListening, setGuidedListening] = useState<true>();
   const tried = useRef(false);
   const correct = selected === question.answerIndex;
   const listening = question.listening;
@@ -551,6 +552,10 @@ function ChapterQuestion({
             speed={speed}
             stop={onStop}
             listen={(rate) => onPlay(listening.en, rate)}
+            onStartSupport={() => {
+              setGuidedListening(true);
+              return true;
+            }}
             onComplete={(result) =>
               setPlayback((previous) =>
                 previous?.mode === 'supported'
@@ -558,7 +563,7 @@ function ChapterQuestion({
                   : listeningProof(result, activityId, listening.en),
               )
             }
-            alreadySupported={playback?.mode === 'supported'}
+            alreadySupported={guidedListening || playback?.mode === 'supported'}
           />
           <Button
             variant="ghost"

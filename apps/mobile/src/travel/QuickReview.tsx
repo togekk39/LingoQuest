@@ -72,11 +72,19 @@ export function QuickReview({
   }
   async function act(
     action:
-      'answer' | 'hint' | 'transcript' | 'listened' | 'prepare' | 'continue' | 'retry' | 'close',
+      | 'answer'
+      | 'hint'
+      | 'transcript'
+      | 'listenWithHelp'
+      | 'listened'
+      | 'prepare'
+      | 'continue'
+      | 'retry'
+      | 'close',
     playback?: ListeningPlayback,
   ) {
     if (pending.current) return;
-    if (action !== 'listened') stop();
+    if (action !== 'listened' && action !== 'listenWithHelp') stop();
     pending.current = true;
     setBusy(true);
     setError('');
@@ -112,6 +120,7 @@ export function QuickReview({
       }
       setReview(next);
       setAnswer(next.answer);
+      return true;
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -227,12 +236,15 @@ export function QuickReview({
                     const recording = travelListeningVoice(voiceChapterId, exercise.id);
                     return playAssessment(audio, recording?.context ?? exercise.id, rate);
                   }}
+                  onStartSupport={async () => !!review.result || !!(await act('listenWithHelp'))}
                   onComplete={(assessment) =>
                     void act('listened', listeningProof(assessment, exercise.id, audio))
                   }
                   suggested={guided || !!review.retry}
                   suggestNormal={review.normalListeningSuggested}
-                  alreadySupported={review.listening?.mode === 'supported'}
+                  alreadySupported={
+                    review.guidedListening || review.listening?.mode === 'supported'
+                  }
                   disabled={busy}
                 />
               )}

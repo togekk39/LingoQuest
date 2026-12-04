@@ -16,6 +16,7 @@ export function ListeningPlaybackControls({
   speed,
   stop,
   listen,
+  onStartSupport,
   onComplete,
   suggested,
   suggestNormal,
@@ -26,6 +27,7 @@ export function ListeningPlaybackControls({
   speed: PlaybackSpeed;
   stop: () => void;
   listen: (rate?: SupportedListeningRate) => Promise<AssessmentPlayback | undefined>;
+  onStartSupport: () => boolean | Promise<boolean>;
   onComplete: (playback: AssessmentPlayback) => void;
   suggested?: boolean;
   suggestNormal?: boolean;
@@ -38,14 +40,17 @@ export function ListeningPlaybackControls({
   const helpRate = rate ?? slowerPlaybackRate(speed.rate);
   const [playing, setPlaying] = useState(false);
   const request = useRef(0);
-  function play(rate?: SupportedListeningRate) {
+  async function play(rate?: SupportedListeningRate) {
     const id = ++request.current;
     setPlaying(true);
-    void listen(rate).then((result) => {
+    try {
+      if (rate !== undefined && !alreadySupported && !(await onStartSupport())) return;
       if (request.current !== id) return;
-      setPlaying(false);
-      if (result) onComplete(result);
-    });
+      const result = await listen(rate);
+      if (result && request.current === id) onComplete(result);
+    } finally {
+      if (request.current === id) setPlaying(false);
+    }
   }
   function cancel() {
     request.current++;
@@ -58,7 +63,7 @@ export function ListeningPlaybackControls({
         <Button
           variant="secondary"
           icon={Volume2}
-          onPress={() => play(supported ? helpRate : undefined)}
+          onPress={() => void play(supported ? helpRate : undefined)}
           disabled={disabled}
         >
           {label}
@@ -70,7 +75,7 @@ export function ListeningPlaybackControls({
               select: (value) => {
                 const next = supportedListeningRate(value);
                 setRate(next);
-                if (playing) play(next);
+                if (playing) void play(next);
               },
             }}
             rates={SUPPORTED_LISTENING_RATES}

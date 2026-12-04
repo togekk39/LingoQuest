@@ -1379,6 +1379,12 @@ test('an audio review requires playback for listening evidence', async () => {
   const path = '/v1/reviews/quick?source=unified&target=listening%3Ahome.ask-location';
   const first = await engine.request<QuickReviewState>(path);
   assert.equal(first.exerciseId, 'travel_review_place_question_audio');
+  const startedSupport = await engine.request<QuickReviewState>(path, {
+    action: 'listenWithHelp',
+    token: first.token,
+  });
+  assert.equal(startedSupport.guidedListening, true);
+  assert.equal(startedSupport.listened, undefined);
   const submit = (token: string) =>
     engine.request(path, {
       action: 'answer',
@@ -1407,6 +1413,44 @@ test('an audio review requires playback for listening evidence', async () => {
       ['target', true],
     ],
   );
+});
+
+test('cancelled slow support keeps a prior normal-speed review completion guided', async () => {
+  const { engine, store } = fixture();
+  await grantHomeReviewTeaching(engine, store, 'bus_teach');
+  await engine.request('/v1/attempts', {
+    lessonId: 'travel_home',
+    exerciseId: 'travel_bus_listen',
+    clientAttemptId: 'initial-listening',
+    answer: { optionId: 'stop' },
+  });
+  const path = '/v1/reviews/quick?source=unified&target=listening%3Ahome.ask-location';
+  const review = await engine.request<QuickReviewState>(path);
+  const playback = {
+    activityId: review.exerciseId,
+    assetId: 'home.sam.review',
+    revision: 4,
+    runId: 'completed-normal-run',
+    phrase: review.audio,
+    mode: 'independent',
+    rate: 1,
+  };
+  await engine.request(path, { action: 'listened', token: review.token, playback });
+  await engine.request(path, { action: 'listenWithHelp', token: review.token });
+  const saved = await engine.request<QuickReviewState>(path);
+  assert.equal(saved.guidedListening, true);
+  assert.deepEqual(saved.listening, playback);
+  await engine.request(path, {
+    action: 'answer',
+    token: review.token,
+    answer: { text: 'Bus stop' },
+  });
+  const state = JSON.parse(store.data.get(OFFLINE_STATE_KEY)!) as OfflineState;
+  const evidence = state.unifiedLearning.evidence.find(({ id }) => id === review.token);
+  assert.ok(evidence);
+  assert.equal(evidence.independent, false);
+  assert.ok(evidence.aids.includes('guided'));
+  assert.deepEqual(evidence.listening, playback);
 });
 
 test('previous development state stays untouched until a deliberate reset; previous backups are rejected clearly', async () => {

@@ -148,6 +148,8 @@ La base actual es el catálogo v20 con la revisión 4 del paquete de voz de Mi l
 
 En 390 px, el control compacto abre cinco opciones y se cierra al seleccionar. La selección local se aplica al audio o secuencia actual y se reinicia al cambiar de actividad. Cambiar la velocidad durante un audio ajustable cancela la reproducción y vuelve a iniciar la grabación. La escala de reparación en Historia es 1.25 → 0.90, 1.00 o 0.90 → 0.75 y 0.75 o 0.60 → 0.60.
 
+Al iniciar la reproducción con ayuda, la respuesta queda marcada como guiada. Si se cancela, solo las reproducciones anteriores que terminaron cuentan como evidencia de escucha para esa misma pregunta.
+
 Las pruebas en Chromium observan la velocidad real del medio, la configuración de tono, la cancelación y la preferencia guardada. Verifican una respuesta con ayuda después de escuchar a 0.60×, sin crédito independiente, y una escucha independiente a 1.00×. En una prueba separada, Chromium reprodujo un MP3 de 24 segundos a 0.60× en 46.8 segundos de tiempo real, incluidos el inicio y la carga del navegador sin interfaz. La prueba del reproductor nativo simula los 40 segundos de reproducción esperados y confirma que un audio detenido se pausa al vencer el plazo. La verificación de sumas y las pruebas de evidencia se ejecutan junto con las regresiones del currículo y los desafíos.
 
 [Control de velocidad en Historia](screenshots/phase-5d-d-speed-control.jpg) · [Escucha con ayuda](screenshots/phase-5d-d-supported-listening.jpg) · [Escucha independiente](screenshots/phase-5d-d-independent-listening.jpg)

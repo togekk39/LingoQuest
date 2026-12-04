@@ -966,6 +966,7 @@ const quickCheckpointSchema = z
     transcript: z.boolean().optional(),
     listened: z.boolean().optional(),
     listening: listeningPlaybackSchema.optional(),
+    guidedListening: z.literal(true).optional(),
     retry: z.boolean().optional(),
     prerequisite: z.literal('prepared').optional(),
     reason: reviewReasonSchema.optional(),
@@ -2296,6 +2297,7 @@ export class OfflineEngine {
                       'dismiss',
                       'hint',
                       'transcript',
+                      'listenWithHelp',
                       'prepare',
                       'continue',
                       'retry',
@@ -2633,6 +2635,7 @@ export class OfflineEngine {
             )
               previous.hint = true;
             if (update.action === 'transcript' && step?.transcript) previous.transcript = true;
+            if (update.action === 'listenWithHelp' && step?.audio) previous.guidedListening = true;
             if (
               update.action === 'listened' &&
               step?.audio &&
@@ -2681,6 +2684,7 @@ export class OfflineEngine {
               if (previous.transcript) aids.push('transcript');
               if (
                 previous.remediation?.phase === 'support' ||
+                previous.guidedListening ||
                 previous.listening?.mode === 'supported'
               )
                 aids.push('guided');

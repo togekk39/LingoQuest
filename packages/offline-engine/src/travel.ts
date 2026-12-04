@@ -83,6 +83,7 @@ const checkpointSchema = z
     transcript: z.boolean(),
     audioPlayed: z.literal(true).optional(),
     listening: listeningPlaybackSchema.optional(),
+    guidedListening: z.literal(true).optional(),
     answerShown: z.literal(true).optional(),
     identityRetry: z.literal(true).optional(),
     retry: z.boolean().optional(),
@@ -216,7 +217,15 @@ const operationSchema = z.discriminatedUnion('action', [
     .strict(),
   z
     .object({
-      action: z.enum(['hint', 'transcript', 'retry', 'dismiss', 'prepare', 'skipKnown']),
+      action: z.enum([
+        'hint',
+        'transcript',
+        'listenWithHelp',
+        'retry',
+        'dismiss',
+        'prepare',
+        'skipKnown',
+      ]),
       token: z.string(),
     })
     .strict(),
@@ -626,6 +635,8 @@ export function updateTravel(
     if (input.action === 'hint' && step.hint && !current.result) current.hint = true;
     if (input.action === 'transcript' && step.transcript && !current.result)
       current.transcript = true;
+    if (input.action === 'listenWithHelp' && step.audio && !current.result)
+      current.guidedListening = true;
     if (input.action === 'listened' && step.audio && !current.result) {
       if (input.playback && !belongsToListeningItem(input.playback, step.id, step.audio)) return;
       if (!current.audioPlayed) introduce(`${current.token}:audio`);
@@ -639,7 +650,11 @@ export function updateTravel(
       if (current.hint) aids.push('hint');
       if (current.transcript) aids.push('transcript');
       if (current.retry) aids.push('retry');
-      if (current.prerequisitePrepared || current.listening?.mode === 'supported')
+      if (
+        current.prerequisitePrepared ||
+        current.guidedListening ||
+        current.listening?.mode === 'supported'
+      )
         aids.push('guided');
       const evaluation =
         step.scenarioTurn && mission.scenario && current.scenario
@@ -706,6 +721,7 @@ export function updateTravel(
         transcript: current.transcript,
         ...(current.audioPlayed && { audioPlayed: current.audioPlayed }),
         ...(current.listening && { listening: current.listening }),
+        ...(current.guidedListening && { guidedListening: current.guidedListening }),
         ...((current.answerShown || current.result.acceptedAnswer) && { answerShown: true }),
         ...(current.result.identityMismatch && { identityRetry: true }),
       };
