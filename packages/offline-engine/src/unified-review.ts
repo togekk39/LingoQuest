@@ -7,11 +7,13 @@ import {
   emptyUnifiedMastery,
   isRemediationFollowUp,
   rankUnifiedReviewCandidates,
+  unifiedMastery,
   unifiedMasteryKey,
   unifiedReviewQueue,
   type UnifiedEvidenceTarget,
   type UnifiedMastery,
 } from './learning-evidence';
+import type { ListeningItem, ListeningRecording } from './listening-playback';
 import {
   buildLearningRegistry,
   canonicalLearningId,
@@ -46,6 +48,7 @@ export interface UnifiedReviewRow {
   canPractice: boolean;
   independentSuccesses: number;
   assistedSuccesses: number;
+  pendingListeningConfirmation?: true;
 }
 
 export function exerciseCheckedErrors(exercise: CourseExercise): LearningError[] {
@@ -72,7 +75,7 @@ export function reviewCandidate(
   prerequisites: ReturnType<typeof reviewPrerequisites>,
   targets: readonly UnifiedEvidenceTarget[] = exerciseEvidenceTargets(exercise, lesson.id),
   recommendUnverified = false,
-  listeningText?: string,
+  listeningItem?: Omit<ListeningItem, 'attemptScope'>,
 ) {
   return {
     lesson,
@@ -88,7 +91,8 @@ export function reviewCandidate(
     remediates: exercise.learning?.remediates,
     prerequisites,
     recommendUnverified,
-    listeningText,
+    listeningText: listeningItem?.phrase,
+    listeningItem,
   };
 }
 
@@ -96,6 +100,35 @@ export type ReviewCandidate = ReturnType<typeof reviewCandidate>;
 
 export function reviewReady(candidate: ReviewCandidate) {
   return candidate.prerequisites?.missing.length === 0;
+}
+
+export async function resolveReviewListeningCandidates(
+  state: OfflineState,
+  candidates: ReviewCandidate[],
+  resolve?: (item: Omit<ListeningItem, 'attemptScope'>) => Promise<ListeningRecording | undefined>,
+) {
+  if (!resolve) return candidates;
+  const pending = new Set(
+    unifiedMastery(state.unifiedLearning)
+      .filter((item) => item.pendingListeningConfirmation && !item.pendingErrors.length)
+      .map(unifiedMasteryKey),
+  );
+  if (!pending.size) return candidates;
+  return Promise.all(
+    candidates.map(async (candidate) => {
+      if (
+        !candidate.listeningItem ||
+        candidate.guided ||
+        !reviewReady(candidate) ||
+        !candidate.targets.some((target) => pending.has(unifiedMasteryKey(target)))
+      )
+        return candidate;
+      const recording = await resolve(candidate.listeningItem).catch(() => undefined);
+      return recording
+        ? { ...candidate, listeningAssetId: recording.assetId, listeningDigest: recording.digest }
+        : candidate;
+    }),
+  );
 }
 
 export interface ReviewPlan {
@@ -218,6 +251,7 @@ export function unifiedReviewPlans(
           canPractice: alternatives.length > 0,
           independentSuccesses: mastery.independentSuccesses,
           assistedSuccesses: mastery.assistedSuccesses,
+          ...(mastery.pendingListeningConfirmation && { pendingListeningConfirmation: true }),
         },
         mastery,
         candidates: alternatives,

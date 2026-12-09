@@ -7,7 +7,7 @@ import {
 } from './learning-evidence';
 import { chapterCardEvidenceTargets } from './learning-registry';
 import { routeCardUpdate } from './travel-route';
-import { belongsToListeningItem, listeningPlaybackSchema } from './listening-playback';
+import { formalListeningPlaybackSchema, type FormalListeningPlayback } from './listening-playback';
 
 export const chapterCardEventSchema = z
   .object({
@@ -19,8 +19,8 @@ export const chapterCardEventSchema = z
     word: z.string().max(120).optional(),
     selected: z.number().int().nonnegative().optional(),
     transcript: z.boolean().optional(),
-    heard: z.boolean().optional(),
-    listening: listeningPlaybackSchema.optional(),
+    listening: formalListeningPlaybackSchema.optional(),
+    assistedListening: z.literal(true).optional(),
     retry: z.boolean().optional(),
   })
   .strict();
@@ -30,6 +30,7 @@ export function recordChapterCardEvent(
   pack: Pick<ChapterPack, 'chapterId' | 'revision' | 'lesson' | 'additionalLessons' | 'voicePack'>,
   input: z.infer<typeof chapterCardEventSchema>,
   now: number,
+  proof?: FormalListeningPlayback,
 ) {
   const card = [pack.lesson, ...pack.additionalLessons][input.cardNumber - 1];
   if (!card) return { recorded: false };
@@ -37,6 +38,7 @@ export function recordChapterCardEvent(
   if (question && (input.selected === undefined || input.selected >= card.question.options.length))
     return { recorded: false };
   const listening = question && !!card.question.listening;
+  if (listening && !proof && !input.transcript) return { recorded: false };
   const targets = chapterCardEvidenceTargets(
     pack.chapterId,
     input.cardNumber,
@@ -49,15 +51,6 @@ export function recordChapterCardEvent(
   if (input.stage === 'practice') aids.push('answer_shown');
   if (input.stage === 'vocabulary') aids.push('translation');
   const materialId = `published.${pack.chapterId}.card-${input.cardNumber}`;
-  const stimulus = card.question.listening?.en;
-  const proof =
-    question &&
-    stimulus &&
-    input.listening &&
-    belongsToListeningItem(input.listening, `${materialId}.question`, stimulus)
-      ? input.listening
-      : undefined;
-  const heard = input.listening ? !!proof : input.heard;
   const materialRevision = chapterMaterialRevision(pack);
   const update = routeCardUpdate(pack.chapterId);
   const contextId =
@@ -75,17 +68,20 @@ export function recordChapterCardEvent(
     format: question ? 'single_choice' : 'instruction',
     activity: question ? 'answer' : 'introduced',
     outcome: question
-      ? listening && !heard && !input.transcript
-        ? 'ungradable'
-        : input.selected === card.question.answerIndex
-          ? 'target'
-          : 'incorrect'
+      ? input.selected === card.question.answerIndex
+        ? 'target'
+        : 'incorrect'
       : undefined,
     independent: false,
     retry: !!input.retry,
     aids,
     targets,
     ...(proof && { listening: proof }),
+    ...(listening &&
+      input.assistedListening && {
+        assistedListening: true,
+        listeningPrompt: proof ? undefined : card.question.listening?.en,
+      }),
   });
   return { recorded };
 }

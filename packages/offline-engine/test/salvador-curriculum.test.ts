@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { listeningFixture } from './listening-fixture';
 import {
   CHAPTER_CATALOG_FILE,
   chapterCatalogSchema,
@@ -76,8 +77,10 @@ function learner(initial = pack) {
   let now = Date.UTC(2026, 10, 26, 17);
   let sequence = 0;
   const values = new Map<string, string>();
+  const voice = listeningFixture();
   const makeEngine = () =>
     new OfflineEngine({
+      ...voice.verify,
       getContent: () => content,
       getChapterCards: async (id) => (id === 'brazil' ? currentPack : null),
       clock: () => now,
@@ -97,6 +100,7 @@ function learner(initial = pack) {
       body,
     );
   return {
+    voice,
     travel,
     story: (body?: StoryOperation) =>
       engine.request<StoryResponse>('/v1/story?chapter=brazil', body),
@@ -220,7 +224,7 @@ async function play(player: Learner, mission: TravelMission, route = 0, checkRes
           answer: { optionId: step.exercise.correctOptionId },
         });
         assert.equal(blocked.active?.result, undefined);
-        await player.travel({ action: 'listened', token });
+        await player.travel(player.voice.travel('brazil', step, token));
       }
       const { correctOptionId, acceptedAnswers, ungradable } = step.exercise;
       state = await player.travel({
@@ -445,7 +449,7 @@ test('revision 16 in-progress lunch upgrades with its selected NPC, draft, assig
           await send(token, 'word', { position: index + 1 });
       }
       if (step.type === 'exercise') {
-        if (step.audio) await send(token, 'listened');
+        if (step.audio) await player.travel(player.voice.travel('brazil', step, token));
         const { correctOptionId, acceptedAnswers } = step.exercise;
         if (step.id === 'salvador-lunch-check')
           await send(token, 'scenarioSpeaker', { personId: 'rafa' });

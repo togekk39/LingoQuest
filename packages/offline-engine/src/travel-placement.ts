@@ -3,8 +3,14 @@ import { answerSchema, judgeAnswer, type PublicExercise } from '@lingoquest/cont
 import type { CourseExercise } from './index';
 
 import { travelPlacementItems as items } from './home-content';
+import {
+  formalListeningPlaybackSchema,
+  travelListeningItem,
+  type FormalListeningPlayback,
+  type ListeningItem,
+} from './listening-playback';
 
-const responsesSchema = z
+export const placementResponsesSchema = z
   .object({
     assessmentId: z.string().min(8).max(100).optional(),
     answers: z
@@ -13,14 +19,14 @@ const responsesSchema = z
           .object({
             answer: answerSchema.nullable(),
             transcript: z.boolean(),
-            audioPlayed: z.boolean().optional(),
+            listening: formalListeningPlaybackSchema.optional(),
           })
           .strict(),
       )
       .length(6),
   })
   .strict();
-export type TravelPlacementResponse = z.input<typeof responsesSchema>['answers'][number];
+export type TravelPlacementResponse = z.input<typeof placementResponsesSchema>['answers'][number];
 export type TravelPlacementQuestion = { exercise: PublicExercise; audio?: string };
 export const travelPlacementSchema = z
   .object({
@@ -38,17 +44,28 @@ export function placementQuestions(publish: (e: CourseExercise) => PublicExercis
   }));
 }
 
-export function assessTravelPlacement(body: unknown, requirePlayedAudio = false) {
-  const { answers, assessmentId } = responsesSchema.parse(body);
-  const responses = items.flatMap(({ audio, exercise }, i) => {
-    const { answer, transcript, audioPlayed } = answers[i];
-    if (!answer) return [];
+export async function assessTravelPlacement(
+  { answers, assessmentId }: z.infer<typeof placementResponsesSchema>,
+  verify: (item: ListeningItem, playback: FormalListeningPlayback) => Promise<boolean>,
+) {
+  const responses = [];
+  for (const [i, { audio, exercise }] of items.entries()) {
+    const { answer, transcript, listening } = answers[i];
+    if (!answer) continue;
+    const proof =
+      audio &&
+      assessmentId &&
+      listening?.mode === 'independent' &&
+      (await verify(
+        { ...travelListeningItem('home', exercise.id, audio), attemptScope: assessmentId },
+        listening,
+      ))
+        ? listening
+        : undefined;
     const outcome =
-      audio && !transcript && requirePlayedAudio && !audioPlayed
-        ? 'ungradable'
-        : judgeAnswer(exercise, answer);
-    return [{ exercise, transcript, outcome }] as const;
-  });
+      audio && !transcript && !proof ? ('ungradable' as const) : judgeAnswer(exercise, answer);
+    responses.push({ exercise, transcript, outcome, listening: proof });
+  }
   const scored = new Map(responses.map((item) => [item.exercise.id, item]));
   const passed = items.map(({ audio, exercise }) => {
     const response = scored.get(exercise.id);

@@ -1,5 +1,5 @@
 import {
-  belongsToListeningItem,
+  formalListeningPlaybackSchema,
   keepListeningPlayback,
   listeningPlaybackSchema,
   type ListeningPlayback,
@@ -108,6 +108,7 @@ export const travelStateSchema = z
     active: checkpointSchema.optional(),
     paused: z.record(checkpointSchema).optional(),
     placement: travelPlacementSchema.optional(),
+    placementAssessmentId: z.string().min(8).max(100).optional(),
     cleared: z.array(z.enum(['hello', 'bus', 'bag'])).optional(),
     completed: z.record(z.string().datetime()),
     teamHistory: z.record(teamScenarioStateSchema).optional(),
@@ -212,7 +213,7 @@ const operationSchema = z.discriminatedUnion('action', [
     .object({
       action: z.literal('listened'),
       token: z.string(),
-      playback: listeningPlaybackSchema.optional(),
+      playback: formalListeningPlaybackSchema,
     })
     .strict(),
   z
@@ -242,6 +243,7 @@ const operationSchema = z.discriminatedUnion('action', [
     .strict(),
 ]);
 export type TravelOperation = z.input<typeof operationSchema>;
+export const parseTravelOperation = (body: unknown) => operationSchema.parse(body);
 
 export interface TravelLearningActivity {
   kind: 'introduced';
@@ -255,6 +257,8 @@ export interface TravelLearningActivity {
 export interface TravelAttemptConditions {
   missingAudio: boolean;
   listening?: ListeningPlayback;
+  assistedListening?: true;
+  listeningPrompt?: string;
   referenceAnswer: boolean;
   retry: boolean;
   scenarioVerdict?: ScenarioVerdict;
@@ -460,7 +464,7 @@ function checkpoint(
 
 export function updateTravel(
   travel: TravelState,
-  body: unknown,
+  input: ReturnType<typeof parseTravelOperation>,
   now: number,
   id: () => string,
   attempt: (
@@ -475,7 +479,6 @@ export function updateTravel(
   prerequisites?: TravelPrerequisiteGate,
   studySnapshot = false,
 ) {
-  const input = operationSchema.parse(body);
   if (input.action === 'country') {
     travel.country = input.country;
     return;
@@ -638,14 +641,12 @@ export function updateTravel(
     if (input.action === 'listenWithHelp' && step.audio && !current.result)
       current.guidedListening = true;
     if (input.action === 'listened' && step.audio && !current.result) {
-      if (input.playback && !belongsToListeningItem(input.playback, step.id, step.audio)) return;
       if (!current.audioPlayed) introduce(`${current.token}:audio`);
       current.audioPlayed = true;
       current.listening = keepListeningPlayback(current.listening, input.playback);
     }
     if (input.action === 'answer' && !current.result) {
-      if (mission.authoredAudio && step.audio && !current.audioPlayed && !current.transcript)
-        return;
+      if (step.audio && !current.audioPlayed && !current.transcript) return;
       const aids: LearningAid[] = [];
       if (current.hint) aids.push('hint');
       if (current.transcript) aids.push('transcript');
@@ -678,6 +679,8 @@ export function updateTravel(
         {
           missingAudio: !!step.audio && !current.audioPlayed,
           listening: current.listening,
+          assistedListening: current.guidedListening,
+          listeningPrompt: step.audio,
           referenceAnswer: !!current.answerShown,
           retry: !!(current.retry || current.identityRetry),
           ...(step.scenarioTurn && {

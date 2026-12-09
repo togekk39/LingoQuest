@@ -28,6 +28,7 @@ import {
   menuReplyAudio,
   teamTurnReady,
   planTurnReady,
+  travelListeningItem,
   travelStepVocabulary,
   travelStoryReply,
   type TravelChapter,
@@ -39,11 +40,8 @@ import {
 import { api } from '../lib/api';
 import { getInstalledChapter, getInstalledChapterVoice } from '../lib/chapterPacks';
 import { getVoiceCharacterId } from '../../../../content/voice/registry';
-import {
-  travelListeningVoice,
-  travelVocabularyVoice,
-} from '../../../../content/voice/travel-voice';
-import { listeningProof, type VoiceCue, type AssessmentPlayback } from '../features/voicePlayback';
+import { travelVocabularyVoice } from '../../../../content/voice/travel-voice';
+import type { VoiceCue, AssessmentPlayback } from '../features/voicePlayback';
 import { PlaybackSpeedControl } from '../features/PlaybackSpeedControl';
 import { ListeningPlaybackControls } from '../features/ListeningPlaybackControls';
 import type { SupportedListeningRate } from '../features/tts/playbackRates';
@@ -589,15 +587,17 @@ export function TravelFlow({
       translationShown: translationShown(),
     });
   function listenExercise(audio: string, rate?: SupportedListeningRate) {
-    const recording = travelListeningVoice(chapter.id, step.id);
-    return playAssessment(audio, recording?.context ?? step.id, rate);
+    return playAssessment(
+      { ...travelListeningItem(chapter.id, step.id, audio), attemptScope: current.token },
+      rate,
+    );
   }
-  function recordListening(audio: string, assessment: AssessmentPlayback) {
+  function recordListening(assessment: AssessmentPlayback) {
     if (!current.result)
       void act({
         action: 'listened',
         token: current.token,
-        playback: listeningProof(assessment, step.id, audio),
+        playback: assessment,
       });
   }
   const review = onReview ? () => void close(() => onReview(mission.id)) : undefined;
@@ -713,6 +713,7 @@ export function TravelFlow({
 
   const inlineAdvance = current.finished || step.type === 'dialogue';
   const progress = current.finished ? 1 : (current.step + 1) / mission.steps.length;
+  const guidedListening = current.guidedListening || current.listening?.mode === 'supported';
   const feedback = !prerequisiteBlocked && step.type === 'exercise' && current.result && (
     <View ref={feedbackView} collapsable={false} style={{ gap: 8 }}>
       <AnswerFeedback
@@ -753,7 +754,7 @@ export function TravelFlow({
           )}
         </View>
       )}
-      {current.result.correct && current.listening?.mode === 'supported' && (
+      {current.result.correct && guidedListening && (
         <Label>
           Práctica con ayuda completada. En el repaso puedes comprobar tu comprensión con otro
           mensaje.
@@ -1027,11 +1028,9 @@ export function TravelFlow({
                           ? true
                           : act({ action: 'listenWithHelp', token: current.token })
                       }
-                      onComplete={(assessment) => recordListening(step.audio!, assessment)}
+                      onComplete={recordListening}
                       suggested={!!current.retry}
-                      alreadySupported={
-                        current.guidedListening || current.listening?.mode === 'supported'
-                      }
+                      alreadySupported={guidedListening}
                       disabled={busy}
                     />
                     {current.transcript || current.result ? (

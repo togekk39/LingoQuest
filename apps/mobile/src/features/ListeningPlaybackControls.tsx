@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 import { Volume2, Square } from 'lucide-react-native';
 import { Button, Label } from '../ui';
@@ -35,11 +35,17 @@ export function ListeningPlaybackControls({
   disabled?: boolean;
 }) {
   const [mode, setMode] = useState<'independent' | 'supported'>();
-  const supported = mode ? mode === 'supported' : !!alreadySupported;
+  const supported = !!alreadySupported || mode === 'supported';
   const [rate, setRate] = useState<SupportedListeningRate>();
   const helpRate = rate ?? slowerPlaybackRate(speed.rate);
   const [playing, setPlaying] = useState(false);
   const request = useRef(0);
+  useEffect(
+    () => () => {
+      request.current++;
+    },
+    [],
+  );
   async function play(rate?: SupportedListeningRate) {
     const id = ++request.current;
     setPlaying(true);

@@ -917,6 +917,15 @@ test('Salvador offers a fresh offline listening question with an optional transl
   const { listening, options, answerIndex } = lesson.question;
   expect(listening).toBeDefined();
   if (!listening) throw new Error('Listening item missing from the chapter');
+  const manifest: VoicePackManifest = await (
+    await request.get(`/chapter-packs/${voiceManifestPath(catalog.chapters.brazil.voicePack!)}`)
+  ).json();
+  const recording = findVoiceAsset(manifest, 'brazil', {
+    phrase: listening.en,
+    purpose: 'assessment',
+    context: 'card-1:question',
+  });
+  if (!recording) throw new Error('Listening recording missing from the chapter');
 
   await page.addInitScript(() => {
     const play = HTMLMediaElement.prototype.play;
@@ -957,6 +966,23 @@ test('Salvador offers a fresh offline listening question with an optional transl
   await card.getByRole('radio', exact(options[answerIndex])).click();
   await click(page, 'Comprobar respuesta');
   await expect(card.getByText(/^¡Muy bien!/)).toBeVisible();
+  expect(
+    (await state(page)).unifiedLearning.evidence.find(
+      ({ exerciseId }) => exerciseId === 'published.brazil.card-1.question',
+    ),
+  ).toMatchObject({
+    independent: false,
+    listening: {
+      chapterId: 'brazil',
+      activityId: 'published.brazil.card-1.question',
+      phrase: listening.en,
+      assetId: recording.assetId,
+      digest: recording.asset.sha256,
+      revision: manifest.revision,
+      mode: 'independent',
+      rate: 1,
+    },
+  });
   await click(page, 'Ver la transcripción');
   await expect(card.getByText(listening.en, { exact: true })).toBeVisible();
   await expect(card.getByText(listening.es, { exact: true })).toBeVisible();

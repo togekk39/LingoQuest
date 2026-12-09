@@ -7,6 +7,7 @@ import {
   type ChapterCatalog,
   type VoicePackManifest,
 } from '@lingoquest/course-pack';
+import { getUnifiedMastery } from '@lingoquest/offline-engine';
 import {
   answerTravelChoice,
   click,
@@ -230,6 +231,16 @@ test('the optional route diagnostic uses heard audio to skip familiar preparatio
   expect(travel.completed).toEqual({});
   expect(travel.stamps).toEqual({});
   expect(unifiedLearning.evidence).toHaveLength(4);
+  expect(unifiedLearning.evidence.find(({ listening }) => listening)).toMatchObject({
+    source: 'placement',
+    listening: {
+      chapterId: 'home',
+      phrase: 'Where is the bus stop?',
+      mode: 'independent',
+      rate: 1,
+      digest: expect.stringMatching(/^[a-f0-9]{64}$/),
+    },
+  });
   expect(
     unifiedLearning.evidence.every(
       ({ source, teaches }) => source === 'placement' && !teaches?.length,
@@ -493,6 +504,183 @@ test('a missed bus number offers specific listening reinforcement offline', asyn
       }),
     ]),
   );
+});
+
+test('cancelled listening help still requires a different independent recording', async ({
+  page,
+  context,
+  request,
+}) => {
+  const firstId = 'foundation-digits-listen';
+  const reviewId = 'foundation-review-eight';
+  const target = { targetId: 'lex.number.8', dimension: 'listening' } as const;
+  const systemCalls = await traceUnexpectedSystemVoice(page);
+  const completedDigests = await traceVoiceMedia(page);
+  await labelFirstChapterAudio(page, request, { ticket: 'Eight', seat: 'Number eight.' });
+  const catalog: ChapterCatalog = await (
+    await request.get(`/chapter-packs/${CHAPTER_CATALOG_FILE}`)
+  ).json();
+  const voice: VoicePackManifest = await (
+    await request.get(`/chapter-packs/${voiceManifestPath(catalog.chapters.home.voicePack!)}`)
+  ).json();
+
+  type MediaEvent = { clip: string; event: 'playing' | 'ended'; rate: number };
+  type MediaProbe = Window & { listeningEvents: MediaEvent[]; heldHelp?: HTMLMediaElement };
+  await page.addInitScript(() => {
+    const probe = window as MediaProbe;
+    probe.listeningEvents = [];
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      const media = this;
+      const rate = media.playbackRate;
+      const clip = window.chapterAudioLabel(media.src);
+      if (rate < 1) {
+        media.loop = true;
+        probe.heldHelp = media;
+      }
+      for (const event of ['playing', 'ended'] as const) {
+        media.addEventListener(
+          event,
+          () => {
+            void clip.then((label) => {
+              if (label) probe.listeningEvents.push({ clip: label, event, rate });
+            });
+          },
+          { once: true },
+        );
+      }
+      return play.call(media);
+    };
+  });
+  const mediaEvents = () => page.evaluate(() => (window as MediaProbe).listeningEvents);
+  const currentListening = async () => (await state(page)).travel.active?.listening;
+  const answerFor = async (id: string) =>
+    (await state(page)).unifiedLearning.evidence.find(
+      ({ exerciseId, activity }) => exerciseId === id && activity === 'answer',
+    );
+  const mastery = async () =>
+    getUnifiedMastery((await state(page)).unifiedLearning, target.targetId, target.dimension);
+
+  await enterApp(page);
+  await readyOfflineShell(page, context);
+  const mission = await homeMission(request, 'foundation-digits');
+  await openHomeFoundationStudy(page, mission.id);
+  await readTravelInstruction(page, mission);
+  await listen(page);
+  await answerTravelChoice(page, 'foundation-digits-quantity', '2');
+  await readTravelInstruction(page, mission, 2);
+  await expect(studyOrStoryAnswer(page, firstId)).toBeVisible();
+
+  await click(page, 'Escuchar el mensaje');
+  await expect.poll(mediaEvents).toContainEqual({ clip: 'ticket', event: 'ended', rate: 1 });
+  await expect.poll(currentListening).toMatchObject({
+    activityId: firstId,
+    chapterId: 'home',
+    mode: 'independent',
+    rate: 1,
+  });
+  const normal = (await currentListening())!;
+  const ticket = voice.assets[normal.assetId];
+  expect(ticket.text).toBe('Eight');
+  expect(normal.digest).toBe(ticket.sha256);
+
+  await click(page, 'Practicar con ayuda');
+  await expect(page.getByText('Práctica con ayuda', { exact: true })).toBeVisible();
+  expect((await state(page)).travel.active?.guidedListening).toBeUndefined();
+  await click(page, 'Escuchar el mensaje');
+  await expect.poll(mediaEvents).toContainEqual({ clip: 'ticket', event: 'playing', rate: 0.75 });
+  await click(page, 'Detener el mensaje');
+  await expect
+    .poll(() => page.evaluate(() => (window as MediaProbe).heldHelp?.getAttribute('src')))
+    .toBeNull();
+  expect(await mediaEvents()).not.toContainEqual({ clip: 'ticket', event: 'ended', rate: 0.75 });
+  expect((await state(page)).travel.active?.guidedListening).toBe(true);
+  expect(await currentListening()).toEqual(normal);
+
+  await studyOrStoryAnswer(page, firstId).getByRole('radio', exact('8')).click();
+  await click(page, 'Comprobar respuesta');
+  await expect(page.getByTestId('answer-feedback')).toContainText('¡Muy bien!');
+  await expect(page.getByText(/^Práctica con ayuda completada\./)).toBeVisible();
+  await expect
+    .poll(() => answerFor(firstId))
+    .toMatchObject({
+      source: 'study',
+      outcome: 'target',
+      contextId: 'home-bus-ticket',
+      targets: expect.arrayContaining([target]),
+      assistedListening: true,
+      independent: false,
+      aids: expect.arrayContaining(['guided']),
+      listening: normal,
+    });
+  expect(await mastery()).toMatchObject({
+    state: 'guided_practice',
+    independentSuccesses: 0,
+    assistedSuccesses: 1,
+    assistedListeningSuccesses: 1,
+    pendingListeningConfirmation: [
+      {
+        exerciseId: firstId,
+        contextId: 'home-bus-ticket',
+        phrase: 'Eight',
+        assetId: normal.assetId,
+        digest: ticket.sha256,
+      },
+    ],
+  });
+
+  await click(page, 'Cerrar y volver');
+  await page.getByRole('tab', exact('Aprender')).click();
+  await click(page, 'Mis habilidades');
+  const reviewCard = page.getByTestId('learning-review-listening:lex.number.8');
+  await expect(reviewCard).toContainText('Aciertos del objetivo con ayuda: 1');
+  await reviewCard.getByRole('button', { name: /^Abrir repaso rápido:/ }).click();
+  const confirmation = studyOrStoryAnswer(page, reviewId);
+  await expect(
+    page.getByText('Comprueba tu comprensión con otro mensaje a velocidad normal.', {
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(confirmation).toBeVisible();
+  await confirmation.getByRole('radio', exact('8')).click();
+  const submit = page.getByRole('button', exact('Comprobar respuesta'));
+  await expect(submit).toBeDisabled();
+  await click(page, 'Escuchar el mensaje');
+  await expect.poll(mediaEvents).toContainEqual({ clip: 'seat', event: 'ended', rate: 1 });
+  await submit.click();
+  await expect(page.getByTestId('answer-feedback')).toContainText('¡Muy bien!');
+
+  const independent = await answerFor(reviewId);
+  expect(independent).toMatchObject({
+    source: 'review',
+    outcome: 'target',
+    contextId: 'home-boarding-seat-number',
+    targets: expect.arrayContaining([target]),
+    independent: true,
+    aids: [],
+    listening: {
+      activityId: reviewId,
+      chapterId: 'home',
+      phrase: 'Number eight.',
+      mode: 'independent',
+      rate: 1,
+    },
+  });
+  const { assetId: confirmedAssetId, digest } = independent!.listening!;
+  expect(confirmedAssetId).not.toBe(normal.assetId);
+  const seat = voice.assets[confirmedAssetId];
+  expect(seat.text).toBe('Number eight.');
+  expect(digest).toBe(seat.sha256);
+  expect(seat.sha256).not.toBe(ticket.sha256);
+  await expect.poll(completedDigests).toEqual(expect.arrayContaining([ticket.sha256, seat.sha256]));
+  expect(await mastery()).toMatchObject({
+    state: 'independent_performance',
+    independentSuccesses: 1,
+    assistedSuccesses: 1,
+    assistedListeningSuccesses: 1,
+  });
+  expect((await mastery()).pendingListeningConfirmation).toBeUndefined();
+  expect(await systemCalls()).toBe(0);
 });
 
 test('Home repair stays reviewable offline from Mexico after removing the Home media pack', async ({

@@ -2,6 +2,7 @@ import { listeningPlaybackSchema } from './listening-playback';
 import {
   answerOutcomeSchema,
   learningErrorSchema,
+  normalizeAnswerText,
   type LearningError,
 } from '@lingoquest/contracts';
 import { z } from 'zod';
@@ -93,6 +94,8 @@ export const learningEvidenceSchema = z
     remediates: z.array(learningErrorSchema).max(learningErrorSchema.options.length).optional(),
     transfer: z.boolean().optional(),
     listening: listeningPlaybackSchema.optional(),
+    assistedListening: z.literal(true).optional(),
+    listeningPrompt: z.string().min(1).max(3000).optional(),
   })
   .strict()
   .refine((event) => event.activity !== 'answer' || event.outcome !== undefined);
@@ -135,6 +138,15 @@ export interface RemediationSupport {
   failedExerciseId?: string;
 }
 
+export interface ListeningConfirmationOrigin {
+  exerciseId: string;
+  contextId: string;
+  phrase?: string;
+  assetId?: string;
+  digest?: string;
+  historical?: true;
+}
+
 export interface UnifiedMastery extends UnifiedEvidenceTarget {
   state: UnifiedMasteryState;
   retention: VerificationState;
@@ -147,12 +159,14 @@ export interface UnifiedMastery extends UnifiedEvidenceTarget {
   lastTransferSuccessAt?: string;
   independentSuccesses: number;
   assistedSuccesses: number;
+  assistedListeningSuccesses: number;
   communicationSuccesses: number;
   incorrectAttempts: number;
   delayedSuccesses: number;
   transferSuccesses: number;
   pendingErrors: LearningError[];
   remediationSupport: Partial<Record<LearningError, RemediationSupport>>;
+  pendingListeningConfirmation?: ListeningConfirmationOrigin[];
   errorCounts: Partial<Record<LearningError, number>>;
   legacy: boolean;
 }
@@ -163,6 +177,8 @@ export type UnifiedReviewCandidate = {
   targets: UnifiedEvidenceTarget[];
   guided?: boolean;
   listeningText?: string;
+  listeningAssetId?: string;
+  listeningDigest?: string;
   errors?: LearningError[];
   remediates?: LearningError[];
 };
@@ -187,6 +203,91 @@ export function learningEvidenceOutcome(event: LearningEvidence) {
   return event.languageOutcome ?? event.outcome;
 }
 
+function usedListeningSupport(event: LearningEvidence) {
+  return event.assistedListening || event.listening?.mode === 'supported';
+}
+
+function isDistinctListeningConfirmation(
+  pending: readonly ListeningConfirmationOrigin[],
+  candidate: Pick<
+    UnifiedReviewCandidate,
+    'exerciseId' | 'contextId' | 'listeningText' | 'listeningAssetId' | 'listeningDigest'
+  >,
+) {
+  const { exerciseId, contextId, listeningText, listeningAssetId, listeningDigest } = candidate;
+  return (
+    !!listeningText &&
+    !!listeningAssetId &&
+    !!listeningDigest &&
+    pending.every(
+      (origin) =>
+        exerciseId !== origin.exerciseId &&
+        contextId !== origin.contextId &&
+        !!origin.phrase &&
+        normalizeAnswerText(listeningText) !== normalizeAnswerText(origin.phrase) &&
+        listeningAssetId !== origin.assetId &&
+        listeningDigest !== origin.digest,
+    )
+  );
+}
+
+function considerListeningConfirmation(
+  mastery: UnifiedMastery,
+  event: LearningEvidence,
+  independent: boolean,
+) {
+  if (
+    mastery.dimension !== 'listening' ||
+    event.outcome !== 'target' ||
+    learningEvidenceOutcome(event) !== 'target' ||
+    event.identityMismatch
+  )
+    return;
+  const pending = mastery.pendingListeningConfirmation;
+  const playback = event.listening;
+  if (usedListeningSupport(event)) {
+    mastery.assistedListeningSuccesses++;
+    const origin = {
+      exerciseId: event.exerciseId,
+      contextId: event.contextId,
+      phrase: playback?.phrase ?? event.listeningPrompt,
+      assetId: playback?.assetId,
+      digest: playback?.digest,
+      ...(!event.assistedListening &&
+        !playback?.chapterId &&
+        !playback?.digest && { historical: true as const }),
+    };
+    if (!pending) mastery.pendingListeningConfirmation = [origin];
+    else if (
+      !pending.some(
+        (entry) =>
+          entry.exerciseId === origin.exerciseId &&
+          entry.contextId === origin.contextId &&
+          entry.phrase === origin.phrase &&
+          entry.assetId === origin.assetId &&
+          entry.digest === origin.digest &&
+          entry.historical === origin.historical,
+      )
+    )
+      pending.push(origin);
+  } else if (
+    pending &&
+    independent &&
+    playback?.chapterId &&
+    playback.mode === 'independent' &&
+    playback.rate === 1 &&
+    isDistinctListeningConfirmation(pending, {
+      exerciseId: event.exerciseId,
+      contextId: event.contextId,
+      listeningText: playback.phrase,
+      listeningAssetId: playback.assetId,
+      listeningDigest: playback.digest,
+    })
+  ) {
+    delete mastery.pendingListeningConfirmation;
+  }
+}
+
 function canCountIndependently(event: LearningEvidence) {
   return (
     event.independent &&
@@ -196,6 +297,7 @@ function canCountIndependently(event: LearningEvidence) {
     event.format !== 'instruction' &&
     event.format !== 'reorder' &&
     !event.retry &&
+    !usedListeningSupport(event) &&
     event.aids.length === 0 &&
     learningEvidenceOutcome(event) !== 'ungradable'
   );
@@ -224,7 +326,8 @@ export function recordUnifiedEvidence(state: UnifiedLearningState, input: Learni
     ...new Map(event.targets.map((target) => [unifiedMasteryKey(target), target])).values(),
   ].map(({ targetId, dimension }) => ({ targetId: canonicalLearningId(targetId), dimension }));
   const aids = new Set(event.aids);
-  if (event.listening?.mode === 'supported') aids.add('guided');
+  const assistedListening = usedListeningSupport(event);
+  if (assistedListening) aids.add('guided');
   if (event.format === 'reorder' || event.activity === 'speech_transcript') aids.add('guided');
   if (event.retry) aids.add('retry');
   if (
@@ -243,6 +346,7 @@ export function recordUnifiedEvidence(state: UnifiedLearningState, input: Learni
     aids.add('answer_shown');
   state.evidence.push({
     ...event,
+    ...(assistedListening && { assistedListening: true }),
     targets,
     aids: [...aids],
     independent: canCountIndependently({ ...event, aids: [...aids] }),
@@ -263,6 +367,7 @@ export function emptyUnifiedMastery({
     needsReview: false,
     independentSuccesses: 0,
     assistedSuccesses: 0,
+    assistedListeningSuccesses: 0,
     communicationSuccesses: 0,
     incorrectAttempts: 0,
     delayedSuccesses: 0,
@@ -321,6 +426,18 @@ function reduceMastery(mastery: UnifiedMastery, evidence: LearningEvidence[]) {
       challengePrompts.set(event.exerciseId, earned);
     }
     const date = new Date(event.timestamp).toISOString();
+    const pendingListening = mastery.pendingListeningConfirmation;
+    considerListeningConfirmation(mastery, event, independent);
+    // Preserve credited results from older saves while keeping confirmation pending.
+    // Conserva los resultados de copias anteriores y mantén pendiente la comprobación.
+    const historicalIndependent =
+      event.listening?.mode === 'independent' &&
+      !event.listening.chapterId &&
+      !event.listening.digest &&
+      pendingListening?.every(({ historical }) => historical);
+    const countsIndependently =
+      independent &&
+      (!pendingListening || !mastery.pendingListeningConfirmation || historicalIndependent);
     mastery.lastPracticedAt = date;
     raise(mastery, 'guided_practice');
     if (outcome === 'communication_only') mastery.communicationSuccesses++;
@@ -333,7 +450,7 @@ function reduceMastery(mastery: UnifiedMastery, evidence: LearningEvidence[]) {
         delete mastery.remediationSupport[event.error];
       }
     }
-    if (outcome !== 'target' || !independent) {
+    if (outcome !== 'target' || !countsIndependently) {
       if (outcome === 'target') {
         mastery.assistedSuccesses++;
         if (event.aids.includes('guided'))
@@ -391,7 +508,7 @@ function reduceMastery(mastery: UnifiedMastery, evidence: LearningEvidence[]) {
         delete mastery.remediationSupport[error];
       }
     }
-    mastery.needsReview = pendingErrors.size > 0;
+    mastery.needsReview = pendingErrors.size > 0 || !!mastery.pendingListeningConfirmation;
     lastIndependent = event.timestamp;
     lastIndependentExercise = event.exerciseId;
     if (
@@ -492,26 +609,9 @@ export function rankUnifiedReviewCandidates<T extends UnifiedReviewCandidate>(
       learningEvidenceOutcome(event) !== 'ungradable' &&
       event.targets.some((target) => unifiedMasteryKey(target) === key),
   );
-  const awaitingListeningConfirmation =
-    mastery.dimension === 'listening' && !mastery.pendingErrors.length
-      ? prior.reduce<LearningEvidence | undefined>((pending, event) => {
-          if (event.listening?.mode === 'supported' && learningEvidenceOutcome(event) === 'target')
-            return event;
-          if (
-            pending &&
-            event.listening?.mode === 'independent' &&
-            event.exerciseId !== pending.exerciseId &&
-            event.contextId !== pending.contextId &&
-            event.listening.assetId !== pending.listening?.assetId &&
-            event.listening.phrase !== pending.listening?.phrase &&
-            event.timestamp > pending.timestamp &&
-            canCountIndependently(event) &&
-            learningEvidenceOutcome(event) === 'target'
-          )
-            return undefined;
-          return pending;
-        }, undefined)
-      : undefined;
+  const awaitingListeningConfirmation = !mastery.pendingErrors.length
+    ? mastery.pendingListeningConfirmation
+    : undefined;
   const contexts = new Set(prior.map(({ contextId }) => contextId));
   const recentIds = new Set(
     prior.filter((event) => now - event.timestamp < dayMs).map(({ exerciseId }) => exerciseId),
@@ -538,10 +638,8 @@ export function rankUnifiedReviewCandidates<T extends UnifiedReviewCandidate>(
         item.targets.some((target) => unifiedMasteryKey(target) === key) &&
         (!awaitingListeningConfirmation ||
           (!item.guided &&
-            !!item.listeningText &&
-            item.exerciseId !== awaitingListeningConfirmation.exerciseId &&
-            item.contextId !== awaitingListeningConfirmation.contextId &&
-            item.listeningText !== awaitingListeningConfirmation.listening?.phrase)),
+            isDistinctListeningConfirmation(awaitingListeningConfirmation, item) &&
+            !hasRecentGradableAnswer(state, item.exerciseId, now))),
     )
     .sort((a, b) => score(a) - score(b));
 }

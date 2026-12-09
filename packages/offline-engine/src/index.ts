@@ -1,10 +1,23 @@
 import {
-  belongsToListeningItem,
+  cardListeningItem,
+  formalListeningPlaybackSchema,
   keepListeningPlayback,
   listeningPlaybackSchema,
+  matchesListeningRecording,
+  travelListeningItem,
+  type FormalListeningPlayback,
+  type ListeningItem,
   type ListeningPlayback,
+  type ListeningRecording,
 } from './listening-playback';
-export type { ListeningPlayback } from './listening-playback';
+export {
+  cardListeningItem,
+  travelListeningItem,
+  type FormalListeningPlayback,
+  type ListeningItem,
+  type ListeningPlayback,
+  type ListeningRecording,
+} from './listening-playback';
 import { foundationPath } from './foundation-path';
 import { z, ZodError } from 'zod';
 import {
@@ -73,6 +86,7 @@ import type { UnifiedReviewRow } from './unified-review';
 import {
   exerciseCheckedErrors,
   planRemediation,
+  resolveReviewListeningCandidates,
   reviewCandidate,
   reviewTargetsForMission,
   unifiedReviewPlans,
@@ -154,7 +168,11 @@ import {
   type LearningTarget,
   type TravelLearningState,
 } from './travel-learning';
-import { assessTravelPlacement, placementQuestions } from './travel-placement';
+import {
+  assessTravelPlacement,
+  placementQuestions,
+  placementResponsesSchema,
+} from './travel-placement';
 import { recordSpeechPractice } from './speech-learning';
 import {
   activeTravelCourse,
@@ -172,6 +190,7 @@ import {
   travelStateSchema,
   updateTravel,
   upgradeTravelCheckpoints,
+  parseTravelOperation,
   draftAnswerSchema,
   savedResultSchema,
   type TravelState,
@@ -305,6 +324,13 @@ export interface OfflineEngineOptions {
   store: LocalStore;
   getContent: () => Promise<CourseData> | CourseData;
   getChapterCards?: (id: string) => Promise<ChapterContent | null>;
+  resolveListeningRecording?: (
+    item: Omit<ListeningItem, 'attemptScope'>,
+  ) => Promise<ListeningRecording | undefined>;
+  verifyListeningPlayback?: (
+    item: ListeningItem,
+    playback: FormalListeningPlayback,
+  ) => Promise<boolean>;
   lock?: <T>(work: () => Promise<T>) => Promise<T>;
   clock?: () => number;
   randomId?: () => string;
@@ -681,7 +707,7 @@ function recordAssessmentAnswer(
   exercise: CourseExercise,
   context: Pick<
     LearningEvidence,
-    'id' | 'source' | 'materialId' | 'materialVersion' | 'timestamp' | 'outcome'
+    'id' | 'source' | 'materialId' | 'materialVersion' | 'timestamp' | 'outcome' | 'listening'
   >,
   aids: UnifiedLearningAid[] = [],
   lessonId = context.materialId,
@@ -793,8 +819,8 @@ function createUnifiedReviewCandidates(
       if (available.has(id) || exercise.ungradable) return [];
       available.add(id);
       if (lesson.id !== travelLesson.id && !taughtForReview(state, lesson.id, exercise)) return [];
-      if (exercise.learning?.skill === 'listening' && !travelPracticeStep(exercise.id)?.audio)
-        return [];
+      const step = travelPracticeStep(exercise.id);
+      if (exercise.learning?.skill === 'listening' && !step?.audio) return [];
       return [
         reviewCandidate(
           lesson,
@@ -802,14 +828,14 @@ function createUnifiedReviewCandidates(
           reviewPrerequisites(content, lesson, exercise, taught, definitions),
           undefined,
           undefined,
-          travelPracticeStep(exercise.id)?.audio,
+          step?.audio ? travelListeningItem(chapter.id, step.id, step.audio) : undefined,
         ),
       ];
     }),
   );
   return [
     ...courseCandidates,
-    ...chapterPractice.flatMap(({ lesson, step, definitions: chapterDefinitions }) => {
+    ...chapterPractice.flatMap(({ lesson, step, chapterId, definitions: chapterDefinitions }) => {
       const { exercise, requires } = step;
       if (exercise.ungradable || exercise.spelling) return [];
       let candidatesDefinitions = chapterDefinitions && resolvedDefinitions.get(chapterDefinitions);
@@ -831,7 +857,7 @@ function createUnifiedReviewCandidates(
           ),
           step.targets,
           step.recommendUnverified,
-          step.audio,
+          step.audio ? travelListeningItem(chapterId, step.id, step.audio) : undefined,
         ),
       ];
     }),
@@ -982,6 +1008,7 @@ const quickCheckpointSchema = z
   .strict();
 type QuickCheckpoint = z.infer<typeof quickCheckpointSchema>;
 export type QuickReviewState = QuickCheckpoint & {
+  listeningItem?: Omit<ListeningItem, 'attemptScope'>;
   chapterId?: string;
   exercise: PublicExercise;
   situation?: string;
@@ -992,6 +1019,7 @@ export type QuickReviewState = QuickCheckpoint & {
   explanation?: string;
   guidedSuccess?: true;
   normalListeningSuggested?: true;
+  listeningConfirmation?: true;
   waitingForConfirmation?: true;
   prerequisiteInstruction?: Pick<ReviewInstruction, 'sections'>;
   prerequisiteUnavailable?: true;
@@ -1178,6 +1206,22 @@ function storyContext(
 }
 
 export class OfflineEngine {
+  private async currentListeningPlayback(
+    item: Omit<ListeningItem, 'attemptScope'>,
+    playback?: ListeningPlayback,
+  ) {
+    const parsed = formalListeningPlaybackSchema.safeParse(playback);
+    if (!parsed.success) return;
+    const recording = await this.options.resolveListeningRecording?.(item);
+    if (recording && matchesListeningRecording(parsed.data, item, recording)) return parsed.data;
+  }
+
+  private async verifyListeningPlayback(item: ListeningItem, playback: FormalListeningPlayback) {
+    return (
+      !!(await this.currentListeningPlayback(item, playback)) &&
+      !!(await this.options.verifyListeningPlayback?.(item, playback))
+    );
+  }
   private tail: Promise<unknown> = Promise.resolve();
   private readonly clock: () => number;
   private readonly id: () => string;
@@ -1259,9 +1303,23 @@ export class OfflineEngine {
           if (!pack) throw new LocalError('Descarga el capítulo para practicar.', 404);
           if (pack.revision !== event.revision)
             throw new LocalError('Vuelve a abrir el capítulo para ver la versión actual.', 409);
+          const card = [pack.lesson, ...pack.additionalLessons][event.cardNumber - 1];
+          const phrase = event.stage === 'question' && card?.question.listening?.en;
+          const proof =
+            phrase &&
+            event.listening &&
+            (await this.verifyListeningPlayback(
+              {
+                ...cardListeningItem(pack.chapterId, event.cardNumber, phrase),
+                attemptScope: event.id,
+              },
+              event.listening,
+            ))
+              ? event.listening
+              : undefined;
           result = {
             state,
-            value: recordChapterCardEvent(state.unifiedLearning, pack, event, this.clock()),
+            value: recordChapterCardEvent(state.unifiedLearning, pack, event, this.clock(), proof),
           };
         } else {
           const [route, query] = path.split('?');
@@ -1308,7 +1366,7 @@ export class OfflineEngine {
             (!isReview || !archivedChapterReviews(state).has(requested))
           )
             throw new LocalError('Descarga el capítulo para practicar.', 404);
-          result = this.dispatch(state, content, path, body, verb, adventures);
+          result = await this.dispatch(state, content, path, body, verb, adventures);
           for (const { chapter, practice, version, definitions } of adventures.values())
             rememberChapterReview(result.state, chapter, practice, version, definitions);
         }
@@ -1350,6 +1408,8 @@ export class OfflineEngine {
       errors?: LearningError[];
       evidenceOutcome?: AnswerOutcome;
       listening?: ListeningPlayback;
+      assistedListening?: true;
+      listeningPrompt?: string;
       authored?: ChapterPractice;
       scenarioVerdict?: ScenarioVerdict;
     } = {},
@@ -1499,6 +1559,10 @@ export class OfflineEngine {
       remediates: context.remediates ?? learning?.remediates,
       transfer: learning?.evidence === 'transfer',
       ...(context.listening && { listening: context.listening }),
+      ...(context.assistedListening && {
+        assistedListening: true,
+        listeningPrompt: context.listening ? undefined : context.listeningPrompt,
+      }),
     });
     const identityFeedback = `Usa tu propio nombre para presentarte: ${playerName}.`;
     const model = scenarioVerdict
@@ -1657,14 +1721,14 @@ export class OfflineEngine {
     set(state.attempts, parsed.clientAttemptId, { fingerprint, result });
     return result;
   }
-  private dispatch(
+  private async dispatch(
     state: OfflineState,
     content: CourseData,
     path: string,
     body: unknown,
     method: string,
     adventures: ReadonlyMap<string, InstalledAdventure>,
-  ): { state: OfflineState; value: unknown } {
+  ): Promise<{ state: OfflineState; value: unknown }> {
     const [route, query = ''] = path.split('?');
     const params = new URLSearchParams(query);
     const now = this.clock();
@@ -1814,16 +1878,55 @@ export class OfflineEngine {
           teaches,
         } satisfies LearningEvidence);
     };
-    const changeTravel = (
+    const normalizeTravelListening = async (travel: TravelState) => {
+      const current = travel.active;
+      if (!current || current.result || (!current.audioPlayed && !current.listening)) return;
+      const mission = activeChapter.missions.find(({ id }) => id === current.missionId);
+      const step = mission?.steps[current.step];
+      const proof =
+        step?.type === 'exercise' && step.audio
+          ? await this.currentListeningPlayback(
+              travelListeningItem(activeChapter.id, step.id, step.audio),
+              current.listening,
+            )
+          : undefined;
+      if (proof) {
+        current.audioPlayed = true;
+      } else {
+        delete current.audioPlayed;
+        delete current.listening;
+      }
+    };
+    const changeTravel = async (
       travel: TravelState,
       operation: unknown,
       source: 'story' | 'study',
       entryStepId?: string,
       studySnapshot = false,
-    ) =>
+    ) => {
+      const input = parseTravelOperation(operation);
+      if (input.action === 'listened') {
+        const current = travel.active;
+        if (!current || current.token !== input.token || current.result || current.finished) return;
+        const mission = activeChapter.missions.find(({ id }) => id === current.missionId);
+        const step = mission?.steps[current.step];
+        if (
+          step?.type !== 'exercise' ||
+          !step.audio ||
+          (input.playback.mode === 'supported' && !current.guidedListening) ||
+          !(await this.verifyListeningPlayback(
+            {
+              ...travelListeningItem(activeChapter.id, step.id, step.audio),
+              attemptScope: current.token,
+            },
+            input.playback,
+          ))
+        )
+          return;
+      }
       updateTravel(
         travel,
-        operation,
+        input,
         now,
         this.id,
         (input, aids, conditions) => {
@@ -1848,6 +1951,8 @@ export class OfflineEngine {
             authored,
             retry: conditions.retry,
             listening: conditions.listening,
+            assistedListening: conditions.assistedListening,
+            listeningPrompt: conditions.listeningPrompt,
             scenarioVerdict: conditions.scenarioVerdict,
             ...(conditions.referenceAnswer && { aids: ['answer_shown'] }),
             ...(conditions.missingAudio &&
@@ -1938,6 +2043,7 @@ export class OfflineEngine {
         },
         studySnapshot,
       );
+    };
     if (route.startsWith('/v1/auth/') || route.startsWith('/v1/sync/'))
       throw new LocalError(
         'Esta edición funciona sin cuenta ni sincronización en línea.',
@@ -1978,11 +2084,18 @@ export class OfflineEngine {
     if (route === '/v1/travel/placement') {
       if (method === 'GET') return done({ questions: placementQuestions(publicExercise) });
       const travel = (state.travel ??= emptyTravel());
-      const { placement, responses, assessmentId } = assessTravelPlacement(
-        body,
-        chapter.reviewedHomeCore,
+      const input = placementResponsesSchema.parse(body);
+      if (
+        input.assessmentId &&
+        input.assessmentId === travel.placementAssessmentId &&
+        travel.placement
+      )
+        return done({ placement: travel.placement, travel });
+      const { placement, responses, assessmentId } = await assessTravelPlacement(
+        input,
+        (item, playback) => this.verifyListeningPlayback(item, playback),
       );
-      for (const { exercise, transcript, outcome } of responses)
+      for (const { exercise, transcript, outcome, listening } of responses)
         recordAssessmentAnswer(
           state,
           exercise,
@@ -1993,10 +2106,12 @@ export class OfflineEngine {
             materialVersion: `home:${chapter.revision}`,
             timestamp: now,
             outcome,
+            listening,
           },
           transcript ? ['transcript'] : [],
         );
       travel.placement = placement;
+      travel.placementAssessmentId = assessmentId;
       const preceding = chapter.missions.slice(
         0,
         chapter.missions.findIndex((m) => m.id === placement.missionId),
@@ -2015,7 +2130,12 @@ export class OfflineEngine {
           ? ((progress as ChapterProgress).study ??= emptyTravel())
           : (progress.travel ??= emptyTravel());
       upgradeTravelCheckpoints(travel, activeChapter, this.id);
-      if (method === 'POST') changeTravel(travel, body, source, undefined, studySnapshot);
+      await normalizeTravelListening(travel);
+      if (method === 'POST') {
+        const previous = travel.active;
+        await changeTravel(travel, body, source, undefined, studySnapshot);
+        if (travel.active !== previous) await normalizeTravelListening(travel);
+      }
       const view = travelView(travel);
       return done(
         method === 'GET' && isHomeChapter
@@ -2045,6 +2165,7 @@ export class OfflineEngine {
           409,
         );
       upgradeTravelCheckpoints(travel, activeChapter, this.id);
+      await normalizeTravelListening(travel);
       upgradeStory(definition, story);
       const context = () =>
         storyContext(
@@ -2090,7 +2211,7 @@ export class OfflineEngine {
         if (launch && before && travel.active?.finished) {
           const previous = definition.encounters.find((entry) => entry.id === before);
           if (travel.active.missionId === previous?.missionId)
-            changeTravel(travel, { action: 'dismiss', token: travel.active.token }, 'story');
+            await changeTravel(travel, { action: 'dismiss', token: travel.active.token }, 'story');
         }
       }
       const view = readStory(definition, story, context());
@@ -2103,7 +2224,8 @@ export class OfflineEngine {
             travel.active?.missionId === view.encounter.missionId))
       ) {
         const { missionId, entryStepId } = view.encounter;
-        changeTravel(travel, { action: 'start', missionId }, 'story', entryStepId);
+        await changeTravel(travel, { action: 'start', missionId }, 'story', entryStepId);
+        await normalizeTravelListening(travel);
         if (travel.active?.missionId !== missionId)
           throw new LocalError('Completa la misión anterior para continuar.', 409);
       }
@@ -2288,7 +2410,7 @@ export class OfflineEngine {
                   .object({
                     action: z.literal('listened'),
                     token: z.string(),
-                    playback: listeningPlaybackSchema.optional(),
+                    playback: formalListeningPlaybackSchema,
                   })
                   .strict(),
                 z
@@ -2336,14 +2458,29 @@ export class OfflineEngine {
           : mission
             ? reviewTargetsForMission(mission)
             : undefined;
+      const reviewCandidates = () =>
+        createUnifiedReviewCandidates(state, reviewContent, archive, chapterPractice).filter(
+          ({ exerciseId }) => !chapterScoped || adventureExercises.has(exerciseId),
+        );
+      const mayNeedListeningConfirmation =
+        unified &&
+        state.unifiedLearning.evidence.some(
+          (event) => event.assistedListening || event.listening?.mode === 'supported',
+        );
+      const candidates =
+        mayNeedListeningConfirmation && update?.action !== 'draft'
+          ? await resolveReviewListeningCandidates(
+              state,
+              reviewCandidates(),
+              this.options.resolveListeningRecording,
+            )
+          : undefined;
       let cachedPlans: ReturnType<typeof unifiedReviewPlans> | undefined;
       const plans = () =>
         (cachedPlans ??= unifiedReviewPlans(
           state,
           content,
-          createUnifiedReviewCandidates(state, reviewContent, archive, chapterPractice).filter(
-            ({ exerciseId }) => !chapterScoped || adventureExercises.has(exerciseId),
-          ),
+          candidates ?? reviewCandidates(),
           now,
           mission,
           missionTargets,
@@ -2459,15 +2596,44 @@ export class OfflineEngine {
           authored?.step.requires,
         );
       };
+      const reviewStep = (saved: QuickCheckpoint, exerciseId: string) =>
+        adventureExercises.get(exerciseId)?.step ??
+        (saved.lessonId === travelLesson.id ? travelPracticeStep(exerciseId) : undefined);
+      const reviewListeningItem = (saved: QuickCheckpoint, exerciseId: string) => {
+        const step = reviewStep(saved, exerciseId);
+        if (step?.audio)
+          return travelListeningItem(
+            adventureExercises.get(exerciseId)?.chapterId ?? 'home',
+            step.id,
+            step.audio,
+          );
+      };
+      if (previous && existing && !previous.result && (previous.listened || previous.listening)) {
+        const item = reviewListeningItem(previous, existing.id);
+        const proof = item && (await this.currentListeningPlayback(item, previous.listening));
+        if (proof) {
+          previous.listened = true;
+        } else {
+          delete previous.listened;
+          delete previous.listening;
+        }
+      }
+      const confirmationPlan = (saved: QuickCheckpoint) => {
+        if (!mayNeedListeningConfirmation || !saved.reviewKey) return;
+        return plans().find(
+          ({ row, mastery }) =>
+            row.key === saved.reviewKey &&
+            mastery.pendingListeningConfirmation &&
+            !mastery.pendingErrors.length,
+        );
+      };
       const forReview = (
         saved: QuickCheckpoint,
         exercise: CourseExercise,
         waiting = false,
       ): QuickReviewState => {
         const authored = adventureExercises.get(exercise.id);
-        const step =
-          authored?.step ??
-          (saved.lessonId === travelLesson.id ? travelPracticeStep(exercise.id) : undefined);
+        const step = reviewStep(saved, exercise.id);
         const archivedStep =
           saved.lessonId === travelLesson.id && !step
             ? archivedTravelReviewStep(state, exercise.id)
@@ -2506,16 +2672,24 @@ export class OfflineEngine {
               if (dimension !== 'listening') return false;
               const mastery = getUnifiedMastery(state.unifiedLearning, targetId, dimension);
               return (
-                mastery.assistedSuccesses >= 2 &&
+                mastery.assistedListeningSuccesses >= 2 &&
                 mastery.independentSuccesses === 0 &&
                 !mastery.pendingErrors.length
               );
             },
           );
+        const listeningConfirmation =
+          step?.audio &&
+          !saved.result &&
+          !saved.guidedListening &&
+          confirmationPlan(saved)?.candidates.some(
+            ({ exerciseId }) => exerciseId === saved.exerciseId,
+          );
         return {
           ...saved,
           chapterId: authored?.chapterId,
           ...(normalListeningSuggested && { normalListeningSuggested: true }),
+          ...(listeningConfirmation && { listeningConfirmation: true }),
           exercise: publicExercise(
             word
               ? {
@@ -2527,6 +2701,7 @@ export class OfflineEngine {
           situation: step?.situation ?? archivedStep?.situation,
           hintText: step?.hint ?? archivedStep?.hint,
           audio: step?.audio,
+          listeningItem: reviewListeningItem(saved, exercise.id),
           authoredAudio: authored?.authoredAudio,
           transcriptText: step?.transcript,
           explanation:
@@ -2622,9 +2797,7 @@ export class OfflineEngine {
             return done(null);
           }
           if (!previous.result) {
-            const step =
-              savedAuthored?.step ??
-              (previous.lessonId === travelLesson.id ? travelPracticeStep(existing.id) : undefined);
+            const step = reviewStep(previous, existing.id);
             if (update.action === 'draft') {
               previous.answer = update.answer;
               if (unified) return done(null);
@@ -2636,13 +2809,19 @@ export class OfflineEngine {
               previous.hint = true;
             if (update.action === 'transcript' && step?.transcript) previous.transcript = true;
             if (update.action === 'listenWithHelp' && step?.audio) previous.guidedListening = true;
-            if (
-              update.action === 'listened' &&
-              step?.audio &&
-              (!update.playback || belongsToListeningItem(update.playback, existing.id, step.audio))
-            ) {
-              previous.listened = true;
-              previous.listening = keepListeningPlayback(previous.listening, update.playback);
+            if (update.action === 'listened') {
+              const item = reviewListeningItem(previous, existing.id);
+              if (
+                item &&
+                (update.playback.mode === 'independent' || previous.guidedListening) &&
+                (await this.verifyListeningPlayback(
+                  { ...item, attemptScope: previous.token },
+                  update.playback,
+                ))
+              ) {
+                previous.listened = true;
+                previous.listening = keepListeningPlayback(previous.listening, update.playback);
+              }
             }
             const archivedVersion = archiveById.get(previous.lessonId);
             const isArchived = savedLesson === archivedVersion?.lesson;
@@ -2678,6 +2857,8 @@ export class OfflineEngine {
             if (update.action === 'answer') {
               if (unified && !previous.starter && (!prerequisites || prerequisites.missing.length))
                 return done(forReview(previous, existing));
+              if (step?.audio && !previous.listened && !previous.transcript)
+                return done(forReview(previous, existing));
               const aids: LearningAid[] = [];
               if (previous.starter) aids.push('starter');
               if (previous.hint) aids.push('hint');
@@ -2708,6 +2889,8 @@ export class OfflineEngine {
                 {
                   source: previous.reason === 'remediation' ? 'remediation' : 'review',
                   listening: previous.listening,
+                  assistedListening: previous.guidedListening,
+                  listeningPrompt: step?.audio,
                   ...(savedAuthored && {
                     authored: savedAuthored,
                     contentVersion: savedAuthored.version,
@@ -2756,12 +2939,16 @@ export class OfflineEngine {
       }
       if (previous && existing) {
         const confirmed = unified && !update && supportAlreadyConfirmed(previous);
-        if (confirmed) remove(slot.key);
-        if (unified && !update) {
+        const pending = !update && !previous.result && confirmationPlan(previous);
+        const superseded =
+          pending &&
+          !pending.candidates.some(({ exerciseId }) => exerciseId === previous.exerciseId);
+        if (confirmed || superseded) remove(slot.key);
+        if (unified && !update && !superseded) {
           const resumed = resumeSupported(previous, existing);
           if (resumed) return resumed;
         }
-        if (!confirmed) return done(forReview(previous, existing));
+        if (!confirmed && !superseded) return done(forReview(previous, existing));
       }
       if (unified) {
         if (!chapterScoped && mission && !chapter.missions.some((item) => item.id === mission))
@@ -2900,6 +3087,28 @@ export class OfflineEngine {
         runs: {},
         runRequests: {},
       } as OfflineState;
+      const journeys = Object.values(next.chapterProgress ?? {}).flatMap(({ travel, study }) => [
+        travel,
+        study,
+      ]);
+      for (const travel of [next.travel, ...journeys]) {
+        for (const saved of [travel?.active, ...Object.values(travel?.paused ?? {})]) {
+          if (!saved || saved.result || saved.finished) continue;
+          if (saved.audioPlayed || saved.listening) saved.token = this.id();
+          delete saved.audioPlayed;
+          delete saved.listening;
+        }
+      }
+      for (const saved of [
+        next.quickReview,
+        next.travelQuickReview,
+        ...Object.values(next.travelReviewCheckpoints ?? {}),
+      ]) {
+        if (!saved || saved.result) continue;
+        if (saved.listened || saved.listening) saved.token = this.id();
+        delete saved.listened;
+        delete saved.listening;
+      }
       return { state: next, value: { restored: true, progress: progress(next, now) } };
     }
     if (route === '/v1/me' && method === 'DELETE') {
@@ -3005,6 +3214,12 @@ export class OfflineEngine {
         .parse(body);
       const { checkpoint, learningSource, ...answer } = input;
       const parsed = attemptSchema.parse(answer);
+      if (parsed.lessonId === travelLesson.id && travelPracticeStep(parsed.exerciseId)?.audio)
+        throw new LocalError(
+          'Abre la actividad para escuchar el mensaje antes de responder.',
+          409,
+          'LISTENING_REQUIRED',
+        );
       const prior = own(state.lessonCheckpoints ?? {}, parsed.lessonId);
       const studyAids: UnifiedLearningAid[] = [];
       if (checkpoint?.retry) studyAids.push('answer_shown');
@@ -3034,7 +3249,11 @@ export class OfflineEngine {
         const reviews: UnifiedReviewRow[] = unifiedReviewPlans(
           state,
           content,
-          createUnifiedReviewCandidates(state, reviewContent, archive, chapterPractice),
+          await resolveReviewListeningCandidates(
+            state,
+            createUnifiedReviewCandidates(state, reviewContent, archive, chapterPractice),
+            this.options.resolveListeningRecording,
+          ),
           now,
           undefined,
           undefined,

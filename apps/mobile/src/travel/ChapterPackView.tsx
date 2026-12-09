@@ -4,6 +4,8 @@ import { BookOpen, Compass, Square, Volume2 } from 'lucide-react-native';
 import { chapterMaterialRevision, type ChapterPack } from '@lingoquest/course-pack';
 import {
   canStartTravelMission,
+  cardListeningItem,
+  type FormalListeningPlayback,
   route,
   routeCardUpdate,
   type TravelChapter,
@@ -11,7 +13,6 @@ import {
 } from '@lingoquest/offline-engine';
 import { ErrorCard, FlowFrame, useFeatureStyles } from '../features/FeatureUI';
 import {
-  listeningProof,
   type AssessmentPlayback,
   type PlaybackSpeed,
   type VoiceCue,
@@ -19,7 +20,6 @@ import {
 import { PlaybackSpeedControl } from '../features/PlaybackSpeedControl';
 import { ListeningPlaybackControls } from '../features/ListeningPlaybackControls';
 import type { SupportedListeningRate } from '../features/tts/playbackRates';
-import type { ListeningPlayback } from '@lingoquest/offline-engine';
 import { getVoiceCharacterId } from '../../../../content/voice/registry';
 import { JournalLeaf, JournalPostcardFrame } from '../Journal';
 import { api, newId } from '../lib/api';
@@ -39,9 +39,9 @@ type CardActivity =
       stage: 'question';
       selected: number;
       transcript: boolean;
-      heard: boolean;
       retry: boolean;
-      listening?: ListeningPlayback;
+      listening?: FormalListeningPlayback;
+      assistedListening?: true;
     };
 const sectionLayout = { gap: 14 };
 
@@ -151,8 +151,8 @@ export function ChapterPackView({
   }, [chapterId, lessonIndex, pack]);
 
   async function recordActivity(activity: CardActivity, id: string = newId()) {
-    if (!pack) return;
-    await api('/v1/learning/chapter-card', {
+    if (!pack) return { recorded: false };
+    return api<{ recorded: boolean }>('/v1/learning/chapter-card', {
       ...activity,
       id,
       chapterId,
@@ -234,10 +234,12 @@ export function ChapterPackView({
       question: (
         <ChapterQuestion
           question={card.question}
-          activityId={`published.${chapterId}.card-${lessonIndex + 1}.question`}
           speed={speed}
-          onPlay={(phrase, rate) =>
-            playAssessment(phrase, `card-${lessonIndex + 1}:question`, rate)
+          onPlay={(phrase, attemptScope, rate) =>
+            playAssessment(
+              { ...cardListeningItem(chapterId, lessonIndex + 1, phrase), attemptScope },
+              rate,
+            )
           }
           onStop={stop}
           onSubmit={(answer, id) => recordActivity({ stage: 'question', ...answer }, id)}
@@ -481,17 +483,16 @@ function ChapterPracticeModel({
 
 function ChapterQuestion({
   question,
-  activityId,
   speed,
   onPlay,
   onStop,
   onSubmit,
 }: {
   question: ChapterPack['lesson']['question'];
-  activityId: string;
   speed: PlaybackSpeed;
   onPlay: (
     phrase: string,
+    attemptScope: string,
     rate?: SupportedListeningRate,
   ) => Promise<AssessmentPlayback | undefined>;
   onStop: () => void;
@@ -499,12 +500,12 @@ function ChapterQuestion({
     answer: {
       selected: number;
       transcript: boolean;
-      heard: boolean;
       retry: boolean;
-      listening?: ListeningPlayback;
+      listening?: FormalListeningPlayback;
+      assistedListening?: true;
     },
     id: string,
-  ) => Promise<void>;
+  ) => Promise<{ recorded: boolean }>;
 }) {
   const { colors } = useTheme();
   const f = useFeatureStyles();
@@ -516,12 +517,12 @@ function ChapterQuestion({
   const attempt = useRef(newId());
   const pending = useRef(false);
   const [transcript, setTranscript] = useState(false);
-  const [playback, setPlayback] = useState<ListeningPlayback>();
+  const [playback, setPlayback] = useState<FormalListeningPlayback>();
   const [guidedListening, setGuidedListening] = useState<true>();
   const tried = useRef(false);
   const correct = selected === question.answerIndex;
   const listening = question.listening;
-  const canSubmit = selected !== undefined && (!listening || playback || transcript);
+  const canSubmit = selected !== undefined && (!listening || !!playback || transcript);
   async function submit() {
     if (!canSubmit || pending.current || submitted) return;
     onStop();
@@ -529,10 +530,23 @@ function ChapterQuestion({
     setSaving(true);
     setSaveError('');
     try {
-      await onSubmit(
-        { selected, transcript, heard: !!playback, retry: tried.current, listening: playback },
+      const { recorded } = await onSubmit(
+        {
+          selected,
+          transcript,
+          retry: tried.current,
+          listening: playback,
+          assistedListening: guidedListening,
+        },
         attempt.current,
       );
+      if (listening && !transcript && !recorded) {
+        setPlayback(undefined);
+        setSaveError(
+          'No se pudo comprobar el audio. Escucha el mensaje completo o lee la transcripción.',
+        );
+        return;
+      }
       tried.current = true;
       setSubmitted(true);
     } catch (error) {
@@ -548,21 +562,17 @@ function ChapterQuestion({
       {listening && (
         <>
           <ListeningPlaybackControls
+            key={attempt.current}
             label="Escuchar el mensaje"
             speed={speed}
             stop={onStop}
-            listen={(rate) => onPlay(listening.en, rate)}
+            listen={(rate) => onPlay(listening.en, attempt.current, rate)}
             onStartSupport={() => {
               setGuidedListening(true);
               return true;
             }}
-            onComplete={(result) =>
-              setPlayback((previous) =>
-                previous?.mode === 'supported'
-                  ? previous
-                  : listeningProof(result, activityId, listening.en),
-              )
-            }
+            onComplete={setPlayback}
+            disabled={saving || submitted}
             alreadySupported={guidedListening || playback?.mode === 'supported'}
           />
           <Button
@@ -595,9 +605,13 @@ function ChapterQuestion({
             accessibilityState={{ checked: selected === index }}
             disabled={saving}
             onPress={() => {
-              if (index !== selected) attempt.current = newId();
+              if (submitted && index !== selected) {
+                onStop();
+                attempt.current = newId();
+                setPlayback(undefined);
+                setSubmitted(false);
+              }
               setSelected(index);
-              setSubmitted(false);
             }}
             style={({ pressed }) => [
               {

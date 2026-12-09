@@ -1,10 +1,12 @@
 import { fetch as nativeFetch } from 'expo/fetch';
 import { Platform } from 'react-native';
-import { route, routeCardUpdate } from '@lingoquest/offline-engine';
+import { route, routeCardUpdate, type ListeningItem } from '@lingoquest/offline-engine';
+import { travelListeningVoice } from '../../../../content/voice/travel-voice';
 import {
   CHAPTER_CATALOG_FILE,
   MAX_CHAPTER_CATALOG_BYTES,
   PRODUCTION_VOICE_PROFILE_VERSION,
+  assessmentRecordingKey,
   chapterCatalogSchema,
   findVoiceAsset,
   parseChapterPack,
@@ -16,7 +18,9 @@ import {
   voiceManifestPath,
   voicePackFiles,
   type ChapterCatalog,
+  type ChapterMedia,
   type ChapterPack,
+  type VoiceAsset,
   type VoiceAssetLookup,
   type VoicePackManifest,
   type VoicePackReference,
@@ -570,6 +574,12 @@ export async function getInstalledChapterVoice(id: string) {
     : null;
 }
 
+type UnavailableVoice = { status: 'missing' | 'corrupted'; production?: boolean };
+type SelectedVoice = { status: 'selected'; assetId: string; revision: number } & (
+  | { source: 'voice-pack'; asset: VoiceAsset; production: boolean }
+  | { source: 'embedded'; media: ChapterMedia; digest?: string }
+);
+
 export type ChapterVoiceResult =
   | {
       status: 'ready';
@@ -577,54 +587,73 @@ export type ChapterVoiceResult =
       assetId: string;
       source: 'voice-pack' | 'embedded';
       revision: number;
+      digest?: string;
       profileId?: string;
       locale?: string;
       accent?: string;
       purpose?: string;
       release?: () => void;
     }
-  | { status: 'missing' | 'corrupted'; production?: boolean };
+  | UnavailableVoice;
 
-export async function getChapterVoice(
+type ChapterVoiceLookup = VoiceAssetLookup & { activityId?: string };
+const base64Alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+
+function embeddedAudioDigest(data: string) {
+  const padding = data.endsWith('==') ? 2 : Number(data.endsWith('='));
+  const bytes = new Uint8Array((data.length / 4) * 3 - padding);
+  let offset = 0;
+  for (let index = 0; index < data.length; index += 4) {
+    const first = base64Alphabet.indexOf(data[index]);
+    const second = base64Alphabet.indexOf(data[index + 1]);
+    const third = base64Alphabet.indexOf(data[index + 2]);
+    const fourth = base64Alphabet.indexOf(data[index + 3]);
+    bytes[offset++] = (first << 2) | (second >> 4);
+    if (offset < bytes.length) bytes[offset++] = (second << 4) | (third >> 2);
+    if (offset < bytes.length) bytes[offset++] = (third << 6) | fourth;
+  }
+  return sha256Hex(bytes);
+}
+
+async function selectChapterVoice(
   id: string,
-  request: VoiceAssetLookup,
-): Promise<ChapterVoiceResult> {
+  request: ChapterVoiceLookup,
+): Promise<SelectedVoice | UnavailableVoice> {
   const pack = await getInstalledChapter(id);
   if (!pack) return { status: 'missing' };
   const installed = await readChapterVoicePack(id, pack.revision);
   if (removals.has(id)) return { status: 'missing' };
+  const assessment = request.assessment || request.purpose === 'assessment';
   if (installed.status === 'ready') {
-    const production = installed.value.manifest.profileVersion === PRODUCTION_VOICE_PROFILE_VERSION;
-    if (pack.voicePack && pack.voicePack.id !== installed.value.reference.id)
-      return { status: 'corrupted' };
-    const found = findVoiceAsset(installed.value.manifest, id, request);
+    const { manifest, reference } = installed.value;
+    const production = manifest.profileVersion === PRODUCTION_VOICE_PROFILE_VERSION;
+    if (pack.voicePack && pack.voicePack.id !== reference.id) return { status: 'corrupted' };
+    if (assessment && production && manifest.revision >= 4 && request.activityId) {
+      const context = travelListeningVoice(id, request.activityId)?.context;
+      if (
+        context &&
+        (!request.phrase ||
+          request.context !== context ||
+          !Object.hasOwn(
+            manifest.aliases[id] ?? {},
+            assessmentRecordingKey(request.phrase, context),
+          ))
+      )
+        return { status: 'missing', production: true };
+    }
+    const found = findVoiceAsset(manifest, id, request);
     if (found) {
-      const { assetId, asset } = found;
-      try {
-        const stored = await openVoiceAsset(asset);
-        if (stored.status !== 'ready') return { ...stored, production };
-        const result: ChapterVoiceResult = {
-          ...stored,
-          assetId,
-          source: 'voice-pack',
-          revision: installed.value.manifest.revision,
-          profileId: asset.profileId,
-          locale: asset.locale,
-          accent: asset.accent,
-          purpose: asset.purpose,
-        };
-        if (removals.has(id)) {
-          result.release?.();
-          return { status: 'missing' };
-        }
-        return result;
-      } catch {
-        return { status: 'corrupted' };
-      }
+      return {
+        status: 'selected',
+        source: 'voice-pack',
+        assetId: found.assetId,
+        asset: found.asset,
+        revision: manifest.revision,
+        production,
+      };
     }
     if (production) return { status: 'missing', production: true };
   }
-  const assessment = request.assessment || request.purpose === 'assessment';
   const phrase = assessment ? (request.phrase ?? request.key) : (request.key ?? request.phrase);
   if (
     phrase &&
@@ -637,20 +666,72 @@ export async function getChapterVoice(
     Object.hasOwn(pack.audio, phrase)
   ) {
     const media = pack.audio[phrase];
-    try {
-      return {
-        status: 'ready',
-        uri: await chapterMediaUri(id, media.mimeType, media.dataBase64),
-        assetId: `embedded:${id}:${sha256Hex(phrase)}`,
-        source: 'embedded',
-        revision: pack.revision,
-        purpose: 'legacy',
-      };
-    } catch {
-      return { status: 'corrupted' };
-    }
+    if (assessment && media.mimeType !== 'audio/mpeg') return { status: 'corrupted' };
+    return {
+      status: 'selected',
+      source: 'embedded',
+      media,
+      assetId: `embedded:${id}:${sha256Hex(phrase)}`,
+      revision: pack.revision,
+      ...(assessment && { digest: embeddedAudioDigest(media.dataBase64) }),
+    };
   }
   return { status: installed.status === 'corrupted' ? 'corrupted' : 'missing' };
+}
+
+function listeningVoiceRequest(item: Omit<ListeningItem, 'attemptScope'>): ChapterVoiceLookup {
+  return {
+    activityId: item.activityId,
+    phrase: item.phrase,
+    context: item.context,
+    purpose: 'assessment',
+    assessment: true,
+  };
+}
+
+export async function resolveListeningRecording(item: Omit<ListeningItem, 'attemptScope'>) {
+  const selection = await selectChapterVoice(item.chapterId, listeningVoiceRequest(item));
+  if (selection.status !== 'selected') return;
+  const digest = selection.source === 'voice-pack' ? selection.asset.sha256 : selection.digest;
+  if (digest) return { assetId: selection.assetId, revision: selection.revision, digest };
+}
+
+export async function getChapterVoice(
+  id: string,
+  request: ChapterVoiceLookup,
+): Promise<ChapterVoiceResult> {
+  const selection = await selectChapterVoice(id, request);
+  if (selection.status !== 'selected') return selection;
+  const { assetId, revision, source } = selection;
+  try {
+    if (source === 'embedded') {
+      const { media, digest } = selection;
+      const uri = await chapterMediaUri(id, media.mimeType, media.dataBase64, digest);
+      if (removals.has(id)) return { status: 'missing' };
+      return { status: 'ready', uri, assetId, source, revision, digest, purpose: 'legacy' };
+    }
+    const { asset, production } = selection;
+    const stored = await openVoiceAsset(asset);
+    if (stored.status !== 'ready') return { ...stored, production };
+    const result: ChapterVoiceResult = {
+      ...stored,
+      assetId,
+      source,
+      revision,
+      digest: asset.sha256,
+      profileId: asset.profileId,
+      locale: asset.locale,
+      accent: asset.accent,
+      purpose: asset.purpose,
+    };
+    if (removals.has(id)) {
+      result.release?.();
+      return { status: 'missing' };
+    }
+    return result;
+  } catch {
+    return { status: 'corrupted' };
+  }
 }
 
 export async function getChapterAudio(id: string, phrase: string) {

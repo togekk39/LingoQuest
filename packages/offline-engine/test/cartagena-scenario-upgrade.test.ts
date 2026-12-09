@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { listeningFixture } from './listening-fixture';
 import {
   CHAPTER_CATALOG_FILE,
   chapterCatalogSchema,
@@ -37,8 +38,10 @@ test('an unfinished revision 12 order keeps its draft when the scenario is intro
   const content = { ...bundled.payload, courseVersion: bundled.manifest.version } as CourseData;
   const storage = new Map<string, string>();
   let sequence = 0;
+  const voice = listeningFixture();
   const createEngine = (pack: typeof previous) =>
     new OfflineEngine({
+      ...voice.verify,
       getContent: () => content,
       getChapterCards: async (id) => (id === 'colombia' ? pack : null),
       randomId: () => `cartagena-order-upgrade-${++sequence}`,
@@ -61,7 +64,7 @@ test('an unfinished revision 12 order keeps its draft when the scenario is intro
     }
     if (step.type === 'exercise') {
       if (travel.active?.prerequisiteInstruction) await request({ action: 'prepare', token });
-      if (step.audio) await request({ action: 'listened', token });
+      if (step.audio) await request(voice.travel('colombia', step, token));
       const { correctOptionId, acceptedAnswers } = step.exercise;
       const checked = await request({
         action: 'answer',

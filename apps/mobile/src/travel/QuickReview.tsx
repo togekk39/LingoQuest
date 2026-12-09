@@ -1,13 +1,11 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Keyboard, Text, View } from 'react-native';
-import type { ListeningPlayback, QuickReviewState } from '@lingoquest/offline-engine';
-import { travelListeningVoice } from '../../../../content/voice/travel-voice';
+import type { FormalListeningPlayback, QuickReviewState } from '@lingoquest/offline-engine';
 import { api } from '../lib/api';
 import { useTheme } from '../theme';
 import { Action, ErrorCard, FlowFrame, useFeatureStyles } from '../features/FeatureUI';
 import { ExerciseInput, hasAnswer, type ExerciseAnswer } from '../features/ExerciseInput';
 import { JournalArt, Notebook } from '../Journal';
-import { listeningProof } from '../features/voicePlayback';
 import { ListeningPlaybackControls } from '../features/ListeningPlaybackControls';
 import { Button } from '../ui';
 import { illustrations } from './illustrations';
@@ -37,7 +35,8 @@ export function QuickReview({
   const { colors } = useTheme();
   const f = useFeatureStyles();
   const [review, setReview] = useState<QuickReviewState | null>(null);
-  const voiceChapterId = review?.chapterId ?? chapterId ?? 'home';
+  const voiceChapterId =
+    review?.listeningItem?.chapterId ?? review?.chapterId ?? chapterId ?? 'home';
   const { playAssessment, stop, speechMessage, speed } = useChapterAudio(
     voiceChapterId,
     review?.token,
@@ -81,7 +80,7 @@ export function QuickReview({
       | 'continue'
       | 'retry'
       | 'close',
-    playback?: ListeningPlayback,
+    playback?: FormalListeningPlayback,
   ) {
     if (pending.current) return;
     if (action !== 'listened' && action !== 'listenWithHelp') stop();
@@ -226,22 +225,31 @@ export function QuickReview({
               ) : review.starter ? (
                 <Text style={f.body}>{starterGreetingInstruction}</Text>
               ) : null}
+              {review.listeningConfirmation && (
+                <Text style={f.quiet}>
+                  Comprueba tu comprensión con otro mensaje a velocidad normal.
+                </Text>
+              )}
               {audio && (
                 <ListeningPlaybackControls
                   key={review.token}
                   label="Escuchar el mensaje"
                   speed={speed}
                   stop={stop}
-                  listen={(rate) => {
-                    const recording = travelListeningVoice(voiceChapterId, exercise.id);
-                    return playAssessment(audio, recording?.context ?? exercise.id, rate);
-                  }}
-                  onStartSupport={async () => !!review.result || !!(await act('listenWithHelp'))}
-                  onComplete={(assessment) =>
-                    void act('listened', listeningProof(assessment, exercise.id, audio))
+                  listen={(rate) =>
+                    review.listeningItem
+                      ? playAssessment(
+                          { ...review.listeningItem, attemptScope: review.token },
+                          rate,
+                        )
+                      : Promise.resolve(undefined)
                   }
+                  onStartSupport={async () => !!review.result || !!(await act('listenWithHelp'))}
+                  onComplete={(assessment) => {
+                    if (!review.result) void act('listened', assessment);
+                  }}
                   suggested={guided || !!review.retry}
-                  suggestNormal={review.normalListeningSuggested}
+                  suggestNormal={review.normalListeningSuggested && !review.listeningConfirmation}
                   alreadySupported={
                     review.guidedListening || review.listening?.mode === 'supported'
                   }

@@ -4,6 +4,8 @@ import { ActivityIndicator, Keyboard, Text, View } from 'react-native';
 import { Compass, CornerDownRight, MapPin, Volume2 } from 'lucide-react-native';
 import {
   chapter,
+  travelListeningItem,
+  type FormalListeningPlayback,
   type TravelPlacement,
   type TravelPlacementQuestion,
   type TravelPlacementResponse,
@@ -28,12 +30,11 @@ export function TravelPlacementFlow({
 }) {
   const { colors: C } = useTheme();
   const f = useFeatureStyles();
-  const { playAssessment, stop, speechMessage } = useChapterAudio(chapter.id);
   const [questions, setQuestions] = useState<TravelPlacementQuestion[]>([]);
   const [answers, setAnswers] = useState<TravelPlacementResponse[]>([]);
   const [answer, setAnswer] = useState<ExerciseAnswer>({});
   const [transcript, setTranscript] = useState(false);
-  const [audioPlayed, setAudioPlayed] = useState(false);
+  const [listening, setListening] = useState<FormalListeningPlayback>();
   const [started, setStarted] = useState(false);
   const [result, setResult] = useState<{ placement: TravelPlacement; travel: TravelState }>();
   const [assessmentId] = useState(newId);
@@ -42,8 +43,9 @@ export function TravelPlacementFlow({
   const pending = useRef(false);
 
   const item = questions[answers.length];
+  const { playAssessment, stop, speechMessage } = useChapterAudio(chapter.id, item?.exercise.id);
   const canSubmit =
-    item && hasAnswer(answer, item.exercise) && (!item.audio || audioPlayed || transcript);
+    item && hasAnswer(answer, item.exercise) && (!item.audio || listening || transcript);
   const recommended = chapter.missions.find(
     (mission) => mission.id === result?.placement.missionId,
   );
@@ -68,7 +70,10 @@ export function TravelPlacementFlow({
     Keyboard.dismiss();
     stop();
     setError('');
-    const next = [...answers, { answer: skip ? null : answer, transcript, audioPlayed }];
+    const next = [
+      ...answers,
+      { answer: skip ? null : answer, transcript, ...(!skip && listening && { listening }) },
+    ];
     try {
       if (next.length === questions.length) {
         setBusy(true);
@@ -77,7 +82,7 @@ export function TravelPlacementFlow({
       setAnswers(next);
       setAnswer({});
       setTranscript(false);
-      setAudioPlayed(false);
+      setListening(undefined);
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -124,7 +129,10 @@ export function TravelPlacementFlow({
       journal={{}}
       title="Tu punto de partida"
       eyebrow="La primera postal"
-      onClose={onClose}
+      onClose={() => {
+        stop();
+        onClose();
+      }}
       onVoiceSettings={() => {
         stop();
         onVoiceSettings();
@@ -164,8 +172,11 @@ export function TravelPlacementFlow({
                 variant="secondary"
                 icon={Volume2}
                 onPress={() =>
-                  void playAssessment(item.audio!, item.exercise.id).then((assessment) => {
-                    if (assessment) setAudioPlayed(true);
+                  void playAssessment({
+                    ...travelListeningItem(chapter.id, item.exercise.id, item.audio!),
+                    attemptScope: assessmentId,
+                  }).then((assessment) => {
+                    if (assessment) setListening(assessment);
                   })
                 }
               >
