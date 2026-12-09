@@ -176,20 +176,24 @@ function ReviewCard({
               </Text>
             </>
           )}
-          {review.canPractice && (
-            <Text style={f.quiet}>
-              {review.reason === 'remediation'
-                ? 'Conviene reforzar esta idea'
-                : due
-                  ? 'Lista para repasar'
-                  : review.nextReviewAt
-                    ? 'Siguiente repaso: ' +
-                      new Date(review.nextReviewAt).toLocaleDateString('es-419', {
-                        day: 'numeric',
-                        month: 'short',
-                      })
-                    : 'Disponible para practicar'}
-            </Text>
+          {review.waitingForConfirmation ? (
+            <Text style={f.quiet}>Comprobación pendiente</Text>
+          ) : (
+            review.canPractice && (
+              <Text style={f.quiet}>
+                {review.reason === 'remediation'
+                  ? 'Conviene reforzar esta idea'
+                  : due
+                    ? 'Lista para repasar'
+                    : review.nextReviewAt
+                      ? 'Siguiente repaso: ' +
+                        new Date(review.nextReviewAt).toLocaleDateString('es-419', {
+                          day: 'numeric',
+                          month: 'short',
+                        })
+                      : 'Disponible para practicar'}
+              </Text>
+            )
           )}
         </View>
         {due && <View style={s.dueDot} />}
@@ -202,14 +206,20 @@ function ReviewCard({
       {review.assistedSuccesses > 0 && (
         <Text style={f.quiet}>Aciertos del objetivo con ayuda: {review.assistedSuccesses}</Text>
       )}
-      {review.canPractice && (
+      {(review.canPractice || review.waitingForConfirmation) && (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={'Abrir repaso rápido: ' + review.targetLabelEs}
+          accessibilityLabel={
+            (review.waitingForConfirmation
+              ? 'Ver comprobación pendiente: '
+              : 'Abrir repaso rápido: ') + review.targetLabelEs
+          }
           style={s.practice}
           onPress={() => onPractice(review.key)}
         >
-          <Text style={s.practiceText}>Abrir repaso rápido</Text>
+          <Text style={s.practiceText}>
+            {review.waitingForConfirmation ? 'Ver comprobación pendiente' : 'Abrir repaso rápido'}
+          </Text>
           <ArrowRight color={palette.teal} size={17} />
         </Pressable>
       )}

@@ -506,6 +506,118 @@ test('a missed bus number offers specific listening reinforcement offline', asyn
   );
 });
 
+test('an assisted letter review waits for another recording without blocking other reviews', async ({
+  page,
+  context,
+  request,
+}) => {
+  const target = { targetId: 'lex.letter.e', dimension: 'listening' } as const;
+  const initialId = 'foundation-bank-letter-e-listen';
+  const reviewId = 'foundation-bank-letter-e-support';
+  const letterCard = page.getByTestId('learning-review-listening:lex.letter.e');
+  const reviewButton = letterCard.getByRole('button', { name: /^Abrir repaso rápido:/ });
+  const submit = page.getByRole('button', exact('Comprobar respuesta'));
+  const feedback = page.getByTestId('answer-feedback');
+  const mastery = async () =>
+    getUnifiedMastery((await state(page)).unifiedLearning, target.targetId, target.dimension);
+
+  await observeAudio(page, request, { letterE: 'E' });
+  await enterApp(page);
+  await readyOfflineShell(page, context);
+  const mission = await homeMission(request, 'foundation-letters-a');
+  await openHomeFoundationStudy(page, mission.id);
+  await readTravelInstruction(page, mission);
+  await click(page, 'Cerrar y volver');
+  await page.getByRole('tab', exact('Aprender')).click();
+  await click(page, 'Mis habilidades');
+  await reviewButton.click();
+  await click(page, 'Escuchar el mensaje');
+  await studyOrStoryAnswer(page, initialId).getByRole('radio', exact('a')).click();
+  await expect(page.locator('body')).toHaveAttribute('data-completed-audio', 'letterE');
+  await expect(page.locator('body')).toHaveAttribute('data-completed-audio-rate', '1');
+  await submit.click();
+  await expect(feedback).toContainText('Escuchaste el nombre de E.');
+  const incorrect = (await state(page)).unifiedLearning.evidence.find(
+    ({ exerciseId, activity }) => exerciseId === initialId && activity === 'answer',
+  );
+  expect(incorrect).toMatchObject({
+    contextId: 'home-check-in-initial',
+    outcome: 'incorrect',
+    error: 'vocabulary_sense',
+    independent: true,
+    targets: expect.arrayContaining([target]),
+    listening: { activityId: initialId, phrase: 'E', mode: 'independent', rate: 1 },
+  });
+
+  await click(page, 'Volver al viaje');
+  await reviewButton.click();
+  const review = studyOrStoryAnswer(page, reviewId);
+  await expect(review).toBeVisible();
+  await click(page, 'Practicar con ayuda');
+  await click(page, 'Escuchar el mensaje');
+  await expect(page.locator('body')).toHaveAttribute('data-completed-audio', 'letterE');
+  await expect(page.locator('body')).toHaveAttribute('data-completed-audio-rate', '0.75');
+  await review.getByRole('radio', exact('E')).click();
+  await submit.click();
+  await expect(feedback).toContainText('¡Muy bien!');
+  const assisted = (await state(page)).unifiedLearning.evidence.find(
+    ({ exerciseId, activity }) => exerciseId === reviewId && activity === 'answer',
+  );
+  expect(assisted).toMatchObject({
+    contextId: 'home-letter-coaching',
+    outcome: 'target',
+    source: 'remediation',
+    independent: false,
+    assistedListening: true,
+    targets: expect.arrayContaining([target]),
+    listening: {
+      activityId: reviewId,
+      phrase: 'E',
+      mode: 'supported',
+      rate: 0.75,
+      digest: expect.stringMatching(/^[a-f0-9]{64}$/),
+    },
+  });
+  expect(assisted!.listening!.digest).toBe(incorrect!.listening!.digest);
+  expect(await mastery()).toMatchObject({
+    independentSuccesses: 0,
+    assistedListeningSuccesses: 1,
+    pendingErrors: ['vocabulary_sense'],
+    pendingListeningConfirmation: [
+      { exerciseId: reviewId, contextId: 'home-letter-coaching', phrase: 'E' },
+    ],
+  });
+
+  await click(page, 'Probar otra escena');
+  await expect(page.getByText('Comprobación pendiente', { exact: true })).toBeVisible();
+  await expect(page.getByText(/Puedes seguir con otros repasos\./)).toBeVisible();
+  await expect(page.getByTestId(/^exercise-/)).toHaveCount(0);
+  await expect(feedback).toHaveCount(0);
+  await expect(page.getByRole('button', exact('Escuchar el mensaje'))).toHaveCount(0);
+  await expect(submit).toHaveCount(0);
+  await click(page, 'Volver al viaje');
+  await page.reload();
+  await page.getByRole('tab', exact('Aprender')).click();
+  await click(page, 'Mis habilidades');
+  const reopen = letterCard.getByRole('button', { name: /^Ver comprobación pendiente:/ });
+  await expect(reopen).toBeVisible();
+  await expect(reviewButton).toHaveCount(0);
+  await reopen.click();
+  await expect(page.getByText('Comprobación pendiente', { exact: true })).toBeVisible();
+  await click(page, 'Volver al viaje');
+  await click(page, 'Cerrar y volver');
+  await page.getByRole('tab', exact('Inicio')).click();
+  await click(page, 'Repaso rápido');
+  await expect(submit).toBeVisible();
+  await expect(page.getByText('Comprobación pendiente', { exact: true })).toHaveCount(0);
+  await expect(studyOrStoryAnswer(page, 'foundation-bank-letter-e-confirm')).toHaveCount(0);
+  expect(await mastery()).toMatchObject({
+    independentSuccesses: 0,
+    pendingErrors: ['vocabulary_sense'],
+    pendingListeningConfirmation: [{ exerciseId: reviewId, phrase: 'E' }],
+  });
+});
+
 test('cancelled listening help still requires a different independent recording', async ({
   page,
   context,

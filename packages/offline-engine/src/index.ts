@@ -84,6 +84,7 @@ import {
 import { travelPracticeStep, travelReviewPlans, travelReviewRows } from './travel-review';
 import type { UnifiedReviewRow } from './unified-review';
 import {
+  canConfirmRemediation,
   exerciseCheckedErrors,
   planRemediation,
   resolveReviewListeningCandidates,
@@ -1024,6 +1025,12 @@ export type QuickReviewState = QuickCheckpoint & {
   prerequisiteInstruction?: Pick<ReviewInstruction, 'sections'>;
   prerequisiteUnavailable?: true;
 };
+export type QuickReviewResponse =
+  | QuickReviewState
+  | {
+      waitingForConfirmation: true;
+      reason: 'remediation';
+    };
 const userSchema = z
   .object({
     id: z.string().min(1).max(100),
@@ -2467,14 +2474,13 @@ export class OfflineEngine {
         state.unifiedLearning.evidence.some(
           (event) => event.assistedListening || event.listening?.mode === 'supported',
         );
-      const candidates =
-        mayNeedListeningConfirmation && update?.action !== 'draft'
-          ? await resolveReviewListeningCandidates(
-              state,
-              reviewCandidates(),
-              this.options.resolveListeningRecording,
-            )
-          : undefined;
+      const candidates = mayNeedListeningConfirmation
+        ? await resolveReviewListeningCandidates(
+            state,
+            reviewCandidates(),
+            this.options.resolveListeningRecording,
+          )
+        : undefined;
       let cachedPlans: ReturnType<typeof unifiedReviewPlans> | undefined;
       const plans = () =>
         (cachedPlans ??= unifiedReviewPlans(
@@ -2499,6 +2505,37 @@ export class OfflineEngine {
               : [],
           ),
         ));
+      const planFor = (key?: string) => plans().find(({ row }) => row.key === key);
+      const nextRemediation = (key?: string, error?: LearningError) => {
+        const plan = planFor(key);
+        return plan && planRemediation(plan, recentExercises(), error);
+      };
+      const confirmationPlan = (saved: QuickCheckpoint) => {
+        if (!mayNeedListeningConfirmation || !saved.reviewKey) return;
+        const plan = planFor(saved.reviewKey);
+        if (plan?.mastery.pendingListeningConfirmation) return plan;
+      };
+      const canResumeConfirmation = (saved: QuickCheckpoint) => {
+        const plan = confirmationPlan(saved);
+        if (!plan || saved.remediation?.phase === 'support') return true;
+        const remediation = saved.remediation;
+        if (saved.result && (!remediation || !plan.mastery.pendingErrors.length)) return true;
+        if (!remediation && plan.mastery.pendingErrors.length) return false;
+        return plan.candidates.some(
+          (item) =>
+            item.exerciseId === saved.exerciseId &&
+            (!remediation ||
+              (canConfirmRemediation(plan, item, remediation.error) &&
+                (saved.result || !recentExercises().has(item.exerciseId)))),
+        );
+      };
+      const nextForSaved = (saved: QuickCheckpoint) => {
+        const next = nextRemediation(saved.reviewKey, saved.remediation?.error);
+        if (next?.phase !== 'waiting' || !confirmationPlan(saved)) return next;
+        return nextRemediation(saved.reviewKey) ?? next;
+      };
+      const waitingView = () =>
+        done({ waitingForConfirmation: true, reason: 'remediation' } satisfies QuickReviewResponse);
       const scope = {
         key: scopedKey,
         saved: scopedKey ? own(checkpoints, scopedKey) : state[checkpointKey],
@@ -2524,17 +2561,17 @@ export class OfflineEngine {
             )
         : [];
       const isWaiting = ({ saved }: typeof scope) => {
-        if (!saved?.result?.correct || saved.remediation?.phase !== 'support') return false;
-        const plan = plans().find(({ row }) => row.key === saved.reviewKey);
+        if (!saved?.remediation) return false;
+        const completedSupport = saved.remediation.phase === 'support' && saved.result?.correct;
         return (
-          plan &&
-          planRemediation(plan, recentExercises(), saved.remediation.error)?.phase === 'waiting'
+          (completedSupport || !canResumeConfirmation(saved)) &&
+          nextForSaved(saved)?.phase === 'waiting'
         );
       };
       const slot =
         (update && [scope, ...recovery].find(({ saved }) => saved?.token === update.token)) ||
         recovery.find((entry) => target || !isWaiting(entry)) ||
-        scope;
+        (!target && isWaiting(scope) ? { ...scope, saved: undefined } : scope);
       const previous = slot.saved;
       const savedAuthored = previous && adventureExercises.get(previous.exerciseId);
       const remove = (key: string | undefined) => {
@@ -2618,15 +2655,6 @@ export class OfflineEngine {
           delete previous.listening;
         }
       }
-      const confirmationPlan = (saved: QuickCheckpoint) => {
-        if (!mayNeedListeningConfirmation || !saved.reviewKey) return;
-        return plans().find(
-          ({ row, mastery }) =>
-            row.key === saved.reviewKey &&
-            mastery.pendingListeningConfirmation &&
-            !mastery.pendingErrors.length,
-        );
-      };
       const forReview = (
         saved: QuickCheckpoint,
         exercise: CourseExercise,
@@ -2682,9 +2710,9 @@ export class OfflineEngine {
           step?.audio &&
           !saved.result &&
           !saved.guidedListening &&
-          confirmationPlan(saved)?.candidates.some(
-            ({ exerciseId }) => exerciseId === saved.exerciseId,
-          );
+          saved.remediation?.phase !== 'support' &&
+          !!confirmationPlan(saved) &&
+          canResumeConfirmation(saved);
         return {
           ...saved,
           chapterId: authored?.chapterId,
@@ -2737,10 +2765,14 @@ export class OfflineEngine {
         save(saved);
         return done(forReview(saved, exercise));
       };
-      const nextRemediation = (reviewKey: string | undefined, error?: LearningError) => {
-        const plan = plans().find(({ row }) => row.key === reviewKey);
-        return plan && planRemediation(plan, recentExercises(), error);
-      };
+      const createRemediation = (
+        next: Exclude<ReturnType<typeof planRemediation>, { phase: 'waiting' } | undefined>,
+        key?: string,
+      ) =>
+        create(next.candidate.lesson, next.candidate.exercise, false, 'remediation', key, {
+          phase: next.phase,
+          error: next.error,
+        });
       const supportAlreadyConfirmed = (saved: QuickCheckpoint) =>
         saved.remediation?.phase === 'support' &&
         !!saved.result?.correct &&
@@ -2751,20 +2783,24 @@ export class OfflineEngine {
         );
       const resumeSupported = (saved: QuickCheckpoint, exercise: CourseExercise) => {
         if (saved.remediation?.phase !== 'support' || !saved.result?.correct) return;
-        const next = nextRemediation(saved.reviewKey, saved.remediation.error);
+        const next = nextForSaved(saved);
         if (next?.phase === 'waiting') return done(forReview(saved, exercise, true));
-        if (next?.phase === 'confirmation')
-          return create(
-            next.candidate.lesson,
-            next.candidate.exercise,
-            false,
-            'remediation',
-            saved.reviewKey,
-            { phase: 'confirmation', error: next.error },
-          );
+        if (
+          next?.phase === 'confirmation' ||
+          (next?.phase === 'support' && next.error !== saved.remediation.error)
+        )
+          return createRemediation(next, saved.reviewKey);
       };
+      const superseded = !!previous && !canResumeConfirmation(previous);
+      if (superseded && previous) {
+        remove(slot.key);
+        const next = nextForSaved(previous);
+        if (next && next.phase !== 'waiting') return createRemediation(next, previous.reviewKey);
+        if (next?.phase === 'waiting' && (target || update?.token === previous.token))
+          return waitingView();
+      }
       if (update) {
-        if (previous && existing && update.token === previous.token) {
+        if (!superseded && previous && existing && update.token === previous.token) {
           if (update.action === 'continue' && unified) {
             if (supportAlreadyConfirmed(previous)) {
               remove(slot.key);
@@ -2937,18 +2973,14 @@ export class OfflineEngine {
           }
         }
       }
-      if (previous && existing) {
+      if (!superseded && previous && existing) {
         const confirmed = unified && !update && supportAlreadyConfirmed(previous);
-        const pending = !update && !previous.result && confirmationPlan(previous);
-        const superseded =
-          pending &&
-          !pending.candidates.some(({ exerciseId }) => exerciseId === previous.exerciseId);
-        if (confirmed || superseded) remove(slot.key);
-        if (unified && !update && !superseded) {
+        if (confirmed) remove(slot.key);
+        if (unified && !update && !confirmed) {
           const resumed = resumeSupported(previous, existing);
           if (resumed) return resumed;
         }
-        if (!confirmed && !superseded) return done(forReview(previous, existing));
+        if (!confirmed) return done(forReview(previous, existing));
       }
       if (unified) {
         if (!chapterScoped && mission && !chapter.missions.some((item) => item.id === mission))
@@ -2972,15 +3004,7 @@ export class OfflineEngine {
           if (target && plan.row.key !== target) continue;
           if (plan.mastery.pendingErrors.length) {
             const next = planRemediation(plan, recentExercises());
-            if (next && next.phase !== 'waiting')
-              return create(
-                next.candidate.lesson,
-                next.candidate.exercise,
-                false,
-                'remediation',
-                plan.row.key,
-                { phase: next.phase, error: next.error },
-              );
+            if (next && next.phase !== 'waiting') return createRemediation(next, plan.row.key);
           } else if (plan.candidates.length) {
             const [candidate] = plan.candidates;
             return create(
@@ -2999,7 +3023,17 @@ export class OfflineEngine {
             lessons
               .find(({ id }) => id === waiting.lessonId)
               ?.exercises.find(({ id }) => id === waiting.exerciseId));
-        if (waiting && waitingExercise) return done(forReview(waiting, waitingExercise, true));
+        if (waiting?.remediation?.phase === 'support' && waitingExercise)
+          return done(forReview(waiting, waitingExercise, true));
+        if (
+          availablePlans.some(
+            (plan) =>
+              (!target || plan.row.key === target) &&
+              plan.mastery.pendingListeningConfirmation &&
+              planRemediation(plan, recentExercises())?.phase === 'waiting',
+          )
+        )
+          return waitingView();
         if (target)
           throw new LocalError('Por ahora falta otra pregunta para practicar esta habilidad.', 404);
         if (chapterScoped)
@@ -3260,7 +3294,10 @@ export class OfflineEngine {
           chapterPractice.flatMap(({ definitions }) => definitions ?? []),
         )
           .map(({ row }) => row)
-          .filter((row) => all || (row.reason !== 'practice' && row.canPractice));
+          .filter(
+            (row) =>
+              all || (row.reason !== 'practice' && (row.canPractice || row.waitingForConfirmation)),
+          );
         return done({ reviews, total: reviews.length });
       }
       if (params.get('source') === 'travel') {

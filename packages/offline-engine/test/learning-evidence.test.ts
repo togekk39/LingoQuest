@@ -21,6 +21,7 @@ import {
   legacyEvidenceTarget,
 } from '../src/learning-registry.ts';
 import { travelLesson } from '../src/travel-content.ts';
+import { canConfirmRemediation, planRemediation, reviewCandidate } from '../src/unified-review.ts';
 
 const start = Date.parse('2026-11-25T08:00:00Z');
 const day = 86_400_000;
@@ -636,4 +637,217 @@ test('credited legacy listening remains effective while its pending confirmation
   const confirmed = getUnifiedMastery(state, target.targetId, target.dimension);
   assert.equal(confirmed.independentSuccesses, 2);
   assert.equal(confirmed.pendingListeningConfirmation, undefined);
+});
+
+function overlappingListeningRemediation() {
+  const target = { targetId: 'lex.letter.e', dimension: 'listening' } as const;
+  const error = 'vocabulary_sense' as const;
+  const state = emptyUnifiedLearning();
+  recordUnifiedEvidence(
+    state,
+    answer('class-letter-error', {
+      contextId: 'school-dictation',
+      targets: [target],
+      outcome: 'incorrect',
+      error,
+    }),
+  );
+  const listening = {
+    chapterId: 'home',
+    activityId: 'library-support',
+    assetId: 'practice-letter-e',
+    digest: 'a'.repeat(64),
+    revision: 1,
+    runId: 'library-guidance-run',
+    phrase: 'E',
+    mode: 'supported',
+    rate: 0.75,
+  } as const;
+  recordUnifiedEvidence(
+    state,
+    answer('library-support', {
+      source: 'remediation',
+      contextId: 'library-card',
+      targets: [target],
+      aids: ['guided'],
+      remediates: [error],
+      listening,
+    }),
+  );
+  const candidate = {
+    exerciseId: 'asking-at-the-desk',
+    contextId: 'ticket-office',
+    targets: [target],
+    errors: [error],
+    listeningText: 'The letter is E.',
+    listeningAssetId: 'confirm-letter-e',
+    listeningDigest: 'b'.repeat(64),
+  };
+  return { state, target, candidate, listening, error };
+}
+
+test('overlapping listening remediation only ranks a confirmation compatible with both requirements', () => {
+  const { state, target, candidate, listening, error } = overlappingListeningRemediation();
+  const current = getUnifiedMastery(state, target.targetId, target.dimension);
+  assert.deepEqual(current.pendingErrors, [error]);
+  assert.ok(current.pendingListeningConfirmation);
+  assert.deepEqual(
+    rankUnifiedReviewCandidates(
+      state,
+      current,
+      [
+        { ...candidate, exerciseId: 'class-letter-error' },
+        { ...candidate, contextId: 'library-card' },
+        { ...candidate, listeningText: 'e.' },
+        { ...candidate, listeningAssetId: listening.assetId },
+        { ...candidate, listeningDigest: listening.digest },
+        { ...candidate, listeningDigest: undefined },
+        { ...candidate, errors: [] },
+        candidate,
+      ],
+      start + day,
+    ),
+    [candidate],
+  );
+});
+
+test('listening remediation can reuse the recording for guidance and remains pending after guidance', () => {
+  const { state, target, candidate, listening, error } = overlappingListeningRemediation();
+  const current = getUnifiedMastery(state, target.targetId, target.dimension);
+  const lesson = lessons.u01_l01;
+  const exercise = { ...lesson.exercises[0], id: candidate.exerciseId };
+  const distinct = {
+    ...reviewCandidate(lesson, exercise, { missing: [] }, [target]),
+    ...candidate,
+    guided: false,
+  };
+  const guidance = {
+    ...distinct,
+    guided: true,
+    remediates: [error],
+    listeningText: listening.phrase,
+    listeningAssetId: listening.assetId,
+    listeningDigest: listening.digest,
+  };
+  const before = { ...current, remediationSupport: {} };
+  assert.deepEqual(planRemediation({ mastery: before, candidates: [guidance] }, new Set()), {
+    phase: 'support',
+    error,
+    candidate: guidance,
+  });
+  const repeated = { ...guidance, guided: false };
+  assert.equal(canConfirmRemediation({ mastery: current }, repeated, error), false);
+  assert.deepEqual(planRemediation({ mastery: current, candidates: [repeated] }, new Set()), {
+    phase: 'waiting',
+    error,
+  });
+  assert.equal(canConfirmRemediation({ mastery: current }, distinct, error), true);
+  assert.deepEqual(
+    planRemediation({ mastery: current, candidates: [repeated, distinct] }, new Set()),
+    {
+      phase: 'confirmation',
+      error,
+      candidate: distinct,
+    },
+  );
+  assert.deepEqual(
+    planRemediation({ mastery: current, candidates: [distinct] }, new Set([distinct.exerciseId])),
+    { phase: 'waiting', error },
+  );
+});
+
+test('overlapping listening remediation clears together only after an eligible exact answer', () => {
+  const { state, target, candidate, listening, error } = overlappingListeningRemediation();
+  const confirmation = {
+    ...listening,
+    activityId: candidate.exerciseId,
+    assetId: candidate.listeningAssetId,
+    digest: candidate.listeningDigest,
+    runId: 'complete-independent-run',
+    phrase: candidate.listeningText,
+    mode: 'independent',
+    rate: 1,
+  } as const;
+  const restore = () => unifiedLearningSchema.parse(JSON.parse(JSON.stringify(state)));
+  const normal = {
+    source: 'remediation',
+    exerciseId: candidate.exerciseId,
+    contextId: candidate.contextId,
+    targets: [target],
+    timestamp: start + day,
+    errors: [error],
+    listening: confirmation,
+    transfer: true,
+  } satisfies Partial<LearningEvidence>;
+  const invalid: Partial<LearningEvidence>[] = [
+    { errors: [] },
+    { exerciseId: 'class-letter-error' },
+    { contextId: 'library-card' },
+    { listening: { ...confirmation, digest: listening.digest } },
+    { listening: { ...confirmation, phrase: listening.phrase } },
+    { listening: { ...confirmation, digest: undefined } },
+    { outcome: 'incorrect' },
+    { aids: ['transcript'] },
+    { assistedListening: true },
+  ];
+  for (const [index, override] of invalid.entries()) {
+    const copy = restore();
+    recordUnifiedEvidence(copy, answer(`ineligible-${index}`, { ...normal, ...override }));
+    const unchanged = getUnifiedMastery(copy, target.targetId, target.dimension);
+    assert.ok(unchanged.pendingListeningConfirmation, JSON.stringify(override));
+    assert.deepEqual(unchanged.pendingErrors, [error]);
+    assert.equal(unchanged.independentSuccesses, 0);
+  }
+  const unrelated = restore();
+  recordUnifiedEvidence(
+    unrelated,
+    answer('another-error', {
+      targets: [target],
+      timestamp: start + 1000,
+      outcome: 'incorrect',
+      error: 'word_order',
+    }),
+  );
+  recordUnifiedEvidence(unrelated, answer('eligible-alt', normal));
+  const stillOwed = getUnifiedMastery(unrelated, target.targetId, target.dimension);
+  assert.equal(stillOwed.pendingListeningConfirmation, undefined);
+  assert.deepEqual(stillOwed.pendingErrors, ['word_order']);
+  recordUnifiedEvidence(state, answer('eligible', normal));
+  const resolved = getUnifiedMastery(state, target.targetId, target.dimension);
+  assert.equal(resolved.pendingListeningConfirmation, undefined);
+  assert.deepEqual(resolved.pendingErrors, []);
+  assert.equal(resolved.independentSuccesses, 1);
+  assert.equal(resolved.transferSuccesses, 0);
+});
+
+test('a saved same-letter playback retains its completed answer without resolving either requirement', () => {
+  const { state, target, candidate, listening, error } = overlappingListeningRemediation();
+  const archive = unifiedLearningSchema.parse({
+    ...state,
+    evidence: [
+      ...state.evidence,
+      answer('saved-letter-answer', {
+        exerciseId: candidate.exerciseId,
+        contextId: candidate.contextId,
+        targets: [target],
+        timestamp: start + day,
+        errors: [error],
+        transfer: true,
+        listening: {
+          ...listening,
+          activityId: candidate.exerciseId,
+          runId: 'previous-letter-playback',
+          mode: 'independent',
+          rate: 1,
+        },
+      }),
+    ],
+  });
+  const saved = JSON.stringify(archive);
+  const current = getUnifiedMastery(archive, target.targetId, target.dimension);
+  assert.equal(JSON.stringify(archive), saved);
+  assert.deepEqual(current.pendingErrors, [error]);
+  assert.ok(current.pendingListeningConfirmation);
+  assert.equal(current.independentSuccesses, 0);
+  assert.equal(current.transferSuccesses, 0);
 });
