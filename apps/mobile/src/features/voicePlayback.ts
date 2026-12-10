@@ -50,6 +50,21 @@ export type VoiceCue = {
   allowSystemFallback?: boolean;
 };
 
+function allowsSystemFallback(cue: VoiceCue) {
+  return (
+    cue.allowSystemFallback === true &&
+    (cue.purpose === 'reference' ||
+      cue.purpose === 'vocabulary-example' ||
+      cue.purpose === 'grammar-example') &&
+    !cue.activityId &&
+    !cue.assetId &&
+    !cue.characterId &&
+    !cue.profileId &&
+    !cue.locale &&
+    !cue.accent
+  );
+}
+
 type ClipSource = 'voice-pack' | 'embedded' | 'bundled';
 type VoiceSource =
   | { kind: ClipSource; id: string; revision: number; digest?: string; profileId?: string }
@@ -396,7 +411,11 @@ export function useVoicePlayback(chapterId = 'home', scope?: string | number) {
             continue;
           }
           if (selection.status === 'corrupted') return setStatus({ status: 'corrupted' });
-          if (cue.purpose === 'reference' && cue.allowSystemFallback && settings.systemFallback) {
+          if (
+            selection.status === 'missing' &&
+            settings.systemFallback &&
+            allowsSystemFallback(cue)
+          ) {
             const system: VoiceSource = { kind: 'system', reason: 'eligible-recording-missing' };
             setStatus({ status: 'playing', source: system, rate });
             const played = await playSystemVoice(cue.phrase, { ...settings, rate }, run).catch(

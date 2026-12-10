@@ -13,7 +13,7 @@ import {
   traceVoiceMedia,
   capture,
 } from './helpers';
-import type { Page } from '@playwright/test';
+import type { APIRequestContext, Page } from '@playwright/test';
 import {
   CHAPTER_CATALOG_FILE,
   findVoiceAsset,
@@ -248,6 +248,37 @@ async function previewVoice(page: Page) {
   await click(page, 'Probar voz del sistema');
 }
 
+async function homeVoiceManifest(request: APIRequestContext): Promise<VoicePackManifest> {
+  const catalog: ChapterCatalog = await (
+    await request.get(`/chapter-packs/${CHAPTER_CATALOG_FILE}`)
+  ).json();
+  return (
+    await request.get(`/chapter-packs/${voiceManifestPath(catalog.chapters.home.voicePack!)}`)
+  ).json();
+}
+
+async function removeDownloadedVoiceAssets(page: Page, digests: string[]) {
+  await page.evaluate(
+    (digests) =>
+      new Promise<void>((resolve, reject) => {
+        const open = indexedDB.open('lingoquest-voice-assets');
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const database = open.result;
+          const transaction = database.transaction('audio', 'readwrite');
+          const audio = transaction.objectStore('audio');
+          for (const digest of digests) audio.delete(digest);
+          transaction.oncomplete = () => {
+            database.close();
+            resolve();
+          };
+          transaction.onerror = () => reject(transaction.error);
+        };
+      }),
+    digests,
+  );
+}
+
 test('the system fallback is opt-in and packaged examples still use the saved playback rate', async ({
   page,
   context,
@@ -309,19 +340,106 @@ test('the system fallback is opt-in and packaged examples still use the saved pl
   await expect(fallback).toBeChecked();
 });
 
+test('optional textbook references prefer recordings and use only opted-in local English fallback', async ({
+  page,
+  context,
+  request,
+}) => {
+  const vocabulary = 'Hello, Ana.';
+  const grammar = 'You are my friend.';
+  const recorded = 'I am Ana.';
+  await installSpeechFixture(page);
+  const completedDigests = await traceVoiceMedia(page);
+  const manifest = await homeVoiceManifest(request);
+  const vocabularyClip = findVoiceAsset(manifest, 'home', {
+    phrase: vocabulary,
+    purpose: 'vocabulary-example',
+  })?.asset;
+  const grammarClip = findVoiceAsset(manifest, 'home', {
+    phrase: grammar,
+    purpose: 'grammar-example',
+  })?.asset;
+  const recordedClip = findVoiceAsset(manifest, 'home', {
+    phrase: recorded,
+    purpose: 'grammar-example',
+  })?.asset;
+  expect(vocabularyClip).toBeDefined();
+  expect(grammarClip).toBeDefined();
+  expect(recordedClip).toMatchObject({ engine: 'kokoro-onnx', profileId: 'narrator.us.v1' });
+  const speechCalls = () => page.evaluate(() => (window as any).__speechCalls);
+  const missing = page.getByText(/^Audio no disponible/);
+  const openReference = async () => {
+    await page.getByRole('tab', exact('Aprender')).click();
+    await click(page, 'Cursos A1–A2');
+    await click(page, '¡Hola! Mucho gusto');
+    await page
+      .getByTestId('textbook-lesson-u01_l01')
+      .getByRole('button', exact('Consultar vocabulario y gramática'))
+      .click();
+  };
+
+  await enterApp(page);
+  await readyOfflineShell(page, context);
+  await removeDownloadedVoiceAssets(page, [grammarClip!.sha256, vocabularyClip!.sha256]);
+  await openReference();
+  await click(page, `Escuchar: ${grammar}`);
+  await expect(missing).toBeVisible();
+  expect(await speechCalls()).toEqual([]);
+
+  await page.reload();
+  await click(page, 'Configuración');
+  const fallback = page.getByRole('switch', exact('Permitir voz del sistema como respaldo'));
+  await expect(fallback).not.toBeChecked();
+  await fallback.click();
+  await page.getByRole('radio', { name: /English US local/ }).click();
+  await page.getByRole('radio', exact('Velocidad 0.75×')).click();
+  await click(page, 'Guardar configuración de voz');
+  await expect(page.getByText('Configuración de voz guardada en este dispositivo.')).toBeVisible();
+  await click(page, 'Cerrar configuración');
+  await openReference();
+
+  await click(page, `Escuchar: ${recorded}`);
+  await expect.poll(completedDigests).toContain(recordedClip!.sha256);
+  await expect(
+    page.getByText('Voz de LingoQuest · Audio descargado', { exact: true }),
+  ).toBeVisible();
+  expect(await speechCalls()).toEqual([]);
+
+  await click(page, 'Velocidad de reproducción 0.75×');
+  await page.getByRole('radio', exact('Muy lenta 0.6×')).click();
+  await click(page, `Escuchar: ${grammar}`);
+  await expect(page.getByText('Voz del sistema', { exact: true })).toBeVisible();
+  await expect
+    .poll(speechCalls)
+    .toEqual([{ text: grammar, voice: 'local-us', language: 'en-US', rate: 0.6 }]);
+  await page
+    .getByText(vocabulary, { exact: true })
+    .locator('..')
+    .getByRole('button', exact('Escuchar ejemplo'))
+    .click();
+  await expect.poll(speechCalls).toEqual([
+    { text: grammar, voice: 'local-us', language: 'en-US', rate: 0.6 },
+    { text: vocabulary, voice: 'local-us', language: 'en-US', rate: 0.75 },
+  ]);
+
+  await page.evaluate(() => {
+    const fixture = window as any;
+    fixture.__speechVoices = fixture.__speechVoices.filter(
+      (voice: SpeechSynthesisVoice) => !voice.localService || !voice.lang.startsWith('en'),
+    );
+  });
+  await click(page, `Escuchar: ${grammar}`);
+  await expect(page.getByText(/^No pudimos usar una voz de inglés sin conexión/)).toBeVisible();
+  expect(await speechCalls()).toHaveLength(2);
+});
+
 test('a missing formal grammar clip stays unavailable when system fallback is enabled', async ({
   page,
   context,
   request,
 }) => {
   await installSpeechFixture(page);
-  const catalog: ChapterCatalog = await (
-    await request.get(`/chapter-packs/${CHAPTER_CATALOG_FILE}`)
-  ).json();
-  const voicePack = catalog.chapters.home.voicePack!;
-  const manifest: VoicePackManifest = await (
-    await request.get(`/chapter-packs/voice/${voicePack.id}/${voicePack.revision}.json`)
-  ).json();
+  const manifest = await homeVoiceManifest(request);
   const asset =
     findVoiceAsset(manifest, 'home', {
       phrase: 'Hello',
@@ -329,26 +447,15 @@ test('a missing formal grammar clip stays unavailable when system fallback is en
       characterId: 'narrator',
     })?.asset ?? manifest.assets[manifest.aliases.home.Hello];
   expect(asset).toBeDefined();
+  const assessment = findVoiceAsset(manifest, 'home', {
+    phrase: 'Hi',
+    purpose: 'assessment',
+    context: 'home/foundation-greetings-listen@voice-1',
+  })?.asset;
+  expect(assessment).toBeDefined();
   await enterApp(page);
   await readyOfflineShell(page, context);
-  await page.evaluate(
-    (digest) =>
-      new Promise<void>((resolve, reject) => {
-        const open = indexedDB.open('lingoquest-voice-assets');
-        open.onerror = () => reject(open.error);
-        open.onsuccess = () => {
-          const database = open.result;
-          const transaction = database.transaction('audio', 'readwrite');
-          transaction.objectStore('audio').delete(digest);
-          transaction.oncomplete = () => {
-            database.close();
-            resolve();
-          };
-          transaction.onerror = () => reject(transaction.error);
-        };
-      }),
-    asset.sha256,
-  );
+  await removeDownloadedVoiceAssets(page, [asset.sha256, assessment!.sha256]);
   await openHomeFoundationStudy(page, 'foundation-greetings');
   const grammar = page.getByTestId('grammar-workbench');
   const hello = grammar.getByRole('button', exact('Escuchar frase')).nth(1);
@@ -365,6 +472,17 @@ test('a missing formal grammar clip stays unavailable when system fallback is en
   await click(page, 'Cerrar configuración');
   await hello.click();
   await expect(page.getByText(/Audio no disponible/)).toBeVisible();
+  expect(await calls()).toEqual([]);
+
+  await click(page, 'Probar en la historia');
+  await page
+    .getByTestId('exercise-foundation-greetings-listen')
+    .getByRole('radio', exact('Saluda'))
+    .click();
+  await click(page, 'Escuchar el mensaje');
+  await expect(page.getByText(/Audio no disponible/)).toBeVisible();
+  await expect(page.getByRole('button', exact('Comprobar respuesta'))).toBeDisabled();
+  expect((await state(page)).travel.active?.listening).toBeUndefined();
   expect(await calls()).toEqual([]);
 });
 

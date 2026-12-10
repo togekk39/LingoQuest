@@ -262,7 +262,10 @@ export function SpeechSettings({
           </Label>
         </Pressable>
       </View>
-      <Label>El respaldo se usa en las prácticas que admiten una voz alternativa.</Label>
+      <Label>
+        Si falta una grabación en los ejemplos de consulta de los cursos, el respaldo usa una voz de
+        inglés instalada en tu dispositivo.
+      </Label>
       <Button onPress={() => void save()} loading={busy}>
         Guardar configuración de voz
       </Button>

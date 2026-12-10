@@ -173,7 +173,12 @@ export function ChapterPackView({
     }
   }
 
-  const renderLine = (line: SpokenPhrase, purpose: VoiceCue['purpose'], context: string) => (
+  const renderLine = (
+    line: SpokenPhrase,
+    purpose: VoiceCue['purpose'],
+    context: string,
+    options?: Pick<VoiceCue, 'allowSystemFallback'>,
+  ) => (
     <ChapterPhrase
       key={`${context}-${line.en}`}
       phrase={line}
@@ -183,6 +188,7 @@ export function ChapterPackView({
           purpose,
           characterId: line.speaker ? getVoiceCharacterId(chapterId, line.speaker) : undefined,
           context,
+          ...options,
         })
       }
     />
@@ -662,10 +668,12 @@ function ChapterUnit({
     line: SpokenPhrase,
     purpose: VoiceCue['purpose'],
     context: string,
+    options?: Pick<VoiceCue, 'allowSystemFallback'>,
   ) => React.ReactNode;
   onOpen?: (unitId: string) => void;
 }) {
   const [expanded, setExpanded] = useState<string>();
+  const exampleVoice = { allowSystemFallback: true };
   return (
     <JournalLeaf kind="notebook" style={sectionLayout}>
       <Heading style={{ fontSize: 23 }}>{unit.titleEs}</Heading>
@@ -682,19 +690,24 @@ function ChapterUnit({
             <View style={sectionLayout}>
               <Label>{lesson.objectiveEs}</Label>
               {lesson.examples.map((example, index) =>
-                renderLine(example, 'reference', `${lesson.id}:example:${index + 1}`),
+                renderLine(example, 'reference', `${lesson.id}:example:${index + 1}`, exampleVoice),
               )}
               <Heading style={{ fontSize: 19 }}>Vocabulario</Heading>
               {lesson.vocabulary.map((word) => (
                 <View key={word.id} style={sectionLayout}>
                   {renderLine(word, 'vocabulary', word.id)}
-                  {renderLine(word.example, 'vocabulary-example', word.id)}
+                  {renderLine(word.example, 'vocabulary-example', word.id, exampleVoice)}
                 </View>
               ))}
               <Heading style={{ fontSize: 19 }}>Gramática</Heading>
               <Label>{lesson.grammar.explanationEs}</Label>
               {lesson.grammar.examples.map((example, index) =>
-                renderLine(example, 'grammar-example', `${lesson.id}:grammar:${index + 1}`),
+                renderLine(
+                  example,
+                  'grammar-example',
+                  `${lesson.id}:grammar:${index + 1}`,
+                  exampleVoice,
+                ),
               )}
               <Heading style={{ fontSize: 19 }}>Conversación</Heading>
               {lesson.dialogue.map((turn, index) =>
