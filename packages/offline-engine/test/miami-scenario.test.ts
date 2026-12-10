@@ -178,3 +178,121 @@ test('Miami restores a selected witness, draft and outcome and guards repeated s
   assert.equal(malformed.verdict.outcome, 'context_mismatch');
   assert.equal(malformed.state, undefined);
 });
+
+test('Miami credits exact patterns only when the accepted clause contains their marker', () => {
+  function turnFor(id: string) {
+    const step = miamiChapter.missions.flatMap(({ steps }) => steps).find((item) => item.id === id);
+    assert.ok(step?.type === 'exercise' && step.scenarioTurn?.action === 'preparation', id);
+    return step.scenarioTurn;
+  }
+
+  const commit = turnFor('miami-divide-preparations');
+  const playerCommitment = evaluateScenarioTurn(
+    miamiReady,
+    startScenario(miamiReady),
+    commit,
+    "I'll pack the bag.",
+  ).state;
+  assert.ok(
+    playerCommitment && 'kind' in playerCommitment && playerCommitment.kind === 'preparation',
+  );
+  const bothCommitted = evaluateScenarioTurn(
+    miamiReady,
+    playerCommitment,
+    commit,
+    'Sam will bring the water.',
+  ).state;
+  assert.ok(bothCommitted && 'kind' in bothCommitted && bothCommitted.kind === 'preparation');
+  const delivery = advancePreparationTurn(bothCommitted, true);
+  const timeline = { ...startScenario(miamiPhoto), details: ['kim-photo'] };
+
+  const cases = [
+    {
+      step: 'miami-ask-experiences',
+      scenario: miamiExperiences,
+      state: startScenario(miamiExperiences),
+      person: 'kim',
+      exact: 'pattern.u07_l02.experience',
+      objective: 'grammar.perfect_experiences',
+      matching: ['Have you ever taken a photo?'],
+      missing: ['Have you taken a photo before?'],
+      alternate: 'Did you ever take a photo?',
+    },
+    {
+      step: 'miami-record-photo-details',
+      scenario: miamiPhoto,
+      state: timeline,
+      exact: 'pattern.u07_l04.dated',
+      objective: 'grammar.past_vs_perfect',
+      matching: [
+        'Kim took a photo last June.',
+        'Kim took a photo last June at the museum.',
+        'Kim took a photo at the museum last June.',
+      ],
+      missing: ['Kim took a photo at the museum.'],
+    },
+    {
+      step: 'miami-check-supplies',
+      scenario: miamiReady,
+      state: startScenario(miamiReady),
+      person: 'kim',
+      exact: 'pattern.miami.ready-question',
+      objective: 'grammar.mia_preparation_status',
+      matching: ['Have you printed the tickets yet?'],
+      missing: [
+        'Have you printed the tickets?',
+        'Have you already printed the tickets?',
+        'Have you printed the tickets already?',
+        'Have you just printed the tickets?',
+      ],
+      alternate: 'Did you print the tickets yet?',
+    },
+    {
+      step: 'miami-complete-preparations',
+      scenario: miamiReady,
+      state: delivery,
+      exact: 'pattern.miami.ready-update',
+      objective: 'grammar.mia_preparation_status',
+      matching: ["I've already packed the bag.", 'Sam has just brought the water.'],
+      missing: ['I have packed the bag.', "Sam's brought the water."],
+      alternate: 'Sam just brought the water.',
+    },
+  ];
+
+  for (const {
+    step,
+    scenario,
+    state,
+    person,
+    exact,
+    objective,
+    matching,
+    missing,
+    alternate,
+  } of cases) {
+    const turn = turnFor(step);
+    for (const [inputs, targetIds] of [
+      [matching, [objective, exact]],
+      [missing, [objective]],
+    ] as const) {
+      for (const input of inputs) {
+        const result = evaluateScenarioTurn(scenario, state, turn, input, person);
+        assert.equal(result.verdict.outcome, 'target', input);
+        assert.ok(result.state && result.reply, input);
+        assert.deepEqual(
+          result.verdict.targets
+            ?.map(({ targetId, dimension }) => `${targetId}:${dimension}`)
+            .sort(),
+          targetIds.flatMap((id) => [`${id}:grammar_production`, `${id}:writing`]).sort(),
+          input,
+        );
+      }
+    }
+    if (alternate) {
+      const result = evaluateScenarioTurn(scenario, state, turn, alternate, person);
+      assert.equal(result.verdict.outcome, 'communication_only', alternate);
+      assert.ok(result.state && result.reply, alternate);
+      assert.deepEqual(result.verdict.targets, [], alternate);
+    }
+  }
+});

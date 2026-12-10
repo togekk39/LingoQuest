@@ -47,6 +47,15 @@ type Item = Definition['items'][number];
 type Person = Definition['participants'][number];
 type Evaluation = ScenarioEvaluation<State>;
 type Identity = Pick<State, 'scenarioId' | 'definitionDigest'>;
+type MatchedClause = { outcome: 'target' | 'communication_only'; marker?: string };
+const targetClause: MatchedClause = { outcome: 'target' };
+const communicationClause: MatchedClause = { outcome: 'communication_only' };
+const markersByPattern = new Map([
+  ['pattern.u07_l02.experience', ['ever']],
+  ['pattern.u07_l04.dated', ['finished-time']],
+  ['pattern.miami.ready-question', ['yet']],
+  ['pattern.miami.ready-update', ['already', 'just']],
+]);
 const coordinationIntents = new Set<Turn['intent']>(['commit', 'adjust', 'complete', 'confirm']);
 
 const normalized = (value: string) =>
@@ -179,15 +188,22 @@ function accepted(
   state: State,
   reply: ScenarioReply,
   evidenceId: string,
-  target = true,
+  clause = targetClause,
 ): Evaluation {
+  const targets =
+    clause.outcome === 'target'
+      ? (turn.targets[turn.intent] ?? []).filter(({ targetId }) => {
+          const markers = markersByPattern.get(targetId);
+          return !markers || markers.includes(clause.marker ?? '');
+        })
+      : [];
   return {
     state,
     reply,
     verdict: {
-      outcome: target ? 'target' : 'communication_only',
+      outcome: clause.outcome,
       evidenceContext: `${definition.id}.${turn.intent}.${evidenceId}`,
-      targets: target ? (turn.targets[turn.intent] ?? []) : [],
+      targets,
     },
   };
 }
@@ -241,16 +257,18 @@ function languageError(
     return 'perfect_auxiliary';
 }
 
-function matchesExperience(fact: Fact, input: string) {
+function matchesExperience(fact: Fact, input: string): MatchedClause | undefined {
   const objects = alternatives(fact.objects);
-  if (new RegExp(`^have you (?:ever )?${fact.verb.participle} ${objects}(?: before)?$`).test(input))
-    return 'target';
+  const perfect = new RegExp(
+    `^have you (?:(ever) )?${fact.verb.participle} ${objects}(?: before)?$`,
+  ).exec(input);
+  if (perfect) return { ...targetClause, marker: perfect[1] };
   if (
     new RegExp(
       `^did you (?:ever )?${fact.pastQuestionVerb ?? fact.verb.base} ${objects}(?: before)?$`,
     ).test(input)
   )
-    return 'communication_only';
+    return communicationClause;
 }
 
 function matchesDetail(fact: Fact, input: string) {
@@ -259,15 +277,22 @@ function matchesDetail(fact: Fact, input: string) {
   return !!fact.detail && new RegExp(`^${focus} did you ${fact.verb.base} ${objects}$`).test(input);
 }
 
-function matchesRecord(fact: Fact, speaker: Person, input: string) {
-  if (!fact.detail) return false;
+function matchesRecord(fact: Fact, speaker: Person, input: string): MatchedClause | undefined {
+  if (!fact.detail) return;
   const object = alternatives([...fact.objects, 'it']);
   const time = alternatives(fact.detail.time);
   const place = fact.detail.place && `(?:at |in )?${alternatives(fact.detail.place)}`;
-  const details = place ? `(?:${time}(?: ${place})?|${place}(?: ${time})?)` : time;
-  return new RegExp(
+  const firstDate = `(${time})`;
+  const details = place ? `(?:${firstDate}(?: ${place})?|${place}(?: (${time}))?)` : firstDate;
+  const match = new RegExp(
     `^${escape(normalized(speaker.name))} ${fact.verb.past} ${object} ${details}$`,
-  ).test(input);
+  ).exec(input);
+  if (!match) return;
+  const [, dateBeforePlace, dateAfterPlace] = match;
+  return {
+    ...targetClause,
+    marker: dateBeforePlace || dateAfterPlace ? 'finished-time' : undefined,
+  };
 }
 
 function experienceTurn(
@@ -285,13 +310,13 @@ function experienceTurn(
   for (const fact of candidates) {
     const { id, detail } = fact;
     const witness = definition.participants.find((candidate) => candidate.id === fact.personId)!;
-    const outcome =
+    const clause =
       intent === 'experience'
         ? matchesExperience(fact, input)
-        : (intent === 'detail'
-            ? matchesDetail(fact, input)
-            : matchesRecord(fact, witness, input)) && 'target';
-    if (!outcome) continue;
+        : intent === 'detail'
+          ? matchesDetail(fact, input) && targetClause
+          : matchesRecord(fact, witness, input);
+    if (!clause) continue;
     const field = intent === 'experience' ? 'known' : intent === 'detail' ? 'details' : 'records';
     if (state[field].includes(id))
       return rejected(turn, 'Ya anotaste ese dato. Consulta el siguiente de la libreta.');
@@ -323,7 +348,7 @@ function experienceTurn(
       { ...state, [field]: append(state[field], id) },
       reply,
       id,
-      outcome === 'target',
+      clause,
     );
   }
   const error = languageError(definition, input, turn);
@@ -382,8 +407,8 @@ function checkTurn(
     const objects = alternatives(item.objects);
     const predicate = `${item.verb.participle} ${objects}`;
     const target = new RegExp(
-      `^have you (?:(?:already |just )${predicate}|${predicate}(?: already| yet)?)$`,
-    ).test(input);
+      `^have you (?:(already|just) ${predicate}|${predicate}(?: (already|yet))?)$`,
+    ).exec(input);
     const alternative = new RegExp(`^did you ${item.verb.base} ${objects}(?: yet)?$`).test(input);
     if (!target && !alternative) continue;
     if (state.checked.includes(item.id))
@@ -394,7 +419,7 @@ function checkTurn(
       { ...state, checked: append(state.checked, item.id) },
       pendingReply(item, person, state),
       item.id,
-      target,
+      target ? { ...targetClause, marker: target[1] ?? target[2] } : communicationClause,
     );
   }
   const error = languageError(definition, input, turn);
@@ -553,8 +578,8 @@ function workTurn(definition: Definition, state: State, turn: Turn, input: strin
       const auxiliary = owner === 'i' ? 'have' : 'has';
       const objects = alternatives(item.objects);
       const target = new RegExp(
-        `^${owner} ${auxiliary} (?:already |just )?${item.verb.participle} ${objects}$`,
-      ).test(input);
+        `^${owner} ${auxiliary} (?:(already|just) )?${item.verb.participle} ${objects}$`,
+      ).exec(input);
       const alternative = new RegExp(`^${owner} (?:just )?${item.verb.past} ${objects}$`).test(
         input,
       );
@@ -583,7 +608,7 @@ function workTurn(definition: Definition, state: State, turn: Turn, input: strin
         },
         completionReply(definition, item, workItem.ownerId),
         item.id,
-        target,
+        target ? { ...targetClause, marker: target[1] } : communicationClause,
       );
     }
   }

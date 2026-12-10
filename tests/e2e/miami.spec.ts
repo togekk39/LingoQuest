@@ -88,15 +88,14 @@ async function teach(page: Page, mission: TravelMission, step: TravelStep) {
     const words = travelStepVocabulary(mission, step);
     for (const [index, word] of words.entries()) {
       const wordButton = page.getByRole('button', exact(`Escuchar: ${word.term}`));
-      const activeWord = wrapper(page, step.id).filter({ has: wordButton });
-      const next = activeWord.getByRole(
+      const next = page.getByRole(
         'button',
         exact(index === words.length - 1 ? 'Ver la explicación' : 'Siguiente palabra'),
       );
       await expect(wordButton).toBeVisible();
       await expect(next).toBeEnabled();
       await next.press('Enter');
-      await expect(activeWord).toBeHidden();
+      await expect(wordButton).toBeHidden();
     }
     await expect(wrapper(page, step.id).getByTestId('grammar-workbench')).toBeVisible();
     await click(page, 'Probar en la historia');
