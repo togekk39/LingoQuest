@@ -628,20 +628,26 @@ async function selectChapterVoice(
     const { manifest, reference } = installed.value;
     const production = manifest.profileVersion === PRODUCTION_VOICE_PROFILE_VERSION;
     if (pack.voicePack && pack.voicePack.id !== reference.id) return { status: 'corrupted' };
-    if (assessment && production && manifest.revision >= 4 && request.activityId) {
-      const context = travelListeningVoice(id, request.activityId)?.context;
-      if (
-        context &&
-        (!request.phrase ||
-          request.context !== context ||
-          !Object.hasOwn(
-            manifest.aliases[id] ?? {},
-            assessmentRecordingKey(request.phrase, context),
-          ))
-      )
-        return { status: 'missing', production: true };
-    }
-    const found = findVoiceAsset(manifest, id, request);
+    const designation =
+      assessment && production && manifest.revision >= 4 && request.activityId
+        ? travelListeningVoice(id, request.activityId)
+        : undefined;
+    if (
+      designation &&
+      (!request.phrase ||
+        request.context !== designation.context ||
+        (request.characterId && request.characterId !== designation.characterId) ||
+        !Object.hasOwn(
+          manifest.aliases[id] ?? {},
+          assessmentRecordingKey(request.phrase, designation.context),
+        ))
+    )
+      return { status: 'missing', production: true };
+    const found = findVoiceAsset(
+      manifest,
+      id,
+      designation ? { ...request, characterId: designation.characterId } : request,
+    );
     if (found) {
       return {
         status: 'selected',

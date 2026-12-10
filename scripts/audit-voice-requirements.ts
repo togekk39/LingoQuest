@@ -61,6 +61,7 @@ const reviewedPronunciations: Readonly<Record<string, string>> = {
 export function pronunciationContext({ chapterId, activityId, text }: VoiceRequirement) {
   return (
     reviewedPronunciations[`${chapterId}/${activityId}`] ??
+    (chapterId === 'miami' && /\bBiscayne\b/i.test(text) ? 'biscayne.bay' : undefined) ??
     (/^[A-Z](?:[ -][A-Z])+[.!?]?$/.test(text) ? 'spelling' : undefined)
   );
 }

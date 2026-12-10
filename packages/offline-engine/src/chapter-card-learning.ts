@@ -1,4 +1,4 @@
-import { chapterMaterialRevision, type ChapterPack } from '@lingoquest/course-pack';
+import { chapterCardRevision, type ChapterPack } from '@lingoquest/course-pack';
 import { z } from 'zod';
 import {
   recordUnifiedEvidence,
@@ -27,7 +27,10 @@ export const chapterCardEventSchema = z
 
 export function recordChapterCardEvent(
   state: UnifiedLearningState,
-  pack: Pick<ChapterPack, 'chapterId' | 'revision' | 'lesson' | 'additionalLessons' | 'voicePack'>,
+  pack: Pick<
+    ChapterPack,
+    'chapterId' | 'revision' | 'cardRevision' | 'lesson' | 'additionalLessons' | 'voicePack'
+  >,
   input: z.infer<typeof chapterCardEventSchema>,
   now: number,
   proof?: FormalListeningPlayback,
@@ -51,7 +54,7 @@ export function recordChapterCardEvent(
   if (input.stage === 'practice') aids.push('answer_shown');
   if (input.stage === 'vocabulary') aids.push('translation');
   const materialId = `published.${pack.chapterId}.card-${input.cardNumber}`;
-  const materialRevision = chapterMaterialRevision(pack);
+  const materialRevision = chapterCardRevision(pack);
   const update = routeCardUpdate(pack.chapterId);
   const contextId =
     update && materialRevision >= update.revision

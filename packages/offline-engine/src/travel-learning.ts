@@ -152,6 +152,20 @@ export const learningErrorFeedback: Record<LearningError, string> = {
   plan_history: 'Compara los datos del plan original con el que sigue vigente.',
   plan_event: 'Lee qué se canceló y qué actividad sigue vigente.',
   plan_agreement: 'Distingue la invitación, la propuesta, la aceptación y la confirmación.',
+  perfect_agreement:
+    'Usa have con I, you, we y they. Usa has con he, she, it o un nombre singular.',
+  perfect_auxiliary:
+    'Incluye have o has antes del participio para expresar una experiencia o un resultado.',
+  perfect_participle: 'Después de have o has, usa el participio. Por ejemplo, take cambia a taken.',
+  perfect_order:
+    'En una pregunta, pon Have o Has antes del sujeto. Ever suele ir antes del participio.',
+  perfect_adverb:
+    'Usa already para lo que ya ocurrió, just para lo reciente y yet para preguntar o marcar lo pendiente.',
+  perfect_finished_time:
+    'Con un momento terminado como last May, usa pasado simple. Escribe took para ese detalle.',
+  miami_fact: 'Vuelve a comprobar la persona, la experiencia y el dato que pide la pregunta.',
+  miami_preparation:
+    'Comprueba la lista. Una pregunta, una negación y una promesa pueden dejar el trabajo pendiente.',
   vocabulary_form: 'Fíjate si la situación pide el singular o el plural de esa palabra.',
 };
 

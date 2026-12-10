@@ -28,6 +28,7 @@ import {
   nextTravelMission,
   homeCountries,
   route,
+  miamiHongKongHandoff,
   salvadorLisbonHandoff,
   type Destination,
   type HomeCountry,
@@ -691,6 +692,8 @@ export function Passport({
   const earned = route.filter(({ id }) => stamps[id]);
   const latest = earned.at(-1);
   const next = route[latest ? route.indexOf(latest) + 1 : 0];
+  const nextIsHongKongCard =
+    next?.id === miamiHongKongHandoff.destinationId && !next.storyPublished;
   async function save() {
     if (saving) return;
     setSaving(true);
@@ -744,10 +747,20 @@ export function Passport({
             icon={ArrowRight}
             onPress={next.id === 'home' ? onContinue : () => onNextChapter(next.id)}
           >
-            {next.id === 'home' ? 'Continuar viaje' : `Continuar a ${next.name}`}
+            {next.id === 'home'
+              ? 'Continuar viaje'
+              : nextIsHongKongCard
+                ? `Ver ficha de ${next.name}`
+                : `Continuar a ${next.name}`}
           </Button>
         )}
       </Notebook>
+      {stamps[miamiHongKongHandoff.from] && (
+        <JournalLeaf style={s.routeDetail}>
+          <Heading>{miamiHongKongHandoff.title}</Heading>
+          <Label style={s.copy}>{miamiHongKongHandoff.message}</Label>
+        </JournalLeaf>
+      )}
       {stamps.brazil && (
         <JournalLeaf style={s.routeDetail}>
           <Heading>{salvadorLisbonHandoff.name}</Heading>

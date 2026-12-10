@@ -35,8 +35,31 @@ const homeListeningSpeakers: Readonly<Record<string, 'sam' | 'luz'>> = {
   'foundation-review-eight-guided': 'sam',
 };
 
+const miamiListeningSpeakers: Readonly<Record<string, string>> = {
+  'miami-ever-listen': 'narrator',
+  'miami-dated-listen': 'narrator',
+  'miami-ready-listen': 'narrator',
+  'miami-repair-ever-listen': 'narrator',
+  'miami-repair-dated-listen': 'narrator',
+  'miami-repair-ready-listen': 'narrator',
+  'miami-confirm-ever-listen': 'narrator',
+  'miami-confirm-dated-listen': 'narrator',
+  'miami-confirm-ready-listen': 'narrator',
+  'miami-confirm-ever-listen-2': 'narrator',
+  'miami-confirm-dated-listen-2': 'narrator',
+  'miami-confirm-ready-listen-2': 'narrator',
+};
+
+const listeningSpeakers: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  home: homeListeningSpeakers,
+  miami: miamiListeningSpeakers,
+};
+
 export function travelListeningVoice(chapterId: string, activityId: string) {
-  if (chapterId !== 'home' || !Object.hasOwn(homeListeningSpeakers, activityId)) return;
-  const characterId = homeListeningSpeakers[activityId];
+  const speakers = Object.hasOwn(listeningSpeakers, chapterId)
+    ? listeningSpeakers[chapterId]
+    : undefined;
+  if (!speakers || !Object.hasOwn(speakers, activityId)) return;
+  const characterId = speakers[activityId];
   return { characterId, context: `${chapterId}/${activityId}@voice-1` };
 }

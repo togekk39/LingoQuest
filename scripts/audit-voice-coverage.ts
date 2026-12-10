@@ -5,6 +5,7 @@ import {
   CHAPTER_CATALOG_FILE,
   PRODUCTION_VOICE_PROFILE_VERSION,
   assessmentVoiceKey,
+  chapterCardRevision,
   chapterCatalogSchema,
   chapterMaterialRevision,
   findVoiceAsset,
@@ -33,7 +34,7 @@ import {
 const root = new URL('../apps/mobile/public/chapter-packs/', import.meta.url);
 const docs = new URL('../docs/', import.meta.url);
 const priorCatalogFile = 'catalog-v16.json';
-const coreRpg = ['home', 'mexico', 'colombia', 'peru', 'brazil', 'chile'];
+const coreRpg = ['home', 'mexico', 'colombia', 'peru', 'brazil', 'chile', 'miami'];
 const hash = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
 const neural = new Set(['piper', 'piper-tts', 'kokoro', 'kokoro-onnx']);
 const file = (relative: string) => new URL(relative, root);
@@ -47,6 +48,7 @@ type Asset = {
   accent: string;
   profileId?: string;
   characterId?: string;
+  context?: string;
   sha256: string;
   source: 'embedded' | 'voice-pack' | 'bundled';
 };
@@ -226,8 +228,7 @@ function materialRevision(pack: ChapterPack, requirement: VoiceRequirement) {
     ].includes(requirement.entry)
   )
     return String(pack.story.chapter.revision);
-  if (requirement.activityId.startsWith('travel-card/'))
-    return String(chapterMaterialRevision(pack));
+  if (requirement.activityId.startsWith('travel-card/')) return String(chapterCardRevision(pack));
   return originalCourse.manifest.version;
 }
 
@@ -392,10 +393,29 @@ async function main() {
   const strict = process.argv.includes('--verify');
   const verify = strict || process.argv.includes('--verify-integrity');
   const isBaseline = process.argv.includes('--baseline');
+  const inventoryOnly = process.argv.includes('--requirements');
+  const chapterId = process.argv.find((arg) => arg.startsWith('--chapter='))?.slice(10);
+  const stagedCore = process.argv.find((arg) => arg.startsWith('--staged-core='))?.slice(14);
+  assert.ok((!chapterId && !stagedCore) || (inventoryOnly && !verify && !isBaseline));
+  assert.ok(!stagedCore || chapterId, 'Provide --chapter for the staged core.');
+  const catalogVersion = Number(/^catalog-v(\d+)\.json$/.exec(CHAPTER_CATALOG_FILE)?.[1]);
   const baseline = await loadCatalog(priorCatalogFile, false);
-  const current = isBaseline ? baseline : await loadCatalog(CHAPTER_CATALOG_FILE, verify);
+  const current = isBaseline
+    ? baseline
+    : await loadCatalog(
+        stagedCore ? `catalog-v${catalogVersion - 1}.json` : CHAPTER_CATALOG_FILE,
+        verify,
+      );
+  const inventoryPacks = { ...current.packs };
+  if (stagedCore && chapterId) {
+    assert.ok(Object.hasOwn(inventoryPacks, chapterId));
+    inventoryPacks[chapterId] = parseChapterPack(await readFile(stagedCore, 'utf8'), chapterId);
+  }
   const data = await assetSources();
-  const requirements = voiceRequirements(current.packs);
+  const requirements = voiceRequirements(inventoryPacks).filter(
+    (requirement) => !chapterId || requirement.chapterId === chapterId,
+  );
+  assert.ok(requirements.length, 'No matching playback requirements.');
   const rows: AuditRow[] = requirements.map((requirement) => {
     const characterId = getVoiceCharacterId(
       requirement.chapterId,
@@ -405,7 +425,7 @@ async function main() {
       requirement,
       characterId,
       profileId: getVoiceProfile(characterId)?.voiceProfileId,
-      materialRevision: materialRevision(current.packs[requirement.chapterId], requirement),
+      materialRevision: materialRevision(inventoryPacks[requirement.chapterId], requirement),
       baseline: resolve(baseline, requirement, characterId, data, true),
       current: resolve(current, requirement, characterId, data, isBaseline),
       historical: requirement.recordingContext
@@ -450,12 +470,13 @@ async function main() {
     );
     for (const {
       requirement,
+      baseline,
       current: { asset },
       historical: previous,
       characterId,
     } of rows) {
       if (!asset) continue;
-      if (requirement.purpose === 'assessment') {
+      if (requirement.purpose === 'assessment' && baseline.asset) {
         const original = previous?.asset ?? asset;
         const matching = historical.has(
           historicalKey(
@@ -475,7 +496,10 @@ async function main() {
       const clip = quality.quality[asset.id];
       const profile = getVoiceProfile(characterId);
       assert.ok(
-        clip && profile && 'approval' in profile,
+        clip &&
+          profile &&
+          'licenseReview' in profile &&
+          profile.licenseReview === 'upstream-apache-2.0',
         `Missing production provenance: ${asset.id}`,
       );
       assert.equal(clip.status, 'automated-verified');
@@ -503,10 +527,12 @@ async function main() {
     }
     assert.equal(
       historical.size,
-      rows.filter(({ requirement }) => requirement.purpose === 'assessment').length,
+      rows.filter(
+        ({ requirement, baseline }) => requirement.purpose === 'assessment' && baseline.asset,
+      ).length,
     );
   }
-  if (process.argv.includes('--requirements')) {
+  if (inventoryOnly) {
     console.log(
       JSON.stringify(
         rows.map(({ requirement, characterId, materialRevision, baseline, current }) => ({
@@ -522,6 +548,12 @@ async function main() {
           materialRevision,
           pronunciationContext: pronunciationContext(requirement),
           previousAssetSha256: current.asset?.sha256,
+          previousExactAssetId:
+            current.asset?.engine === 'kokoro-onnx' &&
+            current.asset.context === (requirement.recordingContext ?? requirement.context) &&
+            !pronunciationContext(requirement)
+              ? current.asset.id
+              : undefined,
           ...(requirement.purpose === 'assessment' && {
             historicalSha256: baseline.asset?.sha256,
             historicalEngine: baseline.asset?.engine,

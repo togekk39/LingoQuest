@@ -59,6 +59,12 @@ import { advanceTeamTurn, teamTurnReady } from '../packages/offline-engine/src/t
 import { lisbonScenarioPaths } from '../content/source/lisbon-scenario-review';
 import { planTurnReady } from '../packages/offline-engine/src/plan-scenario';
 import { cuscoScenarioPaths } from '../content/source/cusco-scenario-review';
+import {
+  miamiAlternateExperiencePath,
+  miamiAlternatePreparationPath,
+  miamiScenarioPaths,
+} from '../content/source/miami-scenario-review';
+import { experienceTurnReady } from '../packages/offline-engine/src/experience-scenario';
 import type { TravelMission } from '../packages/offline-engine/src/travel-content';
 
 const root = new URL('../', import.meta.url);
@@ -262,6 +268,37 @@ function counts<T>(rows: readonly T[], key: (row: T) => string) {
 
 function verifyScenarioAnswers({ scenario, steps }: TravelMission) {
   if (!scenario) return 0;
+  if ('kind' in scenario && scenario.kind === 'experience') {
+    const path = miamiScenarioPaths[scenario.id];
+    assert.ok(path, scenario.id);
+    const paths = [path];
+    if (scenario.id === 'miami-experiences') paths.push(miamiAlternateExperiencePath);
+    if (scenario.id === 'miami-preparation') paths.push(miamiAlternatePreparationPath);
+    const turns = steps.flatMap((step) =>
+      step.type === 'exercise' && step.scenarioTurn?.action === 'experience'
+        ? [step.scenarioTurn]
+        : [],
+    );
+    let checks = 0;
+    for (const groups of paths) {
+      let state = startScenario(scenario);
+      assert.equal(groups.length, turns.length, scenario.id);
+      for (const [index, probes] of groups.entries()) {
+        const turn = turns[index];
+        for (const { input, person, outcome = 'target', reply, repeat } of probes) {
+          const result = evaluateScenarioTurn(scenario, state, turn, input, person);
+          assert.equal(result.verdict.outcome, outcome, `${scenario.id}: ${input}`);
+          if (reply) assert.equal(result.reply?.line.en, reply, `${scenario.id}: ${input}`);
+          assert.ok(result.state && 'kind' in result.state && result.state.kind === 'experience');
+          state = result.state;
+          assert.equal(experienceTurnReady(turn, state), !repeat, `${scenario.id}: ${input}`);
+          checks++;
+        }
+      }
+      if (scenario.tasks?.some(({ required }) => required)) assert.equal(state.phase, 'complete');
+    }
+    return checks;
+  }
   if ('kind' in scenario && scenario.kind === 'team') {
     const paths = salvadorScenarioPaths[scenario.id];
     assert.ok(paths?.length, scenario.id);
@@ -418,7 +455,7 @@ function verifyAdventure(
   // declaration check to new packets before combining definitions into a first-wins map.
   // Los paquetes inmutables de A1 ya pasaron las auditorías de su publicación. Comprueba
   // las declaraciones nuevas antes de combinarlas en un registro que conserva la primera definición.
-  if (chapterMaterialRevision(pack) >= 21) {
+  if (authored.identityDeclarations || chapterMaterialRevision(pack) >= 21) {
     const prior = new Map(
       [...formalDefinitions(content)].filter(([id]) => canonicalLearningId(id) === id),
     );
@@ -452,14 +489,15 @@ function verifyAdventure(
     ...story.adventure.npcs.map(({ name }) => name),
     ...(authored.properNames ?? []),
   ];
+  const standaloneStudyMissions = pack.chapterId === 'miami';
   const audit = inspectAdventurePrerequisites({
     chapter: story.chapter,
     audit: story.audit,
     practice: story.practice,
     definitions,
-    priorTeaching,
+    priorTeaching: standaloneStudyMissions ? new Set() : priorTeaching,
     properNames,
-    independentEntries: isHome,
+    independentEntries: isHome || standaloneStudyMissions,
   });
   assert.deepEqual(audit.issues, [], audit.issues.join('\n'));
   const challengePools = !isHome
@@ -576,12 +614,13 @@ function verifyAdventure(
   console.log(
     `${label}: ${audit.teaching} reviewed instruction steps/pasos, ${audit.assessments} assessments/evaluaciones, ${challenges.items} challenge items/retos, ${probes} grading checks/pruebas.`,
   );
-  return audit.taught;
+  return new Set([...priorTeaching, ...audit.taught]);
 }
 
 async function verifyPublishedContent(
   inventory: boolean,
   unitsByDestination: ReturnType<typeof readPlan>['units'],
+  stagedCore?: string,
 ) {
   const bundled = parseCoursePack(await read('apps/mobile/src/content/bundled-course.json'));
   const { units, lessons, ...activities } = bundled.payload;
@@ -604,9 +643,24 @@ async function verifyPublishedContent(
   );
 
   const chapterRoot = 'apps/mobile/public/chapter-packs/';
-  const catalog = chapterCatalogSchema.parse(
-    JSON.parse(await read(chapterRoot + CHAPTER_CATALOG_FILE)),
-  );
+  const staged = stagedCore && (await readFile(stagedCore, 'utf8'));
+  const candidate = staged ? parseChapterPack(staged, JSON.parse(staged).chapterId) : undefined;
+  const catalogFile = candidate
+    ? CHAPTER_CATALOG_FILE.replace(/\d+(?=\.json$)/, (version) => String(Number(version) - 1))
+    : CHAPTER_CATALOG_FILE;
+  const catalog = chapterCatalogSchema.parse(JSON.parse(await read(chapterRoot + catalogFile)));
+  if (candidate && staged) {
+    const previous = catalog.chapters[candidate.chapterId];
+    assert.ok(
+      previous && candidate.revision > previous.revision,
+      'Staged core needs a new revision',
+    );
+    catalog.chapters[candidate.chapterId] = {
+      revision: candidate.revision,
+      sizeBytes: utf8Bytes(staged).length,
+      sha256: sha256Hex(staged),
+    };
+  }
   const authored: Record<string, ChapterLessonSource> = {
     ...westernChapterLessons,
     ...easternChapterLessons,
@@ -651,7 +705,10 @@ async function verifyPublishedContent(
   const studyLessons: CourseLesson[] = [];
   for (const { id, unitId, storyPublished } of route) {
     const entry = catalog.chapters[id];
-    const bytes = await read(chapterRoot + entry.revision + '/' + id + '.json');
+    const bytes =
+      id === candidate?.chapterId && staged
+        ? staged
+        : await read(chapterRoot + entry.revision + '/' + id + '.json');
     const pack = parseChapterPack(bytes, id);
     activeChapters.set(id, pack);
     assert.equal(sha256Hex(bytes), entry.sha256, id);
@@ -880,6 +937,7 @@ async function main() {
     'Plan structure differs by locale / La estructura del plan difiere por idioma',
   );
   const inventory = process.argv.includes('--inventory');
+  const stagedCore = process.argv.find((arg) => arg.startsWith('--staged-core='))?.slice(14);
   if (inventory) {
     const focalEntries = Object.fromEntries(
       bands.map((band) => [
@@ -893,7 +951,7 @@ async function main() {
     console.log('Planned focal entries / Entradas clave previstas:', focalEntries);
   }
   await verifyPrerequisiteAnnotations(plan);
-  await verifyPublishedContent(inventory, plan.units);
+  await verifyPublishedContent(inventory, plan.units, stagedCore);
   console.log(
     'Curriculum verified / Currículo verificado: ' +
       plan.units.length +

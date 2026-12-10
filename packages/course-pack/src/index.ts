@@ -1,14 +1,20 @@
 import { z } from 'zod';
 import { equivalentAnswerText, learningErrorSchema } from '@lingoquest/contracts';
 import { sha256Hex, utf8Bytes } from './hash.ts';
-import { chapterVoiceIndexSchema, voicePackReferenceSchema } from './voice-pack.ts';
+import {
+  chapterMaterialRevision,
+  chapterVoiceIndexSchema,
+  voicePackReferenceSchema,
+} from './voice-pack.ts';
 import { scenarioDefinitionSchema, scenarioTurnSchema } from './scenario.ts';
 import { validTeamTurns } from './team-scenario.ts';
+import { validExperienceTurns } from './experience-scenario.ts';
 export { sha256Hex, utf8Bytes } from './hash.ts';
 export { CHAPTER_CATALOG_FILE } from './chapter-catalog.ts';
 export * from './voice-pack.ts';
 export * from './scenario.ts';
 export * from './plan-scenario.ts';
+export * from './experience-scenario.ts';
 export const COURSE_PACK_FORMAT = 'lingoquest-course-pack' as const;
 export const COURSE_PACK_SCHEMA_VERSION = 2 as const;
 export const APP_VERSION = '2.2.0';
@@ -532,6 +538,15 @@ export const chapterPackSchema = z
                         teamTurns.length === turns.length && validTeamTurns(scenario, teamTurns)
                       );
                     }
+                    if ('kind' in scenario && scenario.kind === 'experience') {
+                      const experienceTurns = steps.flatMap(({ scenarioTurn }) =>
+                        scenarioTurn?.action === 'experience' ? [scenarioTurn] : [],
+                      );
+                      return (
+                        experienceTurns.length === turns.length &&
+                        validExperienceTurns(scenario, experienceTurns)
+                      );
+                    }
                     if ('kind' in scenario && scenario.kind === 'plan')
                       return turns.length > 0 && turns.every((action) => action === 'plan');
                     if ('kind' in scenario) {
@@ -581,7 +596,15 @@ export const chapterPackSchema = z
               .array(z.object({ id, art: id, hotspots: z.array(z.unknown()) }).passthrough())
               .min(1),
             dialogues: z
-              .array(z.object({ id, choices: z.array(z.unknown()) }).passthrough())
+              .array(
+                z
+                  .object({
+                    id,
+                    choices: z.array(z.unknown()),
+                    image: z.object({ art: id, alt: text }).strict().optional(),
+                  })
+                  .passthrough(),
+              )
               .min(1),
             encounters: z.array(z.object({ id, missionId: id }).passthrough()),
             npcs: z.array(z.object({ id }).passthrough()),
@@ -597,6 +620,7 @@ export const chapterPackSchema = z
       })
       .strict()
       .optional(),
+    cardRevision: chapterRevisionSchema.optional(),
     images: z.record(id, chapterMediaSchema),
     audio: z.record(text, chapterMediaSchema),
     voicePack: chapterVoiceIndexSchema.optional(),
@@ -648,7 +672,8 @@ export const chapterPackSchema = z
         if (
           (home ? !story.runtime : !!story.runtime) ||
           !unit ||
-          !adventure.scenes.every(({ art }) => Object.hasOwn(images, art))
+          !adventure.scenes.every(({ art }) => Object.hasOwn(images, art)) ||
+          !adventure.dialogues.every(({ image }) => !image || Object.hasOwn(images, image.art))
         )
           return false;
         const storyLessons = [
@@ -710,6 +735,8 @@ export const chapterPackSchema = z
     return (
       requiredImages.every((key) => Object.hasOwn(images, key)) &&
       (voicePack?.materialRevision ?? revision) <= revision &&
+      (pack.cardRevision === undefined ||
+        pack.cardRevision <= (voicePack?.materialRevision ?? revision)) &&
       Object.values(images).every((media) => media.mimeType !== 'audio/mpeg') &&
       Object.values(audio).every((media) => media.mimeType === 'audio/mpeg') &&
       chapterLessonPhrases([lesson, ...additionalLessons], unit?.lessons).every(
@@ -734,6 +761,12 @@ export const chapterPackSchema = z
     );
   }, 'Faltan recursos del capítulo o algún recurso tiene un formato incorrecto.');
 export type ChapterPack = z.infer<typeof chapterPackSchema>;
+
+export function chapterCardRevision(
+  pack: Pick<ChapterPack, 'cardRevision' | 'revision' | 'voicePack'>,
+) {
+  return pack.cardRevision ?? chapterMaterialRevision(pack);
+}
 
 export function chapterLessonPhrases(
   lessons: readonly ChapterLesson[],
@@ -774,7 +807,9 @@ export function parseChapterPack(source: string, expectedId: string): ChapterPac
   }
   const pack = chapterPackSchema.safeParse(input);
   if (!pack.success || pack.data.chapterId !== expectedId)
-    throw new Error('El archivo no contiene un paquete compatible para este capítulo.');
+    throw new Error('El archivo no contiene un paquete compatible para este capítulo.', {
+      cause: pack.success ? undefined : pack.error,
+    });
   const { sha256, ...content } = input as ChapterPack;
   if (sha256Hex(JSON.stringify(content)) !== sha256)
     throw new Error('El paquete del capítulo está incompleto o dañado.');

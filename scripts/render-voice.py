@@ -223,10 +223,13 @@ def asset_identity(profile, request):
     context = request.get('context')
     pronunciation = request.get('pronunciationContext')
     if purpose == 'assessment':
+        recording_context = request.get('recordingContext')
         chapter = request.get('chapterId')
         activity = request.get('activityId')
         material = request.get('materialRevision')
-        if all(value is not None for value in (chapter, activity, material)):
+        if recording_context:
+            context = recording_context
+        elif all(value is not None for value in (chapter, activity, material)):
             origin = f'{chapter}/{activity}@{material}'
             context = f'{origin} {context}' if context else origin
         elif not context:
@@ -342,6 +345,7 @@ def main():
     parser.add_argument('--production', action='store_true')
     parser.add_argument('--shard-index', type=int, default=0)
     parser.add_argument('--shard-count', type=int, default=1)
+    parser.add_argument('--skip-published', action='store_true')
     parser.add_argument('--retry-manifest', type=Path)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
@@ -352,11 +356,14 @@ def main():
         comparison(renderer, args.output)
         return 0
     inventory = load_json(args.requirements)
+    if args.skip_published:
+        inventory = [request for request in inventory if not request.get('previousExactAssetId')]
     if args.production:
         if not 0 <= args.shard_index < args.shard_count:
             parser.error('Shard index must be within the configured shard count')
         inventory = [
-            request for request in inventory if request['purpose'] != 'assessment'
+            request for request in inventory
+            if (request['purpose'] != 'assessment' or request.get('recordingContext'))
             and int(sha256(json.dumps(
                 [request['characterId'], request['text']], ensure_ascii=False,
             ).encode('utf-8'))[:8], 16) % args.shard_count == args.shard_index
@@ -368,7 +375,7 @@ def main():
         def key(request):
             return tuple(request.get(field) for field in (
                 'chapterId', 'activityId', 'text', 'characterId', 'purpose', 'context',
-                'pronunciationContext',
+                'recordingContext', 'pronunciationContext',
             ))
         completed = {key(request) for request in load_json(args.retry_manifest)['requirements']
                      if request.get('assetId') and 'error' not in request}

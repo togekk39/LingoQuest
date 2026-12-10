@@ -1,0 +1,1032 @@
+{
+  "teaching": {
+    "miami-teach-recall": "376f19d0ca1c65e2cabf738b1e2f759d98c0c7b874af5ac8420c64d272dd3d2b",
+    "miami-teach-experiences": "64bbbdc2f3696fe616605aaaed3908637f5e8b374e59eb7a3a8bbfcf9887039b",
+    "miami-teach-ever": "3c0241880950f2f0ac989475db3a9924f12bf12027dcdc52b1e17ee3abc398fe",
+    "miami-teach-dated": "5e2cefa4534f41bd64af15731d6f8364f5e1b5443f8d435ff121ea4167269441",
+    "miami-teach-ready": "35e41c94b4b15742cc621d257865bb20859eef499fc6bf25b400d5c459a5043c",
+    "miami-teach-transfer": "7976eaf3e932799c7f45eedc8004fac94be48f1e61d0ac1aa6290946dccbfd4e"
+  },
+  "assessments": {
+    "miami-experiences-read": "74354d2c2a5a74b8d943b185a5cbca6adb0cb927fc9a2502f638c2c6d63b5c15",
+    "miami-experiences-write": "f43dec3d594b754f0748173a2cd5ed6b423368f15d5c981d485e92fb1c6fc188",
+    "miami-ever-listen": "2be7d593aa44b2bece33d31428548d14a244e51b239ccb4543ca8ed4ca357a65",
+    "miami-ask-experiences": "791ef0a3117077bcad4deac1e4ba2a6d7c65fe759dbc532f49f4b804f090b341",
+    "miami-choose-experience-activity": "406594888c85ba06c9bbe15355202ab9592dbaccce0d48d0a2204229b27ca7dc",
+    "miami-ever-read": "fb99d997367247989c82d3aaa2988ac0662126999c2531c51ac681946a3a0254",
+    "miami-ever-write": "3150fa8972a3a85545b29163e41e2cbb36c52e4507691215f756866455deb027",
+    "miami-ever-short-reply": "0d3b51f11da56211b52f3169529383f72a914f91d1674b731439409908b63d7c",
+    "miami-personal-experiences": "6e8d9526e25caf658b792cef2122203e96f11ac3eaa2fca440765276a8b60b9a",
+    "miami-dated-listen": "f00059a9d9b82816e51219f0668ce2825e0fb67cd041607e430fe5a78a98bb12",
+    "miami-ask-photo-details": "cb526ca0bb479f0e293bfd3d5bea631e74dd5dbf92b004ac4fc79a639528a520",
+    "miami-save-photo-details": "5d9b646dac270d16163a5daa8b25c8296d35612d0c73fccb19262bc661197376",
+    "miami-dated-read": "552cd502b296bc76bd88eca8532fe7b4813f9cfc31e40f27739199cfb169a32b",
+    "miami-dated-write": "214ec6a32685843c88348de95e09a4045d0fa7c4c89f7a0d939a05de062e3516",
+    "miami-ready-listen": "1555fb4870ba241d6485473483d0efbce11ac91a9e2dc9c7954665be15f57dd8",
+    "miami-ready-read": "6817eef21782c7912ddb8dca4e037926f567643bd0a7c3e176cd5f33fa937c8e",
+    "miami-ready-write": "55e93d421e28913e0eaff98ac2fa5787a1da0d3346e7ec5c0d19d52cfc5ccd9d",
+    "miami-check-preparations": "66f6159edc151250c7c8204facd84e575022dcba262cae660136cb403aca8b5a",
+    "miami-assign-preparations": "c69e5c7e982d40992d8cee080e5c8fc3282abf22a1b0d8d68d7b6339b91af310",
+    "miami-change-preparation-owner": "8ee8634894cf263766310ac832fdd596094ce1bec9c6e26628498329b58dc593",
+    "miami-report-preparations": "8d779cb4328c526a92c9949cd9e96df1dc5446c4403222b5b56baf9a17502225",
+    "miami-confirm-departure": "6134573e4146befb5d2f749cdc485ca25015a8128920ed4314b8c513972e0133",
+    "miami-picnic-experience": "042fca729a01196eaa67b7ebc69400086fb6c9c02766e384d7b939a0c00c6a9b",
+    "miami-picnic-detail": "3a1c0c1ca02767ef766cd9d797bbe69c63cb04ebc80b50ecd672dbfc58456acf",
+    "miami-picnic-check": "7a5578a970819d17cd7f684d4fdd46798871a5d3bfaf707df7bbe9653aa85c75",
+    "miami-picnic-commit": "811abe20461c7af7ad263e6be3b8da6f3c8f82636dae9765054322c07f90a18e",
+    "miami-picnic-report": "7fda649ec93002ea99b98a13e4c431bd43ca2ac11a0379b6d138bb4ce053c971",
+    "miami-picnic-confirm": "ad96174594449456953af2cfa2bbf13070c246277eeec1c030c09691c1fffd9d",
+    "miami-repair-ever-listen": "e73e47ea68bda5b3fd31e57fa88defe04e5de08ea4860f41bbdd32bb5f2c68fc",
+    "miami-confirm-ever-listen": "4f13d77c2c5a4a72d9fcfda5f07990fa704f3200140e49e93f2702363c337434",
+    "miami-confirm-ever-listen-2": "fc0a33040e8f058593ef43f57c529f8ceb248ec4cb6124029e5327f661fd7556",
+    "miami-repair-dated-listen": "abf4cff004db105102d9f28f6c52f947e494976e38ad7ab1a918bd94c3c24ff4",
+    "miami-confirm-dated-listen": "93cb5bdf4d7dda0e52cfc1e06b3ab259cb6fac2c85736b947ac952f5c2cea420",
+    "miami-confirm-dated-listen-2": "952c30853977bb864c2942374ce38ce87721e1a6d17e4db49c6d853dbb3e6b4d",
+    "miami-repair-ready-listen": "757cb62a35b397cd422216547e88ce9ae1bc3f8060f6ea7ba27a33c020682806",
+    "miami-confirm-ready-listen": "21feb5af53a01a72f87286f163bfb915c5adf63f5370e5ca97c1ec0552e99597",
+    "miami-confirm-ready-listen-2": "30afb5694b9c1f6916c9a949ef048ad27a10f579520498bbbf26eb0ee374aaf4",
+    "miami-repair-experience-agreement": "95aa331f68e2a3fedac0e920bb8443836c17d927524a51084ea6b0f84ae6fb0f",
+    "miami-confirm-experience-agreement": "51d46f58d4aa303a6ccc0e4b8f05c337ab6164ee91f2c0078d0f7587aebd5dcb",
+    "miami-repair-experience-auxiliary": "f61e3ee4c935aaadb80cb0def42a76665d65d5f5331284766898729745af52eb",
+    "miami-confirm-experience-auxiliary": "e151e682ac3e7e1bfdecb16d93ac679037c0bced3e64f8924b9598072428b4e4",
+    "miami-repair-experience-participle": "478e228181cdee46255185643f520c34e9623b205106585707fcead6033b11bb",
+    "miami-confirm-experience-participle": "cd710d3ec24d0f62224e450768842bdd2f7a771c14769f4c52e651f639c100c2",
+    "miami-repair-question-agreement": "1c5e0a3171bf806c5acda0b5eb6d4b270b4455b3ff85e5ef47394aa8bc428479",
+    "miami-confirm-question-agreement": "0e21ffbe3d70103990ed9ee07a06f1422d4d15e76893e1f22183ce4de0969a53",
+    "miami-repair-question-auxiliary": "36c08b910d7d576adc56e2485ee6aaeb44498248b029ad6a899f2c14c6fe6636",
+    "miami-confirm-question-auxiliary": "ffce5b93d41b7f9b05aadf569dc7f345f3470fce402bd67ad6098756f629167e",
+    "miami-repair-question-participle": "b7f9e32312e9ddcae794e5366d08b6f3b9d84bbf4556174fbede18eb94d8001f",
+    "miami-confirm-question-participle": "36bb1fee4a79296a11bc915b735a69088ea432edd28e8edaf60a0ee446b951fb",
+    "miami-repair-question-order": "bc2f80b8d0b94b140ee3d7972806c7fbe39fd54fbb548a5169a6ee99d66e46c7",
+    "miami-confirm-question-order": "b6f54ed9695b6a12a880c0cc2beefd4eabeb6e031b22dad71879bf46385e4258",
+    "miami-repair-question-fact": "dca897ae8ce339c7db5a7ba834ed006f47960f844b7fe485e1da3ee53ed0cbde",
+    "miami-confirm-question-fact": "e5e78e8d59c20b0d8c296ca5074ceea1cc50a9e943818887bebbabf763ff8c41",
+    "miami-repair-dated-contrast": "2bbb3f17e43feb280f291c96152bc5f9eff433914a0172724e98eeba6c6bb41b",
+    "miami-confirm-dated-contrast": "05ea11ac4272463535a0d37f151998922e92bf61bfb20993588cdc0c1ceb8026",
+    "miami-repair-dated-did": "02a233e8804aafc75166b8cb6b52a307f643f37ed24d5e9468dc06a12e451f4a",
+    "miami-confirm-dated-did": "1a7dbfc518bd19788a62fec3425c97220fe9d8eb5cf8a31ce87eae0047421f09",
+    "miami-repair-dated-fact": "58716d6780a0aae1b2125db7b78aeb0830731c2fbc74b694f86452496f09d9fe",
+    "miami-confirm-dated-fact": "0e968877c3833dd6d045e82101d381cd2fb1ca8bab9746f0c1c1133f6abd8455",
+    "miami-repair-dated-participle": "299643ecc20c3fbaeb38ead43974cda3eeb385d893aafa8cfb72d1639128e25a",
+    "miami-confirm-dated-participle": "a57ac15dfe83f9b39ec1c4aa9ccedd9d844226c7572301d936a682098d8f3898",
+    "miami-repair-dated-auxiliary": "f52892997bbb612e0dfaa012658ec8ad3c29778107400dec35afb629b64d1c70",
+    "miami-confirm-dated-auxiliary": "9ef6bb23c694c62ed113cd028b125386cd851c3dc154412260486d5b45f38d44",
+    "miami-repair-dated-agreement": "be3692e53875636164aa27ada833e203adbd3846fc345b153d7640560219570f",
+    "miami-confirm-dated-agreement": "923b5dd4fcc856c9079ebc0b1c93ccacd9bb4250be5adbef805cf6fe8fb75772",
+    "miami-repair-ready-agreement": "7b8335174c7a47da90e0d2d60cefa6b2177562d6c6dddb608e512d9a45adb74a",
+    "miami-confirm-ready-agreement": "11a9caf4fcbb5629bc49115b1179820bb0adce67642c0efcbf3dc1912d26ee43",
+    "miami-repair-ready-auxiliary": "a156f6242a6ba3153f3be22abcb03948c2b765dd41807483dc515ba808e55ac2",
+    "miami-confirm-ready-auxiliary": "879118df5852b639950c4b5bd96aa8143843875d2b30a9dca1c141552693df4a",
+    "miami-repair-ready-participle": "cc5fef31c25a3580ac8d89b0d5ba48eae216ca02bfecb0aee65a7a9e5b8d41a2",
+    "miami-confirm-ready-participle": "e91060beba2fa603d1dc66751532f9e0b79733004c552f7fea0f5072f74b84c4",
+    "miami-repair-ready-order": "4fbc632fb862d06f774f06111e184f8b7c69f6f25f1df6ee2e6c68788ecc7647",
+    "miami-confirm-ready-order": "659b86d0fd856ee8980b4f9da4feafe1b84c3e53fe9c1b9949377bb3781b8cfd",
+    "miami-repair-ready-adverb": "9312c4b6988b2bbbe6abed9cd0db702460e86c1b9ecb832e3b00b2347de169dc",
+    "miami-confirm-ready-adverb": "4631cc649ccecd46828bb3c2da2f3a8e625836c8b88c173fd07a2e2b13fb397a",
+    "miami-repair-ready-state": "87a41546066ef51ead9e6178d80dbdcecc9cf26c3f17681670a9e6bb5f682bf8",
+    "miami-confirm-ready-state": "99e999c17db123a3be2d2a81d945e9c5fdbdc03eab32f25f3308c9120bbfcb6e",
+    "miami-repair-ready-will": "11a35e8e6bc70c41aed5dcd91c356ab0ca1eec93467b73a60c720e2dbc4d00b6",
+    "miami-confirm-ready-will": "925357241fa72c688c2f40878e106724c70c5a99ca5d7c104aefe32b7d63b741",
+    "miami-repair-experiences-read": "9087f6685b37943c9ca9b43413e4c5c4e24e43d0eb20ac4a282627fccc798a8b",
+    "miami-confirm-experiences-read": "72235d128e48778a6d1f06ca055f2fd44cc8d5ae7979b97936f97e8a57df7792",
+    "miami-repair-ever-read": "93fbc8959da1c42d8a35e55dbaec83f67c7f3960308396624c4143e0f3ec84bb",
+    "miami-confirm-ever-read": "99a335da8f0d97a29e36e40c437ed3e4f66b4b2b2655629b8ce9a9c6480e0897",
+    "miami-repair-dated-read": "9228bf4364589ccaad596df21bc8d0f91398ef9ee786cc6635088c61127d8c67",
+    "miami-confirm-dated-read": "680b1366c633b3ce9e6a8ba83556e20bb61fceaf37925652001800f80d6543ea",
+    "miami-repair-ready-read": "8471f9da876205029806eda4d66e3501ec43713357d29ef18250284ba6293d0f",
+    "miami-confirm-ready-read": "91f3a5ffc22f319a917406986668f5c78945dcff2bc57444acccd54b4cc6fd5b"
+  },
+  "scenarios": {
+    "miami-experiences": "ad5712bb69f79833377106a3398c3c9650a5f3491d0f4a5a77273650ed18f383",
+    "miami-photo": "1461b361aa8685d09c4010ecf9ecc41737393f54750f55980a755ed94cafb5fc",
+    "miami-preparation": "1f35bb10b05c1292ce59b21fbdbdd21b829259413eac141b5feb0fb0ed7c67ed",
+    "miami-transfer": "5565fc02a4a4751f5afaf4a744fb6fe136fa174fe52804d7442ec05e5fa7f49b"
+  },
+  "challenges": {
+    "miami-challenge-she-has": {
+      "digest": "73998cabc73ec58ee653e910c5a1966ff966e11fd78a37e31ba82fcaa3673b99",
+      "requires": [
+        {
+          "id": "lq-miami-experiences.ever"
+        },
+        {
+          "id": "pattern.u07_l01.experience",
+          "form": "sujeto + have / has + participio"
+        },
+        {
+          "id": "grammar.perfect_experiences"
+        },
+        {
+          "id": "lex.u07_l02_v05",
+          "form": "museum"
+        },
+        {
+          "id": "form.u07_l01.1",
+          "form": "have"
+        },
+        {
+          "id": "form.u07_l01.2",
+          "form": "has"
+        },
+        {
+          "id": "form.u07_l01.3",
+          "form": "been"
+        },
+        {
+          "id": "form.u07_l01.4",
+          "form": "been to"
+        },
+        {
+          "id": "form.u02_l02.12",
+          "form": "she"
+        },
+        {
+          "id": "form.u02_l03.1",
+          "form": "the"
+        },
+        {
+          "id": "form.u04_l03.5",
+          "form": "to"
+        }
+      ]
+    },
+    "miami-challenge-food-question": {
+      "digest": "03fa594f0a6fda836157367316647cd5613a054364a0fc80b57df0f61baa1381",
+      "requires": [
+        {
+          "id": "lq-miami-experiences.ever"
+        },
+        {
+          "id": "pattern.u07_l02.experience",
+          "form": "Have / Has + sujeto + ever + participio?"
+        },
+        {
+          "id": "grammar.perfect_questions"
+        },
+        {
+          "id": "form.u07_l01.5",
+          "form": "tried"
+        },
+        {
+          "id": "lex.u07_l01_v02",
+          "form": "food"
+        },
+        {
+          "id": "lex.u07_l02_v01",
+          "form": "ever"
+        },
+        {
+          "id": "form.u07_l01.1",
+          "form": "have"
+        },
+        {
+          "id": "form.u07_l01.2",
+          "form": "has"
+        },
+        {
+          "id": "form.u04_l04.1",
+          "form": "did"
+        },
+        {
+          "id": "lex.u01_l01_v05",
+          "form": "you"
+        },
+        {
+          "id": "form.u07_l01.6",
+          "form": "this"
+        }
+      ]
+    },
+    "miami-challenge-been-abroad": {
+      "digest": "0e27c5d0beb616f3e4fed7faa46c2e2b9003d3d1802f50915da4d4ffa2011f50",
+      "requires": [
+        {
+          "id": "lq-miami-experiences.ever"
+        },
+        {
+          "id": "pattern.u07_l01.experience",
+          "form": "sujeto + have / has + participio"
+        },
+        {
+          "id": "grammar.perfect_experiences"
+        },
+        {
+          "id": "lex.u02_l03_v04",
+          "form": "never"
+        },
+        {
+          "id": "lex.u07_l02_v02",
+          "form": "abroad"
+        },
+        {
+          "id": "form.u07_l01.1",
+          "form": "have"
+        },
+        {
+          "id": "form.u07_l01.3",
+          "form": "been"
+        },
+        {
+          "id": "form.u06_l04.3",
+          "form": "be"
+        },
+        {
+          "id": "form.u04_l01.1",
+          "form": "was"
+        },
+        {
+          "id": "lex.u01_l01_v04",
+          "form": "I"
+        }
+      ]
+    },
+    "miami-challenge-photo-participle": {
+      "digest": "f03c08df5d1a9455c07a989742e76288126992d5ff8b353ae89bfcba54e9c77e",
+      "requires": [
+        {
+          "id": "lq-miami-experiences.ever"
+        },
+        {
+          "id": "pattern.u07_l01.experience",
+          "form": "sujeto + have / has + participio"
+        },
+        {
+          "id": "grammar.perfect_experiences"
+        },
+        {
+          "id": "lex.u07_l04_v04",
+          "form": "photo"
+        },
+        {
+          "id": "lex.u04_l03_v06",
+          "form": "take"
+        },
+        {
+          "id": "form.u04_l03.4",
+          "form": "took"
+        },
+        {
+          "id": "form.u07_l01.1",
+          "form": "have"
+        },
+        {
+          "id": "form.u06_l01.2",
+          "form": "we"
+        },
+        {
+          "id": "form.u04_l04.11",
+          "form": "a"
+        },
+        {
+          "id": "lex.miami.taken",
+          "form": "taken"
+        }
+      ]
+    },
+    "miami-challenge-photo-yesterday": {
+      "digest": "540ca6628fe3d7c2e9c65073bcf4738291e667f064386c8e882640011b8bfe97",
+      "requires": [
+        {
+          "id": "lq-miami-experiences.when-past"
+        },
+        {
+          "id": "pattern.u07_l04.dated",
+          "form": "sujeto + pasado simple + tiempo terminado"
+        },
+        {
+          "id": "grammar.past_vs_perfect"
+        },
+        {
+          "id": "lex.u07_l04_v04",
+          "form": "photo"
+        },
+        {
+          "id": "lex.u04_l03_v06",
+          "form": "take"
+        },
+        {
+          "id": "form.u04_l03.4",
+          "form": "took"
+        },
+        {
+          "id": "lex.u04_l01_v01",
+          "form": "yesterday"
+        },
+        {
+          "id": "form.u07_l01.1",
+          "form": "have"
+        },
+        {
+          "id": "lex.u01_l01_v04",
+          "form": "I"
+        },
+        {
+          "id": "form.u04_l04.11",
+          "form": "a"
+        },
+        {
+          "id": "lex.miami.taken",
+          "form": "taken"
+        }
+      ]
+    },
+    "miami-challenge-photo-follow-up": {
+      "digest": "46958a147a50434e1fbe196bf1743c74e96b3c52f6bf910cf8462ff83af8bd66",
+      "requires": [
+        {
+          "id": "lq-miami-experiences.when-past"
+        },
+        {
+          "id": "pattern.u07_l04.dated",
+          "form": "sujeto + pasado simple + tiempo terminado"
+        },
+        {
+          "id": "grammar.past_vs_perfect"
+        },
+        {
+          "id": "lex.u07_l04_v04",
+          "form": "photo"
+        },
+        {
+          "id": "lex.u04_l03_v06",
+          "form": "take"
+        },
+        {
+          "id": "form.u04_l03.4",
+          "form": "took"
+        },
+        {
+          "id": "form.u04_l04.1",
+          "form": "did"
+        },
+        {
+          "id": "lex.u06_l02_v01",
+          "form": "when"
+        },
+        {
+          "id": "lex.u01_l01_v05",
+          "form": "you"
+        },
+        {
+          "id": "form.u02_l03.1",
+          "form": "the"
+        },
+        {
+          "id": "lex.miami.taken",
+          "form": "taken"
+        },
+        {
+          "id": "lex.miami.when-did",
+          "form": "when did"
+        }
+      ]
+    },
+    "miami-challenge-museum-last-year": {
+      "digest": "5331d95826cf945449bc8bbfaf6300b75069ed87e1e9ca2adfbdf1cf63b6fc7d",
+      "requires": [
+        {
+          "id": "lq-miami-experiences.when-past"
+        },
+        {
+          "id": "pattern.u07_l04.dated",
+          "form": "sujeto + pasado simple + tiempo terminado"
+        },
+        {
+          "id": "grammar.past_vs_perfect"
+        },
+        {
+          "id": "lex.u07_l02_v05",
+          "form": "museum"
+        },
+        {
+          "id": "lex.u07_l04_v01",
+          "form": "last year"
+        },
+        {
+          "id": "lex.u04_l03_v01",
+          "form": "go"
+        },
+        {
+          "id": "form.u04_l03.1",
+          "form": "went"
+        },
+        {
+          "id": "form.u07_l01.1",
+          "form": "have"
+        },
+        {
+          "id": "form.u07_l01.3",
+          "form": "been"
+        },
+        {
+          "id": "lex.u01_l01_v04",
+          "form": "I"
+        },
+        {
+          "id": "form.u02_l03.1",
+          "form": "the"
+        },
+        {
+          "id": "form.u04_l03.5",
+          "form": "to"
+        },
+        {
+          "id": "lex.miami.last",
+          "form": "last"
+        }
+      ]
+    },
+    "miami-challenge-pending-bag": {
+      "digest": "e30a6dcccf2bfe805d32afdaecd141e7250b792169e5a4e96f1cfa541a354670",
+      "requires": [
+        {
+          "id": "lq-miami-experiences.ready"
+        },
+        {
+          "id": "pattern.miami.checklist-status",
+          "form": "have / has + participio con already, just o yet"
+        },
+        {
+          "id": "grammar.perfect_yet"
+        },
+        {
+          "id": "published.miami.card-1.word-3",
+          "form": "yet"
+        },
+        {
+          "id": "form.u07_l03.1",
+          "form": "packed"
+        },
+        {
+          "id": "lex.u06_l03_v02",
+          "form": "bag"
+        },
+        {
+          "id": "form.u07_l01.2",
+          "form": "has"
+        },
+        {
+          "id": "form.u07_l02.3",
+          "form": "haven't"
+        },
+        {
+          "id": "form.u07_l03.4",
+          "form": "hasn't"
+        },
+        {
+          "id": "form.u02_l02.12",
+          "form": "she"
+        },
+        {
+          "id": "form.u02_l03.1",
+          "form": "the"
+        }
+      ]
+    },
+    "miami-challenge-already-passport": {
+      "digest": "bf8484c8c05ce7d757c5b508b9bbfdc0aa10bcdf2a0d9be7c2d3f3da7e0a38d4",
+      "requires": [
+        {
+          "id": "lq-miami-experiences.ready"
+        },
+        {
+          "id": "pattern.miami.checklist-status",
+          "form": "have / has + participio con already, just o yet"
+        },
+        {
+          "id": "grammar.perfect_yet"
+        },
+        {
+          "id": "lex.u07_l02_v01",
+          "form": "ever"
+        },
+        {
+          "id": "published.miami.card-1.word-3",
+          "form": "yet"
+        },
+        {
+          "id": "form.u07_l03.1",
+          "form": "packed"
+        },
+        {
+          "id": "lex.u07_l03_v06",
+          "form": "passport"
+        },
+        {
+          "id": "published.miami.card-1.word-1",
+          "form": "already"
+        },
+        {
+          "id": "form.u07_l01.7",
+          "form": "I've"
+        },
+        {
+          "id": "lex.u01_l01_v06",
+          "form": "my"
+        }
+      ]
+    },
+    "miami-challenge-just-ticket": {
+      "digest": "d627320093f68061738b43154c08add90e09f59f5ab425d3a01d1913c378e68b",
+      "requires": [
+        {
+          "id": "lq-miami-experiences.ready"
+        },
+        {
+          "id": "pattern.miami.checklist-status",
+          "form": "have / has + participio con already, just o yet"
+        },
+        {
+          "id": "grammar.perfect_yet"
+        },
+        {
+          "id": "lex.u02_l03_v04",
+          "form": "never"
+        },
+        {
+          "id": "published.miami.card-1.word-3",
+          "form": "yet"
+        },
+        {
+          "id": "lex.u06_l01_v04",
+          "form": "ticket"
+        },
+        {
+          "id": "form.u07_l03.2",
+          "form": "bought"
+        },
+        {
+          "id": "published.miami.card-1.word-2",
+          "form": "just"
+        },
+        {
+          "id": "form.u07_l01.7",
+          "form": "I've"
+        },
+        {
+          "id": "form.u02_l03.1",
+          "form": "the"
+        }
+      ]
+    },
+    "miami-challenge-cloze-abroad-question": {
+      "digest": "5d93aa492c54920c78714ce91637ceba4cac77a10455396b979f5e80571b477a",
+      "requires": [
+        {
+          "id": "lq-miami-experiences.ever"
+        },
+        {
+          "id": "pattern.u07_l02.experience",
+          "form": "Have / Has + sujeto + ever + participio?"
+        },
+        {
+          "id": "grammar.perfect_questions"
+        },
+        {
+          "id": "lex.u07_l02_v01",
+          "form": "ever"
+        },
+        {
+          "id": "lex.u07_l02_v02",
+          "form": "abroad"
+        },
+        {
+          "id": "form.u07_l01.1",
+          "form": "have"
+        },
+        {
+          "id": "form.u07_l01.3",
+          "form": "been"
+        },
+        {
+          "id": "lex.u01_l01_v05",
+          "form": "you"
+        }
+      ]
+    },
+    "miami-challenge-cloze-photo-experience": {
+      "digest": "bb655de25bd67dd826d650f023ac5e1828631a723124d0da93a1fb27f19a9125",
+      "requires": [
+        {
+          "id": "lq-miami-experiences.ever"
+        },
+        {
+          "id": "pattern.u07_l01.experience",
+          "form": "sujeto + have / has + participio"
+        },
+        {
+          "id": "grammar.perfect_experiences"
+        },
+        {
+          "id": "lex.u07_l04_v04",
+          "form": "photo"
+        },
+        {
+          "id": "form.u07_l01.1",
+          "form": "have"
+        },
+        {
+          "id": "lex.u01_l01_v04",
+          "form": "I"
+        },
+        {
+          "id": "form.u04_l04.11",
+          "form": "a"
+        },
+        {
+          "id": "lex.miami.taken",
+          "form": "taken"
+        }
+      ]
+    },
+    "miami-challenge-cloze-photo-last-year": {
+      "digest": "1aa2a5312b4fb34bc961594058ae4a1fabf8c0387ba51058c02fa82f703d39b5",
+      "requires": [
+        {
+          "id": "lq-miami-experiences.when-past"
+        },
+        {
+          "id": "pattern.u07_l04.dated",
+          "form": "sujeto + pasado simple + tiempo terminado"
+        },
+        {
+          "id": "grammar.past_vs_perfect"
+        },
+        {
+          "id": "lex.u07_l02_v05",
+          "form": "museum"
+        },
+        {
+          "id": "lex.u07_l04_v01",
+          "form": "last year"
+        },
+        {
+          "id": "lex.u07_l04_v04",
+          "form": "photo"
+        },
+        {
+          "id": "form.u04_l03.4",
+          "form": "took"
+        },
+        {
+          "id": "lex.u01_l01_v04",
+          "form": "I"
+        },
+        {
+          "id": "form.u04_l04.11",
+          "form": "a"
+        },
+        {
+          "id": "form.u02_l03.1",
+          "form": "the"
+        },
+        {
+          "id": "form.u07_l04.10",
+          "form": "at"
+        },
+        {
+          "id": "lex.miami.last",
+          "form": "last"
+        }
+      ]
+    },
+    "miami-challenge-cloze-ticket-pending": {
+      "digest": "b6f9f72bec497ffba5b1ca720d2533b32788f5e171b3f842f2062f388f8e5d7c",
+      "requires": [
+        {
+          "id": "lq-miami-experiences.ready"
+        },
+        {
+          "id": "pattern.miami.checklist-status",
+          "form": "have / has + participio con already, just o yet"
+        },
+        {
+          "id": "grammar.perfect_yet"
+        },
+        {
+          "id": "published.miami.card-1.word-3",
+          "form": "yet"
+        },
+        {
+          "id": "lex.u06_l01_v04",
+          "form": "ticket"
+        },
+        {
+          "id": "form.u07_l03.2",
+          "form": "bought"
+        },
+        {
+          "id": "form.u07_l01.1",
+          "form": "have"
+        },
+        {
+          "id": "lex.u01_l01_v04",
+          "form": "I"
+        },
+        {
+          "id": "lex.u01_l01_v06",
+          "form": "my"
+        },
+        {
+          "id": "form.u07_l03.10",
+          "form": "not"
+        }
+      ]
+    },
+    "miami-challenge-cloze-bag-recent": {
+      "digest": "00671da0f92428e340d7c01052038747a8c54109c2cb8a703c7eac6a1171b97a",
+      "requires": [
+        {
+          "id": "lq-miami-experiences.ready"
+        },
+        {
+          "id": "pattern.miami.checklist-status",
+          "form": "have / has + participio con already, just o yet"
+        },
+        {
+          "id": "grammar.perfect_yet"
+        },
+        {
+          "id": "form.u07_l03.1",
+          "form": "packed"
+        },
+        {
+          "id": "lex.u06_l03_v02",
+          "form": "bag"
+        },
+        {
+          "id": "published.miami.card-1.word-2",
+          "form": "just"
+        },
+        {
+          "id": "form.u07_l01.2",
+          "form": "has"
+        },
+        {
+          "id": "form.u02_l02.12",
+          "form": "she"
+        },
+        {
+          "id": "form.u02_l03.1",
+          "form": "the"
+        }
+      ]
+    },
+    "miami-challenge-read-experience-abroad": {
+      "digest": "ebc6e6a24c169aaa65454c9f19a21230a2673792af3344dc2312525e4359a79b",
+      "requires": [
+        {
+          "id": "lq-miami-experiences.ever"
+        },
+        {
+          "id": "pattern.u07_l01.experience",
+          "form": "sujeto + have / has + participio"
+        },
+        {
+          "id": "grammar.perfect_experiences"
+        },
+        {
+          "id": "lex.u07_l01_v05",
+          "form": "once"
+        },
+        {
+          "id": "lex.u02_l03_v04",
+          "form": "never"
+        },
+        {
+          "id": "lex.u07_l02_v02",
+          "form": "abroad"
+        },
+        {
+          "id": "lex.u07_l02_v03",
+          "form": "train"
+        },
+        {
+          "id": "form.u07_l01.3",
+          "form": "been"
+        },
+        {
+          "id": "form.u07_l01.7",
+          "form": "I've"
+        },
+        {
+          "id": "form.u02_l03.1",
+          "form": "the"
+        },
+        {
+          "id": "lex.miami.taken",
+          "form": "taken"
+        },
+        {
+          "id": "lex.miami.taken-the-train",
+          "form": "taken the train"
+        }
+      ]
+    },
+    "miami-challenge-read-photo-timeline": {
+      "digest": "c8387fbdb0ea154c841cd3fbf56879a0a79f92a57296dad68fef788f53f35494",
+      "requires": [
+        {
+          "id": "lq-miami-experiences.when-past"
+        },
+        {
+          "id": "pattern.u07_l04.dated",
+          "form": "sujeto + pasado simple + tiempo terminado"
+        },
+        {
+          "id": "grammar.past_vs_perfect"
+        },
+        {
+          "id": "lex.u07_l02_v05",
+          "form": "museum"
+        },
+        {
+          "id": "lex.u07_l04_v01",
+          "form": "last year"
+        },
+        {
+          "id": "lex.u07_l04_v04",
+          "form": "photo"
+        },
+        {
+          "id": "form.u04_l03.4",
+          "form": "took"
+        },
+        {
+          "id": "form.u07_l04.4",
+          "form": "took a photo"
+        },
+        {
+          "id": "lex.u04_l01_v01",
+          "form": "yesterday"
+        },
+        {
+          "id": "form.u07_l01.2",
+          "form": "has"
+        },
+        {
+          "id": "lex.u01_l01_v04",
+          "form": "I"
+        },
+        {
+          "id": "form.u02_l02.12",
+          "form": "she"
+        },
+        {
+          "id": "form.u01_l03.1",
+          "form": "it"
+        },
+        {
+          "id": "form.u04_l04.11",
+          "form": "a"
+        },
+        {
+          "id": "form.u02_l03.1",
+          "form": "the"
+        },
+        {
+          "id": "form.u07_l04.10",
+          "form": "at"
+        },
+        {
+          "id": "lex.miami.taken",
+          "form": "taken"
+        },
+        {
+          "id": "lex.miami.taken-a-photo",
+          "form": "taken a photo"
+        },
+        {
+          "id": "lex.miami.last",
+          "form": "last"
+        }
+      ]
+    },
+    "miami-challenge-read-picnic-pending": {
+      "digest": "125e6894bbd7b3b50cb9cc9373d7b97254e3492fe0ea936426c7bad7bf7b9f14",
+      "requires": [
+        {
+          "id": "lq-miami-experiences.ready"
+        },
+        {
+          "id": "pattern.miami.checklist-status",
+          "form": "have / has + participio con already, just o yet"
+        },
+        {
+          "id": "grammar.perfect_yet"
+        },
+        {
+          "id": "lex.u07_l01_v02",
+          "form": "food"
+        },
+        {
+          "id": "published.miami.card-1.word-3",
+          "form": "yet"
+        },
+        {
+          "id": "form.u07_l03.1",
+          "form": "packed"
+        },
+        {
+          "id": "form.u07_l03.2",
+          "form": "bought"
+        },
+        {
+          "id": "published.miami.card-1.word-1",
+          "form": "already"
+        },
+        {
+          "id": "form.u07_l01.7",
+          "form": "I've"
+        },
+        {
+          "id": "form.u07_l02.3",
+          "form": "haven't"
+        },
+        {
+          "id": "lex.u02_l01_v06",
+          "form": "water"
+        },
+        {
+          "id": "lex.u01_l01_v04",
+          "form": "I"
+        },
+        {
+          "id": "form.u02_l03.1",
+          "form": "the"
+        }
+      ]
+    },
+    "miami-challenge-read-recent-promise": {
+      "digest": "67367580468063586b1183271abef858c9ce2b38bd1e0047c7c9a54c423ae5b9",
+      "requires": [
+        {
+          "id": "lq-miami-experiences.ready"
+        },
+        {
+          "id": "pattern.miami.checklist-status",
+          "form": "have / has + participio con already, just o yet"
+        },
+        {
+          "id": "grammar.perfect_yet"
+        },
+        {
+          "id": "published.miami.card-1.word-3",
+          "form": "yet"
+        },
+        {
+          "id": "lex.u07_l03_v02",
+          "form": "pack"
+        },
+        {
+          "id": "form.u07_l03.1",
+          "form": "packed"
+        },
+        {
+          "id": "lex.u06_l03_v02",
+          "form": "bag"
+        },
+        {
+          "id": "form.u06_l01.4",
+          "form": "tickets"
+        },
+        {
+          "id": "form.u07_l03.2",
+          "form": "bought"
+        },
+        {
+          "id": "published.miami.card-1.word-2",
+          "form": "just"
+        },
+        {
+          "id": "form.u07_l03.4",
+          "form": "hasn't"
+        },
+        {
+          "id": "form.u06_l03.1",
+          "form": "will"
+        },
+        {
+          "id": "form.u02_l02.13",
+          "form": "he"
+        },
+        {
+          "id": "form.u01_l03.1",
+          "form": "it"
+        },
+        {
+          "id": "form.u02_l03.1",
+          "form": "the"
+        },
+        {
+          "id": "lex.miami.his",
+          "form": "his"
+        },
+        {
+          "id": "lex.miami.weve",
+          "form": "we've"
+        }
+      ]
+    }
+  }
+}

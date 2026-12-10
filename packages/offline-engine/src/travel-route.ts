@@ -82,6 +82,14 @@ export function routeCardUpdate(chapterId: string) {
   return Object.hasOwn(routeCardRevisions, chapterId) ? routeCardRevisions[chapterId] : undefined;
 }
 
+export const miamiHongKongHandoff = {
+  from: 'miami',
+  destinationId: 'new-york',
+  title: 'Invitación a Hong Kong',
+  message:
+    'El club de Miami te invita a un intercambio con viajeros de Hong Kong. Ya puedes consultar la tarjeta de Hong Kong.',
+};
+
 export const route: Destination[] = [
   {
     id: homeChapterDetails.id,
@@ -166,11 +174,12 @@ export const route: Destination[] = [
     location: 'Estados Unidos',
     continent: 'América del Norte',
     description:
-      'Cruza la ciudad para un encuentro de viajeros y conversa sobre lo que ya conoces.',
-    goals: ['Hablar de experiencias', 'Revisar preparativos'],
+      'Lleva la postal de Lisboa a un encuentro de viajeros en Bayfront Park y prepara una salida con un grupo nuevo.',
+    goals: ['Hablar de experiencias', 'Pedir detalles del pasado', 'Revisar preparativos'],
     band: 'A2',
     position: [-80, 26],
     unitId: 'u07',
+    storyPublished: true,
   },
   {
     id: 'new-york',

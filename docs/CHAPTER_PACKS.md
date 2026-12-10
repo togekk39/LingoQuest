@@ -49,3 +49,7 @@ To reproduce the v17 migration from v16, use `npm run packs:chapters -- --split-
 Catalog v18 retains the v17 core bytes and ships voice revision 2 for all destinations. Clients fetch the MP3 sequence listed in each chunk at `voice/chunks/<sha256>.bin`. The manifest pins each chunk and each MP3 by digest and length. Older catalogs continue to use their published delivery format. The MP3 URLs also support inspection and representative samples.
 
 Export the current inventory with `npm run --silent voices:audit -- --requirements`. Use the pinned renderer with `--production` to render the non-assessment requests, or download the shard artifacts from the **Render pinned chapter voices** workflow. To assemble v18, run `npm run voices:publish -- <inventory.json> <candidate-directories...>`. The assembler checks the exact requests, PCM-derived measurements and media checksums, preserves historical assessment bytes and writes immutable manifests and chunks. After updating the catalog pointer, refresh and verify the coverage reports. [Voice validation](PHASE_5D_VOICE_VALIDATION.md)
+
+### Miami development package
+
+Catalog v21 serves Miami core revision 8 with voice revision 4 to builds that support the experience scenario. Keep catalog v20, Miami core revision 7 and Miami voice revision 3 available for existing builds. The v21 preview retains the Home through Lisbon entries from v20. Hong Kong continues to use the published `new-york` card. [Miami validation](PHASE_5D_MIAMI_VALIDATION.md)

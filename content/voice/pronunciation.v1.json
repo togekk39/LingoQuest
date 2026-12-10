@@ -40,6 +40,12 @@
     "USD": ["US dollar", "US dollars", "cent", "cents"]
   },
   "contextOverrides": {
+    "biscayne.bay": {
+      "text": "Biscayne",
+      "spoken": "Biscayne",
+      "phonemes": "bɪsˈkeɪn",
+      "requireContext": false
+    },
     "meet-you.clear-t": {
       "text": "nice to meet you",
       "spoken": "nice to meet you",
@@ -51,11 +57,26 @@
     "live.verb": { "text": "live", "spoken": "live", "phonemes": "lɪv" },
     "live.adjective": { "text": "live", "spoken": "live", "phonemes": "laɪv" },
     "close.verb": { "text": "close", "spoken": "close", "phonemes": "kloʊz", "en-GB": "kləʊz" },
-    "close.adjective": { "text": "close", "spoken": "close", "phonemes": "kloʊs", "en-GB": "kləʊs" },
+    "close.adjective": {
+      "text": "close",
+      "spoken": "close",
+      "phonemes": "kloʊs",
+      "en-GB": "kləʊs"
+    },
     "present.noun": { "text": "present", "spoken": "present", "phonemes": "ˈpɹɛzənt" },
     "present.verb": { "text": "present", "spoken": "present", "phonemes": "pɹɪˈzɛnt" },
-    "record.noun": { "text": "record", "spoken": "record", "phonemes": "ˈɹɛkəɹd", "en-GB": "ˈɹɛkɔːd" },
-    "record.verb": { "text": "record", "spoken": "record", "phonemes": "ɹɪˈkɔɹd", "en-GB": "ɹɪˈkɔːd" }
+    "record.noun": {
+      "text": "record",
+      "spoken": "record",
+      "phonemes": "ˈɹɛkəɹd",
+      "en-GB": "ˈɹɛkɔːd"
+    },
+    "record.verb": {
+      "text": "record",
+      "spoken": "record",
+      "phonemes": "ɹɪˈkɔɹd",
+      "en-GB": "ɹɪˈkɔːd"
+    }
   },
   "properNames": {
     "Inês": { "phonemes": "iˈnɛʃ" },

@@ -257,6 +257,7 @@ export function exactRpgAssessment(
     ...Object.values(step.scenarioTurn?.action === 'plan' ? step.scenarioTurn.targets : {}).map(
       (targets) => ({ targets }),
     ),
+    ...(step.scenarioTurn?.action === 'experience' ? [{ targets: step.scenarioTurn.targets }] : []),
     ...(eventTurn?.eventTargets ?? []),
     ...(step.scenarioTurn?.action === 'team' ? (step.scenarioTurn.taskTargets ?? []) : []),
     ...errorTargets,

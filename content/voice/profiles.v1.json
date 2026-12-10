@@ -1045,6 +1045,21 @@
       },
       "licenseReview": "upstream-apache-2.0"
     },
+    "miami.leo.us.v1": {
+      "voiceProfileId": "miami.leo.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "am_echo",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
+      "licenseReview": "upstream-apache-2.0"
+    },
     "miami.luis.us.v1": {
       "voiceProfileId": "miami.luis.us.v1",
       "status": "candidate",
@@ -1062,6 +1077,21 @@
         "date": "2026-12-04",
         "scope": "batch-direction"
       },
+      "licenseReview": "upstream-apache-2.0"
+    },
+    "miami.maya.us.v1": {
+      "voiceProfileId": "miami.maya.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelId": "kokoro-82m",
+      "modelVersion": "1.0-int8",
+      "voiceId": "af_nova",
+      "locale": "en-US",
+      "accent": "en-US",
+      "defaultRate": 1,
+      "pronunciationLexiconVersion": "en.v1",
+      "licenseReference": "kokoro-v1.0",
+      "modelKey": "kokoro-v1.0-int8",
       "licenseReview": "upstream-apache-2.0"
     },
     "miami.nico.us.v1": {
@@ -1627,8 +1657,16 @@
       "profileIds": ["miami.kim.us.v1"],
       "aliases": []
     },
+    "miami.leo": {
+      "profileIds": ["miami.leo.us.v1"],
+      "aliases": []
+    },
     "miami.luis": {
       "profileIds": ["miami.luis.us.v1"],
+      "aliases": []
+    },
+    "miami.maya": {
+      "profileIds": ["miami.maya.us.v1"],
       "aliases": []
     },
     "miami.nico": {

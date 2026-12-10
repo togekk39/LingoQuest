@@ -139,7 +139,7 @@ class PronunciationLexicon:
         overrides = dict(self.proper_names)
         if context in self.contexts:
             entry = self.contexts[context]
-            overrides[entry['text']] = entry
+            overrides[entry['text'].casefold()] = entry
         alternatives = '|'.join(re.escape(word) for word in overrides)
         parts = re.split(rf'\b({alternatives})\b', text, flags=re.I)
         phonemes = []

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { dirname } from 'node:path';
 import { route } from '@lingoquest/offline-engine';
 import { chapter, travelPracticeSteps } from '../packages/offline-engine/src/travel-content';
 import { travelStepVocabulary } from '../packages/offline-engine/src/travel-vocabulary';
@@ -17,6 +18,8 @@ import {
   CHAPTER_PACK_SCHEMA_VERSION,
   CHAPTER_CATALOG_FILE,
   NPC_VOICE_PACK_REVISION,
+  canonicalStringify,
+  chapterCardRevision,
   npcVoiceKey,
   chapterCatalogSchema,
   chapterLessonPhrases,
@@ -264,6 +267,24 @@ async function main() {
         catalog.chapters[id].revision >= previousCatalog.chapters[id].revision,
         `Current catalog rolls back ${id}.`,
       );
+    if (catalogVersion === 21) {
+      const { miami, ...otherChapters } = catalog.chapters;
+      const { miami: previous, ...previousChapters } = previousCatalog.chapters;
+      assert.deepEqual(
+        otherChapters,
+        previousChapters,
+        'Miami publication changes another chapter',
+      );
+      assert.equal(miami.revision, previous.revision + 1);
+      assert.equal(miami.voicePack?.revision, (previous.voicePack?.revision ?? 0) + 1);
+      const next = await readChapter(miami.revision, 'miami');
+      const old = await readChapter(previous.revision, 'miami');
+      assert.equal(chapterCardRevision(next), chapterCardRevision(old));
+      assert.deepEqual(
+        [next.lesson, next.additionalLessons, next.unit],
+        [old.lesson, old.additionalLessons, old.unit],
+      );
+    }
     let later = catalog;
     for (let version = catalogVersion - 1; version >= 1; version--) {
       const earlier = version === catalogVersion - 1 ? previousCatalog : await readCatalog(version);
@@ -290,6 +311,7 @@ async function main() {
       'Use voices:publish to assemble the production catalog from verified neural renders.',
     );
   const requested = process.argv.find((arg) => arg.startsWith('--chapter='))?.slice(10);
+  const stagedCore = process.argv.find((arg) => arg.startsWith('--stage-core='))?.slice(13);
   const targets = requested ? route.filter(({ id }) => id === requested) : route;
   const splitVoice = process.argv.includes('--split-voice');
   if (splitVoice && (catalogVersion !== splitVoiceCatalog || requested))
@@ -297,6 +319,8 @@ async function main() {
   const revision = Number(process.env.CHAPTER_PACK_REVISION ?? (splitVoice ? '22' : '1'));
   if (!targets.length || !Number.isInteger(revision) || revision < 1 || revision > 999999)
     throw new Error('Provide a route chapter ID and an integer revision between 1 and 999999.');
+  if (stagedCore && (!requested || splitVoice))
+    throw new Error('Stage one chapter core before publishing its verified production voice.');
   const voiceRevision = Number(process.env.VOICE_PACK_REVISION ?? '1');
   if (!Number.isInteger(voiceRevision) || voiceRevision < 1 || voiceRevision > 999999)
     throw new Error('Provide an integer voice pack revision between 1 and 999999.');
@@ -348,6 +372,42 @@ async function main() {
       ),
       id,
     );
+    const core = {
+      format: CHAPTER_PACK_FORMAT,
+      schemaVersion: CHAPTER_PACK_SCHEMA_VERSION,
+      revision,
+      chapterId: id,
+      lesson,
+      additionalLessons,
+      ...(unit && { unit }),
+      ...(authored && { story: authored.story as unknown as ChapterPack['story'] }),
+      images: await loadChapterImages(id),
+    };
+    if (stagedCore) {
+      assert.ok(
+        revision > previousCatalog.chapters[id].revision,
+        `${id}: choose a new core revision`,
+      );
+      const unchangedCards =
+        canonicalStringify([lesson, additionalLessons]) ===
+        canonicalStringify([previous.lesson, previous.additionalLessons]);
+      const npcKeys = authored ? adventureNpcPhrases(authored.story).map(npcVoiceKey) : [];
+      const text = serializeChapterPack({
+        ...core,
+        ...(unchangedCards && { cardRevision: chapterCardRevision(previous) }),
+        audio: {},
+        voicePack: {
+          id,
+          audioKeys: [...new Set([...phrases, ...npcKeys])].sort(),
+          materialRevision: revision,
+        },
+      });
+      parseChapterPack(text, id);
+      await mkdir(dirname(stagedCore), { recursive: true });
+      await writeFile(stagedCore, text);
+      console.log(`Staged ${id} revision ${revision} (${Buffer.byteLength(text)} core bytes).`);
+      return;
+    }
     const previousAudio = current.voicePack
       ? await checkSplitVoicePack(root, previous, current.voicePack)
       : previous.audio;
@@ -384,18 +444,7 @@ async function main() {
       for (const [phrase, clip] of Object.entries(previousAudio)) audio[phrase] ??= clip;
     await publishChapter(
       catalog,
-      {
-        format: CHAPTER_PACK_FORMAT,
-        schemaVersion: CHAPTER_PACK_SCHEMA_VERSION,
-        revision,
-        chapterId: id,
-        lesson,
-        additionalLessons,
-        ...(unit && { unit }),
-        ...(authored && { story: authored.story as unknown as ChapterPack['story'] }),
-        images: await loadChapterImages(id),
-        audio,
-      },
+      { ...core, audio },
       current.voicePack ? { revision: voiceRevision } : undefined,
     );
   }

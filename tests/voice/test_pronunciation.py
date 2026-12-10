@@ -74,6 +74,16 @@ class VoicePronunciationTest(unittest.TestCase):
         phonemes = self.lexicon.phonemes(normalized, 'en-US', None, lambda fragment, locale: fragment.strip())
         self.assertEqual(phonemes, 'iˈnɛʃ is in bɛˈlɛŋ.')
 
+    def test_miami_biscayne_context_keeps_the_place_and_vowel(self):
+        text = 'We took a photo of Biscayne Bay.'
+        context = 'biscayne.bay'
+        self.assertEqual(self.lexicon.normalize(text, 'en-US', context), text)
+        phonemize = lambda fragment, locale: fragment.strip()
+        self.assertEqual(
+            self.lexicon.phonemes(text, 'en-US', context, phonemize),
+            'We took a photo of bɪsˈkeɪn Bay.',
+        )
+
     def test_clear_greeting_releases_t_only_when_requested(self):
         phrase = 'Nice to meet you'
         context = 'meet-you.clear-t'

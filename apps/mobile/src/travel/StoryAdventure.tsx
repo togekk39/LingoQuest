@@ -1,6 +1,7 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import {
   AccessibilityInfo,
+  Image,
   Platform,
   Pressable,
   StyleSheet,
@@ -275,6 +276,7 @@ export function StoryAdventure({
       ? plan.venues.find(({ id }) => id === world.confirmed?.venueId)?.art
       : undefined;
   const sceneArt = activePlanArt ?? scene.art;
+  const dialogueImage = dialogue?.image && images?.[dialogue.image.art];
 
   const teachingSpeaker =
     activeCheckpoint && encounterMission
@@ -475,6 +477,16 @@ export function StoryAdventure({
         {closeControl}
       </View>
       {!dialogue.npc && <Text style={s.body}>{dialogue.text}</Text>}
+      {dialogue.image && dialogueImage && (
+        <Image
+          accessible
+          accessibilityRole="image"
+          accessibilityLabel={dialogue.image.alt}
+          resizeMode="cover"
+          source={dialogueImage}
+          style={{ width: '100%', aspectRatio: 1.5, borderRadius: 8 }}
+        />
+      )}
       {dialogue.line && (
         <StoryPhrase
           line={dialogue.line}

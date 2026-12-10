@@ -5,6 +5,7 @@ import type {
   TeamScenarioTurn,
 } from '@lingoquest/course-pack';
 import { eventScenarioVoiceLines } from '../packages/offline-engine/src/event-scenario';
+import { experienceScenarioPhrases } from '../packages/offline-engine/src/experience-scenario';
 import {
   evaluatePlanTurn,
   formatPlanTime,
@@ -251,6 +252,12 @@ export function scenarioVoiceLines(mission: TravelMission): VoiceLine[] {
   if (scenario.kind === 'plan') return planVoiceLines(scenario, mission);
   if (scenario.kind === 'timeline')
     return eventScenarioVoiceLines(scenario).map(({ speaker, line }) => ({
+      speaker,
+      text: line.en,
+      scope: 'authored',
+    }));
+  if (scenario.kind === 'experience')
+    return experienceScenarioPhrases(scenario).map(({ speaker, line }) => ({
       speaker,
       text: line.en,
       scope: 'authored',

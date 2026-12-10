@@ -708,6 +708,10 @@ function AppContent({ onMotionPreference }: { onMotionPreference: (value: boolea
           finishFlow();
           showChapterMap(currentChapterId);
         }}
+        onOpenMiamiStudy={() => {
+          finishFlow();
+          openChapter('miami');
+        }}
         onRefresh={() => void refresh().catch((e) => setNotice(e.message))}
         onVoiceSettings={openVoiceSettings}
       />,

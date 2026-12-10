@@ -125,6 +125,7 @@ export interface StoryDialogue {
   title?: string;
   text: string;
   line?: { en: string; es: string };
+  image?: { art: string; alt: string };
   canRepair?: true;
   tip?: string;
   exampleLabel?: string;
@@ -187,7 +188,10 @@ export interface StoryView {
   origin: string;
   scene: Omit<StoryScene, 'hotspots'>;
   hotspots: Omit<StoryHotspot, 'requires' | 'effects'>[];
-  dialogue?: Pick<StoryDialogue, 'id' | 'title' | 'text' | 'line' | 'tip' | 'exampleLabel'> & {
+  dialogue?: Pick<
+    StoryDialogue,
+    'id' | 'title' | 'text' | 'line' | 'image' | 'tip' | 'exampleLabel'
+  > & {
     npc?: StoryNpc;
     choices: Pick<Interaction, 'id' | 'label' | 'supplemental'>[];
     repairPhrases?: readonly StoryRepair[];
@@ -556,6 +560,7 @@ export function readStory(
       title: node.title && personalize(node.title),
       text: personalize(node.text),
       line: node.line && { en: personalize(node.line.en), es: personalize(node.line.es) },
+      ...(node.image && { image: node.image }),
       ...(node.canRepair && node.npcId && node.line && { repairPhrases: definition.repairPhrases }),
       tip: node.tip && personalize(node.tip),
       exampleLabel: node.exampleLabel,

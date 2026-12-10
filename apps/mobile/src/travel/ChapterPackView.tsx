@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Image, Pressable, Text, View } from 'react-native';
 import { BookOpen, Compass, Square, Volume2 } from 'lucide-react-native';
-import { chapterMaterialRevision, type ChapterPack } from '@lingoquest/course-pack';
+import { chapterCardRevision, type ChapterPack } from '@lingoquest/course-pack';
 import {
   canStartTravelMission,
   cardListeningItem,
@@ -142,7 +142,7 @@ export function ChapterPackView({
   useEffect(() => {
     if (!pack) return;
     void api('/v1/learning/chapter-card', {
-      id: `${chapterId}-${chapterMaterialRevision(pack)}-card-${lessonIndex + 1}-grammar`,
+      id: `${chapterId}-${chapterCardRevision(pack)}-card-${lessonIndex + 1}-grammar`,
       chapterId,
       revision: pack.revision,
       cardNumber: lessonIndex + 1,

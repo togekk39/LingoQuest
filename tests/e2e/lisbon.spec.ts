@@ -28,7 +28,7 @@ test('Lisbon uses mobile English turns to keep a changed plan and send the simul
   context,
   request,
 }) => {
-  test.setTimeout(300_000);
+  test.setTimeout(480_000);
   await page.setViewportSize({ width: 390, height: 844 });
   const catalog: ChapterCatalog = await (
     await request.get(`/chapter-packs/${CHAPTER_CATALOG_FILE}`)
@@ -187,4 +187,24 @@ test('Lisbon uses mobile English turns to keep a changed plan and send the simul
     before: { venueId: 'river', start: 960 },
     after: { venueId: 'reading', start: 1020 },
   });
+  expect(saved.story?.events['lisbon-miami-postcard-read']).toBe(true);
+  await page.getByTestId('story-passport').click();
+  await expect(page.getByText(/^Lisboa · /)).toBeVisible();
+  await context.setOffline(false);
+  await click(page, 'Continuar a Miami');
+  await expect(page.getByTestId('chapter-lesson-miami')).toBeVisible({
+    timeout: initialChapterTimeout,
+  });
+  await context.setOffline(true);
+  await click(page, 'Explorar aventura de este capítulo');
+  await expect(page.getByTestId('story-scene-miami-postcard-scene')).toBeVisible();
+  await page.getByTestId('story-hotspot-miami-lisbon-postcard-open').click();
+  await page.getByTestId('story-choice-miami-share-postcard').click();
+  await expect(page.getByTestId('story-choice-miami-postcard-start')).toBeVisible();
+  const extended = (await state(page)) as OfflineState;
+  expect(extended.chapterProgress?.miami?.story?.events['miami-lisbon-postcard-shared']).toBe(true);
+  expect(extended.chapterProgress?.miami?.story?.flags['miami-arrived-with-postcard']).toBe(
+    'carried',
+  );
+  expect(extended.chapterProgress?.chile).toEqual(saved);
 });

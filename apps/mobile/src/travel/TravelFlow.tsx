@@ -25,6 +25,8 @@ import {
 import {
   chapter as homeChapter,
   eventScenarioReady,
+  experienceTurnHasSpeaker,
+  experienceTurnReady,
   menuReplyAudio,
   teamTurnReady,
   planTurnReady,
@@ -71,6 +73,7 @@ import { useTheme } from '../theme';
 import { Celebration } from '../motion';
 import { useChapterAudio } from './useChapterAudio';
 import { EventJournal } from './EventJournal';
+import { ExperienceBoard } from './ExperienceBoard';
 import { PlanBoard } from './PlanBoard';
 import { TeamBoard } from './TeamBoard';
 import { ScenarioBoard } from './ScenarioBoard';
@@ -339,11 +342,21 @@ export function TravelFlow({
     current.scenario && 'kind' in current.scenario && current.scenario.kind === 'plan'
       ? current.scenario
       : undefined;
+  const experience =
+    scenario && 'kind' in scenario && scenario.kind === 'experience' ? scenario : undefined;
+  const experienceTurn = scenarioTurn?.action === 'experience' ? scenarioTurn : undefined;
+  const experienceState =
+    current.scenario && 'kind' in current.scenario && current.scenario.kind === 'experience'
+      ? current.scenario
+      : undefined;
+  const experienceInquiry =
+    !!experience && !!experienceTurn && experienceTurnHasSpeaker(experience, experienceTurn);
   const isInquiry = scenarioTurn?.action === 'inquire';
   const moreQuestions =
     !!(isInquiry && timeline && !eventScenarioReady(timeline, eventState)) ||
     !!(teamTurn && !teamTurnReady(teamTurn, teamState)) ||
-    !!(plan && planTurn && !planTurnReady(planTurn, plan, planState));
+    !!(plan && planTurn && !planTurnReady(planTurn, plan, planState)) ||
+    !!(experienceTurn && !experienceTurnReady(experienceTurn, experienceState));
   const planningOrder = scenarioTurn?.action === 'request' && !scenarioResultAccepted;
   const showScenarioMenu =
     planningOrder ||
@@ -658,7 +671,9 @@ export function TravelFlow({
             <Action journal busy={busy} onPress={advance} style={inline && s.storyAction}>
               {current.result.correct || current.result.communicationOnly || selfCheck
                 ? moreQuestions
-                  ? teamTurn || (planTurn && planTurn.intent !== 'availability')
+                  ? teamTurn ||
+                    (planTurn && planTurn.intent !== 'availability') ||
+                    (experienceTurn && !experienceInquiry)
                     ? 'Seguir conversando'
                     : 'Hacer otra pregunta'
                   : 'Seguir la historia'
@@ -847,6 +862,22 @@ export function TravelFlow({
           }
         />
       )}
+      {experience &&
+        experienceState &&
+        !prerequisiteBlocked &&
+        (experienceTurn || current.finished) && (
+          <ExperienceBoard
+            definition={experience}
+            state={experienceState}
+            selectedId={current.scenarioSpeaker ?? experience.participants[0].id}
+            onSelect={
+              experienceInquiry && !current.result && !busy
+                ? (personId) =>
+                    void act({ action: 'scenarioSpeaker', token: current.token, personId })
+                : undefined
+            }
+          />
+        )}
       {timeline &&
         !prerequisiteBlocked &&
         (scenarioTurn || eventState?.phase === 'complete') &&

@@ -25,6 +25,12 @@ import {
   planScenarioStateSchema,
   planTurnReady,
 } from './plan-scenario';
+import {
+  continueExperienceScenario,
+  experienceScenarioStateSchema,
+  experienceTurnHasSpeaker,
+  experienceTurnReady,
+} from './experience-scenario';
 import { eventScenarioReady } from './event-scenario';
 import { travelStepVocabulary } from './travel-vocabulary';
 import type { ReviewInstruction } from './learning-prerequisites';
@@ -113,6 +119,7 @@ export const travelStateSchema = z
     completed: z.record(z.string().datetime()),
     teamHistory: z.record(teamScenarioStateSchema).optional(),
     planHistory: z.record(planScenarioStateSchema).optional(),
+    experienceHistory: z.record(experienceScenarioStateSchema).optional(),
     stamps: z.record(z.string().datetime()),
     note: z.string().max(500).optional(),
   })
@@ -147,7 +154,8 @@ export function travelStoryReply(
   if (
     step.scenarioTurn?.action === 'inquire' ||
     step.scenarioTurn?.action === 'team' ||
-    step.scenarioTurn?.action === 'plan'
+    step.scenarioTurn?.action === 'plan' ||
+    step.scenarioTurn?.action === 'experience'
   )
     return scenarioReply;
   if (step.exercise.ungradable && result.outcome === 'ungradable') return step.storyReply;
@@ -550,6 +558,21 @@ export function updateTravel(
       const earlier = travel.planHistory?.[definition.carryFrom];
       if (earlier) next.scenario = continuePlanScenario(definition, next.scenario, earlier);
     }
+    if (
+      !saved &&
+      definition &&
+      'kind' in definition &&
+      definition.kind === 'experience' &&
+      next.scenario &&
+      'kind' in next.scenario &&
+      next.scenario.kind === 'experience'
+    ) {
+      next.scenario = continueExperienceScenario(
+        definition,
+        next.scenario,
+        travel.experienceHistory,
+      );
+    }
     delete paused[input.missionId];
     return;
   }
@@ -587,12 +610,21 @@ export function updateTravel(
     current.scenario && 'kind' in current.scenario && current.scenario.kind === 'plan'
       ? current.scenario
       : undefined;
+  const experience =
+    scenario && 'kind' in scenario && scenario.kind === 'experience' ? scenario : undefined;
+  const experienceTurn =
+    step.type === 'exercise' && step.scenarioTurn?.action === 'experience'
+      ? step.scenarioTurn
+      : undefined;
   const inquiry = step.type === 'exercise' && step.scenarioTurn?.action === 'inquire';
   if (input.action === 'scenarioSpeaker') {
     if (
-      (inquiry || teamTurn || planTurn) &&
+      (inquiry ||
+        teamTurn ||
+        planTurn ||
+        (experience && experienceTurn && experienceTurnHasSpeaker(experience, experienceTurn))) &&
       !current.result &&
-      (team ?? timeline ?? plan)?.participants.some(({ id }) => id === input.personId)
+      (team ?? timeline ?? plan ?? experience)?.participants.some(({ id }) => id === input.personId)
     )
       current.scenarioSpeaker = input.personId;
     return;
@@ -664,7 +696,8 @@ export function updateTravel(
               current.scenario,
               step.scenarioTurn,
               input.answer.text,
-              current.scenarioSpeaker ?? (team ?? timeline ?? plan)?.participants[0].id,
+              current.scenarioSpeaker ??
+                (team ?? timeline ?? plan ?? experience)?.participants[0].id,
             )
           : undefined;
       current.result = attempt(
@@ -769,6 +802,18 @@ export function updateTravel(
     travel.active = checkpoint(chapter, mission.id, current.step, id(), current);
     return;
   }
+  if (
+    experienceTurn &&
+    !experienceTurnReady(
+      experienceTurn,
+      current.scenario && 'kind' in current.scenario && current.scenario.kind === 'experience'
+        ? current.scenario
+        : undefined,
+    )
+  ) {
+    travel.active = checkpoint(chapter, mission.id, current.step, id(), current);
+    return;
+  }
   if (current.step + 1 < mission.steps.length) {
     travel.active = checkpoint(chapter, mission.id, current.step + 1, id(), current);
     return;
@@ -793,5 +838,14 @@ export function updateTravel(
   )
     (travel.teamHistory ??= {})[team.id] ??= current.scenario;
   if (plan && planState) (travel.planHistory ??= {})[plan.id] ??= planState;
+  if (
+    experience &&
+    current.scenario &&
+    'kind' in current.scenario &&
+    current.scenario.kind === 'experience'
+  ) {
+    current.scenario = { ...current.scenario, phase: 'complete' };
+    (travel.experienceHistory ??= {})[experience.id] ??= current.scenario;
+  }
   current.finished = true;
 }

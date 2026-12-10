@@ -44,7 +44,14 @@ import { lisbonAdventure } from '../content/source/lisbon-story';
 import { lisbonDefinitions } from '../content/source/lisbon-lessons';
 import { lisbonPractice, lisbonChallenges } from '../content/source/lisbon-practice';
 import lisbonReview from '../content/source/lisbon-rpg-review.json';
+import { miamiChapter } from '../content/source/miami-missions';
+import { miamiAdventure } from '../content/source/miami-story';
+import { miamiDefinitions } from '../content/source/miami-lessons';
+import { miamiPractice } from '../content/source/miami-practice';
+import { miamiChallenges } from '../content/source/miami-challenges';
+import miamiReview from '../content/source/miami-rpg-review.json';
 import { planScenarioPhrases } from '../packages/offline-engine/src/plan-scenario';
+import { experienceScenarioPhrases } from '../packages/offline-engine/src/experience-scenario';
 import { teamScenarioPhrases } from '../packages/offline-engine/src/team-scenario';
 import { eventScenarioPhrases } from '../packages/offline-engine/src/event-scenario';
 import { menuScenarioPhrases } from '../packages/offline-engine/src/scenario';
@@ -143,6 +150,9 @@ function adventurePhrases({
       ...(scenario && 'kind' in scenario && scenario.kind === 'plan'
         ? planScenarioPhrases(scenario)
         : []),
+      ...(scenario && 'kind' in scenario && scenario.kind === 'experience'
+        ? experienceScenarioPhrases(scenario).map(({ line }) => line.en)
+        : []),
       ...vocabulary.flatMap(({ term, example }) => [term, example.en]),
       ...steps.flatMap((step) => {
         if (step.type === 'dialogue') return step.line ? [step.line.en] : [];
@@ -171,7 +181,9 @@ export function adventureNpcPhrases({ chapter }: { chapter: TravelChapter }) {
                 ? teamScenarioPhrases(scenario)
                 : scenario.kind === 'plan'
                   ? planScenarioPhrases(scenario)
-                  : eventScenarioPhrases(scenario)
+                  : scenario.kind === 'experience'
+                    ? experienceScenarioPhrases(scenario).map(({ line }) => line.en)
+                    : eventScenarioPhrases(scenario)
             : []),
           ...steps.flatMap((step) =>
             step.type === 'exercise'
@@ -386,13 +398,36 @@ export const lisbonStory = {
   },
 };
 
+const miamiAudit: RpgAdventureAudit = { ...miamiReview, definitions: miamiDefinitions };
+export const miamiStory = {
+  chapter: miamiChapter,
+  adventure: miamiAdventure,
+  practice: miamiPractice,
+  supportingLessons: [],
+  challenges: {
+    grammar_rush: miamiChallenges.grammar_rush.map(({ exercise }) => exercise),
+    cloze_battle: miamiChallenges.cloze_battle.map(({ exercise }) => exercise),
+    reading_quest: miamiChallenges.reading_quest.map(({ exercise }) => exercise),
+  },
+  audit: {
+    ...miamiAudit,
+    definitions: portableDefinitions(
+      miamiChapter,
+      miamiPractice,
+      courseUnits.find(({ id }) => id === 'u07')!.lessons.map(({ id }) => id),
+      miamiAudit,
+    ),
+  },
+};
+
 type AuthoredAdventure =
   | typeof homeStory
   | typeof mexicoStory
   | typeof cartagenaStory
   | typeof cuscoStory
   | typeof salvadorStory
-  | typeof lisbonStory;
+  | typeof lisbonStory
+  | typeof miamiStory;
 
 export function reviewedAdventure(story: AuthoredAdventure) {
   if (!('runtime' in story)) return story;
@@ -485,6 +520,25 @@ export const chapterAdventures = new Map<
       properNames: ['Belém', 'Lisbon', 'Bia', 'Noah', 'Mia', 'Eva', 'Leo'],
       reuseAudioFrom: ['home', 'mexico', 'colombia', 'peru', 'brazil'],
       phrases: adventurePhrases(lisbonStory),
+    },
+  ],
+  [
+    miamiStory.chapter.id,
+    {
+      story: miamiStory,
+      identityDeclarations: miamiDefinitions,
+      properNames: [
+        'Lisbon',
+        'Miami',
+        'Bayfront Park',
+        'Biscayne Bay',
+        'Pérez Art Museum Miami',
+        'Peacock Park',
+        'Hong Kong',
+        'Rosa',
+        'Dan',
+      ],
+      phrases: adventurePhrases(miamiStory),
     },
   ],
   [

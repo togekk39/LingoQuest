@@ -223,10 +223,16 @@ export type {
 } from './travel-learning';
 export { menuReplyAudio } from './scenario';
 export {
+  experienceTurnHasSpeaker,
+  experienceTurnReady,
+  type ExperienceScenarioState,
+} from './experience-scenario';
+export {
   homeCountries,
   route,
   routeCardUpdate,
   salvadorLisbonHandoff,
+  miamiHongKongHandoff,
   type Destination,
   type HomeCountry,
 } from './travel-route';
@@ -1534,43 +1540,44 @@ export class OfflineEngine {
           : exerciseEvidenceTargets(exercise, lesson.id, parsed.answer);
     const actualAlternative =
       !!scenarioVerdict?.targets?.length && outcome === 'communication_only';
-    recordUnifiedEvidence(state.unifiedLearning, {
-      id: parsed.clientAttemptId,
-      source,
-      materialId: lesson.id,
-      exerciseId: exercise.id,
-      materialVersion:
-        context.contentVersion ??
-        (lesson.id === travelLesson.id
-          ? `home:${chapter.revision}`
-          : studyMaterialVersion(content, lesson.id)),
-      timestamp: now,
-      contextId: scenarioVerdict?.evidenceContext
-        ? `${contextId}:${scenarioVerdict.evidenceContext}`
-        : contextId,
-      ...(scenarioVerdict?.evidenceContext && { practiceKey: scenarioVerdict.evidenceContext }),
-      format: exercise.type,
-      activity: 'answer',
-      outcome: evidenceOutcome ?? outcome,
-      languageOutcome:
-        !evidenceOutcome && (actualAlternative || (identityMismatch && formCorrect))
-          ? 'target'
-          : undefined,
-      identityMismatch: identityMismatch ? true : undefined,
-      aids: [...supports],
-      retry,
-      independent: !supports.size,
-      targets: [...evidencedTargets],
-      error: evidenceOutcome === 'ungradable' ? undefined : errorType,
-      errors: checksErrors,
-      remediates: context.remediates ?? learning?.remediates,
-      transfer: learning?.evidence === 'transfer',
-      ...(context.listening && { listening: context.listening }),
-      ...(context.assistedListening && {
-        assistedListening: true,
-        listeningPrompt: context.listening ? undefined : context.listeningPrompt,
-      }),
-    });
+    if (!scenarioVerdict?.duplicate)
+      recordUnifiedEvidence(state.unifiedLearning, {
+        id: parsed.clientAttemptId,
+        source,
+        materialId: lesson.id,
+        exerciseId: exercise.id,
+        materialVersion:
+          context.contentVersion ??
+          (lesson.id === travelLesson.id
+            ? `home:${chapter.revision}`
+            : studyMaterialVersion(content, lesson.id)),
+        timestamp: now,
+        contextId: scenarioVerdict?.evidenceContext
+          ? `${contextId}:${scenarioVerdict.evidenceContext}`
+          : contextId,
+        ...(scenarioVerdict?.evidenceContext && { practiceKey: scenarioVerdict.evidenceContext }),
+        format: exercise.type,
+        activity: 'answer',
+        outcome: evidenceOutcome ?? outcome,
+        languageOutcome:
+          !evidenceOutcome && (actualAlternative || (identityMismatch && formCorrect))
+            ? 'target'
+            : undefined,
+        identityMismatch: identityMismatch ? true : undefined,
+        aids: [...supports],
+        retry,
+        independent: !supports.size,
+        targets: [...evidencedTargets],
+        error: evidenceOutcome === 'ungradable' ? undefined : errorType,
+        errors: checksErrors,
+        remediates: context.remediates ?? learning?.remediates,
+        transfer: learning?.evidence === 'transfer',
+        ...(context.listening && { listening: context.listening }),
+        ...(context.assistedListening && {
+          assistedListening: true,
+          listeningPrompt: context.listening ? undefined : context.listeningPrompt,
+        }),
+      });
     const identityFeedback = `Usa tu propio nombre para presentarte: ${playerName}.`;
     const model = scenarioVerdict
       ? undefined
@@ -2164,6 +2171,16 @@ export class OfflineEngine {
       const travel = (progress.travel ??= emptyTravel());
       const firstVisit = method === 'GET' && route === '/v1/story' && !progress.story;
       const story = (progress.story ??= emptyStory(definition));
+      if (firstVisit && activeChapter.id === 'miami') {
+        const lisbon = state.chapterProgress?.chile;
+        if (
+          lisbon?.travel.stamps.chile !== undefined &&
+          lisbon.story?.events['lisbon-miami-postcard-read'] &&
+          lisbon.story.inventory['lisbon-miami-postcard']
+        ) {
+          story.flags['miami-arrived-with-postcard'] = 'carried';
+        }
+      }
       if (story.revision > definition.revision)
         throw new LocalError(
           !isHomeChapter

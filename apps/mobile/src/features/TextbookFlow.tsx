@@ -15,6 +15,7 @@ export function TextbookFlow({
   initialUnitId,
   onClose,
   onFindChapters,
+  onOpenMiamiStudy,
   onRefresh,
   onVoiceSettings,
 }: {
@@ -22,6 +23,7 @@ export function TextbookFlow({
   initialUnitId?: string;
   onClose: () => void;
   onFindChapters: () => void;
+  onOpenMiamiStudy: () => void;
   onRefresh: () => void;
   onVoiceSettings: () => void;
 }) {
@@ -112,6 +114,11 @@ export function TextbookFlow({
       ) : unit ? (
         <View style={{ gap: 16 }}>
           <Label>{unit.description}</Label>
+          {unit.id === 'u07' && (
+            <Button variant="secondary" icon={BookOpen} onPress={onOpenMiamiStudy}>
+              Ver misiones de Miami
+            </Button>
+          )}
           {unit.lessons.map((item) => (
             <JournalLeaf
               key={item.id}

@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import {
+  assessmentRecordingKey,
   assessmentVoiceKey,
+  CHAPTER_CATALOG_FILE,
   chapterCatalogSchema,
   MAX_VOICE_CHUNK_BYTES,
   npcVoiceKey,
@@ -27,6 +29,7 @@ const root = new URL('../apps/mobile/public/chapter-packs/', import.meta.url);
 const priorFile = 'catalog-v17.json';
 const nextFile = 'catalog-v18.json';
 const revision = 2;
+const qualityFile = new URL('../docs/PHASE_5D_VOICE_QUALITY.json', import.meta.url);
 
 type Request = {
   chapterId: string;
@@ -35,7 +38,9 @@ type Request = {
   text: string;
   characterId: string;
   context?: string;
+  recordingContext?: string;
   pronunciationContext?: string;
+  previousExactAssetId?: string;
   historicalSha256?: string;
   historicalEngine?: string;
   historicalModelVersion?: string;
@@ -61,6 +66,25 @@ type Candidate = {
   requirements: (Request & { assetId?: string; error?: string })[];
 };
 type Rendered = { id: string; clip: Clip; dir: string };
+type Scope = { chapterId: string; coreFile: string };
+type Quality = Record<
+  string,
+  Omit<Clip, 'asset' | 'status'> & {
+    sha256: string;
+    voiceProfileId: string;
+    voiceId: string;
+    status: 'automated-verified';
+    listeningReview: 'pending';
+  }
+>;
+type HistoricalException = {
+  chapterId: string;
+  activityId: string;
+  assetId: string;
+  sha256?: string;
+  engine?: string;
+  reason: string;
+};
 
 function hasVerifiedSignal({ asset, normalizedText, phonemes, audio }: Clip) {
   return (
@@ -98,6 +122,7 @@ const requestKey = (request: Request) =>
     request.characterId,
     request.purpose,
     request.context ?? '',
+    request.recordingContext ?? '',
     request.pronunciationContext ?? '',
   ]);
 
@@ -129,9 +154,26 @@ async function makeChunks(manifest: VoicePackManifest) {
   return chunks;
 }
 
-async function publish(inventoryFile: string, candidateDirs: string[]) {
-  const catalog = chapterCatalogSchema.parse(await readJson(new URL(priorFile, root)));
+async function publish(inventoryFile: string, candidateDirs: string[], scope?: Scope) {
+  const newCatalog = scope ? CHAPTER_CATALOG_FILE : nextFile;
+  const version = Number(/^catalog-v(\d+)\.json$/.exec(newCatalog)?.[1]);
+  assert.ok(Number.isSafeInteger(version));
+  const previousCatalog = scope ? `catalog-v${version - 1}.json` : priorFile;
+  const catalog = chapterCatalogSchema.parse(await readJson(new URL(previousCatalog, root)));
   const inventory = (await readJson(inventoryFile)) as Request[];
+  if (scope) assert.ok(inventory.every(({ chapterId }) => chapterId === scope.chapterId));
+  const existing = scope
+    ? ((await readJson(qualityFile)) as { quality: Quality; exceptions: HistoricalException[] })
+    : undefined;
+  const quality: Quality = existing?.quality ?? {};
+  const readManifest = async (reference: VoicePackReference | undefined) =>
+    reference &&
+    parseVoicePackManifest(
+      await readFile(new URL(voiceManifestPath(reference), root), 'utf8'),
+      reference,
+    );
+  const scopedPrevious =
+    scope && (await readManifest(catalog.chapters[scope.chapterId]?.voicePack));
   const rendered = new Map<string, Rendered>();
   const recordings = new Map<string, Rendered>();
   for (const dir of candidateDirs) {
@@ -153,33 +195,62 @@ async function publish(inventoryFile: string, candidateDirs: string[]) {
         recordings.set(signature, render);
     }
   }
-  for (const request of inventory)
-    if (request.purpose !== 'assessment')
-      assert.ok(rendered.has(requestKey(request)), `Missing render: ${requestKey(request)}`);
+  for (const request of inventory) {
+    if (request.purpose === 'assessment' && !(scope && request.recordingContext)) continue;
+    const key = requestKey(request);
+    if (rendered.has(key)) continue;
+    const id = request.previousExactAssetId;
+    const asset = id && scopedPrevious && scopedPrevious.assets[id];
+    const prior = id && quality[id];
+    assert.ok(id && asset && prior, `Missing render: ${key}`);
+    assert.equal(asset.sha256, prior.sha256);
+    const clip: Clip = { ...prior, asset, status: 'candidate' };
+    assert.ok(hasVerifiedSignal(clip), `Invalid previous recording: ${id}`);
+    const reused = { id, clip, dir: '' };
+    rendered.set(key, reused);
+    const signature = recordingKey(clip);
+    if (!recordings.has(signature)) recordings.set(signature, reused);
+  }
 
-  const quality: Record<
+  const publishedRecordings = new Map<
     string,
-    Omit<Clip, 'asset' | 'status'> & {
-      sha256: string;
-      voiceProfileId: string;
-      voiceId: string;
-      status: 'automated-verified';
-      listeningReview: 'pending';
-    }
-  > = {};
-  const exceptions = [];
+    { sha256: string; bytes: Buffer; audio: Clip['audio'] }
+  >();
+  for (const { id, clip } of rendered.values()) {
+    const published = quality[id];
+    if (!published) continue;
+    assert.equal(published.voiceProfileId, clip.asset.profileId);
+    assert.equal(published.phonemes, clip.phonemes);
+    const signature = recordingKey(clip);
+    const reused = publishedRecordings.get(signature);
+    if (reused) assert.equal(reused.sha256, published.sha256);
+    else
+      publishedRecordings.set(signature, {
+        sha256: published.sha256,
+        bytes: await readFile(new URL(voiceAssetPath(published), root)),
+        audio: published.audio,
+      });
+  }
+  const exceptions = (existing?.exceptions ?? []).filter(
+    ({ chapterId }) => chapterId !== scope?.chapterId,
+  );
   const written = new Set<string>();
-  for (const [chapterId, entry] of Object.entries(catalog.chapters)) {
-    const core = parseChapterPack(
-      await readFile(new URL(`${entry.revision}/${chapterId}.json`, root), 'utf8'),
-      chapterId,
+  const targets = scope ? [scope.chapterId] : Object.keys(catalog.chapters);
+  for (const chapterId of targets) {
+    const entry = catalog.chapters[chapterId];
+    assert.ok(entry, `Unknown chapter: ${chapterId}`);
+    const coreText = await readFile(
+      scope?.coreFile ?? new URL(`${entry.revision}/${chapterId}.json`, root),
+      'utf8',
     );
-    const previous =
-      entry.voicePack &&
-      parseVoicePackManifest(
-        await readFile(new URL(voiceManifestPath(entry.voicePack), root), 'utf8'),
-        entry.voicePack,
-      );
+    const core = parseChapterPack(coreText, chapterId);
+    if (scope) {
+      assert.equal(core.revision, entry.revision + 1);
+      assert.equal(core.voicePack?.id, chapterId);
+      assert.equal(core.voicePack?.materialRevision, core.revision);
+    }
+    const voiceRevision = scope ? (entry.voicePack?.revision ?? 0) + 1 : revision;
+    const previous = scope ? scopedPrevious : await readManifest(entry.voicePack);
     const requests = inventory.filter((request) => request.chapterId === chapterId);
     assert.ok(requests.length, `No voice inventory for ${chapterId}`);
     const assets: VoicePackManifest['assets'] = {};
@@ -192,7 +263,8 @@ async function publish(inventoryFile: string, candidateDirs: string[]) {
     };
     for (const request of requests) {
       const { activityId, text, characterId, purpose, historicalSha256 } = request;
-      if (purpose === 'assessment') {
+      const recordingContext = scope ? request.recordingContext : undefined;
+      if (purpose === 'assessment' && !recordingContext) {
         const key = assessmentVoiceKey(text);
         const previousId = previous?.aliases[chapterId]?.[key];
         let id: string;
@@ -236,17 +308,22 @@ async function publish(inventoryFile: string, candidateDirs: string[]) {
         continue;
       }
       const { id, clip } = rendered.get(requestKey(request))!;
-      const { clip: recording, dir } = recordings.get(recordingKey(clip))!;
+      const signature = recordingKey(clip);
+      const { clip: recording, dir } = recordings.get(signature)!;
+      const published = publishedRecordings.get(signature);
       const asset = {
         ...clip.asset,
-        sha256: recording.asset.sha256,
-        sizeBytes: recording.asset.sizeBytes,
+        sha256: published?.sha256 ?? recording.asset.sha256,
+        sizeBytes: published?.bytes.length ?? recording.asset.sizeBytes,
       };
       const { normalizedText, phonemes } = clip;
       const profile = getVoiceProfile(characterId);
       assert.ok(
-        profile && 'approval' in profile && profile.licenseReview === 'upstream-apache-2.0',
-        `Unreviewed profile: ${characterId}`,
+        profile &&
+          'licenseReview' in profile &&
+          profile.licenseReview === 'upstream-apache-2.0' &&
+          (scope || 'approval' in profile),
+        `Missing license or profile provenance: ${characterId}`,
       );
       assert.equal(asset.profileId, profile.voiceProfileId);
       assert.equal(asset.characterId, characterId);
@@ -256,10 +333,11 @@ async function publish(inventoryFile: string, candidateDirs: string[]) {
       assert.equal(asset.modelVersion, profile.modelVersion);
       assert.equal(asset.lexiconVersion, profile.pronunciationLexiconVersion);
       assert.equal(asset.purpose, purpose);
-      assert.equal(asset.context, request.context);
+      assert.equal(asset.context, recordingContext ?? request.context);
       assert.equal(asset.text, text);
       if (!written.has(asset.sha256)) {
-        const bytes = await readFile(join(dir, 'assets', `${asset.sha256}.mp3`));
+        const bytes =
+          published?.bytes ?? (await readFile(join(dir, 'assets', `${asset.sha256}.mp3`)));
         assert.ok(
           verifyVoiceAsset(bytes, asset) && isProductionMp3(bytes),
           `Invalid candidate: ${id}`,
@@ -271,15 +349,23 @@ async function publish(inventoryFile: string, candidateDirs: string[]) {
       quality[id] = {
         normalizedText,
         phonemes,
-        audio: recording.audio,
+        audio: published?.audio ?? recording.audio,
         sha256: asset.sha256,
         voiceProfileId: asset.profileId,
         voiceId: profile.voiceId,
         status: 'automated-verified',
         listeningReview: 'pending',
       };
+      if (recordingContext) {
+        const key = assessmentRecordingKey(text, recordingContext);
+        assert.ok(!Object.hasOwn(aliases, key) || aliases[key] === id);
+        aliases[key] = id;
+        aliases[assessmentVoiceKey(text)] ??= id;
+      }
       offerAlias(purpose === 'npc-reply' ? npcVoiceKey(text) : text, id);
+      if (scope && purpose === 'npc-reply') offerAlias(text, id);
     }
+    const requiredKeys = new Set(core.voicePack?.audioKeys);
     for (const [key, ids] of canonicalAliases) {
       const chosen = assets[ids[0]];
       if (
@@ -289,6 +375,8 @@ async function publish(inventoryFile: string, candidateDirs: string[]) {
         )
       )
         aliases[key] = ids[0];
+      else if (scope && requiredKeys.has(key))
+        aliases[key] = ids.find((id) => assets[id].characterId === 'narrator') ?? ids[0];
     }
     for (const key of core.voicePack?.audioKeys ?? []) {
       if (Object.hasOwn(aliases, key)) continue;
@@ -302,7 +390,7 @@ async function publish(inventoryFile: string, candidateDirs: string[]) {
       schemaVersion: 1,
       profileVersion: PRODUCTION_VOICE_PROFILE_VERSION,
       id: chapterId,
-      revision,
+      revision: voiceRevision,
       compatibleChapters: { [chapterId]: [core.revision] },
       assets,
       aliases: { [chapterId]: aliases },
@@ -311,7 +399,7 @@ async function publish(inventoryFile: string, candidateDirs: string[]) {
     const data = `${JSON.stringify(manifest, null, 2)}\n`;
     const reference: VoicePackReference = {
       id: chapterId,
-      revision,
+      revision: voiceRevision,
       sha256: digest(data),
       sizeBytes: Buffer.byteLength(data),
       totalAssetBytes: [...voicePackFiles(manifest).values()].reduce(
@@ -321,35 +409,47 @@ async function publish(inventoryFile: string, candidateDirs: string[]) {
     };
     parseVoicePackManifest(data, reference);
     await writeImmutable(new URL(voiceManifestPath(reference), root), data);
-    entry.voicePack = reference;
+    if (scope) {
+      await writeImmutable(new URL(`${core.revision}/${chapterId}.json`, root), coreText);
+      catalog.chapters[chapterId] = {
+        revision: core.revision,
+        sizeBytes: Buffer.byteLength(coreText),
+        sha256: digest(coreText),
+        voicePack: reference,
+      };
+    } else entry.voicePack = reference;
     console.log(
       `${chapterId}: ${requests.length} requirements in ${manifest.chunks.length} verified chunks`,
     );
   }
-  await writeImmutable(
-    new URL('../docs/PHASE_5D_VOICE_QUALITY.json', import.meta.url),
-    `${JSON.stringify(
-      {
-        schemaVersion: 1,
-        profileVersion: PRODUCTION_VOICE_PROFILE_VERSION,
-        rendererVersion: 'v1',
-        model: registry.models['kokoro-v1.0-int8'],
-        quality,
-        exceptions,
-      },
-      null,
-      2,
-    )}\n`,
-  );
-  await writeImmutable(new URL(nextFile, root), `${JSON.stringify(catalog, null, 2)}\n`);
+  const report = `${JSON.stringify(
+    {
+      schemaVersion: 1,
+      profileVersion: PRODUCTION_VOICE_PROFILE_VERSION,
+      rendererVersion: 'v1',
+      model: registry.models['kokoro-v1.0-int8'],
+      quality,
+      exceptions,
+    },
+    null,
+    2,
+  )}\n`;
+  if (scope) await writeFile(qualityFile, report);
+  else await writeImmutable(qualityFile, report);
+  await writeImmutable(new URL(newCatalog, root), `${JSON.stringify(catalog, null, 2)}\n`);
 }
 
-const [, , inventory, ...directories] = process.argv;
+const args = process.argv.slice(2);
+const chapterId = args.find((arg) => arg.startsWith('--chapter='))?.slice(10);
+const coreFile = args.find((arg) => arg.startsWith('--staged-core='))?.slice(14);
+assert.ok(!!chapterId === !!coreFile, 'Provide both --chapter and --staged-core.');
+const scope = chapterId && coreFile ? { chapterId, coreFile } : undefined;
+const [inventory, ...directories] = args.filter((arg) => !arg.startsWith('--'));
 assert.ok(
   inventory && directories.length,
   'Provide an audited inventory and its rendered candidate directories.',
 );
-void publish(inventory, directories).catch((error) => {
+void publish(inventory, directories, scope).catch((error) => {
   console.error(error);
   process.exitCode = 1;
 });
