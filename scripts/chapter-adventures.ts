@@ -44,6 +44,13 @@ import { lisbonAdventure } from '../content/source/lisbon-story';
 import { lisbonDefinitions } from '../content/source/lisbon-lessons';
 import { lisbonPractice, lisbonChallenges } from '../content/source/lisbon-practice';
 import lisbonReview from '../content/source/lisbon-rpg-review.json';
+import { miamiChapter } from '../content/source/miami-missions';
+import { miamiAdventure } from '../content/source/miami-story';
+import { miamiFormalDefinitions } from '../content/source/miami-lessons';
+import { miamiPractice } from '../content/source/miami-practice';
+import { miamiChallengePools, miamiChallengeReviews } from '../content/source/miami-challenges';
+import miamiReview from '../content/source/miami-rpg-review.json';
+import { preparationScenarioVoiceLines } from '../packages/offline-engine/src/preparation-scenario';
 import { planScenarioPhrases } from '../packages/offline-engine/src/plan-scenario';
 import { teamScenarioPhrases } from '../packages/offline-engine/src/team-scenario';
 import { eventScenarioPhrases } from '../packages/offline-engine/src/event-scenario';
@@ -171,7 +178,9 @@ export function adventureNpcPhrases({ chapter }: { chapter: TravelChapter }) {
                 ? teamScenarioPhrases(scenario)
                 : scenario.kind === 'plan'
                   ? planScenarioPhrases(scenario)
-                  : eventScenarioPhrases(scenario)
+                  : scenario.kind === 'event'
+                    ? eventScenarioPhrases(scenario)
+                    : []
             : []),
           ...steps.flatMap((step) =>
             step.type === 'exercise'
@@ -386,13 +395,36 @@ export const lisbonStory = {
   },
 };
 
+const miamiAudit: RpgAdventureAudit = {
+  ...miamiReview,
+  definitions: miamiFormalDefinitions,
+  challenges: miamiChallengeReviews,
+};
+export const miamiStory = {
+  chapter: miamiChapter,
+  adventure: miamiAdventure,
+  practice: miamiPractice,
+  supportingLessons: [],
+  challenges: miamiChallengePools,
+  audit: {
+    ...miamiAudit,
+    definitions: portableDefinitions(
+      miamiChapter,
+      miamiPractice,
+      courseUnits.find(({ id }) => id === 'u07')!.lessons.map(({ id }) => id),
+      miamiAudit,
+    ),
+  },
+};
+
 type AuthoredAdventure =
   | typeof homeStory
   | typeof mexicoStory
   | typeof cartagenaStory
   | typeof cuscoStory
   | typeof salvadorStory
-  | typeof lisbonStory;
+  | typeof lisbonStory
+  | typeof miamiStory;
 
 export function reviewedAdventure(story: AuthoredAdventure) {
   if (!('runtime' in story)) return story;
@@ -415,6 +447,7 @@ export const chapterAdventures = new Map<
     properNames?: string[];
     reuseAudioFrom?: string[];
     legacyNpcAudio?: true;
+    productionVoice?: true;
     identityDeclarations?: RpgAdventureAudit['definitions'];
   }
 >([
@@ -496,6 +529,30 @@ export const chapterAdventures = new Map<
         ...adventurePhrases(salvadorStory),
         ...chapterLessonPhrases([], salvadorStory.supportingLessons),
       ],
+    },
+  ],
+  [
+    miamiStory.chapter.id,
+    {
+      story: miamiStory,
+      productionVoice: true,
+      identityDeclarations: miamiFormalDefinitions,
+      properNames: [
+        'Miami',
+        'Lisbon',
+        'Hong Kong',
+        'Pérez Art Museum Miami',
+        'Oleta River State Park',
+        'Kim',
+        'Nico',
+        'Sam',
+        'Luz',
+        'Ana',
+        'Luis',
+        'Eva',
+        'Leo',
+      ],
+      phrases: adventurePhrases(miamiStory),
     },
   ],
 ]);

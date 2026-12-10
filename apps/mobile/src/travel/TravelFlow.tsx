@@ -28,6 +28,8 @@ import {
   menuReplyAudio,
   teamTurnReady,
   planTurnReady,
+  preparationCanSelect,
+  preparationTurnReady,
   travelListeningItem,
   travelStepVocabulary,
   travelStoryReply,
@@ -71,6 +73,7 @@ import { useTheme } from '../theme';
 import { Celebration } from '../motion';
 import { useChapterAudio } from './useChapterAudio';
 import { EventJournal } from './EventJournal';
+import { PreparationBoard } from './PreparationBoard';
 import { PlanBoard } from './PlanBoard';
 import { TeamBoard } from './TeamBoard';
 import { ScenarioBoard } from './ScenarioBoard';
@@ -339,11 +342,19 @@ export function TravelFlow({
     current.scenario && 'kind' in current.scenario && current.scenario.kind === 'plan'
       ? current.scenario
       : undefined;
+  const preparation =
+    scenario && 'kind' in scenario && scenario.kind === 'preparation' ? scenario : undefined;
+  const preparationTurn = scenarioTurn?.action === 'preparation' ? scenarioTurn : undefined;
+  const preparationState =
+    current.scenario && 'kind' in current.scenario && current.scenario.kind === 'preparation'
+      ? current.scenario
+      : undefined;
   const isInquiry = scenarioTurn?.action === 'inquire';
   const moreQuestions =
     !!(isInquiry && timeline && !eventScenarioReady(timeline, eventState)) ||
     !!(teamTurn && !teamTurnReady(teamTurn, teamState)) ||
-    !!(plan && planTurn && !planTurnReady(planTurn, plan, planState));
+    !!(plan && planTurn && !planTurnReady(planTurn, plan, planState)) ||
+    !!(preparationTurn && !preparationTurnReady(preparationTurn, preparationState));
   const planningOrder = scenarioTurn?.action === 'request' && !scenarioResultAccepted;
   const showScenarioMenu =
     planningOrder ||
@@ -658,7 +669,9 @@ export function TravelFlow({
             <Action journal busy={busy} onPress={advance} style={inline && s.storyAction}>
               {current.result.correct || current.result.communicationOnly || selfCheck
                 ? moreQuestions
-                  ? teamTurn || (planTurn && planTurn.intent !== 'availability')
+                  ? teamTurn ||
+                    (preparationTurn && !preparationCanSelect(preparationTurn)) ||
+                    (planTurn && planTurn.intent !== 'availability')
                     ? 'Seguir conversando'
                     : 'Hacer otra pregunta'
                   : 'Seguir la historia'
@@ -676,9 +689,11 @@ export function TravelFlow({
       >
         {selfCheck
           ? 'Revisar mi respuesta'
-          : planTurn?.intent === 'notify'
-            ? 'Enviar aviso'
-            : 'Comprobar respuesta'}
+          : preparationTurn?.intent === 'complete'
+            ? 'Registrar entrega'
+            : planTurn?.intent === 'notify'
+              ? 'Enviar aviso'
+              : 'Comprobar respuesta'}
       </Action>
     )
   ) : word ? (
@@ -847,6 +862,23 @@ export function TravelFlow({
           }
         />
       )}
+      {preparation &&
+        preparationState &&
+        !prerequisiteBlocked &&
+        (preparationTurn || current.finished) && (
+          <PreparationBoard
+            definition={preparation}
+            state={preparationState}
+            selectedId={current.scenarioSpeaker ?? preparation.participants[0].id}
+            onSelect={
+              preparationTurn && preparationCanSelect(preparationTurn)
+                ? (personId) =>
+                    void act({ action: 'scenarioSpeaker', token: current.token, personId })
+                : undefined
+            }
+            disabled={busy || !!current.result}
+          />
+        )}
       {timeline &&
         !prerequisiteBlocked &&
         (scenarioTurn || eventState?.phase === 'complete') &&

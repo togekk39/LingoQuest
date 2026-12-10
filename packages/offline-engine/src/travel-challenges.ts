@@ -4,6 +4,7 @@ import { travelChallengePools } from './home-content';
 export { travelChallengePools } from './home-content';
 
 export const HOME_TRAVEL_TRACK = 'home_journey';
+export const MIAMI_TRAVEL_TRACK = 'miami_journey';
 export const availableTravelRanks = 3;
 export function practiceHomeChallengeItems<T extends { ungradable?: unknown }>(
   pool: readonly T[],
@@ -45,4 +46,9 @@ export const activeTravelCourse: CourseData = {
     reading_clock_multiplier: 1,
     cloze_clock_multiplier: 1,
   })),
+};
+
+export const miamiChallengeCourse: CourseData = {
+  ...activeTravelCourse,
+  challengeLevels: [{ ...activeTravelCourse.challengeLevels[0], name_es: 'Intercambio en Miami' }],
 };

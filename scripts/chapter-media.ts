@@ -89,6 +89,15 @@ const storyImages = new Map<string, Record<string, URL>>([
     },
   ],
   [
+    'miami',
+    {
+      'miami-photo-table': new URL('miami-photo-table.jpg', chapterArt),
+      'miami-picnic': new URL('miami-picnic.jpg', chapterArt),
+      'portrait-sam': new URL('journal/story-sam-portrait.png', mobileAssets),
+      'portrait-luz': new URL('journal/story-luz-portrait.png', mobileAssets),
+    },
+  ],
+  [
     'brazil',
     {
       'salvador-kitchen': new URL('salvador-kitchen.jpg', chapterArt),

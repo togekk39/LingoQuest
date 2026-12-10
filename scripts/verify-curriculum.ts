@@ -58,6 +58,11 @@ import { salvadorScenarioPaths } from '../content/source/salvador-scenario-revie
 import { advanceTeamTurn, teamTurnReady } from '../packages/offline-engine/src/team-scenario';
 import { lisbonScenarioPaths } from '../content/source/lisbon-scenario-review';
 import { planTurnReady } from '../packages/offline-engine/src/plan-scenario';
+import { miamiScenarioPaths } from '../content/source/miami-scenario-review';
+import {
+  advancePreparationTurn,
+  preparationTurnReady,
+} from '../packages/offline-engine/src/preparation-scenario';
 import { cuscoScenarioPaths } from '../content/source/cusco-scenario-review';
 import type { TravelMission } from '../packages/offline-engine/src/travel-content';
 
@@ -262,6 +267,40 @@ function counts<T>(rows: readonly T[], key: (row: T) => string) {
 
 function verifyScenarioAnswers({ scenario, steps }: TravelMission) {
   if (!scenario) return 0;
+  if ('kind' in scenario && scenario.kind === 'preparation') {
+    const paths = miamiScenarioPaths[scenario.id];
+    assert.ok(paths?.length >= 2, scenario.id);
+    const turns = steps.flatMap((step) =>
+      step.type === 'exercise' && step.scenarioTurn?.action === 'preparation'
+        ? [step.scenarioTurn]
+        : [],
+    );
+    let probes = 0;
+    for (const path of paths) {
+      let state = startScenario(scenario);
+      let index = 0;
+      for (const { input, person, outcome = 'target', repeat, reply } of path) {
+        const turn = turns[index];
+        assert.ok(turn, input);
+        const result = evaluateScenarioTurn(scenario, state, turn, input, person);
+        assert.equal(result.verdict.outcome, outcome, `${scenario.id}: ${input}`);
+        if (reply) assert.equal(result.reply?.line.en, reply, input);
+        if (outcome === 'target' || outcome === 'communication_only') {
+          assert.ok(result.state && 'kind' in result.state && result.state.kind === 'preparation');
+          state = result.state;
+          if (!repeat) {
+            assert.ok(preparationTurnReady(turn, state), input);
+            index++;
+            state = advancePreparationTurn(state, turns[index]?.intent === 'complete');
+          }
+        } else assert.equal(result.state, undefined, input);
+        probes++;
+      }
+      assert.equal(index, turns.length, scenario.id);
+      if (turns.at(-1)?.intent === 'confirm') assert.equal(state.phase, 'complete', scenario.id);
+    }
+    return probes;
+  }
   if ('kind' in scenario && scenario.kind === 'team') {
     const paths = salvadorScenarioPaths[scenario.id];
     assert.ok(paths?.length, scenario.id);
@@ -399,11 +438,13 @@ function verifyAdventure(
   const label = `chapter=${pack.chapterId}`;
   assert.deepEqual(pack.story, JSON.parse(JSON.stringify(authored.story)), label);
   const externalAudio = new Set(pack.voicePack?.audioKeys);
-  for (const phrase of authored.phrases)
-    assert.ok(
-      Object.hasOwn(pack.audio, phrase) || externalAudio.has(phrase),
-      `${label} Missing audio / Falta audio: ${phrase}`,
-    );
+  if (authored.productionVoice) assert.ok(pack.voicePack, label);
+  else
+    for (const phrase of authored.phrases)
+      assert.ok(
+        Object.hasOwn(pack.audio, phrase) || externalAudio.has(phrase),
+        `${label} Missing audio / Falta audio: ${phrase}`,
+      );
   const isHome = 'runtime' in story;
   const lessons = Object.fromEntries(
     [
@@ -457,9 +498,9 @@ function verifyAdventure(
     audit: story.audit,
     practice: story.practice,
     definitions,
-    priorTeaching,
+    priorTeaching: pack.chapterId === 'miami' ? new Set() : priorTeaching,
     properNames,
-    independentEntries: isHome,
+    independentEntries: isHome || pack.chapterId === 'miami',
   });
   assert.deepEqual(audit.issues, [], audit.issues.join('\n'));
   const challengePools = !isHome
@@ -576,7 +617,7 @@ function verifyAdventure(
   console.log(
     `${label}: ${audit.teaching} reviewed instruction steps/pasos, ${audit.assessments} assessments/evaluaciones, ${challenges.items} challenge items/retos, ${probes} grading checks/pruebas.`,
   );
-  return audit.taught;
+  return new Set([...priorTeaching, ...audit.taught]);
 }
 
 async function verifyPublishedContent(

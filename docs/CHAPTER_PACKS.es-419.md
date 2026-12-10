@@ -49,3 +49,21 @@ Para reproducir la migración de v16 a v17, usa `npm run packs:chapters -- --spl
 El catálogo v18 conserva los archivos base de v17 y distribuye la revisión de voz 2 para todos los destinos. La app obtiene la secuencia de MP3 de cada bloque en `voice/chunks/<sha256>.bin`. El manifiesto fija la suma y el tamaño de cada bloque y MP3. Los catálogos anteriores siguen usando el formato con el que se publicaron. Las direcciones de los MP3 también permiten inspeccionarlos y compartir muestras.
 
 Exporta el inventario vigente con `npm run --silent voices:audit -- --requirements`. Usa el generador fijado con `--production` para generar las solicitudes ajenas a la evaluación, o descarga los resultados de **Render pinned chapter voices**. Para armar v18, ejecuta `npm run voices:publish -- <inventory.json> <candidate-directories...>`. El ensamblador comprueba las solicitudes exactas, las mediciones derivadas de la señal PCM y las sumas de verificación, conserva los archivos históricos de evaluación y escribe bloques y manifiestos inmutables. Después de cambiar el enlace al catálogo, actualiza y verifica los informes de cobertura. [Validación de voz](PHASE_5D_VOICE_VALIDATION.es-419.md)
+
+### Distribución de la aventura de Miami
+
+El catálogo v21 combina la revisión 23 del paquete base de Miami con la revisión de voz 4. Las entradas de los demás destinos se conservan desde v20. Los ID de la tarjeta y las lecciones de Miami siguen disponibles. La aventura nueva usa sus propias revisiones de material y actividades. Cada grabación de escucha tiene un alias específico de la actividad, vinculado al personaje y al texto exacto en inglés. El índice histórico de voz sigue disponible para clientes anteriores. [Validación de Miami](PHASE_5D_MIAMI_VALIDATION.es-419.md)
+
+Con el [entorno de voz y los modelos fijados](THIRD_PARTY_VOICE_RESOURCES.es-419.md) disponibles, arma el paquete base de Miami junto con el de voz. La auditoría provisional lee el nuevo paquete base y el audio de v20 para exportar el inventario antes de que exista el catálogo nuevo. Genera el inventario completo de Miami para incluir las evaluaciones nuevas. El ensamblador reutiliza las grabaciones previas válidas y escribe el manifiesto, los bloques, los datos de calidad y el catálogo nuevos.
+
+```sh
+CHAPTER_PACK_REVISION=23 npm run packs:chapters -- --chapter=miami --core-only
+npm run --silent voices:audit -- --requirements \
+  --staged-miami=apps/mobile/public/chapter-packs/23/miami.json > work/miami-voice.json
+work/voice-env/bin/python -B scripts/render-voice.py --requirements work/miami-voice.json \
+  --models-dir work/voice-models --output work/miami-voice-render
+npx tsx scripts/publish-miami-voice.ts work/miami-voice.json work/miami-voice-render
+npm run voices:audit
+npm run voices:verify
+npm run packs:chapters -- --verify
+```

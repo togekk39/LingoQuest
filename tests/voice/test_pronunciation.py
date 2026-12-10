@@ -87,6 +87,15 @@ class VoicePronunciationTest(unittest.TestCase):
             'nˈaɪs tə mˈiːtʰ juː',
         )
 
+    def test_oleta_override_keeps_name_and_local_stress(self):
+        phrase = 'Oleta River State Park.'
+        context = 'oleta.place'
+        self.assertEqual(self.lexicon.normalize(phrase, 'en-US', context), phrase)
+        self.assertEqual(
+            self.lexicon.phonemes(phrase, 'en-US', context, lambda fragment, _: fragment.strip()),
+            'oʊlˈiːtə River State Park.',
+        )
+
 
 if __name__ == '__main__':
     unittest.main()

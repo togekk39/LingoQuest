@@ -187,4 +187,17 @@ test('Lisbon uses mobile English turns to keep a changed plan and send the simul
     before: { venueId: 'river', start: 960 },
     after: { venueId: 'reading', start: 1020 },
   });
+  expect(saved.story?.events['lisbon-miami-postcard-read']).toBe(true);
+  await click(page, 'Mochila');
+  await context.setOffline(false);
+  await page.getByTestId('story-handoff-miami').click();
+  await expect(page.getByTestId('chapter-lesson-miami')).toBeVisible({
+    timeout: initialChapterTimeout,
+  });
+  await readyOfflineShell(page, context);
+  await click(page, 'Explorar aventura de este capítulo');
+  await expect(page.getByTestId('story-scene-miami-arrival-scene')).toBeVisible();
+  await click(page, 'Mochila');
+  await expect(page.getByTestId('story-inventory-lisbon-miami-postcard')).toBeVisible();
+  expect(((await state(page)) as OfflineState).chapterProgress?.chile).toEqual(saved);
 });

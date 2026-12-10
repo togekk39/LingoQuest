@@ -4,169 +4,44 @@ import { join } from 'node:path';
 import {
   assessmentVoiceKey,
   chapterCatalogSchema,
-  MAX_VOICE_CHUNK_BYTES,
   npcVoiceKey,
   parseChapterPack,
   parseVoicePackManifest,
   PRODUCTION_VOICE_PROFILE_VERSION,
   verifyVoiceAsset,
   voiceAssetPath,
-  voiceChunkPath,
   voiceManifestPath,
   voicePackFiles,
   voicePackManifestSchema,
-  type VoiceAsset,
   type VoicePackManifest,
   type VoicePackReference,
 } from '@lingoquest/course-pack';
 import { getVoiceProfile } from '../content/voice/registry';
 import registry from '../content/voice/profiles.v1.json';
-import { digest, isProductionMp3, writeImmutable } from './chapter-voice-packs';
+import { buildVoiceChunks, digest, isProductionMp3, writeImmutable } from './chapter-voice-packs';
+import {
+  loadVoiceCandidates,
+  readJson,
+  recordingKey,
+  requestKey,
+  type VerifiedVoiceQuality,
+  type VoiceRequest,
+} from './neural-voice-candidates';
 
 const root = new URL('../apps/mobile/public/chapter-packs/', import.meta.url);
 const priorFile = 'catalog-v17.json';
 const nextFile = 'catalog-v18.json';
 const revision = 2;
 
-type Request = {
-  chapterId: string;
-  activityId: string;
-  purpose: string;
-  text: string;
-  characterId: string;
-  context?: string;
-  pronunciationContext?: string;
-  historicalSha256?: string;
-  historicalEngine?: string;
-  historicalModelVersion?: string;
-};
-
-type Clip = {
-  status: 'candidate';
-  asset: VoiceAsset;
-  normalizedText: string;
-  phonemes: string;
-  audio: {
-    durationSeconds: number;
-    peakDbfs: number;
-    rmsDbfs: number;
-    sampleRateHz: number;
-    bitrate: string;
-  };
-};
-
-type Candidate = {
-  version: string;
-  assets: Record<string, Clip>;
-  requirements: (Request & { assetId?: string; error?: string })[];
-};
-type Rendered = { id: string; clip: Clip; dir: string };
-
-function hasVerifiedSignal({ asset, normalizedText, phonemes, audio }: Clip) {
-  return (
-    asset.engine === 'kokoro-onnx' &&
-    normalizedText &&
-    phonemes &&
-    audio.sampleRateHz === 24000 &&
-    audio.bitrate === '48k' &&
-    audio.durationSeconds >= 0.12 &&
-    audio.durationSeconds <= 120 &&
-    audio.peakDbfs < 0 &&
-    audio.peakDbfs >= -32 &&
-    audio.rmsDbfs >= -45 &&
-    audio.rmsDbfs <= -8
-  );
-}
-
-const recordingKey = ({ asset, phonemes }: Clip) =>
-  JSON.stringify([
-    asset.profileId,
-    asset.characterId,
-    asset.modelVersion,
-    asset.lexiconVersion,
-    phonemes,
-  ]);
-
-const readJson = async (input: URL | string): Promise<unknown> =>
-  JSON.parse(await readFile(input, 'utf8'));
-
-const requestKey = (request: Request) =>
-  JSON.stringify([
-    request.chapterId,
-    request.activityId,
-    request.text,
-    request.characterId,
-    request.purpose,
-    request.context ?? '',
-    request.pronunciationContext ?? '',
-  ]);
-
-async function makeChunks(manifest: VoicePackManifest) {
-  const files = [...voicePackFiles(manifest).values()].sort((a, b) =>
-    a.sha256.localeCompare(b.sha256),
-  );
-  const chunks: NonNullable<VoicePackManifest['chunks']> = [];
-  let group: VoiceAsset[] = [];
-  let size = 0;
-  const flush = async () => {
-    if (!group.length) return;
-    const assets = group.map(({ sha256 }) => sha256);
-    const body = Buffer.concat(
-      await Promise.all(group.map((asset) => readFile(new URL(voiceAssetPath(asset), root)))),
-    );
-    const chunk = { assets, sha256: digest(body), sizeBytes: body.length };
-    await writeImmutable(new URL(voiceChunkPath(chunk), root), body);
-    chunks.push(chunk);
-    group = [];
-    size = 0;
-  };
-  for (const asset of files) {
-    if (size + asset.sizeBytes > MAX_VOICE_CHUNK_BYTES) await flush();
-    group.push(asset);
-    size += asset.sizeBytes;
-  }
-  await flush();
-  return chunks;
-}
-
 async function publish(inventoryFile: string, candidateDirs: string[]) {
   const catalog = chapterCatalogSchema.parse(await readJson(new URL(priorFile, root)));
-  const inventory = (await readJson(inventoryFile)) as Request[];
-  const rendered = new Map<string, Rendered>();
-  const recordings = new Map<string, Rendered>();
-  for (const dir of candidateDirs) {
-    const report = (await readJson(join(dir, 'candidate-manifest.json'))) as Candidate;
-    assert.equal(report.version, 'v1', 'Unexpected renderer version');
-    for (const outcome of report.requirements) {
-      if (!outcome.assetId || outcome.error) continue;
-      const clip = report.assets[outcome.assetId];
-      assert.ok(clip, 'Candidate report refers to a missing asset');
-      if (!hasVerifiedSignal(clip)) continue;
-      const render = { id: outcome.assetId, clip, dir };
-      rendered.set(requestKey(outcome), render);
-      const signature = recordingKey(clip);
-      const existing = recordings.get(signature);
-      if (
-        !existing ||
-        Math.abs(clip.audio.rmsDbfs + 22) < Math.abs(existing.clip.audio.rmsDbfs + 22)
-      )
-        recordings.set(signature, render);
-    }
-  }
+  const inventory = (await readJson(inventoryFile)) as VoiceRequest[];
+  const { rendered, recordings } = await loadVoiceCandidates(candidateDirs);
   for (const request of inventory)
     if (request.purpose !== 'assessment')
       assert.ok(rendered.has(requestKey(request)), `Missing render: ${requestKey(request)}`);
 
-  const quality: Record<
-    string,
-    Omit<Clip, 'asset' | 'status'> & {
-      sha256: string;
-      voiceProfileId: string;
-      voiceId: string;
-      status: 'automated-verified';
-      listeningReview: 'pending';
-    }
-  > = {};
+  const quality: Record<string, VerifiedVoiceQuality> = {};
   const exceptions = [];
   const written = new Set<string>();
   for (const [chapterId, entry] of Object.entries(catalog.chapters)) {
@@ -307,7 +182,7 @@ async function publish(inventoryFile: string, candidateDirs: string[]) {
       assets,
       aliases: { [chapterId]: aliases },
     });
-    manifest.chunks = await makeChunks(manifest);
+    manifest.chunks = await buildVoiceChunks(root, manifest);
     const data = `${JSON.stringify(manifest, null, 2)}\n`;
     const reference: VoicePackReference = {
       id: chapterId,

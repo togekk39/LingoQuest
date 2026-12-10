@@ -3,12 +3,14 @@ import { equivalentAnswerText, learningErrorSchema } from '@lingoquest/contracts
 import { sha256Hex, utf8Bytes } from './hash.ts';
 import { chapterVoiceIndexSchema, voicePackReferenceSchema } from './voice-pack.ts';
 import { scenarioDefinitionSchema, scenarioTurnSchema } from './scenario.ts';
+import { validPreparationTurns } from './preparation-scenario.ts';
 import { validTeamTurns } from './team-scenario.ts';
 export { sha256Hex, utf8Bytes } from './hash.ts';
 export { CHAPTER_CATALOG_FILE } from './chapter-catalog.ts';
 export * from './voice-pack.ts';
 export * from './scenario.ts';
 export * from './plan-scenario.ts';
+export * from './preparation-scenario.ts';
 export const COURSE_PACK_FORMAT = 'lingoquest-course-pack' as const;
 export const COURSE_PACK_SCHEMA_VERSION = 2 as const;
 export const APP_VERSION = '2.2.0';
@@ -468,6 +470,7 @@ export const chapterPackSchema = z
     format: z.literal(CHAPTER_PACK_FORMAT),
     schemaVersion: z.literal(CHAPTER_PACK_SCHEMA_VERSION),
     revision: chapterRevisionSchema,
+    referenceRevision: chapterRevisionSchema.optional(),
     chapterId: chapterIdSchema,
     sha256: chapterDigestSchema,
     lesson: chapterLessonSchema,
@@ -534,6 +537,15 @@ export const chapterPackSchema = z
                     }
                     if ('kind' in scenario && scenario.kind === 'plan')
                       return turns.length > 0 && turns.every((action) => action === 'plan');
+                    if ('kind' in scenario && scenario.kind === 'preparation') {
+                      const preparationTurns = steps.flatMap(({ scenarioTurn }) =>
+                        scenarioTurn?.action === 'preparation' ? [scenarioTurn] : [],
+                      );
+                      return (
+                        preparationTurns.length === turns.length &&
+                        validPreparationTurns(scenario, preparationTurns)
+                      );
+                    }
                     if ('kind' in scenario) {
                       return (
                         turns.length === 2 &&
@@ -606,6 +618,7 @@ export const chapterPackSchema = z
     const {
       chapterId,
       revision,
+      referenceRevision,
       lesson,
       additionalLessons,
       unit,
@@ -614,6 +627,7 @@ export const chapterPackSchema = z
       audio,
       voicePack,
     } = pack;
+    if (referenceRevision !== undefined && referenceRevision >= revision) return false;
     const requiredImages =
       chapterId === 'home'
         ? [

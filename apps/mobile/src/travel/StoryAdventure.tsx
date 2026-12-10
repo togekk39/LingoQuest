@@ -25,12 +25,15 @@ import {
   X,
   type LucideIcon,
 } from 'lucide-react-native';
-import type {
-  StoryOperation,
-  StoryView,
-  TravelChapter,
-  TravelCheckpoint,
-  TravelState,
+import {
+  lisbonMiamiHandoff,
+  miamiHongKongHandoff,
+  route,
+  type StoryOperation,
+  type StoryView,
+  type TravelChapter,
+  type TravelCheckpoint,
+  type TravelState,
 } from '@lingoquest/offline-engine';
 import { FlowFrame, InputViewportContext } from '../features/FeatureUI';
 import { slowerPlaybackRate } from '../features/tts/playbackRates';
@@ -171,6 +174,7 @@ export function StoryAdventure({
   onResumeEncounter,
   onReview,
   onPassport,
+  onHandoff,
   onVoiceSettings,
 }: {
   chapter: TravelChapter;
@@ -190,12 +194,18 @@ export function StoryAdventure({
   onResumeEncounter: () => Promise<void>;
   onReview: (missionId?: string) => void;
   onPassport: () => void;
+  onHandoff: (chapterId: string) => void;
   onVoiceSettings: () => void;
 }) {
   const s = useStyles();
   const { colors } = useTheme();
   const { width, fontScale } = useWindowDimensions();
   const { scene, dialogue, encounter, hotspots, inventory, quests, turn, origin } = story;
+  const handoff = [lisbonMiamiHandoff, miamiHongKongHandoff].find(
+    ({ sourceId, postcardId }) =>
+      sourceId === chapter.id && inventory.some(({ id }) => id === postcardId),
+  );
+  const nextDestination = route.find(({ id }) => id === handoff?.destinationId);
   const { play, stop, playDialogueRequest, speechMessage, speed } = useChapterAudio(
     chapter.id,
     turn,
@@ -845,6 +855,19 @@ export function StoryAdventure({
             )}
           </View>
           <View testID="story-inventory" style={s.group}>
+            {nextDestination && !hasPanel && (
+              <StoryButton
+                id={`story-handoff-${nextDestination.id}`}
+                label={
+                  nextDestination.storyPublished
+                    ? `Continuar a ${nextDestination.name}`
+                    : `Ver tarjeta de ${nextDestination.name}`
+                }
+                icon={nextDestination.storyPublished ? ArrowRight : BookOpen}
+                disabled={locked}
+                onPress={() => void perform(() => onHandoff(nextDestination.id))}
+              />
+            )}
             <View style={s.tools}>
               <StoryButton
                 id="story-inventory-toggle"

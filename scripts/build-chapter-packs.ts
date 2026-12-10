@@ -17,6 +17,7 @@ import {
   CHAPTER_PACK_SCHEMA_VERSION,
   CHAPTER_CATALOG_FILE,
   NPC_VOICE_PACK_REVISION,
+  chapterReferenceRevision,
   npcVoiceKey,
   chapterCatalogSchema,
   chapterLessonPhrases,
@@ -178,10 +179,19 @@ async function verifyCatalog(catalog: ChapterCatalog, checkAuthoredStory = true)
     const authored = checkAuthoredStory ? chapterAdventures.get(id) : undefined;
     if (
       authored &&
-      (!pack.story || authored.phrases.some((phrase) => !Object.hasOwn(audio, phrase)))
+      (!pack.story ||
+        (!authored.productionVoice &&
+          authored.phrases.some((phrase) => !Object.hasOwn(audio, phrase))))
     )
       throw new Error(`Missing story data or audio for ${id}.`);
-    if (authored && !authored.legacyNpcAudio && entry.revision >= NPC_VOICE_PACK_REVISION)
+    if (authored?.productionVoice)
+      assert.ok(entry.voicePack, `${id}: missing production voice manifest`);
+    if (
+      authored &&
+      !authored.productionVoice &&
+      !authored.legacyNpcAudio &&
+      entry.revision >= NPC_VOICE_PACK_REVISION
+    )
       for (const phrase of adventureNpcPhrases(authored.story))
         if (!Object.hasOwn(audio, npcVoiceKey(phrase)))
           throw new Error(`Missing NPC voice for ${id}: ${phrase}`);
@@ -249,6 +259,48 @@ async function verifySplitVoiceMigration(catalog: ChapterCatalog, previous: Chap
   }
 }
 
+async function verifyReferenceMaterial(pack: ChapterPack) {
+  if (pack.referenceRevision === undefined) return;
+  const prior = await readChapter(pack.referenceRevision, pack.chapterId);
+  for (const key of ['lesson', 'additionalLessons', 'unit'] as const) {
+    assert.deepEqual(pack[key], prior[key], `${pack.chapterId}: reference ${key} changed`);
+  }
+}
+
+async function buildProductionCore(id: string, revision: number, catalog: ChapterCatalog) {
+  const authored = chapterAdventures.get(id);
+  assert.ok(authored?.productionVoice, `${id}: no authored production-voice adventure`);
+  checkReviewLedger(authored);
+  const prior = catalog.chapters[id];
+  assert.ok(revision > prior.revision, `${id}: choose a new core revision`);
+  assert.ok(prior.voicePack, `${id}: missing prior voice pack`);
+  const previous = await readChapter(prior.revision, id);
+  const core: Omit<ChapterPack, 'sha256'> = {
+    format: CHAPTER_PACK_FORMAT,
+    schemaVersion: CHAPTER_PACK_SCHEMA_VERSION,
+    revision,
+    referenceRevision: chapterReferenceRevision(previous),
+    chapterId: id,
+    lesson: previous.lesson,
+    additionalLessons: previous.additionalLessons,
+    unit: previous.unit,
+    story: reviewedAdventure(authored.story) as unknown as ChapterPack['story'],
+    images: { ...previous.images, ...(await loadChapterImages(id)) },
+    audio: {},
+    voicePack: {
+      id: prior.voicePack.id,
+      materialRevision: revision,
+      audioKeys: [
+        ...new Set([...Object.keys(previous.audio), ...(previous.voicePack?.audioKeys ?? [])]),
+      ].sort(),
+    },
+  };
+  const text = serializeChapterPack(core);
+  await verifyReferenceMaterial(parseChapterPack(text, id));
+  await writeImmutable(chapterPath(revision, id), text);
+  console.log(`Built ${id} core revision ${revision} (${Buffer.byteLength(text)} bytes).`);
+}
+
 async function main() {
   assert.ok(
     Number.isSafeInteger(catalogVersion) && catalogVersion >= splitVoiceCatalog,
@@ -259,11 +311,20 @@ async function main() {
   const catalog = await currentCatalog(verifyOnly, previousCatalog);
   if (verifyOnly) {
     await verifyCatalog(catalog);
-    for (const { id } of route)
+    for (const { id } of route) {
       assert.ok(
         catalog.chapters[id].revision >= previousCatalog.chapters[id].revision,
         `Current catalog rolls back ${id}.`,
       );
+      if (catalogVersion === 21 && id !== 'miami')
+        assert.deepEqual(
+          catalog.chapters[id],
+          previousCatalog.chapters[id],
+          `${id}: changed in v21`,
+        );
+      if (catalog.chapters[id].revision !== previousCatalog.chapters[id].revision)
+        await verifyReferenceMaterial(await readChapter(catalog.chapters[id].revision, id));
+    }
     let later = catalog;
     for (let version = catalogVersion - 1; version >= 1; version--) {
       const earlier = version === catalogVersion - 1 ? previousCatalog : await readCatalog(version);
@@ -297,6 +358,11 @@ async function main() {
   const revision = Number(process.env.CHAPTER_PACK_REVISION ?? (splitVoice ? '22' : '1'));
   if (!targets.length || !Number.isInteger(revision) || revision < 1 || revision > 999999)
     throw new Error('Provide a route chapter ID and an integer revision between 1 and 999999.');
+  if (process.argv.includes('--core-only')) {
+    assert.ok(requested, 'Choose one chapter for a production core.');
+    await buildProductionCore(requested, revision, previousCatalog);
+    return;
+  }
   const voiceRevision = Number(process.env.VOICE_PACK_REVISION ?? '1');
   if (!Number.isInteger(voiceRevision) || voiceRevision < 1 || voiceRevision > 999999)
     throw new Error('Provide an integer voice pack revision between 1 and 999999.');

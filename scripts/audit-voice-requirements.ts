@@ -59,6 +59,7 @@ const reviewedPronunciations: Readonly<Record<string, string>> = {
 };
 
 export function pronunciationContext({ chapterId, activityId, text }: VoiceRequirement) {
+  if (chapterId === 'miami' && /\bOleta\b/i.test(text)) return 'oleta.place';
   return (
     reviewedPronunciations[`${chapterId}/${activityId}`] ??
     (/^[A-Z](?:[ -][A-Z])+[.!?]?$/.test(text) ? 'spelling' : undefined)
@@ -312,14 +313,15 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
           });
       }
       const seen = new Set<string>();
-      for (const { speaker, text, scope } of scenarioVoiceLines(mission)) {
-        const key = JSON.stringify([speaker, text]);
+      for (const { speaker, text, scope, context } of scenarioVoiceLines(mission)) {
+        const key = JSON.stringify([speaker, text, context]);
         if (seen.has(key)) continue;
         seen.add(key);
-        add(mission.scenario!.id, text, 'dialogue', 'TravelFlow', 'npc-download', {
+        add(context ?? mission.scenario!.id, text, 'dialogue', 'TravelFlow', 'npc-download', {
           speaker,
           category: 'npc-reply',
           scope,
+          context,
         });
       }
     }

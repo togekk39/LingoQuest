@@ -10,6 +10,7 @@ import {
   formatPlanTime,
   type PlanScenarioState,
 } from '../packages/offline-engine/src/plan-scenario';
+import { preparationScenarioVoiceLines } from '../packages/offline-engine/src/preparation-scenario';
 import { menuScenarioPhrases, startScenario } from '../packages/offline-engine/src/scenario';
 import {
   advanceTeamTurn,
@@ -19,7 +20,7 @@ import {
 } from '../packages/offline-engine/src/team-scenario';
 import type { TravelMission } from '../packages/offline-engine/src/travel-content';
 
-type VoiceLine = { speaker: string; text: string; scope: 'authored' | 'bounded' };
+type VoiceLine = { speaker: string; text: string; scope: 'authored' | 'bounded'; context?: string };
 
 function planVoiceLines(definition: PlanScenarioDefinition, mission: TravelMission): VoiceLine[] {
   const initial = startScenario(definition);
@@ -255,5 +256,16 @@ export function scenarioVoiceLines(mission: TravelMission): VoiceLine[] {
       text: line.en,
       scope: 'authored',
     }));
+  if (scenario.kind === 'preparation')
+    return mission.steps.flatMap((step) =>
+      step.type === 'exercise' && step.scenarioTurn?.action === 'preparation'
+        ? preparationScenarioVoiceLines(scenario, step.scenarioTurn).map(({ speaker, line }) => ({
+            speaker,
+            text: line.en,
+            scope: 'bounded',
+            context: step.id,
+          }))
+        : [],
+    );
   return teamVoiceLines(scenario, mission);
 }

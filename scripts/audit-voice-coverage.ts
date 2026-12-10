@@ -7,6 +7,7 @@ import {
   assessmentVoiceKey,
   chapterCatalogSchema,
   chapterMaterialRevision,
+  chapterReferenceRevision,
   findVoiceAsset,
   npcVoiceKey,
   parseChapterPack,
@@ -33,7 +34,7 @@ import {
 const root = new URL('../apps/mobile/public/chapter-packs/', import.meta.url);
 const docs = new URL('../docs/', import.meta.url);
 const priorCatalogFile = 'catalog-v16.json';
-const coreRpg = ['home', 'mexico', 'colombia', 'peru', 'brazil', 'chile'];
+const coreRpg = ['home', 'mexico', 'colombia', 'peru', 'brazil', 'chile', 'miami'];
 const hash = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
 const neural = new Set(['piper', 'piper-tts', 'kokoro', 'kokoro-onnx']);
 const file = (relative: string) => new URL(relative, root);
@@ -227,7 +228,7 @@ function materialRevision(pack: ChapterPack, requirement: VoiceRequirement) {
   )
     return String(pack.story.chapter.revision);
   if (requirement.activityId.startsWith('travel-card/'))
-    return String(chapterMaterialRevision(pack));
+    return String(chapterReferenceRevision(pack));
   return originalCourse.manifest.version;
 }
 
@@ -392,10 +393,22 @@ async function main() {
   const strict = process.argv.includes('--verify');
   const verify = strict || process.argv.includes('--verify-integrity');
   const isBaseline = process.argv.includes('--baseline');
+  const requirementsOnly = process.argv.includes('--requirements');
+  const stagedMiami = process.argv.find((arg) => arg.startsWith('--staged-miami='))?.slice(15);
+  assert.ok(!stagedMiami || (requirementsOnly && !verify && !isBaseline));
   const baseline = await loadCatalog(priorCatalogFile, false);
-  const current = isBaseline ? baseline : await loadCatalog(CHAPTER_CATALOG_FILE, verify);
+  const current = isBaseline
+    ? baseline
+    : await loadCatalog(stagedMiami ? 'catalog-v20.json' : CHAPTER_CATALOG_FILE, verify);
+  if (stagedMiami) {
+    const miami = parseChapterPack(await readFile(stagedMiami, 'utf8'), 'miami');
+    assert.ok(miami.story && miami.revision > current.packs.miami.revision);
+    current.packs.miami = miami;
+  }
   const data = await assetSources();
-  const requirements = voiceRequirements(current.packs);
+  const requirements = voiceRequirements(current.packs).filter(
+    ({ chapterId }) => !stagedMiami || chapterId === 'miami',
+  );
   const rows: AuditRow[] = requirements.map((requirement) => {
     const characterId = getVoiceCharacterId(
       requirement.chapterId,
@@ -433,6 +446,17 @@ async function main() {
     ) as QualityReport;
     assert.equal(quality.profileVersion, PRODUCTION_VOICE_PROFILE_VERSION);
     assert.deepEqual(quality.model, registry.models['kokoro-v1.0-int8']);
+    if (current.packs.miami.story && current.manifests.miami?.revision >= 4) {
+      const miamiQuality = JSON.parse(
+        await readFile(new URL('PHASE_5D_MIAMI_VOICE_QUALITY.json', docs), 'utf8'),
+      ) as QualityReport;
+      assert.equal(miamiQuality.profileVersion, quality.profileVersion);
+      assert.deepEqual(miamiQuality.model, quality.model);
+      for (const [id, clip] of Object.entries(miamiQuality.quality)) {
+        if (quality.quality[id]) assert.deepEqual(clip, quality.quality[id]);
+        quality.quality[id] = clip;
+      }
+    }
     const checked = new Set<string>();
     const historicalBytes = new Set(
       rows.flatMap(({ baseline }) => (baseline.asset ? [baseline.asset.sha256] : [])),
@@ -450,12 +474,13 @@ async function main() {
     );
     for (const {
       requirement,
+      baseline,
       current: { asset },
       historical: previous,
       characterId,
     } of rows) {
       if (!asset) continue;
-      if (requirement.purpose === 'assessment') {
+      if (requirement.purpose === 'assessment' && baseline.asset) {
         const original = previous?.asset ?? asset;
         const matching = historical.has(
           historicalKey(
@@ -503,10 +528,12 @@ async function main() {
     }
     assert.equal(
       historical.size,
-      rows.filter(({ requirement }) => requirement.purpose === 'assessment').length,
+      rows.filter(
+        ({ requirement, baseline }) => requirement.purpose === 'assessment' && !!baseline.asset,
+      ).length,
     );
   }
-  if (process.argv.includes('--requirements')) {
+  if (requirementsOnly) {
     console.log(
       JSON.stringify(
         rows.map(({ requirement, characterId, materialRevision, baseline, current }) => ({
@@ -538,7 +565,7 @@ async function main() {
     baseline: totals(group, 'baseline'),
     current: totals(group, 'current'),
   });
-  const six = rows.filter(({ requirement }) => coreRpg.includes(requirement.chapterId));
+  const rpgRows = rows.filter(({ requirement }) => coreRpg.includes(requirement.chapterId));
   const versionInfo = (catalog: Catalog) =>
     Object.fromEntries(
       Object.entries(catalog.catalog.chapters).map(([id, entry]) => {
@@ -575,19 +602,24 @@ async function main() {
     scope: {
       inventoryBasis: 'playback occurrences by material, entry point, speaker, and text',
       measuresAreStatic: true,
-      boundedTeamCandidates: rows.filter(({ requirement }) => requirement.scope === 'bounded')
-        .length,
+      boundedTeamCandidates: rows.filter(
+        ({ requirement }) => requirement.scope === 'bounded' && requirement.chapterId !== 'miami',
+      ).length,
+      boundedPreparationCandidates: rows.filter(
+        ({ requirement }) => requirement.scope === 'bounded' && requirement.chapterId === 'miami',
+      ).length,
       teamEnumeration:
         'authored turns and state-dependent responses evaluated by the Team Scenario engine',
       planEnumeration:
         'authored turn inputs and finite supported semantic branches evaluated by the Plan Scenario engine',
+      preparationEnumeration: 'finite replies authored for the Preparation Scenario engine',
       exclusions: [
         'text-only passages and challenge items',
         'unbounded learner names and arbitrary text',
       ],
     },
     overall: measures(rows),
-    rpg: measures(six),
+    rpg: measures(rpgRows),
     byChapter: by(rows, ({ requirement }) => requirement.chapterId, measures),
     byCategory: by(rows, ({ requirement }) => requirement.category, measures),
     byEntry: by(rows, ({ requirement }) => requirement.entry, measures),

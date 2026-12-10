@@ -152,6 +152,17 @@ export const learningErrorFeedback: Record<LearningError, string> = {
   plan_history: 'Compara los datos del plan original con el que sigue vigente.',
   plan_event: 'Lee qué se canceló y qué actividad sigue vigente.',
   plan_agreement: 'Distingue la invitación, la propuesta, la aceptación y la confirmación.',
+  perfect_auxiliary: 'Incluye have o has para unir el sujeto con el participio.',
+  perfect_agreement: 'Usa have con I, you, we y they; usa has con he, she, it o un nombre.',
+  perfect_participle:
+    'Después de have o has, usa el participio. De take es taken; de bring es brought.',
+  perfect_word_order: 'Empieza la pregunta con have o has y coloca el sujeto después.',
+  perfect_adverb: 'Compara already (ya), just (acaba de), never (nunca) y yet (ya o todavía).',
+  perfect_finished_time: 'Para un hecho con un momento terminado, usa el pasado simple.',
+  miami_timeline_fact: 'Comprueba la persona, el hecho y el tiempo o lugar en la libreta.',
+  miami_experience_fact: 'Comprueba qué ha hecho cada persona y qué sigue sin probar.',
+  miami_preparation_state:
+    'Comprueba el preparativo, la persona responsable y si sigue pendiente, fue prometido o está listo.',
   vocabulary_form: 'Fíjate si la situación pide el singular o el plural de esa palabra.',
 };
 
