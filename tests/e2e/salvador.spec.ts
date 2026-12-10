@@ -29,13 +29,21 @@ const input = (page: Page, id: string) =>
   exercise(page, id).getByRole('textbox', exact('Tu respuesta en inglés'));
 const select = (page: Page, id: string) => page.getByTestId(`travel-team-talk-${id}`).click();
 const choice = (page: Page, id: string) => page.getByTestId(`story-choice-${id}`).click();
-const continueStory = (page: Page) => click(page, 'Seguir la historia');
+async function storyAction(page: Page, label: string) {
+  const action = page.getByRole('button', exact(label));
+  await expect(action).toBeEnabled();
+  await action.press('Enter');
+}
+
+const continueStory = (page: Page) => storyAction(page, 'Seguir la historia');
 
 async function map(page: Page) {
   await page.getByRole('tab', exact('Mapa')).click();
   await click(page, '5. Salvador');
   await click(page, 'Abrir capítulo');
-  await expect(page.getByTestId('chapter-lesson-brazil')).toBeVisible();
+  await expect(page.getByTestId('chapter-lesson-brazil')).toBeVisible({
+    timeout: initialChapterTimeout,
+  });
 }
 
 async function answer(page: Page, id: string, text: string) {
@@ -56,14 +64,16 @@ async function play(
     if (step.type === 'dialogue') {
       await page.getByRole('button', { name: /^(Continuar|Escuchar la conversación)$/ }).click();
     } else if (step.type === 'teach') {
-      for (const [index] of travelStepVocabulary(mission, step).entries())
+      const vocabulary = travelStepVocabulary(mission, step);
+      for (const [index, word] of vocabulary.entries()) {
+        await expect(page.getByRole('button', exact(`Escuchar: ${word.term}`))).toBeVisible();
         await click(
           page,
-          index === travelStepVocabulary(mission, step).length - 1
-            ? 'Ver la explicación'
-            : 'Siguiente palabra',
+          index === vocabulary.length - 1 ? 'Ver la explicación' : 'Siguiente palabra',
         );
-      await click(page, 'Probar en la historia');
+      }
+      await expect(wrapper.getByTestId('grammar-workbench')).toBeVisible();
+      await storyAction(page, 'Probar en la historia');
     } else if (step.type === 'speak') {
       await click(page, 'Ahora no puedo hablar');
     } else {
@@ -133,7 +143,7 @@ test('Salvador coordinates two offline teams and restores a selected teammate, s
             ? 'Jo is washing the vegetables.'
             : 'Bia is hanging the pictures.',
         );
-        await click(page, 'Seguir conversando');
+        await storyAction(page, 'Seguir conversando');
         await answer(
           page,
           id,
@@ -166,11 +176,11 @@ test('Salvador coordinates two offline teams and restores a selected teammate, s
         await answer(page, id, 'Can I help?');
         await expect(reply(page)).toContainText('Can you cut the bread?');
         await expect(reply(page).getByRole('button', exact('Escuchar frase'))).toBeVisible();
-        await click(page, 'Seguir conversando');
+        await storyAction(page, 'Seguir conversando');
         await answer(page, id, 'Can Sam cut the bread?');
         await expect(reply(page)).toContainText('Yes, I can.');
         await expect(board(page)).toContainText('Sin asignar · cut the bread');
-        await click(page, 'Seguir conversando');
+        await storyAction(page, 'Seguir conversando');
         const draft = 'Can you cut the';
         await input(page, id).fill(draft);
         await expect.poll(async () => (await checkpoint(page))?.answer.text).toBe(draft);
@@ -265,7 +275,9 @@ test('Salvador coordinates two offline teams and restores a selected teammate, s
   await expect(page.getByText('Postal para Lisboa', { exact: true })).toBeVisible();
   await context.setOffline(false);
   await click(page, 'Continuar a Lisboa');
-  await expect(page.getByRole('heading', exact('Un nuevo plan en Lisboa'))).toBeVisible();
+  await expect(page.getByRole('heading', exact('Un nuevo plan en Lisboa'))).toBeVisible({
+    timeout: initialChapterTimeout,
+  });
   const installedLisbon: ChapterPack = await (
     await request.get(`/chapter-packs/${catalog.chapters.chile.revision}/chile.json`)
   ).json();
@@ -333,51 +345,58 @@ test('Brazil card evidence survives updating from catalog v10', async ({
   await map(page);
   const card = page.getByTestId('chapter-lesson-brazil');
   await expect(page.getByRole('heading', exact('El almuerzo en equipo'))).toBeVisible();
-  if (cardPack.lesson.question.listening) {
-    await card
-      .getByRole('button', { name: /Escuchar/ })
-      .first()
-      .click();
-  }
+  expect(cardPack.lesson.question.listening).toBeDefined();
   await card
     .getByRole(
       'radio',
       exact(cardPack.lesson.question.options[cardPack.lesson.question.answerIndex]),
     )
     .click();
-  await card.getByRole('button', exact('Comprobar respuesta')).click();
+  const submit = card.getByRole('button', exact('Comprobar respuesta'));
+  await expect(submit).toBeDisabled();
+  await card.getByRole('button', exact('Escuchar el mensaje')).click();
+  await expect(submit).toBeEnabled();
+  await submit.click();
   await expect(card.getByText(/^¡Muy bien!/)).toBeVisible();
   const before = ((await state(page)) as OfflineState).unifiedLearning.evidence.find(
     ({ exerciseId, activity }) =>
       exerciseId === 'published.brazil.card-1.question' && activity === 'answer',
   )!;
-  expect(before).toMatchObject({ materialVersion: `brazil:${prior.chapters.brazil.revision}` });
+  expect(before).toMatchObject({
+    materialVersion: `brazil:${prior.chapters.brazil.revision}`,
+    outcome: 'target',
+    independent: false,
+    aids: ['guided'],
+  });
   await context.unroute(catalog);
   const downloaded = page.waitForResponse(
     (response) =>
       new URL(response.url()).pathname ===
       `/chapter-packs/${current.chapters.brazil.revision}/brazil.json`,
+    { timeout: initialChapterTimeout },
   );
   await page.reload();
   expect((await downloaded).ok()).toBe(true);
   await expect
-    .poll(async () =>
-      page.evaluate(
-        () =>
-          new Promise<number>((resolve, reject) => {
-            const open = indexedDB.open('lingoquest-chapter-packs');
-            open.onerror = () => reject(open.error);
-            open.onsuccess = () => {
-              const database = open.result;
-              const fetch = database.transaction('packs').objectStore('packs').get('brazil');
-              fetch.onerror = () => reject(fetch.error);
-              fetch.onsuccess = () => {
-                resolve(JSON.parse(fetch.result).revision);
-                database.close();
+    .poll(
+      async () =>
+        page.evaluate(
+          () =>
+            new Promise<number>((resolve, reject) => {
+              const open = indexedDB.open('lingoquest-chapter-packs');
+              open.onerror = () => reject(open.error);
+              open.onsuccess = () => {
+                const database = open.result;
+                const fetch = database.transaction('packs').objectStore('packs').get('brazil');
+                fetch.onerror = () => reject(fetch.error);
+                fetch.onsuccess = () => {
+                  resolve(JSON.parse(fetch.result).revision);
+                  database.close();
+                };
               };
-            };
-          }),
-      ),
+            }),
+        ),
+      { timeout: initialChapterTimeout },
     )
     .toBe(current.chapters.brazil.revision);
   await page.reload();

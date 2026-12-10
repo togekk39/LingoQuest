@@ -24,6 +24,13 @@ jobs:
       - run: npm run curriculum:verify
       - run: npm run packs:verify
       - run: npm run packs:chapters -- --verify
+      - name: Recompute published voice coverage
+        run: |
+          npm run voices:audit
+          git diff --exit-code -- docs/PHASE_5D_VOICE_COVERAGE.json docs/PHASE_5D_VOICE_COVERAGE.tsv
+      - run: npm run voices:verify-integrity
+      - run: npm run voices:verify
+      - run: python3 -B -m unittest discover -s tests/voice
       - run: npm run check
       - run: npm test
       - run: npm run build:web
@@ -36,4 +43,4 @@ jobs:
             if curl -fsS http://127.0.0.1:3000/ > /dev/null; then break; fi
             sleep 1
           done
-          npm run test:e2e
+          npm run test:e2e -- --workers=2

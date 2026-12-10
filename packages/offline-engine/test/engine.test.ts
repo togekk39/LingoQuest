@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
+import { completeHomeListening, listeningFixture } from './listening-fixture';
 import {
   OfflineEngine,
   OFFLINE_STATE_KEY,
@@ -15,6 +16,7 @@ import {
   type OfflineEngineOptions,
   type QuickReviewState,
   type TravelOperation,
+  type TravelPlacementQuestion,
   type TravelState,
 } from '../src/index.ts';
 import { homeFormalReferences } from '../src/learning-prerequisites.ts';
@@ -44,7 +46,12 @@ import {
 } from '../src/challenge-learning';
 import { mexicoChallengePools } from '../../../content/source/mexico-challenges';
 import { mexicoChallengeReviews } from '../../../content/source/prerequisites/mexico-challenges';
-import { CHAPTER_CATALOG_FILE, chapterCatalogSchema, parseChapterPack } from '@lingoquest/course-pack';
+import {
+  CHAPTER_CATALOG_FILE,
+  chapterCatalogSchema,
+  chapterMaterialRevision,
+  parseChapterPack,
+} from '@lingoquest/course-pack';
 import { travelChallengeItems } from '../src/travel-challenges';
 const source: CourseData = {
   units,
@@ -68,11 +75,13 @@ class MemoryStore implements LocalStore {
 }
 function fixture(getChapterCards?: OfflineEngineOptions['getChapterCards']) {
   const store = new MemoryStore();
+  const voice = listeningFixture();
   let time = Date.parse('2026-11-08T12:00:00Z');
   let id = 0;
   let content = structuredClone(source);
   const reopen = () =>
     new OfflineEngine({
+      ...voice.verify,
       store,
       getContent: () => content,
       getChapterCards,
@@ -83,6 +92,7 @@ function fixture(getChapterCards?: OfflineEngineOptions['getChapterCards']) {
     engine: reopen(),
     reopen,
     store,
+    voice,
     advance: (ms: number) => {
       time += ms;
     },
@@ -176,7 +186,10 @@ async function teachStudyReference(engine: OfflineEngine, lessonId: string) {
   });
 }
 
-async function teachHomeThroughPractice(engine: OfflineEngine) {
+async function teachHomeThroughPractice(
+  engine: OfflineEngine,
+  voice: ReturnType<typeof listeningFixture>,
+) {
   const travel = (operation: TravelOperation) =>
     engine.request<TravelState>('/v1/travel?source=story', operation);
   for (const mission of chapter.missions) {
@@ -189,7 +202,7 @@ async function teachHomeThroughPractice(engine: OfflineEngine) {
           await travel({ action: 'word', token, position });
       }
       if (step.type === 'exercise') {
-        if (step.audio) await travel({ action: 'listened', token });
+        if (step.audio) await travel(voice.travel('home', step, token));
         const answer =
           step.id === 'travel_hello_write'
             ? { text: 'Hi! My name is Ana.' }
@@ -410,7 +423,7 @@ test('thirteen local practice levels are available; official online/ranked modes
     await assert.rejects(engine.request(path, {}), /sin cuenta/);
 });
 test('bundling the textbook preserves the travel challenge rules and keeps rank progress separate', async () => {
-  const { engine, store } = fixture();
+  const { engine, store, voice } = fixture();
   await engine.initialize();
   const state = JSON.parse(store.data.get(OFFLINE_STATE_KEY)!) as OfflineState;
   const date = '2026-11-08T12:00:00.000Z';
@@ -435,7 +448,7 @@ test('bundling the textbook preserves the travel challenge rules and keeps rank 
   assert.ok(placed.levels.every((rank) => !rank.unlocked));
   await assert.rejects(engine.request(runPath, input), /Primero completa las lecciones/);
 
-  await teachHomeThroughPractice(engine);
+  await teachHomeThroughPractice(engine, voice);
   const [travel, textbook] = await Promise.all([
     engine.request<{ levels: Rank[] }>(homeLevels),
     engine.request<{ levels: Rank[] }>('/v1/challenges/tracks/present_simple/levels'),
@@ -846,7 +859,7 @@ test('an installed Mexico pack supplies eligible variations to new runs and pres
   assert.equal(
     saved.unifiedLearning.evidence.find(({ exerciseId }) => exerciseId === item.id)
       ?.materialVersion,
-    `mexico:${revision}`,
+    `mexico:${chapterMaterialRevision(pack)}`,
   );
   const resumed = await reopen().request<RunView>(path, request);
   assert.equal(resumed.runId, first.runId);
@@ -1176,11 +1189,12 @@ test('course placement recommends A2 only after evidence on later material', asy
 });
 
 test('placement is idempotent diagnostic evidence and cannot unlock a Home challenge', async () => {
-  const { engine, store } = fixture();
+  const { engine, store, voice } = fixture();
   const path = '/v1/travel/placement';
-  const request = {
-    assessmentId: 'home-orientation-session',
-    answers: [
+  const { questions } = await engine.request<{ questions: TravelPlacementQuestion[] }>(path);
+  const request = voice.placement(
+    questions,
+    [
       { answer: { optionId: 'name' }, transcript: false },
       { answer: { text: 'My name is Ana.' }, transcript: false },
       { answer: { optionId: 'stop' }, transcript: false },
@@ -1188,9 +1202,11 @@ test('placement is idempotent diagnostic evidence and cannot unlock a Home chall
       { answer: { optionId: 'blue' }, transcript: false },
       { answer: { text: 'It is blue.' }, transcript: false },
     ],
-  };
-  await engine.request(path, request);
-  await engine.request(path, request);
+    'home-orientation-session',
+  );
+  const initial = await engine.request<{ placement: { correct: number } }>(path, request);
+  assert.equal(initial.placement.correct, 6);
+  assert.deepEqual(await engine.request(path, request), initial);
   const state = JSON.parse(store.data.get(OFFLINE_STATE_KEY)!) as OfflineState;
   assert.equal(state.unifiedLearning.evidence.length, 6);
   assert.ok(state.unifiedLearning.evidence.every(({ source }) => source === 'placement'));
@@ -1205,7 +1221,7 @@ test('placement is idempotent diagnostic evidence and cannot unlock a Home chall
 });
 
 test('canonical review persists guided support then checks the same skill in another context', async () => {
-  const { engine, store, reopen } = fixture();
+  const { engine, store, reopen, voice } = fixture();
   await grantHomeReviewTeaching(engine, store, 'hello_teach');
   async function storyAnswer(exerciseId: string, answer: object) {
     return engine.request('/v1/attempts', {
@@ -1215,7 +1231,7 @@ test('canonical review persists guided support then checks the same skill in ano
       clientAttemptId: `initial-${exerciseId}`,
     });
   }
-  await storyAnswer('travel_hello_recognize', { optionId: 'hello' });
+  await completeHomeListening(engine, chapter, voice, 'hello');
   await storyAnswer('travel_hello_write', { text: 'Hi! I is Ana.' });
   await storyAnswer('travel_hello_transfer', { text: 'I is Ana.' });
   const target = 'writing:home.introduce';
@@ -1363,33 +1379,36 @@ test('review teaches missing audited prerequisites before a learner can attempt 
 });
 
 test('an audio review requires playback for listening evidence', async () => {
-  const { engine, store } = fixture();
+  const { engine, store, voice } = fixture();
   await grantHomeReviewTeaching(engine, store, 'bus_teach');
-  await engine.request('/v1/attempts', {
-    lessonId: 'travel_home',
-    exerciseId: 'travel_bus_listen',
-    clientAttemptId: 'initial-listening',
-    answer: { optionId: 'stop' },
-  });
+  await completeHomeListening(engine, chapter, voice, 'bus');
   const path = '/v1/reviews/quick?source=unified&target=listening%3Ahome.ask-location';
   const first = await engine.request<QuickReviewState>(path);
   assert.equal(first.exerciseId, 'travel_review_place_question_audio');
   const submit = (token: string) =>
-    engine.request(path, {
+    engine.request<QuickReviewState>(path, {
       action: 'answer',
       token,
       answer: { text: 'Bus stop' },
     });
-  await submit(first.token);
-  await engine.request(path, { action: 'dismiss', token: first.token });
-  const next = await engine.request<QuickReviewState>(path);
-  assert.equal(next.exerciseId, first.exerciseId);
-  const listened = await engine.request<QuickReviewState>(path, {
-    action: 'listened',
-    token: next.token,
+  assert.equal((await submit(first.token)).result, undefined);
+  await assert.rejects(
+    engine.request(path, {
+      action: 'listened',
+      token: first.token,
+    }),
+    /formato no es válido/,
+  );
+  const completed = voice.review(first);
+  const fabricated = await engine.request<QuickReviewState>(path, {
+    ...completed,
+    playback: { ...completed.playback, runId: 'fabricated-run' },
   });
+  assert.equal(fabricated.listened, undefined);
+  assert.equal((await submit(first.token)).result, undefined);
+  const listened = await engine.request<QuickReviewState>(path, completed);
   assert.equal(listened.listened, true);
-  await submit(next.token);
+  await submit(first.token);
   const state = JSON.parse(store.data.get(OFFLINE_STATE_KEY)!) as OfflineState;
   const evidence = state.unifiedLearning.evidence.filter(({ source }) => source === 'review');
   assert.deepEqual(
@@ -1397,11 +1416,76 @@ test('an audio review requires playback for listening evidence', async () => {
       languageOutcome ?? outcome,
       independent,
     ]),
-    [
-      ['ungradable', false],
-      ['target', true],
-    ],
+    [['target', true]],
   );
+});
+
+test('cancelled slow support keeps a prior normal-speed review completion guided', async () => {
+  const { engine, store, voice } = fixture();
+  await grantHomeReviewTeaching(engine, store, 'bus_teach');
+  await completeHomeListening(engine, chapter, voice, 'bus');
+  const path = '/v1/reviews/quick?source=unified&target=listening%3Ahome.ask-location';
+  const review = await engine.request<QuickReviewState>(path);
+  const completed = voice.review(review);
+  const { playback } = completed;
+  await engine.request(path, completed);
+  await engine.request(path, { action: 'listenWithHelp', token: review.token });
+  const saved = await engine.request<QuickReviewState>(path);
+  assert.equal(saved.guidedListening, true);
+  assert.deepEqual(saved.listening, playback);
+  await engine.request(path, {
+    action: 'answer',
+    token: review.token,
+    answer: { text: 'Bus stop' },
+  });
+  const state = JSON.parse(store.data.get(OFFLINE_STATE_KEY)!) as OfflineState;
+  const evidence = state.unifiedLearning.evidence.find(({ id }) => id === review.token);
+  assert.ok(evidence);
+  assert.equal(evidence.independent, false);
+  assert.ok(evidence.aids.includes('guided'));
+  assert.deepEqual(evidence.listening, playback);
+  assert.equal(evidence.assistedListening, true);
+  assert.ok(
+    getUnifiedMastery(state.unifiedLearning, 'home.ask-location', 'listening')
+      .pendingListeningConfirmation,
+  );
+  const { reviews } = await engine.request<{
+    reviews: { key: string; canPractice: boolean; pendingListeningConfirmation?: true }[];
+  }>('/v1/reviews/today?source=unified&all=true');
+  const pending = reviews.find(({ key }) => key === 'listening:home.ask-location');
+  assert.equal(pending?.pendingListeningConfirmation, true);
+  assert.equal(pending?.canPractice, false);
+  await engine.request(path, { action: 'dismiss', token: review.token });
+  await assert.rejects(engine.request(path), /falta otra pregunta/);
+  const next = await engine.request<QuickReviewState>('/v1/reviews/quick?source=unified');
+  assert.notEqual(next.reviewKey, 'listening:home.ask-location');
+});
+
+test('a saved review of the assisted recording is skipped when listening confirmation becomes pending', async () => {
+  const { engine, store, voice } = fixture();
+  await grantHomeReviewTeaching(engine, store, 'bus_teach');
+  await completeHomeListening(engine, chapter, voice, 'bus');
+  const path = '/v1/reviews/quick?source=unified&target=listening%3Ahome.ask-location';
+  const review = await engine.request<QuickReviewState>(path);
+  assert.equal(review.exerciseId, 'travel_review_place_question_audio');
+  assert.equal(review.result, undefined);
+  const state = JSON.parse(store.data.get(OFFLINE_STATE_KEY)!) as OfflineState;
+  const previous = state.unifiedLearning.evidence.find(
+    ({ exerciseId, listening }) => exerciseId === 'travel_bus_listen' && listening,
+  );
+  assert.ok(previous?.listening);
+  recordUnifiedEvidence(state.unifiedLearning, {
+    ...previous,
+    id: 'supported-bus-answer-from-study',
+    source: 'study',
+    listening: { ...previous.listening, runId: 'completed-before-study-help' },
+    assistedListening: true,
+  });
+  await store.setItem(OFFLINE_STATE_KEY, JSON.stringify(state));
+  await assert.rejects(engine.request(path), /falta otra pregunta/);
+  const anotherReview = await engine.request<QuickReviewState>('/v1/reviews/quick?source=unified');
+  assert.notEqual(anotherReview.token, review.token);
+  assert.notEqual(anotherReview.reviewKey, 'listening:home.ask-location');
 });
 
 test('previous development state stays untouched until a deliberate reset; previous backups are rejected clearly', async () => {

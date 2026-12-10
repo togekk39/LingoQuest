@@ -74,7 +74,7 @@ export function VocabularyCard({
   inline = false,
 }: {
   word: TravelVocabulary;
-  play: (value: string) => void;
+  play: (value: string, kind: 'term' | 'example') => void;
   recall?: boolean;
   inline?: boolean;
 }) {
@@ -101,7 +101,7 @@ export function VocabularyCard({
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={`Escuchar: ${word.term}`}
-            onPress={() => play(word.term)}
+            onPress={() => play(word.term, 'term')}
             style={({ pressed }) => [
               styles.speaker,
               { backgroundColor: C.mint, opacity: pressed ? 0.7 : 1 },
@@ -125,7 +125,7 @@ export function VocabularyCard({
         <Button
           variant="secondary"
           icon={Volume2}
-          onPress={() => play(word.example.en)}
+          onPress={() => play(word.example.en, 'example')}
           style={{ alignSelf: 'flex-start' }}
         >
           Escuchar ejemplo
@@ -148,11 +148,7 @@ export function GrammarWorkbench({
 }: {
   step: Extract<TravelMission['steps'][number], { type: 'teach' }>;
   play: (value: string) => void;
-  playSequence: (
-    phrases: readonly string[],
-    onSelect?: (index: number) => void,
-    useBundledIfUnavailable?: boolean,
-  ) => Promise<void>;
+  playSequence: (phrases: readonly string[], onSelect?: (index: number) => void) => Promise<void>;
   stop: () => void;
   embedded?: StoryTranslation;
   onTranslationShown?: () => void;
@@ -183,9 +179,8 @@ export function GrammarWorkbench({
     void playSequence(
       step.examples.map(({ en }) => en),
       showAllExamples ? undefined : showExample,
-      inline,
     );
-  }, [inline, playSequence, replyBriefing, showAllExamples, showExample, step.examples]);
+  }, [playSequence, replyBriefing, showAllExamples, showExample, step.examples]);
   return (
     <View testID="grammar-workbench" style={{ gap: 12 }}>
       {!inline && <JournalArt source={illustrations.writing} aspectRatio={3.1} taped />}

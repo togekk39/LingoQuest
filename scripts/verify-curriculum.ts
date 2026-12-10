@@ -3,6 +3,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import {
   CHAPTER_CATALOG_FILE,
   chapterCatalogSchema,
+  chapterMaterialRevision,
   parseChapterPack,
   parseCoursePack,
   sha256Hex,
@@ -397,8 +398,12 @@ function verifyAdventure(
   const story = reviewedAdventure(authored.story);
   const label = `chapter=${pack.chapterId}`;
   assert.deepEqual(pack.story, JSON.parse(JSON.stringify(authored.story)), label);
+  const externalAudio = new Set(pack.voicePack?.audioKeys);
   for (const phrase of authored.phrases)
-    assert.ok(Object.hasOwn(pack.audio, phrase), `${label} Missing audio / Falta audio: ${phrase}`);
+    assert.ok(
+      Object.hasOwn(pack.audio, phrase) || externalAudio.has(phrase),
+      `${label} Missing audio / Falta audio: ${phrase}`,
+    );
   const isHome = 'runtime' in story;
   const lessons = Object.fromEntries(
     [
@@ -413,7 +418,7 @@ function verifyAdventure(
   // declaration check to new packets before combining definitions into a first-wins map.
   // Los paquetes inmutables de A1 ya pasaron las auditorías de su publicación. Comprueba
   // las declaraciones nuevas antes de combinarlas en un registro que conserva la primera definición.
-  if (pack.revision >= 21) {
+  if (chapterMaterialRevision(pack) >= 21) {
     const prior = new Map(
       [...formalDefinitions(content)].filter(([id]) => canonicalLearningId(id) === id),
     );
@@ -782,7 +787,7 @@ async function verifyPublishedContent(
         entry.revision,
         entry.sizeBytes,
         cards.map((card) => card.title),
-        Object.keys(pack.audio).length,
+        new Set([...Object.keys(pack.audio), ...(pack.voicePack?.audioKeys ?? [])]).size,
       );
   }
   await verifyReleaseAudit(bundled.payload, activeChapters);

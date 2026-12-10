@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import type { Answer } from '@lingoquest/contracts';
+import { listeningFixture } from './listening-fixture';
 import {
   chapter,
   OfflineEngine,
@@ -28,8 +29,10 @@ function device() {
   let nonce = 0;
   let fail = false;
   let now = Date.parse('2026-11-20T12:00:00Z');
+  const voice = listeningFixture();
   const open = () =>
     new OfflineEngine({
+      ...voice.verify,
       store: {
         async getItem() {
           return raw;
@@ -45,6 +48,7 @@ function device() {
     });
   return {
     open,
+    voice,
     reopen(backup: unknown) {
       return open().request('/v1/me/import', { backup });
     },
@@ -77,7 +81,11 @@ const answerFor = (exercise: (typeof travelLesson.exercises)[number]): Answer =>
   };
 };
 
-async function finishLesson(engine: OfflineEngine, endBefore?: string) {
+async function finishLesson(
+  engine: OfflineEngine,
+  voice: ReturnType<typeof listeningFixture>,
+  endBefore?: string,
+) {
   let saved = await journey(engine);
   const mission = chapter.missions.find(({ id }) => id === saved.active?.missionId);
   assert.ok(mission);
@@ -86,6 +94,7 @@ async function finishLesson(engine: OfflineEngine, endBefore?: string) {
     const activity: TravelStep = mission.steps[step];
     if (activity.id === endBefore) break;
     if (activity.type === 'exercise') {
+      if (activity.audio) await journey(engine, voice.travel('home', activity, token));
       const checked = await journey(engine, {
         action: 'answer',
         token,
@@ -246,7 +255,7 @@ test('the opening teaches before assessing and restores the name draft after ano
   const listening = await journey(engine, { action: 'advance', token: teaching.token });
   assert.equal(listening.active?.stepId, 'travel_hello_recognize');
 
-  const atWriting = await finishLesson(engine, 'travel_hello_write');
+  const atWriting = await finishLesson(engine, storage.voice, 'travel_hello_write');
   assert.equal(atWriting.active?.stepId, 'travel_hello_write');
   assert.equal(Object.keys(storage.state().attempts).length, 3);
   const reorder = storage.state().travelLearning?.targets.find(({ skill }) => skill === 'grammar');
@@ -289,7 +298,7 @@ test('the opening teaches before assessing and restores the name draft after ano
   assert.equal(snapshot.story.dialogue?.npc?.id, 'luz');
   snapshot = await engine.request<StoryResponse>(resumePath, { turn: snapshot.story.turn });
 
-  const atSpeaking = await finishLesson(engine, 'hello_speak');
+  const atSpeaking = await finishLesson(engine, storage.voice, 'hello_speak');
   await journey(engine, {
     action: 'speak',
     token: atSpeaking.active!.token,
@@ -324,7 +333,7 @@ test('Luz search route requires canonical learning and item use before one passp
 
   snapshot = await openNamePrompt(engine, snapshot);
   await choose('introduce-yourself');
-  await finishLesson(engine);
+  await finishLesson(engine, storage.voice);
   await finish();
   assert.ok(snapshot.story.hotspots.some(({ id }) => id === 'plaza-luz-after-introduction'));
   await interact('plaza-ticket');
@@ -341,7 +350,7 @@ test('Luz search route requires canonical learning and item use before one passp
   await close();
   await interact('stop-sam-directions');
   await choose('give-directions');
-  await finishLesson(engine);
+  await finishLesson(engine, storage.voice);
   await finish();
   await interact('stop-sam-search');
   await choose('ask-luz');
@@ -362,7 +371,7 @@ test('Luz search route requires canonical learning and item use before one passp
   const readingMessage = snapshot;
   await interact('lost-to-stop');
   assert.deepEqual(snapshot, readingMessage);
-  const boundary = await finishLesson(engine, 'bag_postcard');
+  const boundary = await finishLesson(engine, storage.voice, 'bag_postcard');
   assert.equal(boundary.active?.stepId, 'bag_postcard');
   assert.equal(boundary.stamps.home, undefined);
 
@@ -381,7 +390,7 @@ test('Luz search route requires canonical learning and item use before one passp
   await interact('lost-sam-return');
   await choose('show-blue-bag');
   assert.equal(snapshot.travel.active?.token, boundary.active?.token);
-  await finishLesson(engine);
+  await finishLesson(engine, storage.voice);
   const finishRequest = { action: 'finishEncounter', turn: snapshot.story.turn };
   await finish();
   const after = storage.state();
@@ -406,6 +415,7 @@ test('Luz search route requires canonical learning and item use before one passp
   const review = await engine.request<QuickReviewState>(reviewPath);
   const exercise = travelLesson.exercises.find(({ id }) => id === review.exerciseId);
   assert.ok(exercise && !review.starter);
+  if (review.audio) await engine.request(reviewPath, storage.voice.review(review));
   const submission = { action: 'answer', token: review.token, answer: answerFor(exercise) };
   const reviewed = await engine.request<QuickReviewState>(reviewPath, submission);
   assert.equal(reviewed.result?.correct, true);
@@ -436,7 +446,7 @@ test('Sam separates story identity from English evidence and remembers an unset 
       turn: sam.story.turn,
     });
     assert.equal(snapshot.travel.active?.stepId, 'hello_teach');
-    let current = (await finishLesson(engine, 'travel_hello_write')).active!;
+    let current = (await finishLesson(engine, storage.voice, 'travel_hello_write')).active!;
     const writing = chapter.missions[0].steps[current.step];
     assert.equal(writing.type, 'exercise');
     assert.deepEqual(writing.storyReply, {

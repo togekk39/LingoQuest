@@ -6,6 +6,7 @@ import {
   readyOfflineShell,
   finishVocabulary,
   finishGreetingPractice,
+  initialChapterTimeout,
   labelFirstChapterAudio,
   state,
   answerTravelChoice,
@@ -22,11 +23,13 @@ test.describe('origin picker on a small touch screen', () => {
 
   test('opens from home and the map and saves changes offline', async ({ page, context }) => {
     await page.goto('/');
+    const explore = page.getByRole('button', exact('Explorar primero'));
+    await expect(explore).toBeVisible({ timeout: initialChapterTimeout });
     await readyOfflineShell(page, context);
     const origin = page.getByRole('button', exact('Elegir lugar de origen'));
     const search = page.getByRole('textbox', exact('Buscar lugar de origen'));
 
-    await page.getByRole('button', exact('Explorar primero')).tap();
+    await explore.tap();
     await page.getByRole('button', exact('Comenzar mi aventura')).tap();
     await expect(search).toBeVisible();
     expect((await state(page)).travel.active).toBeUndefined();

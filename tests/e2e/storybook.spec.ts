@@ -1,5 +1,11 @@
 import type { Locator, Page } from '@playwright/test';
-import { CHAPTER_CATALOG_FILE, type ChapterCatalog } from '@lingoquest/course-pack';
+import {
+  CHAPTER_CATALOG_FILE,
+  findVoiceAsset,
+  voiceManifestPath,
+  type ChapterCatalog,
+  type VoicePackManifest,
+} from '@lingoquest/course-pack';
 import type { OfflineState } from '@lingoquest/offline-engine';
 import {
   answerTravelChoice,
@@ -13,6 +19,7 @@ import {
   finishGreetingPractice,
   finishVocabulary,
   homeMission,
+  initialChapterTimeout,
   labelFirstChapterAudio,
   openHomeFoundationStudy,
   openLessons,
@@ -20,6 +27,8 @@ import {
   readyOfflineShell,
   state,
   test,
+  traceUnexpectedSystemVoice,
+  traceVoiceMedia,
 } from './helpers';
 
 declare global {
@@ -303,6 +312,59 @@ test('the first chapter guide stays hidden once skipped', async ({ page }) => {
   expect((await storyProgress(page)).story?.turn).toBe(0);
 });
 
+test('Luz plays both corrected greetings and the Home vocabulary model offline', async ({
+  page,
+  context,
+  request,
+}) => {
+  const played = await traceVoiceMedia(page);
+  const systemCalls = await traceUnexpectedSystemVoice(page);
+  const catalog: ChapterCatalog = await (
+    await request.get(`/chapter-packs/${CHAPTER_CATALOG_FILE}`)
+  ).json();
+  const manifest: VoicePackManifest = await (
+    await request.get(`/chapter-packs/${voiceManifestPath(catalog.chapters.home.voicePack!)}`)
+  ).json();
+  const vocabulary = findVoiceAsset(manifest, 'home', {
+    phrase: 'I am',
+    purpose: 'vocabulary',
+    characterId: 'luz',
+    profileId: 'luz.us.v1',
+  })?.asset;
+  expect(vocabulary?.engine).toBe('kokoro-onnx');
+  const greetingDigest = 'a90cf9f1642855274f56f7369cf96b5105b92bf8a68a7f75bc0dc2aca48ac4e7';
+  const greetingsPlayed = async () =>
+    (await played()).filter((digest) => digest === greetingDigest).length;
+  await enterApp(page);
+  await openAdventure(page);
+  await readyOfflineShell(page, context);
+
+  await spot(page, 'plaza-luz').click();
+  await choice(page, 'reply-to-luz-at-desk');
+  await expect(dialogue(page, 'luz-desk-greeting-reply')).toContainText('Nice to meet you, too!');
+  await expect.poll(greetingsPlayed).toBe(1);
+
+  await closeDialogue(page);
+  await spot(page, 'plaza-sam').click();
+  await choice(page, 'greet-sam-in-english');
+  await choice(page, 'greet-luz-in-english');
+  await choice(page, 'reply-to-luz');
+  await expect(dialogue(page, 'luz-replies-to-traveler')).toContainText('Nice to meet you, too!');
+  await expect.poll(greetingsPlayed).toBe(2);
+
+  await choice(page, 'continue-opening-with-sam');
+  await choice(page, 'introduce-yourself');
+  await click(page, 'Siguiente palabra');
+  const word = page.getByRole('button', exact('Escuchar: I am'));
+  await expect(word).toBeVisible();
+  const before = (await played()).filter((digest) => digest === vocabulary!.sha256).length;
+  await word.click();
+  await expect
+    .poll(async () => (await played()).filter((digest) => digest === vocabulary!.sha256).length)
+    .toBeGreaterThan(before);
+  expect(await systemCalls()).toBe(0);
+});
+
 test('a saved Luz dialogue from the previous guide stays open before guiding to Sam', async ({
   page,
 }) => {
@@ -452,7 +514,7 @@ test('an offline storybook preserves its dialogue, evidence and passport across 
   context,
   request,
 }) => {
-  test.setTimeout(250_000);
+  test.setTimeout(360_000);
   const catalogPath = `/chapter-packs/${CHAPTER_CATALOG_FILE}`;
   const latest: ChapterCatalog = await (await request.get(catalogPath)).json();
   const previous: ChapterCatalog = await (
@@ -462,21 +524,26 @@ test('an offline storybook preserves its dialogue, evidence and passport across 
   const catalogRoute = `**${catalogPath}`;
   await context.route(catalogRoute, (entry) => entry.fulfill({ json: previous }));
   await page.setViewportSize({ width: 390, height: 844 });
-  await labelFirstChapterAudio(page, request, {
-    'line-4': 'Where is the bus stop?',
-    'sam-opening': 'Hi! My name is Sam.',
-    'sam-introduces-luz': 'This is Luz.',
-    'luz-welcome': 'Hello! I’m Luz. Welcome!',
-    'luz-reply': 'Nice to meet you, too!',
-    'sam-question': "What's your name?",
-    'sam-listening': "Hi! My name is Sam. What's your name?",
-    Hi: 'Hi',
-    'I am': 'I am',
-    'My name is': 'My name is',
-    'sam-reply': "It's nice to meet you.",
-    'sam-directions': 'Can you help me find the bus stop?',
-    'introduction-starter': 'Hi! I am',
-  });
+  await labelFirstChapterAudio(
+    page,
+    request,
+    {
+      'line-4': 'Where is the bus stop?',
+      'sam-opening': 'Hi! My name is Sam.',
+      'sam-introduces-luz': 'This is Luz.',
+      'luz-welcome': 'Hello! I’m Luz. Welcome!',
+      'luz-reply': 'Nice to meet you, too!',
+      'sam-question': "What's your name?",
+      'sam-listening': "Hi! My name is Sam. What's your name?",
+      Hi: 'Hi',
+      'I am': 'I am',
+      'My name is': 'My name is',
+      'sam-reply': "It's nice to meet you.",
+      'sam-directions': 'Can you help me find the bus stop?',
+      'introduction-starter': 'Hi! I am',
+    },
+    previous.chapters.home.revision,
+  );
   await page.addInitScript(() => {
     if (window.speechSynthesis) window.speechSynthesis.getVoices = () => [];
     const playback: string[] = [];
@@ -633,10 +700,6 @@ test('an offline storybook preserves its dialogue, evidence and passport across 
   await expect(model).toBeVisible();
   await expect(learning.getByText('Tu modelo para responder', { exact: true })).toBeVisible();
   await capture(page, 'storybook-mobile-speaking');
-  await click(page, 'Escuchar ejemplo');
-  await expect(learning.getByText(/No pudimos usar una voz de inglés sin conexión/)).toBeVisible();
-  expect(await clipPlays('introduction-starter')).toBe(0);
-
   await page.evaluate(() => {
     const voice = {
       voiceURI: 'local-us',
@@ -659,7 +722,8 @@ test('an offline storybook preserves its dialogue, evidence and passport across 
     });
   });
   await click(page, 'Escuchar ejemplo');
-  await expect(page.locator('body')).toHaveAttribute('data-spoken', (await model.textContent())!);
+  await expect.poll(() => clipPlays('introduction-starter')).toBe(1);
+  await expect(page.locator('body')).not.toHaveAttribute('data-spoken');
   await page.evaluate(() => (window.speechSynthesis.getVoices = () => []));
   await click(page, 'Ahora no puedo hablar');
   await expect
@@ -727,7 +791,10 @@ test('an offline storybook preserves its dialogue, evidence and passport across 
   await answerTravelText(page, 'travel_bus_dictation', 'It’s next to the park.');
   await answerTravelText(page, 'travel_bus_ask', 'Where is the bus stop?');
   await answerTravelText(page, 'travel_bus_transfer', 'The park is next to the bus stop.');
-  await click(page, 'Completar misión');
+  const finishBusMission = learning.getByRole('button', exact('Completar misión'));
+  await expect(finishBusMission).toBeEnabled();
+  await finishBusMission.press('Enter');
+  await expect.poll(async () => (await state(page)).travel.completed.bus).toBeTruthy();
   await expect(learning).toBeHidden();
 
   await spot(page, 'stop-sam-search').click();
@@ -862,7 +929,9 @@ test('an offline storybook preserves its dialogue, evidence and passport across 
   await page.getByRole('tab', exact('Inicio')).click();
   await context.setOffline(false);
   await click(page, 'Continuar a Ciudad de México');
-  await expect(page.getByTestId('chapter-lesson-mexico')).toBeVisible();
+  await expect(page.getByTestId('chapter-lesson-mexico')).toBeVisible({
+    timeout: initialChapterTimeout,
+  });
   await click(page, 'Explorar aventura de este capítulo');
   await click(page, 'Hablar con Inés');
   await expect(page.getByRole('heading', exact('Inés'))).toBeVisible();
@@ -871,7 +940,9 @@ test('an offline storybook preserves its dialogue, evidence and passport across 
 
   await context.unroute(catalogRoute);
   await page.reload();
-  await expect.poll(() => savedHomeRevision(page)).toBe(latest.chapters.home.revision);
+  await expect
+    .poll(() => savedHomeRevision(page), { timeout: initialChapterTimeout })
+    .toBe(latest.chapters.home.revision);
   await readyOfflineShell(page, context);
   await page.reload();
   await expect(page.getByRole('button', exact('Continuar capítulo 2'))).toBeVisible();

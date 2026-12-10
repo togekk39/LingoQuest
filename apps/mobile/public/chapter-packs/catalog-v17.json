@@ -1,0 +1,148 @@
+{
+  "format": "lingoquest-chapter-catalog",
+  "schemaVersion": 1,
+  "chapters": {
+    "home": {
+      "revision": 22,
+      "sizeBytes": 5446887,
+      "sha256": "718c7e5f95cc547d8801c99205fac03031fd459c026c2376264dee4c0aadba66",
+      "voicePack": {
+        "id": "home",
+        "revision": 1,
+        "sizeBytes": 231010,
+        "sha256": "a2e730f5324a38e98d9390a2bf78de5f4deed10a953471f4acb9fef417560b4d",
+        "totalAssetBytes": 1968508
+      }
+    },
+    "mexico": {
+      "revision": 22,
+      "sizeBytes": 1145689,
+      "sha256": "3cfc24809c2ead28ffa10eebc37f355220eb5283c1459da46159f94cb000be8e",
+      "voicePack": {
+        "id": "mexico",
+        "revision": 1,
+        "sizeBytes": 173194,
+        "sha256": "74d6b9d21909b65cd5be13732d52b9796671a174652965ce90f89e1eecf3749d",
+        "totalAssetBytes": 2479576
+      }
+    },
+    "colombia": {
+      "revision": 22,
+      "sizeBytes": 1464611,
+      "sha256": "ccd6f890f3b71903d1f48b9d9701226ae5bf99d25231681b1647d964ade43943",
+      "voicePack": {
+        "id": "colombia",
+        "revision": 1,
+        "sizeBytes": 309146,
+        "sha256": "7cc24a5c3964e60118064b1713fc582207d50938c8c0a31f6fc465ceae8a1e3b",
+        "totalAssetBytes": 3780196
+      }
+    },
+    "peru": {
+      "revision": 22,
+      "sizeBytes": 1572103,
+      "sha256": "291223999c529590c8dc9e963a78faab093ccce603621e4e1820a57536882f2b",
+      "voicePack": {
+        "id": "peru",
+        "revision": 1,
+        "sizeBytes": 126524,
+        "sha256": "dcc5dcbf750c1271654d0ed5e87f4c067cb2989ac59147eb3ab4f39d4727eaa9",
+        "totalAssetBytes": 1687352
+      }
+    },
+    "brazil": {
+      "revision": 22,
+      "sizeBytes": 1491635,
+      "sha256": "2edad0d030baa7fddcb42a999abc2fdb727060a7c18497269dbeb1787bdfbd22",
+      "voicePack": {
+        "id": "brazil",
+        "revision": 1,
+        "sizeBytes": 244824,
+        "sha256": "9fb51b1e89f794c8ee76ed8e4d1f7b5b185b44a8f64193365c76d99d22f6393a",
+        "totalAssetBytes": 2768134
+      }
+    },
+    "chile": {
+      "revision": 22,
+      "sizeBytes": 1463043,
+      "sha256": "f88856306af3c1e3514b5122940363632177d775a6878c320b39bd887c3d59c5",
+      "voicePack": {
+        "id": "chile",
+        "revision": 1,
+        "sizeBytes": 132557,
+        "sha256": "c91185ca5c6d191b4b3ad6f1d3a3dd331babba1d8cde1962e2e5784a2b708d70",
+        "totalAssetBytes": 2369208
+      }
+    },
+    "miami": {
+      "revision": 7,
+      "sizeBytes": 1125453,
+      "sha256": "7ae3679ee234a8e3519a89a8efb72cab04fe3e1d8ecb45c6aae9878e6740b86d"
+    },
+    "new-york": {
+      "revision": 19,
+      "sizeBytes": 1430143,
+      "sha256": "780f00937f1531444207fa312908bd6e606a4682f649f97d4ce9c5dcab5f47b3"
+    },
+    "toronto": {
+      "revision": 6,
+      "sizeBytes": 430770,
+      "sha256": "4579f6077da943e8a7384685b3a3b81d930150e646f61f21bdbe180efef4af9a"
+    },
+    "london": {
+      "revision": 6,
+      "sizeBytes": 404922,
+      "sha256": "92c66e77bc55500b643528d17eba0056c2e9a715139255412fc864123979d864"
+    },
+    "paris": {
+      "revision": 6,
+      "sizeBytes": 346674,
+      "sha256": "e908820504b71fa93bf9ccc3c6c28b0092fec1d892f8006399021bb90269b970"
+    },
+    "rome": {
+      "revision": 19,
+      "sizeBytes": 414433,
+      "sha256": "b4b49f832f37c66effdc02d35e22b9ca2fcc288f5194ddf93f1b7d13fca3d940"
+    },
+    "cairo": {
+      "revision": 6,
+      "sizeBytes": 324060,
+      "sha256": "315dee1c1283c18fb7ee83d2eb184569d32788cde86ea190e502d6852f7af7f0"
+    },
+    "singapore": {
+      "revision": 6,
+      "sizeBytes": 335367,
+      "sha256": "a1919411141c64e5129ba3a631d9041126d4d7936c6bfc1027101210404dc468"
+    },
+    "tokyo": {
+      "revision": 6,
+      "sizeBytes": 353333,
+      "sha256": "43ae1e2a00065887156ddb220b1ff88652fcd2ca8888ce0dbb512382a11bec10"
+    },
+    "australia": {
+      "revision": 19,
+      "sizeBytes": 460321,
+      "sha256": "af2a24ded62810f4921855ecbc13ac872fd800841207896eabe39bac99170672"
+    },
+    "new-zealand": {
+      "revision": 6,
+      "sizeBytes": 376674,
+      "sha256": "3acd4d9c2712e62f104f9686059375ace05fe6c2dac56145cf68c83c6cbcbf21"
+    },
+    "kenya": {
+      "revision": 6,
+      "sizeBytes": 376038,
+      "sha256": "81bfe5f511b25a47ccbdddd54db984b1e777611a4fcb15aebb108ac09e3ea65f"
+    },
+    "south-africa": {
+      "revision": 7,
+      "sizeBytes": 438225,
+      "sha256": "f3c067e1a016506abfda057875fb9332b38d9f4a50a4b22d6d482ce8d68c122c"
+    },
+    "antarctica": {
+      "revision": 6,
+      "sizeBytes": 388799,
+      "sha256": "e246adfd2a746e346738f3357fcabfd044e7095520685dd7de85d6dbc181c711"
+    }
+  }
+}

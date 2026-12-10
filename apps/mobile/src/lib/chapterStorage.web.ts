@@ -80,6 +80,11 @@ export async function removeChapterPack(chapterId: string) {
   });
 }
 
-export async function chapterMediaUri(_chapterId: string, mimeType: string, dataBase64: string) {
+export async function chapterMediaUri(
+  _chapterId: string,
+  mimeType: string,
+  dataBase64: string,
+  _digest?: string,
+) {
   return `data:${mimeType};base64,${dataBase64}`;
 }

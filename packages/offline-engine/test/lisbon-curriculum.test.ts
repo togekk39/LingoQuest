@@ -1,8 +1,13 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { listeningFixture } from './listening-fixture';
 import { challengeRequiredUnit, type Answer, type RunView } from '@lingoquest/contracts';
-import { CHAPTER_CATALOG_FILE, parseChapterPack } from '@lingoquest/course-pack';
+import {
+  CHAPTER_CATALOG_FILE,
+  chapterMaterialRevision,
+  parseChapterPack,
+} from '@lingoquest/course-pack';
 import { lisbonScenarioPaths } from '../../../content/source/lisbon-scenario-review';
 import { challengeLearningGate, type ChallengeType } from '../src/challenge-learning';
 import { inspectLearningIdentityClaims } from '../../../scripts/learning-identities';
@@ -53,7 +58,7 @@ const practice = [
         {
           lessonId: step.lessonId,
           exercise: step.exercise,
-          version: `chile:${pack.revision}`,
+          version: `chile:${chapterMaterialRevision(pack)}`,
           requires: step.requires,
           targets: step.targets,
         },
@@ -87,8 +92,10 @@ function player(initial: typeof pack | null = pack) {
   let now = Date.UTC(2026, 10, 28);
   let seq = 0;
   const values = new Map<string, string>();
+  const voice = listeningFixture();
   const engineFor = () =>
     new OfflineEngine({
+      ...voice.verify,
       getContent: () => content,
       getChapterCards: async (id) => (id === 'chile' ? installed : null),
       clock: () => now,
@@ -100,6 +107,7 @@ function player(initial: typeof pack | null = pack) {
     });
   let engine = engineFor();
   return {
+    voice,
     request: <T>(url: string, body?: unknown) => engine.request<T>(url, body),
     story: (operation?: StoryOperation) =>
       engine.request<StoryResponse>('/v1/story?chapter=chile', operation),
@@ -162,7 +170,7 @@ async function play(
         if (
           step.id === 'lisbon-ask-availability' &&
           person === 'luz' &&
-          next.active!.contentRevision === pack.revision
+          next.active!.contentRevision === pack.story!.chapter.revision
         ) {
           await p.travel({
             action: 'draft',
@@ -250,7 +258,7 @@ async function play(
       if (step.audio && !next.active?.audioPlayed) {
         const result = await p.travel({ action: 'answer', token, answer });
         assert.equal(result.active?.result, undefined);
-        await p.travel({ action: 'listened', token });
+        await p.travel(p.voice.travel('chile', step, token));
       }
       const result = await p.travel({ action: 'answer', token, answer });
       assert.equal(
@@ -871,7 +879,7 @@ test('Lisbon routes distinct Story errors through guided Review and a fresh inde
         token = next.active!.token;
       }
       if (step.id === 'lisbon-hear-wont') {
-        await p.travel({ action: 'listened', token });
+        await p.travel(p.voice.travel('chile', step, token));
         const failed = await submit(p, token, { optionId: '1' });
         assert.equal(failed.active?.result?.errorType, 'will_polarity');
         next = await p.travel({ action: 'retry', token });
@@ -899,7 +907,7 @@ test('Lisbon routes distinct Story errors through guided Review and a fresh inde
     if (guide.prerequisiteInstruction)
       guide = await p.review(key, { action: 'prepare', token: guide.token });
     assert.ok(guide.explanation);
-    if (audio) await p.review(key, { action: 'listened', token: guide.token });
+    if (audio) await p.review(key, p.voice.review(guide));
     const guideModel = practice.find(({ exercise }) => exercise.id === guide.exercise.id)!.exercise;
     const supported = await p.review(key, {
       action: 'answer',
@@ -918,7 +926,7 @@ test('Lisbon routes distinct Story errors through guided Review and a fresh inde
     const model = practice.find(({ exercise }) => exercise.id === check.exercise.id)!.exercise;
     if (audio) {
       assert.notEqual(guide.audio, check.audio);
-      await p.review(key, { action: 'listened', token: check.token });
+      await p.review(key, p.voice.review(check));
     } else assert.notEqual(guideModel.acceptedAnswers[0], model.acceptedAnswers[0]);
     const verified = await p.review(key, {
       action: 'answer',

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { listeningFixture } from './listening-fixture';
 import {
   CHAPTER_CATALOG_FILE,
   chapterCatalogSchema,
@@ -46,7 +47,9 @@ test('Mexico Story and Study share exact writing evidence, review and skipping w
   const lesson = content.lessons[lessonId];
   let time = Date.parse('2026-11-25T12:00:00Z');
   let count = 0;
+  const voice = listeningFixture();
   const engine = new OfflineEngine({
+    ...voice.verify,
     getContent: () => content,
     getChapterCards: async (id) => (id === 'mexico' ? pack : null),
     randomId: () => `shared-study-${++count}`,
@@ -123,7 +126,7 @@ test('Mexico Story and Study share exact writing evidence, review and skipping w
         await engine.request(travelPath, { action: 'word', token, position: index + 1 });
     }
     if (step.type === 'exercise') {
-      if (step.audio) await engine.request(travelPath, { action: 'listened', token });
+      if (step.audio) await engine.request(travelPath, voice.travel('mexico', step, token));
       const response = step.exercise.correctOptionId
         ? { optionId: step.exercise.correctOptionId }
         : { text: step.exercise.acceptedAnswers[0] };

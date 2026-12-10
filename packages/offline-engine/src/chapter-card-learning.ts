@@ -1,4 +1,4 @@
-import type { ChapterPack } from '@lingoquest/course-pack';
+import { chapterMaterialRevision, type ChapterPack } from '@lingoquest/course-pack';
 import { z } from 'zod';
 import {
   recordUnifiedEvidence,
@@ -7,6 +7,7 @@ import {
 } from './learning-evidence';
 import { chapterCardEvidenceTargets } from './learning-registry';
 import { routeCardUpdate } from './travel-route';
+import { formalListeningPlaybackSchema, type FormalListeningPlayback } from './listening-playback';
 
 export const chapterCardEventSchema = z
   .object({
@@ -18,16 +19,18 @@ export const chapterCardEventSchema = z
     word: z.string().max(120).optional(),
     selected: z.number().int().nonnegative().optional(),
     transcript: z.boolean().optional(),
-    heard: z.boolean().optional(),
+    listening: formalListeningPlaybackSchema.optional(),
+    assistedListening: z.literal(true).optional(),
     retry: z.boolean().optional(),
   })
   .strict();
 
 export function recordChapterCardEvent(
   state: UnifiedLearningState,
-  pack: Pick<ChapterPack, 'chapterId' | 'revision' | 'lesson' | 'additionalLessons'>,
+  pack: Pick<ChapterPack, 'chapterId' | 'revision' | 'lesson' | 'additionalLessons' | 'voicePack'>,
   input: z.infer<typeof chapterCardEventSchema>,
   now: number,
+  proof?: FormalListeningPlayback,
 ) {
   const card = [pack.lesson, ...pack.additionalLessons][input.cardNumber - 1];
   if (!card) return { recorded: false };
@@ -35,6 +38,7 @@ export function recordChapterCardEvent(
   if (question && (input.selected === undefined || input.selected >= card.question.options.length))
     return { recorded: false };
   const listening = question && !!card.question.listening;
+  if (listening && !proof && !input.transcript) return { recorded: false };
   const targets = chapterCardEvidenceTargets(
     pack.chapterId,
     input.cardNumber,
@@ -47,9 +51,10 @@ export function recordChapterCardEvent(
   if (input.stage === 'practice') aids.push('answer_shown');
   if (input.stage === 'vocabulary') aids.push('translation');
   const materialId = `published.${pack.chapterId}.card-${input.cardNumber}`;
+  const materialRevision = chapterMaterialRevision(pack);
   const update = routeCardUpdate(pack.chapterId);
   const contextId =
-    update && pack.revision >= update.revision
+    update && materialRevision >= update.revision
       ? `${materialId}.route-${update.revision}`
       : materialId;
   const recorded = recordUnifiedEvidence(state, {
@@ -58,21 +63,25 @@ export function recordChapterCardEvent(
     materialId,
     exerciseId: `${materialId}.${input.stage}`,
     contextId,
-    materialVersion: `${pack.chapterId}:${pack.revision}`,
+    materialVersion: `${pack.chapterId}:${materialRevision}`,
     timestamp: now,
     format: question ? 'single_choice' : 'instruction',
     activity: question ? 'answer' : 'introduced',
     outcome: question
-      ? listening && !input.heard && !input.transcript
-        ? 'ungradable'
-        : input.selected === card.question.answerIndex
-          ? 'target'
-          : 'incorrect'
+      ? input.selected === card.question.answerIndex
+        ? 'target'
+        : 'incorrect'
       : undefined,
     independent: false,
     retry: !!input.retry,
     aids,
     targets,
+    ...(proof && { listening: proof }),
+    ...(listening &&
+      input.assistedListening && {
+        assistedListening: true,
+        listeningPrompt: proof ? undefined : card.question.listening?.en,
+      }),
   });
   return { recorded };
 }

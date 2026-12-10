@@ -21,6 +21,7 @@ import {
   legacyEvidenceTarget,
 } from '../src/learning-registry.ts';
 import { travelLesson } from '../src/travel-content.ts';
+import { canConfirmRemediation, planRemediation, reviewCandidate } from '../src/unified-review.ts';
 
 const start = Date.parse('2026-11-25T08:00:00Z');
 const day = 86_400_000;
@@ -381,4 +382,472 @@ test('a first assisted result is scheduled for the next day and wins a due-date 
   recordUnifiedEvidence(state, answer('assisted', { aids: ['hint'] }));
   assert.equal(mastery(state).nextReviewAt, new Date(start + day).toISOString());
   assert.equal(unifiedReviewQueue(state, start + day)[0].dimension, writing.dimension);
+});
+
+test('supported listening schedules a distinct recording without claiming independent transfer', () => {
+  const state = emptyUnifiedLearning();
+  const target = { targetId: 'home.greeting-word', dimension: 'listening' } as const;
+  const assisted = answer('welcome-message', {
+    contextId: 'plaza',
+    targets: [target],
+    transfer: true,
+    listening: {
+      activityId: 'welcome-message',
+      assetId: 'home.sam.asset',
+      revision: 4,
+      runId: 'complete-run',
+      phrase: 'Hello! My name is Sam.',
+      mode: 'supported',
+      rate: 0.6,
+    },
+  });
+  assert.equal(recordUnifiedEvidence(state, assisted), true);
+  assert.equal(state.evidence[0].independent, false);
+  assert.deepEqual(state.evidence[0].aids, ['guided']);
+  const listening = getUnifiedMastery(state, target.targetId, target.dimension);
+  assert.equal(listening.independentSuccesses, 0);
+  assert.equal(listening.assistedSuccesses, 1);
+  assert.equal(listening.transferSuccesses, 0);
+  const candidate = {
+    exerciseId: 'another-message',
+    contextId: 'hotel',
+    listeningText: 'Hi! I am Luz.',
+    listeningAssetId: 'home.luz.asset',
+    listeningDigest: 'b'.repeat(64),
+    targets: [target],
+  };
+  const ranked = rankUnifiedReviewCandidates(
+    state,
+    listening,
+    [
+      { ...candidate, exerciseId: assisted.exerciseId },
+      { ...candidate, contextId: assisted.contextId },
+      { ...candidate, listeningText: assisted.listening!.phrase },
+      { ...candidate, guided: true },
+      candidate,
+    ],
+    start + day,
+  );
+  assert.deepEqual(ranked, [candidate]);
+
+  recordUnifiedEvidence(
+    state,
+    answer('same-question-at-normal-speed', {
+      exerciseId: assisted.exerciseId,
+      contextId: assisted.contextId,
+      targets: [target],
+      timestamp: start + 1000,
+      transfer: true,
+      listening: { ...assisted.listening!, mode: 'independent', rate: 1, runId: 'another-run' },
+    }),
+  );
+  assert.equal(state.evidence[1].independent, false);
+  assert.equal(getUnifiedMastery(state, target.targetId, target.dimension).transferSuccesses, 0);
+});
+
+test('explicit help remains pending after an earlier normal playback and survives backup', () => {
+  const state = emptyUnifiedLearning();
+  const target = { targetId: 'home.greeting-word', dimension: 'listening' } as const;
+  const normal = {
+    chapterId: 'home',
+    activityId: 'greeting',
+    assetId: 'practice-audio',
+    digest: 'a'.repeat(64),
+    revision: 1,
+    runId: 'normal-practice-run',
+    phrase: 'Hello, Sam!',
+    mode: 'independent',
+    rate: 1,
+  } as const;
+  recordUnifiedEvidence(
+    state,
+    answer('greeting', { targets: [target], assistedListening: true, listening: normal }),
+  );
+  const restored = unifiedLearningSchema.parse(JSON.parse(JSON.stringify(state)));
+  const persisted = restored.evidence[0];
+  assert.equal(persisted.assistedListening, true);
+  assert.deepEqual(persisted.listening, normal);
+  assert.equal(persisted.independent, false);
+  const pending = getUnifiedMastery(restored, target.targetId, target.dimension);
+  assert.equal(pending.assistedListeningSuccesses, 1);
+  assert.equal(pending.independentSuccesses, 0);
+  assert.deepEqual(pending.pendingListeningConfirmation, [
+    {
+      exerciseId: 'greeting',
+      contextId: 'welcome-desk',
+      phrase: normal.phrase,
+      assetId: normal.assetId,
+      digest: normal.digest,
+    },
+  ]);
+
+  const legacy = emptyUnifiedLearning();
+  recordUnifiedEvidence(legacy, answer('generic-guide', { targets: [target], aids: ['guided'] }));
+  const previous = getUnifiedMastery(legacy, target.targetId, target.dimension);
+  assert.equal(previous.assistedSuccesses, 1);
+  assert.equal(previous.assistedListeningSuccesses, 0);
+  assert.equal(previous.pendingListeningConfirmation, undefined);
+});
+
+test('listening confirmation requires a different exercise, context, phrase, and verified recording', () => {
+  const state = emptyUnifiedLearning();
+  const target = { targetId: 'home.greeting-word', dimension: 'listening' } as const;
+  const recording = {
+    chapterId: 'home',
+    activityId: 'greeting',
+    assetId: 'sam-origin',
+    digest: 'a'.repeat(64),
+    revision: 1,
+    runId: 'practice-run',
+    phrase: 'Hello, Sam!',
+    mode: 'supported',
+    rate: 0.75,
+  } as const;
+  recordUnifiedEvidence(state, answer('greeting', { targets: [target], listening: recording }));
+  const candidate = {
+    exerciseId: 'plaza-answer',
+    contextId: 'plaza-meeting',
+    listeningText: 'Good morning, Luz!',
+    listeningAssetId: 'luz-confirmation',
+    listeningDigest: 'b'.repeat(64),
+    targets: [target],
+  };
+  const decoys = [
+    { ...candidate, exerciseId: 'greeting' },
+    { ...candidate, contextId: 'welcome-desk' },
+    { ...candidate, listeningText: 'HELLO, SAM.' },
+    { ...candidate, listeningAssetId: recording.assetId },
+    { ...candidate, listeningDigest: recording.digest },
+    { ...candidate, listeningDigest: undefined },
+    { ...candidate, guided: true },
+  ];
+  const pending = getUnifiedMastery(state, target.targetId, target.dimension);
+  assert.deepEqual(rankUnifiedReviewCandidates(state, pending, decoys, start + day), []);
+  assert.deepEqual(
+    rankUnifiedReviewCandidates(state, pending, [...decoys, candidate], start + day),
+    [candidate],
+  );
+
+  const confirmation = {
+    ...recording,
+    activityId: candidate.exerciseId,
+    assetId: candidate.listeningAssetId,
+    digest: candidate.listeningDigest,
+    runId: 'confirmation-run',
+    phrase: candidate.listeningText,
+    mode: 'independent',
+    rate: 1,
+  } as const;
+  const original = JSON.stringify(state);
+  const normal = {
+    exerciseId: candidate.exerciseId,
+    contextId: candidate.contextId,
+    timestamp: start + day,
+    targets: [target],
+    listening: confirmation,
+  } satisfies Partial<LearningEvidence>;
+  const invalid: Partial<LearningEvidence>[] = [
+    { exerciseId: 'greeting' },
+    { contextId: 'welcome-desk' },
+    { listening: { ...confirmation, phrase: 'HELLO, SAM.' } },
+    { listening: { ...confirmation, digest: recording.digest } },
+    { listening: { ...confirmation, assetId: recording.assetId } },
+    { listening: { ...confirmation, digest: undefined } },
+    { listening: undefined },
+    { outcome: 'incorrect' },
+    { outcome: 'ungradable' },
+    { outcome: 'context_mismatch', languageOutcome: 'target' },
+    { aids: ['hint'] },
+    { assistedListening: true },
+    { targets: [{ targetId: 'home.introduce', dimension: 'listening' }] },
+  ];
+  for (const [index, evidence] of invalid.entries()) {
+    const restored = unifiedLearningSchema.parse(JSON.parse(original));
+    recordUnifiedEvidence(restored, answer(`invalid-${index}`, { ...normal, ...evidence }));
+    const unconfirmed = getUnifiedMastery(restored, target.targetId, target.dimension);
+    assert.ok(unconfirmed.pendingListeningConfirmation, JSON.stringify(evidence));
+    assert.equal(unconfirmed.independentSuccesses, 0, JSON.stringify(evidence));
+  }
+  recordUnifiedEvidence(state, answer('valid-confirmation', normal));
+  const confirmed = getUnifiedMastery(state, target.targetId, target.dimension);
+  assert.equal(confirmed.pendingListeningConfirmation, undefined);
+  assert.equal(confirmed.independentSuccesses, 1);
+  assert.equal(confirmed.transferSuccesses, 0);
+});
+
+test('credited legacy listening remains effective while its pending confirmation needs a verified recording', () => {
+  const target = { targetId: 'home.greeting-word', dimension: 'listening' } as const;
+  const legacy = {
+    activityId: 'legacy-support',
+    assetId: 'sam-origin',
+    revision: 1,
+    runId: 'legacy-supported-run',
+    phrase: 'Hello, Sam!',
+    mode: 'supported',
+    rate: 0.75,
+  } as const;
+  const state = unifiedLearningSchema.parse({
+    legacySchedules: [],
+    evidence: [
+      answer('legacy-support', {
+        targets: [target],
+        aids: ['guided'],
+        independent: false,
+        listening: legacy,
+      }),
+      answer('legacy-independent', {
+        timestamp: start + day,
+        contextId: 'older-plaza-context',
+        targets: [target],
+        listening: {
+          ...legacy,
+          activityId: 'legacy-independent',
+          assetId: 'luz-legacy',
+          runId: 'legacy-independent-run',
+          phrase: 'Hello, Luz!',
+          mode: 'independent',
+          rate: 1,
+        },
+      }),
+    ],
+  });
+  const preserved = getUnifiedMastery(state, target.targetId, target.dimension);
+  assert.equal(preserved.independentSuccesses, 1);
+  assert.ok(preserved.pendingListeningConfirmation);
+
+  recordUnifiedEvidence(
+    state,
+    answer('current-confirmation', {
+      timestamp: start + day * 2,
+      contextId: 'new-travel-context',
+      targets: [target],
+      listening: {
+        ...legacy,
+        chapterId: 'home',
+        digest: 'e'.repeat(64),
+        activityId: 'current-confirmation',
+        assetId: 'new-audio-recording',
+        runId: 'new-verified-run',
+        phrase: 'Good morning, Luz!',
+        mode: 'independent',
+        rate: 1,
+      },
+    }),
+  );
+  const confirmed = getUnifiedMastery(state, target.targetId, target.dimension);
+  assert.equal(confirmed.independentSuccesses, 2);
+  assert.equal(confirmed.pendingListeningConfirmation, undefined);
+});
+
+function overlappingListeningRemediation() {
+  const target = { targetId: 'lex.letter.e', dimension: 'listening' } as const;
+  const error = 'vocabulary_sense' as const;
+  const state = emptyUnifiedLearning();
+  recordUnifiedEvidence(
+    state,
+    answer('class-letter-error', {
+      contextId: 'school-dictation',
+      targets: [target],
+      outcome: 'incorrect',
+      error,
+    }),
+  );
+  const listening = {
+    chapterId: 'home',
+    activityId: 'library-support',
+    assetId: 'practice-letter-e',
+    digest: 'a'.repeat(64),
+    revision: 1,
+    runId: 'library-guidance-run',
+    phrase: 'E',
+    mode: 'supported',
+    rate: 0.75,
+  } as const;
+  recordUnifiedEvidence(
+    state,
+    answer('library-support', {
+      source: 'remediation',
+      contextId: 'library-card',
+      targets: [target],
+      aids: ['guided'],
+      remediates: [error],
+      listening,
+    }),
+  );
+  const candidate = {
+    exerciseId: 'asking-at-the-desk',
+    contextId: 'ticket-office',
+    targets: [target],
+    errors: [error],
+    listeningText: 'The letter is E.',
+    listeningAssetId: 'confirm-letter-e',
+    listeningDigest: 'b'.repeat(64),
+  };
+  return { state, target, candidate, listening, error };
+}
+
+test('overlapping listening remediation only ranks a confirmation compatible with both requirements', () => {
+  const { state, target, candidate, listening, error } = overlappingListeningRemediation();
+  const current = getUnifiedMastery(state, target.targetId, target.dimension);
+  assert.deepEqual(current.pendingErrors, [error]);
+  assert.ok(current.pendingListeningConfirmation);
+  assert.deepEqual(
+    rankUnifiedReviewCandidates(
+      state,
+      current,
+      [
+        { ...candidate, exerciseId: 'class-letter-error' },
+        { ...candidate, contextId: 'library-card' },
+        { ...candidate, listeningText: 'e.' },
+        { ...candidate, listeningAssetId: listening.assetId },
+        { ...candidate, listeningDigest: listening.digest },
+        { ...candidate, listeningDigest: undefined },
+        { ...candidate, errors: [] },
+        candidate,
+      ],
+      start + day,
+    ),
+    [candidate],
+  );
+});
+
+test('listening remediation can reuse the recording for guidance and remains pending after guidance', () => {
+  const { state, target, candidate, listening, error } = overlappingListeningRemediation();
+  const current = getUnifiedMastery(state, target.targetId, target.dimension);
+  const lesson = lessons.u01_l01;
+  const exercise = { ...lesson.exercises[0], id: candidate.exerciseId };
+  const distinct = {
+    ...reviewCandidate(lesson, exercise, { missing: [] }, [target]),
+    ...candidate,
+    guided: false,
+  };
+  const guidance = {
+    ...distinct,
+    guided: true,
+    remediates: [error],
+    listeningText: listening.phrase,
+    listeningAssetId: listening.assetId,
+    listeningDigest: listening.digest,
+  };
+  const before = { ...current, remediationSupport: {} };
+  assert.deepEqual(planRemediation({ mastery: before, candidates: [guidance] }, new Set()), {
+    phase: 'support',
+    error,
+    candidate: guidance,
+  });
+  const repeated = { ...guidance, guided: false };
+  assert.equal(canConfirmRemediation({ mastery: current }, repeated, error), false);
+  assert.deepEqual(planRemediation({ mastery: current, candidates: [repeated] }, new Set()), {
+    phase: 'waiting',
+    error,
+  });
+  assert.equal(canConfirmRemediation({ mastery: current }, distinct, error), true);
+  assert.deepEqual(
+    planRemediation({ mastery: current, candidates: [repeated, distinct] }, new Set()),
+    {
+      phase: 'confirmation',
+      error,
+      candidate: distinct,
+    },
+  );
+  assert.deepEqual(
+    planRemediation({ mastery: current, candidates: [distinct] }, new Set([distinct.exerciseId])),
+    { phase: 'waiting', error },
+  );
+});
+
+test('overlapping listening remediation clears together only after an eligible exact answer', () => {
+  const { state, target, candidate, listening, error } = overlappingListeningRemediation();
+  const confirmation = {
+    ...listening,
+    activityId: candidate.exerciseId,
+    assetId: candidate.listeningAssetId,
+    digest: candidate.listeningDigest,
+    runId: 'complete-independent-run',
+    phrase: candidate.listeningText,
+    mode: 'independent',
+    rate: 1,
+  } as const;
+  const restore = () => unifiedLearningSchema.parse(JSON.parse(JSON.stringify(state)));
+  const normal = {
+    source: 'remediation',
+    exerciseId: candidate.exerciseId,
+    contextId: candidate.contextId,
+    targets: [target],
+    timestamp: start + day,
+    errors: [error],
+    listening: confirmation,
+    transfer: true,
+  } satisfies Partial<LearningEvidence>;
+  const invalid: Partial<LearningEvidence>[] = [
+    { errors: [] },
+    { exerciseId: 'class-letter-error' },
+    { contextId: 'library-card' },
+    { listening: { ...confirmation, digest: listening.digest } },
+    { listening: { ...confirmation, phrase: listening.phrase } },
+    { listening: { ...confirmation, digest: undefined } },
+    { outcome: 'incorrect' },
+    { aids: ['transcript'] },
+    { assistedListening: true },
+  ];
+  for (const [index, override] of invalid.entries()) {
+    const copy = restore();
+    recordUnifiedEvidence(copy, answer(`ineligible-${index}`, { ...normal, ...override }));
+    const unchanged = getUnifiedMastery(copy, target.targetId, target.dimension);
+    assert.ok(unchanged.pendingListeningConfirmation, JSON.stringify(override));
+    assert.deepEqual(unchanged.pendingErrors, [error]);
+    assert.equal(unchanged.independentSuccesses, 0);
+  }
+  const unrelated = restore();
+  recordUnifiedEvidence(
+    unrelated,
+    answer('another-error', {
+      targets: [target],
+      timestamp: start + 1000,
+      outcome: 'incorrect',
+      error: 'word_order',
+    }),
+  );
+  recordUnifiedEvidence(unrelated, answer('eligible-alt', normal));
+  const stillOwed = getUnifiedMastery(unrelated, target.targetId, target.dimension);
+  assert.equal(stillOwed.pendingListeningConfirmation, undefined);
+  assert.deepEqual(stillOwed.pendingErrors, ['word_order']);
+  recordUnifiedEvidence(state, answer('eligible', normal));
+  const resolved = getUnifiedMastery(state, target.targetId, target.dimension);
+  assert.equal(resolved.pendingListeningConfirmation, undefined);
+  assert.deepEqual(resolved.pendingErrors, []);
+  assert.equal(resolved.independentSuccesses, 1);
+  assert.equal(resolved.transferSuccesses, 0);
+});
+
+test('a saved same-letter playback retains its completed answer without resolving either requirement', () => {
+  const { state, target, candidate, listening, error } = overlappingListeningRemediation();
+  const archive = unifiedLearningSchema.parse({
+    ...state,
+    evidence: [
+      ...state.evidence,
+      answer('saved-letter-answer', {
+        exerciseId: candidate.exerciseId,
+        contextId: candidate.contextId,
+        targets: [target],
+        timestamp: start + day,
+        errors: [error],
+        transfer: true,
+        listening: {
+          ...listening,
+          activityId: candidate.exerciseId,
+          runId: 'previous-letter-playback',
+          mode: 'independent',
+          rate: 1,
+        },
+      }),
+    ],
+  });
+  const saved = JSON.stringify(archive);
+  const current = getUnifiedMastery(archive, target.targetId, target.dimension);
+  assert.equal(JSON.stringify(archive), saved);
+  assert.deepEqual(current.pendingErrors, [error]);
+  assert.ok(current.pendingListeningConfirmation);
+  assert.equal(current.independentSuccesses, 0);
+  assert.equal(current.transferSuccesses, 0);
 });

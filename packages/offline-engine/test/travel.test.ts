@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
-import type { Answer, AttemptResult } from '@lingoquest/contracts';
+import { completeHomeListening, listeningFixture } from './listening-fixture';
+import { judgeAnswer, type Answer, type AttemptResult } from '@lingoquest/contracts';
 import {
   chapter,
   normalize,
@@ -20,6 +21,7 @@ import {
   type TravelLearningState,
 } from '../src/index.ts';
 import { travelLesson, type TravelExerciseStep } from '../src/travel-content.ts';
+import { travelPracticeStep } from '../src/travel-review.ts';
 
 const content = JSON.parse(
   readFileSync(
@@ -33,8 +35,10 @@ function device() {
   let ms = Date.parse('2026-11-18T10:00:00Z');
   let fail = false;
   let nonce = 0;
+  const voice = listeningFixture();
   const open = () =>
     new OfflineEngine({
+      ...voice.verify,
       store: {
         async getItem() {
           return raw;
@@ -50,6 +54,7 @@ function device() {
     });
   return {
     open,
+    voice,
     state: () => JSON.parse(raw!) as OfflineState,
     later: (n: number) => {
       ms += n;
@@ -143,6 +148,7 @@ test('travel writes drafts, exact feedback, evidence, and a single stamp across 
     for (const step of mission.steps) {
       const token = state.active!.token;
       if (step.type === 'exercise') {
+        if (step.audio) await update(engine, phone.voice.travel('home', step, token));
         const e = step.exercise;
         const answer: Answer = e.correctOptionId
           ? { optionId: e.correctOptionId }
@@ -238,6 +244,8 @@ const travelTestAnswers = [
 test('travel placement recommends the first unverified skill and does not complete missions', async () => {
   const phone = device();
   const engine = phone.open();
+  const path = '/v1/travel/placement';
+  const { questions } = await engine.request<{ questions: TravelPlacementQuestion[] }>(path);
   for (const [limit, recommended] of [
     [0, 'hello'],
     [2, 'bus'],
@@ -250,7 +258,7 @@ test('travel placement recommends the first unverified skill and does not comple
     const { placement, travel } = await engine.request<{
       placement: { missionId: string };
       travel: TravelState;
-    }>('/v1/travel/placement', { answers: replies });
+    }>(path, phone.voice.placement(questions, replies, `travel-placement-${limit}`));
     assert.equal(placement.missionId, recommended);
     assert.deepEqual(travel.completed, {});
     assert.deepEqual(travel.stamps, {});
@@ -401,6 +409,11 @@ test('authored variants preserve meaning and the skill targeted by story and rev
     ['travel_review_item_owner_write', 'My bag is blue.', 'incorrect'],
   ] as const;
   for (const [exerciseId, text, outcome] of cases) {
+    const item = travelLesson.exercises.find((exercise) => exercise.id === exerciseId)!;
+    if (travelPracticeStep(exerciseId)?.audio) {
+      assert.equal(judgeAnswer(item, { text }), outcome, `${exerciseId}: ${text}`);
+      continue;
+    }
     const phone = device();
     const engine = phone.open();
     const result = await practice(engine, exerciseId, 'variant', { text });
@@ -410,7 +423,6 @@ test('authored variants preserve meaning and the skill targeted by story and rev
         ? 'communication'
         : 'incorrect';
     assert.equal(actual, outcome, `${exerciseId}: ${text}`);
-    const item = travelLesson.exercises.find((exercise) => exercise.id === exerciseId)!;
     assert.equal(
       phone.state().travelLearning?.targets[0]?.communicationSuccesses ?? 0,
       item.communicationOnly && outcome !== 'incorrect' ? 1 : 0,
@@ -557,7 +569,7 @@ test('an unassisted delayed answer lengthens review while a transcript-assisted 
   assert.equal(record.transferSuccesses, 1);
   assert.equal(Date.parse(record.nextReviewAt!) - Date.parse(record.lastPracticedAt!), 3 * day);
 
-  await practice(engine, 'travel_bus_listen', 'first-listening', { optionId: 'stop' });
+  await completeHomeListening(engine, chapter, phone.voice, 'bus');
   phone.later(day);
   const listening = `${quickPath}&target=listening%3Aplace-question`;
   const listened = await engine.request<QuickReviewState>(listening);

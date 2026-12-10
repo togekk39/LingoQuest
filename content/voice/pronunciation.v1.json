@@ -1,0 +1,84 @@
+{
+  "version": "en.v1",
+  "letters": {
+    "A": "ay",
+    "B": "bee",
+    "C": "see",
+    "D": "dee",
+    "E": "ee",
+    "F": "eff",
+    "G": "jee",
+    "H": "aitch",
+    "I": "eye",
+    "J": "jay",
+    "K": "kay",
+    "L": "ell",
+    "M": "em",
+    "N": "en",
+    "O": "oh",
+    "P": "pee",
+    "Q": "cue",
+    "R": "are",
+    "S": "ess",
+    "T": "tee",
+    "U": "you",
+    "V": "vee",
+    "W": "double you",
+    "X": "ex",
+    "Y": "why",
+    "Z": "zee"
+  },
+  "regionalLetters": {
+    "en-GB": { "Z": "zed" }
+  },
+  "currencies": {
+    "COP": ["Colombian peso", "Colombian pesos", "centavo", "centavos"],
+    "MXN": ["Mexican peso", "Mexican pesos", "centavo", "centavos"],
+    "PEN": ["Peruvian sol", "Peruvian soles", "céntimo", "céntimos"],
+    "BRL": ["Brazilian real", "Brazilian reais", "centavo", "centavos"],
+    "EUR": ["euro", "euros", "cent", "cents"],
+    "USD": ["US dollar", "US dollars", "cent", "cents"]
+  },
+  "contextOverrides": {
+    "meet-you.clear-t": {
+      "text": "nice to meet you",
+      "spoken": "nice to meet you",
+      "phonemes": "nˈaɪs tə mˈiːtʰ juː",
+      "requireContext": false
+    },
+    "read.present": { "text": "read", "spoken": "reed", "phonemes": "ɹiːd" },
+    "read.past": { "text": "read", "spoken": "red", "phonemes": "ɹɛd" },
+    "live.verb": { "text": "live", "spoken": "live", "phonemes": "lɪv" },
+    "live.adjective": { "text": "live", "spoken": "live", "phonemes": "laɪv" },
+    "close.verb": { "text": "close", "spoken": "close", "phonemes": "kloʊz", "en-GB": "kləʊz" },
+    "close.adjective": { "text": "close", "spoken": "close", "phonemes": "kloʊs", "en-GB": "kləʊs" },
+    "present.noun": { "text": "present", "spoken": "present", "phonemes": "ˈpɹɛzənt" },
+    "present.verb": { "text": "present", "spoken": "present", "phonemes": "pɹɪˈzɛnt" },
+    "record.noun": { "text": "record", "spoken": "record", "phonemes": "ˈɹɛkəɹd", "en-GB": "ˈɹɛkɔːd" },
+    "record.verb": { "text": "record", "spoken": "record", "phonemes": "ɹɪˈkɔɹd", "en-GB": "ɹɪˈkɔːd" }
+  },
+  "properNames": {
+    "Inês": { "phonemes": "iˈnɛʃ" },
+    "Inés": { "phonemes": "iˈnɛs" },
+    "Cartagena": { "phonemes": "kɑɹtəˈheɪnə", "en-GB": "kɑːtəˈheɪnə" },
+    "Cusco": { "phonemes": "ˈkuskoʊ", "en-GB": "ˈkuskəʊ" },
+    "Salvador": { "phonemes": "sælvəˈdɔɹ", "en-GB": "sælvəˈdɔː" },
+    "Belém": { "phonemes": "bɛˈlɛŋ" },
+    "Alfama": { "phonemes": "ælˈfɑmə" },
+    "Lisbon": { "phonemes": "ˈlɪzbən" },
+    "Luz": { "phonemes": "luːs" },
+    "Bia": { "phonemes": "ˈbiə" },
+    "Rafa": { "phonemes": "ˈɹɑfə" }
+  },
+  "retainContractions": [
+    "I'll",
+    "we'll",
+    "won't",
+    "can't",
+    "isn't",
+    "aren't",
+    "didn't",
+    "going to",
+    "gonna"
+  ]
+}

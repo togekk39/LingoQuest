@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import {
   CHAPTER_CATALOG_FILE,
+  chapterMaterialRevision,
   type ChapterCatalog,
   type ChapterPack,
 } from '@lingoquest/course-pack';
@@ -41,7 +42,9 @@ async function map(page: Page) {
   await page.getByRole('tab', exact('Mapa')).click();
   await click(page, '4. Cusco');
   await click(page, 'Abrir capítulo');
-  await expect(page.getByTestId('chapter-lesson-peru')).toBeVisible();
+  await expect(page.getByTestId('chapter-lesson-peru')).toBeVisible({
+    timeout: initialChapterTimeout,
+  });
 }
 
 async function study(page: Page, mission: TravelMission) {
@@ -114,7 +117,7 @@ test('Cusco shares an offline travel journal and language evidence between Study
   context,
   request,
 }) => {
-  test.setTimeout(300_000);
+  test.setTimeout(420_000);
   await page.clock.setFixedTime(Date.UTC(2026, 10, 25, 17));
   await page.setViewportSize({ width: 414, height: 850 });
   const catalog: ChapterCatalog = await (
@@ -344,7 +347,7 @@ test('Cusco shares an offline travel journal and language evidence between Study
   expect((await evidence(page, review.id)).at(-1)).toMatchObject({
     source: 'review',
     outcome: 'target',
-    materialVersion: `peru:${pack.revision}`,
+    materialVersion: `peru:${chapterMaterialRevision(pack)}`,
   });
   expect((await saved(page)).chapterProgress?.peru?.travel.stamps.peru).toBeTruthy();
 
@@ -355,7 +358,9 @@ test('Cusco shares an offline travel journal and language evidence between Study
   await page.getByRole('tab', exact('Mapa')).click();
   await click(page, '5. Salvador');
   await click(page, 'Abrir capítulo');
-  await expect(page.getByTestId('chapter-lesson-brazil')).toBeVisible();
+  await expect(page.getByTestId('chapter-lesson-brazil')).toBeVisible({
+    timeout: initialChapterTimeout,
+  });
   await context.setOffline(true);
   await click(page, 'Explorar aventura de este capítulo');
   await expect(page.getByTestId('story-scene-salvador-now-scene')).toBeVisible();
@@ -419,25 +424,28 @@ test('the Peru travel card keeps its evidence when the Cusco adventure is instal
     (response) =>
       new URL(response.url()).pathname ===
       `/chapter-packs/${catalog.chapters.peru.revision}/peru.json`,
+    { timeout: initialChapterTimeout },
   );
   await page.reload();
   expect((await packResponse).ok()).toBe(true);
   await expect
-    .poll(async () =>
-      page.evaluate(
-        () =>
-          new Promise<number>((resolve, reject) => {
-            const open = indexedDB.open('lingoquest-chapter-packs');
-            open.onerror = () => reject(open.error);
-            open.onsuccess = () => {
-              const database = open.result;
-              const fetch = database.transaction('packs').objectStore('packs').get('peru');
-              fetch.onerror = () => reject(fetch.error);
-              fetch.onsuccess = () => resolve(JSON.parse(fetch.result).revision);
-              database.close();
-            };
-          }),
-      ),
+    .poll(
+      async () =>
+        page.evaluate(
+          () =>
+            new Promise<number>((resolve, reject) => {
+              const open = indexedDB.open('lingoquest-chapter-packs');
+              open.onerror = () => reject(open.error);
+              open.onsuccess = () => {
+                const database = open.result;
+                const fetch = database.transaction('packs').objectStore('packs').get('peru');
+                fetch.onerror = () => reject(fetch.error);
+                fetch.onsuccess = () => resolve(JSON.parse(fetch.result).revision);
+                database.close();
+              };
+            }),
+        ),
+      { timeout: initialChapterTimeout },
     )
     .toBe(catalog.chapters.peru.revision);
   await page.reload();

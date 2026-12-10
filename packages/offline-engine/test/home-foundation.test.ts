@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { listeningFixture } from './listening-fixture';
 import { CHAPTER_CATALOG_FILE, parseChapterPack } from '@lingoquest/course-pack';
 import {
   getUnifiedMastery,
@@ -37,8 +38,10 @@ test('Home names share the checkpoint, exact teaching, and archived text remedia
   const storage = new Map<string, string>();
   const now = Date.parse('2026-11-25T12:00:00Z');
   let sequence = 0;
+  const voice = listeningFixture();
   const open = () =>
     new OfflineEngine({
+      ...voice.verify,
       store: {
         getItem: async (key) => storage.get(key) ?? null,
         setItem: async (key, value) => {
@@ -89,7 +92,11 @@ test('Home names share the checkpoint, exact teaching, and archived text remedia
       true,
     );
     await move({ action: 'advance' });
-    await move({ action: 'listened' });
+    const writingStep = home.chapter.missions
+      .find(({ id }) => id === missionId)
+      ?.steps.find(({ id }) => id === travel.active?.stepId);
+    assert.equal(writingStep?.type, 'exercise');
+    await move(voice.travel('home', writingStep, travel.active!.token));
     const writingToken = travel.active!.token;
     const answer = { text: 'U L Z' };
     await move({ action: 'draft', answer });

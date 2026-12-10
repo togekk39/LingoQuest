@@ -2,6 +2,7 @@ import { registerHooks } from 'node:module';
 import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { listeningFixture } from './listening-fixture';
 import { CHAPTER_CATALOG_FILE } from '@lingoquest/course-pack';
 import type {
   CourseData,
@@ -9,6 +10,7 @@ import type {
   OfflineState,
   QuickReviewState,
   StoryResponse,
+  TravelPlacementQuestion,
   TravelPlacementResponse,
   TravelState,
 } from '../src/index';
@@ -25,6 +27,7 @@ test('Android starts with a local shell and opens the installed adventure and co
   });
   try {
     const { OfflineEngine, chapter, installHomeContent } = await import('../src/index');
+    const voice = listeningFixture();
     const directory = new URL('../../../apps/mobile/public/chapter-packs/', import.meta.url);
     const catalog = JSON.parse(await readFile(new URL(CHAPTER_CATALOG_FILE, directory), 'utf8'));
     const { story, unit } = JSON.parse(
@@ -41,6 +44,7 @@ test('Android starts with a local shell and opens the installed adventure and co
       speechDrills: [],
     };
     const engine = new OfflineEngine({
+      ...voice.verify,
       store: {
         getItem: async () => snapshot,
         setItem: async (_key, text) => {
@@ -66,10 +70,11 @@ test('Android starts with a local shell and opens the installed adventure and co
         unit.lessons.map((lesson: { id: string }) => [lesson.id, lesson]),
       ),
     };
-    assert.equal(
-      (await engine.request<{ questions: unknown[] }>('/v1/travel/placement')).questions.length,
-      6,
-    );
+    const placementPath = '/v1/travel/placement';
+    const { questions: placementQuestions } = await engine.request<{
+      questions: TravelPlacementQuestion[];
+    }>(placementPath);
+    assert.equal(placementQuestions.length, 6);
     const { story: adventure } = await engine.request<{ story: { scene: { id: string } } }>(
       '/v1/story',
     );
@@ -113,10 +118,20 @@ test('Android starts with a local shell and opens the installed adventure and co
       answers: placementAnswers,
     });
     assert.equal(unheard.placement.correct, 0);
-    const heard = await engine.request<typeof placement>('/v1/travel/placement', {
-      assessmentId: 'heard-route-check',
-      answers: placementAnswers.map((answer) => ({ ...answer, audioPlayed: !!answer.answer })),
+    await assert.rejects(
+      engine.request(placementPath, {
+        assessmentId: 'boolean-route-check',
+        answers: placementAnswers.map((answer) => ({ ...answer, audioPlayed: !!answer.answer })),
+      }),
+      /formato no es válido/,
+    );
+    const valid = voice.placement(placementQuestions, placementAnswers, 'heard-route-check');
+    const reused = await engine.request<typeof placement>(placementPath, {
+      ...valid,
+      assessmentId: 'different-route-check',
     });
+    assert.equal(reused.placement.correct, 0);
+    const heard = await engine.request<typeof placement>(placementPath, valid);
     assert.equal(heard.placement.correct, 1);
 
     const priorHome = JSON.parse(await readFile(new URL('4/home.json', directory), 'utf8')).story;

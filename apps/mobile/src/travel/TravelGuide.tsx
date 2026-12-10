@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import { PlaybackSpeedControl } from '../features/PlaybackSpeedControl';
+import React, { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import {
   ArrowRight,
@@ -14,6 +15,8 @@ import {
   Volume2,
 } from 'lucide-react-native';
 import { canStartTravelMission, chapter, type TravelState } from '@lingoquest/offline-engine';
+import { getVoiceCharacterId } from '../../../../content/voice/registry';
+import { travelVocabularyVoice } from '../../../../content/voice/travel-voice';
 import { FlowFrame } from '../features/FeatureUI';
 import { SpeakingPanel } from '../features/SpeakingPractice';
 import { drillFeedback } from './speakingFeedback';
@@ -53,7 +56,7 @@ export function TravelGuide({
   const [index, select] = useState(0);
   const [foundationOpen, setFoundationOpen] = useState(false);
   const [workshop, setWorkshop] = useState<'matching' | 'cloze'>();
-  const { play, stop, speechMessage } = useChapterAudio();
+  const { play, stop, speechMessage, speed } = useChapterAudio();
   const missions = chapter.missions.filter(({ optional }) => !optional);
   const foundation = chapter.missions.filter(({ optional }) => optional);
   const path = travel.foundationPath ?? [];
@@ -233,8 +236,15 @@ export function TravelGuide({
             )}
           </JournalLeaf>
           <View style={{ gap: 18 }}>
+            <PlaybackSpeedControl key={mission.id} speed={speed} />
             {mission.vocabulary.map((word) => (
-              <VocabularyCard key={word.term} word={word} play={(value) => void play(value)} />
+              <VocabularyCard
+                key={word.term}
+                word={word}
+                play={(value, kind) =>
+                  void play(value, travelVocabularyVoice(chapter.id, word, kind))
+                }
+              />
             ))}
           </View>
         </>
@@ -261,11 +271,19 @@ export function TravelGrammar({
 }) {
   const { colors: C } = useTheme();
   const [index, select] = useState(0);
-  const { play, playSequence, stop, speechMessage } = useChapterAudio();
+  const { play, playSequence, stop, speechMessage, speed } = useChapterAudio(chapter.id, index);
   const grammarTopics = chapter.missions
     .filter(({ optional }) => !optional)
     .flatMap(({ steps }) => steps.filter((step) => step.type === 'teach'));
   const topic = grammarTopics[index];
+  const grammarCharacter = topic.speaker
+    ? getVoiceCharacterId(chapter.id, topic.speaker)
+    : undefined;
+  const playGrammarSequence = useCallback(
+    (phrases: readonly string[], onSelect?: (index: number) => void) =>
+      playSequence(phrases, onSelect, { characterId: grammarCharacter, context: topic.id }),
+    [grammarCharacter, playSequence, topic.id],
+  );
   return (
     <FlowFrame
       journal={{}}
@@ -299,11 +317,18 @@ export function TravelGrammar({
           </Pressable>
         ))}
       </View>
+      <PlaybackSpeedControl key={topic.id} speed={speed} />
       <GrammarWorkbench
         key={topic.id}
         step={topic}
-        play={play}
-        playSequence={playSequence}
+        play={(value) =>
+          void play(value, {
+            purpose: 'grammar-example',
+            characterId: grammarCharacter,
+            context: topic.id,
+          })
+        }
+        playSequence={playGrammarSequence}
         stop={stop}
       />
       {!!speechMessage && (
@@ -334,7 +359,7 @@ export function TravelPronunciation({
         .map((word) => ({ mission, itemId: word.term, text: word.example.en })),
     );
   const [selected, select] = useState<(typeof drills)[number]>();
-  const { play, stop, speechMessage } = useChapterAudio();
+  const { play, stop, speechMessage, speed } = useChapterAudio();
   const configureVoice = () => {
     stop();
     onVoiceSettings();
@@ -357,7 +382,6 @@ export function TravelPronunciation({
           chapterId="home"
           onDone={leave}
           onStopReference={stop}
-          onPlay={() => void play(selected.text)}
           feedback={(transcript) => drillFeedback(transcript, selected.text)}
           evidenceScope={{
             source: 'travel-guide',
@@ -382,6 +406,7 @@ export function TravelPronunciation({
         title="Escucha y repite"
         detail="Elige una frase y practica con tu voz."
       />
+      <PlaybackSpeedControl speed={speed} />
       {drills.map((drill) => (
         <JournalLeaf style={{ gap: 8 }} key={`${drill.mission.id}:${drill.itemId}`}>
           <View style={{ flexDirection: 'row', gap: 6, alignItems: 'center' }}>
@@ -395,7 +420,7 @@ export function TravelPronunciation({
             <Pressable
               accessibilityRole="button"
               accessibilityLabel={`Escuchar: ${drill.text}`}
-              onPress={() => void play(drill.text)}
+              onPress={() => void play(drill.text, { purpose: 'pronunciation' })}
               style={[styles.tab, { backgroundColor: C.mint, borderColor: C.line }]}
             >
               <Volume2 color={C.teal} size={20} />

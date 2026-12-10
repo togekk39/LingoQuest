@@ -1,3 +1,4 @@
+import { PlaybackSpeedControl } from './PlaybackSpeedControl';
 import { JournalLeaf } from '../Journal';
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, Text, View } from 'react-native';
@@ -8,6 +9,7 @@ import { useTheme } from '../theme';
 import { Button } from '../ui';
 import { ErrorCard, FlowFrame, useFeatureStyles } from './FeatureUI';
 import { GrammarStage, DialogueStage, type IntegratedLesson } from './LessonStages';
+import type { VoiceCue } from './voicePlayback';
 import { useOfflineSpeech } from './offlineSpeech';
 
 export function LessonReference({ id, onClose }: { id: string; onClose: () => void }) {
@@ -15,9 +17,10 @@ export function LessonReference({ id, onClose }: { id: string; onClose: () => vo
   const f = useFeatureStyles();
   const [lesson, setLesson] = useState<IntegratedLesson | null>(null);
   const [error, setError] = useState('');
-  const { playOffline, speechMessage, stop } = useOfflineSpeech(
-    lesson ? chapterForUnit(lesson.unitId) : undefined,
-  );
+  const chapterId = lesson ? chapterForUnit(lesson.unitId) : undefined;
+  const { playOffline, speechMessage, stop, speed } = useOfflineSpeech(chapterId, 'reference', id);
+  const playReferenceExample = (text: string, cue?: Omit<VoiceCue, 'phrase'>) =>
+    playOffline(text, { ...cue, allowSystemFallback: true });
   const load = () => {
     setError('');
     void api<IntegratedLesson>(`/v1/lessons/${id}`)
@@ -44,6 +47,7 @@ export function LessonReference({ id, onClose }: { id: string; onClose: () => vo
         <ActivityIndicator color={colors.teal} />
       ) : (
         <View style={{ gap: 15 }}>
+          <PlaybackSpeedControl speed={speed} />
           <Text style={f.title}>Vocabulario</Text>
           {lesson.vocabulary.map((item) => (
             <JournalLeaf compact kind="postcard" key={item.id} style={f.card}>
@@ -60,7 +64,12 @@ export function LessonReference({ id, onClose }: { id: string; onClose: () => vo
               <Button
                 variant="secondary"
                 icon={Volume2}
-                onPress={() => void playOffline(item.example.en)}
+                onPress={() =>
+                  void playReferenceExample(item.example.en, {
+                    purpose: 'vocabulary-example',
+                    context: item.id,
+                  })
+                }
               >
                 Escuchar ejemplo
               </Button>
@@ -71,8 +80,8 @@ export function LessonReference({ id, onClose }: { id: string; onClose: () => vo
               {speechMessage}
             </Text>
           )}
-          <GrammarStage lesson={lesson} playOffline={playOffline} />
-          <DialogueStage lesson={lesson} playOffline={playOffline} />
+          <GrammarStage lesson={lesson} playOffline={playReferenceExample} />
+          <DialogueStage lesson={lesson} playOffline={playOffline} chapterId={chapterId} />
         </View>
       )}
     </FlowFrame>

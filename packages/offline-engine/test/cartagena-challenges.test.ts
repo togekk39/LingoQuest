@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { listeningFixture } from './listening-fixture';
 import {
   CHAPTER_CATALOG_FILE,
   chapterCatalogSchema,
+  chapterMaterialRevision,
   parseChapterPack,
 } from '@lingoquest/course-pack';
 import {
@@ -46,7 +48,7 @@ test('Cartagena normal Study activities qualify the corresponding chapter challe
             {
               lessonId: step.lessonId,
               exercise: step.exercise,
-              version: `colombia:${revision}`,
+              version: `colombia:${chapterMaterialRevision(pack)}`,
               requires: step.requires,
               targets: step.targets,
             },
@@ -57,7 +59,9 @@ test('Cartagena normal Study activities qualify the corresponding chapter challe
   const definitions = formalDefinitions(content, [], story.audit.definitions);
   const storage = new Map<string, string>();
   let sequence = 0;
+  const voice = listeningFixture();
   const engine = new OfflineEngine({
+    ...voice.verify,
     getContent: () => content,
     getChapterCards: async (id) => (id === 'colombia' ? pack : null),
     randomId: () => `cartagena-challenges-${++sequence}`,
@@ -95,7 +99,7 @@ test('Cartagena normal Study activities qualify the corresponding chapter challe
           await request({ action: 'word', token, position: index + 1 });
       }
       if (step.type === 'exercise') {
-        if (step.audio) await request({ action: 'listened', token });
+        if (step.audio) await request(voice.travel('colombia', step, token));
         const { correctOptionId, acceptedAnswers } = step.exercise;
         travel = await request({
           action: 'answer',
