@@ -223,14 +223,18 @@ def asset_identity(profile, request):
     context = request.get('context')
     pronunciation = request.get('pronunciationContext')
     if purpose == 'assessment':
-        chapter = request.get('chapterId')
-        activity = request.get('activityId')
-        material = request.get('materialRevision')
-        if all(value is not None for value in (chapter, activity, material)):
-            origin = f'{chapter}/{activity}@{material}'
-            context = f'{origin} {context}' if context else origin
-        elif not context:
-            raise ValueError('Assessment candidate needs an explicit versioned context')
+        recording_context = request.get('recordingContext')
+        if recording_context:
+            context = recording_context
+        else:
+            chapter = request.get('chapterId')
+            activity = request.get('activityId')
+            material = request.get('materialRevision')
+            if all(value is not None for value in (chapter, activity, material)):
+                origin = f'{chapter}/{activity}@{material}'
+                context = f'{origin} {context}' if context else origin
+            elif not context:
+                raise ValueError('Assessment candidate needs an explicit versioned context')
     metadata = {
         'text': text, 'profileId': profile['voiceProfileId'], 'characterId': character,
         'locale': profile['locale'], 'accent': profile['accent'], 'purpose': purpose,
@@ -368,7 +372,7 @@ def main():
         def key(request):
             return tuple(request.get(field) for field in (
                 'chapterId', 'activityId', 'text', 'characterId', 'purpose', 'context',
-                'pronunciationContext',
+                'pronunciationContext', 'recordingContext',
             ))
         completed = {key(request) for request in load_json(args.retry_manifest)['requirements']
                      if request.get('assetId') and 'error' not in request}

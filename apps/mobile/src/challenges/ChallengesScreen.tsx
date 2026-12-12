@@ -33,6 +33,7 @@ import { api } from '../lib/api';
 type GameType = 'grammar_rush' | 'cloze_battle' | 'reading_quest';
 type Track = {
   id: string;
+  chapterId?: string;
   titleEs: string;
   descriptionEs: string;
   requiredUnitId: string;
@@ -166,7 +167,7 @@ export function ChallengesScreen({
   onLearn,
   onRefresh,
 }: {
-  onLearn: () => void;
+  onLearn: (chapterId?: string) => void;
   onRefresh: () => void;
 }) {
   const { colors: C, tone } = useTheme();
@@ -241,7 +242,9 @@ export function ChallengesScreen({
   }, []);
   function openTrack(selectedTrack: Track) {
     if (
-      (!selectedTrack.unlocked && selectedTrack.id !== 'present_simple') ||
+      (!selectedTrack.unlocked &&
+        !selectedTrack.chapterId &&
+        selectedTrack.id !== 'present_simple') ||
       selectedTrack.available === false
     )
       return;
@@ -397,8 +400,8 @@ export function ChallengesScreen({
         <JournalLeaf compact kind="notebook" style={s.notice}>
           <BookOpen color={C.teal} size={19} />
           <Text style={s.noticeText}>
-            La primera postal tiene tres niveles de viaje. Los retos del curso A1–A2 se abren al
-            completar las lecciones relacionadas.
+            Los desafíos de viaje y del curso A1–A2 se abren al practicar sin ayuda lo aprendido en
+            las lecciones relacionadas.
           </Text>
         </JournalLeaf>
         {error ? <ErrorBox message={error} retry={() => void loadTracks()} /> : null}
@@ -460,7 +463,9 @@ export function ChallengesScreen({
                       ? 'Requisitos de práctica completos'
                       : item.needsEvidence
                         ? 'Falta práctica sin ayuda'
-                        : `${item.completedLessons} de ${item.requiredLessons} ${item.id === 'present_simple' ? 'lecciones' : 'misiones'} necesarias`}
+                        : item.chapterId
+                          ? 'Enseñanza pendiente'
+                          : `${item.completedLessons} de ${item.requiredLessons} ${item.id === 'present_simple' ? 'lecciones' : 'misiones'} necesarias`}
                   </Text>
                 </JournalLeaf>
                 <Text style={s.previewCopy}>
@@ -470,24 +475,29 @@ export function ChallengesScreen({
                       ? 'Practica a tu ritmo, sin conexión.'
                       : item.needsEvidence
                         ? 'Repasa las lecciones relacionadas y prueba responder sin pistas.'
-                        : item.id === 'present_simple'
-                          ? 'Completa las primeras dos unidades del curso A1–A2 para practicar.'
-                          : 'Completa las tres misiones de La primera postal para abrir estas pruebas.'}
+                        : item.chapterId
+                          ? 'Estudia las experiencias, las fechas y los preparativos en Miami.'
+                          : item.id === 'present_simple'
+                            ? 'Completa las primeras dos unidades del curso A1–A2 para practicar.'
+                            : 'Completa las tres misiones de La primera postal para abrir estas pruebas.'}
                 </Text>
                 <Action
                   label={
-                    item.id === 'present_simple' && item.available !== false
-                      ? 'Ver los 13 niveles del curso'
-                      : item.available
-                        ? item.unlocked
-                          ? 'Explorar práctica'
-                          : item.needsEvidence
-                            ? 'Practica sin ayuda primero'
-                            : 'Completa las misiones primero'
-                        : 'En preparación'
+                    item.chapterId
+                      ? 'Ver los desafíos de Miami'
+                      : item.id === 'present_simple' && item.available !== false
+                        ? 'Ver los 13 niveles del curso'
+                        : item.available
+                          ? item.unlocked
+                            ? 'Explorar práctica'
+                            : item.needsEvidence
+                              ? 'Practica sin ayuda primero'
+                              : 'Completa las misiones primero'
+                          : 'En preparación'
                   }
                   disabled={
-                    item.available === false || (item.id !== 'present_simple' && !item.unlocked)
+                    item.available === false ||
+                    (!item.chapterId && item.id !== 'present_simple' && !item.unlocked)
                   }
                   secondary
                   onPress={() => openTrack(item)}
@@ -496,7 +506,7 @@ export function ChallengesScreen({
             ))}
           </View>
         )}
-        <Pressable accessibilityRole="button" style={s.learnLink} onPress={onLearn}>
+        <Pressable accessibilityRole="button" style={s.learnLink} onPress={() => onLearn()}>
           <BookOpen color={C.teal} size={19} />
           <Text style={s.link}>Prefiero seguir aprendiendo</Text>
           <ArrowRight size={17} color={C.teal} />
@@ -549,7 +559,9 @@ export function ChallengesScreen({
             <Text style={s.noticeText}>
               {track?.needsEvidence
                 ? 'Intenta responder sin ayuda en las lecciones relacionadas para abrir estos retos.'
-                : `Completa primero las ${Math.max(0, (track?.requiredLessons ?? 4) - (track?.completedLessons ?? 0))} lecciones relacionadas para abrir estos retos.`}
+                : track?.chapterId
+                  ? 'Repasa en Miami las formas que se usan en estas pruebas.'
+                  : `Completa primero las ${Math.max(0, (track?.requiredLessons ?? 4) - (track?.completedLessons ?? 0))} lecciones relacionadas para abrir estos retos.`}
             </Text>
           </JournalLeaf>
         )}
@@ -614,7 +626,7 @@ export function ChallengesScreen({
                           ? 'En preparación'
                           : item.needsEvidence
                             ? 'Practica sin ayuda'
-                            : track?.id === 'present_simple'
+                            : track?.id === 'present_simple' || track?.chapterId
                               ? 'Completa las lecciones'
                               : 'Completa el capítulo'
                         : item.level > 10
@@ -634,6 +646,9 @@ export function ChallengesScreen({
             los retos se guardan en este dispositivo.
           </Text>
         </View>
+        {track?.chapterId && (
+          <Action label="Estudiar en Miami" onPress={() => onLearn(track.chapterId)} secondary />
+        )}
       </View>
     );
 
@@ -707,7 +722,7 @@ export function ChallengesScreen({
             label="Volver a aprender"
             secondary
             disabled={busy}
-            onPress={onLearn}
+            onPress={() => onLearn(track?.chapterId)}
             icon={false}
           />
         </JournalLeaf>
@@ -979,7 +994,11 @@ export function ChallengesScreen({
             }}
           />
           <Action label="Explorar otros niveles" secondary onPress={returnToTrack} />
-          <Pressable accessibilityRole="button" style={s.learnLink} onPress={onLearn}>
+          <Pressable
+            accessibilityRole="button"
+            style={s.learnLink}
+            onPress={() => onLearn(track?.chapterId)}
+          >
             <BookOpen size={18} color={C.teal} />
             <Text style={s.link}>Seguir aprendiendo</Text>
           </Pressable>

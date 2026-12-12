@@ -2,7 +2,9 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import {
+  assessmentRecordingKey,
   assessmentVoiceKey,
+  MAX_VOICE_CHUNK_BYTES,
   npcVoiceKey,
   parseVoicePackManifest,
   PRODUCTION_VOICE_PROFILE_VERSION,
@@ -14,6 +16,7 @@ import {
   voicePackManifestSchema,
   type ChapterMedia,
   type ChapterPack,
+  type VoiceAsset,
   type VoicePackManifest,
   type VoicePackReference,
 } from '@lingoquest/course-pack';
@@ -45,6 +48,34 @@ export async function writeImmutable(path: URL, bytes: string | Buffer) {
 
 const assetPath = (root: URL, sha256: string) => new URL(voiceAssetPath({ sha256 }), root);
 const npcPrefix = npcVoiceKey('');
+
+export async function buildVoiceChunks(root: URL, manifest: VoicePackManifest) {
+  const files = [...voicePackFiles(manifest).values()].sort((a, b) =>
+    a.sha256.localeCompare(b.sha256),
+  );
+  const chunks: NonNullable<VoicePackManifest['chunks']> = [];
+  let group: VoiceAsset[] = [];
+  let size = 0;
+  const flush = async () => {
+    if (!group.length) return;
+    const assets = group.map(({ sha256 }) => sha256);
+    const body = Buffer.concat(
+      await Promise.all(group.map(({ sha256 }) => readFile(assetPath(root, sha256)))),
+    );
+    const chunk = { assets, sha256: digest(body), sizeBytes: body.length };
+    await writeImmutable(new URL(voiceChunkPath(chunk), root), body);
+    chunks.push(chunk);
+    group = [];
+    size = 0;
+  };
+  for (const asset of files) {
+    if (size + asset.sizeBytes > MAX_VOICE_CHUNK_BYTES) await flush();
+    group.push(asset);
+    size += asset.sizeBytes;
+  }
+  await flush();
+  return chunks;
+}
 
 export function assessmentPhrases(
   pack: Pick<ChapterPack, 'lesson' | 'additionalLessons' | 'story'>,
@@ -183,11 +214,19 @@ export async function checkSplitVoicePack(root: URL, pack: ChapterPack, entry: V
   );
   for (const phrase of assessmentPhrases(pack)) {
     const ordinary = manifest.assets[aliases[phrase]];
-    if (!ordinary) continue;
-    const assessment = manifest.assets[aliases[assessmentVoiceKey(phrase)]];
+    const assessment =
+      manifest.assets[aliases[assessmentVoiceKey(phrase)]] ??
+      Object.entries(manifest.assets).find(
+        ([id, { text, purpose, context }]) =>
+          text === phrase &&
+          purpose === 'assessment' &&
+          context &&
+          id === aliases[assessmentRecordingKey(phrase, context)],
+      )?.[1];
+    if (!ordinary && !assessment) continue;
     assert.equal(assessment?.purpose, 'assessment', `${pack.chapterId}: assessment ${phrase}`);
     assert.equal(assessment?.text, phrase);
-    if (manifest.profileVersion !== PRODUCTION_VOICE_PROFILE_VERSION)
+    if (ordinary && manifest.profileVersion !== PRODUCTION_VOICE_PROFILE_VERSION)
       assert.equal(assessment?.sha256, ordinary.sha256, `${pack.chapterId}: assessment changed`);
   }
   return { ...pack.audio, ...audio };

@@ -20,6 +20,8 @@ import {
 } from './learning-prerequisites';
 import { canonicalLearningId, exerciseEvidenceTargets } from './learning-registry';
 import type { LearningEvidence, UnifiedEvidenceTarget } from './learning-evidence';
+import { preparationQuestionNeedsClarification } from './preparation-scenario';
+import type { ScenarioTurn } from './scenario';
 
 type ChallengeScope = 'course' | 'home' | 'adventure';
 export type ChallengeType = keyof CourseData['challengePools'];
@@ -29,6 +31,7 @@ type PracticeItem = {
   version?: string;
   requires?: readonly TeachingReference[];
   targets?: readonly UnifiedEvidenceTarget[];
+  scenarioTurn?: ScenarioTurn;
 };
 type Review = { digest: string; requires: readonly (string | readonly [string, string])[] };
 export type AdventureChallengeReview = { digest: string; requires: readonly TeachingReference[] };
@@ -63,15 +66,16 @@ const productionDimensions = new Set<UnifiedEvidenceTarget['dimension']>([
   'vocabulary_recall',
 ]);
 
-// These package revisions share their reviewed exercises, prerequisites and scenario rules.
-// Estas revisiones de paquetes comparten ejercicios, requisitos y reglas de escenario revisados.
-const identicalAssessments = new Map([
+// Regrade recorded successes from these earlier revisions against current requirements.
+// Vuelve a evaluar los aciertos de estas revisiones anteriores con los requisitos actuales.
+const previousPracticeVersions = new Map([
   ['brazil:19', ['brazil:18']],
   [`home:${NPC_VOICE_PACK_REVISION}`, ['home:11']],
   [`mexico:${NPC_VOICE_PACK_REVISION}`, ['mexico:10']],
   [`colombia:${NPC_VOICE_PACK_REVISION}`, ['colombia:13']],
   [`peru:${NPC_VOICE_PACK_REVISION}`, ['peru:15']],
   [`brazil:${NPC_VOICE_PACK_REVISION}`, ['brazil:18', 'brazil:19']],
+  ['miami:24', ['miami:23']],
 ]);
 
 export function reviewedChallengeRequirements(
@@ -244,15 +248,19 @@ function reviewedAdventurePractice(
   }
   return proofs.flatMap((proof): Proof[] => {
     const { event, item, position, targets } = proof;
+    const { version, scenarioTurn } = item;
     const answer = savedAnswer(state, event);
-    if (!answer || judgeAnswer(item.exercise, answer) !== 'target') return [];
-    const lesson = content.lessons[item.lessonId];
     if (
-      item.version &&
-      event.materialVersion !== item.version &&
-      !identicalAssessments.get(item.version)?.includes(event.materialVersion)
+      !answer ||
+      (version &&
+        event.materialVersion !== version &&
+        !previousPracticeVersions.get(version)?.includes(event.materialVersion)) ||
+      (scenarioTurn?.action === 'preparation' &&
+        preparationQuestionNeedsClarification(scenarioTurn, answer.text)) ||
+      judgeAnswer(item.exercise, answer) !== 'target'
     )
       return [];
+    const lesson = content.lessons[item.lessonId];
     const requires = item.version
       ? item.requires
       : lesson &&

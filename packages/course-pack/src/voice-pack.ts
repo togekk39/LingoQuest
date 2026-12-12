@@ -44,6 +44,14 @@ export function chapterMaterialRevision(pack: {
   return pack.voicePack?.materialRevision ?? pack.revision;
 }
 
+export function chapterReferenceRevision(pack: {
+  revision: number;
+  referenceRevision?: number;
+  voicePack?: { materialRevision?: number };
+}) {
+  return pack.referenceRevision ?? chapterMaterialRevision(pack);
+}
+
 const voiceAssetSchema = z
   .object({
     text: phrase,

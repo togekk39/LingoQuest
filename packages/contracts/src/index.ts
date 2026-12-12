@@ -142,6 +142,15 @@ export const learningErrorSchema = z.enum([
   'plan_history',
   'plan_event',
   'plan_agreement',
+  'perfect_auxiliary',
+  'perfect_agreement',
+  'perfect_participle',
+  'perfect_word_order',
+  'perfect_adverb',
+  'perfect_finished_time',
+  'miami_timeline_fact',
+  'miami_experience_fact',
+  'miami_preparation_state',
 ]);
 export type LearningError = z.infer<typeof learningErrorSchema>;
 export interface Translation {

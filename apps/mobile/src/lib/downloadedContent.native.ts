@@ -6,6 +6,7 @@ import {
 } from '@lingoquest/offline-engine';
 import {
   chapterMaterialRevision,
+  chapterReferenceRevision,
   parseCoursePack,
   type ChapterPack,
 } from '@lingoquest/course-pack';
@@ -92,7 +93,8 @@ async function activate(pack: ChapterPack) {
     };
     homeReady = true;
   }
-  if (unit) installedUnits.set(pack.chapterId, { unit, materialRevision });
+  if (unit)
+    installedUnits.set(pack.chapterId, { unit, materialRevision: chapterReferenceRevision(pack) });
   refreshCourse();
   activated.set(pack.chapterId, pack.revision);
   return homeReady;

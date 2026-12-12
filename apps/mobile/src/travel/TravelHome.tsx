@@ -29,6 +29,7 @@ import {
   homeCountries,
   route,
   salvadorLisbonHandoff,
+  lisbonMiamiHandoff,
   type Destination,
   type HomeCountry,
   type TravelState,
@@ -741,10 +742,14 @@ export function Passport({
           ))}
         {next && (
           <Button
-            icon={ArrowRight}
+            icon={next.id === 'home' || next.storyPublished ? ArrowRight : BookOpen}
             onPress={next.id === 'home' ? onContinue : () => onNextChapter(next.id)}
           >
-            {next.id === 'home' ? 'Continuar viaje' : `Continuar a ${next.name}`}
+            {next.id === 'home'
+              ? 'Continuar viaje'
+              : next.storyPublished
+                ? `Continuar a ${next.name}`
+                : `Ver tarjeta de ${next.name}`}
           </Button>
         )}
       </Notebook>
@@ -752,6 +757,12 @@ export function Passport({
         <JournalLeaf style={s.routeDetail}>
           <Heading>{salvadorLisbonHandoff.name}</Heading>
           <Label style={s.copy}>{salvadorLisbonHandoff.message}</Label>
+        </JournalLeaf>
+      )}
+      {stamps.chile && (
+        <JournalLeaf style={s.routeDetail}>
+          <Heading>{lisbonMiamiHandoff.name}</Heading>
+          <Label style={s.copy}>{lisbonMiamiHandoff.message}</Label>
         </JournalLeaf>
       )}
       {stamp && (

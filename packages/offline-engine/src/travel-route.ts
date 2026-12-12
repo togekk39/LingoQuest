@@ -69,6 +69,21 @@ export const salvadorLisbonHandoff = {
     'En Salvador usamos inglés para ponernos de acuerdo. La postal de Bia nos invita a cruzar el Atlántico y encontrarnos con su amiga en Lisboa, Portugal.',
 };
 
+export const lisbonMiamiHandoff = {
+  sourceId: 'chile',
+  destinationId: 'miami',
+  postcardId: 'lisbon-miami-postcard',
+  readEvent: 'lisbon-miami-postcard-read',
+  name: 'Postal para Miami',
+  message: 'Inês te invita a compartir con los viajeros de Miami lo que aprendiste en Lisboa.',
+};
+
+export const miamiHongKongHandoff = {
+  sourceId: 'miami',
+  destinationId: 'new-york',
+  postcardId: 'miami-hong-kong-invitation',
+};
+
 export const routeCardRevisions: Readonly<
   Record<string, { revision: number; previousName: string }>
 > = {
@@ -166,11 +181,12 @@ export const route: Destination[] = [
     location: 'Estados Unidos',
     continent: 'América del Norte',
     description:
-      'Cruza la ciudad para un encuentro de viajeros y conversa sobre lo que ya conoces.',
-    goals: ['Hablar de experiencias', 'Revisar preparativos'],
+      'Entrega la postal de Lisboa, comparte historias de viajes y organiza dos salidas en Miami.',
+    goals: ['Preguntar por experiencias', 'Averiguar cuándo pasaron', 'Revisar preparativos'],
     band: 'A2',
     position: [-80, 26],
     unitId: 'u07',
+    storyPublished: true,
   },
   {
     id: 'new-york',

@@ -708,6 +708,10 @@ function AppContent({ onMotionPreference }: { onMotionPreference: (value: boolea
           finishFlow();
           showChapterMap(currentChapterId);
         }}
+        onPracticeMiami={() => {
+          finishFlow();
+          openChapter('miami');
+        }}
         onRefresh={() => void refresh().catch((e) => setNotice(e.message))}
         onVoiceSettings={openVoiceSettings}
       />,
@@ -768,6 +772,7 @@ function AppContent({ onMotionPreference }: { onMotionPreference: (value: boolea
           openQuickReview(missionId, adventure.content?.chapter.id ?? homeReviewChapter(missionId))
         }
         onPassport={() => setPassport(true)}
+        onHandoff={openChapter}
         onVoiceSettings={openVoiceSettings}
       />,
     );
@@ -1055,7 +1060,7 @@ function AppContent({ onMotionPreference }: { onMotionPreference: (value: boolea
               </>
             ) : tab === 'Desafíos' ? (
               <ChallengesScreen
-                onLearn={() => go('Aprender')}
+                onLearn={(chapterId) => (chapterId ? openChapter(chapterId) : go('Aprender'))}
                 onRefresh={() => {
                   void refresh();
                 }}
