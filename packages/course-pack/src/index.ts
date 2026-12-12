@@ -3,6 +3,7 @@ import { equivalentAnswerText, learningErrorSchema } from '@lingoquest/contracts
 import { sha256Hex, utf8Bytes } from './hash.ts';
 import { chapterVoiceIndexSchema, voicePackReferenceSchema } from './voice-pack.ts';
 import { scenarioDefinitionSchema, scenarioTurnSchema } from './scenario.ts';
+import { validRouteTurns } from './route-scenario.ts';
 import { validPreparationTurns } from './preparation-scenario.ts';
 import { validTeamTurns } from './team-scenario.ts';
 export { sha256Hex, utf8Bytes } from './hash.ts';
@@ -106,6 +107,7 @@ const answerText = z
   .max(2000)
   .refine((value) => value.trim().length > 0);
 const alternateAnswerMetadata = {
+  answerIntent: z.literal('statement').optional(),
   introduction: z.object({ greetingRequired: z.boolean(), model: text }).strict().optional(),
   spelling: z.object({ model: text }).strict().optional(),
   communicationOnly: z
@@ -544,6 +546,14 @@ export const chapterPackSchema = z
                       return (
                         preparationTurns.length === turns.length &&
                         validPreparationTurns(scenario, preparationTurns)
+                      );
+                    }
+                    if ('kind' in scenario && scenario.kind === 'route') {
+                      const routeTurns = steps.flatMap(({ scenarioTurn }) =>
+                        scenarioTurn?.action === 'route' ? [scenarioTurn] : [],
+                      );
+                      return (
+                        routeTurns.length === turns.length && validRouteTurns(scenario, routeTurns)
                       );
                     }
                     if ('kind' in scenario) {
@@ -1349,3 +1359,5 @@ export function validateGitHubCourseDownloadUrl(value: string) {
     throw new Error('Usa el enlace del archivo en GitHub Releases, no la página del repositorio.');
   return value.trim();
 }
+
+export type { RouteScenarioDefinition, RouteScenarioTurn } from './route-scenario.ts';

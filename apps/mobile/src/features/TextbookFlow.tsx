@@ -10,12 +10,17 @@ import { LearningFlow } from './LearningFlow';
 import { LessonReference } from './LessonReference';
 import PlacementFlow from './PlacementFlow';
 
+const adventurePractice = new Map([
+  ['u07', { chapterId: 'miami', label: 'Practicar las misiones de Miami' }],
+  ['u08', { chapterId: 'new-york', label: 'Practicar las misiones de Hong Kong' }],
+]);
+
 export function TextbookFlow({
   completed,
   initialUnitId,
   onClose,
   onFindChapters,
-  onPracticeMiami,
+  onPracticeChapter,
   onRefresh,
   onVoiceSettings,
 }: {
@@ -23,7 +28,7 @@ export function TextbookFlow({
   initialUnitId?: string;
   onClose: () => void;
   onFindChapters: () => void;
-  onPracticeMiami: () => void;
+  onPracticeChapter: (chapterId: string) => void;
   onRefresh: () => void;
   onVoiceSettings: () => void;
 }) {
@@ -58,6 +63,7 @@ export function TextbookFlow({
   }, [lesson, reload]);
 
   const unit = catalog?.units.find((item) => item.id === unitId);
+  const practice = unit && adventurePractice.get(unit.id);
   const resume = catalog?.units
     .flatMap((item) => item.lessons)
     .find((item) => item.id === catalog.draftIds[0]);
@@ -114,9 +120,13 @@ export function TextbookFlow({
       ) : unit ? (
         <View style={{ gap: 16 }}>
           <Label>{unit.description}</Label>
-          {unit.id === 'u07' && (
-            <Button variant="secondary" icon={BookOpen} onPress={onPracticeMiami}>
-              Practicar las misiones de Miami
+          {practice && (
+            <Button
+              variant="secondary"
+              icon={BookOpen}
+              onPress={() => onPracticeChapter(practice.chapterId)}
+            >
+              {practice.label}
             </Button>
           )}
           {unit.lessons.map((item) => (

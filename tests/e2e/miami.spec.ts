@@ -491,9 +491,7 @@ test('Miami completes its exchange and a separate picnic without a network or sy
   await expect(page.getByTestId('chapter-lesson-new-york')).toBeVisible({
     timeout: initialChapterTimeout,
   });
-  await expect(page.getByRole('button', exact('Explorar aventura de este capítulo'))).toHaveCount(
-    0,
-  );
+  await expect(page.getByRole('button', exact('Explorar aventura de este capítulo'))).toBeVisible();
 });
 
 test('Miami direct Study starts from authored instruction with its own offline snapshot', async ({

@@ -24,6 +24,7 @@ type AdventureCurriculum = {
   priorTeaching: ReadonlySet<string>;
   properNames: readonly string[];
   independentEntries?: boolean;
+  practiceMission?: (step: TravelExerciseStep) => string | undefined;
 };
 
 export function adventureTokens(text: string) {
@@ -46,6 +47,7 @@ export function inspectAdventurePrerequisites({
   priorTeaching,
   properNames,
   independentEntries,
+  practiceMission,
 }: AdventureCurriculum) {
   const issues: string[] = [];
   const taught = new Set(priorTeaching);
@@ -54,6 +56,7 @@ export function inspectAdventurePrerequisites({
   const assessments = new Set<string>();
   const scenarios = new Set<string>();
   const independent: TravelExerciseStep[] = [];
+  const taughtByMission = new Map<string, Set<string>>();
   const names = properNames.flatMap((name) => [
     ...adventureTokens(name),
     ...adventureTokens(`${name}'s`),
@@ -183,9 +186,15 @@ export function inspectAdventurePrerequisites({
           }
         }
     }
+    taughtByMission.set(mission.id, available);
   }
-  available = taught;
-  for (const step of practice) inspectExercise(step);
+  for (const step of practice) {
+    const missionId = practiceMission?.(step);
+    available = (missionId && taughtByMission.get(missionId)) || taught;
+    if (missionId && !taughtByMission.has(missionId))
+      issues.push(`${step.id}: Missing review entry / Falta una entrada de repaso: ${missionId}`);
+    inspectExercise(step);
+  }
   for (const id of Object.keys(audit.teaching))
     if (!teaching.has(id))
       issues.push(

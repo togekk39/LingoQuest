@@ -82,3 +82,23 @@ npm run voices:verify-integrity
 npm run voices:verify
 npm run packs:chapters -- --verify
 ```
+
+### Distribución de la aventura de Hong Kong
+
+El catálogo v23 selecciona la revisión 20 del paquete base de Hong Kong y la revisión de voz 4 con el ID `new-york`. La tarjeta original conserva su identidad de la revisión 19 y U08 conserva sus ID y materiales publicados. La revisión de voz 4 es compatible con las revisiones 19 y 20 del paquete base. El ensamblador revisa ambos paquetes, confirma que contienen la misma tarjeta y los mismos materiales de U08, conserva los registros y alias de los recursos anteriores e incorpora las grabaciones verificadas de la aventura. Los clientes anteriores siguen usando el catálogo v22 y la revisión de voz 3. [Catálogo v23](../apps/mobile/public/chapter-packs/catalog-v23.json) · [Revisión de voz 4](../apps/mobile/public/chapter-packs/voice/new-york/4.json) · [Validación de Hong Kong](PHASE_5D_HONG_KONG_VALIDATION.es-419.md)
+
+Usa el código de la fase 5D-3C, los recursos del catálogo v22 en el repositorio y el entorno de voz y los modelos fijados. La auditoría provisional lee el nuevo paquete base con los recursos de v22 para generar el inventario antes de que exista el manifiesto nuevo. Genera el inventario completo del capítulo, incluidas las respuestas fijas y condicionales de los personajes y las grabaciones designadas de escucha. [Configuración de voz fijada](THIRD_PARTY_VOICE_RESOURCES.es-419.md)
+
+```sh
+mkdir -p work
+CHAPTER_PACK_REVISION=20 npm run packs:chapters -- --chapter=new-york --core-only
+npm run --silent voices:audit -- --requirements \
+  --staged-hong-kong=apps/mobile/public/chapter-packs/20/new-york.json > work/hong-kong-voice.json
+work/voice-env/bin/python -B scripts/render-voice.py --requirements work/hong-kong-voice.json \
+  --models-dir work/voice-models --output work/hong-kong-voice-render
+npx tsx scripts/publish-hong-kong-voice.ts work/hong-kong-voice.json work/hong-kong-voice-render
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+```

@@ -28,6 +28,7 @@ import {
   X,
 } from 'lucide-react-native';
 import type { Answer, RunView } from '@lingoquest/contracts';
+import { route } from '@lingoquest/offline-engine';
 import { api } from '../lib/api';
 
 type GameType = 'grammar_rush' | 'cloze_battle' | 'reading_quest';
@@ -86,6 +87,8 @@ function errorText(error: unknown) {
 function clock(seconds: number) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 }
+const chapterName = (id: string) =>
+  route.find((destination) => destination.id === id)?.name ?? 'el capítulo';
 function Action({
   label,
   onPress,
@@ -476,7 +479,7 @@ export function ChallengesScreen({
                       : item.needsEvidence
                         ? 'Repasa las lecciones relacionadas y prueba responder sin pistas.'
                         : item.chapterId
-                          ? 'Estudia las experiencias, las fechas y los preparativos en Miami.'
+                          ? `Estudia las formas de ${chapterName(item.chapterId)} para preparar estos retos.`
                           : item.id === 'present_simple'
                             ? 'Completa las primeras dos unidades del curso A1–A2 para practicar.'
                             : 'Completa las tres misiones de La primera postal para abrir estas pruebas.'}
@@ -484,7 +487,7 @@ export function ChallengesScreen({
                 <Action
                   label={
                     item.chapterId
-                      ? 'Ver los desafíos de Miami'
+                      ? `Ver los desafíos de ${chapterName(item.chapterId)}`
                       : item.id === 'present_simple' && item.available !== false
                         ? 'Ver los 13 niveles del curso'
                         : item.available
@@ -560,7 +563,7 @@ export function ChallengesScreen({
               {track?.needsEvidence
                 ? 'Intenta responder sin ayuda en las lecciones relacionadas para abrir estos retos.'
                 : track?.chapterId
-                  ? 'Repasa en Miami las formas que se usan en estas pruebas.'
+                  ? `Repasa en ${chapterName(track.chapterId)} las formas que se usan en estas pruebas.`
                   : `Completa primero las ${Math.max(0, (track?.requiredLessons ?? 4) - (track?.completedLessons ?? 0))} lecciones relacionadas para abrir estos retos.`}
             </Text>
           </JournalLeaf>
@@ -647,7 +650,11 @@ export function ChallengesScreen({
           </Text>
         </View>
         {track?.chapterId && (
-          <Action label="Estudiar en Miami" onPress={() => onLearn(track.chapterId)} secondary />
+          <Action
+            label={`Estudiar en ${chapterName(track.chapterId)}`}
+            onPress={() => onLearn(track.chapterId)}
+            secondary
+          />
         )}
       </View>
     );

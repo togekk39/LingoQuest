@@ -32,6 +32,7 @@ import {
   preparationScenarioStateSchema,
   preparationTurnReady,
 } from './preparation-scenario';
+import { continueRouteScenario, routeScenarioStateSchema, routeTurnReady } from './route-scenario';
 import { eventScenarioReady } from './event-scenario';
 import { travelStepVocabulary } from './travel-vocabulary';
 import type { ReviewInstruction } from './learning-prerequisites';
@@ -121,6 +122,7 @@ export const travelStateSchema = z
     teamHistory: z.record(teamScenarioStateSchema).optional(),
     planHistory: z.record(planScenarioStateSchema).optional(),
     preparationHistory: z.record(preparationScenarioStateSchema).optional(),
+    routeHistory: z.record(routeScenarioStateSchema).optional(),
     stamps: z.record(z.string().datetime()),
     note: z.string().max(500).optional(),
   })
@@ -571,6 +573,30 @@ export function updateTravel(
       const earlier = travel.preparationHistory?.[definition.carryFrom];
       if (earlier) next.scenario = continuePreparationScenario(definition, next.scenario, earlier);
     }
+    if (
+      !saved &&
+      !studySnapshot &&
+      definition &&
+      'kind' in definition &&
+      definition.kind === 'route' &&
+      definition.carryFrom &&
+      next.scenario &&
+      'kind' in next.scenario &&
+      next.scenario.kind === 'route'
+    ) {
+      const earlier = travel.routeHistory?.[definition.carryFrom];
+      const source = chapter.missions.find(
+        ({ scenario }) => scenario?.id === definition.carryFrom,
+      )?.scenario;
+      if (
+        earlier &&
+        source &&
+        'kind' in source &&
+        source.kind === 'route' &&
+        earlier.definitionDigest === rpgScenarioDigest(source)
+      )
+        next.scenario = continueRouteScenario(definition, next.scenario, earlier);
+    }
     delete paused[input.missionId];
     return;
   }
@@ -618,15 +644,25 @@ export function updateTravel(
     current.scenario && 'kind' in current.scenario && current.scenario.kind === 'preparation'
       ? current.scenario
       : undefined;
+  const route = scenario && 'kind' in scenario && scenario.kind === 'route' ? scenario : undefined;
+  const routeTurn =
+    step.type === 'exercise' && step.scenarioTurn?.action === 'route'
+      ? step.scenarioTurn
+      : undefined;
+  const routeState =
+    current.scenario && 'kind' in current.scenario && current.scenario.kind === 'route'
+      ? current.scenario
+      : undefined;
   const inquiry = step.type === 'exercise' && step.scenarioTurn?.action === 'inquire';
   if (input.action === 'scenarioSpeaker') {
     if (
       (inquiry ||
         teamTurn ||
         planTurn ||
+        routeTurn?.intent === 'inquire' ||
         (preparationTurn && preparationCanSelect(preparationTurn))) &&
       !current.result &&
-      (team ?? timeline ?? plan ?? preparation)?.participants.some(
+      ((team ?? timeline ?? plan ?? preparation)?.participants ?? route?.travelers)?.some(
         ({ id }) => id === input.personId,
       )
     )
@@ -701,7 +737,8 @@ export function updateTravel(
               step.scenarioTurn,
               input.answer.text,
               current.scenarioSpeaker ??
-                (team ?? timeline ?? plan ?? preparation)?.participants[0].id,
+                (team ?? timeline ?? plan ?? preparation)?.participants[0].id ??
+                route?.travelers.find(({ id }) => !routeState?.known.includes(id))?.id,
             )
           : undefined;
       current.result = attempt(
@@ -814,6 +851,13 @@ export function updateTravel(
     travel.active = checkpoint(chapter, mission.id, current.step, id(), current);
     return;
   }
+  if (route && routeTurn && !routeTurnReady(route, routeTurn, routeState)) {
+    travel.active = {
+      ...checkpoint(chapter, mission.id, current.step, id(), current),
+      scenarioSpeaker: undefined,
+    };
+    return;
+  }
   if (current.step + 1 < mission.steps.length) {
     const nextStep = mission.steps[current.step + 1];
     if (
@@ -848,5 +892,13 @@ export function updateTravel(
   if (plan && planState) (travel.planHistory ??= {})[plan.id] ??= planState;
   if (preparation && preparationState)
     (travel.preparationHistory ??= {})[preparation.id] ??= preparationState;
+  if (
+    !studySnapshot &&
+    route &&
+    current.scenario &&
+    'kind' in current.scenario &&
+    current.scenario.kind === 'route'
+  )
+    (travel.routeHistory ??= {})[route.id] = current.scenario;
   current.finished = true;
 }

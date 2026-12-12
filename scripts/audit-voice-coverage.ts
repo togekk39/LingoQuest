@@ -36,7 +36,7 @@ import {
 const root = new URL('../apps/mobile/public/chapter-packs/', import.meta.url);
 const docs = new URL('../docs/', import.meta.url);
 const priorCatalogFile = 'catalog-v16.json';
-const coreRpg = ['home', 'mexico', 'colombia', 'peru', 'brazil', 'chile', 'miami'];
+const coreRpg = ['home', 'mexico', 'colombia', 'peru', 'brazil', 'chile', 'miami', 'new-york'];
 const hash = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
 const neural = new Set(['piper', 'piper-tts', 'kokoro', 'kokoro-onnx']);
 const file = (relative: string) => new URL(relative, root);
@@ -368,20 +368,29 @@ async function main() {
   const verify = strict || process.argv.includes('--verify-integrity');
   const isBaseline = process.argv.includes('--baseline');
   const requirementsOnly = process.argv.includes('--requirements');
-  const stagedMiami = process.argv.find((arg) => arg.startsWith('--staged-miami='))?.slice(15);
-  assert.ok(!stagedMiami || (requirementsOnly && !verify && !isBaseline));
+  const stagingOptions = [
+    { option: '--staged-miami=', chapterId: 'miami', priorCatalog: 'catalog-v20.json' },
+    { option: '--staged-hong-kong=', chapterId: 'new-york', priorCatalog: 'catalog-v22.json' },
+  ];
+  const staged = stagingOptions.flatMap((entry) => {
+    const flag = process.argv.find((arg) => arg.startsWith(entry.option));
+    return flag ? [{ ...entry, corePath: flag.slice(entry.option.length) }] : [];
+  });
+  assert.ok(staged.length <= 1 && (!staged.length || (requirementsOnly && !verify && !isBaseline)));
+  const [staging] = staged;
   const baseline = await loadCatalog(priorCatalogFile, false);
   const current = isBaseline
     ? baseline
-    : await loadCatalog(stagedMiami ? 'catalog-v20.json' : CHAPTER_CATALOG_FILE, verify);
-  if (stagedMiami) {
-    const miami = parseChapterPack(await readFile(stagedMiami, 'utf8'), 'miami');
-    assert.ok(miami.story && miami.revision > current.packs.miami.revision);
-    current.packs.miami = miami;
+    : await loadCatalog(staging?.priorCatalog ?? CHAPTER_CATALOG_FILE, verify);
+  if (staging) {
+    const { chapterId, corePath } = staging;
+    const core = parseChapterPack(await readFile(corePath, 'utf8'), chapterId);
+    assert.ok(core.story && core.revision > current.packs[chapterId].revision);
+    current.packs[chapterId] = core;
   }
   const data = await assetSources();
   const requirements = voiceRequirements(current.packs).filter(
-    ({ chapterId }) => !stagedMiami || chapterId === 'miami',
+    ({ chapterId }) => !staging || chapterId === staging.chapterId,
   );
   const rows: AuditRow[] = requirements.map((requirement) => {
     const characterId = getVoiceCharacterId(
@@ -420,15 +429,17 @@ async function main() {
     ) as QualityReport;
     assert.equal(quality.profileVersion, PRODUCTION_VOICE_PROFILE_VERSION);
     assert.deepEqual(quality.model, registry.models['kokoro-v1.0-int8']);
-    if (current.packs.miami.story && current.manifests.miami?.revision >= 4) {
-      const miamiQuality = JSON.parse(
-        await readFile(new URL('PHASE_5D_MIAMI_VOICE_QUALITY.json', docs), 'utf8'),
+    const chapterQualityReports = { miami: 'MIAMI', 'new-york': 'HONG_KONG' };
+    for (const [id, reportName] of Object.entries(chapterQualityReports)) {
+      if (!current.packs[id].story || !(current.manifests[id]?.revision >= 4)) continue;
+      const chapterQuality = JSON.parse(
+        await readFile(new URL(`PHASE_5D_${reportName}_VOICE_QUALITY.json`, docs), 'utf8'),
       ) as QualityReport;
-      assert.equal(miamiQuality.profileVersion, quality.profileVersion);
-      assert.deepEqual(miamiQuality.model, quality.model);
-      for (const [id, clip] of Object.entries(miamiQuality.quality)) {
-        if (quality.quality[id]) assert.deepEqual(clip, quality.quality[id]);
-        quality.quality[id] = clip;
+      assert.equal(chapterQuality.profileVersion, quality.profileVersion);
+      assert.deepEqual(chapterQuality.model, quality.model);
+      for (const [assetId, clip] of Object.entries(chapterQuality.quality)) {
+        if (quality.quality[assetId]) assert.deepEqual(clip, quality.quality[assetId]);
+        quality.quality[assetId] = clip;
       }
     }
     const checked = new Set<string>();
@@ -577,16 +588,23 @@ async function main() {
       inventoryBasis: 'playback occurrences by material, entry point, speaker, and text',
       measuresAreStatic: true,
       boundedTeamCandidates: rows.filter(
-        ({ requirement }) => requirement.scope === 'bounded' && requirement.chapterId !== 'miami',
+        ({ requirement }) =>
+          requirement.scope === 'bounded' && !['miami', 'new-york'].includes(requirement.chapterId),
       ).length,
       boundedPreparationCandidates: rows.filter(
         ({ requirement }) => requirement.scope === 'bounded' && requirement.chapterId === 'miami',
+      ).length,
+      boundedRouteCandidates: rows.filter(
+        ({ requirement }) =>
+          requirement.scope === 'bounded' && requirement.chapterId === 'new-york',
       ).length,
       teamEnumeration:
         'authored turns and state-dependent responses evaluated by the Team Scenario engine',
       planEnumeration:
         'authored turn inputs and finite supported semantic branches evaluated by the Plan Scenario engine',
       preparationEnumeration: 'finite replies authored for the Preparation Scenario engine',
+      routeEnumeration:
+        'finite replies resolved by the Route Scenario engine for each authored turn',
       exclusions: [
         'text-only passages and challenge items',
         'unbounded learner names and arbitrary text',

@@ -82,3 +82,23 @@ npm run voices:verify-integrity
 npm run voices:verify
 npm run packs:chapters -- --verify
 ```
+
+### Hong Kong RPG delivery
+
+Catalog v23 selects Hong Kong core revision 20 and voice revision 4 under `new-york`. The original card keeps its revision 19 identity and U08 retains its published IDs and material. Voice revision 4 supports core revisions 19 and 20. The publisher checks the two cores, confirms the same card and U08 material, retains the previous asset records and aliases, and adds the verified recordings for the RPG. Older clients keep using catalog v22 and voice revision 3. [Catalog v23](../apps/mobile/public/chapter-packs/catalog-v23.json) · [Voice revision 4](../apps/mobile/public/chapter-packs/voice/new-york/4.json) · [Hong Kong validation](PHASE_5D_HONG_KONG_VALIDATION.md)
+
+Use the Phase 5D-3C source, the checked-in catalog v22 artifacts and the pinned voice environment and models. The staged audit reads the new core with the catalog v22 media to generate the inventory before the new manifest exists. Render the full chapter inventory, including fixed and conditional NPC replies and the designated listening recordings. [Pinned voice setup](THIRD_PARTY_VOICE_RESOURCES.md#reproduce-the-comparison)
+
+```sh
+mkdir -p work
+CHAPTER_PACK_REVISION=20 npm run packs:chapters -- --chapter=new-york --core-only
+npm run --silent voices:audit -- --requirements \
+  --staged-hong-kong=apps/mobile/public/chapter-packs/20/new-york.json > work/hong-kong-voice.json
+work/voice-env/bin/python -B scripts/render-voice.py --requirements work/hong-kong-voice.json \
+  --models-dir work/voice-models --output work/hong-kong-voice-render
+npx tsx scripts/publish-hong-kong-voice.ts work/hong-kong-voice.json work/hong-kong-voice-render
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+```

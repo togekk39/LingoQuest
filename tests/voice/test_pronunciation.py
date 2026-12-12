@@ -19,6 +19,7 @@ class VoicePronunciationTest(unittest.TestCase):
         cases = [
             ('Your total is COP 31,000.', 'Your total is thirty-one thousand Colombian pesos.'),
             ('Your total is EUR 5.20.', 'Your total is five euros and twenty cents.'),
+            ('The fare is HKD 12.50.', 'The fare is twelve Hong Kong dollars and fifty cents.'),
             ('Room 207 is ready.', 'Room two oh seven is ready.'),
             ('Call 504-555-0100.', 'Call five zero four, five five five, zero one zero zero.'),
             ('6.25 is more than 6.2.', 'six point two five is more than six point two.'),
@@ -95,6 +96,30 @@ class VoicePronunciationTest(unittest.TestCase):
             self.lexicon.phonemes(phrase, 'en-US', context, lambda fragment, _: fragment.strip()),
             'oʊlˈiːtə River State Park.',
         )
+
+    def test_hong_kong_lines_preserve_places_letters_and_time(self):
+        authored = 'Take the MTR from Kowloon to Central at 9:05 a.m. The Star Ferry leaves later.'
+        normalized = self.lexicon.normalize(authored, 'en-US')
+        self.assertEqual(
+            normalized,
+            'Take the MTR from Kowloon to Central at nine oh five A M. The Star Ferry leaves later.',
+        )
+        self.assertEqual(
+            self.lexicon.phonemes(normalized, 'en-US', None, lambda fragment, _: fragment.strip()),
+            'Take the ˌɛm tˌiː ˈɑɹ from kaʊlˈuːn to Central at nine oh five A M. The stˈɑɹ fˈɛɹi leaves later.',
+        )
+
+    def test_hong_kong_imperative_and_contracted_acronym(self):
+        for text, context, expected in (
+            ('Use the ramp.', 'use.verb', 'jˈuːz the ramp.'),
+            ('The MTR’s open.', 'mtr.contraction', 'The ˌɛm tˌiː ˈɑɹz open.'),
+        ):
+            with self.subTest(text=text):
+                normalized = self.lexicon.normalize(text, 'en-US', context)
+                self.assertEqual(
+                    self.lexicon.phonemes(normalized, 'en-US', context, lambda fragment, _: fragment.strip()),
+                    expected,
+                )
 
 
 if __name__ == '__main__':

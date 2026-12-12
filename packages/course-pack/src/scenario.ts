@@ -5,6 +5,9 @@ import {
   preparationScenarioTurnSchema,
 } from './preparation-scenario.ts';
 import { planScenarioDefinitionSchema, planScenarioTurnSchema } from './plan-scenario.ts';
+import { routeScenarioDefinitionSchema, routeScenarioTurnSchema } from './route-scenario.ts';
+export type { RouteScenarioDefinition, RouteScenarioTurn } from './route-scenario.ts';
+export { validRouteTurns } from './route-scenario.ts';
 import { teamScenarioDefinitionSchema, teamScenarioTurnSchema } from './team-scenario.ts';
 export type {
   TeamScenarioDefinition,
@@ -343,6 +346,7 @@ export const scenarioDefinitionSchema = z.union([
   teamScenarioDefinitionSchema,
   planScenarioDefinitionSchema,
   preparationScenarioDefinitionSchema,
+  routeScenarioDefinitionSchema,
 ]);
 export const scenarioTurnSchema = z.union([
   menuScenarioTurnSchema,
@@ -350,6 +354,7 @@ export const scenarioTurnSchema = z.union([
   teamScenarioTurnSchema,
   planScenarioTurnSchema,
   preparationScenarioTurnSchema,
+  routeScenarioTurnSchema,
 ]);
 export type MenuScenarioDefinition = z.infer<typeof menuScenarioDefinitionSchema>;
 export type MenuScenarioTurn = z.infer<typeof menuScenarioTurnSchema>;
