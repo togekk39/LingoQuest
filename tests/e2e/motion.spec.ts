@@ -65,7 +65,7 @@ test('mission progress stays mounted across vocabulary and a correct answer cele
 }) => {
   await enterApp(page);
   await openLessons(page);
-  const progress = page.getByRole('progressbar');
+  const progress = page.getByRole('progressbar', { name: /^Progreso: \d+ por ciento$/ });
   await progress.evaluate((element) => ((element as HTMLElement).dataset.retained = 'yes'));
   await click(page, 'Continuar');
   await click(page, 'Continuar');
