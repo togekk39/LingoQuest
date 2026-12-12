@@ -198,6 +198,12 @@ const lisbonPack = JSON.parse(
 const miamiPack = JSON.parse(
   await readFile(join(chapterPacks, String(catalog.chapters.miami.revision), 'miami.json'), 'utf8'),
 );
+const hongKongPack = JSON.parse(
+  await readFile(
+    join(chapterPacks, String(catalog.chapters['new-york'].revision), 'new-york.json'),
+    'utf8',
+  ),
+);
 const textbook = JSON.parse(
   await readFile(join(mobile, 'src/content/bundled-course.json'), 'utf8'),
 );
@@ -225,6 +231,10 @@ const payloadMarkers = [
   miamiPack.story.chapter.missions
     .find(({ id }) => id === 'miami-transfer')
     ?.steps.find(({ id }) => id === 'miami-picnic-confirm')?.exercise.promptEs,
+  hongKongPack.story.chapter.missions
+    .find(({ id }) => id === 'hong-kong-volunteer')
+    ?.steps.find(({ type, exercise }) => type === 'exercise' && exercise.promptEs.length >= 20)
+    ?.exercise.promptEs,
   cartagena.chapter.missions
     .find(({ id }) => id === 'cartagena-transfer')
     ?.steps.find(({ type, exercise }) => type === 'exercise' && exercise.promptEs.length >= 20)

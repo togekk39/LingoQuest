@@ -64,6 +64,13 @@ import {
   preparationTurnReady,
 } from '../packages/offline-engine/src/preparation-scenario';
 import { cuscoScenarioPaths } from '../content/source/cusco-scenario-review';
+import { hongKongScenarioPaths } from '../content/source/hong-kong-scenario-review';
+import { hongKongTargets } from '../content/source/hong-kong-assessments';
+import {
+  continueRouteScenario,
+  routeTurnReady,
+  type RouteScenarioState,
+} from '../packages/offline-engine/src/route-scenario';
 import type { TravelMission } from '../packages/offline-engine/src/travel-content';
 
 const root = new URL('../', import.meta.url);
@@ -267,6 +274,7 @@ function counts<T>(rows: readonly T[], key: (row: T) => string) {
 
 function verifyScenarioAnswers({ scenario, steps }: TravelMission) {
   if (!scenario) return 0;
+  if ('kind' in scenario && scenario.kind === 'route') return 0;
   if ('kind' in scenario && scenario.kind === 'preparation') {
     const paths = miamiScenarioPaths[scenario.id];
     assert.ok(paths?.length >= 2, scenario.id);
@@ -428,6 +436,44 @@ function verifyScenarioAnswers({ scenario, steps }: TravelMission) {
   return probes;
 }
 
+function verifyHongKongRoutePaths(missions: readonly TravelMission[]) {
+  for (const path of hongKongScenarioPaths) {
+    let state: RouteScenarioState | undefined;
+    for (const probe of path.steps) {
+      const mission = missions.find(({ id }) => id === probe.missionId);
+      const scenario = mission?.scenario;
+      const step = mission?.steps.find(({ id }) => id === probe.stepId);
+      assert.ok(scenario && 'kind' in scenario && scenario.kind === 'route', probe.missionId);
+      assert.ok(step?.type === 'exercise' && step.scenarioTurn?.action === 'route', probe.stepId);
+      if (state?.scenarioId !== scenario.id) {
+        const fresh = startScenario(scenario);
+        assert.ok('kind' in fresh && fresh.kind === 'route');
+        state = state ? continueRouteScenario(scenario, fresh, state) : fresh;
+      }
+      const result = evaluateScenarioTurn(
+        scenario,
+        state,
+        step.scenarioTurn,
+        probe.input,
+        'personId' in probe ? probe.personId : undefined,
+      );
+      assert.equal(result.verdict.outcome, 'target', `${probe.stepId}: ${probe.input}`);
+      assert.ok(result.reply, probe.stepId);
+      assert.ok(result.state && 'kind' in result.state && result.state.kind === 'route');
+      state = result.state;
+      if (step.scenarioTurn.intent !== 'inquire')
+        assert.ok(routeTurnReady(scenario, step.scenarioTurn, state), probe.stepId);
+    }
+    assert.equal(state?.phase, 'complete');
+    assert.equal(state.travelerId, path.travelerId);
+    assert.equal(state.original?.routeId, path.originalRouteId);
+    assert.equal(state.confirmed?.routeId, path.revisedRouteId);
+    assert.equal(state.confirmed?.arrival, path.arrival);
+    assert.deepEqual(state.sent?.plan, state.confirmed);
+  }
+  return hongKongScenarioPaths.reduce((total, path) => total + path.steps.length, 0);
+}
+
 function verifyAdventure(
   pack: ChapterPack,
   authored: NonNullable<ReturnType<typeof chapterAdventures.get>>,
@@ -459,7 +505,7 @@ function verifyAdventure(
   // declaration check to new packets before combining definitions into a first-wins map.
   // Los paquetes inmutables de A1 ya pasaron las auditorías de su publicación. Comprueba
   // las declaraciones nuevas antes de combinarlas en un registro que conserva la primera definición.
-  if (chapterMaterialRevision(pack) >= 21) {
+  if (authored.productionVoice || chapterMaterialRevision(pack) >= 21) {
     const prior = new Map(
       [...formalDefinitions(content)].filter(([id]) => canonicalLearningId(id) === id),
     );
@@ -493,14 +539,24 @@ function verifyAdventure(
     ...story.adventure.npcs.map(({ name }) => name),
     ...(authored.properNames ?? []),
   ];
+  const independentEntries = isHome || ['miami', 'new-york'].includes(pack.chapterId);
+  const hongKongReviewEntries = new Map([
+    [hongKongTargets.compare.id, 'hong-kong-compare'],
+    [hongKongTargets.rank.id, 'hong-kong-best-route'],
+    [hongKongTargets.change.id, 'hong-kong-route-change'],
+    [hongKongTargets.interview.id, 'hong-kong-volunteer'],
+  ]);
   const audit = inspectAdventurePrerequisites({
     chapter: story.chapter,
     audit: story.audit,
     practice: story.practice,
     definitions,
-    priorTeaching: pack.chapterId === 'miami' ? new Set() : priorTeaching,
+    priorTeaching: !isHome && independentEntries ? new Set() : priorTeaching,
     properNames,
-    independentEntries: isHome || pack.chapterId === 'miami',
+    independentEntries,
+    ...(pack.chapterId === 'new-york' && {
+      practiceMission: ({ exercise }) => hongKongReviewEntries.get(exercise.skillId),
+    }),
   });
   assert.deepEqual(audit.issues, [], audit.issues.join('\n'));
   const challengePools = !isHome
@@ -561,6 +617,7 @@ function verifyAdventure(
     (count, mission) => count + verifyScenarioAnswers(mission),
     0,
   );
+  if (pack.chapterId === 'new-york') probes += verifyHongKongRoutePaths(story.chapter.missions);
   for (const exercise of practice) {
     if (scenarioItems.has(exercise.id)) continue;
     if (exercise.ungradable) {
@@ -611,7 +668,13 @@ function verifyAdventure(
       assert.equal(judgeAnswer(exercise, { text }), 'context_mismatch', `${exercise.id}: ${text}`);
       probes++;
     }
-    assert.equal(judgeAnswer(exercise, { text: ':::?' }), 'incorrect', exercise.id);
+    assert.equal(judgeAnswer(exercise, { text: ':::' }), 'incorrect', exercise.id);
+    probes++;
+    assert.equal(
+      judgeAnswer(exercise, { text: ':::?' }),
+      exercise.answerIntent === 'statement' ? 'ungradable' : 'incorrect',
+      exercise.id,
+    );
     probes++;
   }
   console.log(

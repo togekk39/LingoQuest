@@ -346,14 +346,16 @@ async function main() {
     for (let version = catalogVersion - 1; version >= 1; version--) {
       const earlier = version === catalogVersion - 1 ? previousCatalog : await readCatalog(version);
       await verifyCatalog(earlier, false);
-      if (version === 20 || version === 21)
+      if (version === 20 || version === 21 || version === 22) {
+        const updated = version === 22 ? 'new-york' : 'miami';
         for (const { id } of route)
-          if (id !== 'miami')
+          if (id !== updated)
             assert.deepEqual(
               later.chapters[id],
               earlier.chapters[id],
               `${id}: changed in v${version + 1}`,
             );
+      }
       if (version === 21) await verifyMiamiVoiceCarryForward(earlier, later);
       if (version === 17) {
         for (const [id, entry] of Object.entries(later.chapters)) {

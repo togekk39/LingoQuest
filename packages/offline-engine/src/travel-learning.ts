@@ -163,6 +163,17 @@ export const learningErrorFeedback: Record<LearningError, string> = {
   miami_experience_fact: 'Comprueba qué ha hecho cada persona y qué sigue sin probar.',
   miami_preparation_state:
     'Comprueba el preparativo, la persona responsable y si sigue pendiente, fue prometido o está listo.',
+  hong_kong_route_fact: 'Revisa qué ruta tarda menos y cuál cuesta menos según los datos.',
+  hong_kong_comparative_form: 'Usa una sola forma comparativa: cheaper o more expensive.',
+  hong_kong_comparative_than: 'Coloca than antes de la segunda ruta que comparas.',
+  hong_kong_rank_fact:
+    'Revisa el costo, la hora de llegada, el equipaje y el acceso para esa persona.',
+  hong_kong_rank_form: 'Usa the + forma superlativa. Coloca enough después del adjetivo.',
+  hong_kong_notice_fact: 'Verifica qué entrada sigue abierta y a qué hora llega la nueva ruta.',
+  hong_kong_reason_order: 'Pon el motivo después de because y el resultado después de so.',
+  hong_kong_interview_fact: 'Verifica el nombre, la disponibilidad y el ejemplo en la ficha.',
+  hong_kong_interview_form:
+    'Usa would like to + verbo base y el pasado simple para contar el ejemplo.',
   vocabulary_form: 'Fíjate si la situación pide el singular o el plural de esa palabra.',
 };
 

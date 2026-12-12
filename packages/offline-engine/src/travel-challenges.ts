@@ -5,6 +5,7 @@ export { travelChallengePools } from './home-content';
 
 export const HOME_TRAVEL_TRACK = 'home_journey';
 export const MIAMI_TRAVEL_TRACK = 'miami_journey';
+export const HONG_KONG_TRAVEL_TRACK = 'hong_kong_journey';
 export const availableTravelRanks = 3;
 export function practiceHomeChallengeItems<T extends { ungradable?: unknown }>(
   pool: readonly T[],
@@ -48,7 +49,26 @@ export const activeTravelCourse: CourseData = {
   })),
 };
 
-export const miamiChallengeCourse: CourseData = {
+const adventureChallengeCourse = (nameEs: string): CourseData => ({
   ...activeTravelCourse,
-  challengeLevels: [{ ...activeTravelCourse.challengeLevels[0], name_es: 'Intercambio en Miami' }],
-};
+  challengeLevels: [{ ...activeTravelCourse.challengeLevels[0], name_es: nameEs }],
+});
+
+export const adventureChallengeTracks = [
+  {
+    id: MIAMI_TRAVEL_TRACK,
+    chapterId: 'miami',
+    unitId: 'u07',
+    titleEs: 'Desafíos de Miami',
+    descriptionEs: 'Practica las experiencias, las fechas y los preparativos.',
+    course: adventureChallengeCourse('Intercambio en Miami'),
+  },
+  {
+    id: HONG_KONG_TRAVEL_TRACK,
+    chapterId: 'new-york',
+    unitId: 'u08',
+    titleEs: 'Desafíos de Hong Kong',
+    descriptionEs: 'Compara rutas, lee avisos y practica una entrevista de voluntariado.',
+    course: adventureChallengeCourse('Del puerto a la comunidad'),
+  },
+] as const;

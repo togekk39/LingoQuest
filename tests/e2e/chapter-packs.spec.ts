@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import {
   CHAPTER_CATALOG_FILE,
   chapterMaterialRevision,
+  chapterReferenceRevision,
   findVoiceAsset,
   serializeChapterPack,
   voiceAssetPath,
@@ -12,6 +13,7 @@ import {
   type ChapterPack,
   type VoicePackManifest,
 } from '@lingoquest/course-pack';
+import type { OfflineState } from '@lingoquest/offline-engine';
 import type { Page } from '@playwright/test';
 import { chapterReaderSections } from '../curriculum/chapter-reader-sections';
 import {
@@ -69,6 +71,7 @@ test('the atlas and offline cards use the rebalanced route without promoting his
       previous: 'Valparaíso',
       position: [-9.1393, 38.7223],
       unit: 'u06',
+      storyRevision: 21,
     },
     {
       number: 8,
@@ -77,6 +80,7 @@ test('the atlas and offline cards use the rebalanced route without promoting his
       previous: 'Nueva York',
       position: [114.1694, 22.3193],
       unit: 'u08',
+      storyRevision: 20,
     },
     { number: 12, id: 'rome', name: 'Estambul', previous: 'Roma', position: [28.9784, 41.0082] },
     {
@@ -118,6 +122,7 @@ test('the atlas and offline cards use the rebalanced route without promoting his
     const old: ChapterPack = await (
       await request.get(`/chapter-packs/${legacy.chapters[id].revision}/${id}.json`)
     ).json();
+    expect(old.story).toBeUndefined();
     await click(page, `${number}. ${name}`);
     const pin = await page.getByTestId(`map-pin-${id}`).evaluate((element) => ({
       left: Number.parseFloat(element.style.left),
@@ -150,22 +155,25 @@ test('the atlas and offline cards use the rebalanced route without promoting his
   await click(page, 'Cerrar y volver');
   await context.setOffline(false);
 
-  for (const { number, id, name, unit } of replacements) {
+  for (const { number, id, name, unit, storyRevision } of replacements) {
     const revised: ChapterPack = await (
       await request.get(`/chapter-packs/${current.chapters[id].revision}/${id}.json`)
     ).json();
     expect(revised.unit?.id).toBe(unit);
-    if (id === 'chile') expect(revised.story?.chapter.revision).toBe(21);
-    else expect(revised.story).toBeUndefined();
+    expect(revised.story?.chapter.revision).toBe(storyRevision);
+    if (id === 'new-york') {
+      expect(chapterMaterialRevision(revised)).toBe(20);
+      expect(chapterReferenceRevision(revised)).toBe(19);
+    }
     await open(number, name);
-    if (id !== 'chile') await click(page, `Descargar tarjeta de ${name}`);
+    if (!storyRevision) await click(page, `Descargar tarjeta de ${name}`);
     await expect(page.getByRole('heading', exact(revised.lesson.title))).toBeVisible({
       timeout: initialChapterTimeout,
     });
     await expect(page.getByText(`Paquete sin conexión · ${name}`, { exact: true })).toBeVisible();
     await expect(page.getByTestId(`chapter-cover-${id}`)).toBeVisible();
     await expect(page.getByRole('button', exact('Explorar aventura de este capítulo'))).toHaveCount(
-      id === 'chile' ? 1 : 0,
+      storyRevision ? 1 : 0,
     );
     await answer(revised);
     const evidence = (await state(page)).unifiedLearning.evidence.filter(
@@ -174,7 +182,7 @@ test('the atlas and offline cards use the rebalanced route without promoting his
     expect(evidence).toEqual([
       oldEvidence[replacements.findIndex((stop) => stop.id === id)],
       expect.objectContaining({
-        materialVersion: `${id}:${chapterMaterialRevision(revised)}`,
+        materialVersion: `${id}:${chapterReferenceRevision(revised)}`,
         contextId: `published.${id}.card-1.route-19`,
         independent: false,
       }),
@@ -186,6 +194,18 @@ test('the atlas and offline cards use the rebalanced route without promoting his
   await page.getByRole('tab', exact('Mapa')).click();
   await open(6, 'Lisboa');
   await expect(page.getByRole('heading', exact('Un nuevo plan en Lisboa'))).toBeVisible();
+  await click(page, 'Cerrar y volver');
+  await open(8, 'Hong Kong');
+  await expect(page.getByRole('heading', exact('Encontrar la mejor ruta'))).toBeVisible();
+  expect(await savedChapterRevision(page, 'new-york')).toBe(20);
+  const beforeStory = await state(page);
+  await click(page, 'Explorar aventura de este capítulo');
+  await expect(page.getByTestId('story-scene-hong-kong-arrival-scene')).toBeVisible();
+  const afterStory = (await state(page)) as OfflineState;
+  expect(afterStory.unifiedLearning).toEqual(beforeStory.unifiedLearning);
+  expect(afterStory.xp).toBe(beforeStory.xp);
+  expect(afterStory.chapterProgress?.['new-york']?.travel.completed).toEqual({});
+  expect(afterStory.chapterProgress?.['new-york']?.travel.stamps['new-york']).toBeUndefined();
 });
 
 function expectProgressWithChapterExposure(

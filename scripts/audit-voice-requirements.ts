@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict';
 import {
   findVoiceAsset,
   type ChapterPack,
@@ -66,6 +67,10 @@ const reviewedPronunciations: Readonly<Record<string, string>> = {
 
 export function pronunciationContext({ chapterId, activityId, text }: VoiceRequirement) {
   if (chapterId === 'miami' && /\bOleta\b/i.test(text)) return 'oleta.place';
+  if (chapterId === 'new-york' && activityId.startsWith('hong-kong-')) {
+    if (/\bMTR['’]s\b/.test(text)) return 'mtr.contraction';
+    if (/(?:^|[.!?]\s+)Use the\b/.test(text)) return 'use.verb';
+  }
   return (
     reviewedPronunciations[`${chapterId}/${activityId}`] ??
     (/^[A-Z](?:[ -][A-Z])+[.!?]?$/.test(text) ? 'spelling' : undefined)
@@ -111,7 +116,10 @@ export function matchProductionVoice(
       accent: profile?.accent,
     }),
   });
-  if (match && (!recordingContext || match.asset.context === recordingContext)) return match;
+  const exactContext =
+    recordingContext ??
+    (chapterId === 'new-york' && requirement.category === 'npc-reply' ? context : undefined);
+  if (match && (!exactContext || match.asset.context === exactContext)) return match;
 }
 
 export function voiceRequirements(packs: Record<string, ChapterPack>) {
@@ -344,6 +352,8 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
         if (step.type !== 'exercise') continue;
         if (step.audio) {
           const recording = travelListeningVoice(chapterId, step.id);
+          if (chapterId === 'new-york')
+            assert.ok(recording, `Missing designated recording: ${chapterId}/${step.id}`);
           add(step.id, step.audio, 'assessment', 'TravelFlow', policy, {
             characterIdHint: recording?.characterId,
             recordingContext: recording?.context,
@@ -353,11 +363,13 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
           add(step.id, step.storyReply.line.en, 'dialogue', 'TravelFlow', 'npc-fixed', {
             speaker: step.storyReply.speaker,
             category: 'npc-reply',
+            ...(chapterId === 'new-york' && { context: step.id }),
           });
         for (const [index, { speaker, line }] of (step.storyReplies ?? []).entries())
           add(`${step.id}/reply/${index}`, line.en, 'dialogue', 'TravelFlow', 'npc-fixed', {
             speaker,
             category: 'npc-reply',
+            ...(chapterId === 'new-york' && { context: step.id }),
           });
       }
       const seen = new Set<string>();
@@ -376,6 +388,8 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
     for (const { id, audio, reviewMissionId } of story.practice)
       if (audio) {
         const recording = travelListeningVoice(chapterId, id);
+        if (chapterId === 'new-york')
+          assert.ok(recording, `Missing designated recording: ${chapterId}/${id}`);
         add(id, audio, 'assessment', 'QuickReview', 'authored-only', {
           category: 'review-listening',
           context: reviewMissionId,

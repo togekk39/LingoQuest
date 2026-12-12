@@ -1,0 +1,4635 @@
+{
+  "schemaVersion": 1,
+  "profileVersion": "kokoro-production-v1",
+  "rendererVersion": "v1",
+  "model": {
+    "engine": "kokoro-onnx",
+    "runtimeVersion": "0.5.0",
+    "modelId": "kokoro-82m",
+    "modelVersion": "1.0-int8",
+    "licenseReference": "kokoro-v1.0",
+    "files": [
+      {
+        "path": "kokoro-v1.0.int8.onnx",
+        "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.int8.onnx",
+        "sha256": "6e742170d309016e5891a994e1ce1559c702a2ccd0075e67ef7157974f6406cb"
+      },
+      {
+        "path": "voices-v1.0.bin",
+        "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin",
+        "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"
+      }
+    ]
+  },
+  "quality": {
+    "voice.new-york.mei.us.v1.story-dialogue.518703743ea23e2168ffe5837f42f484": {
+      "normalizedText": "Welcome to Hong Kong! Is that the invitation from Miami?",
+      "phonemes": "wˈɛlkʌm tə hˈɑːŋ kˈɑːŋ! ɪz ðætðɪ ɪnvɪtˈeɪʃən fɹʌm maɪˈæmi?",
+      "audio": {
+        "durationSeconds": 3.504,
+        "peakDbfs": -3.46,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "9a1f27df5053dd0983f2235da3485c5edc0ca67a015ee659d029511e2649c500",
+      "voiceProfileId": "new-york.mei.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.new-york.mei.us.v1.story-dialogue.7715d766a5026e084b0d078eb6d251ac": {
+      "normalizedText": "How much do they cost? And how long do they take?",
+      "phonemes": "hˌaʊ mˈʌtʃ dˈuː ðeɪ kˈɔst? ænd hˌaʊ lˈɔŋ dˈuː ðeɪ tˈeɪk?",
+      "audio": {
+        "durationSeconds": 2.712,
+        "peakDbfs": -6.44,
+        "rmsDbfs": -22.67,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "19145d92f23b884d6df1a9e690f69e2814de597af1c6d415b6a337bdd60ad27d",
+      "voiceProfileId": "new-york.mei.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.new-york.mei.us.v1.story-dialogue.d8fdccdb8f56cd292969eac8ed4f0dae": {
+      "normalizedText": "We have three options now. Who would you like to help?",
+      "phonemes": "wiː hæv θɹˈiː ˈɑːpʃənz nˈaʊ. hˌuː wʊd juː lˈaɪk tə hˈɛlp?",
+      "audio": {
+        "durationSeconds": 2.856,
+        "peakDbfs": -4.52,
+        "rmsDbfs": -22.67,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "440b6023fbfd188e8c779e51500193d0fcbd2558117f688945b3dffa42def14d",
+      "voiceProfileId": "new-york.mei.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.new-york.mei.us.v1.story-dialogue.ebd4a3422b5b6023f53af20b5282665f": {
+      "normalizedText": "A new notice just came in. Let's check our route.",
+      "phonemes": "ɐ nˈuː nˈoʊɾɪs dʒˈʌst kˈeɪm ˈɪn. lˈɛts tʃˈɛk ˌaʊɚ ɹˈaʊt.",
+      "audio": {
+        "durationSeconds": 2.736,
+        "peakDbfs": -7.98,
+        "rmsDbfs": -22.69,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e8fff8f94593116e9b6c93e08a34a0ea5f9e9601668844faa1edb7cee5b8c824",
+      "voiceProfileId": "new-york.mei.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.new-york.ana.us.v1.story-dialogue.f23a67ea5240a203671dd175a3a23e79": {
+      "normalizedText": "Hi, I'm Ana. Do you have time to help at our community exchange?",
+      "phonemes": "hˈaɪ, aɪm ˈɑːnə. dˈuː juː hæv tˈaɪm tə hˈɛlp æɾ ˌaʊɚ kəmjˈuːnᵻɾi ɛkstʃˈeɪndʒ?",
+      "audio": {
+        "durationSeconds": 3.744,
+        "peakDbfs": -5.48,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "700f389b95e8506c9cb68e476e91eba97734b325fc8ca06145602b89f8a3a2e7",
+      "voiceProfileId": "new-york.ana.us.v1",
+      "voiceId": "af_sarah",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.new-york.mei.us.v1.story-dialogue.71aa1e6d88b9b4df846bc7085b22f355": {
+      "normalizedText": "We'd like to meet you in Hong Kong. Will you join us for an exchange across Victoria Harbour?",
+      "phonemes": "wiːd lˈaɪk tə mˈiːt juː ɪn hˈɑːŋ kˈɑːŋ. wɪl juː dʒˈɔɪn ˌʌs fɚɹən ɛkstʃˈeɪndʒ əkɹˌɑːs vɪktˈɔːɹiə hˈɑːɹbɚ?",
+      "audio": {
+        "durationSeconds": 5.064,
+        "peakDbfs": -2.59,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "638e3d773cf8454494e89681297fbd3c852708dc855de2943ced46944aa09f31",
+      "voiceProfileId": "new-york.mei.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.new-york.ana.us.v1.story-dialogue.6cae7652d131ab9520754148765c80ad": {
+      "normalizedText": "Our partners in Toronto would like to meet you. Take this invitation to their community center.",
+      "phonemes": "ˌaʊɚ pˈɑːɹtnɚz ɪn tɚɹˈɑːntoʊ wʊd lˈaɪk tə mˈiːt juː. tˈeɪk ðɪs ɪnvɪtˈeɪʃən tə ðɛɹ kəmjˈuːnᵻɾi sˈɛntɚ.",
+      "audio": {
+        "durationSeconds": 5.472,
+        "peakDbfs": -2.81,
+        "rmsDbfs": -22.51,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6335e8de9b15b27c717c8e14915563549261c671c96addbbf651f1c7c2349021",
+      "voiceProfileId": "new-york.ana.us.v1",
+      "voiceId": "af_sarah",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.2012d32415214ef89c726ad0547b5abc": {
+      "normalizedText": "Kowloon",
+      "phonemes": "kaʊlˈuːn",
+      "audio": {
+        "durationSeconds": 0.72,
+        "peakDbfs": -8.74,
+        "rmsDbfs": -23.43,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "26bd2da425310e987c5c52eb3fcf80ded7b720f20d28f2fdb3c279eaae590062",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.670296f860e8d2e566b20736234b1efa": {
+      "normalizedText": "We're in Kowloon.",
+      "phonemes": "wɪɹ ˈɪn kaʊlˈuːn.",
+      "audio": {
+        "durationSeconds": 1.056,
+        "peakDbfs": -7.82,
+        "rmsDbfs": -23.04,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "25722a3dfa470f40fed84e3609b4e38d0dfe99cc899445830e3b4be9ee672f94",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.4a8c7f105868f6a697fca7d9c7e459a8": {
+      "normalizedText": "Central",
+      "phonemes": "sˈɛntɹəl",
+      "audio": {
+        "durationSeconds": 0.744,
+        "peakDbfs": -7.13,
+        "rmsDbfs": -23.41,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "991be48ac165e520134dcb2d59b0b897faf858c1013b0b6e4e41e41d1813efe1",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.936d85613052da4d0876947b51d48edf": {
+      "normalizedText": "We're going to Central.",
+      "phonemes": "wɪɹ ɡˌoʊɪŋ tə sˈɛntɹəl.",
+      "audio": {
+        "durationSeconds": 1.344,
+        "peakDbfs": -8.41,
+        "rmsDbfs": -22.96,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4b208385f71f4f418420739be4aee230840c630a61b87ee24db75f32ff1c42a7",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.66028c94124d6aaad40e076487be9484": {
+      "normalizedText": "MTR",
+      "phonemes": "ˌɛm tˌiː ˈɑɹ",
+      "audio": {
+        "durationSeconds": 0.888,
+        "peakDbfs": -8.15,
+        "rmsDbfs": -23.18,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3a647cdfb5cf2efd0965fd69cad90b5cf47afb7793422604c77c62abbd5baa24",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.32f14f7359e7afdd3c3c393537021ea9": {
+      "normalizedText": "Take the MTR to Central.",
+      "phonemes": "tˈeɪk ðə ˌɛm tˌiː ˈɑɹ tə sˈɛntɹəl.",
+      "audio": {
+        "durationSeconds": 1.92,
+        "peakDbfs": -6.88,
+        "rmsDbfs": -22.79,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2babbfea90b0968dd29b38becd1f2430114a7e0de92d8f7ebb70417f134402c6",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.0e03621dffd7ead8836e59c5751948fb": {
+      "normalizedText": "subway",
+      "phonemes": "sˈʌbweɪ",
+      "audio": {
+        "durationSeconds": 0.72,
+        "peakDbfs": -7.49,
+        "rmsDbfs": -23.44,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "cd0a82bc2fcae1b22a7ebc30d6a64cbaf926a15533e09308fb3d086697d9e02c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.07ed2c3f57b426e034223c56dc1ae819": {
+      "normalizedText": "The MTR is a subway.",
+      "phonemes": "ðə ˌɛm tˌiː ˈɑɹ ɪz ɐ sˈʌbweɪ.",
+      "audio": {
+        "durationSeconds": 1.728,
+        "peakDbfs": -6.9,
+        "rmsDbfs": -22.83,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "064a62f1ef911f0c40ea5e5a88e31880e1787538b524ce5763605987761945de",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.fe138ba6d4d98ea9dec7ba6a6f2fc2ea": {
+      "normalizedText": "ferry",
+      "phonemes": "fˈɛɹi",
+      "audio": {
+        "durationSeconds": 0.648,
+        "peakDbfs": -7.96,
+        "rmsDbfs": -23.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2c45f1b06d9df1cb999b2408e6251a094b350dc18e968d1b44a5140d0ee2b30c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.4134e24395baae1c3076efdb0a751bb2": {
+      "normalizedText": "The Star Ferry crosses the harbor.",
+      "phonemes": "ðə stˈɑɹ fˈɛɹi kɹˈɔsᵻz ðə hˈɑːɹbɚ.",
+      "audio": {
+        "durationSeconds": 1.824,
+        "peakDbfs": -7.1,
+        "rmsDbfs": -22.78,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4d48dd8a36b4d25d2f117e62e90a876b5f98e1dc9603536ca1c4c921ebc4018a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.ccc67a875cd7eadb555440e27614fab2": {
+      "normalizedText": "A taxi can carry two bags.",
+      "phonemes": "ɐ tˈæksi kæn kˈæɹi tˈuː bˈæɡz.",
+      "audio": {
+        "durationSeconds": 1.848,
+        "peakDbfs": -6.17,
+        "rmsDbfs": -22.76,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d9f985c3e6ce02bddbcd77a117d0095b57e8bd48f16a47f889ca1d61e182c9a2",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.ad524e1bbe8094792b23c11e8064eca9": {
+      "normalizedText": "luggage",
+      "phonemes": "lˈʌɡɪdʒ",
+      "audio": {
+        "durationSeconds": 0.744,
+        "peakDbfs": -7.27,
+        "rmsDbfs": -23.35,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8d0f29441a8276ef0cd5c8253927b38c697888ed008c7665922210dd1555642e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.dd74492d89aa89c1f35dbfc997cc9182": {
+      "normalizedText": "How much luggage do you have?",
+      "phonemes": "hˌaʊ mˈʌtʃ lˈʌɡɪdʒ dˈuː juː hˈæv?",
+      "audio": {
+        "durationSeconds": 1.608,
+        "peakDbfs": -8.05,
+        "rmsDbfs": -22.84,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f1032de7c8b1df3002d6907302a08f7092ea2392b45f973cffa63314b91f6aa5",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.9f9350ac96bd4a942eb676150723aa4c": {
+      "normalizedText": "bag",
+      "phonemes": "bˈæɡ",
+      "audio": {
+        "durationSeconds": 0.624,
+        "peakDbfs": -8.27,
+        "rmsDbfs": -23.65,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f95faf66c80fe289c14493fe812c8f8ac0fc1b90be68b32a3972a7338f873b5f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.d858ff97967c6a98dc6c7e27e35d876c": {
+      "normalizedText": "I have one bag.",
+      "phonemes": "aɪ hæv wˈʌn bˈæɡ.",
+      "audio": {
+        "durationSeconds": 1.104,
+        "peakDbfs": -3.07,
+        "rmsDbfs": -23.03,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "677db2143943b5464780e76d98900b0fcc8d355506a753cf07e6ae87caa16466",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.cd99821c28cff941392f4409d8ce3df7": {
+      "normalizedText": "step-free access",
+      "phonemes": "stˈɛpfɹˈiː ˈæksɛs",
+      "audio": {
+        "durationSeconds": 1.2,
+        "peakDbfs": -5.34,
+        "rmsDbfs": -22.98,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "217720f84eb6a6726c6ffc26de52bbaf805c2eacfadf8d57daa8dbbd7a63b6d4",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.3778702d1f2e9774496f93a2468495e6": {
+      "normalizedText": "I need step-free access the whole way.",
+      "phonemes": "aɪ nˈiːd stˈɛpfɹˈiː ˈæksɛs ðə hˈoʊl wˈeɪ.",
+      "audio": {
+        "durationSeconds": 2.136,
+        "peakDbfs": -2.4,
+        "rmsDbfs": -23.96,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b937f9f08a0073aa1da34075904ca596798285b2b870fb1da44d0243a826d0d9",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.56831c581315fd8708917bacc1c45bbf": {
+      "normalizedText": "accessible",
+      "phonemes": "æksˈɛsəbəl",
+      "audio": {
+        "durationSeconds": 0.84,
+        "peakDbfs": -4.74,
+        "rmsDbfs": -23.26,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "30d2c9c2e0bbf227e6d87d99aa87ac9c9570a8e4b40f0e1387f7f9d39dae7019",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.163246340b488d686139c6e5a22f0ae6": {
+      "normalizedText": "Which entrance is accessible?",
+      "phonemes": "wˌɪtʃ ɛntɹˈæns ɪz æksˈɛsəbəl?",
+      "audio": {
+        "durationSeconds": 1.776,
+        "peakDbfs": -7.55,
+        "rmsDbfs": -22.77,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5dfa7334ece2b567ccfad59f666a09cdaf461057b84d3af1979415b00f440c7c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.f9f7c51213b5d90f2d503d1596285f16": {
+      "normalizedText": "entrance",
+      "phonemes": "ˈɛntɹəns",
+      "audio": {
+        "durationSeconds": 0.792,
+        "peakDbfs": -6.8,
+        "rmsDbfs": -23.42,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "afa2e2bdab1e69f3747fff82e793a694dbde0941f3c97e74a80005465e10b353",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.75cd9ae016f83a0a54132dcd442e33c7": {
+      "normalizedText": "Meet me at the entrance.",
+      "phonemes": "mˈiːt mˌiː æt ðɪ ˈɛntɹəns.",
+      "audio": {
+        "durationSeconds": 1.416,
+        "peakDbfs": -5.34,
+        "rmsDbfs": -22.91,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "60bd234fd516f52c8de734c564fe3cab5012b7bca4a8e6ec4920dcc6ec109f67",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.4a198e9b01dfa30b538ed33aadab6341": {
+      "normalizedText": "elevator",
+      "phonemes": "ˈɛlɪvˌeɪɾɚ",
+      "audio": {
+        "durationSeconds": 0.768,
+        "peakDbfs": -6.2,
+        "rmsDbfs": -23.3,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "72d5fa6c6b5000be8a6c4cb6e58c9ddcc494ad60179ebb23dad94da260fea27e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.87404ad7fa1434f327f39b18e087ebb1": {
+      "normalizedText": "Take the elevator to the exit.",
+      "phonemes": "tˈeɪk ðɪ ˈɛlɪvˌeɪɾɚ tə ðɪ ˈɛɡzɪt.",
+      "audio": {
+        "durationSeconds": 1.848,
+        "peakDbfs": -2.78,
+        "rmsDbfs": -23.22,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "dcfd78ee2327c314e4727b989984f3aab14ab6dd3081901d2b16c9bc481a8108",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.d0347ba1b9651fbf7e4dab83c44ac277": {
+      "normalizedText": "ramp",
+      "phonemes": "ɹˈæmp",
+      "audio": {
+        "durationSeconds": 0.624,
+        "peakDbfs": -10.94,
+        "rmsDbfs": -23.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "44c596f1ba25a092f8a56f4a1f133eb17b84348cb63d966705ff32d045205dff",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.ba01a76b28f08df82f212a901eb3f3cf": {
+      "normalizedText": "Use the ramp to reach the entrance.",
+      "phonemes": "jˈuːz ðə ɹˈæmp tə ɹˈiːtʃ ðɪ ˈɛntɹəns.",
+      "audio": {
+        "durationSeconds": 1.992,
+        "peakDbfs": -7.39,
+        "rmsDbfs": -22.74,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "537cfad5fc6aaf8b2d4622b4e7afc5f52e7156ad5e310ef68b8b3b27ac032f0c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.a5ecfb8460e9a59f4e5c77f7489fb886": {
+      "normalizedText": "North Entrance",
+      "phonemes": "nˈɔːɹθ ˈɛntɹəns",
+      "audio": {
+        "durationSeconds": 1.032,
+        "peakDbfs": -9.3,
+        "rmsDbfs": -23.1,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f76628c83b67d31983604f8e64cb83be86462749b77e1dcb91df288e2e224b28",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.ad29e475edd42c3c77e328029c346c27": {
+      "normalizedText": "The sign says North Entrance.",
+      "phonemes": "ðə sˈaɪn sˈɛz nˈɔːɹθ ˈɛntɹəns.",
+      "audio": {
+        "durationSeconds": 1.68,
+        "peakDbfs": -7.18,
+        "rmsDbfs": -22.79,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "90bcb98ec96e743e225e13c64c93a625dc0cc07093ddbc2b8bba3fc57ee189b9",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.8f2a66d112e8d267d3f1e6b4d52e3da1": {
+      "normalizedText": "South Entrance",
+      "phonemes": "sˈaʊθ ˈɛntɹəns",
+      "audio": {
+        "durationSeconds": 1.056,
+        "peakDbfs": -7.11,
+        "rmsDbfs": -23.1,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d57bf17a392786793f53cd576f9e5116f426a3db5675dc196b906192ae5186e6",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.acf729c5321bc527a1c25615d8ea5c6f": {
+      "normalizedText": "The sign says South Entrance.",
+      "phonemes": "ðə sˈaɪn sˈɛz sˈaʊθ ˈɛntɹəns.",
+      "audio": {
+        "durationSeconds": 1.68,
+        "peakDbfs": -4.95,
+        "rmsDbfs": -22.84,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e7c9076283151a6bedca9ef42e084f63a9c40edf1b3d4b3ce496a1a7127ae24a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.7ad1a7498487c8f9f5f5dd0e1afbbdfc": {
+      "normalizedText": "fare",
+      "phonemes": "fˈɛɹ",
+      "audio": {
+        "durationSeconds": 0.576,
+        "peakDbfs": -6.07,
+        "rmsDbfs": -23.65,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5c71eeaf20a6dabf25515dd500c0285cc456796399d21d548aca56e085fc95f0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.34b4d7c37d8f2e5b5cd9cae81d7d3f75": {
+      "normalizedText": "How much is the fare?",
+      "phonemes": "hˌaʊ mˈʌtʃ ɪz ðə fˈɛɹ?",
+      "audio": {
+        "durationSeconds": 1.32,
+        "peakDbfs": -9.59,
+        "rmsDbfs": -22.97,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "85aa5dd64da4ebde3d57e8d96d60eb66a0b346d1124e00222205a4811da80ada",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.3790bffab6e4e40b01c9792a50415e40": {
+      "normalizedText": "Hong Kong dollars",
+      "phonemes": "hˈɑːŋ kˈɑːŋ dˈɑːlɚz",
+      "audio": {
+        "durationSeconds": 1.224,
+        "peakDbfs": -8.86,
+        "rmsDbfs": -23.05,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ab7ba46092b7a089945645f73d9a01b2f791a0b0fe28b31945ef78bbd6820298",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.6b80d8d21195331757be4c58dc2c7caf": {
+      "normalizedText": "It costs eight Hong Kong dollars.",
+      "phonemes": "ɪt kˈɔsts ˈeɪt hˈɑːŋ kˈɑːŋ dˈɑːlɚz.",
+      "audio": {
+        "durationSeconds": 1.944,
+        "peakDbfs": -6.2,
+        "rmsDbfs": -22.79,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "194d702f9aad5f8acc4709151e85c18909e464acb97699b94255533542f4e400",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.dfdbde2ad51afbe07746cb071c8d088c": {
+      "normalizedText": "minutes",
+      "phonemes": "mˈɪnɪts",
+      "audio": {
+        "durationSeconds": 0.72,
+        "peakDbfs": -10.21,
+        "rmsDbfs": -23.48,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "53b38840c3ea81523c60c6628c4f88ac9e12e638baa30601ef48604453d0f84b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.8241b2fa1ef80535e8a26147f92b2139": {
+      "normalizedText": "It takes fifteen minutes.",
+      "phonemes": "ɪt tˈeɪks fˈɪftiːn mˈɪnɪts.",
+      "audio": {
+        "durationSeconds": 1.44,
+        "peakDbfs": -8.28,
+        "rmsDbfs": -22.95,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6e39631464ca87e65f7dac84a885851fb57d145ffc35f0d1f00319159fa6b5ce",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.cb19ee8d37395a5d197c6c3fd2c5672a": {
+      "normalizedText": "kilometers",
+      "phonemes": "kɪlˈɑːmɪɾɚz",
+      "audio": {
+        "durationSeconds": 0.936,
+        "peakDbfs": -9.77,
+        "rmsDbfs": -23.26,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c55395b4b8227c627fe43105df4d23260502f4184c7dc491aa247a3a731198bc",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.4a96a372168a708d04eeee6a054ff0dc": {
+      "normalizedText": "It's three kilometers.",
+      "phonemes": "ɪts θɹˈiː kɪlˈɑːmɪɾɚz.",
+      "audio": {
+        "durationSeconds": 1.368,
+        "peakDbfs": -7.92,
+        "rmsDbfs": -22.91,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d7a1e3686caebbd4f5a87cd773215d74d161ba9361192a3b635a7e188b501a90",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.4bd4d66c5f2c0a79e5a3b2a2955287db": {
+      "normalizedText": "budget",
+      "phonemes": "bˈʌdʒɪt",
+      "audio": {
+        "durationSeconds": 0.744,
+        "peakDbfs": -7.12,
+        "rmsDbfs": -23.43,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "dde3dc02072834f28b2bfd35e71850b811018b3f10f1d27b5109a1d1f23424b5",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.f5d691a57261155eceafeace0f9c7d59": {
+      "normalizedText": "Our budget is twenty Hong Kong dollars.",
+      "phonemes": "ˌaʊɚ bˈʌdʒɪt ɪz twˈɛnti hˈɑːŋ kˈɑːŋ dˈɑːlɚz.",
+      "audio": {
+        "durationSeconds": 2.448,
+        "peakDbfs": -6.15,
+        "rmsDbfs": -22.73,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "228e4707a0048da74711a51ca3e03dcb9d70381032fdfa10d8cd297b9b9cfbd1",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.9d7710f1e202848737e0c19f4f6c878c": {
+      "normalizedText": "deadline",
+      "phonemes": "dˈɛdlaɪn",
+      "audio": {
+        "durationSeconds": 0.768,
+        "peakDbfs": -7.09,
+        "rmsDbfs": -23.32,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "29db17fc01c3d22dce81755a2662101e02ce1cd602d3f0b1b352b27877cd2b2f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.4cfef868337c65c53683f70abe4d074c": {
+      "normalizedText": "The arrival deadline is noon.",
+      "phonemes": "ðɪ ɚɹˈaɪvəl dˈɛdlaɪn ɪz nˈuːn.",
+      "audio": {
+        "durationSeconds": 1.752,
+        "peakDbfs": -6.56,
+        "rmsDbfs": -22.8,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1e769cec4b492f145d179a0fe7eec865294e513b3299ee36da5d325a6cee382f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.b4da89390e51369b4b7b0dc4c2a0b88c": {
+      "normalizedText": "on time",
+      "phonemes": "ˌɔn tˈaɪm",
+      "audio": {
+        "durationSeconds": 0.792,
+        "peakDbfs": -4.75,
+        "rmsDbfs": -23.29,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "96a07b08b7ae06d3c669294659a97e7d354baf66dc1e36ebb8e9d49df2090315",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.a3c851c3db25c35f00c023585e8a1319": {
+      "normalizedText": "We need to arrive on time.",
+      "phonemes": "wiː nˈiːd tʊ ɚɹˈaɪv ˌɔn tˈaɪm.",
+      "audio": {
+        "durationSeconds": 1.536,
+        "peakDbfs": -5.98,
+        "rmsDbfs": -22.86,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6b165e3b9266c4116bbe256712ecbe1400ee96fc58fd7e792c9d94dce92247a7",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.7b82d23d8d3006953b235d3a57340246": {
+      "normalizedText": "arrive",
+      "phonemes": "ɚɹˈaɪv",
+      "audio": {
+        "durationSeconds": 0.744,
+        "peakDbfs": -8.67,
+        "rmsDbfs": -23.41,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "096dc12d4c31a32aeb5786ec20d33b1227ce46cf14aa9e939b84fd30d1814051",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.034c8724fe0cd555a1945a22e572d1af": {
+      "normalizedText": "We'll arrive at ten thirty.",
+      "phonemes": "wiːl ɚɹˈaɪv æt tˈɛn θˈɜːɾi.",
+      "audio": {
+        "durationSeconds": 1.44,
+        "peakDbfs": -3.49,
+        "rmsDbfs": -22.96,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6469d47705492e485b9c65e86eab955755e7cd5bae5afe1d4050aeae724fa599",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.e6489aa4030d2dbdbb2c6eed47996ac8": {
+      "normalizedText": "one",
+      "phonemes": "wˌʌn",
+      "audio": {
+        "durationSeconds": 0.576,
+        "peakDbfs": -9.64,
+        "rmsDbfs": -23.74,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5f3064abb6be6a87b6496344c477ac6445bf6b5ae1522b980fff8b074c6dbaa4",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.1900b723b7a567f07affea5ae60b5d0c": {
+      "normalizedText": "one",
+      "phonemes": "wˌʌn",
+      "audio": {
+        "durationSeconds": 0.576,
+        "peakDbfs": -9.64,
+        "rmsDbfs": -23.74,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5f3064abb6be6a87b6496344c477ac6445bf6b5ae1522b980fff8b074c6dbaa4",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.c0927e129e80a9ced00d172707477074": {
+      "normalizedText": "two",
+      "phonemes": "tˈuː",
+      "audio": {
+        "durationSeconds": 0.648,
+        "peakDbfs": -10.64,
+        "rmsDbfs": -23.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7363f761311b094b076e3f5f3d91ea8afb352270c55866d5551993851878f084",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.0be03257692df9026a6439659cdcb223": {
+      "normalizedText": "two",
+      "phonemes": "tˈuː",
+      "audio": {
+        "durationSeconds": 0.648,
+        "peakDbfs": -10.64,
+        "rmsDbfs": -23.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7363f761311b094b076e3f5f3d91ea8afb352270c55866d5551993851878f084",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.bc4d75771a4cd6514e42952930849dd2": {
+      "normalizedText": "ten",
+      "phonemes": "tˈɛn",
+      "audio": {
+        "durationSeconds": 0.6,
+        "peakDbfs": -8.35,
+        "rmsDbfs": -23.49,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "da2408e69d282ea85ab71941d1dd4a4ab668282e757587d68f3ee9c14597b7e6",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.2710c410ca47a09b22374a5b1c4f1687": {
+      "normalizedText": "ten",
+      "phonemes": "tˈɛn",
+      "audio": {
+        "durationSeconds": 0.6,
+        "peakDbfs": -8.35,
+        "rmsDbfs": -23.49,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "da2408e69d282ea85ab71941d1dd4a4ab668282e757587d68f3ee9c14597b7e6",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.8d603f5ff0a27b28736783611986afb0": {
+      "normalizedText": "eighteen",
+      "phonemes": "ˈeɪtiːn",
+      "audio": {
+        "durationSeconds": 0.744,
+        "peakDbfs": -8.49,
+        "rmsDbfs": -23.51,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3f3e43560c02badeb2233facfaef2d1774781178ed98bc6b870be57799bdf2f3",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.3689caa7fe8ffac639dc40a3eefda60a": {
+      "normalizedText": "eighteen",
+      "phonemes": "ˈeɪtiːn",
+      "audio": {
+        "durationSeconds": 0.744,
+        "peakDbfs": -8.49,
+        "rmsDbfs": -23.51,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3f3e43560c02badeb2233facfaef2d1774781178ed98bc6b870be57799bdf2f3",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.d10a79c68fd09a6572a9b538f8bffcfb": {
+      "normalizedText": "twenty",
+      "phonemes": "twˈɛnti",
+      "audio": {
+        "durationSeconds": 0.792,
+        "peakDbfs": -6.2,
+        "rmsDbfs": -23.33,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "bfba240e443323d5b2a99537f0a1facb2dd9dd9745851df1fe16b824c4416d6a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.33292344b3a281932e2cbef9fb0be3bf": {
+      "normalizedText": "twenty",
+      "phonemes": "twˈɛnti",
+      "audio": {
+        "durationSeconds": 0.792,
+        "peakDbfs": -6.2,
+        "rmsDbfs": -23.33,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "bfba240e443323d5b2a99537f0a1facb2dd9dd9745851df1fe16b824c4416d6a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.f2d74f23501c4eb6a87226662c34ead6": {
+      "normalizedText": "sixty",
+      "phonemes": "sˈɪksti",
+      "audio": {
+        "durationSeconds": 0.792,
+        "peakDbfs": -4.85,
+        "rmsDbfs": -23.27,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8853c41f8b13bd6ae1ad3f04756c6a64b8f1cf97c3c17a10bbcd6541b0af31e0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.a2f1d7c9e11b39d3bba86a2e0d477149": {
+      "normalizedText": "sixty",
+      "phonemes": "sˈɪksti",
+      "audio": {
+        "durationSeconds": 0.792,
+        "peakDbfs": -4.85,
+        "rmsDbfs": -23.27,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8853c41f8b13bd6ae1ad3f04756c6a64b8f1cf97c3c17a10bbcd6541b0af31e0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.new-york.mei.us.v1.lesson-dialogue.58a2e8fb4050807d768f962298916d4b": {
+      "normalizedText": "Welcome to Hong Kong! We can take the MTR, the Star Ferry, or a taxi to Central. What do Sam and Luz need for the trip?",
+      "phonemes": "wˈɛlkʌm tə hˈɑːŋ kˈɑːŋ! wiː kæn tˈeɪk ðə ˌɛm tˌiː ˈɑɹ, ðə stˈɑɹ fˈɛɹi, ɔːɹ ɐ tˈæksi tə sˈɛntɹəl. wˌʌt dˈuː sˈæm ænd luːs nˈiːd fɚðə tɹˈɪp?",
+      "audio": {
+        "durationSeconds": 6.912,
+        "peakDbfs": -3.64,
+        "rmsDbfs": -22.52,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2372f438fdda7f048f4aa60122e6f84e9665733dcfa3acb6df216072aaaa854f",
+      "voiceProfileId": "new-york.mei.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.b68c0446a7db0784eaa5823445d09c92": {
+      "normalizedText": "We're in Kowloon. We can take the MTR, the Star Ferry, or a taxi to Central.",
+      "phonemes": "wɪɹ ˈɪn kaʊlˈuːn. wiː kæn tˈeɪk ðə ˌɛm tˌiː ˈɑɹ, ðə stˈɑɹ fˈɛɹi, ɔːɹ ɐ tˈæksi tə sˈɛntɹəl.",
+      "audio": {
+        "durationSeconds": 5.256,
+        "peakDbfs": -5.47,
+        "rmsDbfs": -22.54,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f011063760cc7e84ff850a7c6a455513083dcd7a18c85a5f3654034c6e36e59d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.ddae4787fef7bc3a9c6bc4cfc6d967f6": {
+      "normalizedText": "Does this route have step-free access the whole way?",
+      "phonemes": "dˈʌz ðɪs ɹˈaʊt hæv stˈɛpfɹˈiː ˈæksɛs ðə hˈoʊl wˈeɪ?",
+      "audio": {
+        "durationSeconds": 2.664,
+        "peakDbfs": -2.47,
+        "rmsDbfs": -24.22,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f240208a6ff45bfad315a5260627492519bf026df2d9cd4230236f4ed5487ec8",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.873968d33a518b08435eb7eb14084252": {
+      "normalizedText": "This entrance is accessible. It has a ramp and there are no stairs on the route.",
+      "phonemes": "ðɪs ˈɛntɹəns ɪz æksˈɛsəbəl. ɪt hɐz ɐ ɹˈæmp ænd ðɛɹˌɑːɹ nˈoʊ stˈɛɹz ɔnðə ɹˈaʊt.",
+      "audio": {
+        "durationSeconds": 4.56,
+        "peakDbfs": -2.2,
+        "rmsDbfs": -24.7,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "faf0525228cd04a33377b34600f0c9f699066c411040c7103de0d7b7f044d0fa",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.d040f98a592632afc30d8b840381aa85": {
+      "normalizedText": "I have two bags, and I need step-free access.",
+      "phonemes": "aɪ hæv tˈuː bˈæɡz, ænd aɪ nˈiːd stˈɛpfɹˈiː ˈæksɛs.",
+      "audio": {
+        "durationSeconds": 2.76,
+        "peakDbfs": -6.78,
+        "rmsDbfs": -22.67,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e00a0ffd4f3ff29b3babf5ee71fc3e7c646ca7285a89bdf90bb8ba5ce5be5533",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.b3fbad18c8fc9126ab2c4dbf1444d5a9": {
+      "normalizedText": "Both routes to Central are step-free. Sam needs a route with no stairs.",
+      "phonemes": "bˈoʊθ ɹˈaʊts tə sˈɛntɹəl ɑːɹ stˈɛpfɹˈiː. sˈæm nˈiːdz ɐ ɹˈaʊt wɪð nˈoʊ stˈɛɹz.",
+      "audio": {
+        "durationSeconds": 4.368,
+        "peakDbfs": -5.79,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5259dc38d99cc8a2a06e07ba5c822986d46d225f87c82347a500cc9ad11d4e47",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.c8973b5e9cc2047f3fc4a25a718211c4": {
+      "normalizedText": "Which entrance is accessible?",
+      "phonemes": "wˌɪtʃ ɛntɹˈæns ɪz æksˈɛsəbəl?",
+      "audio": {
+        "durationSeconds": 1.776,
+        "peakDbfs": -7.55,
+        "rmsDbfs": -22.77,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5dfa7334ece2b567ccfad59f666a09cdaf461057b84d3af1979415b00f440c7c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.81b453c137f212b5e21c0267f6493c17": {
+      "normalizedText": "The bus costs eight Hong Kong dollars. It takes fifteen minutes.",
+      "phonemes": "ðə bˈʌs kˈɔsts ˈeɪt hˈɑːŋ kˈɑːŋ dˈɑːlɚz. ɪt tˈeɪks fˈɪftiːn mˈɪnɪts.",
+      "audio": {
+        "durationSeconds": 3.816,
+        "peakDbfs": -6.81,
+        "rmsDbfs": -22.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b5a4d888de46cea223b09438ddd8a4589dd0a95100ac215cb109bc7d0cbdb537",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.f16d5417cb93f43853d95848b4fa3b3f": {
+      "normalizedText": "A fare of sixty Hong Kong dollars. A ride of twenty minutes.",
+      "phonemes": "ɐ fˈɛɹ ʌv sˈɪksti hˈɑːŋ kˈɑːŋ dˈɑːlɚz. ɐ ɹˈaɪd ʌv twˈɛnti mˈɪnɪts.",
+      "audio": {
+        "durationSeconds": 3.864,
+        "peakDbfs": -4.84,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7ad47a94651ce292c78907b92c67cb8bcc6ebe548cc53d957617066fb4416527",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.03904b009958986f8618516e7b10487f": {
+      "normalizedText": "It's ten a.m. The ride takes twenty minutes. We'll arrive at ten twenty.",
+      "phonemes": "ɪts tˈɛn ˈeɪ.ˈɛm. ðə ɹˈaɪd tˈeɪks twˈɛnti mˈɪnɪts. wiːl ɚɹˈaɪv æt tˈɛn twˈɛnti.",
+      "audio": {
+        "durationSeconds": 4.32,
+        "peakDbfs": -6.45,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "62c4d82bea8a3b8051120206674d06b23c8be9d5f0698a877ef62008158a9627",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.3ef3ffab51582f7643322ef145e2abc7": {
+      "normalizedText": "I need to arrive by ten twenty-five.",
+      "phonemes": "aɪ nˈiːd tʊ ɚɹˈaɪv baɪ tˈɛn twˈɛntifˈaɪv.",
+      "audio": {
+        "durationSeconds": 2.184,
+        "peakDbfs": -5.2,
+        "rmsDbfs": -22.71,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "14dd4e80c06f0a17d32fc65d4b7693c25c9a4db8d6700779e323980b9c1645ef",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.f99e05c9482428440afb70c188b2a3e1": {
+      "normalizedText": "Ten twenty-two. Ten twenty-five. Ten thirty.",
+      "phonemes": "tˈɛn twˈɛntitˈuː. tˈɛn twˈɛntifˈaɪv. tˈɛn θˈɜːɾi.",
+      "audio": {
+        "durationSeconds": 2.928,
+        "peakDbfs": -6.54,
+        "rmsDbfs": -22.67,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "295d4fa61d44f61fc7aab0585a333ca937d6caead0f1259272d7a2b522fd0f3e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.295fe26581e4d64be10971e9eaaed9e1": {
+      "normalizedText": "Fare: eight Hong Kong dollars. Duration: fifteen minutes.",
+      "phonemes": "fˈɛɹ: ˈeɪt hˈɑːŋ kˈɑːŋ dˈɑːlɚz. dʊɹɹˈeɪʃən: fˈɪftiːn mˈɪnɪts.",
+      "audio": {
+        "durationSeconds": 3.912,
+        "peakDbfs": -5.95,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a0381691e20bcf73523180e76c126ca2c73bee1cb5074eda9e6633ba33231008",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.b4453c015fe40a7ce69548a2b588102e": {
+      "normalizedText": "In the morning, all routes start at ten. The last bus arrives at eleven.",
+      "phonemes": "ɪnðə mˈɔːɹnɪŋ, ˈɔːl ɹˈaʊts stˈɑːɹt æt tˈɛn. ðə lˈæst bˈʌs ɚɹˈaɪvz æɾ ᵻlˈɛvən.",
+      "audio": {
+        "durationSeconds": 4.488,
+        "peakDbfs": -6.93,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a03d3fe455d5ae942d6b9124fd4d9f945bd1e7bd986ca974455f9bf3c01b8712",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.5f8318247c00079eaa091307d19f9ca0": {
+      "normalizedText": "What matters most to you: time, cost, or step-free access?",
+      "phonemes": "wˌʌt mˈæɾɚz mˈoʊst tə juː: tˈaɪm, kˈɔst, ɔːɹ stˈɛpfɹˈiː ˈæksɛs?",
+      "audio": {
+        "durationSeconds": 3.792,
+        "peakDbfs": -5.91,
+        "rmsDbfs": -22.59,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "871c4d4b8bfb3e73da4ed1b71d30e0138f36910ea6b40ae425347bb93a9e8fae",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.15a9711a34314f1d522b70e7ea4d06b7": {
+      "normalizedText": "What's your budget? Do you need to travel without using stairs?",
+      "phonemes": "wˌʌts jʊɹ bˈʌdʒɪt? dˈuː juː nˈiːd tə tɹˈævəl wɪðˌaʊt jˈuːzɪŋ stˈɛɹz?",
+      "audio": {
+        "durationSeconds": 3.336,
+        "peakDbfs": -7.59,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "049c81fa57fc702a29ff3319d2058a8d79dea73e6687febe2c97f998059d33e1",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.6166172f6cfd1b390bc4aa0cca89f9c4": {
+      "normalizedText": "What time do you need to arrive?",
+      "phonemes": "wˌʌt tˈaɪm dˈuː juː nˈiːd tʊ ɚɹˈaɪv?",
+      "audio": {
+        "durationSeconds": 1.656,
+        "peakDbfs": -4.15,
+        "rmsDbfs": -22.86,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f17900c9451c4056844b78b541479ce8c99767e95564c1018f42cca191fd3086",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.c644efcb28cff93c18f30906599f60cf": {
+      "normalizedText": "How many bags do you have? Do you need step-free access?",
+      "phonemes": "hˌaʊ mˈɛni bˈæɡz dˈuː juː hˈæv? dˈuː juː nˈiːd stˈɛpfɹˈiː ˈæksɛs?",
+      "audio": {
+        "durationSeconds": 3.168,
+        "peakDbfs": -6.4,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "99f41bdcf43d0af5351a46b788f2e65635073f5f37e6e7d900e2a94008ed2585",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.47a9bcd9640d36b36a65096351f7776b": {
+      "normalizedText": "What do you need for the trip?",
+      "phonemes": "wˌʌt dˈuː juː nˈiːd fɚðə tɹˈɪp?",
+      "audio": {
+        "durationSeconds": 1.296,
+        "peakDbfs": -7,
+        "rmsDbfs": -22.93,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8aaa6e5769a9cabcc5e0f890ece90bc99947f7cc748dcf369af402a5dc92c8db",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.npc-reply.765579ac57bd2a45465d9e52c250f55e": {
+      "normalizedText": "I need step-free access and the fastest route I can afford. My budget is eighteen Hong Kong dollars. I need to arrive by ten twenty-two, and I have one bag.",
+      "phonemes": "aɪ nˈiːd stˈɛpfɹˈiː ˈæksɛs ænd ðə fˈæstɪst ɹˈaʊt aɪ kæn ɐfˈɔːɹd. maɪ bˈʌdʒɪt ɪz ˈeɪtiːn hˈɑːŋ kˈɑːŋ dˈɑːlɚz. aɪ nˈiːd tʊ ɚɹˈaɪv baɪ tˈɛn twˈɛntitˈuː, ænd aɪ hæv wˈʌn bˈæɡ.",
+      "audio": {
+        "durationSeconds": 10.896,
+        "peakDbfs": -3.53,
+        "rmsDbfs": -22.47,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "68df3b4ccf2e178599bcc8b48cf7a10e8a0d85b75b7f585abbb8a6a3d43f3db2",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.npc-reply.a9d19681960680c3cf9e35f0bc4c8ab1": {
+      "normalizedText": "I need step-free access and room for two bags. I can spend sixty-five Hong Kong dollars. I need to arrive by ten twenty-five.",
+      "phonemes": "aɪ nˈiːd stˈɛpfɹˈiː ˈæksɛs ænd ɹˈuːm fɔːɹ tˈuː bˈæɡz. aɪ kæn spˈɛnd sˈɪkstifˈaɪv hˈɑːŋ kˈɑːŋ dˈɑːlɚz. aɪ nˈiːd tʊ ɚɹˈaɪv baɪ tˈɛn twˈɛntifˈaɪv.",
+      "audio": {
+        "durationSeconds": 8.568,
+        "peakDbfs": -3.67,
+        "rmsDbfs": -22.52,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "620a51de672825aa5352a9c7891db71642e80426e678f20617cc3de896f5c52b",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.e614840fe5573495febec716d4f568be": {
+      "normalizedText": "five",
+      "phonemes": "fˈaɪv",
+      "audio": {
+        "durationSeconds": 0.672,
+        "peakDbfs": -6.5,
+        "rmsDbfs": -23.43,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "84265735ae5d11334d9f4250809fdaea8abe5e1d92de007fd728f3bd0c920a37",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.8863afcf9e7bd0bd52c30e0ea5a2027d": {
+      "normalizedText": "five",
+      "phonemes": "fˈaɪv",
+      "audio": {
+        "durationSeconds": 0.672,
+        "peakDbfs": -6.5,
+        "rmsDbfs": -23.43,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "84265735ae5d11334d9f4250809fdaea8abe5e1d92de007fd728f3bd0c920a37",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.0f9d5cb01cb5d43928be636091314add": {
+      "normalizedText": "six",
+      "phonemes": "sˈɪks",
+      "audio": {
+        "durationSeconds": 0.648,
+        "peakDbfs": -6.42,
+        "rmsDbfs": -23.54,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "40ce77e9ab7198d3907fda4d15805972eb5a03f4a49b96050632a56da8a5dbec",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.a5634eb3ec2d31ee13d0ca0be5197cd3": {
+      "normalizedText": "six",
+      "phonemes": "sˈɪks",
+      "audio": {
+        "durationSeconds": 0.648,
+        "peakDbfs": -6.42,
+        "rmsDbfs": -23.54,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "40ce77e9ab7198d3907fda4d15805972eb5a03f4a49b96050632a56da8a5dbec",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.e3671a3912215177e9cce5c07c13004b": {
+      "normalizedText": "seven",
+      "phonemes": "sˈɛvən",
+      "audio": {
+        "durationSeconds": 0.672,
+        "peakDbfs": -9.56,
+        "rmsDbfs": -23.49,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "be19d82f357c5a1c512c7bdf5923b9f3950ddbe7b3afd9dd506c2088a0dc73c0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.8b492fc7620476b4f43b8edd2d74ac3b": {
+      "normalizedText": "seven",
+      "phonemes": "sˈɛvən",
+      "audio": {
+        "durationSeconds": 0.672,
+        "peakDbfs": -9.56,
+        "rmsDbfs": -23.49,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "be19d82f357c5a1c512c7bdf5923b9f3950ddbe7b3afd9dd506c2088a0dc73c0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.4971633dc435d680c19c302e590918f5": {
+      "normalizedText": "nine",
+      "phonemes": "nˈaɪn",
+      "audio": {
+        "durationSeconds": 0.648,
+        "peakDbfs": -10.52,
+        "rmsDbfs": -23.53,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "fb88d364957fb32688ef2698167190e60214ae7a6244d9d3b6a2710be23a3f6a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.c25d6daf1811a9c413f73ab2d2d8351b": {
+      "normalizedText": "nine",
+      "phonemes": "nˈaɪn",
+      "audio": {
+        "durationSeconds": 0.648,
+        "peakDbfs": -10.52,
+        "rmsDbfs": -23.53,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "fb88d364957fb32688ef2698167190e60214ae7a6244d9d3b6a2710be23a3f6a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.24285e420a52578d65c6617ac0c82c46": {
+      "normalizedText": "eleven",
+      "phonemes": "ᵻlˈɛvən",
+      "audio": {
+        "durationSeconds": 0.72,
+        "peakDbfs": -9.56,
+        "rmsDbfs": -23.45,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "71a8e4150969158449c3265825a5f2ac5a0a544675d62f3688d348ad63378869",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.1fe56d436eea1acbc69ec9b7d7283239": {
+      "normalizedText": "eleven",
+      "phonemes": "ᵻlˈɛvən",
+      "audio": {
+        "durationSeconds": 0.72,
+        "peakDbfs": -9.56,
+        "rmsDbfs": -23.45,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "71a8e4150969158449c3265825a5f2ac5a0a544675d62f3688d348ad63378869",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.194049603970e9f41586e3758d18d4c0": {
+      "normalizedText": "twelve",
+      "phonemes": "twˈɛlv",
+      "audio": {
+        "durationSeconds": 0.672,
+        "peakDbfs": -8.65,
+        "rmsDbfs": -23.43,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ea7ce2d4afac3a7e320fbf47f903d60e879f0275a8925fd431aaaafc6f004b27",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.ec3ed785380bf40941fb1767bc443719": {
+      "normalizedText": "twelve",
+      "phonemes": "twˈɛlv",
+      "audio": {
+        "durationSeconds": 0.672,
+        "peakDbfs": -8.65,
+        "rmsDbfs": -23.43,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ea7ce2d4afac3a7e320fbf47f903d60e879f0275a8925fd431aaaafc6f004b27",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.47fac51362dcfaa950b46cf01687e0c1": {
+      "normalizedText": "fourteen",
+      "phonemes": "fˈɔːɹtiːn",
+      "audio": {
+        "durationSeconds": 0.792,
+        "peakDbfs": -7.18,
+        "rmsDbfs": -23.37,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e0d6a1f6409149b74746f613683de23f26126de43713cda9c5bbe2c8b3a02921",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.d2f931ec03d5a0809084bf8c34701631": {
+      "normalizedText": "fourteen",
+      "phonemes": "fˈɔːɹtiːn",
+      "audio": {
+        "durationSeconds": 0.792,
+        "peakDbfs": -7.18,
+        "rmsDbfs": -23.37,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e0d6a1f6409149b74746f613683de23f26126de43713cda9c5bbe2c8b3a02921",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.3396dfb3774baecf53d88e92915bd9db": {
+      "normalizedText": "fifteen",
+      "phonemes": "fˈɪftiːn",
+      "audio": {
+        "durationSeconds": 0.792,
+        "peakDbfs": -6.13,
+        "rmsDbfs": -23.37,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d41cf855745b8d5f72c370d242cd1d8f5be9b6d128f3230a83b2a9e8f922dc10",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.c7236bf8879226c0d782eeb7b30383d5": {
+      "normalizedText": "fifteen",
+      "phonemes": "fˈɪftiːn",
+      "audio": {
+        "durationSeconds": 0.792,
+        "peakDbfs": -6.13,
+        "rmsDbfs": -23.37,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d41cf855745b8d5f72c370d242cd1d8f5be9b6d128f3230a83b2a9e8f922dc10",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.65ca84f9ef4b145b56873506a0e45bea": {
+      "normalizedText": "sixteen",
+      "phonemes": "sˈɪkstiːn",
+      "audio": {
+        "durationSeconds": 0.84,
+        "peakDbfs": -4.25,
+        "rmsDbfs": -23.25,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f71e2ef1dacfd5260c6b00aeb66d267b4a4ece3daf0401e7f6d62b9cb507e328",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.0848d40fbaef6859b54f3a206e96aab4": {
+      "normalizedText": "sixteen",
+      "phonemes": "sˈɪkstiːn",
+      "audio": {
+        "durationSeconds": 0.84,
+        "peakDbfs": -4.25,
+        "rmsDbfs": -23.25,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f71e2ef1dacfd5260c6b00aeb66d267b4a4ece3daf0401e7f6d62b9cb507e328",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.c89a6257caabb6c7c219fbd0e9cd422d": {
+      "normalizedText": "nineteen",
+      "phonemes": "nˈaɪntiːn",
+      "audio": {
+        "durationSeconds": 0.84,
+        "peakDbfs": -7.47,
+        "rmsDbfs": -23.2,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6cedfa3ee61705eaa8b6167986c258fd267974fa5166e858704187b19d8a5d76",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.4ea4414191cf7e24d63711d61442de94": {
+      "normalizedText": "nineteen",
+      "phonemes": "nˈaɪntiːn",
+      "audio": {
+        "durationSeconds": 0.84,
+        "peakDbfs": -7.47,
+        "rmsDbfs": -23.2,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6cedfa3ee61705eaa8b6167986c258fd267974fa5166e858704187b19d8a5d76",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.7c5d92bbffa6ed95ef3f48ef3aaf310c": {
+      "normalizedText": "forty",
+      "phonemes": "fˈɔːɹɾi",
+      "audio": {
+        "durationSeconds": 0.72,
+        "peakDbfs": -8.58,
+        "rmsDbfs": -23.52,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4879383c720223fd1b6dd4aa412403b15aa65072c602f216c7fa6405fc830430",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.03ecd12b805f5fe850ad3a40a65f9cee": {
+      "normalizedText": "forty",
+      "phonemes": "fˈɔːɹɾi",
+      "audio": {
+        "durationSeconds": 0.72,
+        "peakDbfs": -8.58,
+        "rmsDbfs": -23.52,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4879383c720223fd1b6dd4aa412403b15aa65072c602f216c7fa6405fc830430",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.204c8871f5a100f34d478ea4ba7a99fb": {
+      "normalizedText": "fifty",
+      "phonemes": "fˈɪfti",
+      "audio": {
+        "durationSeconds": 0.744,
+        "peakDbfs": -7.25,
+        "rmsDbfs": -23.33,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "083a01fc382676d39aaa22c826cfdca83f4b9571bcf3a4b489dd7f0cf19a482b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.7ccd867b795dc3f47fa554c16174b0e7": {
+      "normalizedText": "fifty",
+      "phonemes": "fˈɪfti",
+      "audio": {
+        "durationSeconds": 0.744,
+        "peakDbfs": -7.25,
+        "rmsDbfs": -23.33,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "083a01fc382676d39aaa22c826cfdca83f4b9571bcf3a4b489dd7f0cf19a482b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.3b718fb46c829ae47f74328bd4c9647a": {
+      "normalizedText": "The train is fast.",
+      "phonemes": "ðə tɹˈeɪn ɪz fˈæst.",
+      "audio": {
+        "durationSeconds": 1.176,
+        "peakDbfs": -7.24,
+        "rmsDbfs": -23.02,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ab23dc20d2bd6b828f5ad8cd191e2c0e401a47e80a6df225b2d105b9372c6210",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.41f48a992c2d55635f7152390291451f": {
+      "normalizedText": "faster",
+      "phonemes": "fˈæstɚ",
+      "audio": {
+        "durationSeconds": 0.792,
+        "peakDbfs": -7.53,
+        "rmsDbfs": -23.3,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a75bd81c8d633acd6ad516bf27ba39afed7068dcfb44787c456fcf04c810e63a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.51c8abcbfd7b4250367cbccb2215225f": {
+      "normalizedText": "The train is faster than the bus.",
+      "phonemes": "ðə tɹˈeɪn ɪz fˈæstɚ ðɐn ðə bˈʌs.",
+      "audio": {
+        "durationSeconds": 1.728,
+        "peakDbfs": -6.54,
+        "rmsDbfs": -22.84,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "db7ba234232bbacecf5e3a7247f82b179fbfb13f121db482540194fbe87b47d9",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.2e2afa16f2d725721bc5fd520e051ae6": {
+      "normalizedText": "slower",
+      "phonemes": "slˈoʊɚ",
+      "audio": {
+        "durationSeconds": 0.72,
+        "peakDbfs": -9.09,
+        "rmsDbfs": -23.39,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "91b9ace7637cdc2305fcddc5d527ea317d557bcea5797ccb4397cce2277fee50",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.60664252a8fe7e1e1f41133b49e3377e": {
+      "normalizedText": "The bus is slower than the train.",
+      "phonemes": "ðə bˈʌs ɪz slˈoʊɚ ðɐn ðə tɹˈeɪn.",
+      "audio": {
+        "durationSeconds": 1.776,
+        "peakDbfs": -5.56,
+        "rmsDbfs": -22.8,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f89986db1a4869bb6d505d2de76e6c97e303ce6771fbf277bb0200c8d7fe162b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.0710a0e47f5d2341997e536759ff1631": {
+      "normalizedText": "cheaper",
+      "phonemes": "tʃˈiːpɚ",
+      "audio": {
+        "durationSeconds": 0.744,
+        "peakDbfs": -7.63,
+        "rmsDbfs": -23.4,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a53945dc1917b4aefe83ab47835f8ccf9efe4fac2622ddb94bfd042332d68dca",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.e8e175c4a43520217720921637fd58f6": {
+      "normalizedText": "The bus is cheaper than the train.",
+      "phonemes": "ðə bˈʌs ɪz tʃˈiːpɚ ðɐn ðə tɹˈeɪn.",
+      "audio": {
+        "durationSeconds": 1.728,
+        "peakDbfs": -5.09,
+        "rmsDbfs": -22.75,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "020bbff4966de48a979356a22ff2d0d2aa625917dc0e7d090ec2743a85b7052a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.ccfde97433486a6625c2bfe996940267": {
+      "normalizedText": "This route is faster than that one.",
+      "phonemes": "ðɪs ɹˈaʊt ɪz fˈæstɚ ðɐn ðˈætwˌʌn.",
+      "audio": {
+        "durationSeconds": 1.848,
+        "peakDbfs": -6.57,
+        "rmsDbfs": -22.77,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5482d47cd35e0711721021e229e26ed8a07750eb3319c10f0fdb36221ce937ef",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.6aaee4c6ea7a5d66fe73335dfab39088": {
+      "normalizedText": "more accessible",
+      "phonemes": "mˈɔːɹ æksˈɛsəbəl",
+      "audio": {
+        "durationSeconds": 1.008,
+        "peakDbfs": -9.42,
+        "rmsDbfs": -23.1,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8f25b9ec8de418f956132643c5ddd5e37f807e52a8afb0ab5f13c8f013ee65ce",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.2b4b7285b552d4d8ba60033d1a5c2255": {
+      "normalizedText": "The upper path is more accessible than the stairs.",
+      "phonemes": "ðɪ ˌʌpɚ pˈæθ ɪz mˈɔːɹ æksˈɛsəbəl ðɐn ðə stˈɛɹz.",
+      "audio": {
+        "durationSeconds": 2.712,
+        "peakDbfs": -2.66,
+        "rmsDbfs": -23.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4b45b3b9161dd8f8fcd65647acc4d91b57b479cec1b10102840ff39730f9970e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.cf9979264cf7c7bd6042ae64e5522e96": {
+      "normalizedText": "more expensive",
+      "phonemes": "mˈɔːɹ ɛkspˈɛnsɪv",
+      "audio": {
+        "durationSeconds": 1.128,
+        "peakDbfs": -7.92,
+        "rmsDbfs": -22.99,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ca58fcd8d67a991acc17aaf8bd44d6a51996316f9b932bf92a5c79d4d229ed79",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.4023402a38d0d40da7ebf1587f1593dd": {
+      "normalizedText": "The train is more expensive than the bus.",
+      "phonemes": "ðə tɹˈeɪn ɪz mˈɔːɹ ɛkspˈɛnsɪv ðɐn ðə bˈʌs.",
+      "audio": {
+        "durationSeconds": 2.304,
+        "peakDbfs": -7.78,
+        "rmsDbfs": -22.7,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "764542a1d05c6840b79304372b2978fab3598e222fb80992b2430ed9be4a1486",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.5d30fb5d8c482c394d6e5efa403b2987": {
+      "normalizedText": "better",
+      "phonemes": "bˈɛɾɚ",
+      "audio": {
+        "durationSeconds": 0.696,
+        "peakDbfs": -8.14,
+        "rmsDbfs": -23.47,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a69d2feb068c49f8b966856c220147aad6d1778b36b23f38810d724ad4836284",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.ad71e3c6eff1a7a76dc7f221948077f7": {
+      "normalizedText": "The bus is better for a small budget.",
+      "phonemes": "ðə bˈʌs ɪz bˈɛɾɚ fɚɹə smˈɔːl bˈʌdʒɪt.",
+      "audio": {
+        "durationSeconds": 2.112,
+        "peakDbfs": -6.06,
+        "rmsDbfs": -22.75,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0f63e51dfd1a6a1a1dd0472e10c3e15745659ce93aca1882de647519bf627594",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.new-york.mei.us.v1.lesson-dialogue.a68cb005633b56cdfde73419312b330f": {
+      "normalizedText": "The MTR and the Star Ferry both go to Central. Let's compare the fares, travel times, and entrances.",
+      "phonemes": "ðə ˌɛm tˌiː ˈɑɹ ænd ðə stˈɑɹ fˈɛɹi bˈoʊθ ɡˌoʊ tə sˈɛntɹəl. lˈɛts kəmpˈɛɹ ðə fˈɛɹz, tɹˈævəl tˈaɪmz, ænd ˈɛntɹənsᵻz.",
+      "audio": {
+        "durationSeconds": 6.192,
+        "peakDbfs": -4.89,
+        "rmsDbfs": -22.54,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "55e24b5230273573acadc9011ad084a873e0e61fa6b181b8c10d6eda06f18f37",
+      "voiceProfileId": "new-york.mei.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.471ce1be368fdd8b9489ecc7a1ab4561": {
+      "normalizedText": "The train is faster than the bus.",
+      "phonemes": "ðə tɹˈeɪn ɪz fˈæstɚ ðɐn ðə bˈʌs.",
+      "audio": {
+        "durationSeconds": 1.728,
+        "peakDbfs": -6.54,
+        "rmsDbfs": -22.84,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "db7ba234232bbacecf5e3a7247f82b179fbfb13f121db482540194fbe87b47d9",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.89fe6abcb42d50f5af74d836861832ed": {
+      "normalizedText": "The bus is cheaper than the train.",
+      "phonemes": "ðə bˈʌs ɪz tʃˈiːpɚ ðɐn ðə tɹˈeɪn.",
+      "audio": {
+        "durationSeconds": 1.728,
+        "peakDbfs": -5.09,
+        "rmsDbfs": -22.75,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "020bbff4966de48a979356a22ff2d0d2aa625917dc0e7d090ec2743a85b7052a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.9f20fb44cf5bbe52edab22e184096410": {
+      "normalizedText": "The bus is slower than the train.",
+      "phonemes": "ðə bˈʌs ɪz slˈoʊɚ ðɐn ðə tɹˈeɪn.",
+      "audio": {
+        "durationSeconds": 1.776,
+        "peakDbfs": -5.56,
+        "rmsDbfs": -22.8,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f89986db1a4869bb6d505d2de76e6c97e303ce6771fbf277bb0200c8d7fe162b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.e00fb2961caafbd3c886c6920d2a619c": {
+      "normalizedText": "Is the bus cheaper than the train?",
+      "phonemes": "ɪz ðə bˈʌs tʃˈiːpɚ ðɐn ðə tɹˈeɪn?",
+      "audio": {
+        "durationSeconds": 1.656,
+        "peakDbfs": -6.34,
+        "rmsDbfs": -22.83,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6c763bf41785e696502ef63d3ff2c6dcd9a35ff941c9760afb7c3ee5db5478ac",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.7e9fbedc165818d8078557154f86d3ec": {
+      "normalizedText": "The MTR's open. The ferry's near the pier. The taxi's here.",
+      "phonemes": "ðə ˌɛm tˌiː ˈɑɹz ˈoʊpən. ðə fˈɛɹiz nˌɪɹ ðə pˈɪɹ. ðə tˈæksiz hˈɪɹ.",
+      "audio": {
+        "durationSeconds": 4.2,
+        "peakDbfs": -5.13,
+        "rmsDbfs": -22.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2188dc32799198d8ff52a2a5086c29d6d11b5ff5383950a963ad71a9dede59b6",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.4f7cca29633473ab4fa633d7051b5f69": {
+      "normalizedText": "The Star Ferry goes to Central.",
+      "phonemes": "ðə stˈɑɹ fˈɛɹi ɡoʊz tə sˈɛntɹəl.",
+      "audio": {
+        "durationSeconds": 1.776,
+        "peakDbfs": -7.58,
+        "rmsDbfs": -22.85,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6dcdfbc0fdc58937a45bb846bfca1e5ae93f8fa3d294c62ed2fc8afa3afdda63",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.6b233a2e2a842a17dfa1ccfbe6f6ebb2": {
+      "normalizedText": "The north path is more accessible than the stairs.",
+      "phonemes": "ðə nˈɔːɹθ pˈæθ ɪz mˈɔːɹ æksˈɛsəbəl ðɐn ðə stˈɛɹz.",
+      "audio": {
+        "durationSeconds": 2.736,
+        "peakDbfs": -7.63,
+        "rmsDbfs": -22.65,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "cf83b50c58367dff0cd76d585a7b153f0c4a52aca13ac9bb02ea8d2b33b23aca",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.160fc3b03442b3db8cc7d961115b4322": {
+      "normalizedText": "The train is more expensive than the bus.",
+      "phonemes": "ðə tɹˈeɪn ɪz mˈɔːɹ ɛkspˈɛnsɪv ðɐn ðə bˈʌs.",
+      "audio": {
+        "durationSeconds": 2.304,
+        "peakDbfs": -7.78,
+        "rmsDbfs": -22.7,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "764542a1d05c6840b79304372b2978fab3598e222fb80992b2430ed9be4a1486",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.3c4555aa3fff642b1b77656cb7bce11c": {
+      "normalizedText": "The bus is better than the train for a small budget.",
+      "phonemes": "ðə bˈʌs ɪz bˈɛɾɚ ðɐn ðə tɹˈeɪn fɚɹə smˈɔːl bˈʌdʒɪt.",
+      "audio": {
+        "durationSeconds": 2.88,
+        "peakDbfs": -6.17,
+        "rmsDbfs": -22.67,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "88e11b5678c77ae33f70370dd852fc31a7b861b9a70f777a5c0a7dfc40d940c8",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.new-york.mei.us.v1.npc-reply.6e3dcf46830e6fd7057ed89b5aad7620": {
+      "normalizedText": "Yes. The Star Ferry costs five Hong Kong dollars, and a taxi costs sixty.",
+      "phonemes": "jˈɛs. ðə stˈɑɹ fˈɛɹi kˈɔsts fˈaɪv hˈɑːŋ kˈɑːŋ dˈɑːlɚz, ænd ɐ tˈæksi kˈɔsts sˈɪksti.",
+      "audio": {
+        "durationSeconds": 4.368,
+        "peakDbfs": -3.35,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8cd6ce66547589e6bea449842ae4a65c09dbd0997be23660fbb07275e6f5b889",
+      "voiceProfileId": "new-york.mei.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.new-york.mei.us.v1.assessment.bf9323833e122559dcabcb07433a6101": {
+      "normalizedText": "The MTR takes twelve minutes and costs fourteen Hong Kong dollars. The Star Ferry takes eighteen minutes and costs eight Hong Kong dollars. Both routes are step-free.",
+      "phonemes": "ðə ˌɛm tˌiː ˈɑɹ tˈeɪks twˈɛlv mˈɪnɪts ænd kˈɔsts fˈɔːɹtiːn hˈɑːŋ kˈɑːŋ dˈɑːlɚz. ðə stˈɑɹ fˈɛɹi tˈeɪks ˈeɪtiːn mˈɪnɪts ænd kˈɔsts ˈeɪt hˈɑːŋ kˈɑːŋ dˈɑːlɚz. bˈoʊθ ɹˈaʊts ɑːɹ stˈɛpfɹˈiː.",
+      "audio": {
+        "durationSeconds": 9.24,
+        "peakDbfs": -4.09,
+        "rmsDbfs": -22.5,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6317040e1651a69980b6cf5a6e6557ce7fb7ddecebd6e2597a72dec559f824bb",
+      "voiceProfileId": "new-york.mei.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.pronunciation.cf9f2577feec8e24376cdbbba8bfd686": {
+      "normalizedText": "The ferry is cheaper than the taxi. The taxi is faster than the ferry.",
+      "phonemes": "ðə fˈɛɹi ɪz tʃˈiːpɚ ðɐn ðə tˈæksi. ðə tˈæksi ɪz fˈæstɚ ðɐn ðə fˈɛɹi.",
+      "audio": {
+        "durationSeconds": 4.128,
+        "peakDbfs": -4.11,
+        "rmsDbfs": -22.59,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "59e058bdebf9e5496d67583aeb1e63a5ceb104255442c1f5e95f2c8a78683a39",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.4404437421932450172979a7dd23d44d": {
+      "normalizedText": "three",
+      "phonemes": "θɹˈiː",
+      "audio": {
+        "durationSeconds": 0.672,
+        "peakDbfs": -9.15,
+        "rmsDbfs": -23.42,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "35689ae10e178cf3545d06dc24183b009269b7a7af7f03f9a90b0aa2d7abdb28",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.81f67066c2f61730b83486fb4bc83afc": {
+      "normalizedText": "three",
+      "phonemes": "θɹˈiː",
+      "audio": {
+        "durationSeconds": 0.672,
+        "peakDbfs": -9.15,
+        "rmsDbfs": -23.42,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "35689ae10e178cf3545d06dc24183b009269b7a7af7f03f9a90b0aa2d7abdb28",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.fe03889db01ec60e20a8b6e3dfe9f1eb": {
+      "normalizedText": "short",
+      "phonemes": "ʃˈɔːɹt",
+      "audio": {
+        "durationSeconds": 0.648,
+        "peakDbfs": -9.12,
+        "rmsDbfs": -23.42,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "dc8d46499cb3bb2b625cef1a212721bf9f6d52ea6c0412588cf219b03f26247b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.6baa431c9903e0ca2a3cbd9a5b17cc68": {
+      "normalizedText": "It's a short walk.",
+      "phonemes": "ɪts ɐ ʃˈɔːɹt wˈɔːk.",
+      "audio": {
+        "durationSeconds": 1.152,
+        "peakDbfs": -8.76,
+        "rmsDbfs": -23,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f6bc76883a8baef6cb0b40beeefb0e4c576fcf5ec5ceef22bf6da69210bfecf0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.4485e1a8e974e979c6938321bf92ff5b": {
+      "normalizedText": "fastest",
+      "phonemes": "fˈæstɪst",
+      "audio": {
+        "durationSeconds": 0.84,
+        "peakDbfs": -7.61,
+        "rmsDbfs": -23.29,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5fa5a917247e3ff4e73a9297e00a54ac08ad1ab95a586260f5f8400dc92829c5",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.0376cff7fad1437cc738fda81443dc61": {
+      "normalizedText": "The train is the fastest route.",
+      "phonemes": "ðə tɹˈeɪn ɪz ðə fˈæstɪst ɹˈaʊt.",
+      "audio": {
+        "durationSeconds": 1.896,
+        "peakDbfs": -6.67,
+        "rmsDbfs": -22.84,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b5d9f55c28c2dbd46581f6ad6b4cb43bc9af0913c54d702b762ef8e477a9acb3",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.dcf888b065b3b3a612eab4b910d9e9d1": {
+      "normalizedText": "shortest",
+      "phonemes": "ʃˈɔːɹɾɪst",
+      "audio": {
+        "durationSeconds": 0.792,
+        "peakDbfs": -9.75,
+        "rmsDbfs": -23.42,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "25e84082413312becb20995b581177cb7ce48d4707c0d9fbba401bc61cecc36c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.8a5e32adb10351df0f2ac5df1dc0c814": {
+      "normalizedText": "The bus takes the shortest route.",
+      "phonemes": "ðə bˈʌs tˈeɪks ðə ʃˈɔːɹɾɪst ɹˈaʊt.",
+      "audio": {
+        "durationSeconds": 1.824,
+        "peakDbfs": -6.49,
+        "rmsDbfs": -22.81,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "dfed8db7ad2c7fe134695ee961ab8b4838293a1f62e9567866cef48c85f17ef4",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.b5177341044f7b17a0de7061dda321aa": {
+      "normalizedText": "cheapest",
+      "phonemes": "tʃˈiːpɪst",
+      "audio": {
+        "durationSeconds": 0.768,
+        "peakDbfs": -8.01,
+        "rmsDbfs": -23.31,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e387332f56990ce0b00ea0e3eedaf1f99289c585b5224904c3afc18df36f03b0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.e416deca468daef83718dae909c96600": {
+      "normalizedText": "The bus is the cheapest option.",
+      "phonemes": "ðə bˈʌs ɪz ðə tʃˈiːpɪst ˈɑːpʃən.",
+      "audio": {
+        "durationSeconds": 1.872,
+        "peakDbfs": -6.99,
+        "rmsDbfs": -22.76,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d3ccbc9b99699e01d4c59bb764fa5b913e4b1843c857ff6d6c1d5bd002ebf81e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.520fb330e019564eb52f67414663b199": {
+      "normalizedText": "most convenient",
+      "phonemes": "mˈoʊst kənvˈiːnɪənt",
+      "audio": {
+        "durationSeconds": 1.224,
+        "peakDbfs": -6.95,
+        "rmsDbfs": -23.01,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "900e8878d1af828929b582dc9750765ef22c1880f53b98284a139a0b220a6226",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.602aa262ed268c27690d09543b9d4bad": {
+      "normalizedText": "The shuttle is the most convenient option for Kim.",
+      "phonemes": "ðə ʃˈʌɾəl ɪz ðə mˈoʊst kənvˈiːnɪənt ˈɑːpʃən fɔːɹ kˈɪm.",
+      "audio": {
+        "durationSeconds": 2.76,
+        "peakDbfs": -7.38,
+        "rmsDbfs": -22.67,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "473df60cb98fcdbccf2e71cd0a6ea1a7b1bfea4e3b44de689e951313b143ae25",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.dbcf9370e5ca92ecdbd0e2b428aea6a0": {
+      "normalizedText": "too",
+      "phonemes": "tˈuː",
+      "audio": {
+        "durationSeconds": 0.648,
+        "peakDbfs": -10.64,
+        "rmsDbfs": -23.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7363f761311b094b076e3f5f3d91ea8afb352270c55866d5551993851878f084",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.77a67e3c69c1fff2cf62f4a70b71d321": {
+      "normalizedText": "This route is too far.",
+      "phonemes": "ðɪs ɹˈaʊt ɪz tˈuː fˈɑːɹ.",
+      "audio": {
+        "durationSeconds": 1.416,
+        "peakDbfs": -5.47,
+        "rmsDbfs": -22.88,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a3b8be6bb286bf35cc2d86c22b0f3420aea3072268246b7162ca6b1cdb7ba4d1",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.5fe4c0062ab1c6b05a3cd077baaa3279": {
+      "normalizedText": "enough",
+      "phonemes": "ɪnˈʌf",
+      "audio": {
+        "durationSeconds": 0.648,
+        "peakDbfs": -11.27,
+        "rmsDbfs": -23.53,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "860284586b1d49f6d96aa1f41bd1f7dfd001fb98edbcebf056d206af3ef0ef06",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.c49c11cc84b368fdda3a24b2da852e6a": {
+      "normalizedText": "We have enough time.",
+      "phonemes": "wiː hæv ɪnˈʌf tˈaɪm.",
+      "audio": {
+        "durationSeconds": 1.176,
+        "peakDbfs": -8.19,
+        "rmsDbfs": -22.97,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5a028f69efbcd8b5d1d7540b524d1f83dc2d6d87eac00542d6118bd77e8fe0da",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.70dc1991d75330b8613d585735fc6d0d": {
+      "normalizedText": "restriction",
+      "phonemes": "ɹᵻstɹˈɪkʃən",
+      "audio": {
+        "durationSeconds": 0.864,
+        "peakDbfs": -6.9,
+        "rmsDbfs": -23.23,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "10675084a859086013dd321c53fad9e27695af05656d388d4ef6ecf97a3d4036",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.273618191e86c9f8ed8c9197ffb61acc": {
+      "normalizedText": "There is a luggage restriction.",
+      "phonemes": "ðɛɹ ɪz ɐ lˈʌɡɪdʒ ɹᵻstɹˈɪkʃən.",
+      "audio": {
+        "durationSeconds": 1.608,
+        "peakDbfs": -7.83,
+        "rmsDbfs": -22.89,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "361d149b1290b64281c30da5ddb54fedeeeed58d846c1b920c743fcefb8e25ba",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.21cb2d392fb40dc98674105ff43c58c0": {
+      "normalizedText": "Take the ramp because the elevator is out of service.",
+      "phonemes": "tˈeɪk ðə ɹˈæmp bɪkˈʌz ðɪ ˈɛlɪvˌeɪɾɚɹ ɪz ˌaʊɾəv sˈɜːvɪs.",
+      "audio": {
+        "durationSeconds": 2.976,
+        "peakDbfs": -2.43,
+        "rmsDbfs": -24.27,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6d5b2a081dd5217183d14acd0ddb5fb70d1360e588d2935100247e59a44d9f80",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.bc8ffce2cbe84451cb6b1bfd69a219d5": {
+      "normalizedText": "I help visitors at the desk.",
+      "phonemes": "aɪ hˈɛlp vˈɪzɪɾɚz æt ðə dˈɛsk.",
+      "audio": {
+        "durationSeconds": 1.752,
+        "peakDbfs": -3.45,
+        "rmsDbfs": -22.84,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2a3ce1e98b8acaf8833f597c70805f15e53f3ae88c87228731b58b3c6b60383d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.af7b3403aa08a15287e4a889e09c1d29": {
+      "normalizedText": "I would like a ticket.",
+      "phonemes": "aɪ wʊd lˈaɪk ɐ tˈɪkɪt.",
+      "audio": {
+        "durationSeconds": 1.344,
+        "peakDbfs": -7.48,
+        "rmsDbfs": -22.93,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5a4c84b073aa946e1f6d21579236c536d5a7d380b9b3d0d5ba7f9818f11721c0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.new-york.mei.us.v1.lesson-dialogue.90fff00d3a8c71277cccf92a24809a49": {
+      "normalizedText": "Here is the taxi option. Choose a route for Sam or Luz, and tell me why.",
+      "phonemes": "hˈɪɹ ɪz ðə tˈæksi ˈɑːpʃən. tʃˈuːz ɐ ɹˈaʊt fɔːɹ sˈæm ɔːɹ luːs, ænd tˈɛl mˌiː wˈaɪ.",
+      "audio": {
+        "durationSeconds": 4.104,
+        "peakDbfs": -4.89,
+        "rmsDbfs": -22.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d781101680d7b67dbe8757e5786b5a84bd33b157c5f79e253e9e30c340af0b6c",
+      "voiceProfileId": "new-york.mei.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.63b89e0b311c06006d2137cea73c15a3": {
+      "normalizedText": "The train is the fastest. The bus is the cheapest.",
+      "phonemes": "ðə tɹˈeɪn ɪz ðə fˈæstɪst. ðə bˈʌs ɪz ðə tʃˈiːpɪst.",
+      "audio": {
+        "durationSeconds": 3.12,
+        "peakDbfs": -5.22,
+        "rmsDbfs": -22.65,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "733846ee9e3d138eac5f742b2b82ee07fc123743f162aefa9eb174129c9a6406",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.ad91b574e7729006b133975b01af265b": {
+      "normalizedText": "The path is the shortest, but it's too steep for this group.",
+      "phonemes": "ðə pˈæθ ɪz ðə ʃˈɔːɹɾɪst, bˌʌt ɪts tˈuː stˈiːp fɔːɹ ðɪs ɡɹˈuːp.",
+      "audio": {
+        "durationSeconds": 3.192,
+        "peakDbfs": -5.17,
+        "rmsDbfs": -22.65,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0faeed7c4d23e868ec4d07629cfabf7bb06d3dc6567e0fb63ca831eac7951cb1",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.570c3f616efb5a87f5912f8293a39792": {
+      "normalizedText": "The most convenient route meets the group's needs.",
+      "phonemes": "ðə mˈoʊst kənvˈiːnɪənt ɹˈaʊt mˈiːts ðə ɡɹˈuːps nˈiːdz.",
+      "audio": {
+        "durationSeconds": 2.832,
+        "peakDbfs": -7.89,
+        "rmsDbfs": -22.68,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5c40781b3cf8be338f47cd3052c2c58148f4d80d53c09ccc050653ade956a767",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.6fc50e29998cc48986d11b4ec4564523": {
+      "normalizedText": "The fare is too high. It costs more than we can pay.",
+      "phonemes": "ðə fˈɛɹ ɪz tˈuː hˈaɪ. ɪt kˈɔsts mˈɔːɹ ðɐn wiː kæn pˈeɪ.",
+      "audio": {
+        "durationSeconds": 2.976,
+        "peakDbfs": -5.13,
+        "rmsDbfs": -22.66,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5ee8c4212486a22921f633abb05ad1580fb42426846ef677b14c32e3cedfd3da",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.881f30e8265ff120d8f7dcd336bf5000": {
+      "normalizedText": "The bus has enough room for two bags.",
+      "phonemes": "ðə bˈʌs hɐz ɪnˈʌf ɹˈuːm fɔːɹ tˈuː bˈæɡz.",
+      "audio": {
+        "durationSeconds": 2.184,
+        "peakDbfs": -6.72,
+        "rmsDbfs": -22.74,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "46fd61a850b5554aef52cd7c02c38f0bafb354f08407e23ba3f11bcaf6df8cbc",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.6c5174c11037ac698fd34e9945039b8b": {
+      "normalizedText": "The route is fast enough for her deadline.",
+      "phonemes": "ðə ɹˈaʊt ɪz fˈæst ɪnˈʌf fɔːɹ hɜː dˈɛdlaɪn.",
+      "audio": {
+        "durationSeconds": 2.184,
+        "peakDbfs": -6.63,
+        "rmsDbfs": -22.77,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b140429fcb3eab230dbc4e1b78b82bdcf78bbddd7daa61bfca1e5b88c128d205",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.05261a31444217504c14daa46a98b3bd": {
+      "normalizedText": "I recommend the bus because it has room for both bags and it arrives on time.",
+      "phonemes": "aɪ ɹˌɛkəmˈɛnd ðə bˈʌs bɪkˈʌz ɪt hɐz ɹˈuːm fɔːɹ bˈoʊθ bˈæɡz ænd ɪɾ ɚɹˈaɪvz ˌɔn tˈaɪm.",
+      "audio": {
+        "durationSeconds": 4.704,
+        "peakDbfs": -7.17,
+        "rmsDbfs": -22.52,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "fef3dd5e7825957a8f147393f82ed89f72da795e94e5de8c1f7e45ba5736fb43",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.f5e16c90ec202ec4c5badd7beb46a1eb": {
+      "normalizedText": "I'll help Kim. I would like to help her. Let's check the options.",
+      "phonemes": "aɪl hˈɛlp kˈɪm. aɪ wʊd lˈaɪk tə hˈɛlp hɜː. lˈɛts tʃˈɛk ðɪ ˈɑːpʃənz.",
+      "audio": {
+        "durationSeconds": 3.576,
+        "peakDbfs": -6.66,
+        "rmsDbfs": -22.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "9b3ef24084a1b8abc54dc1e26b44b67d5fba9548e01a9c7030ea265ad396bdbc",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.b351b8bc10569309463c861d31aafe38": {
+      "normalizedText": "She can spend up to twenty dollars. The train is too expensive, but the shuttle is fast enough.",
+      "phonemes": "ʃiː kæn spˈɛnd ˌʌp tə twˈɛnti dˈɑːlɚz. ðə tɹˈeɪn ɪz tˈuː ɛkspˈɛnsɪv, bˌʌt ðə ʃˈʌɾəl ɪz fˈæst ɪnˈʌf.",
+      "audio": {
+        "durationSeconds": 5.904,
+        "peakDbfs": -6.31,
+        "rmsDbfs": -22.51,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "776bf336730291a3ebdb3928edd5aa76a4ff6266d543d507f76cc2d04909f8fa",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.d10ee2c35366da348f5bc0e8bcc9b67d": {
+      "normalizedText": "The train is slow and does not have enough room. The shuttle doesn't need to stop again.",
+      "phonemes": "ðə tɹˈeɪn ɪz slˈoʊ ænd dʌznˌɑːt hæv ɪnˈʌf ɹˈuːm. ðə ʃˈʌɾəl dˈʌzənt nˈiːd tə stˈɑːp ɐɡˈɛn.",
+      "audio": {
+        "durationSeconds": 5.064,
+        "peakDbfs": -6.6,
+        "rmsDbfs": -22.54,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "96f7fc43e934d00089d95653386d2e590b650ead8ea7800910f8f5ab5815bca5",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.9139d0f86942f321763746b5703f84d7": {
+      "normalizedText": "I recommend the shuttle. It's the best option for her.",
+      "phonemes": "aɪ ɹˌɛkəmˈɛnd ðə ʃˈʌɾəl. ɪts ðə bˈɛst ˈɑːpʃən fɔːɹ hɜː.",
+      "audio": {
+        "durationSeconds": 2.976,
+        "peakDbfs": -5.52,
+        "rmsDbfs": -22.69,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5f69023fd858be3563e7f5eb0c1d350efe1a3103b192c578cb3463d617cd6733",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.f70ab50a83d12d09b35d54762a860cca": {
+      "normalizedText": "The ferry's an option, but these routes start at the same time. The Star Ferry leaves from the pier.",
+      "phonemes": "ðə fˈɛɹiz ɐn ˈɑːpʃən, bˌʌt ðiːz ɹˈaʊts stˈɑːɹt æt ðə sˈeɪm tˈaɪm. ðə stˈɑɹ fˈɛɹi lˈiːvz fɹʌmðə pˈɪɹ.",
+      "audio": {
+        "durationSeconds": 5.736,
+        "peakDbfs": -4.51,
+        "rmsDbfs": -22.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "72755a8a0351516be1614c4ae70332bbcd37b2b3e4c18389a12059b1c1008bdb",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.assessment.a3fdf1deea1f4320fd74fdc96cc45c0e": {
+      "normalizedText": "The MTR is the fastest route. The Star Ferry is the cheapest route, but it is too slow for Omar. The taxi is fast enough for Omar, but it is too expensive.",
+      "phonemes": "ðə ˌɛm tˌiː ˈɑɹ ɪz ðə fˈæstɪst ɹˈaʊt. ðə stˈɑɹ fˈɛɹi ɪz ðə tʃˈiːpɪst ɹˈaʊt, bˌʌt ɪɾ ɪz tˈuː slˈoʊ fɔːɹ ˈoʊmɑːɹ. ðə tˈæksi ɪz fˈæst ɪnˈʌf fɔːɹ ˈoʊmɑːɹ, bˌʌt ɪɾ ɪz tˈuː ɛkspˈɛnsɪv.",
+      "audio": {
+        "durationSeconds": 11.4,
+        "peakDbfs": -3.98,
+        "rmsDbfs": -22.46,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "021f4b361455c9fbc45e1621a45ecd1b5c04d03eec5312f194fc76c53e8d3efe",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.pronunciation.4a44ac0daa5d3f37661c06a3d3956f9c": {
+      "normalizedText": "The MTR is fast enough for Nina. It arrives by nine fifteen and costs fifteen Hong Kong dollars.",
+      "phonemes": "ðə ˌɛm tˌiː ˈɑɹ ɪz fˈæst ɪnˈʌf fɔːɹ nˈiːnə. ɪɾ ɚɹˈaɪvz baɪ nˈaɪn fˈɪftiːn ænd kˈɔsts fˈɪftiːn hˈɑːŋ kˈɑːŋ dˈɑːlɚz.",
+      "audio": {
+        "durationSeconds": 6.984,
+        "peakDbfs": -3.49,
+        "rmsDbfs": -22.5,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "13c0aee04315d2fc7122599eac8019f54a1afdeb977f079bdd401809a53f89b1",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.new-york.mei.us.v1.npc-reply.077d5c6d48d9ea8121d17cfd552e6617": {
+      "normalizedText": "Let's look at the routes for Sam.",
+      "phonemes": "lˈɛts lˈʊk æt ðə ɹˈaʊts fɔːɹ sˈæm.",
+      "audio": {
+        "durationSeconds": 1.8,
+        "peakDbfs": -5.01,
+        "rmsDbfs": -22.83,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5e00fb037ee0ad6f637a47bb99c91bae074ea149e086d75113c0236996b60265",
+      "voiceProfileId": "new-york.mei.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.new-york.mei.us.v1.npc-reply.c7802b3593a6d7f3f6b4c28cc68f0bc1": {
+      "normalizedText": "Let's look at the routes for Luz.",
+      "phonemes": "lˈɛts lˈʊk æt ðə ɹˈaʊts fɔːɹ luːs.",
+      "audio": {
+        "durationSeconds": 1.704,
+        "peakDbfs": -4.9,
+        "rmsDbfs": -22.82,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3ea45c1419afdce43d023bc2459fe4ffbee183978e8ea1b5fb73c5a098015ff5",
+      "voiceProfileId": "new-york.mei.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.new-york.mei.us.v1.npc-reply.19d81dc47953551b675de76013b9cf11": {
+      "normalizedText": "For Sam, we will take the MTR. It is the fastest step-free route, and we will arrive at ten ten.",
+      "phonemes": "fɔːɹ sˈæm, wiː wɪl tˈeɪk ðə ˌɛm tˌiː ˈɑɹ. ɪɾ ɪz ðə fˈæstɪst stˈɛpfɹˈiː ɹˈaʊt, ænd wiː wɪl ɚɹˈaɪv æt tˈɛn tˈɛn.",
+      "audio": {
+        "durationSeconds": 5.52,
+        "peakDbfs": -5.76,
+        "rmsDbfs": -22.53,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "9558aa265777a1fbac71a39e8cb6af0d9c919e7247a6ad1aacee23904d0bdd26",
+      "voiceProfileId": "new-york.mei.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.new-york.mei.us.v1.npc-reply.2474d71eafa1bbe7463b81309952d310": {
+      "normalizedText": "For Luz, we will take a taxi. It fits both bags, has step-free access, and gets us there at ten fifteen.",
+      "phonemes": "fɔːɹ luːs, wiː wɪl tˈeɪk ɐ tˈæksi. ɪt fˈɪts bˈoʊθ bˈæɡz, hɐz stˈɛpfɹˈiː ˈæksɛs, ænd ɡˈɛts ˌʌs ðɛɹ æt tˈɛn fˈɪftiːn.",
+      "audio": {
+        "durationSeconds": 5.904,
+        "peakDbfs": -5.04,
+        "rmsDbfs": -22.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "95d7fbc5d1f0f8dbcf249d561844831a490101d89742bc5402c788a18009bb07",
+      "voiceProfileId": "new-york.mei.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.13fc3ea96f6879f353499b61df42b40f": {
+      "normalizedText": "out of service",
+      "phonemes": "ˌaʊɾəv sˈɜːvɪs",
+      "audio": {
+        "durationSeconds": 0.984,
+        "peakDbfs": -7.06,
+        "rmsDbfs": -23.23,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "17c83f0455507e73943c4d2d9b0ba4ec052664b62fb28621111603ede44e1ada",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.7b0780a780d7670db646ee78496006af": {
+      "normalizedText": "The elevator is out of service.",
+      "phonemes": "ðɪ ˈɛlɪvˌeɪɾɚɹ ɪz ˌaʊɾəv sˈɜːvɪs.",
+      "audio": {
+        "durationSeconds": 1.776,
+        "peakDbfs": -2.18,
+        "rmsDbfs": -24.63,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "be8fbe5cc333eca8e067d7982af2088a5b9dd5f2ccb2d73a8c961c52ce73681f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.b123f3b522143260239465be80276d13": {
+      "normalizedText": "transfer",
+      "phonemes": "tɹˈænsfɜː",
+      "audio": {
+        "durationSeconds": 0.816,
+        "peakDbfs": -8.75,
+        "rmsDbfs": -23.26,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "eed96b770a13fee95a43c0c68800a87b4f889146bea304a213a22bf18721ef4b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.3c16f4b854af05b68e95e27c663b8365": {
+      "normalizedText": "Transfer to the subway at the station.",
+      "phonemes": "tɹˈænsfɜː tə ðə sˈʌbweɪ æt ðə stˈeɪʃən.",
+      "audio": {
+        "durationSeconds": 2.064,
+        "peakDbfs": -6.81,
+        "rmsDbfs": -22.74,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "834f98c204c45dc7a554410b5e95932adcf335bdd6fe87ec01e70de05f9f3181",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.aee661dd691b424df9e9dafc6d05998b": {
+      "normalizedText": "Turn at the corner.",
+      "phonemes": "tˈɜːn æt ðə kˈɔːɹnɚ.",
+      "audio": {
+        "durationSeconds": 1.056,
+        "peakDbfs": -7.56,
+        "rmsDbfs": -22.99,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6483f353a80ff8deca827a0894223d587ea207f5cd60d4e8625ca67b43d3c397",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.b5e13546b2fb2cb12a53bfda14de8d32": {
+      "normalizedText": "Go straight. Then turn right.",
+      "phonemes": "ɡˌoʊ stɹˈeɪt. ðˈɛn tˈɜːn ɹˈaɪt.",
+      "audio": {
+        "durationSeconds": 1.752,
+        "peakDbfs": -7.92,
+        "rmsDbfs": -22.86,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "23317cf7c6e3ff060fd6730774910b1ad68cff9e62f4b9087b1ee73eb53285be",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.327a302429ef71983fa381a54a39e215": {
+      "normalizedText": "ticket booth",
+      "phonemes": "tˈɪkɪt bˈuːθ",
+      "audio": {
+        "durationSeconds": 0.936,
+        "peakDbfs": -8.03,
+        "rmsDbfs": -23.17,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2ca5efedd6837745a79b2e55ac9f7ac46e543a042ba9dd81995019552849579d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.7eaef9483d1635e4f40cb5db30d4a6c9": {
+      "normalizedText": "The ticket booth is next to the gate.",
+      "phonemes": "ðə tˈɪkɪt bˈuːθ ɪz nˈɛkst tə ðə ɡˈeɪt.",
+      "audio": {
+        "durationSeconds": 1.944,
+        "peakDbfs": -4.66,
+        "rmsDbfs": -22.73,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5eae8735dab17cc5c5c5e908edf5f5658f56802ba0808332de018864126c9ad7",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.0fc4ee5a1ca9c7393ddb241ce470960f": {
+      "normalizedText": "waterfront path",
+      "phonemes": "wˈɔːɾɚfɹˌʌnt pˈæθ",
+      "audio": {
+        "durationSeconds": 1.152,
+        "peakDbfs": -8.28,
+        "rmsDbfs": -23.07,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b0dd701a20a2760a5db28ea55568e639410fa7c1c42f0a88e0646c75fc9ca227",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.e3b635556e6353a523e6804273735027": {
+      "normalizedText": "Follow the waterfront path.",
+      "phonemes": "fˈɑːloʊ ðə wˈɔːɾɚfɹˌʌnt pˈæθ.",
+      "audio": {
+        "durationSeconds": 1.608,
+        "peakDbfs": -5.22,
+        "rmsDbfs": -22.83,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "493fee6ebb64bb805a0f5d3861ea963f9be87ffcf0e30710a16f0d19fe289cc1",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.5d9251dc999906651de559d225f26ea2": {
+      "normalizedText": "crosswalk",
+      "phonemes": "kɹˈɔswɔːk",
+      "audio": {
+        "durationSeconds": 0.768,
+        "peakDbfs": -8.23,
+        "rmsDbfs": -23.32,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5fbc1febc8744f08e80e0db5d5aba088c4c75132b4d96ebe905d29b028e7a4b7",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.bb229c1b28253c8bf3a6daab3b8ee48a": {
+      "normalizedText": "The crosswalk is next to the ramp.",
+      "phonemes": "ðə kɹˈɔswɔːk ɪz nˈɛkst tə ðə ɹˈæmp.",
+      "audio": {
+        "durationSeconds": 1.752,
+        "peakDbfs": -6.54,
+        "rmsDbfs": -22.79,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "cdbac43349ef74e939747e7a8576c0a7fe6ff75f7c5d90bd9833cddb349ec5ee",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.a6276b3662be14ee112e7924d95abb8a": {
+      "normalizedText": "marked crosswalk",
+      "phonemes": "mˈɑːɹkt kɹˈɔswɔːk",
+      "audio": {
+        "durationSeconds": 1.152,
+        "peakDbfs": -7.73,
+        "rmsDbfs": -23.06,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d511cb0a2ef74e26eff0b234804ee0d0d596811f3fc7bd63d4d3c348a85c6b62",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.4ac2c78c5189cddbc9b723016f1bf6ea": {
+      "normalizedText": "Cross at the marked crosswalk.",
+      "phonemes": "kɹˈɔs æt ðə mˈɑːɹkt kɹˈɔswɔːk.",
+      "audio": {
+        "durationSeconds": 1.584,
+        "peakDbfs": -6.84,
+        "rmsDbfs": -22.89,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7fae8ad022ccfa9928e4b6694a97a90f3376f719ac353310e9e1ad361115a1de",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.cd3445915933ee73322dcf85a39e2bde": {
+      "normalizedText": "cross",
+      "phonemes": "kɹˈɔs",
+      "audio": {
+        "durationSeconds": 0.696,
+        "peakDbfs": -8.97,
+        "rmsDbfs": -23.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e88df27b5f6a3c384d08a83ab8aaeb39bc9c32b66933eab1b5afa260df302840",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.339484f662a7b6852237aa27aaab7086": {
+      "normalizedText": "Cross at the corner.",
+      "phonemes": "kɹˈɔs æt ðə kˈɔːɹnɚ.",
+      "audio": {
+        "durationSeconds": 1.152,
+        "peakDbfs": -7.75,
+        "rmsDbfs": -23.06,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "05ae4da68df08dae0370e7cb501f9b09a026276e72560009b6fb36af1a15458c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.5aa5c984f37b77df29970c00c4bb5801": {
+      "normalizedText": "take",
+      "phonemes": "tˈeɪk",
+      "audio": {
+        "durationSeconds": 0.624,
+        "peakDbfs": -9.64,
+        "rmsDbfs": -23.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e8410d68941bf8f126634a02b7e4c6fc3456f2f8694ac406a99ede2dfc86e793",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.f3a28f0ca4b50e2c86d7548793220365": {
+      "normalizedText": "Take the marked path.",
+      "phonemes": "tˈeɪk ðə mˈɑːɹkt pˈæθ.",
+      "audio": {
+        "durationSeconds": 1.32,
+        "peakDbfs": -8.71,
+        "rmsDbfs": -22.96,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6fc2fcf4cbc7d101bb6ab5b80e28dbc40ef499926ef92e743748b021f0d949ee",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.19778a57d826b8ba070520b218f52031": {
+      "normalizedText": "follow",
+      "phonemes": "fˈɑːloʊ",
+      "audio": {
+        "durationSeconds": 0.696,
+        "peakDbfs": -7.83,
+        "rmsDbfs": -23.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c57d266009e695d0491225255efa029905d2be2c37bfab36665c0821710999df",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.dce5725d0816c7e749ae4a541709bc14": {
+      "normalizedText": "Follow the signs.",
+      "phonemes": "fˈɑːloʊ ðə sˈaɪnz.",
+      "audio": {
+        "durationSeconds": 1.152,
+        "peakDbfs": -6.31,
+        "rmsDbfs": -23.01,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a388b3c903e9c551ef5f5782613a5a983646fcfd365659e20108fdafa66594b9",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.cc750b212027e8c27de72c9c22339885": {
+      "normalizedText": "so",
+      "phonemes": "sˈoʊ",
+      "audio": {
+        "durationSeconds": 0.6,
+        "peakDbfs": -10.82,
+        "rmsDbfs": -23.65,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "21200ff15a3d895d710b1bdb27957bb58fad2752eeda62b8ead1ec46e21d3ba7",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.368f5553512e324225996d3f3e7e6458": {
+      "normalizedText": "The stairs are closed, so use the ramp.",
+      "phonemes": "ðə stˈɛɹz ɑːɹ klˈoʊzd, sˌoʊ jˈuːs ðə ɹˈæmp.",
+      "audio": {
+        "durationSeconds": 2.184,
+        "peakDbfs": -8.44,
+        "rmsDbfs": -22.74,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8da43ea0c42bab2d7000add2b98a5cc6e1e3d501b1a0b897bbdd1ad10180d4b8",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.new-york.mei.us.v1.lesson-dialogue.ac132927bd53a5946c715526c3e039a0": {
+      "normalizedText": "The elevator at the North Entrance is out of service. The South Entrance has a ramp.",
+      "phonemes": "ðɪ ˈɛlɪvˌeɪɾɚɹ æt ðə nˈɔːɹθ ˈɛntɹəns ɪz ˌaʊɾəv sˈɜːvɪs. ðə sˈaʊθ ˈɛntɹəns hɐz ɐ ɹˈæmp.",
+      "audio": {
+        "durationSeconds": 4.56,
+        "peakDbfs": -3.4,
+        "rmsDbfs": -22.54,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0c2515c822687f3ce65d5a0e75520821678472fd991e446c47c0e02ae9094752",
+      "voiceProfileId": "new-york.mei.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.3c79f9a2281c834ede52cb0530b99f98": {
+      "normalizedText": "The elevator at the east entrance is out of service.",
+      "phonemes": "ðɪ ˈɛlɪvˌeɪɾɚɹ æt ðɪ ˈiːst ˈɛntɹəns ɪz ˌaʊɾəv sˈɜːvɪs.",
+      "audio": {
+        "durationSeconds": 2.904,
+        "peakDbfs": -2.34,
+        "rmsDbfs": -25.67,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c43bf0652af0f97805de69dd336edd8fbe92c0ab0c194ee81c921aacaeb6e6cb",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.60a066562ab54345894ed86f402728f0": {
+      "normalizedText": "The west entrance is still open. You can transfer to the bus there.",
+      "phonemes": "ðə wˈɛst ˈɛntɹəns ɪz stˈɪl ˈoʊpən. juː kæn tɹænsfˈɜː tə ðə bˈʌs ðˈɛɹ.",
+      "audio": {
+        "durationSeconds": 3.84,
+        "peakDbfs": -2.89,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "002abe2a3a9ae83c13390157438168267a4cdd836123e6807489e9917c8d7c39",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.f3ccccfcd0ae4cd87aca60d92c8ca3c9": {
+      "normalizedText": "Go straight to reach the bus stop. Then turn right at the corner.",
+      "phonemes": "ɡˌoʊ stɹˈeɪt tə ɹˈiːtʃ ðə bˈʌs stˈɑːp. ðˈɛn tˈɜːn ɹˈaɪt æt ðə kˈɔːɹnɚ.",
+      "audio": {
+        "durationSeconds": 3.648,
+        "peakDbfs": -7.24,
+        "rmsDbfs": -22.59,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "74bcc67e91bb9a8d99aa80442442a61a9b4d13eef026487f04db7a24ac8bd6e4",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.c02f743c5b111d4052bf0543d66837c3": {
+      "normalizedText": "Cross at the marked crosswalk. Then follow the signs to the entrance.",
+      "phonemes": "kɹˈɔs æt ðə mˈɑːɹkt kɹˈɔswɔːk. ðˈɛn fˈɑːloʊ ðə sˈaɪnz tə ðɪ ˈɛntɹəns.",
+      "audio": {
+        "durationSeconds": 4.008,
+        "peakDbfs": -5.29,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e28573169277d88d18465f5290d7c60e977b3bd47e5fe8f43ef89436ef6f1879",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.6261e24ce6b89971c8f12182348365dd": {
+      "normalizedText": "Turn left at the ticket booth to reach the train platform.",
+      "phonemes": "tˈɜːn lˈɛft æt ðə tˈɪkɪt bˈuːθ tə ɹˈiːtʃ ðə tɹˈeɪn plˈætfɔːɹm.",
+      "audio": {
+        "durationSeconds": 3.192,
+        "peakDbfs": -5.41,
+        "rmsDbfs": -22.63,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "68e7e46d38a88123e5c2547d37c87f1dd8bb873a474d1eb44fea26273eee4b89",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.b62e35854ccfeaad92eb48ae7e2fcf75": {
+      "normalizedText": "Take the ramp to reach the entrance.",
+      "phonemes": "tˈeɪk ðə ɹˈæmp tə ɹˈiːtʃ ðɪ ˈɛntɹəns.",
+      "audio": {
+        "durationSeconds": 1.944,
+        "peakDbfs": -8.11,
+        "rmsDbfs": -22.75,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1d686d8ec74795f48bfe7c3fdb67b335240bec5cf29f221424cfe1ff625d1c37",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.fbd0e0600ba472ff01ebf375aeb8cfb7": {
+      "normalizedText": "I suggest taking the bus. Let's take it to the pier.",
+      "phonemes": "aɪ sədʒˈɛst tˈeɪkɪŋ ðə bˈʌs. lˈɛts tˈeɪk ɪt tə ðə pˈɪɹ.",
+      "audio": {
+        "durationSeconds": 3.12,
+        "peakDbfs": -5.86,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "9a042e8a9f52d37a297c5f11bac7e89e31926ce2b16489d10c1af7b18996f320",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.8262cdf47fdaaf24203bd430c5aa4b0e": {
+      "normalizedText": "To get to the pier, use the east path. We can see the Star Ferry from there.",
+      "phonemes": "tə ɡɛt tə ðə pˈɪɹ, jˈuːs ðɪ ˈiːst pˈæθ. wiː kæn sˈiː ðə stˈɑɹ fˈɛɹi fɹʌm ðˈɛɹ.",
+      "audio": {
+        "durationSeconds": 4.296,
+        "peakDbfs": -5,
+        "rmsDbfs": -22.59,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "51b4134b0299afbab13d3d3231460f04892b8996012613cbf55f9bac49273ae2",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.d876dd85f934426430161e4177401e72": {
+      "normalizedText": "Take the bus because the elevator is out of service.",
+      "phonemes": "tˈeɪk ðə bˈʌs bɪkˈʌz ðɪ ˈɛlɪvˌeɪɾɚɹ ɪz ˌaʊɾəv sˈɜːvɪs.",
+      "audio": {
+        "durationSeconds": 2.976,
+        "peakDbfs": -2.6,
+        "rmsDbfs": -22.85,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "55418536ef79bbb55edcc67c7fc8822a0ef18dee4ccf8117f023e4c4b6b307b8",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.b516a8b5e6fcc2f1d13404534d8dff99": {
+      "normalizedText": "The elevator is out of service, so take the bus.",
+      "phonemes": "ðɪ ˈɛlɪvˌeɪɾɚɹ ɪz ˌaʊɾəv sˈɜːvɪs, sˌoʊ tˈeɪk ðə bˈʌs.",
+      "audio": {
+        "durationSeconds": 2.76,
+        "peakDbfs": -2.51,
+        "rmsDbfs": -23.3,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "dc4fd85f888689fdf9e15f2616584af52c19dbae514cb9f6943f023688a2ae69",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.33739f65280863d0e55cc81d531f4a82": {
+      "normalizedText": "We'll take the bus because the elevator is out of service. We'll arrive at eleven twenty.",
+      "phonemes": "wiːl tˈeɪk ðə bˈʌs bɪkˈʌz ðɪ ˈɛlɪvˌeɪɾɚɹ ɪz ˌaʊɾəv sˈɜːvɪs. wiːl ɚɹˈaɪv æɾ ᵻlˈɛvən twˈɛnti.",
+      "audio": {
+        "durationSeconds": 5.184,
+        "peakDbfs": -2.69,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a398da4964ae4623f8fbc62edc19594da10994e406e14c1289a1c30d67c3060a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.5161bce0ed02d962358a00808fef7dd4": {
+      "normalizedText": "At eleven twenty, we'll arrive at the entrance.",
+      "phonemes": "æɾ ᵻlˈɛvən twˈɛnti, wiːl ɚɹˈaɪv æt ðɪ ˈɛntɹəns.",
+      "audio": {
+        "durationSeconds": 2.736,
+        "peakDbfs": -7.5,
+        "rmsDbfs": -22.67,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "138b5d59f6657089d1f7ef9f6ade92785cbab6599b32155a23c38abc86e2e0fe",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.f1a6777695663063638318fb03aab12d": {
+      "normalizedText": "The bus now arrives at eleven twenty. We will use the other entrance.",
+      "phonemes": "ðə bˈʌs nˈaʊ ɚɹˈaɪvz æɾ ᵻlˈɛvən twˈɛnti. wiː wɪl jˈuːz ðɪ ˈʌðɚɹ ˈɛntɹəns.",
+      "audio": {
+        "durationSeconds": 4.2,
+        "peakDbfs": -3.1,
+        "rmsDbfs": -22.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6c0112b9bac366ac287543596dd438e9609b183441688884aee617c331782675",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.new-york.mei.us.v1.assessment.8ee827fff5f5f5e271ca9af5ac00c171": {
+      "normalizedText": "The elevator at the West Entrance is out of service. Use the East Entrance to reach the pier. The ferry now arrives at eleven twenty.",
+      "phonemes": "ðɪ ˈɛlɪvˌeɪɾɚɹ æt ðə wˈɛst ˈɛntɹəns ɪz ˌaʊɾəv sˈɜːvɪs. jˈuːz ðɪ ˈiːst ˈɛntɹəns tə ɹˈiːtʃ ðə pˈɪɹ. ðə fˈɛɹi nˈaʊ ɚɹˈaɪvz æɾ ᵻlˈɛvən twˈɛnti.",
+      "audio": {
+        "durationSeconds": 7.344,
+        "peakDbfs": -3.13,
+        "rmsDbfs": -22.49,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d343db520a4b35b0e55cb36e200480d4c13fe4a186ec9711afded2e5ea33bb00",
+      "voiceProfileId": "new-york.mei.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.pronunciation.933c2619b34aa4a60fa22a9a89daa679": {
+      "normalizedText": "Go straight to the pier. Turn left at the ramp.",
+      "phonemes": "ɡˌoʊ stɹˈeɪt tə ðə pˈɪɹ. tˈɜːn lˈɛft æt ðə ɹˈæmp.",
+      "audio": {
+        "durationSeconds": 2.664,
+        "peakDbfs": -5.42,
+        "rmsDbfs": -22.66,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ccf3cbfd2443a8020fe040105c91d0b5bf787d1b85368ba7d971adf8b2bb4408",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.new-york.mei.us.v1.npc-reply.14a8129fa33c4c74a87148a421d18dab": {
+      "normalizedText": "The South Entrance has step-free access. Use the ramp.",
+      "phonemes": "ðə sˈaʊθ ˈɛntɹəns hɐz stˈɛpfɹˈiː ˈæksɛs. jˈuːz ðə ɹˈæmp.",
+      "audio": {
+        "durationSeconds": 3.288,
+        "peakDbfs": -3.57,
+        "rmsDbfs": -22.64,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "eb2c6d9c3fec65757f6af6316d936b44325d68f443488d3cb86eb01b0c27a5c3",
+      "voiceProfileId": "new-york.mei.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.new-york.mei.us.v1.npc-reply.f09ae5b7f50e01b006679fff0afb7691": {
+      "normalizedText": "The Star Ferry to the South Entrance works for Sam. Can you give me two directions?",
+      "phonemes": "ðə stˈɑɹ fˈɛɹi tə ðə sˈaʊθ ˈɛntɹəns wˈɜːks fɔːɹ sˈæm. kæn juː ɡˈɪv mˌiː tˈuː dᵻɹˈɛkʃənz?",
+      "audio": {
+        "durationSeconds": 4.584,
+        "peakDbfs": -4.03,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "496822bf644b37880891216b401272b8d49bdfc183b429d7bdba4a69a09884d8",
+      "voiceProfileId": "new-york.mei.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.new-york.mei.us.v1.npc-reply.286b7987c4898d4dbb6256be11617179": {
+      "normalizedText": "A taxi to the South Entrance works for Luz. Can you give me two directions?",
+      "phonemes": "ɐ tˈæksi tə ðə sˈaʊθ ˈɛntɹəns wˈɜːks fɔːɹ luːs. kæn juː ɡˈɪv mˌiː tˈuː dᵻɹˈɛkʃənz?",
+      "audio": {
+        "durationSeconds": 4.176,
+        "peakDbfs": -3.6,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ce7bf6f73d08bf913dc4bc4caa19a28c510a993cc5ba8f99b7d9317b54214948",
+      "voiceProfileId": "new-york.mei.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.new-york.mei.us.v1.npc-reply.2a098b6eeda926f422af39b9e20174db": {
+      "normalizedText": "Left at the ticket booth, then along the waterfront. We will use the South Entrance ramp.",
+      "phonemes": "lˈɛft æt ðə tˈɪkɪt bˈuːθ, ðˈɛn ɐlˈɔŋ ðə wˈɔːɾɚfɹˌʌnt. wiː wɪl jˈuːz ðə sˈaʊθ ˈɛntɹəns ɹˈæmp.",
+      "audio": {
+        "durationSeconds": 4.512,
+        "peakDbfs": -3.41,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5d5ffa3de2b20d4c973f4fa931189e518a0805770b6d8e609d96ecfb23130693",
+      "voiceProfileId": "new-york.mei.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.new-york.mei.us.v1.npc-reply.58814da3c28f8c0348560627adbbb62e": {
+      "normalizedText": "Use the marked crosswalk, then take the ramp to the South Entrance.",
+      "phonemes": "jˈuːz ðə mˈɑːɹkt kɹˈɔswɔːk, ðˈɛn tˈeɪk ðə ɹˈæmp tə ðə sˈaʊθ ˈɛntɹəns.",
+      "audio": {
+        "durationSeconds": 3.504,
+        "peakDbfs": -6,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "edb93d7341a89b5aaad780412ec07d4aa250fd4e0e3271e9547dc14695ff2bd3",
+      "voiceProfileId": "new-york.mei.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.new-york.mei.us.v1.npc-reply.24457511f3988f9a0bc03cdc2f2fc61b": {
+      "normalizedText": "Confirmed. We'll take the Star Ferry to the South Entrance and arrive at ten twenty.",
+      "phonemes": "kənfˈɜːmd. wiːl tˈeɪk ðə stˈɑɹ fˈɛɹi tə ðə sˈaʊθ ˈɛntɹəns ænd ɚɹˈaɪv æt tˈɛn twˈɛnti.",
+      "audio": {
+        "durationSeconds": 4.344,
+        "peakDbfs": -5.9,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "31d6f135fef2857a11ad199dc3594242a8dd0e5ae949f0de247b38e7bfa8321e",
+      "voiceProfileId": "new-york.mei.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.new-york.mei.us.v1.npc-reply.bb2a9dc90cae7144246e7a301ec4f0c3": {
+      "normalizedText": "Confirmed. We'll take a taxi to the South Entrance and arrive at ten twenty-two.",
+      "phonemes": "kənfˈɜːmd. wiːl tˈeɪk ɐ tˈæksi tə ðə sˈaʊθ ˈɛntɹəns ænd ɚɹˈaɪv æt tˈɛn twˈɛntitˈuː.",
+      "audio": {
+        "durationSeconds": 4.248,
+        "peakDbfs": -5.74,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "eb8b55e4dd8a7da74cb734df94fea2b9815ecd059e30d206ac4dbc5e08b8fbed",
+      "voiceProfileId": "new-york.mei.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.new-york.mei.us.v1.npc-reply.d63d52308c4eb6621a9fbcf073ccc620": {
+      "normalizedText": "I got your message. Star Ferry, South Entrance, ten twenty.",
+      "phonemes": "aɪ ɡɑːt jʊɹ mˈɛsɪdʒ. stˈɑɹ fˈɛɹi, sˈaʊθ ˈɛntɹəns, tˈɛn twˈɛnti.",
+      "audio": {
+        "durationSeconds": 3.552,
+        "peakDbfs": -5.43,
+        "rmsDbfs": -22.63,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "99e9d51ae56a6f634c0e6c87c1a52f6e46701a7afbaa8e2eab42c2425e82cf0b",
+      "voiceProfileId": "new-york.mei.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.new-york.mei.us.v1.npc-reply.372e416acb83b29063a3a2043fa1321d": {
+      "normalizedText": "I got your message. Taxi, South Entrance, ten twenty-two.",
+      "phonemes": "aɪ ɡɑːt jʊɹ mˈɛsɪdʒ. tˈæksi, sˈaʊθ ˈɛntɹəns, tˈɛn twˈɛntitˈuː.",
+      "audio": {
+        "durationSeconds": 3.36,
+        "peakDbfs": -4.92,
+        "rmsDbfs": -22.64,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "9e2b68cf120f1ab1a97aa4821a693940b2456a83e953eb97f0a2d643f53e256b",
+      "voiceProfileId": "new-york.mei.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.8170172d5799c1a4923c0ecb823e200b": {
+      "normalizedText": "shift",
+      "phonemes": "ʃˈɪft",
+      "audio": {
+        "durationSeconds": 0.624,
+        "peakDbfs": -7.38,
+        "rmsDbfs": -23.49,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f56a9a5fd59b3d05b04d8309a5a05faed50fe74c7cb2fd06226d734951aefa40",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.6ec103729d8fdcc14eebc4164b3c48bd": {
+      "normalizedText": "What time does the shift end?",
+      "phonemes": "wˌʌt tˈaɪm dˈʌz ðə ʃˈɪft ˈɛnd?",
+      "audio": {
+        "durationSeconds": 1.56,
+        "peakDbfs": -5.79,
+        "rmsDbfs": -22.83,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "29538b991936750c1f9c2ec199bfe8a3aa7b9ee722b938896825f5d24d7a4167",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.5fe2149b9b798c7762301fc431b26136": {
+      "normalizedText": "volunteer",
+      "phonemes": "vˌɑːləntˈɪɹ",
+      "audio": {
+        "durationSeconds": 0.888,
+        "peakDbfs": -6.28,
+        "rmsDbfs": -23.28,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3ae694acebf7e8fdcc71da0ae5db9ea72d0b41270f9027a2c8d0f4d2fc0c91b7",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.888dc4ff3ef6d1a50ec85fc91c6567be": {
+      "normalizedText": "I'd like to volunteer.",
+      "phonemes": "aɪd lˈaɪk tə vˌɑːləntˈɪɹ.",
+      "audio": {
+        "durationSeconds": 1.416,
+        "peakDbfs": -7.28,
+        "rmsDbfs": -22.92,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1eea17626e4616a73f8ee563a8796e505e307f36f2c8540f22c33b402a6e5d5a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.6442bc4ca06b7ac5397cde1ae2ff9e1c": {
+      "normalizedText": "I'd like this job.",
+      "phonemes": "aɪd lˈaɪk ðɪs dʒˈɑːb.",
+      "audio": {
+        "durationSeconds": 1.176,
+        "peakDbfs": -6.58,
+        "rmsDbfs": -23.06,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8277066d04f4a25e6d0e1d60d2e9c3f5abf5f41ada707446c2bc7fc0cc760639",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.831840d81fb6d2ee9e6451a4336ac08e": {
+      "normalizedText": "I helped the team last week.",
+      "phonemes": "aɪ hˈɛlpt ðə tˈiːm lˈæst wˈiːk.",
+      "audio": {
+        "durationSeconds": 1.512,
+        "peakDbfs": -5.23,
+        "rmsDbfs": -22.9,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f825c929e431b233f12804fc890d12debb2c679dc14bac617cb560e1e762ab35",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.0510770ca54456470d82a30146f5ed33": {
+      "normalizedText": "visitor",
+      "phonemes": "vˈɪzɪɾɚ",
+      "audio": {
+        "durationSeconds": 0.72,
+        "peakDbfs": -8.36,
+        "rmsDbfs": -23.33,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1e82d3afe9497f75e5f40d4ec5d52d62bb215126240667b29e3e5161210d697d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.5e61b0018a50466af4ffb33147ba4b23": {
+      "normalizedText": "A visitor asks a question.",
+      "phonemes": "ɐ vˈɪzɪɾɚɹ ˈæsks ɐ kwˈɛstʃən.",
+      "audio": {
+        "durationSeconds": 1.584,
+        "peakDbfs": -3.73,
+        "rmsDbfs": -22.86,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8996f8722ddc12477c368ba5b1568baef69bc1128d162f3c05228e8ca513e9ea",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.fb7140a10e442ca425d1cbb46263c616": {
+      "normalizedText": "visitors",
+      "phonemes": "vˈɪzɪɾɚz",
+      "audio": {
+        "durationSeconds": 0.864,
+        "peakDbfs": -7.03,
+        "rmsDbfs": -23.23,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1a70413ee4e7a4a0f67c6cfa38f943e72b81b6fdc94882fc89b26bd596ba6ad1",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.143a3ac2909e1cc523b4d30e0e7bf9a2": {
+      "normalizedText": "Welcome the visitors.",
+      "phonemes": "wˈɛlkʌm ðə vˈɪzɪɾɚz.",
+      "audio": {
+        "durationSeconds": 1.368,
+        "peakDbfs": -6.72,
+        "rmsDbfs": -22.9,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8795c77c339e9770685b7f703fdfa74bfe80e439581415bb1018c46837dafcfd",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.f2007edfebda67112a0265316a090de8": {
+      "normalizedText": "sort",
+      "phonemes": "sˈɔːɹt",
+      "audio": {
+        "durationSeconds": 0.648,
+        "peakDbfs": -8.87,
+        "rmsDbfs": -23.48,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "48169982dc0de0604fe215c6b3b386be26aa16deb967131eaf1f80692d774a05",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.39f43c87fff4d7fd48ff3f85259b4069": {
+      "normalizedText": "We sort books at the library.",
+      "phonemes": "wiː sˈɔːɹt bˈʊks æt ðə lˈaɪbɹɛɹi.",
+      "audio": {
+        "durationSeconds": 1.632,
+        "peakDbfs": -7.8,
+        "rmsDbfs": -22.81,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "22ddab17c16a4e5530becd8c43320a402981d8cd529fee95d86c57b0045fc9e9",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.d0cb68213372702d60c2e4ce6c98cc3c": {
+      "normalizedText": "books",
+      "phonemes": "bˈʊks",
+      "audio": {
+        "durationSeconds": 0.624,
+        "peakDbfs": -8.28,
+        "rmsDbfs": -23.67,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1806ecccd9bad5765542abc159ac34ee3a822294e57b823bf074a42e3dc60c05",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.ac74072fac60a22cd21b671992233467": {
+      "normalizedText": "Sort the books by color.",
+      "phonemes": "sˈɔːɹt ðə bˈʊks baɪ kˈʌlɚ.",
+      "audio": {
+        "durationSeconds": 1.392,
+        "peakDbfs": -7.08,
+        "rmsDbfs": -23,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a6354144ff77fd528331414814d870b92be9938df83960ee0ff396da9a90def1",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.009f3ac917acf4ced749d97c8e721958": {
+      "normalizedText": "greeting desk",
+      "phonemes": "ɡɹˈiːɾɪŋ dˈɛsk",
+      "audio": {
+        "durationSeconds": 0.984,
+        "peakDbfs": -8.26,
+        "rmsDbfs": -23.17,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f4661efa98497e62766f4955f431f4b349b88d04e1b865ae88589fe0d4ed31c6",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.8480d4f2f0b91dcb6c83fefb872ea14e": {
+      "normalizedText": "Help visitors at the greeting desk.",
+      "phonemes": "hˈɛlp vˈɪzɪɾɚz æt ðə ɡɹˈiːɾɪŋ dˈɛsk.",
+      "audio": {
+        "durationSeconds": 1.992,
+        "peakDbfs": -2.59,
+        "rmsDbfs": -22.81,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "22bcdc51df7800cdd6ae6a6e60dd9f3d0a8453660b02d4f20024223c112cf62f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.17ae8c547e2f6776052bb747f97a9a2f": {
+      "normalizedText": "book table",
+      "phonemes": "bˈʊk tˈeɪbəl",
+      "audio": {
+        "durationSeconds": 0.864,
+        "peakDbfs": -7.52,
+        "rmsDbfs": -23.25,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "11f66e98d57e75f06cde8524b1da6fa8313c261229d7f0630c132e27b2bad8e0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.823eec3bf0303fe2357f36b862aaf10f": {
+      "normalizedText": "Sort books at the book table.",
+      "phonemes": "sˈɔːɹt bˈʊks æt ðə bˈʊk tˈeɪbəl.",
+      "audio": {
+        "durationSeconds": 1.56,
+        "peakDbfs": -6.12,
+        "rmsDbfs": -22.92,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6217a423e8bca55785698b10f832f4ffd704504eb4d9868b05dcb1d6c8e49f72",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.66b2a782574cb5e2750ac0e5ba95ea87": {
+      "normalizedText": "Saturday",
+      "phonemes": "sˈæɾɚdˌeɪ",
+      "audio": {
+        "durationSeconds": 0.744,
+        "peakDbfs": -8.8,
+        "rmsDbfs": -23.44,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "eaccc64d38c268868075d5be747687c7d1b4d947f48e930a2c7e24bd623a9c78",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.c574340c7aefe46c580569b5dfdda2b9": {
+      "normalizedText": "The shift is on Saturday.",
+      "phonemes": "ðə ʃˈɪft ɪz ˌɔn sˈæɾɚdˌeɪ.",
+      "audio": {
+        "durationSeconds": 1.608,
+        "peakDbfs": -8.48,
+        "rmsDbfs": -22.82,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "65dc8b3617a5da31e099d05d3b1ad12e93559c8e0dd6325784f85405fabd71db",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.c2d1a36509b81f09698196b401c67b2c": {
+      "normalizedText": "Sunday",
+      "phonemes": "sˈʌndeɪ",
+      "audio": {
+        "durationSeconds": 0.72,
+        "peakDbfs": -7.46,
+        "rmsDbfs": -23.39,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ecdddb5e135557a006ca0005972c35ed67a980a15931f21d918d59ef6e5d8dfd",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.7f526d5fec65a14b42c443ff8b57b2ad": {
+      "normalizedText": "The shift is on Sunday.",
+      "phonemes": "ðə ʃˈɪft ɪz ˌɔn sˈʌndeɪ.",
+      "audio": {
+        "durationSeconds": 1.464,
+        "peakDbfs": -7.89,
+        "rmsDbfs": -22.88,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1bd5dc7385dbf9eb2a74348b1f2adf27cfc4717e7462bc64b75ae9c9587dc75d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.9c5c4aefacde9e8b9b5bafc6f473919c": {
+      "normalizedText": "I'm available in the afternoon.",
+      "phonemes": "aɪm ɐvˈeɪləbəl ɪnðɪ ˌæftɚnˈuːn.",
+      "audio": {
+        "durationSeconds": 1.776,
+        "peakDbfs": -5.6,
+        "rmsDbfs": -22.76,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5ecd8d6e37774e92c4ff27155fe145065bcd13ad23080823b865cbf6484fc7be",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.5ea46211fb9c827dfb2ad35ad467b774": {
+      "normalizedText": "Tell us about your experience.",
+      "phonemes": "tˈɛl ˌʌs ɐbˌaʊt jʊɹ ɛkspˈiəɹɪəns.",
+      "audio": {
+        "durationSeconds": 1.704,
+        "peakDbfs": -5.67,
+        "rmsDbfs": -22.85,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "fea327dacc4386099dd55356cea40886c51af4e7841e4f83197a9b55f4e50e9a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.17ee19efdffa3a118d43a0c21eb8fbb2": {
+      "normalizedText": "helped",
+      "phonemes": "hˈɛlpt",
+      "audio": {
+        "durationSeconds": 0.624,
+        "peakDbfs": -7.38,
+        "rmsDbfs": -23.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0851e6eafb6a21a40a0cf401e5d3ef3f374775ad483a68c79f5718861b9930ca",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.b57e6e50e968025696d82e6e77b85557": {
+      "normalizedText": "Yesterday I helped a visitor.",
+      "phonemes": "jˈɛstɚdˌeɪ aɪ hˈɛlpt ɐ vˈɪzɪɾɚ.",
+      "audio": {
+        "durationSeconds": 1.824,
+        "peakDbfs": -4.06,
+        "rmsDbfs": -22.8,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f63164264075bfa9802b72f50ed39212e6b042060b2feb3900454774960d3b2e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.0457618e2d2248701bdbefcd1cf32f17": {
+      "normalizedText": "sorted",
+      "phonemes": "sˈɔːɹɾᵻd",
+      "audio": {
+        "durationSeconds": 0.672,
+        "peakDbfs": -9.33,
+        "rmsDbfs": -23.47,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "bfd725ee54e4a9c3e0d6f6c9582c276879eb13bef9e844398be5ae38a49f56d1",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.2096cdae179f3bb572c9157c7652dd5e": {
+      "normalizedText": "I sorted books last week.",
+      "phonemes": "aɪ sˈɔːɹɾᵻd bˈʊks lˈæst wˈiːk.",
+      "audio": {
+        "durationSeconds": 1.56,
+        "peakDbfs": -6.24,
+        "rmsDbfs": -22.95,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "468dfbc625c7c3cffc3d6d5e6dac2404c94e5d541db964edde4474eb677eb516",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.602e4ffe39568ade36761b1665c72497": {
+      "normalizedText": "library",
+      "phonemes": "lˈaɪbɹɛɹi",
+      "audio": {
+        "durationSeconds": 0.792,
+        "peakDbfs": -9.82,
+        "rmsDbfs": -23.34,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ca1822c31fff44bb2eb47b397513c606822f950e1b71c17297ad5a40d5f3f727",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.67856ddb8219a895e1d14aa41a8ad802": {
+      "normalizedText": "I helped at the library.",
+      "phonemes": "aɪ hˈɛlpt æt ðə lˈaɪbɹɛɹi.",
+      "audio": {
+        "durationSeconds": 1.416,
+        "peakDbfs": -7.62,
+        "rmsDbfs": -22.95,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2fb86ab0a0f1f3db28b0d749e9676c9676a644a5aaca1a2d4c042fe925663fba",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.44df814de2500b8db4b1024ce44ab700": {
+      "normalizedText": "Yesterday I sorted books.",
+      "phonemes": "jˈɛstɚdˌeɪ aɪ sˈɔːɹɾᵻd bˈʊks.",
+      "audio": {
+        "durationSeconds": 1.728,
+        "peakDbfs": -5.39,
+        "rmsDbfs": -22.84,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "88f6d648094391329bdb75880f48ded18e7a1c4084c1918cbacfb18b33ac47e6",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.97c79ff62c872e3fe80722b41d9358f1": {
+      "normalizedText": "last week",
+      "phonemes": "lˈæst wˈiːk",
+      "audio": {
+        "durationSeconds": 0.912,
+        "peakDbfs": -9.45,
+        "rmsDbfs": -23.18,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7dd06343fa5e326b89a43e6feee780be5f4cb54de9fa2fa57a5b423cb05bb6a2",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.21ba8a8c996c0d271471ebe96db6023a": {
+      "normalizedText": "Last week I helped a visitor.",
+      "phonemes": "lˈæst wˈiːk aɪ hˈɛlpt ɐ vˈɪzɪɾɚ.",
+      "audio": {
+        "durationSeconds": 1.8,
+        "peakDbfs": -4.82,
+        "rmsDbfs": -22.79,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4f6fb694720e91fff3f65eaba753b763c43e659c4b0bf78f8b12cba858ada88d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.6ec49f6940258f810d1bd89ffc8cd701": {
+      "normalizedText": "four",
+      "phonemes": "fˈɔːɹ",
+      "audio": {
+        "durationSeconds": 0.624,
+        "peakDbfs": -7.53,
+        "rmsDbfs": -23.73,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a2a51de48653b354d91af11d1fe447a265734bb79879dd3701e44bd934c61081",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.cfebebdcac091c9e9de375006a57d5c1": {
+      "normalizedText": "four",
+      "phonemes": "fˈɔːɹ",
+      "audio": {
+        "durationSeconds": 0.624,
+        "peakDbfs": -7.53,
+        "rmsDbfs": -23.73,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a2a51de48653b354d91af11d1fe447a265734bb79879dd3701e44bd934c61081",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.new-york.ana.us.v1.lesson-dialogue.3cc05e7e9ad1d72cab027cfd4b71a935": {
+      "normalizedText": "Would you like to volunteer at our community exchange? Here are the jobs and shifts.",
+      "phonemes": "wʊd juː lˈaɪk tə vˌɑːləntˈɪɹ æɾ ˌaʊɚ kəmjˈuːnᵻɾi ɛkstʃˈeɪndʒ? hˈɪɹ ɑːɹ ðə dʒˈɑːbz ænd ʃˈɪfts.",
+      "audio": {
+        "durationSeconds": 4.632,
+        "peakDbfs": -5.03,
+        "rmsDbfs": -22.54,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e2a8d2415a0900c46b07e8f33afbb0b075c24c91a1cffbdd3fba772345ba72dd",
+      "voiceProfileId": "new-york.ana.us.v1",
+      "voiceId": "af_sarah",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.abd487b67e86f2e93340b06c980bd28c": {
+      "normalizedText": "Volunteers welcome visitors at the art table on Friday from two to four.",
+      "phonemes": "vˌɑːləntˈɪɹz wˈɛlkʌm vˈɪzɪɾɚz æt ðɪ ˈɑːɹt tˈeɪbəl ˌɔn fɹˈaɪdeɪ fɹʌm tˈuː tə fˈɔːɹ.",
+      "audio": {
+        "durationSeconds": 4.68,
+        "peakDbfs": -4.07,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8bbf927e61ddb4aaa6712a0551a4dc363aec96dc6fbfe30fd0aa78074f218682",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.6d9ccdc58a59d07d58cdf57ba1467509": {
+      "normalizedText": "I'm available on Friday from two to four.",
+      "phonemes": "aɪm ɐvˈeɪləbəl ˌɔn fɹˈaɪdeɪ fɹʌm tˈuː tə fˈɔːɹ.",
+      "audio": {
+        "durationSeconds": 2.352,
+        "peakDbfs": -5.78,
+        "rmsDbfs": -22.74,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e7790fa2137ded7c3e319b2af3955e4508ec43e76fe5cc30124ae6859d53e997",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.b96927a248ed7f30bcef2682ff081cc2": {
+      "normalizedText": "What time does the shift start? What time does it end?",
+      "phonemes": "wˌʌt tˈaɪm dˈʌz ðə ʃˈɪft stˈɑːɹt? wˌʌt tˈaɪm dˈʌz ɪɾ ˈɛnd?",
+      "audio": {
+        "durationSeconds": 2.928,
+        "peakDbfs": -5.96,
+        "rmsDbfs": -22.65,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "925edcd45ed9f9c8e810463d21c6fe2d71dd351a1828e7c9999d4f149f041a9b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.46a2f4c4e111411fbd32402abd6c1b6f": {
+      "normalizedText": "Community exchange information: greet visitors and help with books. Shifts start at ten a.m., noon, and two p.m.",
+      "phonemes": "kəmjˈuːnᵻɾi ɛkstʃˈeɪndʒ ˌɪnfɚmˈeɪʃən: ɡɹˈiːt vˈɪzɪɾɚz ænd hˈɛlp wɪð bˈʊks. ʃˈɪfts stˈɑːɹt æt tˈɛn ˈeɪ.ˈɛm., nˈuːn, ænd tˈuː pˈiː.ˈɛm.",
+      "audio": {
+        "durationSeconds": 8.064,
+        "peakDbfs": -3.04,
+        "rmsDbfs": -22.48,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "39c329164c3da036e9d9ccba8e371b466b3c98b9a05f4033bd9213ba90de331e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.7cd897f060a7d2d60a746ac128d704dd": {
+      "normalizedText": "The practice profile is for a fictional volunteer. I'm free in the afternoon. I can help at four forty.",
+      "phonemes": "ðə pɹˈæktɪs pɹˈoʊfaɪl ɪz fɚɹə fˈɪkʃənəl vˌɑːləntˈɪɹ. aɪm fɹˈiː ɪnðɪ ˌæftɚnˈuːn. aɪ kæn hˈɛlp æt fˈɔːɹ fˈɔːɹɾi.",
+      "audio": {
+        "durationSeconds": 6.312,
+        "peakDbfs": -3.75,
+        "rmsDbfs": -22.53,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "dffb0ecb95aae85e4e535cbd78d39411fdb0753f274b6693ddffae0c721eb9b6",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.127a178a1b90d5a2ac31b135c5d08a16": {
+      "normalizedText": "When does the shift start? I can help at three thirty.",
+      "phonemes": "wˌɛn dˈʌz ðə ʃˈɪft stˈɑːɹt? aɪ kæn hˈɛlp æt θɹˈiː θˈɜːɾi.",
+      "audio": {
+        "durationSeconds": 2.976,
+        "peakDbfs": -3.15,
+        "rmsDbfs": -22.96,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "244866527b2b1799e00ae148fdf33d92207caf75121e88628de4ca9dc3d8d2c5",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.12d47be6b295f7efa1b4ab20f7f77bf1": {
+      "normalizedText": "I would like a name tag.",
+      "phonemes": "aɪ wʊd lˈaɪk ɐ nˈeɪm tˈæɡ.",
+      "audio": {
+        "durationSeconds": 1.44,
+        "peakDbfs": -3.24,
+        "rmsDbfs": -22.93,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "33a8d50e02a66407d2e8967a8b3ab24b1b5659f75ed55b65e3fad3d25d1ab1a4",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.966d4af2394e5a384ec328118982a9aa": {
+      "normalizedText": "I'd like to help at the art table because I enjoy helping people.",
+      "phonemes": "aɪd lˈaɪk tə hˈɛlp æt ðɪ ˈɑːɹt tˈeɪbəl bɪkˈʌz aɪ ɛndʒˈɔɪ hˈɛlpɪŋ pˈiːpəl.",
+      "audio": {
+        "durationSeconds": 3.792,
+        "peakDbfs": -5.12,
+        "rmsDbfs": -22.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0e30c38ce7513fa64f90379f271bc903af53b4a0983e4ea92ab399fc62229397",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.9e8cd154dc36641b0e6d7bac7b551cfb": {
+      "normalizedText": "Because I like art, I would like to help the team.",
+      "phonemes": "bɪkˈʌz aɪ lˈaɪk ˈɑːɹt, aɪ wʊd lˈaɪk tə hˈɛlp ðə tˈiːm.",
+      "audio": {
+        "durationSeconds": 2.688,
+        "peakDbfs": -5.68,
+        "rmsDbfs": -22.7,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "9b2c074b4c9eedea54953ac083297da10f2fe5fd8010d9c1741e0cc02791fd45",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.b02f01320315d2edd97ecb5e7c1d00f1": {
+      "normalizedText": "I helped at the art table yesterday.",
+      "phonemes": "aɪ hˈɛlpt æt ðɪ ˈɑːɹt tˈeɪbəl jˈɛstɚdˌeɪ.",
+      "audio": {
+        "durationSeconds": 1.992,
+        "peakDbfs": -5.75,
+        "rmsDbfs": -22.77,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c7936c88d0c124bbd72bc1522dcb6a159b16ff73f9d23f360d391494b547e4ed",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.74464089cdc670f17058bf373b20438a": {
+      "normalizedText": "Last week, I sorted books at school.",
+      "phonemes": "lˈæst wˈiːk, aɪ sˈɔːɹɾᵻd bˈʊks æt skˈuːl.",
+      "audio": {
+        "durationSeconds": 2.184,
+        "peakDbfs": -6.78,
+        "rmsDbfs": -22.76,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d1b2c633d2e139675a44916a8b79347314ce83c17807e3356e5df4df8044ba5d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.5e5ba435c6b9e76dc35374704727e3c2": {
+      "normalizedText": "I'd like to help at the art table. I'm available on Friday from two to four. Last week, I helped a visitor. What time does the shift start?",
+      "phonemes": "aɪd lˈaɪk tə hˈɛlp æt ðɪ ˈɑːɹt tˈeɪbəl. aɪm ɐvˈeɪləbəl ˌɔn fɹˈaɪdeɪ fɹʌm tˈuː tə fˈɔːɹ. lˈæst wˈiːk, aɪ hˈɛlpt ɐ vˈɪzɪɾɚ. wˌʌt tˈaɪm dˈʌz ðə ʃˈɪft stˈɑːɹt?",
+      "audio": {
+        "durationSeconds": 8.52,
+        "peakDbfs": -4.04,
+        "rmsDbfs": -22.52,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "aac1d2d91f0d089e4f3e772d21acc688e86f45ed5a5abcc36aea782e5a21ff3f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.317c6fd4bfce914d39ea539c9f3879b5": {
+      "normalizedText": "Last month, I greeted visitors at a school event. I helped with the photo table.",
+      "phonemes": "lˈæst mˈʌnθ, aɪ ɡɹˈiːɾᵻd vˈɪzɪɾɚz æɾə skˈuːl ᵻvˈɛnt. aɪ hˈɛlpt wɪððə fˈoʊɾoʊ tˈeɪbəl.",
+      "audio": {
+        "durationSeconds": 4.944,
+        "peakDbfs": -6.4,
+        "rmsDbfs": -22.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3543cf231011e4e2a7b8322643d6d01698f64ddbdcc5d55930ed7cf05febf41d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.assessment.aae5a655efe54c56c986d042b1f2f413": {
+      "normalizedText": "I would like to volunteer. I can help at three thirty. Last month, I helped at a photo event. What time does the shift start?",
+      "phonemes": "aɪ wʊd lˈaɪk tə vˌɑːləntˈɪɹ. aɪ kæn hˈɛlp æt θɹˈiː θˈɜːɾi. lˈæst mˈʌnθ, aɪ hˈɛlpt æɾə fˈoʊɾoʊ ᵻvˈɛnt. wˌʌt tˈaɪm dˈʌz ðə ʃˈɪft stˈɑːɹt?",
+      "audio": {
+        "durationSeconds": 7.464,
+        "peakDbfs": -3.3,
+        "rmsDbfs": -22.54,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "bf2dd5e2bdcfd94218e16644105c3c4b565b8f885410ace448626c0fc6b2271e",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.new-york.ana.us.v1.npc-reply.318cd4f02cf016a117690985528176a6": {
+      "normalizedText": "The greeting desk shift starts at one on Saturday. We welcome visitors until three.",
+      "phonemes": "ðə ɡɹˈiːɾɪŋ dˈɛsk ʃˈɪft stˈɑːɹts æt wˈʌn ˌɔn sˈæɾɚdˌeɪ. wiː wˈɛlkʌm vˈɪzɪɾɚz ʌntˈɪl θɹˈiː.",
+      "audio": {
+        "durationSeconds": 4.8,
+        "peakDbfs": -4.73,
+        "rmsDbfs": -22.54,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "884267b3bd965b5e2fabfbd0d0b0b83b001d312063cc0728d782ff22102e7ed5",
+      "voiceProfileId": "new-york.ana.us.v1",
+      "voiceId": "af_sarah",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.pronunciation.32567fa71467a84ce0b75b8cdd4de3f2": {
+      "normalizedText": "I'd like to volunteer. I can help at two. Last week, I helped at a photo event. What time does the shift start?",
+      "phonemes": "aɪd lˈaɪk tə vˌɑːləntˈɪɹ. aɪ kæn hˈɛlp æt tˈuː. lˈæst wˈiːk, aɪ hˈɛlpt æɾə fˈoʊɾoʊ ᵻvˈɛnt. wˌʌt tˈaɪm dˈʌz ðə ʃˈɪft stˈɑːɹt?",
+      "audio": {
+        "durationSeconds": 6.888,
+        "peakDbfs": -3.73,
+        "rmsDbfs": -22.51,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6910d28ac5a8f0a45c91a66cddcf2dd02b71625e5d2d53c817c251998bce78a2",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.new-york.ana.us.v1.npc-reply.b77a9ca32133dfaf05e4255864d2889c": {
+      "normalizedText": "Thanks for your note. I'll read it before I set the shifts.",
+      "phonemes": "θˈæŋks fɔːɹ jʊɹ nˈoʊt. aɪl ɹˈiːd ɪt bᵻfˌɔːɹ aɪ sˈɛt ðə ʃˈɪfts.",
+      "audio": {
+        "durationSeconds": 3.072,
+        "peakDbfs": -3.9,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0373134bc1fd755dee03cbaffc573d037f5b164e3ffacc5ba58859af3980b071",
+      "voiceProfileId": "new-york.ana.us.v1",
+      "voiceId": "af_sarah",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.new-york.mei.us.v1.assessment.efbc0fe068caed617ea4efdcbae2d2a8": {
+      "normalizedText": "The ferry takes twenty minutes and costs seven Hong Kong dollars. The taxi takes fifteen minutes and costs fifty Hong Kong dollars.",
+      "phonemes": "ðə fˈɛɹi tˈeɪks twˈɛnti mˈɪnɪts ænd kˈɔsts sˈɛvən hˈɑːŋ kˈɑːŋ dˈɑːlɚz. ðə tˈæksi tˈeɪks fˈɪftiːn mˈɪnɪts ænd kˈɔsts fˈɪfti hˈɑːŋ kˈɑːŋ dˈɑːlɚz.",
+      "audio": {
+        "durationSeconds": 7.2,
+        "peakDbfs": -2.64,
+        "rmsDbfs": -23.06,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6aeac668f0277aa81f41239942d8434de1359f7590ab18305c09ad6a4d7c4e45",
+      "voiceProfileId": "new-york.mei.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.new-york.mei.us.v1.assessment.30bbff945e1fd69560e15f515b91962b": {
+      "normalizedText": "The MTR takes eleven minutes and costs sixteen Hong Kong dollars. The ferry takes nineteen minutes and costs nine Hong Kong dollars.",
+      "phonemes": "ðə ˌɛm tˌiː ˈɑɹ tˈeɪks ᵻlˈɛvən mˈɪnɪts ænd kˈɔsts sˈɪkstiːn hˈɑːŋ kˈɑːŋ dˈɑːlɚz. ðə fˈɛɹi tˈeɪks nˈaɪntiːn mˈɪnɪts ænd kˈɔsts nˈaɪn hˈɑːŋ kˈɑːŋ dˈɑːlɚz.",
+      "audio": {
+        "durationSeconds": 7.656,
+        "peakDbfs": -4.18,
+        "rmsDbfs": -22.53,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e565e5f763b6522a2c3e19782ce85a1582e10eb34612c05c66525d38c4da20e5",
+      "voiceProfileId": "new-york.mei.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.new-york.mei.us.v1.assessment.60ac4ceb50567a98694fa12fab1cf456": {
+      "normalizedText": "The taxi costs fifty-five Hong Kong dollars and takes fourteen minutes. The MTR costs fourteen Hong Kong dollars and takes nine minutes.",
+      "phonemes": "ðə tˈæksi kˈɔsts fˈɪftifˈaɪv hˈɑːŋ kˈɑːŋ dˈɑːlɚz ænd tˈeɪks fˈɔːɹtiːn mˈɪnɪts. ðə ˌɛm tˌiː ˈɑɹ kˈɔsts fˈɔːɹtiːn hˈɑːŋ kˈɑːŋ dˈɑːlɚz ænd tˈeɪks nˈaɪn mˈɪnɪts.",
+      "audio": {
+        "durationSeconds": 7.896,
+        "peakDbfs": -2.38,
+        "rmsDbfs": -22.81,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3eaa5e8acc8c0a891249e7956992614499890fb04e85efaaa36bf1971d2d09e0",
+      "voiceProfileId": "new-york.mei.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.assessment.369d4bc13510aab0e13d367a24e134ba": {
+      "normalizedText": "The ferry is the cheapest option, but it is too slow for Noah. The MTR is fast enough.",
+      "phonemes": "ðə fˈɛɹi ɪz ðə tʃˈiːpɪst ˈɑːpʃən, bˌʌt ɪɾ ɪz tˈuː slˈoʊ fɔːɹ nˈoʊʌ. ðə ˌɛm tˌiː ˈɑɹ ɪz fˈæst ɪnˈʌf.",
+      "audio": {
+        "durationSeconds": 6.12,
+        "peakDbfs": -3.86,
+        "rmsDbfs": -22.54,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "63e9bcd9b2a8022fbf228bcb33ff88f03791ade8ae774414b11bdadd5b15e648",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.assessment.acbd3b6079797533b419975781a32e6e": {
+      "normalizedText": "The taxi is the fastest option, but it is too expensive for Vera. The MTR is cheap enough, but it is too slow. The ferry is fast enough and cheap enough.",
+      "phonemes": "ðə tˈæksi ɪz ðə fˈæstɪst ˈɑːpʃən, bˌʌt ɪɾ ɪz tˈuː ɛkspˈɛnsɪv fɔːɹ vˈiəɹə. ðə ˌɛm tˌiː ˈɑɹ ɪz tʃˈiːp ɪnˈʌf, bˌʌt ɪɾ ɪz tˈuː slˈoʊ. ðə fˈɛɹi ɪz fˈæst ɪnˈʌf ænd tʃˈiːp ɪnˈʌf.",
+      "audio": {
+        "durationSeconds": 10.704,
+        "peakDbfs": -3.58,
+        "rmsDbfs": -22.47,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ab72e950b70b26b6f7e71d8cd5d8fab8395d8e9a94c40bdc2b387005127fd3e4",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.assessment.15a20df6946c8bf10b7c3090edce6bbf": {
+      "normalizedText": "The MTR is the cheapest option, but it is too slow for Ari. The ferry is fast enough, but it is too expensive. The taxi is fast enough and cheap enough.",
+      "phonemes": "ðə ˌɛm tˌiː ˈɑɹ ɪz ðə tʃˈiːpɪst ˈɑːpʃən, bˌʌt ɪɾ ɪz tˈuː slˈoʊ fɔːɹ ˈɑːɹɹi. ðə fˈɛɹi ɪz fˈæst ɪnˈʌf, bˌʌt ɪɾ ɪz tˈuː ɛkspˈɛnsɪv. ðə tˈæksi ɪz fˈæst ɪnˈʌf ænd tʃˈiːp ɪnˈʌf.",
+      "audio": {
+        "durationSeconds": 10.848,
+        "peakDbfs": -2.35,
+        "rmsDbfs": -22.46,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "56848011df572bb1a0a0ee6ee70e43ad118c7225fc1b9fc7bb77ca479cd500f3",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.new-york.mei.us.v1.assessment.adb6b0d937b8940b60acc85482b122d6": {
+      "normalizedText": "The elevator at the South Entrance is out of service. To reach the ferry, use the North Entrance. The ferry arrives at noon.",
+      "phonemes": "ðɪ ˈɛlɪvˌeɪɾɚɹ æt ðə sˈaʊθ ˈɛntɹəns ɪz ˌaʊɾəv sˈɜːvɪs. tə ɹˈiːtʃ ðə fˈɛɹi, jˈuːs ðə nˈɔːɹθ ˈɛntɹəns. ðə fˈɛɹi ɚɹˈaɪvz æt nˈuːn.",
+      "audio": {
+        "durationSeconds": 6.552,
+        "peakDbfs": -3.44,
+        "rmsDbfs": -22.53,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "aa001dba4a8a1aebf271f3400981ea8d9e0e08a70822f3986a7894bb021e1145",
+      "voiceProfileId": "new-york.mei.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.new-york.mei.us.v1.assessment.3d80808f0d09ee8f2f4a5b5f470fea1a": {
+      "normalizedText": "The elevator at the East Entrance is out of service. Use the West Entrance to reach the MTR. The MTR now arrives at nine twenty-five.",
+      "phonemes": "ðɪ ˈɛlɪvˌeɪɾɚɹ æt ðɪ ˈiːst ˈɛntɹəns ɪz ˌaʊɾəv sˈɜːvɪs. jˈuːz ðə wˈɛst ˈɛntɹəns tə ɹˈiːtʃ ðə ˌɛm tˌiː ˈɑɹ. ðə ˌɛm tˌiː ˈɑɹ nˈaʊ ɚɹˈaɪvz æt nˈaɪn twˈɛntifˈaɪv.",
+      "audio": {
+        "durationSeconds": 8.208,
+        "peakDbfs": -2.99,
+        "rmsDbfs": -22.52,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1b34cc0de33588429dccbcf9b3e58a6a15a1774251f553d181a85f917d3f61a8",
+      "voiceProfileId": "new-york.mei.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.new-york.mei.us.v1.assessment.775a72f8d28ac171e5d8a5f5a7cddae4": {
+      "normalizedText": "The elevator at the North Entrance is out of service. Use the South Entrance to reach the ferry. The ferry now arrives at ten thirty.",
+      "phonemes": "ðɪ ˈɛlɪvˌeɪɾɚɹ æt ðə nˈɔːɹθ ˈɛntɹəns ɪz ˌaʊɾəv sˈɜːvɪs. jˈuːz ðə sˈaʊθ ˈɛntɹəns tə ɹˈiːtʃ ðə fˈɛɹi. ðə fˈɛɹi nˈaʊ ɚɹˈaɪvz æt tˈɛn θˈɜːɾi.",
+      "audio": {
+        "durationSeconds": 7.128,
+        "peakDbfs": -2.85,
+        "rmsDbfs": -22.53,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e17df33118c2dad65c5e484a1ba417af5736cecf708c9bab0d4d07da0fca25e9",
+      "voiceProfileId": "new-york.mei.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.assessment.ffa5de580a5c716a0ad12a0f01d1651a": {
+      "normalizedText": "I'd like to volunteer. I can help at two. Last week, I helped at a photo event.",
+      "phonemes": "aɪd lˈaɪk tə vˌɑːləntˈɪɹ. aɪ kæn hˈɛlp æt tˈuː. lˈæst wˈiːk, aɪ hˈɛlpt æɾə fˈoʊɾoʊ ᵻvˈɛnt.",
+      "audio": {
+        "durationSeconds": 4.896,
+        "peakDbfs": -4.11,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5c42be756498456fdadae40c012b430eeaa62c2e0de012e0c53a12a84f0520fb",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.assessment.e3db7a04f6c78f74987033daab34720e": {
+      "normalizedText": "I'd like to volunteer. I can help at five. Last month, I greeted visitors at a photo event.",
+      "phonemes": "aɪd lˈaɪk tə vˌɑːləntˈɪɹ. aɪ kæn hˈɛlp æt fˈaɪv. lˈæst mˈʌnθ, aɪ ɡɹˈiːɾᵻd vˈɪzɪɾɚz æɾə fˈoʊɾoʊ ᵻvˈɛnt.",
+      "audio": {
+        "durationSeconds": 5.832,
+        "peakDbfs": -5.54,
+        "rmsDbfs": -22.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "577fc14174bf46f2168262c48bd4951723f6bd503a69a8d4dfb12813abadfa90",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.assessment.2680ea4043e05b46f2540ec8d790e615": {
+      "normalizedText": "I would like to volunteer. I can help at four thirty. Last week, I helped at a community event.",
+      "phonemes": "aɪ wʊd lˈaɪk tə vˌɑːləntˈɪɹ. aɪ kæn hˈɛlp æt fˈɔːɹ θˈɜːɾi. lˈæst wˈiːk, aɪ hˈɛlpt æɾə kəmjˈuːnᵻɾi ᵻvˈɛnt.",
+      "audio": {
+        "durationSeconds": 5.712,
+        "peakDbfs": -3,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4f497b9e27bcaf8a94650d8475484c614a5321c43a3d92ab65c3a20ddd8f25ba",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    }
+  },
+  "exceptions": []
+}
