@@ -75,7 +75,7 @@ The focused core 19 and voice 3 upgrade suite passed both cases against catalog 
 
 [Chapter package checks](CHAPTER_PACKS.md#hong-kong-rpg-delivery) · [Voice coverage report](PHASE_5D_VOICE_COVERAGE.json)
 
-Both complete offline browser paths passed in the 390 × 844 preflight. It used the installed recordings, exercised the two different arrival results and reached the existing Toronto entry. The final browser run covers both paths, direct Study and the interrupted update and recovery against the definitive catalog. [Browser suite](../tests/e2e/hong-kong.spec.ts)
+Both complete offline browser paths passed in the 390 × 844 preflight. It used the installed recordings, exercised the two different arrival results and reached the existing Toronto entry. All four Hong Kong browser tests passed against the definitive catalog, including direct Study and the interrupted update and recovery. The atlas regression passed with the current RPG and preserved both historical and current card evidence. [Browser suite](../tests/e2e/hong-kong.spec.ts)
 
 Phone-size captures show the traveler interview, comparison, ranking, detour, volunteer interview and Toronto invitation. [Travelers](screenshots/hong-kong/01-traveler-needs.jpg) · [Comparison](screenshots/hong-kong/02-comparison.jpg) · [Ranking](screenshots/hong-kong/03-route-ranking.jpg) · [Detour](screenshots/hong-kong/04-route-detour.jpg) · [Volunteer interview](screenshots/hong-kong/05-volunteer-interview.jpg) · [Toronto invitation](screenshots/hong-kong/06-toronto-invitation.jpg)
 

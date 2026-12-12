@@ -75,7 +75,7 @@ Las dos pruebas específicas de actualización del núcleo 19 y la voz 3 pasaron
 
 [Comprobaciones de paquetes](CHAPTER_PACKS.es-419.md#distribución-de-la-aventura-de-hong-kong) · [Informe de cobertura de voz](PHASE_5D_VOICE_COVERAGE.json)
 
-Los dos recorridos completos sin conexión pasaron en la prueba preliminar del navegador a 390 × 844. Se usaron las grabaciones instaladas, se comprobaron los dos resultados de llegada y se alcanzó la entrada existente de Toronto. La ejecución final cubre ambos recorridos, el acceso directo de Estudio y la actualización interrumpida con recuperación en el catálogo definitivo. [Suite de navegador](../tests/e2e/hong-kong.spec.ts)
+Las dos rutas completas sin conexión pasaron en la prueba preliminar de navegador a 390 × 844. Se usaron las grabaciones instaladas, se verificaron las dos horas de llegada y se abrió la ficha vigente de Toronto. Pasaron las cuatro pruebas de Hong Kong con el catálogo definitivo, incluido el acceso directo a Estudio y la recuperación de una actualización interrumpida. También pasó la prueba del atlas con la aventura vigente y la evidencia de ambas versiones de la tarjeta. [Suite de navegador](../tests/e2e/hong-kong.spec.ts)
 
 Las capturas en tamaño de teléfono muestran la entrevista con viajeros, la comparación, la clasificación, el desvío, la entrevista de voluntariado y la invitación a Toronto. [Viajeros](screenshots/hong-kong/01-traveler-needs.jpg) · [Comparación](screenshots/hong-kong/02-comparison.jpg) · [Clasificación](screenshots/hong-kong/03-route-ranking.jpg) · [Desvío](screenshots/hong-kong/04-route-detour.jpg) · [Entrevista de voluntariado](screenshots/hong-kong/05-volunteer-interview.jpg) · [Invitación a Toronto](screenshots/hong-kong/06-toronto-invitation.jpg)
 
