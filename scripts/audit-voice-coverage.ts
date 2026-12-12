@@ -25,8 +25,10 @@ import registry from '../content/voice/profiles.v1.json';
 import { getVoiceCharacterId, getVoiceProfile } from '../content/voice/registry';
 import { checkSplitVoicePack } from './chapter-voice-packs';
 import {
+  matchProductionVoice,
   originalCourse,
   pronunciationContext,
+  requestedPurpose,
   voiceRequirements,
   type VoiceRequirement,
 } from './audit-voice-requirements';
@@ -194,25 +196,6 @@ async function assetSources() {
   };
 }
 
-function voicePurpose({ purpose, category }: VoiceRequirement) {
-  if (category === 'dialogue') return 'lesson-dialogue';
-  if (category === 'fixed-npc-dialogue') return 'story-dialogue';
-  if (category === 'travel-dialogue') return 'lesson-dialogue';
-  if (category === 'travel-model') return 'pronunciation';
-  if (purpose === 'guidance') return 'story-guide';
-  return purpose === 'teaching' || purpose === 'dialogue' || category === 'travel-vocabulary'
-    ? category === purpose
-      ? 'reference'
-      : category
-    : purpose;
-}
-
-function requestedPurpose(requirement: VoiceRequirement) {
-  if (requirement.entry === 'TravelFlow' && requirement.category === 'fixed-npc-dialogue')
-    return 'lesson-dialogue';
-  return voicePurpose(requirement);
-}
-
 function materialRevision(pack: ChapterPack, requirement: VoiceRequirement) {
   if (requirement.entry === 'StoryAdventure' && pack.story)
     return String(pack.story.adventure.revision);
@@ -272,28 +255,19 @@ function resolve(
         ? npcVoiceKey(text)
         : undefined;
   let asset: Asset | undefined;
-  if (manifest) {
+  if (manifest && production) {
+    const match = matchProductionVoice(manifest, requirement, historical);
+    if (match) asset = { id: match.assetId, ...match.asset, source: 'voice-pack' };
+  } else if (manifest) {
     const options = { phrase: text, key, assessment, purpose: requestedPurpose(requirement) };
-    const profile = getVoiceProfile(characterId);
     const match =
       findVoiceAsset(manifest, chapterId, {
         ...options,
-        ...((!assessment || recordingContext) && { characterId }),
-        ...(production &&
-          (!assessment || recordingContext) &&
-          profile && {
-            profileId: profile.voiceProfileId,
-            locale: profile.locale,
-            accent: profile.accent,
-          }),
-        context: assessment ? recordingContext : context,
+        ...(!assessment && { characterId, context }),
       }) ??
-      (!production &&
-        !assessment &&
-        findVoiceAsset(manifest, chapterId, { ...options, purpose: undefined })) ??
-      (!production && dynamic && findVoiceAsset(manifest, chapterId, { phrase: text }));
-    if (match && (!recordingContext || match.asset.context === recordingContext))
-      asset = { id: match.assetId, ...match.asset, source: 'voice-pack' };
+      (!assessment && findVoiceAsset(manifest, chapterId, { ...options, purpose: undefined })) ??
+      (dynamic && findVoiceAsset(manifest, chapterId, { phrase: text }));
+    if (match) asset = { id: match.assetId, ...match.asset, source: 'voice-pack' };
   }
   if (!asset && !manifest) {
     const legacyKey = key && Object.hasOwn(pack.audio, key) ? key : text;

@@ -4,7 +4,6 @@ import { join } from 'node:path';
 import {
   assessmentRecordingKey,
   assessmentVoiceKey,
-  CHAPTER_CATALOG_FILE,
   chapterCatalogSchema,
   findVoiceAsset,
   npcVoiceKey,
@@ -32,6 +31,7 @@ import {
 const chapterId = 'miami';
 const coreRevision = 23;
 const voiceRevision = 4;
+const catalogFile = 'catalog-v21.json';
 const root = new URL('../apps/mobile/public/chapter-packs/', import.meta.url);
 const qualityFile = new URL('../docs/PHASE_5D_MIAMI_VOICE_QUALITY.json', import.meta.url);
 const priorQualityFile = new URL('../docs/PHASE_5D_VOICE_QUALITY.json', import.meta.url);
@@ -39,7 +39,6 @@ const file = (path: string) => new URL(path, root);
 const json = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`;
 
 async function publish(inventoryFile: string, candidateDirs: string[]) {
-  assert.equal(CHAPTER_CATALOG_FILE, 'catalog-v21.json');
   const catalog = chapterCatalogSchema.parse(await readJson(file('catalog-v20.json')));
   const previousEntry = catalog.chapters[chapterId];
   const previousReference = previousEntry.voicePack;
@@ -230,7 +229,7 @@ async function publish(inventoryFile: string, candidateDirs: string[]) {
     sizeBytes: coreBody.length,
     voicePack: reference,
   };
-  await writeImmutable(file(CHAPTER_CATALOG_FILE), json(catalog));
+  await writeImmutable(file(catalogFile), json(catalog));
   console.log(
     `${chapterId}: ${inventory.length} requirements, ${Object.keys(quality).length} newly verified voice identities, ${manifest.chunks.length} chunks`,
   );

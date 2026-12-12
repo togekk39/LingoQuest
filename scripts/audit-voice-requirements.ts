@@ -1,8 +1,14 @@
-import type { ChapterPack, CourseLesson, CoursePayload } from '@lingoquest/course-pack';
+import {
+  findVoiceAsset,
+  type ChapterPack,
+  type CourseLesson,
+  type CoursePayload,
+  type VoicePackManifest,
+} from '@lingoquest/course-pack';
 import { route } from '../packages/offline-engine/src/travel-route';
 import type { StoryDefinition } from '../packages/offline-engine/src/story';
 import { chapter } from '../packages/offline-engine/src/travel-content';
-import { voicePreviews } from '../content/voice/registry';
+import { getVoiceCharacterId, getVoiceProfile, voicePreviews } from '../content/voice/registry';
 import { travelListeningVoice, travelVocabularyVoice } from '../content/voice/travel-voice';
 import bundled from '../apps/mobile/src/content/bundled-course.json';
 import { chapterAdventures } from './chapter-adventures';
@@ -64,6 +70,48 @@ export function pronunciationContext({ chapterId, activityId, text }: VoiceRequi
     reviewedPronunciations[`${chapterId}/${activityId}`] ??
     (/^[A-Z](?:[ -][A-Z])+[.!?]?$/.test(text) ? 'spelling' : undefined)
   );
+}
+
+export function requestedPurpose({ category, entry, purpose }: VoiceRequirement) {
+  if (
+    category === 'dialogue' ||
+    category === 'travel-dialogue' ||
+    (category === 'fixed-npc-dialogue' && entry === 'TravelFlow')
+  )
+    return 'lesson-dialogue';
+  if (category === 'fixed-npc-dialogue') return 'story-dialogue';
+  if (category === 'travel-model') return 'pronunciation';
+  if (purpose === 'guidance') return 'story-guide';
+  return purpose === 'teaching' || purpose === 'dialogue' || category === 'travel-vocabulary'
+    ? category === purpose
+      ? 'reference'
+      : category
+    : purpose;
+}
+
+export function matchProductionVoice(
+  manifest: VoicePackManifest,
+  requirement: VoiceRequirement,
+  historical = false,
+) {
+  const { chapterId, text, purpose, context, characterIdHint, speaker } = requirement;
+  const assessment = purpose === 'assessment';
+  const recordingContext = historical ? undefined : requirement.recordingContext;
+  const characterId = getVoiceCharacterId(chapterId, characterIdHint ?? speaker);
+  const profile = getVoiceProfile(characterId);
+  const match = findVoiceAsset(manifest, chapterId, {
+    phrase: text,
+    purpose: requestedPurpose(requirement),
+    assessment,
+    context: assessment ? recordingContext : context,
+    ...((!assessment || recordingContext) && {
+      characterId,
+      profileId: profile?.voiceProfileId,
+      locale: profile?.locale,
+      accent: profile?.accent,
+    }),
+  });
+  if (match && (!recordingContext || match.asset.context === recordingContext)) return match;
 }
 
 export function voiceRequirements(packs: Record<string, ChapterPack>) {

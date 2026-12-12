@@ -3473,6 +3473,7 @@ export class OfflineEngine {
                 version,
                 requires: step.requires,
                 targets: step.targets,
+                scenarioTurn: step.scenarioTurn,
               },
             ]
           : [],

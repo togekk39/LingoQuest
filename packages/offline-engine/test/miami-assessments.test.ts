@@ -52,6 +52,122 @@ test('Miami grades the requested form and context and gives credit to natural eq
   );
 });
 
+test('Miami repair and confirmation keys accept equivalent forms without changing facts or targets', () => {
+  const cases = [
+    {
+      id: 'miami-confirm-agreement',
+      accepted: ["Eva's tried this food.", 'Eva’s tried this food.'],
+      rejected: [
+        "Leo's tried this food.",
+        "Eva's tried this drink.",
+        "Eva's friend tried this food.",
+        'Eva is tried this food.',
+        'Eva has never tried this food.',
+        'Eva tried this food.',
+      ],
+    },
+    {
+      id: 'miami-confirm-finished-time',
+      accepted: ['Yesterday, Eva took a photo.', 'Yesterday Eva took a photo.'],
+      rejected: [
+        'Yesterday, Leo took a photo.',
+        'Last May, Eva took a photo.',
+        'Yesterday, Eva has taken a photo.',
+        "Yesterday, Eva didn't take a photo.",
+      ],
+    },
+    {
+      id: 'miami-confirm-timeline-fact',
+      accepted: ['Last May, Leo took a photo.', 'Last May Leo took a photo.'],
+      rejected: [
+        'Last May, Eva took a photo.',
+        'Last June, Leo took a photo.',
+        'Last May, Leo has taken a photo.',
+        'Last May, Leo tried kayaking.',
+      ],
+    },
+    {
+      id: 'miami-confirm-ready-state',
+      accepted: [
+        'Eva has not yet packed the suitcase.',
+        "Eva hasn't yet packed the suitcase.",
+        'Eva hasn’t yet packed the suitcase.',
+        'Eva has not packed the suitcase yet.',
+      ],
+      rejected: [
+        'Kim has not yet packed the suitcase.',
+        'Eva has not yet packed the bag.',
+        'Eva has already packed the suitcase.',
+        'Eva has just packed the suitcase.',
+        "Eva didn't pack the suitcase yet.",
+      ],
+    },
+    {
+      id: 'miami-confirm-ready-agreement',
+      accepted: [
+        "Eva's already brought the water.",
+        'Eva’s already brought the water.',
+        'Eva has brought the water already.',
+      ],
+      rejected: [
+        "Kim's already brought the water.",
+        "Eva's already brought the blanket.",
+        'Eva has just brought the water.',
+        'Eva has not brought the water yet.',
+        'Eva already brought the water.',
+      ],
+    },
+    {
+      id: 'miami-repair-agreement',
+      accepted: ["Kim's taken photos.", 'Kim’s taken photos.'],
+      rejected: ['Kim is taken photos.', "Nico's taken photos."],
+    },
+    {
+      id: 'miami-repair-finished-time',
+      accepted: ['Last June, Kim took a photo.'],
+      rejected: ['Last July, Kim took a photo.', 'Last June, Kim has taken a photo.'],
+    },
+    {
+      id: 'miami-repair-ready-state',
+      accepted: ["She hasn't yet printed the tickets.", 'She has not yet printed the tickets.'],
+      rejected: ['She has printed the tickets.', 'She has not yet bought the tickets.'],
+    },
+    {
+      id: 'miami-confirm-participle',
+      accepted: ['Leo’s taken photos.'],
+      rejected: ["Leo's took photos.", 'Leo is taken photos.'],
+    },
+    {
+      id: 'miami-confirm-ready-adverb',
+      accepted: ["Ana's just brought the blanket."],
+      rejected: ["Ana's already brought the blanket."],
+    },
+    {
+      id: 'miami-confirm-ready-auxiliary',
+      accepted: ['Leo hasn’t yet downloaded the tickets.'],
+      rejected: ['Leo has not yet printed the tickets.'],
+    },
+  ];
+  for (const { id, accepted, rejected } of cases) {
+    const item = miamiPractice.find((entry) => entry.id === id);
+    assert.ok(item, id);
+    for (const text of [item.exercise.acceptedAnswers[0], ...accepted]) {
+      assert.equal(judgeAnswer(item.exercise, { text }), 'target', `${id}: ${text}`);
+    }
+    for (const text of rejected) {
+      assert.equal(judgeAnswer(item.exercise, { text }), 'incorrect', `${id}: ${text}`);
+    }
+  }
+  for (const [item, text, outcome] of [
+    [miamiActivities.ever.writePositive, 'Kim’s taken photos.', 'target'],
+    [miamiActivities.ever.writePositive, 'Kim took photos.', 'communication_only'],
+    [miamiActivities.whenPast.writeDate, 'Last June, Kim took a photo.', 'target'],
+    [miamiActivities.ready.writeYet, 'Kim has not yet printed the tickets.', 'target'],
+  ] as const) {
+    assert.equal(judgeAnswer(item.exercise, { text }), outcome);
+  }
+});
+
 test('Miami declares guided repair and a distinct confirmation in the assessed modality', () => {
   const { ever, whenPast, ready, transfer } = miamiActivities;
   for (const source of [

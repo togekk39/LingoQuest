@@ -52,9 +52,9 @@ Exporta el inventario vigente con `npm run --silent voices:audit -- --requiremen
 
 ### Distribución de la aventura de Miami
 
-El catálogo v21 combina la revisión 23 del paquete base de Miami con la revisión de voz 4. Las entradas de los demás destinos se conservan desde v20. Los ID de la tarjeta y las lecciones de Miami siguen disponibles. La aventura nueva usa sus propias revisiones de material y actividades. Cada grabación de escucha tiene un alias específico de la actividad, vinculado al personaje y al texto exacto en inglés. El índice histórico de voz sigue disponible para clientes anteriores. [Validación de Miami](PHASE_5D_MIAMI_VALIDATION.es-419.md)
+El catálogo v21 combina la revisión 23 del paquete base de Miami con la revisión de voz 4. Las entradas de los demás destinos se conservan desde v20. Los ID de la tarjeta y las lecciones de Miami siguen disponibles. La aventura usa sus propias revisiones de material y actividades. Cada grabación de escucha tiene un alias específico de la actividad, vinculado al personaje y al texto exacto en inglés. El índice histórico de voz sigue disponible para clientes anteriores. [Validación de Miami](PHASE_5D_MIAMI_VALIDATION.es-419.md)
 
-Con el [entorno de voz y los modelos fijados](THIRD_PARTY_VOICE_RESOURCES.es-419.md) disponibles, arma el paquete base de Miami junto con el de voz. La auditoría provisional lee el nuevo paquete base y el audio de v20 para exportar el inventario antes de que exista el catálogo nuevo. Genera el inventario completo de Miami para incluir las evaluaciones nuevas. El ensamblador reutiliza las grabaciones previas válidas y escribe el manifiesto, los bloques, los datos de calidad y el catálogo nuevos.
+Para reproducir el paquete original de la aventura, usa la revisión del repositorio fijada al catálogo v21 y el [entorno de voz y los modelos fijados](THIRD_PARTY_VOICE_RESOURCES.es-419.md). La auditoría provisional lee el nuevo paquete base y el audio de v20 para exportar el inventario antes de que exista v21. Genera el inventario completo de Miami para incluir las evaluaciones nuevas. El ensamblador reutiliza las grabaciones previas válidas y escribe el manifiesto, los bloques, los datos de calidad y el catálogo nuevos.
 
 ```sh
 CHAPTER_PACK_REVISION=23 npm run packs:chapters -- --chapter=miami --core-only
@@ -64,6 +64,21 @@ work/voice-env/bin/python -B scripts/render-voice.py --requirements work/miami-v
   --models-dir work/voice-models --output work/miami-voice-render
 npx tsx scripts/publish-miami-voice.ts work/miami-voice.json work/miami-voice-render
 npm run voices:audit
+npm run voices:verify
+npm run packs:chapters -- --verify
+```
+
+### Correcciones de la validación de Miami
+
+El catálogo v22 combina la revisión 24 del paquete base de Miami con la revisión de voz 5. La revisión de voz 5 conserva los ID de los recursos, los alias, los bytes de los MP3 y los bloques de descarga de la revisión 4. Su lista de compatibilidad incluye las revisiones 23 y 24 del paquete base. La app puede reutilizar los audios verificados que ya están en el dispositivo. [Catálogo v22](../apps/mobile/public/chapter-packs/catalog-v22.json) · [Revisión de voz 5 de Miami](../apps/mobile/public/chapter-packs/voice/miami/5.json)
+
+Con v22 configurado como catálogo activo, genera el paquete base actualizado y reutiliza sus grabaciones verificadas. El ensamblador comprueba los audios anteriores y resuelve los requisitos de reproducción del capítulo actualizado antes de escribir el manifiesto y el catálogo nuevos.
+
+```sh
+CHAPTER_PACK_REVISION=24 npm run packs:chapters -- --chapter=miami --core-only
+npx tsx scripts/publish-compatible-voice.ts miami 24 5
+npm run voices:audit
+npm run voices:verify-integrity
 npm run voices:verify
 npm run packs:chapters -- --verify
 ```

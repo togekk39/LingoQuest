@@ -7,7 +7,7 @@
     "textOnlyChallengeItems": 124
   },
   "baselineCatalog": "catalog-v16.json",
-  "currentCatalog": "catalog-v21.json",
+  "currentCatalog": "catalog-v22.json",
   "scope": {
     "inventoryBasis": "playback occurrences by material, entry point, speaker, and text",
     "measuresAreStatic": true,
@@ -4358,20 +4358,20 @@
         }
       },
       "miami": {
-        "coreRevision": 23,
-        "materialRevision": 23,
-        "coreBytes": 1873877,
+        "coreRevision": 24,
+        "materialRevision": 24,
+        "coreBytes": 1874978,
         "embeddedClips": 0,
         "voiceAssets": 217,
         "voiceAssetIdentities": 320,
         "uniqueVoiceFiles": 243,
         "deliveryChunks": 3,
-        "totalDownloadBytes": 4832744,
+        "totalDownloadBytes": 4833855,
         "voicePack": {
           "id": "miami",
-          "revision": 4,
-          "sizeBytes": 207171,
-          "sha256": "a431b26e271fab51cd9af5288afdeee2c047e0656644b5cadf9b590aee48c805",
+          "revision": 5,
+          "sizeBytes": 207181,
+          "sha256": "1f6c3689d0e49c9e1df6d6f5bac2af5161e3b9fc63be83b27e5512191e81e8ba",
           "totalAssetBytes": 2751696
         }
       },

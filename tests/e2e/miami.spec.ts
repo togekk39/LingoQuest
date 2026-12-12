@@ -55,6 +55,23 @@ async function readPublishedMiamiPack(request: APIRequestContext) {
   return { missions, voiceReference: entry.voicePack };
 }
 
+async function installedMiamiRevision(page: Page) {
+  return page.evaluate(
+    () =>
+      new Promise<number | undefined>((resolve, reject) => {
+        const database = indexedDB.open('lingoquest-chapter-packs');
+        database.onerror = () => reject(database.error);
+        database.onsuccess = () => {
+          const db = database.result;
+          const pack = db.transaction('packs').objectStore('packs').get('miami');
+          pack.onsuccess = () => resolve(pack.result && JSON.parse(pack.result).revision);
+          pack.onerror = () => reject(pack.error);
+          db.close();
+        };
+      }),
+  );
+}
+
 async function explore(page: Page) {
   await page.goto('/');
   await page
@@ -146,7 +163,7 @@ const branches = {
       ['nico', 'When did you try kayaking?'],
     ],
     record: [
-      ['', 'Kim took a photo last June.'],
+      ['', 'Last June, Kim took a photo.'],
       ['', 'Nico tried kayaking last July.'],
     ],
     check: [
@@ -304,9 +321,9 @@ test('Miami completes its exchange and a separate picnic without a network or sy
             await capture(page, '04-checklist');
             restoredDraft = true;
           }
-          if (turn.intent === 'record' && mission.id === 'miami-photo' && probe === 0) {
+          if (step.id === 'miami-record-photo-details' && probe === 0) {
             const before = (await checkpoint())?.scenario;
-            await input(page, step.id).fill('Kim took a photo last July.');
+            await input(page, step.id).fill('Last July, Kim took a photo.');
             await input(page, step.id).press('Enter');
             await expect(feedback(page)).toBeVisible();
             expect((await checkpoint())?.result?.outcome).toBe('context_mismatch');
@@ -314,10 +331,36 @@ test('Miami completes its exchange and a separate picnic without a network or sy
             await capture(page, '03-timeline-feedback');
             await click(page, 'Intentar otra vez');
           }
+          if (step.id === 'miami-complete-preparations' && probe === 0) {
+            const before = (await checkpoint())?.scenario;
+            const evidenceCount = (await answerHistory(step.exercise.id)).length;
+            await input(page, step.id).fill("I've brought the water?");
+            await input(page, step.id).press('Enter');
+            await expect(feedback(page)).toContainText('Escribe una afirmación para registrarla.');
+            const asked = await checkpoint();
+            expect(asked?.result?.outcome).toBe('ungradable');
+            expect(asked?.result?.errorType).toBeUndefined();
+            expect(asked?.scenario).toEqual(before);
+            const attempts = (await answerHistory(step.exercise.id)).slice(evidenceCount);
+            expect(attempts.some(({ independent, error }) => independent || error)).toBe(false);
+            await click(page, 'Intentar otra vez');
+          }
           await input(page, step.id).fill(answer);
           await input(page, step.id).press('Enter');
           await expect(feedback(page)).toBeVisible();
           expect((await checkpoint())?.result?.outcome, `${step.id}: ${answer}`).toBe('target');
+          if (step.id === 'miami-record-photo-details' && probe === 0) {
+            expect((await checkpoint())?.scenario).toMatchObject({ records: ['kim-photo'] });
+            await expect(reply(page)).toContainText('I took it at the museum last June.');
+            expect((await answerHistory(step.exercise.id)).at(-1)).toMatchObject({
+              outcome: 'target',
+              independent: false,
+              retry: true,
+              targets: expect.arrayContaining([
+                { targetId: 'pattern.u07_l04.dated', dimension: 'writing' },
+              ]),
+            });
+          }
           if (!verifiedReply && turn.intent === 'experience' && person === 'nico') {
             await verifyRecordedReply(
               step.id,
@@ -542,21 +585,33 @@ test('the old Miami card receipt and U07 completion keep their scope after insta
   );
   expect((await state(page)).unifiedLearning.evidence).toContainEqual(receipt);
   await context.unroute(corruptPath);
+  const baseline: ChapterCatalog = await (
+    await request.get('/chapter-packs/catalog-v21.json')
+  ).json();
+  await context.route(route, (request) => request.fulfill({ json: baseline }));
   await page.reload();
+  await expect
+    .poll(() => installedMiamiRevision(page), { timeout: initialChapterTimeout })
+    .toBe(baseline.chapters.miami.revision);
   await openMiami(page);
-  const adventure = page.getByRole('button', exact('Explorar aventura de este capítulo'));
-  if (!(await adventure.isVisible())) {
-    await click(page, 'Cerrar y volver');
-    await expect(async () => {
-      await openMiami(page);
-      const ready = await adventure.isVisible();
-      if (!ready) await click(page, 'Cerrar y volver');
-      expect(ready).toBe(true);
-    }).toPass({ timeout: initialChapterTimeout });
-  }
+  await click(page, 'Explorar aventura de este capítulo');
+  await page.getByTestId('story-hotspot-miami-arrival-open').click();
+  await choice(page, 'miami-arrival-start');
+  const baselineCheckpoint = (await chapterState(page))?.travel.active;
+  expect(baselineCheckpoint).toMatchObject({ missionId: 'miami-arrival', contentRevision: 23 });
+  const baselineStep = baselineCheckpoint!.stepId!;
+  await expect(wrapper(page, baselineStep)).toBeVisible();
+
+  await context.unroute(route);
+  await page.reload();
+  await expect
+    .poll(() => installedMiamiRevision(page), { timeout: initialChapterTimeout })
+    .toBe(current.chapters.miami.revision);
   await readyOfflineShell(page, context);
-  await adventure.click();
-  await expect(page.getByTestId('story-scene-miami-arrival-scene')).toBeVisible();
+  await openMiami(page);
+  await click(page, 'Explorar aventura de este capítulo');
+  await expect(wrapper(page, baselineStep)).toBeVisible();
+  expect((await chapterState(page))?.travel.active).toEqual(baselineCheckpoint);
   const upgraded = await state(page);
   expect(upgraded.completedLessons).toEqual(expect.arrayContaining(['u07_l01', 'u07_l03']));
   expect(upgraded.unifiedLearning.evidence).toContainEqual(receipt);

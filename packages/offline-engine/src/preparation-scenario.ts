@@ -57,6 +57,7 @@ const markersByPattern = new Map([
   ['pattern.miami.ready-update', ['already', 'just']],
 ]);
 const coordinationIntents = new Set<Turn['intent']>(['commit', 'adjust', 'complete', 'confirm']);
+const terminalPunctuation = /[?.!]+$/;
 
 const normalized = (value: string) =>
   value
@@ -72,7 +73,7 @@ const normalized = (value: string) =>
     .replace(/\bhaven't\b/g, 'have not')
     .replace(/\s+/g, ' ')
     .trim()
-    .replace(/[?.!]+$/, '');
+    .replace(terminalPunctuation, '');
 const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const alternatives = (values: readonly string[]) =>
   '(?:' + values.map((value) => escape(normalized(value))).join('|') + ')';
@@ -131,6 +132,11 @@ export function preparationTurnReady(turn: Turn, state?: State) {
 
 export function preparationCanSelect(turn: Turn) {
   return ['experience', 'detail', 'check'].includes(turn.intent);
+}
+
+export function preparationQuestionNeedsClarification(turn: Turn, raw: string | undefined) {
+  const ending = terminalPunctuation.exec(raw?.trim() ?? '')?.[0];
+  return !preparationCanSelect(turn) && !!ending?.includes('?');
 }
 
 export function advancePreparationTurn(state: State, enteringCompletion: boolean): State {
@@ -282,11 +288,13 @@ function matchesRecord(fact: Fact, speaker: Person, input: string): MatchedClaus
   const object = alternatives([...fact.objects, 'it']);
   const time = alternatives(fact.detail.time);
   const place = fact.detail.place && `(?:at |in )?${alternatives(fact.detail.place)}`;
+  const factStatement = `${escape(normalized(speaker.name))} ${fact.verb.past} ${object}`;
+  const dateFirst = new RegExp(`^${time},? ${factStatement}${place ? `(?: ${place})?` : ''}$`);
+  if (dateFirst.test(input)) return { ...targetClause, marker: 'finished-time' };
+
   const firstDate = `(${time})`;
   const details = place ? `(?:${firstDate}(?: ${place})?|${place}(?: (${time}))?)` : firstDate;
-  const match = new RegExp(
-    `^${escape(normalized(speaker.name))} ${fact.verb.past} ${object} ${details}$`,
-  ).exec(input);
+  const match = new RegExp(`^${factStatement} ${details}$`).exec(input);
   if (!match) return;
   const [, dateBeforePlace, dateAfterPlace] = match;
   return {
@@ -653,6 +661,13 @@ export function evaluatePreparationTurn(
   if (!input || !/[a-z]/.test(input))
     return rejected(turn, 'Escribe una respuesta en inglés.', undefined, false);
   if (state.phase === 'complete') return rejected(turn, 'Esta salida ya quedó registrada.');
+  if (preparationQuestionNeedsClarification(turn, raw))
+    return rejected(
+      turn,
+      'La respuesta termina con un signo de interrogación. Escribe una afirmación para registrarla.',
+      undefined,
+      false,
+    );
   if (turn.intent === 'confirm') {
     if (
       !definition.confirm ||

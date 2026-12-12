@@ -52,9 +52,9 @@ Export the current inventory with `npm run --silent voices:audit -- --requiremen
 
 ### Miami RPG delivery
 
-Catalog v21 pairs Miami core revision 23 with voice revision 4. The other destination entries carry forward from v20. Miami's existing card and Study IDs remain addressable. The new RPG uses its own activity and material revisions. Its listening recordings each have an activity-specific alias tied to the designated character and exact English text. The legacy voice index remains available to older clients. [Miami validation](PHASE_5D_MIAMI_VALIDATION.md)
+Catalog v21 pairs Miami core revision 23 with voice revision 4. The other destination entries carry forward from v20. Miami's existing card and Study IDs remain addressable. The RPG uses its own activity and material revisions. Its listening recordings each have an activity-specific alias tied to the designated character and exact English text. The legacy voice index remains available to older clients. [Miami validation](PHASE_5D_MIAMI_VALIDATION.md)
 
-With the pinned [voice environment and models](THIRD_PARTY_VOICE_RESOURCES.md#reproduce-the-comparison) available, assemble the Miami core and voice together. The staged audit reads the new core and v20 media so it can export the inventory before the new catalog exists. Render the full Miami inventory to include its new assessments. The publisher reuses valid previous recordings where available and writes the new manifest, chunks, quality data and catalog.
+To reproduce the original RPG package, use the repository revision pinned to catalog v21 and the [voice environment and models](THIRD_PARTY_VOICE_RESOURCES.md#reproduce-the-comparison). The staged audit reads the new core and v20 media so it can export the inventory before v21 exists. Render the full Miami inventory to include its new assessments. The publisher reuses valid previous recordings where available and writes the new manifest, chunks, quality data and catalog.
 
 ```sh
 CHAPTER_PACK_REVISION=23 npm run packs:chapters -- --chapter=miami --core-only
@@ -64,6 +64,21 @@ work/voice-env/bin/python -B scripts/render-voice.py --requirements work/miami-v
   --models-dir work/voice-models --output work/miami-voice-render
 npx tsx scripts/publish-miami-voice.ts work/miami-voice.json work/miami-voice-render
 npm run voices:audit
+npm run voices:verify
+npm run packs:chapters -- --verify
+```
+
+### Miami acceptance fixes
+
+Catalog v22 pairs Miami core revision 24 with voice revision 5. Voice revision 5 keeps the asset IDs, aliases, MP3 bytes and download chunks from revision 4. Its compatibility list includes core revisions 23 and 24. The app can reuse verified voice media already present on the device. [Catalog v22](../apps/mobile/public/chapter-packs/catalog-v22.json) · [Miami voice revision 5](../apps/mobile/public/chapter-packs/voice/miami/5.json)
+
+With the active catalog pointer set to v22, build the updated core and carry forward its verified recordings. The publisher checks the prior media and resolves the updated chapter's authored playback requirements before writing the new manifest and catalog.
+
+```sh
+CHAPTER_PACK_REVISION=24 npm run packs:chapters -- --chapter=miami --core-only
+npx tsx scripts/publish-compatible-voice.ts miami 24 5
+npm run voices:audit
+npm run voices:verify-integrity
 npm run voices:verify
 npm run packs:chapters -- --verify
 ```

@@ -3,7 +3,7 @@ import type { PrerequisiteReference as Ref } from '../../packages/course-pack/sr
 import { miamiRead, miamiWrite, type MiamiTopic } from './miami-assessments';
 import { miamiForms as f } from './miami-lessons';
 
-type Prompt = [prompt: string, answer: string];
+type Prompt = [prompt: string, model: string, ...equivalentAnswers: string[]];
 type Repair = {
   id: string;
   topic: MiamiTopic;
@@ -41,8 +41,13 @@ const repairs: Repair[] = [
     guided: [
       'Corrige solo el auxiliar de la afirmación: «Kim have taken photos».',
       'Kim has taken photos.',
+      "Kim's taken photos.",
     ],
-    confirm: ['En el club, anota que Eva ha probado esta comida.', 'Eva has tried this food.'],
+    confirm: [
+      'En el club, anota que Eva ha probado esta comida.',
+      'Eva has tried this food.',
+      "Eva's tried this food.",
+    ],
     requires: [f.experience],
   },
   {
@@ -55,6 +60,7 @@ const repairs: Repair[] = [
     confirm: [
       'Para las fichas de una exposición, escribe que Leo ha tomado fotos.',
       'Leo has taken photos.',
+      "Leo's taken photos.",
     ],
   },
   {
@@ -80,7 +86,11 @@ const repairs: Repair[] = [
       'Elimina la negación redundante de «They have not never been abroad».',
       'They have never been abroad.',
     ],
-    confirm: ['Anota que Ana nunca ha estado en el extranjero.', 'Ana has never been abroad.'],
+    confirm: [
+      'Anota que Ana nunca ha estado en el extranjero.',
+      'Ana has never been abroad.',
+      "Ana's never been abroad.",
+    ],
   },
   {
     id: 'experience-person',
@@ -91,10 +101,12 @@ const repairs: Repair[] = [
     guided: [
       'Kim toma fotos en los viajes y Nico hace kayak. Anota la experiencia con fotos de Kim.',
       'Kim has taken photos.',
+      "Kim's taken photos.",
     ],
     confirm: [
       'En una exposición nueva, Ana confirma que ha tomado una foto y Leo que ha hecho kayak. Anota la experiencia de Leo.',
       'Leo has tried kayaking.',
+      "Leo's tried kayaking.",
     ],
   },
   {
@@ -106,10 +118,13 @@ const repairs: Repair[] = [
     guided: [
       'Corrige el tiempo verbal de «Kim has taken a photo last June».',
       'Kim took a photo last June.',
+      'Last June, Kim took a photo.',
+      'Last June Kim took a photo.',
     ],
     confirm: [
       'Para un álbum nuevo, escribe que Eva tomó una foto ayer.',
       'Eva took a photo yesterday.',
+      'Yesterday, Eva took a photo.',
     ],
     requires: [f.dated],
   },
@@ -135,10 +150,14 @@ const repairs: Repair[] = [
     guided: [
       'En la ficha, Nico hizo kayak en julio pasado. Escribe ese dato en pasado simple.',
       'Nico tried kayaking last July.',
+      'Last July, Nico tried kayaking.',
+      'Last July Nico tried kayaking.',
     ],
     confirm: [
       'La nota del club dice que Leo tomó una foto en mayo pasado y Eva en junio pasado. Registra lo que hizo Leo.',
       'Leo took a photo last May.',
+      'Last May, Leo took a photo.',
+      'Last May Leo took a photo.',
     ],
     requires: [f.dated],
   },
@@ -156,6 +175,7 @@ const repairs: Repair[] = [
     confirm: [
       'Avísale al coordinador que Ana acaba de traer la manta al club. Usa just.',
       'Ana has just brought the blanket.',
+      "Ana's just brought the blanket.",
     ],
     requires: [f.readyUpdate],
   },
@@ -169,10 +189,12 @@ const repairs: Repair[] = [
     guided: [
       'Los boletos no se han impreso. Redacta una actualización de Kim: usa she, has not, printed y yet.',
       "She hasn't printed the tickets yet.",
+      'She has not yet printed the tickets.',
     ],
     confirm: [
       'En otro viaje, Eva todavía no ha preparado la maleta. Escribe ese pendiente para su compañera con yet.',
       "Eva hasn't packed the suitcase yet.",
+      'Eva has not yet packed the suitcase.',
     ],
     requires: [f.negative],
   },
@@ -185,10 +207,16 @@ const repairs: Repair[] = [
     guided: [
       'Corrige «Kim have already bought the tickets».',
       'Kim has already bought the tickets.',
+      "Kim's already bought the tickets.",
+      'Kim has bought the tickets already.',
+      "Kim's bought the tickets already.",
     ],
     confirm: [
       'En el club, avisa que Eva ya ha traído el agua con already.',
       'Eva has already brought the water.',
+      "Eva's already brought the water.",
+      'Eva has brought the water already.',
+      "Eva's brought the water already.",
     ],
     requires: [f.readyUpdate],
   },
@@ -199,10 +227,15 @@ const repairs: Repair[] = [
     error: 'perfect_auxiliary',
     feedback:
       'Entre una persona y el participio necesitas has o have. Coloca not después de ese auxiliar.',
-    guided: ['Corrige «I not packed my bag yet».', "I haven't packed my bag yet."],
+    guided: [
+      'Corrige «I not packed my bag yet».',
+      "I haven't packed my bag yet.",
+      'I have not yet packed my bag.',
+    ],
     confirm: [
       'Un compañero aún no ha descargado los boletos. Escribe el pendiente con Leo y yet.',
       "Leo hasn't downloaded the tickets yet.",
+      'Leo has not yet downloaded the tickets.',
     ],
     requires: [f.negative],
   },
@@ -216,6 +249,7 @@ const repairs: Repair[] = [
     confirm: [
       'Escribe que el grupo ya ha traído el agua. Usa we y already.',
       'We have already brought the water.',
+      'We have brought the water already.',
     ],
     requires: [f.readyUpdate],
   },
@@ -245,14 +279,23 @@ const repairs: Repair[] = [
 ];
 
 const grammarRepairs = repairs.flatMap(
-  ({ id, topic, target, error, feedback, guided, confirm, requires }) => [
-    miamiWrite(`repair-${id}`, topic, target, guided[0], [guided[1]], feedback, {
+  ({
+    id,
+    topic,
+    target,
+    error,
+    feedback,
+    guided: [guidePrompt, ...guideAnswers],
+    confirm: [confirmPrompt, ...confirmAnswers],
+    requires,
+  }) => [
+    miamiWrite(`repair-${id}`, topic, target, guidePrompt, guideAnswers, feedback, {
       guided: true,
       remediates: [error],
       hint: feedback,
       requires,
     }),
-    miamiWrite(`confirm-${id}`, topic, target, confirm[0], [confirm[1]], feedback, {
+    miamiWrite(`confirm-${id}`, topic, target, confirmPrompt, confirmAnswers, feedback, {
       review: true,
       remediates: [error],
       requires,

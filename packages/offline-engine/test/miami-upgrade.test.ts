@@ -1,12 +1,34 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { chapterReferenceRevision, parseChapterPack } from '@lingoquest/course-pack';
-import { type CourseData, OFFLINE_STATE_KEY, OfflineEngine, type OfflineState } from '../src';
+import {
+  assessmentRecordingKey,
+  CHAPTER_CATALOG_FILE,
+  chapterCatalogSchema,
+  chapterReferenceRevision,
+  parseChapterPack,
+  parseVoicePackManifest,
+  voiceManifestPath,
+} from '@lingoquest/course-pack';
+import {
+  type CourseData,
+  type FormalListeningPlayback,
+  OFFLINE_STATE_KEY,
+  OfflineEngine,
+  type OfflineState,
+  type TravelMission,
+  type TravelOperation,
+  type TravelState,
+  travelListeningItem,
+  travelStepVocabulary,
+} from '../src';
 
 const publicPacks = new URL('../../../apps/mobile/public/chapter-packs/', import.meta.url);
 const readPack = (revision: number) =>
   parseChapterPack(readFileSync(new URL(`${revision}/miami.json`, publicPacks), 'utf8'), 'miami');
+const readEntry = (catalog: string) =>
+  chapterCatalogSchema.parse(JSON.parse(readFileSync(new URL(catalog, publicPacks), 'utf8')))
+    .chapters.miami;
 const bundle = JSON.parse(
   readFileSync(
     new URL('../../../apps/mobile/src/content/bundled-course.json', import.meta.url),
@@ -16,7 +38,7 @@ const bundle = JSON.parse(
 
 test('Miami upgrades the adventure while preserving reference-card and U07 evidence', async () => {
   const original = readPack(7);
-  const current = readPack(23);
+  const current = readPack(readEntry(CHAPTER_CATALOG_FILE).revision);
   let installed = original;
   let serialized: string | undefined;
   const player = new OfflineEngine({
@@ -66,4 +88,115 @@ test('Miami upgrades the adventure while preserving reference-card and U07 evide
     assert.equal(event.independent, false);
     assert.ok(event.targets.every(({ targetId }) => targetId.startsWith('published.miami.')));
   }
+});
+
+test('Miami voice migration preserves a Study draft and support while requiring fresh playback', async () => {
+  const baseline = readEntry('catalog-v21.json');
+  const latest = readEntry(CHAPTER_CATALOG_FILE);
+  const original = readPack(baseline.revision);
+  const current = readPack(latest.revision);
+  const mission = (original.story!.chapter.missions as unknown as TravelMission[]).find(
+    ({ id }) => id === 'miami-experiences',
+  )!;
+  const listening = mission.steps.find(({ id }) => id === 'miami-ever-listen');
+  assert.ok(listening?.type === 'exercise' && listening.audio);
+  const item = travelListeningItem('miami', listening.id, listening.audio);
+  const readRecording = ({ voicePack }: typeof baseline) => {
+    assert.ok(voicePack);
+    const manifest = parseVoicePackManifest(
+      readFileSync(new URL(voiceManifestPath(voicePack), publicPacks), 'utf8'),
+      voicePack,
+    );
+    const assetId = manifest.aliases.miami[assessmentRecordingKey(item.phrase, item.context)];
+    assert.ok(assetId);
+    return { assetId, revision: voicePack.revision, digest: manifest.assets[assetId].sha256 };
+  };
+  const originalRecording = readRecording(baseline);
+  const currentRecording = readRecording(latest);
+  assert.equal(originalRecording.assetId, currentRecording.assetId);
+  assert.equal(originalRecording.digest, currentRecording.digest);
+  assert.ok(originalRecording.revision < currentRecording.revision);
+
+  let installed = original;
+  let recording = originalRecording;
+  let sequence = 0;
+  let serialized: string | undefined;
+  let completion: { token: string; playback: FormalListeningPlayback } | undefined;
+  const engine = new OfflineEngine({
+    getContent: () => bundle.payload as CourseData,
+    getChapterCards: async (id) => (id === 'miami' ? installed : null),
+    resolveListeningRecording: async ({ activityId }) =>
+      activityId === item.activityId ? recording : undefined,
+    verifyListeningPlayback: async ({ attemptScope }, { runId }) =>
+      completion?.token === attemptScope && completion?.playback.runId === runId,
+    randomId: () => `miami-upgrade-${++sequence}`,
+    store: {
+      getItem: async () => serialized ?? null,
+      setItem: async (_, value) => {
+        serialized = value;
+      },
+    },
+  });
+  const study = (operation?: TravelOperation) =>
+    engine.request<TravelState>('/v1/travel?chapter=miami&source=study', operation);
+  const saved = (): OfflineState => JSON.parse(serialized!);
+  let state = await study({ action: 'start', missionId: mission.id });
+  for (const step of mission.steps) {
+    assert.equal(state.active?.stepId, step.id);
+    if (step === listening) break;
+    const token = state.active!.token;
+    assert.notEqual(step.type, 'exercise');
+    if (step.type === 'teach') {
+      for (const [index] of travelStepVocabulary(mission, step).entries())
+        await study({ action: 'word', token, position: index + 1 });
+    }
+    state = await study({ action: 'advance', token });
+  }
+
+  const token = state.active!.token;
+  const answer = { optionId: listening.exercise.correctOptionId! };
+  const playback: FormalListeningPlayback = {
+    ...originalRecording,
+    chapterId: item.chapterId,
+    activityId: item.activityId,
+    phrase: item.phrase,
+    mode: 'supported',
+    rate: 0.75,
+    runId: 'miami-old-voice-playback',
+  };
+  completion = { token, playback };
+  await study({ action: 'listenWithHelp', token });
+  assert.equal((await study({ action: 'listened', token, playback })).active?.audioPlayed, true);
+  await study({ action: 'draft', token, answer });
+  const evidenceBefore = saved().unifiedLearning.evidence;
+
+  installed = current;
+  recording = currentRecording;
+  const resumed = (await study()).active;
+  assert.equal(resumed?.token, token);
+  assert.deepEqual(resumed?.answer, answer);
+  assert.equal(resumed?.guidedListening, true);
+  assert.equal(resumed?.audioPlayed, undefined);
+  assert.equal(resumed?.listening, undefined);
+  assert.deepEqual(saved().unifiedLearning.evidence, evidenceBefore);
+  assert.equal(
+    (await study({ action: 'listened', token, playback })).active?.audioPlayed,
+    undefined,
+  );
+  assert.equal((await study({ action: 'answer', token, answer })).active?.result, undefined);
+
+  const replay = {
+    ...playback,
+    ...currentRecording,
+    mode: 'independent',
+    rate: 1,
+    runId: 'miami-current-voice-playback',
+  } as const;
+  completion = { token, playback: replay };
+  await study({ action: 'listened', token, playback: replay });
+  const result = await study({ action: 'answer', token, answer });
+  assert.equal(result.active?.result?.outcome, 'target');
+  const event = saved().unifiedLearning.evidence.find(({ id }) => id === token);
+  assert.equal(event?.independent, false);
+  assert.ok(event.aids.includes('guided'));
 });

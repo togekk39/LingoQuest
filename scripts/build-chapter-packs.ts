@@ -23,7 +23,9 @@ import {
   chapterLessonPhrases,
   chapterMaterialRevision,
   parseChapterPack,
+  parseVoicePackManifest,
   serializeChapterPack,
+  voiceManifestPath,
   type ChapterCatalog,
   type ChapterLessonSource,
   type ChapterMedia,
@@ -267,6 +269,27 @@ async function verifyReferenceMaterial(pack: ChapterPack) {
   }
 }
 
+async function verifyMiamiVoiceCarryForward(previous: ChapterCatalog, current: ChapterCatalog) {
+  const id = 'miami';
+  const manifest = async (catalog: ChapterCatalog) => {
+    const reference = catalog.chapters[id].voicePack;
+    assert.ok(reference);
+    return parseVoicePackManifest(
+      await readFile(new URL(voiceManifestPath(reference), root), 'utf8'),
+      reference,
+    );
+  };
+  const [before, after] = await Promise.all([manifest(previous), manifest(current)]);
+  const { revision: oldRevision, compatibleChapters: oldCompatibility, ...oldMedia } = before;
+  const { revision, compatibleChapters, ...media } = after;
+  assert.ok(revision > oldRevision);
+  assert.deepEqual(compatibleChapters, {
+    ...oldCompatibility,
+    [id]: [...oldCompatibility[id], current.chapters[id].revision],
+  });
+  assert.deepEqual(media, oldMedia, 'Miami v22 changed existing recordings or download chunks.');
+}
+
 async function buildProductionCore(id: string, revision: number, catalog: ChapterCatalog) {
   const authored = chapterAdventures.get(id);
   assert.ok(authored?.productionVoice, `${id}: no authored production-voice adventure`);
@@ -316,12 +339,6 @@ async function main() {
         catalog.chapters[id].revision >= previousCatalog.chapters[id].revision,
         `Current catalog rolls back ${id}.`,
       );
-      if (catalogVersion === 21 && id !== 'miami')
-        assert.deepEqual(
-          catalog.chapters[id],
-          previousCatalog.chapters[id],
-          `${id}: changed in v21`,
-        );
       if (catalog.chapters[id].revision !== previousCatalog.chapters[id].revision)
         await verifyReferenceMaterial(await readChapter(catalog.chapters[id].revision, id));
     }
@@ -329,6 +346,15 @@ async function main() {
     for (let version = catalogVersion - 1; version >= 1; version--) {
       const earlier = version === catalogVersion - 1 ? previousCatalog : await readCatalog(version);
       await verifyCatalog(earlier, false);
+      if (version === 20 || version === 21)
+        for (const { id } of route)
+          if (id !== 'miami')
+            assert.deepEqual(
+              later.chapters[id],
+              earlier.chapters[id],
+              `${id}: changed in v${version + 1}`,
+            );
+      if (version === 21) await verifyMiamiVoiceCarryForward(earlier, later);
       if (version === 17) {
         for (const [id, entry] of Object.entries(later.chapters)) {
           const { voicePack, ...core } = entry;
