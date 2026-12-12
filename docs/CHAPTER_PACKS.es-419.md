@@ -102,3 +102,18 @@ npm run voices:verify-integrity
 npm run voices:verify
 npm run packs:chapters -- --verify
 ```
+
+### Correcciones de aceptación de Hong Kong
+
+El catálogo v24 combina el núcleo 21 de Hong Kong con la revisión de voz 5. El núcleo 21 incluye las respuestas, los objetivos y el repaso corregidos junto con la tarjeta original `new-york:19` y el material de U08. El ensamblador verifica cada grabación requerida en el manifiesto de voz 4 antes de publicar la ampliación de compatibilidad para los núcleos 19, 20 y 21. Los ID de audio, las sumas de verificación, los alias y los bloques se conservan desde la voz 4. El catálogo v23 sigue apuntando al núcleo 20 y a la voz 4. [Catálogo v24](../apps/mobile/public/chapter-packs/catalog-v24.json) · [Correcciones de aceptación de Hong Kong](PHASE_5D_HONG_KONG_VALIDATION.es-419.md)
+
+Con v24 configurado como catálogo activo, genera el núcleo actualizado y publica el manifiesto de compatibilidad verificado. La nueva revisión de manifiesto establece un alcance nuevo para los comprobantes de reproducción del estudiante. Cuando se deba repetir la reproducción, conserva la respuesta sin terminar y sus ayudas.
+
+```sh
+CHAPTER_PACK_REVISION=21 npm run packs:chapters -- --chapter=new-york --core-only
+npx tsx scripts/publish-compatible-voice.ts new-york 21 5
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+```

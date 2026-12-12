@@ -9,6 +9,8 @@ type Fill = {
   id: string;
   topic: HongKongTopic;
   pattern: Ref;
+  primary?: Ref;
+  grammar?: Ref;
   promptEs: string;
   sentence: string;
   answers: string[];
@@ -84,6 +86,8 @@ const grammar: Choice[] = [
     id: 'enough-time',
     topic: 'rank',
     pattern: f.costTime,
+    primary: f.threshold,
+    grammar: f.threshold,
     promptEs: 'El taxi llega antes de la hora límite. Indica que es suficientemente rápido.',
     sentence: 'The taxi is fast ___.',
     answers: ['enough'],
@@ -95,6 +99,7 @@ const grammar: Choice[] = [
     id: 'go-turn',
     topic: 'change',
     pattern: f.directions,
+    primary: f.directions,
     promptEs: 'Da la instrucción para seguir derecho y después girar.',
     sentence: '___ straight. Then turn left at the corner.',
     answers: ['Go'],
@@ -106,6 +111,7 @@ const grammar: Choice[] = [
     id: 'turn-ramp',
     topic: 'change',
     pattern: f.directions,
+    primary: f.directions,
     promptEs: 'Da la instrucción de girar a la derecha en la rampa.',
     sentence: '___ right at the ramp.',
     answers: ['Turn'],
@@ -128,6 +134,8 @@ const grammar: Choice[] = [
     id: 'volunteer-past',
     topic: 'interview',
     pattern: f.past,
+    primary: f.past,
+    grammar: f.pastRegular,
     promptEs: 'La ficha de práctica indica que ayudaste la semana pasada.',
     sentence: 'Last week, I ___ visitors.',
     answers: ['helped'],
@@ -169,6 +177,7 @@ const cloze: Fill[] = [
     id: 'ramp-turn',
     topic: 'change',
     pattern: f.directions,
+    primary: f.directions,
     promptEs: 'Indica que se debe girar a la izquierda en la rampa.',
     sentence: '___ at the ramp.',
     answers: ['Turn left'],
@@ -238,7 +247,7 @@ const reading: Reading[] = [
 ];
 
 function item(mode: Mode, prompt: Fill | Choice | Reading) {
-  const { topic, id: name, pattern, promptEs, answers, feedbackEs } = prompt;
+  const { topic, id: name, pattern, primary, grammar, promptEs, answers, feedbackEs } = prompt;
   const id = `hong-kong-challenge-${mode}-${name}`;
   const choices =
     'passage' in prompt
@@ -248,7 +257,7 @@ function item(mode: Mode, prompt: Fill | Choice | Reading) {
         : undefined;
   if (choices && 'position' in prompt) choices.splice(prompt.position, 0, answers[0]);
   const reading = 'passage' in prompt;
-  const skillId = hongKongTargets[topic].id;
+  const skillId = (primary ?? hongKongTargets[topic]).id;
   const exercise: CourseExercise = {
     id,
     type: reading ? 'meaning' : choices ? 'single_choice' : 'cloze',
@@ -279,7 +288,7 @@ function item(mode: Mode, prompt: Fill | Choice | Reading) {
     ? [prompt.passage]
     : (choices ?? answers).map((fill) => prompt.sentence.replace('___', fill));
   const requires = hkReferences(
-    grammarRefs[topic],
+    grammar ?? grammarRefs[topic],
     pattern,
     ...hkWordsFor(english).flatMap(({ teaches }) => teaches ?? []),
   );

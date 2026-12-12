@@ -293,10 +293,14 @@ const readingPractice = reading.flatMap(({ topic, name, feedback, requires, guid
 type WritingPrompt = [prompt: string, model: string, ...alternatives: string[]];
 type WritingRepair = {
   topic: HongKongTopic;
+  primary: Ref;
   id: string;
   error: LearningError;
   feedback: string;
   requires: Ref[];
+  targetForms?: Ref[];
+  confirmationForms?: Ref[];
+  confirmationAlternatives?: { answers: string[]; form: Ref }[];
   guided: WritingPrompt;
   confirm: WritingPrompt;
 };
@@ -304,6 +308,7 @@ type WritingRepair = {
 const writing: WritingRepair[] = [
   {
     topic: 'compare',
+    primary: f.compare,
     id: 'comparative-form',
     error: 'hong_kong_comparative_form',
     feedback: 'Cheaper ya lleva -er. Usa more solo con la forma base expensive.',
@@ -321,6 +326,7 @@ const writing: WritingRepair[] = [
   },
   {
     topic: 'compare',
+    primary: f.compare,
     id: 'comparative-than',
     error: 'hong_kong_comparative_than',
     feedback: 'Than conecta cheaper o faster con la segunda ruta.',
@@ -338,6 +344,7 @@ const writing: WritingRepair[] = [
   },
   {
     topic: 'compare',
+    primary: f.compare,
     id: 'compare-fact',
     error: 'hong_kong_route_fact',
     feedback: 'Comprueba qué opción cuesta menos o tarda menos antes de ordenar los nombres.',
@@ -355,10 +362,11 @@ const writing: WritingRepair[] = [
   },
   {
     topic: 'rank',
+    primary: f.superlative,
     id: 'rank-form',
     error: 'hong_kong_rank_form',
     feedback: 'Usa the cheapest para el precio mínimo. Cheapest ya tiene la forma superlativa.',
-    requires: [f.superlative, f.threshold],
+    requires: [],
     guided: [
       'Usa una sola marca superlativa en «The ferry is the most cheapest option».',
       'The ferry is the cheapest option.',
@@ -372,116 +380,244 @@ const writing: WritingRepair[] = [
   },
   {
     topic: 'rank',
+    primary: f.superlative,
     id: 'rank-fact',
     error: 'hong_kong_rank_fact',
     feedback:
-      'Comprueba la hora límite. Aunque una ruta sea la más barata, puede tardar demasiado.',
-    requires: [f.superlative, f.threshold],
+      'Usa the + superlativo para decir cuál se destaca. Usa too para explicar qué límite supera.',
+    requires: [f.costTime],
+    targetForms: [f.threshold],
     guided: [
-      'El ferry llega a las 10:20 y Nina necesita llegar a las 10:15. Escribe que el ferry tarda demasiado para Nina.',
-      'The ferry is too slow for Nina.',
-      "The ferry's too slow for Nina.",
+      'El ferry cuesta 5 dólares, el MTR cuesta 12 y el taxi cuesta 60. El ferry llega a las 10:20 y Nina necesita llegar a las 10:15. Di que el ferry es la opción más barata y que tarda demasiado para Nina.',
+      'The ferry is the cheapest option, but it is too slow for Nina.',
+      "The ferry's the cheapest option, but it's too slow for Nina.",
+      "The ferry's the cheapest option. It's too slow for Nina.",
     ],
     confirm: [
-      'Vera tiene treinta dólares. El taxi cuesta cuarenta. Escribe que el taxi es demasiado caro para Vera.',
-      'The taxi is too expensive for Vera.',
-      "The taxi's too expensive for Vera.",
+      'Vera puede gastar hasta 30 dólares. El taxi tarda 8 minutos y cuesta 40. El MTR tarda 12 minutos y cuesta 15. El ferry tarda 20 minutos y cuesta 5. Di que el taxi es la opción más rápida y que es demasiado caro para Vera.',
+      'The taxi is the fastest option, but it is too expensive for Vera.',
+      "The taxi's the fastest option, but it's too expensive for Vera.",
+      'The taxi is the fastest option. It is too expensive for Vera.',
+      "The taxi's the fastest option. It's too expensive for Vera.",
     ],
   },
   {
     topic: 'change',
+    primary: f.directions,
+    id: 'directions',
+    error: 'hong_kong_notice_fact',
+    feedback:
+      'Sigue el orden indicado. Lee dónde girar, hacia qué lado y a dónde lleva el segundo paso.',
+    requires: [],
+    guided: [
+      'Guía a Mei por el mapa de práctica. Primero gira a la derecha en la esquina. Luego toma la rampa hacia la entrada sur. Escribe ambos pasos en orden.',
+      'Turn right at the corner. Then take the ramp to the South Entrance.',
+      'Turn right at the corner, then take the ramp to the South Entrance.',
+    ],
+    confirm: [
+      'Para otra visita, guía a Omar hacia la entrada oeste. El mapa indica girar a la izquierda en el cruce peatonal y seguir derecho hasta esa entrada. Escribe ambos pasos en inglés y en ese orden.',
+      'Turn left at the crosswalk. Then go straight to the West Entrance.',
+      'Turn left at the crosswalk, then go straight to the West Entrance.',
+    ],
+  },
+  {
+    topic: 'change',
+    primary: f.because,
     id: 'reason-order',
     error: 'hong_kong_reason_order',
     feedback:
-      'Because introduce el problema. So introduce la decisión que se toma por ese problema.',
-    requires: [f.because, f.so, f.update],
+      'Pon el motivo después de because. Si usas so, empieza con el motivo y sigue con la decisión.',
+    requires: [],
     guided: [
-      'Corrige el orden de la causa: usan la entrada sur debido a que el elevador norte está fuera de servicio.',
+      'Corrige el orden de la causa. Escribe que usarán la entrada sur y añade because con el motivo: el elevador de la entrada norte está fuera de servicio.',
       'We will use the South Entrance because the North Entrance elevator is out of service.',
       "We'll use the South Entrance because the North Entrance elevator is out of service.",
-      'Because the North Entrance elevator is out of service, we will use the South Entrance.',
     ],
     confirm: [
-      'El elevador este está fuera de servicio. Avisa a Omar que usarán la entrada oeste por ese motivo.',
-      'We will use the West Entrance because the East Entrance elevator is out of service.',
-      "We'll use the West Entrance because the East Entrance elevator is out of service.",
-      'Because the East Entrance elevator is out of service, we will use the West Entrance.',
-      'The East Entrance elevator is out of service, so we will use the West Entrance.',
+      'El elevador de la entrada este está fuera de servicio. Avisa a Omar que usarán la entrada norte por ese motivo. Para confirmar el uso de because, escribe primero la decisión.',
+      'We will use the North Entrance because the East Entrance elevator is out of service.',
+      "We'll use the North Entrance because the East Entrance elevator is out of service.",
+    ],
+    confirmationAlternatives: [
+      {
+        form: f.frontReason,
+        answers: [
+          'Because the East Entrance elevator is out of service, we will use the North Entrance.',
+        ],
+      },
+      {
+        form: f.so,
+        answers: [
+          'The East Entrance elevator is out of service, so we will use the North Entrance.',
+        ],
+      },
     ],
   },
   {
     topic: 'change',
+    primary: f.update,
     id: 'notice-fact',
     error: 'hong_kong_notice_fact',
     feedback: 'Copia la hora vigente del aviso, no la hora anterior.',
-    requires: [f.update],
+    requires: [],
     guided: [
-      'El aviso del ferry cambió de las 11:20 a las 11:25. Comunica la nueva hora.',
-      'The ferry now arrives at 11:25.',
-      'The ferry arrives at 11:25 now.',
-      'At 11:25, the ferry arrives.',
-      'At 11:25 the ferry arrives.',
+      'El aviso del ferry cambió de las 11:20 a las 11:25. Confirma a qué hora llegarán con We will arrive.',
+      'We will arrive at 11:25.',
+      "We'll arrive at 11:25.",
+      'At 11:25, we will arrive.',
+      "At 11:25 we'll arrive.",
     ],
     confirm: [
-      'El aviso del MTR cambia su hora de llegada de las 9:15 a las 9:25. Comunica la hora a Luz.',
-      'The MTR now arrives at 9:25.',
-      'The MTR arrives at 9:25 now.',
-      'At 9:25, the MTR arrives.',
-      'At 9:25 the MTR arrives.',
+      'El aviso del MTR cambia su hora de llegada de las 9:15 a las 9:25. Dile a Luz cuándo llegará tu grupo.',
+      'We will arrive at 9:25.',
+      "We'll arrive at 9:25.",
+      'At 9:25, we will arrive.',
+      "At 9:25 we'll arrive.",
+    ],
+  },
+  {
+    topic: 'change',
+    primary: f.update,
+    id: 'update-cause',
+    error: 'hong_kong_reason_order',
+    feedback: 'Explica primero qué van a cambiar y por qué. Añade la hora nueva.',
+    requires: [f.because],
+    guided: [
+      'El elevador norte está fuera de servicio. Usarán la entrada sur y llegarán a las 11:25. Corrige el aviso: explica por qué usarán la entrada sur y cuándo llegarán.',
+      'We will use the South Entrance because the North Entrance elevator is out of service. We will arrive at 11:25.',
+      "We'll use the South Entrance because the North Entrance elevator is out of service. We'll arrive at 11:25.",
+    ],
+    confirm: [
+      'El elevador oeste está fuera de servicio. Para su visita, Kai y tu grupo usarán la entrada este y llegarán a las 9:25. Envía un aviso que indique el cambio, su causa y la hora.',
+      'We will use the East Entrance because the West Entrance elevator is out of service. We will arrive at 9:25.',
+      "We'll use the East Entrance because the West Entrance elevator is out of service. At 9:25, we'll arrive.",
     ],
   },
   {
     topic: 'interview',
+    primary: f.interest,
     id: 'interview-form',
     error: 'hong_kong_interview_form',
     feedback:
       'Después de would like to usa el verbo base. Para una experiencia terminada, usa el pasado simple.',
-    requires: [f.interest, f.past],
+    requires: [],
+    confirmationForms: [f.past],
     guided: [
       'Corrige la frase «I would like volunteer».',
       'I would like to volunteer.',
       "I'd like to volunteer.",
     ],
     confirm: [
-      'Usa la ficha ficticia de Jo. Envía al equipo una nota que exprese interés en ayudar y diga que ayudaste en un evento comunitario la semana pasada.',
+      'La ficha ficticia de Jo dice que ayudó en un evento comunitario la semana pasada. Escribe como Jo: di que te gustaría ayudar y cuenta lo que hiciste la semana pasada.',
       'I would like to help. I helped at a community event last week.',
       "I'd like to help. Last week, I helped at a community event.",
     ],
   },
   {
     topic: 'interview',
+    primary: f.interest,
     id: 'interview-fact',
     error: 'hong_kong_interview_fact',
-    feedback: 'Mantén la hora y el evento que aparecen en la ficha de práctica.',
-    requires: [f.availability, f.past],
+    feedback: 'Expresa tu interés con would like to y comprueba el evento y la fecha de la ficha.',
+    requires: [],
+    targetForms: [f.past],
     guided: [
-      'La ficha de Riley dice que ayudó en un evento de fotografía la semana pasada. Escribe ese ejemplo en primera persona.',
+      'La ficha ficticia de Riley dice que ayudó en un evento de fotografía la semana pasada. Escribe como Riley: di que te gustaría ser voluntario y cuenta esa experiencia en primera persona.',
+      'I would like to volunteer. I helped at a photo event last week.',
+      "I'd like to volunteer. Last week, I helped at a photo event.",
+    ],
+    confirm: [
+      'La ficha ficticia de Jo dice que ayudó en un evento comunitario el mes pasado. Escribe como Jo: di que te gustaría ser voluntario y cuenta esa experiencia en primera persona.',
+      'I would like to volunteer. I helped at a community event last month.',
+      "I'd like to volunteer. Last month, I helped at a community event.",
+      "I'd like to volunteer. Last month I helped at a community event.",
+    ],
+  },
+  {
+    topic: 'interview',
+    primary: f.past,
+    id: 'interview-tense',
+    error: 'tense',
+    feedback:
+      'Usa el pasado simple para un momento terminado. Help cambia a helped y sort a sorted.',
+    requires: [f.pastRegular],
+    guided: [
+      'En la ficha ficticia de Riley, la actividad de fotografía ocurrió la semana pasada. Corrige el verbo en «I help at a photo event last week».',
       'I helped at a photo event last week.',
       'Last week, I helped at a photo event.',
     ],
     confirm: [
-      'La ficha ficticia de Jo dice que ayudó en un evento comunitario el mes pasado. Escribe ese ejemplo en primera persona.',
-      'I helped at a community event last month.',
-      'Last month, I helped at a community event.',
-      'Last month I helped at a community event.',
+      'En su ficha ficticia, Vera organizó libros ayer. Escribe lo que hizo en primera persona, con el verbo sort en pasado.',
+      'I sorted books yesterday.',
+      'Yesterday, I sorted books.',
     ],
   },
 ];
 
 const writingPractice = writing.flatMap(
-  ({ topic, id, error, feedback, requires, guided, confirm }) => [
-    hongKongWrite(topic, `repair-${id}`, guided[0], guided.slice(1), feedback, {
-      requires,
-      guided: true,
-      hint: feedback,
-      remediates: [error],
-    }),
-    hongKongWrite(topic, `confirm-${id}`, confirm[0], confirm.slice(1), feedback, {
-      requires,
-      review: true,
-      remediates: [error],
-    }),
-  ],
+  ({
+    topic,
+    primary,
+    id,
+    error,
+    feedback,
+    requires,
+    targetForms,
+    confirmationForms,
+    confirmationAlternatives,
+    guided,
+    confirm,
+  }) => {
+    const answers = confirm.slice(1);
+    const alternates = confirmationAlternatives?.map((alternative) => ({
+      ...alternative,
+      replacesPrimary: true as const,
+    }));
+    return [
+      hongKongWrite(topic, `repair-${id}`, guided[0], guided.slice(1), feedback, {
+        primary,
+        targetForms,
+        requires,
+        guided: true,
+        hint: feedback,
+        remediates: [error],
+      }),
+      hongKongWrite(
+        topic,
+        `confirm-${id}`,
+        confirm[0],
+        [...answers, ...(alternates ?? []).flatMap(({ answers }) => answers)],
+        feedback,
+        {
+          primary,
+          targetForms: confirmationForms ?? targetForms,
+          requires,
+          ...(alternates && {
+            demonstrated: [{ answers, form: primary, replacesPrimary: true }, ...alternates],
+          }),
+          review: true,
+          remediates: [error],
+        },
+      ),
+    ];
+  },
 );
 
-export const hongKongPractice = [...writingPractice, ...listeningPractice, ...readingPractice];
+const reasonFollowup = hongKongWrite(
+  'change',
+  'confirm-reason-order-north',
+  'En otra visita, el elevador de la entrada sur está fuera de servicio. Explica a Kai que usarán la entrada norte por ese motivo. Usa because después de la decisión.',
+  [
+    'We will use the North Entrance because the South Entrance elevator is out of service.',
+    "We'll use the North Entrance because the South Entrance elevator is out of service.",
+  ],
+  'Usar la entrada norte es la decisión. El elevador sur fuera de servicio es el motivo que va después de because.',
+  { primary: f.because, review: true, remediates: ['hong_kong_reason_order'] },
+);
+
+export const hongKongPractice = [
+  ...writingPractice,
+  reasonFollowup,
+  ...listeningPractice,
+  ...readingPractice,
+];

@@ -57,12 +57,24 @@ function routeTurn(
         : undefined;
   const demonstrated = (routeId?: string) =>
     (intent === 'recommend' && routeId === 'taxi' ? [f.because] : targetRefs).flatMap(targets);
-  const answers = routeAnswers[intent].map((answer) => ({
-    ...answer,
-    targets: demonstrated('routeId' in answer ? answer.routeId : undefined),
-  }));
+  const answers = routeAnswers[intent].flatMap((answer) => {
+    const credited = {
+      ...answer,
+      targets: demonstrated('routeId' in answer ? answer.routeId : undefined),
+    };
+    if (intent !== 'notify') return [credited];
+    const fronted = answer.expected.filter((text) => text.startsWith('Because '));
+    return [
+      {
+        ...credited,
+        expected: answer.expected.filter((text) => !fronted.includes(text)),
+        targets: [f.because, f.update].flatMap(targets),
+      },
+      { ...credited, expected: fronted, targets: [f.frontReason, f.update].flatMap(targets) },
+    ];
+  });
   const errorTargets = {
-    [error]: targetRefs.slice(0, 1).flatMap(targets),
+    [error]: (intent === 'notify' ? [f.update] : targetRefs.slice(0, 1)).flatMap(targets),
     ...(formError && { [formError]: targetRefs.slice(0, 1).flatMap(targets) }),
   };
   return {
@@ -183,8 +195,8 @@ const notify = routeTurn(
   'notify',
   'Envía a Mei el aviso final en inglés. Incluye la ruta confirmada, la razón por la que cambió y la nueva hora de llegada.',
   'Une el cambio y la causa con because. Después, indica la nueva llegada con We’ll arrive at…',
-  [f.because, f.update, ...hkTerms('because', 'elevator', 'outOfService', 'arrive')],
-  [f.because, f.update],
+  [f.because, f.frontReason, f.update, ...hkTerms('because', 'elevator', 'outOfService', 'arrive')],
+  [f.because, f.update, f.frontReason],
 );
 
 const twoCards =
@@ -267,7 +279,7 @@ const limitCheck = hongKongActivity(
     feedbackEs: 'El ferry solo admite una maleta. Enough room significa espacio suficiente.',
     answerIntent: 'statement',
   },
-  { guided: true, requires: [f.threshold, ...hkTerms('ferry', 'enough', 'bag')] },
+  { guided: true, primary: f.threshold, requires: hkTerms('ferry', 'enough', 'bag') },
 );
 
 const accessibleEntrance = hongKongActivity(
@@ -364,7 +376,7 @@ function mission(
 
 export const hongKongChapter: TravelChapter = {
   id: 'new-york',
-  revision: 20,
+  revision: 21,
   title: 'Rutas por Hong Kong',
   stamp: 'Hong Kong',
   postcard: 'Invitación para Toronto',

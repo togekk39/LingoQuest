@@ -116,9 +116,11 @@ import type { TravelChapter, TravelExerciseStep } from './travel-content';
 import { travelStepVocabulary } from './travel-vocabulary';
 import { rpgAnswerTargets } from './rpg-answer-evidence';
 import { rpgScenarioDigest, type ScenarioVerdict } from './scenario';
+import { revisedHongKongReview } from './hong-kong-review-revision';
 import {
   emptyUnifiedLearning,
   getUnifiedMastery,
+  gradableReviewAnswer,
   learningEvidenceOutcome,
   masteryAtLeast,
   recordUnifiedEvidence,
@@ -1030,6 +1032,10 @@ const quickCheckpointSchema = z
       .strict()
       .optional(),
     reviewKey: z.string().min(1).max(250).optional(),
+    assessmentDigest: z
+      .string()
+      .regex(/^[a-f0-9]{64}$/)
+      .optional(),
   })
   .strict();
 type QuickCheckpoint = z.infer<typeof quickCheckpointSchema>;
@@ -1504,15 +1510,27 @@ export class OfflineEngine {
       exercise.type === 'meaning' && exercise.vocabularyIds?.length === 1;
     const checksErrors =
       context.errors ?? (exercise.spelling ? ['letter_order'] : exerciseCheckedErrors(exercise));
+    const contextError =
+      outcome === 'context_mismatch' && context.authored?.reviewedDigest && learning
+        ? context.authored.step.errorTargets
+          ? checksErrors.find(
+              (error) =>
+                context.authored?.step.errorTargets?.[error]?.length &&
+                learning.errorAnswers?.[error]?.some((sample) =>
+                  equivalentAnswerText(parsed.answer.text ?? '', sample),
+                ),
+            )
+          : learning.errorAnswers?.past_order?.some((sample) =>
+                equivalentAnswerText(parsed.answer.text ?? '', sample),
+              )
+            ? 'past_order'
+            : undefined
+        : undefined;
     const errorType = scenarioVerdict
       ? scenarioVerdict.error
-      : outcome === 'context_mismatch' &&
-          context.authored?.reviewedDigest &&
-          learning?.errorAnswers?.past_order?.some((sample) =>
-            equivalentAnswerText(parsed.answer.text ?? '', sample),
-          )
-        ? 'past_order'
-        : !formCorrect && outcome !== 'ungradable' && outcome !== 'context_mismatch'
+      : outcome === 'context_mismatch'
+        ? contextError
+        : !formCorrect && outcome !== 'ungradable'
           ? (introduction?.error ??
             (exercise.spelling ? 'letter_order' : undefined) ??
             (assessesLexicalSense &&
@@ -2550,9 +2568,7 @@ export class OfflineEngine {
       const recentExercises = () =>
         (recent ??= new Set(
           state.unifiedLearning.evidence.flatMap((event) =>
-            event.source !== 'placement' &&
-            event.activity === 'answer' &&
-            learningEvidenceOutcome(event) !== 'ungradable' &&
+            gradableReviewAnswer(event, adventureExercises.get(event.exerciseId)?.version) &&
             event.timestamp <= now &&
             now - event.timestamp < dayMs
               ? [event.exerciseId]
@@ -2628,6 +2644,12 @@ export class OfflineEngine {
         (!target && isWaiting(scope) ? { ...scope, saved: undefined } : scope);
       const previous = slot.saved;
       const savedAuthored = previous && adventureExercises.get(previous.exerciseId);
+      const revisedAssessment =
+        previous &&
+        savedAuthored?.reviewedDigest &&
+        (previous.assessmentDigest
+          ? previous.assessmentDigest !== savedAuthored.reviewedDigest
+          : revisedHongKongReview(previous.exerciseId, savedAuthored.version));
       const remove = (key: string | undefined) => {
         if (key) delete checkpoints[key];
         else delete state[checkpointKey];
@@ -2805,16 +2827,27 @@ export class OfflineEngine {
         remediation?: QuickCheckpoint['remediation'],
         retry = false,
       ) => {
+        const assessmentDigest = adventureExercises.get(exercise.id)?.reviewedDigest;
+        const carry =
+          revisedAssessment && previous && !previous.result && previous.exerciseId === exercise.id;
         const saved: QuickCheckpoint = {
           token: this.id(),
           lessonId: lesson.id,
           exerciseId: exercise.id,
-          answer: {},
+          answer: carry ? previous.answer : {},
           starter,
           reason,
           reviewKey,
           remediation,
           ...(retry && { retry }),
+          ...(assessmentDigest && { assessmentDigest }),
+          ...(carry && {
+            hint: previous.hint,
+            transcript: previous.transcript,
+            guidedListening: previous.guidedListening,
+            prerequisite: previous.prerequisite,
+            retry: previous.retry,
+          }),
         };
         save(saved);
         return done(forReview(saved, exercise));
@@ -2845,7 +2878,7 @@ export class OfflineEngine {
         )
           return createRemediation(next, saved.reviewKey);
       };
-      const superseded = !!previous && !canResumeConfirmation(previous);
+      const superseded = !!previous && (!!revisedAssessment || !canResumeConfirmation(previous));
       if (superseded && previous) {
         remove(slot.key);
         const next = nextForSaved(previous);

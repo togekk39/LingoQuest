@@ -46,6 +46,7 @@ type Exercise = Pick<CourseExercise, 'type' | 'promptEs' | 'feedbackEs' | 'accep
 type Options = {
   audio?: string;
   primary?: Ref;
+  targetForms?: Ref[];
   requires?: Ref[];
   guided?: true;
   review?: true;
@@ -54,8 +55,14 @@ type Options = {
   errorAnswers?: NonNullable<CourseExercise['learning']>['errorAnswers'];
   optionErrors?: NonNullable<CourseExercise['learning']>['optionErrors'];
   remediates?: LearningError[];
-  demonstrated?: { answers: string[]; form: Ref }[];
+  demonstrated?: { answers: string[]; form: Ref; replacesPrimary?: true; writing?: true }[];
+  errorTargets?: TravelExerciseStep['errorTargets'];
 };
+
+export const hongKongWritingTargets = (form: Ref) => [
+  { targetId: form.id, dimension: 'grammar_production' as const },
+  { targetId: form.id, dimension: 'writing' as const },
+];
 
 export function hongKongActivity(
   topic: HongKongTopic,
@@ -67,6 +74,7 @@ export function hongKongActivity(
   const {
     audio,
     primary = hongKongTargets[topic],
+    targetForms = [],
     requires = [],
     guided,
     review,
@@ -76,6 +84,7 @@ export function hongKongActivity(
     optionErrors,
     remediates,
     demonstrated,
+    errorTargets,
   } = options;
   const skill = audio
     ? 'listening'
@@ -92,10 +101,17 @@ export function hongKongActivity(
         : exercise.ungradable
           ? ['writing']
           : ['grammar_production', 'writing'];
-  const targets = dimensions.map((dimension) => ({ targetId: primary.id, dimension }));
-  const answerEvidence = demonstrated?.map(({ answers, form }) => ({
+  const targets = [primary, ...targetForms].flatMap(({ id: targetId }) =>
+    dimensions.map((dimension) => ({ targetId, dimension })),
+  );
+  const answerEvidence = demonstrated?.map(({ answers, form, replacesPrimary, writing }) => ({
     answers,
-    targets: [...targets, { targetId: form.id, dimension: 'grammar_production' as const }],
+    targets: [
+      ...(replacesPrimary ? [] : targets),
+      ...(writing || replacesPrimary
+        ? hongKongWritingTargets(form)
+        : [{ targetId: form.id, dimension: 'grammar_production' as const }]),
+    ],
   }));
   const evidenceTargets = [
     ...new Map(
@@ -124,11 +140,14 @@ export function hongKongActivity(
     lessonId: hkLessonIds[topic],
     requires: hkReferences(
       primary,
+      ...targetForms,
       ...requires,
+      ...(demonstrated ?? []).map(({ form }) => form),
       ...hkWordsFor(english).flatMap((word) => word.teaches ?? []),
     ),
     targets: evidenceTargets,
     ...(answerEvidence && { answerEvidence }),
+    ...(errorTargets && { errorTargets }),
     ...(audio && { audio, transcript: audio, listeningButton: 'Escuchar el mensaje' }),
     ...(review && { recommendUnverified: true }),
     ...(hint && { hint }),
@@ -420,6 +439,11 @@ export const hongKongActivities = {
       'Cheapest expresa el menor costo. Too slow indica que el ferry llega después de la hora límite de Nina.',
       {
         requires: [f.superlative, f.threshold],
+        targetForms: [f.threshold],
+        errorTargets: {
+          hong_kong_rank_form: hongKongWritingTargets(f.superlative),
+          hong_kong_rank_fact: hongKongWritingTargets(f.superlative),
+        },
         errorAnswers: {
           hong_kong_rank_form: [
             'The ferry is the most cheapest option, but it is too slow for Nina.',
@@ -484,10 +508,14 @@ export const hongKongActivities = {
       'El elevador fuera de servicio es el motivo. Usar la entrada sur es el resultado. Escribe la hora actualizada: 11:25.',
       {
         requires: [f.because, f.frontReason, f.so, f.update],
+        errorTargets: {
+          hong_kong_reason_order: hongKongWritingTargets(f.because),
+          hong_kong_notice_fact: hongKongWritingTargets(f.update),
+        },
         demonstrated: [
-          { answers: reasonAfter, form: f.because },
-          { answers: reasonFirst, form: f.frontReason },
-          { answers: resultAfter, form: f.so },
+          { answers: reasonAfter, form: f.because, writing: true },
+          { answers: reasonFirst, form: f.frontReason, writing: true },
+          { answers: resultAfter, form: f.so, writing: true },
         ],
         errorAnswers: {
           hong_kong_reason_order: [
@@ -560,9 +588,17 @@ export const hongKongActivities = {
       {
         transfer: true,
         requires: [f.interest, f.availability, f.past],
+        targetForms: [f.past],
+        errorTargets: {
+          hong_kong_interview_form: hongKongWritingTargets(f.interest),
+          hong_kong_interview_fact: hongKongWritingTargets(f.interest),
+          tense: hongKongWritingTargets(f.past),
+        },
         errorAnswers: {
           hong_kong_interview_form: [
             'I would like volunteer. I can help at 2:00 p.m. I helped at a photo event last week.',
+          ],
+          tense: [
             'I would like to volunteer. I can help at 2:00 p.m. I help at a photo event last week.',
           ],
         },

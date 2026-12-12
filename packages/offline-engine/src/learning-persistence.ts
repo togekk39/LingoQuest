@@ -10,9 +10,11 @@ import {
 } from '@lingoquest/course-pack';
 import { chapter, travelLesson } from './home-content';
 import type { CourseData, CourseLesson, OfflineState } from './index';
+import { supersededHongKongReview } from './hong-kong-review-revision';
 import { lisbonRevision20Words } from '../../../content/source/prerequisites/lisbon-identities';
 import {
   emptyUnifiedLearning,
+  learningEvidenceOutcome,
   type LearningEvidence,
   type LegacyLearningSchedule,
 } from './learning-evidence';
@@ -113,11 +115,43 @@ function migrateLisbonWordEvidence(event: LearningEvidence): LearningEvidence {
   };
 }
 
+const hongKongRevision20Credit = new Map([
+  ['hong-kong-confirm-rank-fact', 'grammar.hong_kong_superlatives'],
+  ['hong-kong-confirm-interview-fact', 'pattern.hong-kong.volunteer-interest'],
+]);
+
+function migrateHongKongReviewEvidence(event: LearningEvidence): LearningEvidence {
+  if (
+    event.materialVersion !== 'new-york:20' ||
+    event.activity !== 'answer' ||
+    learningEvidenceOutcome(event) !== 'target'
+  )
+    return event;
+  const affected = hongKongRevision20Credit.get(event.exerciseId);
+  if (!affected) return event;
+  const targets = event.targets.filter(
+    ({ targetId, dimension }) =>
+      targetId !== affected || (dimension !== 'grammar_production' && dimension !== 'writing'),
+  );
+  return targets.length === event.targets.length
+    ? event
+    : {
+        ...event,
+        previousIdentity: event.previousIdentity ?? {
+          targets: event.targets,
+          teaches: event.teaches,
+        },
+        targets,
+      };
+}
+
 export function migrateUnifiedLearning(state: LegacyState): OfflineState['unifiedLearning'] {
   if (state.unifiedLearning)
     return {
       ...state.unifiedLearning,
-      evidence: state.unifiedLearning.evidence.map(migrateLisbonWordEvidence),
+      evidence: state.unifiedLearning.evidence.map((event) =>
+        migrateHongKongReviewEvidence(migrateLisbonWordEvidence(event)),
+      ),
     };
   const schedules = new Map<string, LegacyLearningSchedule>();
   const remember = (candidate: LegacyLearningSchedule) => {
@@ -376,6 +410,7 @@ export function archivedChapterReviews(state: OfflineState) {
       const practice = parsed.data.practice.flatMap(({ step, digest }): ChapterPractice[] => {
         const lesson = byId.get(step.lessonId);
         return lesson &&
+          !supersededHongKongReview(step.id, version) &&
           exactRpgAssessment(step, reviewedDefinitions) &&
           rpgAssessmentDigest(step) === digest
           ? [{ step, lesson, version, chapterId, definitions, reviewedDigest: digest }]

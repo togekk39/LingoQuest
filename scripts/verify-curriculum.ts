@@ -66,12 +66,16 @@ import {
 import { cuscoScenarioPaths } from '../content/source/cusco-scenario-review';
 import { hongKongScenarioPaths } from '../content/source/hong-kong-scenario-review';
 import { hongKongTargets } from '../content/source/hong-kong-assessments';
+import { hkForms } from '../content/source/hong-kong-lessons';
 import {
   continueRouteScenario,
   routeTurnReady,
   type RouteScenarioState,
 } from '../packages/offline-engine/src/route-scenario';
-import type { TravelMission } from '../packages/offline-engine/src/travel-content';
+import type {
+  TravelExerciseStep,
+  TravelMission,
+} from '../packages/offline-engine/src/travel-content';
 
 const root = new URL('../', import.meta.url);
 const read = (path: string) => readFile(new URL(path, root), 'utf8');
@@ -474,6 +478,40 @@ function verifyHongKongRoutePaths(missions: readonly TravelMission[]) {
   return hongKongScenarioPaths.reduce((total, path) => total + path.steps.length, 0);
 }
 
+function verifyHongKongRouteRepairs(
+  missions: readonly TravelMission[],
+  practice: readonly TravelExerciseStep[],
+) {
+  const exercises = missions.flatMap(({ steps }) =>
+    steps.filter((step) => step.type === 'exercise'),
+  );
+  const repairs = [
+    ['hong-kong-give-directions', 'hong_kong_notice_fact', hkForms.directions.id],
+    ['hong-kong-send-update', 'hong_kong_reason_order', hkForms.because.id],
+  ] as const;
+  for (const [id, error, targetId] of repairs) {
+    const source = exercises.find((step) => step.id === id);
+    assert.ok(source?.scenarioTurn?.action === 'route', id);
+    for (const dimension of ['grammar_production', 'writing'] as const) {
+      const matches = (target: { targetId: string; dimension: string }) =>
+        target.targetId === targetId && target.dimension === dimension;
+      assert.ok(source.scenarioTurn.errorTargets?.[error]?.some(matches), `${id} · ${dimension}`);
+      const candidates = practice.filter(
+        ({ exercise, targets }) =>
+          exercise.learning?.remediates?.includes(error) && targets?.some(matches),
+      );
+      const guided = candidates.find(({ exercise }) => exercise.learning?.guided);
+      const confirmation = candidates.find(
+        ({ exercise }) =>
+          !exercise.learning?.guided &&
+          exercise.learning?.contextId !== guided?.exercise.learning?.contextId &&
+          exercise.learning?.contextId !== source.exercise.learning?.contextId,
+      );
+      assert.ok(guided && confirmation, `${id} · ${error} · ${dimension}`);
+    }
+  }
+}
+
 function verifyAdventure(
   pack: ChapterPack,
   authored: NonNullable<ReturnType<typeof chapterAdventures.get>>,
@@ -543,8 +581,14 @@ function verifyAdventure(
   const hongKongReviewEntries = new Map([
     [hongKongTargets.compare.id, 'hong-kong-compare'],
     [hongKongTargets.rank.id, 'hong-kong-best-route'],
+    [hkForms.threshold.id, 'hong-kong-best-route'],
     [hongKongTargets.change.id, 'hong-kong-route-change'],
+    [hkForms.directions.id, 'hong-kong-route-change'],
+    [hkForms.because.id, 'hong-kong-route-change'],
+    [hkForms.frontReason.id, 'hong-kong-route-change'],
+    [hkForms.so.id, 'hong-kong-route-change'],
     [hongKongTargets.interview.id, 'hong-kong-volunteer'],
+    [hkForms.past.id, 'hong-kong-volunteer'],
   ]);
   const audit = inspectAdventurePrerequisites({
     chapter: story.chapter,
@@ -555,10 +599,16 @@ function verifyAdventure(
     properNames,
     independentEntries,
     ...(pack.chapterId === 'new-york' && {
-      practiceMission: ({ exercise }) => hongKongReviewEntries.get(exercise.skillId),
+      practiceMission: ({ exercise }) => {
+        const mission = hongKongReviewEntries.get(exercise.skillId);
+        assert.ok(mission, `${exercise.id}: no study entry for ${exercise.skillId}`);
+        return mission;
+      },
     }),
   });
   assert.deepEqual(audit.issues, [], audit.issues.join('\n'));
+  if (pack.chapterId === 'new-york')
+    verifyHongKongRouteRepairs(story.chapter.missions, story.practice);
   const challengePools = !isHome
     ? story.challenges
     : {

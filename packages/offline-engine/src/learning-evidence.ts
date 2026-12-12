@@ -7,6 +7,7 @@ import {
 } from '@lingoquest/contracts';
 import { z } from 'zod';
 import { canonicalLearningId } from './learning-registry';
+import { revisedHongKongReview, supersededHongKongReview } from './hong-kong-review-revision';
 
 const dayMs = 86_400_000;
 const reviewIntervals = [1, 3, 7, 14, 30];
@@ -284,17 +285,29 @@ function canCountIndependently(event: LearningEvidence) {
   );
 }
 
+export function gradableReviewAnswer(event: LearningEvidence, currentVersion?: string) {
+  const retired = supersededHongKongReview(event.exerciseId, event.materialVersion);
+  return (
+    event.source !== 'placement' &&
+    event.activity === 'answer' &&
+    learningEvidenceOutcome(event) !== 'ungradable' &&
+    !(
+      retired &&
+      (event.previousIdentity || revisedHongKongReview(event.exerciseId, currentVersion))
+    )
+  );
+}
+
 export function hasRecentGradableAnswer(
   state: UnifiedLearningState,
   exerciseId: string,
   now: number,
+  currentVersion?: string,
 ) {
   return state.evidence.some(
     (event) =>
       event.exerciseId === exerciseId &&
-      event.source !== 'placement' &&
-      event.activity === 'answer' &&
-      learningEvidenceOutcome(event) !== 'ungradable' &&
+      gradableReviewAnswer(event, currentVersion) &&
       event.timestamp <= now &&
       now - event.timestamp < dayMs,
   );
@@ -322,7 +335,7 @@ export function recordUnifiedEvidence(state: UnifiedLearningState, input: Learni
             prior.activity === 'answer' &&
             learningEvidenceOutcome(prior) === 'target',
         )
-      : hasRecentGradableAnswer(state, event.exerciseId, event.timestamp))
+      : hasRecentGradableAnswer(state, event.exerciseId, event.timestamp, event.materialVersion))
   )
     aids.add('answer_shown');
   state.evidence.push({

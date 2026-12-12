@@ -24,7 +24,7 @@ import { listeningFixture } from './listening-fixture';
 const chapter = 'new-york';
 const pack = parseChapterPack(
   readFileSync(
-    new URL('../../../apps/mobile/public/chapter-packs/20/new-york.json', import.meta.url),
+    new URL('../../../apps/mobile/public/chapter-packs/21/new-york.json', import.meta.url),
     'utf8',
   ),
   chapter,
@@ -87,6 +87,14 @@ function fixture() {
 }
 
 type Fixture = ReturnType<typeof fixture>;
+const writtenDimensions = ['grammar_production', 'writing'] as const;
+const writtenTargets = (...targets: string[]) =>
+  targets.flatMap((targetId) => writtenDimensions.map((dimension) => ({ targetId, dimension })));
+function savedEvidence(state: OfflineState, token: string) {
+  const event = state.unifiedLearning.evidence.find(({ id }) => id === token);
+  assert.ok(event, token);
+  return event;
+}
 const rightAnswer = (step: TravelExerciseStep) =>
   step.exercise.correctOptionId
     ? { optionId: step.exercise.correctOptionId }
@@ -109,7 +117,7 @@ async function reach({ study, voice }: Fixture, missionId: string, stop: string)
     if (step.type === 'exercise') {
       assert.equal(travel.active?.prerequisiteInstruction, undefined, step.id);
       assert.equal(travel.active?.prerequisiteUnavailable, undefined, step.id);
-      assert.equal(step.scenarioTurn, undefined, step.id);
+      if (step.scenarioTurn) assert.equal(step.scenarioTurn.action, 'route', step.id);
       if (step.audio) await study(voice.travel(chapter, step, token));
       travel = await study({ action: 'answer', token, answer: rightAnswer(step) });
       assert.equal(travel.active?.result?.outcome, 'target', step.id);
@@ -355,6 +363,263 @@ test('Hong Kong repairs a comparative after hinted practice and leaves other err
   assert.deepEqual(state().unifiedLearning.evidence, ledger);
 });
 
+test('revised Hong Kong confirmations only score forms in a complete answer', async (t) => {
+  const cases = [
+    {
+      id: 'rank-fact',
+      mission: 'best-route',
+      main: 'best-route-write',
+      mainWrong: 'The taxi is the cheapest option, but it is too slow for Nina.',
+      error: 'hong_kong_rank_fact',
+      primary: 'grammar.hong_kong_superlatives',
+      second: 'grammar.hong_kong_thresholds',
+      oldAnswer: 'The taxi is too expensive for Vera.',
+      newAnswer: 'The taxi’s the fastest option. It’s too expensive for Vera.',
+    },
+    {
+      id: 'interview-fact',
+      mission: 'volunteer',
+      main: 'interview-write',
+      mainWrong:
+        'I would like to volunteer. I can help at 4:00 p.m. I helped at a photo event last week.',
+      error: 'hong_kong_interview_fact',
+      primary: 'pattern.hong-kong.volunteer-interest',
+      second: 'pattern.u07_l04.dated',
+      oldAnswer: 'I helped at a community event last month.',
+      newAnswer: 'I’d like to volunteer. Last month, I helped at a community event.',
+    },
+  ];
+  for (const entry of cases) {
+    for (const outcome of ['partial', 'complete'] as const) {
+      await t.test(`${entry.id}: ${outcome}`, async () => {
+        const f = fixture();
+        const { state, study, review } = f;
+        const { token } = await reach(f, `hong-kong-${entry.mission}`, `hong-kong-${entry.main}`);
+        const wrong = await study({ action: 'answer', token, answer: { text: entry.mainWrong } });
+        assert.equal(wrong.active?.result?.outcome, 'context_mismatch');
+        assert.equal(wrong.active?.result?.errorType, entry.error);
+        const evidence = (id: string) => savedEvidence(state(), id);
+        assert.deepEqual(evidence(token).targets, writtenTargets(entry.primary));
+        const mastery = (targetId: string, dimension: (typeof writtenDimensions)[number]) =>
+          getUnifiedMastery(state().unifiedLearning, targetId, dimension);
+        const key = `grammar_production:${entry.primary}`;
+        const guided = await review(key);
+        assert.equal(guided.exerciseId, `hong-kong-repair-${entry.id}`);
+        assert.deepEqual(guided.remediation, { phase: 'support', error: entry.error });
+        const helped = await review(key, {
+          action: 'answer',
+          token: guided.token,
+          answer: rightAnswer(item(guided.exerciseId)),
+        });
+        assert.equal(helped.guidedSuccess, true);
+        assert.equal(evidence(guided.token).independent, false);
+        const confirmation = await review(key, { action: 'continue', token: guided.token });
+        assert.equal(confirmation.exerciseId, `hong-kong-confirm-${entry.id}`);
+        assert.deepEqual(confirmation.remediation, { phase: 'confirmation', error: entry.error });
+        assert.equal(confirmation.prerequisiteInstruction, undefined);
+        const responded = await review(key, {
+          action: 'answer',
+          token: confirmation.token,
+          answer: { text: outcome === 'complete' ? entry.newAnswer : entry.oldAnswer },
+        });
+        for (const dimension of writtenDimensions) {
+          const observed = mastery(entry.primary, dimension);
+          assert.equal(observed.independentSuccesses, outcome === 'complete' ? 1 : 0);
+          assert.deepEqual(observed.pendingErrors, outcome === 'complete' ? [] : [entry.error]);
+          assert.equal(
+            mastery(entry.second, dimension).independentSuccesses,
+            outcome === 'complete' ? 1 : 0,
+          );
+        }
+        if (outcome === 'complete') {
+          assert.equal(responded.result?.outcome, 'target');
+          assert.equal(evidence(confirmation.token).independent, true);
+          assert.ok(evidence(confirmation.token).aids.length === 0);
+          assert.deepEqual(
+            evidence(confirmation.token).targets,
+            writtenTargets(entry.primary, entry.second),
+          );
+        } else {
+          assert.equal(responded.result?.outcome, 'incorrect');
+          assert.equal(evidence(confirmation.token).outcome, 'incorrect');
+        }
+      });
+    }
+  }
+});
+
+test('Hong Kong directions and reasons recover from real route turns on their own evidence targets', async () => {
+  const f = fixture();
+  const { state, study, voice, review } = f;
+  const mission = 'hong-kong-route-change';
+  const directionId = 'pattern.u08_l02.route';
+  const reasonId = 'pattern.u08_l04.reason';
+  const alternativeId = 'pattern.hong-kong.result';
+  const updateId = 'pattern.hong-kong.route-update';
+  const mastery = (targetId: string, dimension: Parameters<typeof getUnifiedMastery>[2]) =>
+    getUnifiedMastery(state().unifiedLearning, targetId, dimension);
+  const evidence = (token: string) => savedEvidence(state(), token);
+
+  const compare = await reach(f, 'hong-kong-compare', 'hong-kong-compare-write-time');
+  await study({
+    action: 'answer',
+    token: compare.token,
+    answer: { text: 'The taxi is faster the ferry.' },
+  });
+  const otherGrammar = mastery('grammar.comparatives', 'grammar_production');
+  assert.deepEqual(otherGrammar.pendingErrors, ['hong_kong_comparative_than']);
+
+  const listening = item('hong-kong-routes-listen');
+  const heard = await reach(f, mission, listening.id);
+  await study(voice.travel(chapter, listening, heard.token));
+  const wrong = listening.exercise.options!.find(
+    ({ id }) => id !== listening.exercise.correctOptionId,
+  )!;
+  await study({ action: 'answer', token: heard.token, answer: { optionId: wrong.id } });
+  const repeat = (await study({ action: 'retry', token: heard.token })).active!.token;
+  await study({ action: 'listenWithHelp', token: repeat });
+  await study({ action: 'answer', token: repeat, answer: rightAnswer(listening) });
+  await study({ action: 'advance', token: repeat });
+  const pendingListening = mastery(updateId, 'listening');
+  assert.ok(pendingListening.pendingListeningConfirmation?.length);
+
+  const directions = await reach(f, mission, 'hong-kong-give-directions');
+  const wrongDirection =
+    'Turn right at the ticket booth. Then follow the waterfront path to the South Entrance.';
+  const incorrect = await study({
+    action: 'answer',
+    token: directions.token,
+    answer: { text: wrongDirection },
+  });
+  assert.equal(incorrect.active?.result?.outcome, 'context_mismatch');
+  assert.equal(incorrect.active?.result?.errorType, 'hong_kong_notice_fact');
+  const directionFailure = evidence(directions.token);
+  assert.deepEqual(directionFailure.targets, writtenTargets(directionId));
+  assert.deepEqual(incorrect.active?.scenario, directions.scenario);
+  const directionRetry = (await study({ action: 'retry', token: directions.token })).active!.token;
+  await study({
+    action: 'answer',
+    token: directionRetry,
+    answer: rightAnswer(item('hong-kong-give-directions')),
+  });
+  assert.equal(evidence(directionRetry).independent, false);
+  assert.ok(evidence(directionRetry).aids.includes('retry'));
+  await study({ action: 'advance', token: directionRetry });
+
+  const update = await reach(f, mission, 'hong-kong-send-update');
+  const reversed =
+    "The elevator is out of service because we'll take the Star Ferry. We'll arrive at 10:20.";
+  const reversal = await study({
+    action: 'answer',
+    token: update.token,
+    answer: { text: reversed },
+  });
+  assert.equal(reversal.active?.result?.outcome, 'incorrect');
+  assert.equal(reversal.active?.result?.errorType, 'hong_kong_reason_order');
+  const reasonFailure = evidence(update.token);
+  assert.deepEqual(reasonFailure.targets, writtenTargets(reasonId));
+  assert.deepEqual(reversal.active?.scenario, update.scenario);
+  const reasonRetry = (await study({ action: 'retry', token: update.token })).active!.token;
+  await study({
+    action: 'answer',
+    token: reasonRetry,
+    answer: rightAnswer(item('hong-kong-send-update')),
+  });
+  assert.equal(evidence(reasonRetry).independent, false);
+  assert.ok(evidence(reasonRetry).aids.includes('retry'));
+
+  const preserveUnrelated = () => {
+    assert.deepEqual(mastery(updateId, 'listening'), pendingListening);
+    assert.deepEqual(mastery('grammar.comparatives', 'grammar_production'), otherGrammar);
+    assert.deepEqual(evidence(directions.token), directionFailure);
+    assert.deepEqual(evidence(update.token), reasonFailure);
+    assert.equal(
+      JSON.parse(state().attempts[directions.token].fingerprint).answer.text,
+      wrongDirection,
+    );
+    assert.equal(JSON.parse(state().attempts[update.token].fingerprint).answer.text, reversed);
+  };
+
+  for (const entry of [
+    {
+      target: directionId,
+      id: 'directions',
+      error: 'hong_kong_notice_fact',
+      answer: 'Turn left at the crosswalk, then go straight to the West Entrance.',
+    },
+    {
+      target: reasonId,
+      id: 'reason-order',
+      error: 'hong_kong_reason_order',
+      answer: 'We’ll use the North Entrance because the South Entrance elevator is out of service.',
+    },
+  ]) {
+    const key = `grammar_production:${entry.target}`;
+    const before = {
+      grammar_production: mastery(entry.target, 'grammar_production').independentSuccesses,
+      writing: mastery(entry.target, 'writing').independentSuccesses,
+    };
+    for (const dimension of writtenDimensions) {
+      const pending = mastery(entry.target, dimension);
+      assert.deepEqual(pending.pendingErrors, [entry.error]);
+    }
+    const guide = await review(key);
+    assert.equal(guide.exerciseId, `hong-kong-repair-${entry.id}`);
+    assert.deepEqual(guide.remediation, { phase: 'support', error: entry.error });
+    assert.equal(guide.prerequisiteInstruction, undefined);
+    assert.equal((await review(key, { action: 'hint', token: guide.token })).hint, true);
+    const repaired = await review(key, {
+      action: 'answer',
+      token: guide.token,
+      answer: rightAnswer(item(guide.exerciseId)),
+    });
+    assert.equal(repaired.guidedSuccess, true);
+    assert.equal(evidence(guide.token).independent, false);
+    for (const dimension of writtenDimensions)
+      assert.equal(mastery(entry.target, dimension).independentSuccesses, before[dimension]);
+    let confirmation = await review(key, { action: 'continue', token: guide.token });
+    assert.equal(confirmation.exerciseId, `hong-kong-confirm-${entry.id}`);
+    if (entry.target === reasonId) {
+      const result = await review(key, {
+        action: 'answer',
+        token: confirmation.token,
+        answer: {
+          text: 'The East Entrance elevator is out of service, so we’ll use the North Entrance.',
+        },
+      });
+      assert.equal(result.result?.outcome, 'target');
+      assert.equal(evidence(confirmation.token).independent, true);
+      assert.deepEqual(evidence(confirmation.token).targets, writtenTargets(alternativeId));
+      for (const dimension of writtenDimensions) {
+        assert.equal(mastery(reasonId, dimension).independentSuccesses, before[dimension]);
+        assert.deepEqual(mastery(reasonId, dimension).pendingErrors, [entry.error]);
+        assert.equal(mastery(alternativeId, dimension).independentSuccesses, 1);
+      }
+      await review(key, { action: 'dismiss', token: confirmation.token });
+      confirmation = await review(key);
+      assert.equal(confirmation.exerciseId, 'hong-kong-confirm-reason-order-north');
+    }
+    assert.deepEqual(confirmation.remediation, { phase: 'confirmation', error: entry.error });
+    assert.equal(confirmation.prerequisiteInstruction, undefined);
+    const request = { action: 'answer', token: confirmation.token, answer: { text: entry.answer } };
+    assert.equal((await review(key, request)).result?.outcome, 'target');
+    assert.equal(evidence(confirmation.token).independent, true);
+    assert.deepEqual(evidence(confirmation.token).targets, writtenTargets(entry.target));
+    assert.deepEqual(evidence(confirmation.token).aids, []);
+    for (const dimension of writtenDimensions) {
+      const observed = mastery(entry.target, dimension);
+      assert.deepEqual(observed.pendingErrors, []);
+      assert.equal(observed.independentSuccesses, before[dimension] + 1);
+      if (entry.target === directionId)
+        assert.deepEqual(mastery(reasonId, dimension).pendingErrors, ['hong_kong_reason_order']);
+    }
+    preserveUnrelated();
+    const ledger = state().unifiedLearning.evidence;
+    await review(key, request);
+    assert.deepEqual(state().unifiedLearning.evidence, ledger);
+  }
+});
+
 test('all four Hong Kong listening targets require their own recording and a distinct confirmation', async (t) => {
   for (const [mission, topic] of [
     ['compare', 'compare'],
@@ -526,6 +791,9 @@ test('Hong Kong challenge admission requires current teaching and matching indep
   for (const [mission, , stop] of objectives)
     await reach(f, `hong-kong-${mission}`, `hong-kong-${stop}`);
   assert.equal((await track()).unlocked, true);
+  await assert.rejects(run('grammar_rush'), { code: 'CHALLENGE_LOCKED' });
+  await assert.rejects(run('cloze_battle'), { code: 'CHALLENGE_LOCKED' });
+  await reach(f, 'hong-kong-route-change', 'hong-kong-confirm-route');
   for (const type of ['grammar_rush', 'cloze_battle', 'reading_quest'] as const) {
     const { levels } = await engine.request<{
       levels: { unlocked: boolean; needsEvidence: boolean }[];

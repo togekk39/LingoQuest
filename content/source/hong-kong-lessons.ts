@@ -125,6 +125,7 @@ export const hkForms = {
     ['I’m available on Friday from two to four.', 'Estoy disponible el viernes de dos a cuatro.'],
   ),
   past: studyPattern('u07_l04', 'dated'),
+  pastRegular: grammar('grammar.past_regular'),
   shiftQuestion: pattern(
     'shift-question',
     'Preguntar por el turno',
@@ -549,6 +550,7 @@ const supportingForms: [form: string, sense: string, existingId?: string][] = [
   ['by', 'a más tardar, al indicar una hora límite'],
   ['community', 'comunidad; comunitario', 'lex.scheduling.community'],
   ['community exchange', 'intercambio comunitario'],
+  ['cost', 'precio del viaje'],
   ['costs', 'cuesta en dinero'],
   ['east entrance', 'entrada este'],
   ['event', 'evento'],
@@ -832,7 +834,7 @@ export const hkTeaching = {
       'arrival-questions',
       'arrival',
       'Pregunta antes de recomendar',
-      'Pregunta qué necesita cada persona. Do you need…? consulta un requisito. How much pregunta por el costo o una cantidad de equipaje. How many bags pregunta cuántos bolsos hay. What time do you need to arrive? consulta el plazo. Escucha la respuesta antes de elegir.',
+      'Pregunta qué necesita cada persona. Cost es el precio del viaje. Do you need…? consulta un requisito. How much pregunta por el precio o una cantidad de equipaje. How many bags pregunta cuántos bolsos hay. What time do you need to arrive? consulta el plazo. Escucha la respuesta antes de elegir.',
       hkTerms('budget', 'deadline', 'luggage', 'bag', 'stepFree'),
       [
         [
@@ -1192,6 +1194,7 @@ export const hkTeaching = {
         ],
       ],
       hkForms.past,
+      hkForms.pastRegular,
       hkForms.interest,
       hkForms.availability,
       hkForms.shiftQuestion,

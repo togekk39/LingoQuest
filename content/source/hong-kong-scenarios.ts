@@ -135,6 +135,7 @@ export const routeAnswers = {
       'What do you need for this trip?',
       'What are your travel needs?',
       'What matters most to you?',
+      'What matters most to you: time, cost, or step-free access?',
       'What matters most to you for this trip?',
     ],
   })),
@@ -150,6 +151,7 @@ export const routeAnswers = {
       reason: reasons.mtr,
       expected: [
         "I recommend the MTR because it's the fastest and it has step-free access.",
+        'I recommend the MTR because it is the fastest and has step-free access.',
         'I recommend the MTR because it has step-free access and it is the fastest.',
         'The MTR is the best option for Sam because it is the fastest and has step-free access.',
         'For Sam, I recommend the MTR because it is the fastest and has step-free access.',
@@ -260,7 +262,10 @@ export const routeAnswers = {
   notify: [
     {
       routeId: 'ferry',
-      expected: updates("We'll take the Star Ferry", '10:20', 'ten twenty'),
+      expected: [
+        ...updates("We'll take the Star Ferry", '10:20', 'ten twenty'),
+        ...updates("We'll take the Star Ferry to the South Entrance", '10:20', 'ten twenty'),
+      ],
       reply: hongKongLine(
         'I got your message. Star Ferry, South Entrance, ten twenty.',
         'Recibí tu mensaje. Star Ferry, entrada sur, 10:20.',

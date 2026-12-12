@@ -1,12 +1,21 @@
 import { routeAnswers } from './hong-kong-scenarios';
 
+const samVariants: Readonly<Record<string, string>> = {
+  'ask-needs': 'What matters most to you: time, cost, or step-free access?',
+  recommend: 'I recommend the MTR because it is the fastest and has step-free access.',
+  'send-update':
+    "We'll take the Star Ferry to the South Entrance because the elevator is out of service. We'll arrive at 10:20.",
+};
+
 const experience = (who: 'sam' | 'luz', inquiryOrder: readonly ('sam' | 'luz')[]) => {
   const passenger = who === 'sam' ? 0 : 1;
+  const response = (step: string, fallback: string) =>
+    (who === 'sam' ? samVariants[step] : undefined) ?? fallback;
   return [
     ...inquiryOrder.map((personId) => ({
       missionId: 'hong-kong-arrival',
       stepId: 'hong-kong-ask-needs',
-      input: 'What do you need?',
+      input: response('ask-needs', 'What do you need?'),
       personId,
     })),
     {
@@ -17,7 +26,7 @@ const experience = (who: 'sam' | 'luz', inquiryOrder: readonly ('sam' | 'luz')[]
     {
       missionId: 'hong-kong-best-route',
       stepId: 'hong-kong-recommend',
-      input: routeAnswers.recommend[passenger].expected[passenger],
+      input: response('recommend', routeAnswers.recommend[passenger].expected[passenger]),
     },
     ...(
       [
@@ -29,7 +38,7 @@ const experience = (who: 'sam' | 'luz', inquiryOrder: readonly ('sam' | 'luz')[]
     ).map(([intent, step], index) => ({
       missionId: 'hong-kong-route-change',
       stepId: `hong-kong-${step}`,
-      input: routeAnswers[intent][passenger].expected[index ? passenger : 0],
+      input: response(step, routeAnswers[intent][passenger].expected[index ? passenger : 0]),
     })),
   ];
 };

@@ -115,8 +115,9 @@ test('Hong Kong rejects ambiguous and contradictory decisions, invalid routes an
   for (const invalid of [
     'I recommend the MTR because it is the cheapest and it has step-free access.',
     'I recommend the MTR because it is the most fastest and it has step-free access.',
-    'I recommend the MTR because it is not the fastest and it has step-free access.',
-    'I recommend the MTR because it is the fastest and it has step-free access. I do not recommend the MTR.',
+    'I recommend the MTR because it is not the fastest and has step-free access.',
+    'I recommend the MTR because it is the fastest and has step-free access. I do not recommend the MTR.',
+    'For Luz, I recommend the MTR because it is the fastest and has step-free access.',
     routeAnswers.recommend[1].expected[0],
   ])
     assert.equal(
@@ -135,6 +136,24 @@ test('Hong Kong rejects ambiguous and contradictory decisions, invalid routes an
   assert.equal(question.state, undefined);
 
   const disruption = startScenario(hongKongDisruption);
+  const luz = answer(hongKongRanking, rank, turn('choose-traveler'), 'I will help Luz.');
+  const luzOriginal = answer(
+    hongKongRanking,
+    luz,
+    recommendation,
+    routeAnswers.recommend[1].expected[0],
+  );
+  const luzDisruption = continueRouteScenario(hongKongDisruption, disruption, luzOriginal);
+  assert.equal(
+    evaluateScenarioTurn(
+      hongKongDisruption,
+      luzDisruption,
+      turn('propose'),
+      routeAnswers.propose[0].expected[0],
+    ).state,
+    undefined,
+    'Luz cannot use a ferry that has room for one bag',
+  );
   const badProposals = [
     'Let’s take the MTR to the North Entrance.',
     'Let’s take the Star Ferry to the North Entrance.',
@@ -166,7 +185,9 @@ test('Hong Kong rejects ambiguous and contradictory decisions, invalid routes an
   for (const invalid of [
     direction.replace('left', 'right'),
     direction.replace('ticket booth', 'taxi stop'),
+    direction.replace('South Entrance', 'North Entrance'),
     direction.split('.')[0],
+    'Follow the waterfront path to the South Entrance. Then turn left at the ticket booth.',
     routeAnswers.directions[1].expected[0],
   ])
     assert.equal(
@@ -186,15 +207,29 @@ test('Hong Kong rejects ambiguous and contradictory decisions, invalid routes an
   );
   const confirmed = answer(hongKongDisruption, directed, turn('confirm'), confirmation);
   assert.equal(confirmed.sent, undefined);
-  assert.equal(
-    evaluateScenarioTurn(
+  for (const invalid of [
+    'The elevator is out of service because we’ll take the Star Ferry. We’ll arrive at 10:20.',
+    'We’ll take the Star Ferry to the North Entrance because the elevator is out of service. We’ll arrive at 10:20.',
+    'We’ll take the Star Ferry to the South Entrance because the elevator is out of service. We’ll arrive at 10:22.',
+    'We’ll take the Star Ferry to the South Entrance because the elevator is not out of service. We’ll arrive at 10:20.',
+    'We’ll take the Star Ferry to the South Entrance because the elevator is out of service. We’ll arrive at 10:20. We won’t take the ferry.',
+  ])
+    assert.equal(
+      evaluateScenarioTurn(hongKongDisruption, confirmed, turn('notify'), invalid).state,
+      undefined,
+      invalid,
+    );
+  for (const ending of ['?', '?!']) {
+    const interrogative = evaluateScenarioTurn(
       hongKongDisruption,
       confirmed,
       turn('notify'),
-      'The elevator is out of service because we’ll take the Star Ferry. We’ll arrive at 10:20.',
-    ).state,
-    undefined,
-  );
+      `We’ll take the Star Ferry to the South Entrance because the elevator is out of service. We’ll arrive at 10:20${ending}`,
+    );
+    assert.equal(interrogative.verdict.outcome, 'ungradable');
+    assert.equal(interrogative.verdict.error, undefined);
+    assert.equal(interrogative.state, undefined);
+  }
 });
 
 test('Hong Kong route checkpoints restore selected traveler and draft, then start a new Study route cleanly', () => {

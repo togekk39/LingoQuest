@@ -35,6 +35,8 @@ const invitation = 'miami-hong-kong-invitation';
 const torontoInvitation = 'hong-kong-toronto-invitation';
 const catalogPath = `/chapter-packs/${CHAPTER_CATALOG_FILE}`;
 const historicalCatalogPath = '/chapter-packs/catalog-v22.json';
+const previousRpgCatalogPath = '/chapter-packs/catalog-v23.json';
+const releaseRevisions = { core: 21, voice: 5 };
 const card = (page: Page) => page.getByTestId(`chapter-lesson-${id}`);
 const adventureButton = 'Explorar aventura de este capítulo';
 const choice = (page: Page, name: string) => page.getByTestId(`story-choice-${name}`).click();
@@ -46,6 +48,7 @@ const feedback = (page: Page) => page.getByTestId('answer-feedback');
 const chapterState = async (page: Page) =>
   ((await state(page)) as OfflineState).chapterProgress?.[id];
 const active = async (page: Page) => (await chapterState(page))?.travel.active;
+const activeStudy = async (page: Page) => (await chapterState(page))?.study?.active;
 
 async function release(request: APIRequestContext, path = catalogPath) {
   const response = await request.get(path);
@@ -193,7 +196,7 @@ async function sendText(page: Page, name: string, answer: string) {
   await expect(feedback(page)).toBeVisible();
 }
 
-async function submitItem(page: Page, step: Exercise, answer?: string) {
+async function submitItem(page: Page, step: Exercise, answer?: string, checkpoint = active) {
   const exercise = step.exercise;
   const item = activity(page, step.id);
   if (exercise.options?.length) {
@@ -214,8 +217,20 @@ async function submitItem(page: Page, step: Exercise, answer?: string) {
     await sendText(page, step.id, answer ?? exercise.acceptedAnswers[0]);
   }
   await expect(feedback(page)).toBeVisible();
-  if (!exercise.ungradable) expect((await active(page))?.result?.outcome, step.id).toBe('target');
+  if (!exercise.ungradable)
+    expect((await checkpoint(page))?.result?.outcome, step.id).toBe('target');
   await click(page, 'Seguir la historia');
+}
+
+function designatedRecording(step: Exercise, voices: VoicePackManifest) {
+  const listening = travelListeningItem(id, step.id, step.audio!);
+  const recording = findVoiceAsset(voices, id, {
+    phrase: listening.phrase,
+    assessment: true,
+    context: listening.context,
+  });
+  expect(recording?.asset.engine, step.id).toBe('kokoro-onnx');
+  return recording!;
 }
 
 async function playDesignatedRecording(
@@ -224,13 +239,7 @@ async function playDesignatedRecording(
   voices: VoicePackManifest,
   heard: () => Promise<string[]>,
 ) {
-  const listening = travelListeningItem(id, step.id, step.audio!);
-  const recording = findVoiceAsset(voices, id, {
-    phrase: listening.phrase,
-    assessment: true,
-    context: listening.context,
-  });
-  expect(recording?.asset.engine, step.id).toBe('kokoro-onnx');
+  const recording = designatedRecording(step, voices);
   expect((await active(page))?.listening).toBeUndefined();
   const option = step.exercise.options?.find(({ id }) => id === step.exercise.correctOptionId);
   if (option) {
@@ -307,8 +316,8 @@ test('Hong Kong keeps core 19 and voice 3 through a failed update and preserves 
   expect(old.entry.revision).toBe(19);
   expect(old.voices.revision).toBe(3);
   expect(old.pack.story).toBeUndefined();
-  expect(next.entry.revision).toBeGreaterThan(19);
-  expect(next.voices.revision).toBeGreaterThan(3);
+  expect(next.entry.revision).toBe(releaseRevisions.core);
+  expect(next.voices.revision).toBe(releaseRevisions.voice);
   expect(next.pack.referenceRevision).toBe(19);
   expect(next.pack.unit).toEqual(old.pack.unit);
   expect(next.pack.lesson).toEqual(old.pack.lesson);
@@ -420,12 +429,140 @@ test('Hong Kong keeps core 19 and voice 3 through a failed update and preserves 
   await expect.poll(heard).toContain(newAudio!.asset.sha256);
 });
 
+test('Hong Kong replays unfinished Study listening after the voice update and keeps the draft and help', async ({
+  page,
+  context,
+  request,
+}) => {
+  test.setTimeout(240_000);
+  const [previous, next] = await Promise.all([
+    release(request, previousRpgCatalogPath),
+    release(request),
+  ]);
+  expect(previous.entry.revision).toBe(20);
+  expect(previous.voices.revision).toBe(4);
+  expect(next.entry.revision).toBe(releaseRevisions.core);
+  expect(next.voices.revision).toBe(releaseRevisions.voice);
+
+  const missions = previous.pack.story!.chapter.missions as unknown as TravelMission[];
+  const mission = missions.find(({ id }) => id === 'hong-kong-compare')!;
+  const listenId = 'hong-kong-compare-listen';
+  const step = mission.steps.find(
+    (step): step is Exercise => step.id === listenId && step.type === 'exercise',
+  )!;
+  const oldAudio = designatedRecording(step, previous.voices);
+  const newAudio = designatedRecording(step, next.voices);
+  expect(newAudio.assetId).toBe(oldAudio.assetId);
+  expect(newAudio.asset.sha256).toBe(oldAudio.asset.sha256);
+  const option = step.exercise.options!.find(({ id }) => id === step.exercise.correctOptionId)!;
+  const radio = activity(page, listenId).getByRole('radio', exact(option.text));
+  const submit = page.getByRole('button', exact('Comprobar respuesta'));
+  const openStudy = async () => {
+    await openHongKong(page);
+    await click(page, 'Practicar las misiones');
+    await click(page, mission.title);
+  };
+  const heard = await traceVoiceMedia(page);
+  const systemVoiceCalls = await traceNoEnglishSystemVoice(page);
+  const catalogRoute = `**${catalogPath}`;
+  await context.route(catalogRoute, (route) => route.fulfill({ json: previous.catalog }));
+  await explore(page);
+  await openStudy();
+  expect(await installedRelease(page)).toEqual({ core: 20, voice: 4 });
+  for (const teaching of mission.steps) {
+    if (teaching.id === listenId) break;
+    if (await teach(page, mission, teaching)) continue;
+    if (teaching.type !== 'exercise') throw new Error(`Unhandled step ${teaching.id}`);
+    await submitItem(page, teaching, undefined, activeStudy);
+  }
+  await radio.click();
+  await expect(submit).toBeDisabled();
+  await click(page, 'Practicar con ayuda');
+  await click(page, 'Escuchar el mensaje');
+  await expect
+    .poll(() => activeStudy(page), { timeout: 40_000 })
+    .toMatchObject({
+      contentRevision: 20,
+      stepId: listenId,
+      answer: { optionId: option.id },
+      guidedListening: true,
+      listening: { revision: 4, rate: 0.75, mode: 'supported', digest: oldAudio.asset.sha256 },
+    });
+  await expect.poll(heard).toContain(oldAudio.asset.sha256);
+  const before = (await activeStudy(page))!;
+
+  await context.unroute(catalogRoute);
+  const newManifestPath = `/chapter-packs/${voiceManifestPath(next.entry.voicePack!)}`;
+  await context.route(`**${newManifestPath}`, (route) => route.abort('failed'));
+  const failedUpdate = page.waitForEvent(
+    'requestfailed',
+    (request) => new URL(request.url()).pathname === newManifestPath,
+  );
+  await page.reload();
+  await failedUpdate;
+  await readyOfflineShell(page, context);
+  await openStudy();
+  await expect(radio).toBeChecked();
+  await expect(submit).toBeEnabled();
+  expect(await installedRelease(page)).toEqual({ core: 20, voice: 4 });
+  expect((await activeStudy(page))?.listening).toEqual(before.listening);
+
+  await context.unroute(`**${newManifestPath}`);
+  await context.setOffline(false);
+  await page.reload();
+  await expect
+    .poll(() => installedRelease(page), { timeout: initialChapterTimeout })
+    .toEqual(releaseRevisions);
+  await readyOfflineShell(page, context);
+  await openStudy();
+  await expect(radio).toBeChecked();
+  await expect(submit).toBeDisabled();
+  const migrated = await activeStudy(page);
+  expect(migrated).toMatchObject({
+    contentRevision: releaseRevisions.core,
+    stepId: listenId,
+    answer: before.answer,
+    guidedListening: true,
+  });
+  expect(migrated?.listening).toBeUndefined();
+  expect(migrated?.audioPlayed).toBeUndefined();
+
+  await wrapper(page, listenId)
+    .getByRole('button', exact('Velocidad de reproducción 0.75×'))
+    .click();
+  await page.getByRole('radio', exact('Normal 1×')).click();
+  await click(page, 'Escuchar el mensaje');
+  await expect
+    .poll(async () => (await activeStudy(page))?.listening, { timeout: 30_000 })
+    .toMatchObject({
+      activityId: listenId,
+      revision: releaseRevisions.voice,
+      assetId: newAudio.assetId,
+      digest: newAudio.asset.sha256,
+      mode: 'supported',
+      rate: 1,
+    });
+  expect((await activeStudy(page))?.listening?.runId).not.toBe(before.listening?.runId);
+  await expect.poll(heard).toContain(newAudio.asset.sha256);
+  await submit.click();
+  await expect(feedback(page)).toBeVisible();
+  const receipt = (await answerEvidence(page, step)).at(-1);
+  expect(receipt).toMatchObject({
+    source: 'study',
+    outcome: 'target',
+    independent: false,
+    aids: expect.arrayContaining(['guided']),
+    listening: { revision: releaseRevisions.voice, mode: 'supported' },
+  });
+  expect(await systemVoiceCalls()).toBe(0);
+});
+
 const branches = {
   sam: {
     order: ['sam', 'luz'],
     traveler: "I'll help Sam.",
     original: { routeId: 'mtr', entrance: 'north', arrival: 610 },
-    recommend: "I recommend the MTR because it's the fastest and it has step-free access.",
+    recommend: 'I recommend the MTR because it is the fastest and has step-free access.',
     propose: "Let's take the Star Ferry to the South Entrance.",
     directions:
       'Turn left at the ticket booth. Then follow the waterfront path to the South Entrance.',
@@ -433,7 +570,7 @@ const branches = {
       'Turn right at the ticket booth. Then follow the waterfront path to the South Entrance.',
     confirm: "We'll take the Star Ferry to the South Entrance and arrive at 10:20.",
     notify:
-      "We'll take the Star Ferry because the elevator is out of service. We'll arrive at 10:20.",
+      "We'll take the Star Ferry to the South Entrance because the elevator is out of service. We'll arrive at 10:20.",
     revised: { routeId: 'ferry', entrance: 'south', arrival: 620 },
   },
   luz: {
@@ -499,23 +636,46 @@ async function rejectRouteAnswer(
   page: Page,
   step: Exercise,
   answer: string,
-  clarification = false,
+  expected: 'context_mismatch' | 'ungradable' | 'incorrect' = 'context_mismatch',
 ) {
   const before = (await active(page))?.scenario;
   const evidence = await state(page);
   await sendText(page, step.id, answer);
   const after = await active(page);
   expect(after?.scenario).toEqual(before);
-  if (clarification) {
+  expect(after?.result?.outcome, answer).toBe(expected);
+  const added = (await state(page)).unifiedLearning.evidence.slice(
+    evidence.unifiedLearning.evidence.length,
+  );
+  expect(added.some(({ independent }) => independent)).toBe(false);
+  if (expected === 'ungradable') {
     await expect(feedback(page)).toContainText(/Escribe una afirmación completa/);
-    const added = (await state(page)).unifiedLearning.evidence.slice(
-      evidence.unifiedLearning.evidence.length,
-    );
-    expect(added.some(({ independent, error }) => independent || error)).toBe(false);
-  } else {
-    expect(after?.result?.outcome, answer).toBe('context_mismatch');
+    expect(added.some(({ error }) => error)).toBe(false);
   }
   await click(page, 'Intentar otra vez');
+}
+
+async function answerEvidence(page: Page, step: Exercise) {
+  return (await state(page)).unifiedLearning.evidence.filter(
+    (event) => event.activity === 'answer' && event.exerciseId === step.exercise.id,
+  );
+}
+
+async function expectAcceptedRouteForms(page: Page, step: Exercise, targetIds: string[]) {
+  const event = (await answerEvidence(page, step)).at(-1);
+  expect(event).toMatchObject({
+    outcome: 'target',
+    materialVersion: `${id}:${releaseRevisions.core}`,
+  });
+  expect(event?.error).toBeUndefined();
+  expect(event?.targets).toEqual(
+    expect.arrayContaining(
+      targetIds.flatMap((targetId) => [
+        { targetId, dimension: 'grammar_production' },
+        { targetId, dimension: 'writing' },
+      ]),
+    ),
+  );
 }
 
 async function scenario(
@@ -532,7 +692,7 @@ async function scenario(
     for (const [index, traveler] of path.order.entries()) {
       await page.getByTestId(`travel-route-talk-${traveler}`).click();
       if (branch === 'sam' && index === 1) {
-        const message = 'What do you need';
+        const message = 'What matters most to you';
         await field(page, step.id).fill(message);
         await expect.poll(async () => (await active(page))?.answer.text).toBe(message);
         const saved = await active(page);
@@ -548,12 +708,26 @@ async function scenario(
           stepId: step.id,
         });
       }
-      await sendText(page, step.id, 'What do you need?');
-      expect((await active(page))?.result?.outcome).toBe('target');
-      expect((await active(page))?.scenario).toMatchObject({
+      const count = (await answerEvidence(page, step)).length;
+      await sendText(
+        page,
+        step.id,
+        index === 0
+          ? 'What matters most to you: time, cost, or step-free access?'
+          : 'What matters most to you?',
+      );
+      const updated = await active(page);
+      expect(updated?.result?.outcome).toBe('target');
+      expect(updated?.scenario).toMatchObject({
         kind: 'route',
         known: path.order.slice(0, index + 1),
       });
+      expect(updated?.scenarioReply).toMatchObject({
+        speaker: traveler === 'sam' ? 'Sam' : 'Luz',
+        line: { en: expect.stringContaining(traveler === 'sam' ? 'eighteen' : 'sixty-five') },
+      });
+      await expectAcceptedRouteForms(page, step, ['pattern.hong-kong.needs']);
+      expect(await answerEvidence(page, step)).toHaveLength(count + 1);
       if (branch === 'sam' && index === 0) {
         await verifyReply(page, step, voices, heard, 'sam');
         await page.getByTestId('travel-route-needs-sam').scrollIntoViewIfNeeded();
@@ -579,6 +753,14 @@ async function scenario(
           step,
           'I recommend the Star Ferry because it is the cheapest and it has step-free access.',
         );
+      } else {
+        for (const invalid of [
+          path.recommend.replace('fastest', 'cheapest'),
+          branches.luz.recommend,
+          path.recommend.replace('it is', 'it is not'),
+          `${path.recommend} I do not recommend the MTR.`,
+        ])
+          await rejectRouteAnswer(page, step, invalid);
       }
       answer = path.recommend;
       break;
@@ -588,13 +770,30 @@ async function scenario(
       break;
     case 'directions':
       await rejectRouteAnswer(page, step, path.wrongDirections);
+      if (branch === 'sam') {
+        await rejectRouteAnswer(
+          page,
+          step,
+          'Follow the waterfront path to the South Entrance. Then turn left at the ticket booth.',
+        );
+      }
       answer = path.directions;
       break;
     case 'confirm':
-      await rejectRouteAnswer(page, step, path.confirm.replace(/\.$/, '?!'), true);
+      await rejectRouteAnswer(page, step, path.confirm.replace(/\.$/, '?!'), 'ungradable');
       answer = path.confirm;
       break;
     case 'notify':
+      if (branch === 'sam') {
+        await rejectRouteAnswer(page, step, path.notify.replace('South', 'North'));
+        await rejectRouteAnswer(page, step, path.notify.replace('10:20', '10:22'));
+        await rejectRouteAnswer(
+          page,
+          step,
+          "The elevator is out of service because we'll take the Star Ferry. We'll arrive at 10:20.",
+          'incorrect',
+        );
+      }
       answer = path.notify;
       break;
   }
@@ -608,6 +807,14 @@ async function scenario(
     const plannedRoute = page.getByTestId('travel-route-original');
     await expect(plannedRoute).toContainText(branch === 'sam' ? 'MTR' : 'Taxi');
     if (branch === 'sam') {
+      expect(result?.scenarioReply).toMatchObject({
+        speaker: 'Mei',
+        line: { en: expect.stringContaining('For Sam, we will take the MTR.') },
+      });
+      await expectAcceptedRouteForms(page, step, [
+        'grammar.hong_kong_superlatives',
+        'pattern.u08_l04.reason',
+      ]);
       await plannedRoute.scrollIntoViewIfNeeded();
       await capture(page, '03-route-ranking');
     }
@@ -643,8 +850,22 @@ async function scenario(
       sent: { plan: path.revised, message: path.notify },
       phase: 'complete',
     });
+    const saved = result?.scenario;
+    if (!saved || !('kind' in saved) || saved.kind !== 'route')
+      throw new Error('Missing route notification');
+    expect(saved.sent?.plan).toEqual(saved.confirmed);
     await expect(page.getByTestId('travel-route-sent')).toContainText(path.notify);
+    const reasonForm = branch === 'sam' ? 'pattern.u08_l04.reason' : 'pattern.u08_l04.front-reason';
+    const otherForm = branch === 'sam' ? 'pattern.u08_l04.front-reason' : 'pattern.u08_l04.reason';
+    await expectAcceptedRouteForms(page, step, [reasonForm, 'pattern.hong-kong.route-update']);
+    expect((await answerEvidence(page, step)).at(-1)?.targets).not.toContainEqual(
+      expect.objectContaining({ targetId: otherForm }),
+    );
     if (branch === 'sam') {
+      expect(result?.scenarioReply).toMatchObject({
+        speaker: 'Mei',
+        line: { en: 'I got your message. Star Ferry, South Entrance, ten twenty.' },
+      });
       await verifyReply(page, step, voices, heard, 'new-york.mei');
     }
   }

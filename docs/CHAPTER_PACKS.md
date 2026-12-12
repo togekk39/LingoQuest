@@ -102,3 +102,18 @@ npm run voices:verify-integrity
 npm run voices:verify
 npm run packs:chapters -- --verify
 ```
+
+### Hong Kong acceptance corrections
+
+Catalog v24 pairs Hong Kong core revision 21 with voice revision 5. Core 21 carries the revised answers, learning targets and review items with the original `new-york:19` card and U08 material. The publisher checks each required recording against the voice 4 manifest before publishing the compatibility extension for core revisions 19, 20 and 21. The asset IDs, digests, aliases and chunks carry forward from voice 4. Catalog v23 still points to core 20 and voice 4. [Catalog v24](../apps/mobile/public/chapter-packs/catalog-v24.json) · [Hong Kong acceptance corrections](PHASE_5D_HONG_KONG_VALIDATION.md#pr-42-acceptance-corrections)
+
+With the active catalog pointer set to v24, build the updated core and publish the verified compatibility manifest. The new manifest revision gives the player a new playback receipt scope. When playback must be repeated, preserve the unfinished answer and its aids.
+
+```sh
+CHAPTER_PACK_REVISION=21 npm run packs:chapters -- --chapter=new-york --core-only
+npx tsx scripts/publish-compatible-voice.ts new-york 21 5
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+```
