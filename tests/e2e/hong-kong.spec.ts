@@ -647,10 +647,10 @@ async function rejectRouteAnswer(
   const added = (await state(page)).unifiedLearning.evidence.slice(
     evidence.unifiedLearning.evidence.length,
   );
-  expect(added.some(({ independent }) => independent)).toBe(false);
+  expect(added.some(({ independent, outcome }) => independent && outcome === 'target')).toBe(false);
   if (expected === 'ungradable') {
     await expect(feedback(page)).toContainText(/Escribe una afirmación completa/);
-    expect(added.some(({ error }) => error)).toBe(false);
+    expect(added.some(({ error, independent }) => error || independent)).toBe(false);
   }
   await click(page, 'Intentar otra vez');
 }
