@@ -106,3 +106,12 @@ From Phase 5D-3B onward, deliver the character profiles, fixed lines, finite sup
 ## Playback speed and listening accessibility
 
 Give ordinary dialogue, vocabulary, examples, and pronunciation a compact offline speed control. Maintain pitch and the assigned voice with a single set of installed recordings. Give beginners replay, transcript and slow playback options for supported listening, with normal story progression. Record supported listening as guided practice. An independent confirmation uses its designated recording at the required speed and respects the existing limits on aids. Review selects another authored listening item before crediting transfer. Verify long playback, interruption and recovery on Android. Apply this standard to future chapters from Miami through Antarctica. [Validation](PHASE_5D_VOICE_VALIDATION.md)
+
+## Independent band exits
+
+**Separate rehearsal, exposed tasks, first independent success, reassessment in a new situation and delayed retention. Repeating the same task never earns new independent evidence.**
+
+- Author and review separate initial and delayed banks, starting with at least three forms per stage. Change the recording, reading, real constraint, negotiated choice, critical facts and performance tasks. Renaming people, renumbering items or shuffling options is insufficient. Check each viable solution and its distractors, pilot difficulty and double-rate a sample. [Form schema](../packages/course-pack/src/band-exit.ts)
+- Record exposure on start. Preserve the token, responses and verified playback across pauses. Keep completed, failed and abandoned exposures through upgrades and backup restore. Retain original outcomes for audit. Accept historical credit only with verifiable independence. [State and scheduling](../packages/offline-engine/src/band-exit.ts)
+- Remediate missed or unobserved skills with separate practice. Reserve new tasks for reassessment. Open a disjoint delayed bank after at least seven full days. Delayed failure preserves the initial pass. Exhaustion keeps learning and travel open.
+- Check independent listening against the designated recording and attempt. Score reading against that form. Seal the writing before external observation. Keep unobserved skills explicit. Self-checks, story rewards and local observer labels cannot establish independent performance or rater credentials. Use the same policy for future B1 and B2 banks, with band-specific rubrics. [A2 example](PHASE_5D_TORONTO_VALIDATION.md)

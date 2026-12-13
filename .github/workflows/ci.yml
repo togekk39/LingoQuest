@@ -28,6 +28,7 @@ jobs:
         run: |
           npm run voices:audit
           git diff --exit-code -- docs/PHASE_5D_VOICE_COVERAGE.json docs/PHASE_5D_VOICE_COVERAGE.tsv
+      - run: node scripts/toronto-validation.mjs --verify
       - run: npm run voices:verify-integrity
       - run: npm run voices:verify
       - run: python3 -B -m unittest discover -s tests/voice

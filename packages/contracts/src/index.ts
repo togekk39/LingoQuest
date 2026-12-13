@@ -6,11 +6,14 @@ export {
 } from './challenge-selection.ts';
 export {
   equivalentAnswerText,
+  equivalentExerciseAnswer,
+  exerciseAnswerKey,
   judgeAnswer,
   spellingModel,
   normalizeAnswerText,
   type AnswerKey,
 } from './answer-grading.ts';
+export { hourWord, resolveClockHour } from './clock-times.ts';
 export {
   matchesIntroductionName,
   meetsIntroduction,
@@ -160,6 +163,12 @@ export const learningErrorSchema = z.enum([
   'hong_kong_reason_order',
   'hong_kong_interview_fact',
   'hong_kong_interview_form',
+  'toronto_facilities',
+  'toronto_requirements',
+  'toronto_booking',
+  'toronto_calendar',
+  'toronto_reply',
+  'toronto_exchange',
 ]);
 export type LearningError = z.infer<typeof learningErrorSchema>;
 export interface Translation {

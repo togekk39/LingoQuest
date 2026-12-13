@@ -230,6 +230,8 @@ export async function readyOfflineShell(page: Page, context: BrowserContext) {
 
 declare global {
   interface Window {
+    completedVoiceDigests: string[];
+    systemVoiceCalls: number;
     chapterAudioLabel: (uri: string) => Promise<string | undefined>;
   }
 }
@@ -308,7 +310,7 @@ export async function labelFirstChapterAudio(
 
 export async function traceVoiceMedia(page: Page) {
   await page.addInitScript(() => {
-    const session = window as Window & { completedVoiceDigests: string[] };
+    const session = window;
     session.completedVoiceDigests = [];
     const original = HTMLMediaElement.prototype.play;
     HTMLMediaElement.prototype.play = function () {
@@ -335,15 +337,12 @@ export async function traceVoiceMedia(page: Page) {
       return original.call(this);
     };
   });
-  return () =>
-    page.evaluate(
-      () => (window as Window & { completedVoiceDigests: string[] }).completedVoiceDigests,
-    );
+  return () => page.evaluate(() => window.completedVoiceDigests);
 }
 
 export async function traceUnexpectedSystemVoice(page: Page) {
   await page.addInitScript(() => {
-    const session = window as Window & { systemVoiceCalls: number };
+    const session = window;
     session.systemVoiceCalls = 0;
     localStorage.setItem('lq_setting:speech', JSON.stringify({ systemFallback: true }));
     if (window.speechSynthesis) {
@@ -355,8 +354,7 @@ export async function traceUnexpectedSystemVoice(page: Page) {
       };
     }
   });
-  return () =>
-    page.evaluate(() => (window as Window & { systemVoiceCalls: number }).systemVoiceCalls);
+  return () => page.evaluate(() => window.systemVoiceCalls);
 }
 
 export async function capture(page: Page, name: string) {

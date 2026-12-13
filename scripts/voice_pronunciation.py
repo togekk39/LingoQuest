@@ -123,6 +123,8 @@ class PronunciationLexicon:
             return f'{hour}{minute}{period}{full_stop}'
 
         text = self.currency_pattern.sub(currency, text)
+        text = re.sub(r'\b(Room )([A-D])\b', lambda m: m[1] + letters[m[2]], text)
+        text = re.sub(r'\b([TLB])([0-9]{2})\b', lambda m: letters[m[1]] + ' ' + digit_words(m[2]), text)
         text = re.sub(r'\b[0-9]{4}-[0-9]{2}-[0-9]{2}\b', calendar_date, text)
         text = re.sub(
             r'\b([01]?\d|2[0-3])(?::([0-5]\d)(?:\s*([ap]\.m\.|[ap]m\b))?|\s*([ap]\.m\.|[ap]m\b))',

@@ -41,3 +41,7 @@ Release the bridge in stages. Start with reviewed mappings for a few closely equ
 
 - On actual Android hardware, verify recording, playback, permissions and denial, interrupted sessions, resume, local deletion, and airplane-mode behavior. Verify screen-reader navigation, large text, and keyboard or accessible alternatives. Check that practice and skip leave scored speaking outcomes, review schedules, and mastery unchanged. For a future model, verify the offline guarantee again with the model installed, missing, and outdated.
 - Retain the pretest, immediate posttest, and seven-day delayed assessment. Use the same directions and accommodations at each visit, record actual delay and intervening practice, and have a human listener judge the independent oral response. Treat a written accessibility alternative as written evidence. Software tests verify app behavior. Evidence of learning requires results from learners. [Chapter 1 assessment protocol](CHAPTER_1_ASSESSMENT.md)
+
+## Band exit history
+
+`chapterProgress[chapterId].bandExit` is shared by Story and Study. Preserve separate mission agreements. Keep ordinary practice outside the exit ledger. Count first exposure once, use a fresh form for reassessment and preserve initial credit during delayed retries. The local observer code records an attestation only. [Evidence rules](PHASE_5C_LEARNING_EVIDENCE.md) · [Assessment example](PHASE_5D_TORONTO_VALIDATION.md)

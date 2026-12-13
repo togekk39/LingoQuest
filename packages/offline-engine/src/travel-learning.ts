@@ -174,6 +174,14 @@ export const learningErrorFeedback: Record<LearningError, string> = {
   hong_kong_interview_fact: 'Verifica el nombre, la disponibilidad y el ejemplo en la ficha.',
   hong_kong_interview_form:
     'Usa would like to + verbo base y el pasado simple para contar el ejemplo.',
+  toronto_facilities: 'Verifica la sala y la cantidad. Usa are con el plural e is con equipment.',
+  toronto_requirements: 'Distingue lo obligatorio, lo opcional y lo prohibido. Revisa el objeto.',
+  toronto_booking:
+    'Revisa la referencia, el horario y el cargo. Usa it para una reserva y them para varias.',
+  toronto_calendar:
+    'Conserva la cita fija y cambia solo la flexible. Verifica quién está disponible.',
+  toronto_reply: 'Comprueba quién puede asistir y ofrece una hora posible con un motivo.',
+  toronto_exchange: 'Verifica el recibo, el artículo correcto y el día que permite la tienda.',
   vocabulary_form: 'Fíjate si la situación pide el singular o el plural de esa palabra.',
 };
 
@@ -272,6 +280,12 @@ export function findLearningError(
     target.errorAnswers?.[error]?.some((value) => sameWords(tokens(value), actual)),
   );
   if (explicit) return explicit;
+  if (
+    target.contextId.startsWith('toronto.') &&
+    target.errors?.length === 1 &&
+    target.errors[0].startsWith('toronto_')
+  )
+    return target.errors[0];
   const expectedAnswers = accepted.map(tokens);
   const detectors: Partial<Record<LearningError, (expected: string[]) => boolean>> = {
     subject_omission: (expected) =>

@@ -153,3 +153,40 @@ npm run voices:verify-integrity
 npm run voices:verify
 npm run packs:chapters -- --verify
 ```
+
+### Toronto RPG · Catalog v27
+
+Only Toronto changes from v26. Core 7 preserves the reference card and its revision 6 scope. It contains five missions, six supporting lessons, optional challenges and both A2 forms. Voice 3 supports cores 6 and 7. The first of five chunks is the original Voice 2 chunk. The full download uses 4,810,485 bytes including 3,577,536 bytes of media. Interrupted activation leaves the verified pair available offline. [Toronto](PHASE_5D_TORONTO_VALIDATION.md)
+
+| File / Archivo                                                                   | Bytes   | SHA-256                                                            |
+| -------------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------ |
+| [catalog-v27.json](../apps/mobile/public/chapter-packs/catalog-v27.json)         | 7720    | `3230a0a85e2ff1b675686330ccc9d62cc1560ac3d6bfdd7538e620a82aa8c6b6` |
+| [7/toronto.json](../apps/mobile/public/chapter-packs/7/toronto.json)             | 1063630 | `a5b43b1cf45eada75d8160b87fbd695a9c7c432f73e51f3f4026e49d2fc2327f` |
+| [voice/toronto/3.json](../apps/mobile/public/chapter-packs/voice/toronto/3.json) | 169319  | `35ab750094a9c535e83cc348bb466c9afaf6282baa86d315b854be11566c9561` |
+| [catalog-v26.json](../apps/mobile/public/chapter-packs/catalog-v26.json)         | 7717    | `5373d9f1fbd222dc995b8d0cadcd7f87c83f59b812c686314455d22bf2189db6` |
+| [6/toronto.json](../apps/mobile/public/chapter-packs/6/toronto.json)             | 430770  | `4579f6077da943e8a7384685b3a3b81d930150e646f61f21bdbe180efef4af9a` |
+| [voice/toronto/2.json](../apps/mobile/public/chapter-packs/voice/toronto/2.json) | 13615   | `0661c7c0cb5de7f8d0217f96f978302397520a9a331ec6642296cd4a3b888d91` |
+
+### Toronto · Catalog v28
+
+Core 8 preserves reference revision 6 and expands the bank to six assessments. Voice 4 supports cores 6, 7 and 8. It retains all five earlier chunks and adds one 346,608-byte chunk for four recordings. The full download is 5,212,187 bytes. All 19 other chapters retain their entries. [Validation](PHASE_5D_TORONTO_VALIDATION.md)
+
+| File / Archivo                                                                                                                                                                                             |   Bytes | SHA-256                                                            |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------: | ------------------------------------------------------------------ |
+| [catalog-v28.json](../apps/mobile/public/chapter-packs/catalog-v28.json)                                                                                                                                   |    7720 | `757c559673f09cb8899e081d9cca1bf82ad121451615dd83efee11d3054d03ec` |
+| [8/toronto.json](../apps/mobile/public/chapter-packs/8/toronto.json)                                                                                                                                       | 1113856 | `9534e70578de23293880d3ef972fdcc9da3249692b9cd0fde8d568d303b07533` |
+| [voice/toronto/4.json](../apps/mobile/public/chapter-packs/voice/toronto/4.json)                                                                                                                           |  174187 | `70022ad0ede541dd5592a0dd6d1edfac65f9a1e45b67c38088b6e55fa4ed1865` |
+| [voice/chunks/824e06f7b590ea16b8fa6d86fba0ea2c709709f7dd8dc735db0ed30b4cb8e2cf.bin](../apps/mobile/public/chapter-packs/voice/chunks/824e06f7b590ea16b8fa6d86fba0ea2c709709f7dd8dc735db0ed30b4cb8e2cf.bin) |  346608 | `824e06f7b590ea16b8fa6d86fba0ea2c709709f7dd8dc735db0ed30b4cb8e2cf` |
+
+To reproduce the release, use a clean staging copy with the v27 pointer for the first two commands. Compare the inventory to Voice 3 and render only new requests with the pinned Kokoro pipeline. Include the assessment candidates. Select v28 after publication for verification. Never overwrite a published file.
+
+```sh
+CHAPTER_PACK_REVISION=8 npm run packs:chapters -- --chapter=toronto --core-only
+npm run --silent voices:audit -- --requirements --staged-toronto=apps/mobile/public/chapter-packs/8/toronto.json > work/toronto-inventory.json
+npx tsx scripts/publish-toronto-voice.ts work/toronto-inventory.json work/toronto-candidates/*
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+node scripts/toronto-validation.mjs --verify
+```

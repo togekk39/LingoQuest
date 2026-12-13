@@ -799,10 +799,26 @@ test('an installed chapter updates when the catalog advances beyond the bundled 
   const newPack = serializeChapterPack({
     ...pack,
     revision,
+    referenceRevision: installedRevision,
     lesson: { ...pack.lesson, title: newTitle },
+  });
+  const previousVoice = catalog.chapters.toronto.voicePack!;
+  const voice: VoicePackManifest = await (
+    await request.get('/chapter-packs/' + voiceManifestPath(previousVoice))
+  ).json();
+  const updatedVoice = JSON.stringify({
+    ...voice,
+    revision: previousVoice.revision + 1,
+    compatibleChapters: { toronto: [...voice.compatibleChapters.toronto, revision] },
   });
   const newEntry = {
     revision,
+    voicePack: {
+      ...previousVoice,
+      revision: previousVoice.revision + 1,
+      sizeBytes: Buffer.byteLength(updatedVoice),
+      sha256: createHash('sha256').update(updatedVoice).digest('hex'),
+    },
     sizeBytes: Buffer.byteLength(newPack),
     sha256: createHash('sha256').update(newPack).digest('hex'),
   };
@@ -820,6 +836,9 @@ test('an installed chapter updates when the catalog advances beyond the bundled 
 
   await context.route(`**${catalogUrl}`, (entry) =>
     entry.fulfill({ json: { ...catalog, chapters: { ...catalog.chapters, toronto: newEntry } } }),
+  );
+  await context.route('**/chapter-packs/' + voiceManifestPath(newEntry.voicePack), (route) =>
+    route.fulfill({ body: updatedVoice, contentType: 'application/json' }),
   );
   await context.route(`**/chapter-packs/${revision}/toronto.json`, (entry) =>
     entry.fulfill({ body: newPack, contentType: 'application/json' }),

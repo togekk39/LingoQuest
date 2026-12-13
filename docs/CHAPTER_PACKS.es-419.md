@@ -153,3 +153,40 @@ npm run voices:verify-integrity
 npm run voices:verify
 npm run packs:chapters -- --verify
 ```
+
+### RPG de Toronto · Catálogo v27
+
+Solo cambia Toronto respecto a v26. El núcleo 7 conserva la ficha y el alcance de la revisión 6. Contiene cinco misiones, seis lecciones de apoyo, desafíos opcionales y dos pruebas A2. La voz 3 admite los núcleos 6 y 7. El primer bloque de los cinco es el original de la voz 2. La descarga completa ocupa 4 810 485 bytes, incluidos 3 577 536 de audio. Si se interrumpe la activación, la combinación verificada sigue disponible sin conexión. [Toronto](PHASE_5D_TORONTO_VALIDATION.es-419.md)
+
+| File / Archivo                                                                   | Bytes   | SHA-256                                                            |
+| -------------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------ |
+| [catalog-v27.json](../apps/mobile/public/chapter-packs/catalog-v27.json)         | 7720    | `3230a0a85e2ff1b675686330ccc9d62cc1560ac3d6bfdd7538e620a82aa8c6b6` |
+| [7/toronto.json](../apps/mobile/public/chapter-packs/7/toronto.json)             | 1063630 | `a5b43b1cf45eada75d8160b87fbd695a9c7c432f73e51f3f4026e49d2fc2327f` |
+| [voice/toronto/3.json](../apps/mobile/public/chapter-packs/voice/toronto/3.json) | 169319  | `35ab750094a9c535e83cc348bb466c9afaf6282baa86d315b854be11566c9561` |
+| [catalog-v26.json](../apps/mobile/public/chapter-packs/catalog-v26.json)         | 7717    | `5373d9f1fbd222dc995b8d0cadcd7f87c83f59b812c686314455d22bf2189db6` |
+| [6/toronto.json](../apps/mobile/public/chapter-packs/6/toronto.json)             | 430770  | `4579f6077da943e8a7384685b3a3b81d930150e646f61f21bdbe180efef4af9a` |
+| [voice/toronto/2.json](../apps/mobile/public/chapter-packs/voice/toronto/2.json) | 13615   | `0661c7c0cb5de7f8d0217f96f978302397520a9a331ec6642296cd4a3b888d91` |
+
+### Toronto · Catálogo v28
+
+El núcleo 8 conserva la referencia 6 y amplía el banco a seis evaluaciones. La voz 4 admite los núcleos 6, 7 y 8. Mantiene los cinco bloques anteriores y añade uno de 346 608 bytes para cuatro grabaciones nuevas. Descarga completa de 5 212 187 bytes. Se mantienen los otros 19 capítulos. [Validación](PHASE_5D_TORONTO_VALIDATION.es-419.md)
+
+| File / Archivo                                                                                                                                                                                             |   Bytes | SHA-256                                                            |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------: | ------------------------------------------------------------------ |
+| [catalog-v28.json](../apps/mobile/public/chapter-packs/catalog-v28.json)                                                                                                                                   |    7720 | `757c559673f09cb8899e081d9cca1bf82ad121451615dd83efee11d3054d03ec` |
+| [8/toronto.json](../apps/mobile/public/chapter-packs/8/toronto.json)                                                                                                                                       | 1113856 | `9534e70578de23293880d3ef972fdcc9da3249692b9cd0fde8d568d303b07533` |
+| [voice/toronto/4.json](../apps/mobile/public/chapter-packs/voice/toronto/4.json)                                                                                                                           |  174187 | `70022ad0ede541dd5592a0dd6d1edfac65f9a1e45b67c38088b6e55fa4ed1865` |
+| [voice/chunks/824e06f7b590ea16b8fa6d86fba0ea2c709709f7dd8dc735db0ed30b4cb8e2cf.bin](../apps/mobile/public/chapter-packs/voice/chunks/824e06f7b590ea16b8fa6d86fba0ea2c709709f7dd8dc735db0ed30b4cb8e2cf.bin) |  346608 | `824e06f7b590ea16b8fa6d86fba0ea2c709709f7dd8dc735db0ed30b4cb8e2cf` |
+
+Para reproducir la publicación usa una copia limpia con el puntero v27 para los primeros dos comandos. Compara el inventario con la voz 3 y sintetiza solo las solicitudes nuevas con el flujo fijado de Kokoro. Incluye los candidatos de evaluación. Selecciona v28 después de publicar y verifica los archivos sin sobrescribir versiones publicadas.
+
+```sh
+CHAPTER_PACK_REVISION=8 npm run packs:chapters -- --chapter=toronto --core-only
+npm run --silent voices:audit -- --requirements --staged-toronto=apps/mobile/public/chapter-packs/8/toronto.json > work/toronto-inventory.json
+npx tsx scripts/publish-toronto-voice.ts work/toronto-inventory.json work/toronto-candidates/*
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+node scripts/toronto-validation.mjs --verify
+```

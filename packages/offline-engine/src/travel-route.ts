@@ -92,6 +92,13 @@ export const hongKongTorontoHandoff = {
   readEvent: 'hong-kong-toronto-invitation-read',
 };
 
+export const torontoLondonHandoff = {
+  sourceId: 'toronto',
+  destinationId: 'london',
+  postcardId: 'toronto-london-invitation',
+  readEvent: 'toronto-london-invitation-read',
+};
+
 export const routeCardRevisions: Readonly<
   Record<string, { revision: number; previousName: string }>
 > = {
@@ -222,6 +229,7 @@ export const route: Destination[] = [
     goals: ['Inscribirte en una actividad', 'Deletrear tu apellido', 'Confirmar requisitos'],
     band: 'A2',
     position: [-79, 44],
+    storyPublished: true,
   },
   {
     id: 'london',

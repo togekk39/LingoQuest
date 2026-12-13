@@ -33,3 +33,7 @@ Las comprobaciones se aplican a cada partida nueva, incluso al volver a jugar. S
 ## Cobertura sin conexión
 
 Un paquete instalado ofrece práctica que depende de los recursos audiovisuales. El archivo de repaso conserva las preguntas de texto elegibles con su versión original, por lo que se pueden volver a practicar contenidos anteriores entre capítulos y después de cambios de paquetes. La app valida el paquete de reemplazo antes de usarlo. Si falta una grabación, la pregunta requiere una fuente de audio compatible para medir la comprensión auditiva autónoma. La pronunciación y la comunicación espontánea quedan sin verificar mediante la transcripción y la grabación local. [Archivo y migración](PHASE_5C_LEARNING_ARCHITECTURE.es-419.md) · [Validación](PHASE_5C_VALIDATION.es-419.md)
+
+## Reevaluación independiente
+
+La cola normal puede repetir la práctica. Nunca devuelvas una prueba de salida expuesta como trabajo independiente. Tras un fallo practica cada modalidad pendiente sin revelar material inédito. Elige otra versión de la misma etapa. `reviewDate(first.finishedAt, 2)` programa el banco diferido a los siete días completos. Los ensayos adicionales no acortan la espera. Un fallo diferido conserva el primer éxito. Si el banco se agota, ofrece práctica y permite continuar el viaje. [Pruebas A2](PHASE_5D_TORONTO_VALIDATION.es-419.md)

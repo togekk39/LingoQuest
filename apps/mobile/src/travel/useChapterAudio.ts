@@ -1,3 +1,4 @@
+import { travelTeachingPurpose } from '../../../../content/voice/travel-voice';
 import { useCallback } from 'react';
 import { useVoicePlayback, type VoiceCue } from '../features/voicePlayback';
 
@@ -27,13 +28,13 @@ export function useChapterAudio(chapterId = 'home', scope?: string | number) {
       await playCues(
         phrases.map((phrase) => ({
           phrase,
-          purpose: 'grammar-example',
+          purpose: travelTeachingPurpose(chapterId, phrase),
           ...cue,
         })),
         { onSelect },
       );
     },
-    [playCues],
+    [playCues, chapterId],
   );
   const playDialogueRequest = useCallback(
     (phrase: string, reply?: VoiceCue) =>

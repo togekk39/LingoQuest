@@ -37,6 +37,7 @@ const slug = (value: string) =>
     .replace(/^-|-$/g, '');
 
 export function getVoiceCharacterId(chapterId: string, speaker: string): string {
+  if (chapterId === 'toronto' && speaker === 'Personal de la tienda') return 'narrator';
   if (Object.hasOwn(characters, speaker)) return speaker;
   const localId = slug(speaker);
   const prefix = `${chapterId}.`;
