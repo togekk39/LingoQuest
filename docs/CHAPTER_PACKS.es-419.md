@@ -190,3 +190,29 @@ npm run voices:verify
 npm run packs:chapters -- --verify
 node scripts/toronto-validation.mjs --verify
 ```
+
+### RPG de Londres · Catálogo v29
+
+Solo Londres cambia de 6/2 a 7/3. Core 7 mantiene `referenceRevision: 6` para **Un transbordo imprevisto**. Voz 3 admite ambos núcleos y conserva el bloque histórico de 227 808 bytes, las once identidades, sus alias y archivos. Los cuatro bloques nuevos elevan el total de audio a 3 475 584 bytes. La instalación completa ocupa 4 391 900 bytes con ambos archivos JSON. Si se interrumpe la actualización, la instalación verificada sigue activa. [Validación](PHASE_5D_LONDON_VALIDATION.es-419.md)
+
+| File / Archivo | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [catalog-v29.json](../apps/mobile/public/chapter-packs/catalog-v29.json) | 7723 | `ab641e998af1403972f87403e1eb8b9bb079e9e8a5c848f655d0f25757ad5056` |
+| [7/london.json](../apps/mobile/public/chapter-packs/7/london.json) | 801049 | `daf28f72b672b636f5f9514683e19885ee20508084f7387e64b3f6d4022ad6fc` |
+| [voice/london/3.json](../apps/mobile/public/chapter-packs/voice/london/3.json) | 115267 | `cb85572b61c2f212c41310b3749a20f81922df45b05d629b9504b1a9b0b1e426` |
+| [catalog-v28.json](../apps/mobile/public/chapter-packs/catalog-v28.json) | 7720 | `757c559673f09cb8899e081d9cca1bf82ad121451615dd83efee11d3054d03ec` |
+| [6/london.json](../apps/mobile/public/chapter-packs/6/london.json) | 404922 | `92c66e77bc55500b643528d17eba0056c2e9a715139255412fc864123979d864` |
+| [voice/london/2.json](../apps/mobile/public/chapter-packs/voice/london/2.json) | 8672 | `7fbf03bde5f65ab1ffdccafef7c1055befddbe9efcbab2634099c826184e7e6f` |
+
+Para reproducir, usa una copia de preparación limpia basada en v28. Genera las solicitudes nuevas con el modelo de Kokoro fijado y los perfiles de producción, incluidos los doce contextos de evaluación. Conserva los archivos históricos sin cambios.
+
+```sh
+CHAPTER_PACK_REVISION=7 npm run packs:chapters -- --chapter=london --core-only
+npm run --silent voices:audit -- --requirements --staged-london=apps/mobile/public/chapter-packs/7/london.json > work/london-inventory.json
+npx tsx scripts/publish-london-voice.ts work/london-inventory.json work/london-candidates/*
+npm run voices:audit
+npm run packs:chapters -- --verify
+npm run voices:verify-integrity
+npm run voices:verify
+node scripts/london-validation.mjs --verify
+```

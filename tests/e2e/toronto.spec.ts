@@ -438,7 +438,13 @@ test('Toronto offline Story resumes, saves London once and repairs a failed exit
   expect((await state(page)).xp).toBe(xp);
   await page.getByTestId('story-handoff-london').click();
   await expect(page.getByTestId('chapter-lesson-london')).toBeVisible();
-  await expect(page.getByRole('button', exact(adventure))).toHaveCount(0);
+  await click(page, adventure);
+  await hotspot(page, 'london-incoming');
+  await choice(page, 'close');
+  const arrival = (await state(page)).chapterProgress!.london;
+  expect(arrival.story?.inventory[london]).toEqual({ used: false });
+  expect(arrival.story?.events[london + '-read']).toBe(true);
+  expect(arrival.travel.completed).toEqual({});
   await close(page);
   await chapter(page);
   const receipts = (await state(page)).unifiedLearning.evidence.filter(
@@ -459,4 +465,12 @@ test('Toronto offline Story resumes, saves London once and repairs a failed exit
   expect((await progress(page))?.story?.inventory).toEqual(saved.story?.inventory);
   expect(await system()).toBe(0);
   expect((await heard()).length).toBeGreaterThan(0);
+  const historyBeforeLondon = (await progress(page))!.bandExit;
+  await page.reload();
+  await openFromMap(page, '10. Londres', 'london');
+  await click(page, adventure);
+  await hotspot(page, 'london-incoming');
+  await choice(page, 'close');
+  expect((await progress(page))!.bandExit).toEqual(historyBeforeLondon);
+  expect(await system()).toBe(0);
 });

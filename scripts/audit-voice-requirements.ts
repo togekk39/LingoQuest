@@ -123,7 +123,7 @@ export function matchProductionVoice(
   });
   const exactContext =
     recordingContext ??
-    (['new-york', 'toronto'].includes(chapterId) && requirement.category === 'npc-reply'
+    (['new-york', 'toronto', 'london'].includes(chapterId) && requirement.category === 'npc-reply'
       ? context
       : undefined);
   if (match && (!exactContext || match.asset.context === exactContext)) return match;
@@ -368,7 +368,7 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
         if (step.type !== 'exercise') continue;
         if (step.audio) {
           const recording = travelListeningVoice(chapterId, step.id);
-          if (['new-york', 'toronto'].includes(chapterId))
+          if (['new-york', 'toronto', 'london'].includes(chapterId))
             assert.ok(recording, `Missing designated recording: ${chapterId}/${step.id}`);
           add(step.id, step.audio, 'assessment', 'TravelFlow', policy, {
             characterIdHint: recording?.characterId,
@@ -379,13 +379,13 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
           add(step.id, step.storyReply.line.en, 'dialogue', 'TravelFlow', 'npc-fixed', {
             speaker: step.storyReply.speaker,
             category: 'npc-reply',
-            ...(['new-york', 'toronto'].includes(chapterId) && { context: step.id }),
+            ...(['new-york', 'toronto', 'london'].includes(chapterId) && { context: step.id }),
           });
         for (const [index, { speaker, line }] of (step.storyReplies ?? []).entries())
           add(`${step.id}/reply/${index}`, line.en, 'dialogue', 'TravelFlow', 'npc-fixed', {
             speaker,
             category: 'npc-reply',
-            ...(['new-york', 'toronto'].includes(chapterId) && { context: step.id }),
+            ...(['new-york', 'toronto', 'london'].includes(chapterId) && { context: step.id }),
           });
       }
       const seen = new Set<string>();
@@ -404,7 +404,7 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
     for (const { id, audio, reviewMissionId } of story.practice)
       if (audio) {
         const recording = travelListeningVoice(chapterId, id);
-        if (['new-york', 'toronto'].includes(chapterId))
+        if (['new-york', 'toronto', 'london'].includes(chapterId))
           assert.ok(recording, `Missing designated recording: ${chapterId}/${id}`);
         add(id, audio, 'assessment', 'QuickReview', 'authored-only', {
           category: 'review-listening',

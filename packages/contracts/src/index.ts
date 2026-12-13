@@ -13,7 +13,14 @@ export {
   normalizeAnswerText,
   type AnswerKey,
 } from './answer-grading.ts';
-export { hourWord, resolveClockHour } from './clock-times.ts';
+export {
+  hourWord,
+  resolveClockHour,
+  clockLabel,
+  spokenClock,
+  resolveClockMinute,
+  normalizeMinuteClocks,
+} from './clock-times.ts';
 export {
   matchesIntroductionName,
   meetsIntroduction,
@@ -169,6 +176,14 @@ export const learningErrorSchema = z.enum([
   'toronto_calendar',
   'toronto_reply',
   'toronto_exchange',
+  'transport_fact',
+  'transport_access',
+  'transport_clock',
+  'transport_trigger',
+  'transport_link',
+  'indirect_order',
+  'transport_certainty',
+  'transport_relay',
 ]);
 export type LearningError = z.infer<typeof learningErrorSchema>;
 export interface Translation {
@@ -228,7 +243,7 @@ export interface PublicLesson {
   estimatedMinutes?: number;
   objectiveEs?: string;
   contextEs?: string;
-  cefr?: 'A1' | 'A2';
+  cefr?: 'A1' | 'A2' | 'B1';
   order?: number;
   properNames?: string[];
   vocabulary?: VocabularyItem[];

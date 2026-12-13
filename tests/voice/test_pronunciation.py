@@ -32,6 +32,12 @@ class VoicePronunciationTest(unittest.TestCase):
             with self.subTest(authored=authored):
                 self.assertEqual(self.lexicon.normalize(authored, 'en-US'), spoken)
 
+    def test_london_station_and_minutes(self):
+        for locale, name in (('en-GB', 'ˈhəʊbən'), ('en-US', 'ˈhoʊbən')):
+            with self.subTest(locale=locale):
+                self.assertEqual(self.lexicon.phonemes('Holborn', locale, None, lambda text, _: text.strip()), name)
+                self.assertEqual(self.lexicon.normalize('At 09:25.', locale), 'At nine twenty-five.')
+
     def test_dates_times_and_contractions(self):
         cases = [
             ('Room 207 is open at 12 p.m.', 'Room two oh seven is open at twelve P M.'),

@@ -98,6 +98,13 @@ const storyImages = new Map<string, Record<string, URL>>([
     },
   ],
   [
+    'london',
+    {
+      'portrait-sam': new URL('journal/story-sam-portrait.png', mobileAssets),
+      'portrait-luz': new URL('journal/story-luz-portrait.png', mobileAssets),
+    },
+  ],
+  [
     'toronto',
     {
       'portrait-sam': new URL('journal/story-sam-portrait.png', mobileAssets),

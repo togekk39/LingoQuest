@@ -64,6 +64,7 @@ import {
   lisbonMiamiHandoff,
   miamiHongKongHandoff,
   hongKongTorontoHandoff,
+  torontoLondonHandoff,
   salvadorLisbonHandoff,
 } from './travel-route';
 import {
@@ -189,6 +190,7 @@ import {
   availableTravelRanks,
   HOME_TRAVEL_TRACK,
   TORONTO_TRAVEL_TRACK,
+  LONDON_TRAVEL_TRACK,
   HONG_KONG_TRAVEL_TRACK,
   MIAMI_TRAVEL_TRACK,
   travelChallengeItems,
@@ -244,6 +246,7 @@ export {
   miamiHongKongHandoff,
   hongKongTorontoHandoff,
   torontoLondonHandoff,
+  londonParisHandoff,
   type Destination,
   type HomeCountry,
 } from './travel-route';
@@ -1486,7 +1489,7 @@ export class OfflineEngine {
       throw new LocalError('Ejercicio no disponible en el curso instalado.', 404);
     const scenarioVerdict: ScenarioVerdict | undefined =
       context.scenarioVerdict ??
-      (context.authored?.step.scenarioTurn && {
+      ((context.authored?.step.scenarioTurn || context.authored?.step.journeyTurn) && {
         outcome: 'ungradable' as const,
         feedbackEs: 'Abre el encuentro para continuar esta conversación.',
       });
@@ -1554,6 +1557,7 @@ export class OfflineEngine {
                   },
                   parsed.answer,
                   exercise.acceptedAnswers,
+                  exercise.clockMinutes,
                 )))
           : undefined;
     const supports = new Set<UnifiedLearningAid>([
@@ -1941,6 +1945,8 @@ export class OfflineEngine {
         );
       });
     const travelView = (travel: TravelState): TravelState => {
+      if (travel.active && travel.journey)
+        travel = { ...travel, active: { ...travel.active, journey: travel.journey } };
       const current = travel.active;
       if (!adventure || !current || current.finished || current.result) return travel;
       const mission = activeChapter.missions.find(({ id }) => id === current.missionId);
@@ -2281,6 +2287,7 @@ export class OfflineEngine {
         lisbonMiamiHandoff,
         miamiHongKongHandoff,
         hongKongTorontoHandoff,
+        torontoLondonHandoff,
       ].find(
         ({ destinationId }) =>
           destinationId === activeChapter.id &&
@@ -3711,7 +3718,10 @@ export class OfflineEngine {
               const local = own(state.chapterProgress ?? {}, chapterId);
               const lessonIds = ['01', '02', '03', '04'].map((n) => `${unitId}_l${n}`);
               const objectives = entry.chapter.missions.filter(({ objectiveId }) => !!objectiveId);
-              const byObjective = id === HONG_KONG_TRAVEL_TRACK || id === TORONTO_TRAVEL_TRACK;
+              const byObjective =
+                id === HONG_KONG_TRAVEL_TRACK ||
+                id === TORONTO_TRAVEL_TRACK ||
+                id === LONDON_TRAVEL_TRACK;
               return [
                 {
                   id,
@@ -3813,6 +3823,7 @@ export class OfflineEngine {
               MIAMI_TRAVEL_TRACK,
               HONG_KONG_TRAVEL_TRACK,
               TORONTO_TRAVEL_TRACK,
+              LONDON_TRAVEL_TRACK,
             ]),
           ),
         })

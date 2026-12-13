@@ -625,7 +625,7 @@ Incluye exposición más extensa dentro de los temas. La unidad de proyectos B1 
 
 ### `lq-london-disruptions` · Interrupciones y planes alternativos (`london`, B1)
 
-**Historia** · Una interrupción de transporte amenaza una entrevista. El jugador coordina una alternativa viable.
+**Historia** · Una interrupción de transporte amenaza una entrevista. El jugador coordina una alternativa viable. Core 7 de Londres enseña los tres objetivos en cinco misiones. Estudio usa las mismas referencias. Ambas rutas conservan la elección original, el plan alternativo y lo que queda por confirmar. El mensaje al grupo de estudio usa autoevaluación. [Evidencia](../PHASE_5D_LONDON_VALIDATION.es-419.md)
 
 **Transferencia** · Cambiar una cita laboral o académica durante una interrupción.
 

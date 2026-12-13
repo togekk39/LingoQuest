@@ -1,10 +1,13 @@
-import { normalizeClockTimes } from './clock-times.ts';
+import { normalizeClockTimes, normalizeMinuteClocks } from './clock-times.ts';
 import type { Answer, AnswerOutcome, PublicExercise } from './index.ts';
 import { matchesIntroductionName, meetsIntroduction, readIntroduction } from './introduction.ts';
 
 export interface AnswerKey {
   acceptedAnswers: string[];
   clockHours?: number[];
+  clockMinutes?: number[];
+  transportEnglish?: true;
+  messageFrames?: string[][][];
   answerIntent?: 'statement';
   correctOptionId?: string;
   introduction?: { greetingRequired: boolean; model: string };
@@ -206,16 +209,68 @@ export function equivalentAnswerText(answer: string, model: string): boolean {
   return !!actual && (actual === expected || expanded(actual) === expanded(expected));
 }
 
-export function exerciseAnswerKey(exercise: Pick<AnswerKey, 'clockHours'>, text: string) {
-  const timed = exercise.clockHours ? normalizeClockTimes(text, exercise.clockHours) : text;
-  return timed ? expanded(normalizeAnswerText(timed)) : '';
+type Equivalence = Pick<
+  AnswerKey,
+  'clockHours' | 'clockMinutes' | 'transportEnglish' | 'messageFrames'
+>;
+
+function phraseKey(exercise: Equivalence, text: string) {
+  const timed = exercise.clockMinutes
+    ? normalizeMinuteClocks(text, exercise.clockMinutes)
+    : exercise.clockHours
+      ? normalizeClockTimes(text, exercise.clockHours)
+      : text;
+  const key = timed ? expanded(normalizeAnswerText(timed)) : '';
+  if (!exercise.transportEnglish) return key;
+  return key
+    .replace(/\b(?:underground|subway)\b/g, 'tube')
+    .replace(
+      /^((?:hi|hello|good morning),? )(?=the (?:tube|service|train service) is suspended\b)/,
+      '',
+    )
+    .replace(/[.!] (?:thank you|thanks)[.!]?$/, '')
+    .replace(/\b(?:can|could) you please confirm\b/g, 'could you confirm')
+    .replace(/\belevator\b/g, 'lift')
+    .replace(/\bschedule\b/g, 'timetable')
+    .replace(/\b(?:downtown|city center)\b/g, 'city centre')
+    .replace(/\bround[ -]trip ticket\b/g, 'return ticket')
+    .replace(/\bin (?:the )?line\b/g, 'in the queue')
+    .replace(
+      /\b(exit|platform) (one|two|three|four|five|six)\b/g,
+      (_, place, n) => place + ' ' + ['', 'one', 'two', 'three', 'four', 'five', 'six'].indexOf(n),
+    )
+    .replace(/\b(could|can) you please tell me\b/g, '$1 you tell me')
+    .replace(/\b(as far as i know|if i understand correctly|so|thanks|hi robin), /g, '$1 ')
+    .replace(/([ap]\.m)\./g, '$1')
+    .replace(/[.,!]+(?= |$)/g, '')
+    .replace(/ +/g, ' ');
 }
 
-export function equivalentExerciseAnswer(
-  exercise: Pick<AnswerKey, 'clockHours'>,
-  answer: string,
-  model: string,
-) {
+// Match a complete sequence of clauses in one frame. Alternatives cannot cross branches.
+// Compara una secuencia completa de cláusulas. Las alternativas no se mezclan entre rutas.
+export function exerciseAnswerKey(exercise: Equivalence, text: string) {
+  const key = phraseKey(exercise, text);
+  if (!key || !exercise.messageFrames) return key;
+  for (const [index, frame] of exercise.messageFrames.entries()) {
+    let remaining = new Set([key]);
+    for (const alternatives of frame) {
+      const next = new Set<string>();
+      for (const phrase of alternatives) {
+        const part = phraseKey(exercise, phrase);
+        for (const rest of remaining) {
+          if (rest === part) next.add('');
+          else if (rest.startsWith(part + ' ')) next.add(rest.slice(part.length + 1));
+        }
+      }
+      remaining = next;
+      if (!remaining.size) break;
+    }
+    if (remaining.has('')) return 'frame:' + index;
+  }
+  return '';
+}
+
+export function equivalentExerciseAnswer(exercise: Equivalence, answer: string, model: string) {
   const key = exerciseAnswerKey(exercise, answer);
   return !!key && key === exerciseAnswerKey(exercise, model);
 }

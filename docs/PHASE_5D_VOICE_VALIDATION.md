@@ -245,3 +245,9 @@ The playback audit covers 836/836 requests for Hong Kong, including 18 NPC repli
 ## Toronto · Catalog v28
 
 [Voice 4 additions](PHASE_5D_TORONTO_ACCEPTANCE_VOICE_QUALITY.json) contain the four new Kokoro listening recordings. [Voice 3](PHASE_5D_TORONTO_VOICE_QUALITY.json) and earlier checks still apply. All 327 occurrences resolve offline. The six exit recordings have individual activity contexts. Verify the token, asset, revision, digest and normal-speed completion. Listen for intelligible times and deadlines, speaker consistency and clipping, then test offline on a physical Android device. Automated signal checks leave listening review pending. [Inventory and digests](PHASE_5D_TORONTO_VALIDATION.md)
+
+## London · Catalog v29
+
+[Voice 3 quality report](PHASE_5D_LONDON_VOICE_QUALITY.json) covers 134 newly verified identities. The manifest also contains the eleven original recordings and three shared repair phrases. Content addressing adds 129 MP3 files to the repository. All 148 identities resolve to distinct files across five chunks. The 193 London uses include ten NPC replies and twelve separate assessment contexts. Across the app, 6,222/6,222 uses, 833/833 dynamic uses and 355/355 designated listening uses have offline audio.
+
+Kokoro runs at the production rate. Sam uses `am_michael` and Luz uses `af_bella`. The station uses `bf_isabella`, Ellis uses `bm_george` and Robin uses `bf_emma`. Test the 24 kHz mono recordings at normal and supported speeds. Listen for Holborn, Bank, relative times, contrasts between minutes, phrasing around conditions and the difference between a confirmed departure and an estimate. Signal checks and browser playback are automated. Human listening and physical Android checks remain open. [London evidence](PHASE_5D_LONDON_VALIDATION.md)
