@@ -12,10 +12,20 @@ const revisedReviewExercises = new Set([
 export function revisedHongKongReview(exerciseId: string, version?: string) {
   const [chapterId, revision] = version?.split(':') ?? [];
   return (
-    chapterId === 'new-york' && Number(revision) > 20 && revisedReviewExercises.has(exerciseId)
+    chapterId === 'new-york' &&
+    ((Number(revision) > 20 && revisedReviewExercises.has(exerciseId)) ||
+      (Number(revision) > 22 && !!core22Traveler(exerciseId)))
   );
 }
 
 export function supersededHongKongReview(exerciseId: string, version: string) {
-  return version === 'new-york:20' && revisedReviewExercises.has(exerciseId);
+  return (
+    (version === 'new-york:20' && revisedReviewExercises.has(exerciseId)) ||
+    (version === 'new-york:22' && !!core22Traveler(exerciseId))
+  );
+}
+
+export function core22Traveler(exerciseId: string) {
+  if (exerciseId === 'hong-kong-repair-recommendation-fact') return 'Riley';
+  if (exerciseId === 'hong-kong-confirm-recommendation-fact') return 'Vera';
 }

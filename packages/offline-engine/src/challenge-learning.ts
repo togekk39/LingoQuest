@@ -78,6 +78,7 @@ const previousPracticeVersions = new Map([
   ['miami:24', ['miami:23']],
   ['new-york:21', ['new-york:20']],
   ['new-york:22', ['new-york:20', 'new-york:21']],
+  ['new-york:23', ['new-york:20', 'new-york:21', 'new-york:22']],
 ]);
 
 export function reviewedChallengeRequirements(

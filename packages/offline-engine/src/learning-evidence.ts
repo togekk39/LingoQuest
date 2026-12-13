@@ -293,7 +293,11 @@ export function gradableReviewAnswer(event: LearningEvidence, currentVersion?: s
     learningEvidenceOutcome(event) !== 'ungradable' &&
     !(
       retired &&
-      (event.previousIdentity || revisedHongKongReview(event.exerciseId, currentVersion))
+      // Core 22 kept the same prompts. Genuine attempts still count for freshness.
+      // El núcleo 22 conservó las consignas. Los intentos reales siguen contando como recientes.
+      (event.previousIdentity ||
+        (event.materialVersion === 'new-york:20' &&
+          revisedHongKongReview(event.exerciseId, currentVersion)))
     )
   );
 }

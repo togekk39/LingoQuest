@@ -80,7 +80,7 @@ test('the atlas and offline cards use the rebalanced route without promoting his
       previous: 'Nueva York',
       position: [114.1694, 22.3193],
       unit: 'u08',
-      storyRevision: 22,
+      storyRevision: 23,
     },
     { number: 12, id: 'rome', name: 'Estambul', previous: 'Roma', position: [28.9784, 41.0082] },
     {
@@ -162,7 +162,7 @@ test('the atlas and offline cards use the rebalanced route without promoting his
     expect(revised.unit?.id).toBe(unit);
     expect(revised.story?.chapter.revision).toBe(storyRevision);
     if (id === 'new-york') {
-      expect(chapterMaterialRevision(revised)).toBe(22);
+      expect(chapterMaterialRevision(revised)).toBe(23);
       expect(chapterReferenceRevision(revised)).toBe(19);
     }
     await open(number, name);
@@ -197,7 +197,7 @@ test('the atlas and offline cards use the rebalanced route without promoting his
   await click(page, 'Cerrar y volver');
   await open(8, 'Hong Kong');
   await expect(page.getByRole('heading', exact('Encontrar la mejor ruta'))).toBeVisible();
-  expect(await savedChapterRevision(page, 'new-york')).toBe(22);
+  expect(await savedChapterRevision(page, 'new-york')).toBe(23);
   const beforeStory = await state(page);
   await click(page, 'Explorar aventura de este capítulo');
   await expect(page.getByTestId('story-scene-hong-kong-arrival-scene')).toBeVisible();

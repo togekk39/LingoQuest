@@ -132,3 +132,24 @@ npm run voices:verify-integrity
 npm run voices:verify
 npm run packs:chapters -- --verify
 ```
+
+### Recomendaciones de Hong Kong · Catálogo v26
+
+El nuevo núcleo de Hong Kong comparte las formas de recomendación entre la aventura y el repaso adaptativo. Las entradas de los otros 19 capítulos se conservan. La descarga completa de Hong Kong ocupa 6 388 120 bytes e incluye los mismos 5 183 136 bytes de audio. El núcleo 19 sigue siendo la referencia para la ficha original. El catálogo v25 y las versiones anteriores siguen siendo inmutables. [Validación](PHASE_5D_HONG_KONG_VALIDATION.es-419.md)
+
+| File / Archivo                                                       |  Bytes | SHA-256                                                            |
+| -------------------------------------------------------------------- | -----: | ------------------------------------------------------------------ |
+| [Catalog v26](../apps/mobile/public/chapter-packs/catalog-v26.json)  |   7717 | `5373d9f1fbd222dc995b8d0cadcd7f87c83f59b812c686314455d22bf2189db6` |
+| [Core 23](../apps/mobile/public/chapter-packs/23/new-york.json)      | 906216 | `e842fe855a5378edd162df8fee246ea3bce4f51c3adb797bb61c97847a2a944c` |
+| [Voice 7](../apps/mobile/public/chapter-packs/voice/new-york/7.json) | 298768 | `9dfcd9d3185b7bc9fcc02c5781ac63c3f7318bd06128173eb2a31975332ea5d3` |
+
+Para reproducir la publicación desde v25 en un directorio de preparación limpio, usa el puntero del catálogo v26 y los siguientes comandos. El publicador verifica las grabaciones existentes y amplía la compatibilidad a los núcleos 19 a 23.
+
+```sh
+CHAPTER_PACK_REVISION=23 npm run packs:chapters -- --chapter=new-york --core-only
+npx tsx scripts/publish-compatible-voice.ts new-york 23 7
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+```

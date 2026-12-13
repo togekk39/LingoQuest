@@ -48,6 +48,39 @@ For a keyed answer, the ledger lists the displayed model, accepted alternatives 
 
 [Assessment source](../content/source/hong-kong-assessments.ts) · [Route scenario source](../content/source/hong-kong-scenarios.ts)
 
+## Unified recommendation grading · Catalog v26
+
+At `20c60869c067978e0ac48831780146359f9a961e`, Story and Study accepted 36 taxi answers for Luz. Each review prompt had a separate list of three, so a repeated subject and verb failed even with both facts correct. The [shared generator](../content/source/prerequisites/hong-kong-recommendations.ts) now supplies the [route turn](../content/source/hong-kong-scenarios.ts) and both [adaptive activities](../content/source/hong-kong-practice.ts). The audit found three formal items with this task. Nina's ranking and limit exercise, the notice and the volunteer interview have different tasks. No global normalization changed.
+
+| Activity / Actividad                                                                                                                   | Core 22     | Core 23                           |
+| -------------------------------------------------------------------------------------------------------------------------------------- | ----------- | --------------------------------- |
+| Riley · `hong-kong-repair-recommendation-fact` · “I recommend a taxi because it has room for two bags and it has step-free access.”    | `incorrect` | `target` · guided / con guía      |
+| Vera · `hong-kong-confirm-recommendation-fact` · “I recommend the ferry because it has room for two bags and it has step-free access.” | `incorrect` | `target` · independent / autónoma |
+
+### Coverage and evidence
+
+The [production matrix](../packages/offline-engine/test/hong-kong-learning.test.ts) covers 162 correct cases. Sam has 18 MTR forms with speed and access. Luz, Riley and Vera each have 48. For these three, combine `a` or `the`, either order of the two requirements and three joins (`and`, `and has`, `and it has`). Each combination allows four openings, illustrated by “I recommend a taxi”, “For Riley, I recommend a taxi”, “A taxi is the best option for Riley” and “A taxi's the best option for Riley”. Vera's excursion requires the ferry. Direct route Study teaches the contracted taxi and ferry forms. The MTR noun contraction belongs to the separate comparison lesson. The [ledger](PHASE_5D_HONG_KONG_VALIDATION.items.tsv) lists the exact models and prerequisites.
+
+All 162 swaps across the two main travelers or across the two review scenes fail. Each review also rejects or requests clarification for 12 separately written counterexamples involving baggage, stairs, incomplete reasons, negation, reversed cause, contradictory details, another person, malformed comparisons or a question. Independent positive checks exercise the 12 article and clause combinations per prompt with and without a name, plus case, punctuation and a curly apostrophe.
+
+In the [offline browser flow](../tests/e2e/hong-kong.spec.ts), recommending the ferry for Luz creates `hong_kong_rank_fact`. After reopening, Riley's correct answer displays “¡Muy bien!” and leaves the error pending with zero independent successes. “Probar otra escena” opens Vera's confirmation. With teaching complete and no aids, the correct response displays “¡Muy bien!”, clears that error alone and records one independent success. Both activities assess only `pattern.hong-kong.route-recommendation` in writing, including when the answer contains `best`. Guided retries stay supported. A duplicate creates no second event. A separate `hong_kong_rank_form` remains pending until its own confirmation.
+
+The main turn also credits `pattern.u08_l04.reason` in grammar production and writing. Only demonstrated `best` or `fastest` adds superlative evidence. Story and Study keep distinct checkpoints. Sam still arrives at 10:20 and Luz at 10:22. The Miami invitation, Toronto handoff, original U08 card, review and challenge gates retain their scope.
+
+### Core 22 history and release
+
+The [upgrade tests](../packages/offline-engine/test/hong-kong-upgrade.test.ts) reproduce both failures using v25. Migration matches the review source, lesson, activity, context, revision, sole writing target, error category, incorrect outcome and stored attempt identity. The original statement must match that traveler's frozen v26 set. A proven false rejection loses its active writing target and retains its original identity in `previousIdentity`. The attempt and original result remain available. No success is awarded. A genuine earlier error still requires fresh confirmation. Missing or mismatched proof, questions and real mistakes remain unchanged. Reopening and repeated backup restoration preserve the repair and the earlier core 20 and 21 corrections.
+
+A changed digest issues a new token and discards stale results. Both editable drafts and Riley's hint survive. Vera has no hint. Old listening receipts require replay. Voice 7 extends compatibility to cores 19–23, with the exact voice 6 assets, aliases, file hashes and five chunks. The audit covers 836/836 requests, 432 identities and 382 MP3s. [Reproduction](CHAPTER_PACKS.md#hong-kong-recommendations--catalog-v26) · [Voice checks](PHASE_5D_VOICE_VALIDATION.md#hong-kong-recommendations--catalog-v26)
+
+| File / Archivo                                                       |  Bytes | SHA-256                                                            |
+| -------------------------------------------------------------------- | -----: | ------------------------------------------------------------------ |
+| [Catalog v26](../apps/mobile/public/chapter-packs/catalog-v26.json)  |   7717 | `5373d9f1fbd222dc995b8d0cadcd7f87c83f59b812c686314455d22bf2189db6` |
+| [Core 23](../apps/mobile/public/chapter-packs/23/new-york.json)      | 906216 | `e842fe855a5378edd162df8fee246ea3bce4f51c3adb797bb61c97847a2a944c` |
+| [Voice 7](../apps/mobile/public/chapter-packs/voice/new-york/7.json) | 298768 | `9dfcd9d3185b7bc9fcc02c5781ac63c3f7318bd06128173eb2a31975332ea5d3` |
+
+The release covers 21 instruction steps, 75 assessments, 19 challenge items, 426 grading checks and 124 ledger rows. The release gates include 301 automated tests, nine pronunciation tests, 104 browser tests and both platform exports. The [commit-specific verification record in PR #42](https://github.com/togekk39/LingoQuest/pull/42#final-verification-and-android-development-build) supplies the tested SHA, final counts, CI links, signed development APK and SHA-256 after the build. Human listening for voice, accent and clarity and installation, playback and backup recovery on a physical Android device offline remain open.
+
 ## PR #42 final acceptance fix
 
 The final acceptance fix starts at `efe97f96df6acdceda064e817365668c6999cfe8` on `codex/phase-5d-3c-hong-kong`. Catalog v24 uses Hong Kong core 21 and voice 5. [Draft PR #42](https://github.com/togekk39/LingoQuest/pull/42)

@@ -7,6 +7,7 @@ import {
   type HongKongChoice,
   type HongKongTopic,
 } from './hong-kong-assessments';
+import { reviewRecommendations } from './prerequisites/hong-kong-recommendations';
 import { hkForms as f } from './hong-kong-lessons';
 
 type ListeningPractice = {
@@ -432,15 +433,11 @@ const writing: WritingRepair[] = [
     writingOnly: true,
     guided: [
       'Riley lleva dos maletas y necesita acceso sin escalones. En este viaje de práctica, el ferry admite una maleta y el taxi admite dos. Ambos tienen acceso sin escalones. Recomienda al equipo la opción que cumple las dos condiciones y explica por qué.',
-      'I recommend a taxi because it has room for two bags and step-free access.',
-      'I recommend the taxi because it has room for two bags and has step-free access.',
-      'I recommend the taxi because it has step-free access and room for two bags.',
+      ...reviewRecommendations('Riley'),
     ],
     confirm: [
       'Vera prepara otra excursión de práctica. Lleva dos maletas y necesita acceso sin escalones. El ferry de esta excursión admite dos maletas y tiene acceso sin escalones. El taxi solo admite una maleta y tiene acceso sin escalones. Recomienda la opción que cumple las dos condiciones y da tus dos razones.',
-      'I recommend the ferry because it has room for two bags and step-free access.',
-      'I recommend the ferry because it has room for two bags and has step-free access.',
-      'I recommend the ferry because it has step-free access and room for two bags.',
+      ...reviewRecommendations('Vera'),
     ],
   },
   {

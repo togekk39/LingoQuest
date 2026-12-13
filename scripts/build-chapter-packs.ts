@@ -349,7 +349,7 @@ async function main() {
     for (let version = catalogVersion - 1; version >= 1; version--) {
       const earlier = version === catalogVersion - 1 ? previousCatalog : await readCatalog(version);
       await verifyCatalog(earlier, false);
-      if (version >= 20 && version <= 24) {
+      if (version >= 20 && version <= 25) {
         const updated = version >= 22 ? 'new-york' : 'miami';
         for (const { id } of route)
           if (id !== updated)
@@ -360,8 +360,7 @@ async function main() {
             );
       }
       if (version === 21) await verifyVoiceCarryForward('miami', earlier, later);
-      if (version === 23 || version === 24)
-        await verifyVoiceCarryForward('new-york', earlier, later);
+      if (version >= 23 && version <= 25) await verifyVoiceCarryForward('new-york', earlier, later);
       if (version === 17) {
         for (const [id, entry] of Object.entries(later.chapters)) {
           const { voicePack, ...core } = entry;

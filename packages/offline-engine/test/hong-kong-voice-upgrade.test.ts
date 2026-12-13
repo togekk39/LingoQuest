@@ -190,7 +190,18 @@ async function checkVoiceUpgrade(catalog: number, previousVoice: number, current
 for (const [catalog, previousVoice, currentVoice] of [
   [23, 4, 5],
   [24, 5, 6],
+  [25, 6, 7],
 ] as const) {
   test(`a Hong Kong listening draft survives catalog ${catalog} to ${catalog + 1} while old playback expires`, () =>
     checkVoiceUpgrade(catalog, previousVoice, currentVoice));
 }
+
+test('Hong Kong voice 7 extends compatibility without changing any voice 6 media or aliases', () => {
+  const old = installedRelease(25).manifest;
+  const current = installedRelease(26).manifest;
+  assert.deepEqual(current, {
+    ...old,
+    revision: 7,
+    compatibleChapters: { [chapter]: [19, 20, 21, 22, 23] },
+  });
+});

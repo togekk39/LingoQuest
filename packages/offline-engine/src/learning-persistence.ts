@@ -15,7 +15,8 @@ import {
 } from '@lingoquest/course-pack';
 import { chapter, travelLesson } from './home-content';
 import type { CourseData, CourseLesson, OfflineState } from './index';
-import { supersededHongKongReview } from './hong-kong-review-revision';
+import { reviewRecommendations } from '../../../content/source/prerequisites/hong-kong-recommendations';
+import { core22Traveler, supersededHongKongReview } from './hong-kong-review-revision';
 import { lisbonRevision20Words } from '../../../content/source/prerequisites/lisbon-identities';
 import {
   emptyUnifiedLearning,
@@ -159,11 +160,16 @@ const luzRecommendationsRejectedByCore21 = [
   'I recommend a taxi because it has step-free access and room for two bags.',
 ] as const;
 
-function rejectedLuzAnswer(
+function matchesRejectedAttempt(
   attempt: OfflineState['attempts'][string] | undefined,
   event: LearningEvidence,
+  models: readonly string[],
 ) {
-  if (attempt?.result.outcome !== 'context_mismatch' || attempt.result.errorType !== event.error)
+  if (
+    !attempt ||
+    attempt.result.outcome !== event.outcome ||
+    attempt.result.errorType !== event.error
+  )
     return false;
   try {
     const { clientAttemptId, lessonId, exerciseId, answer } = attemptSchema.parse(
@@ -176,12 +182,19 @@ function rejectedLuzAnswer(
       exerciseId === event.exerciseId &&
       !!text &&
       !/[?¿]/.test(text.normalize('NFKC')) &&
-      luzRecommendationsRejectedByCore21.some((model) => equivalentAnswerText(text, model))
+      models.some((model) => equivalentAnswerText(text, model))
     );
   } catch {
     return false;
   }
 }
+
+// Pinned to the Core 23 answer sets by the upgrade tests.
+// Las pruebas de actualización fijan estas respuestas a las del núcleo 23.
+const core23ReviewModels = {
+  Riley: reviewRecommendations('Riley'),
+  Vera: reviewRecommendations('Vera'),
+};
 
 function migrateHongKongRecommendationEvidence(
   evidence: readonly LearningEvidence[],
@@ -190,6 +203,28 @@ function migrateHongKongRecommendationEvidence(
   const selectedLuz = new Set<'story' | 'study'>();
   return evidence.map((event) => {
     const { source, activity, exerciseId, materialVersion, practiceKey, outcome } = event;
+    const attempt = Object.hasOwn(attempts, event.id) ? attempts[event.id] : undefined;
+    if (materialVersion === 'new-york:22') {
+      const traveler = core22Traveler(exerciseId);
+      const target = 'pattern.hong-kong.route-recommendation';
+      if (
+        traveler &&
+        activity === 'answer' &&
+        (source === 'remediation' || source === 'review') &&
+        event.materialId === 'u08_l03' &&
+        event.contextId === exerciseId.replace('hong-kong-', 'new-york.') &&
+        event.format === 'short_text' &&
+        outcome === 'incorrect' &&
+        !event.error &&
+        event.errors?.includes('hong_kong_rank_fact') &&
+        event.targets.length === 1 &&
+        event.targets[0].targetId === target &&
+        event.targets[0].dimension === 'writing' &&
+        matchesRejectedAttempt(attempt, event, core23ReviewModels[traveler])
+      )
+        return removeWrittenTarget(event, target);
+      return event;
+    }
     if (
       materialVersion !== 'new-york:21' ||
       activity !== 'answer' ||
@@ -207,7 +242,7 @@ function migrateHongKongRecommendationEvidence(
       outcome !== 'context_mismatch' ||
       event.error !== 'hong_kong_rank_fact' ||
       event.contextId !== 'new-york.recommend' ||
-      !rejectedLuzAnswer(Object.hasOwn(attempts, event.id) ? attempts[event.id] : undefined, event)
+      !matchesRejectedAttempt(attempt, event, luzRecommendationsRejectedByCore21)
     )
       return event;
     return removeWrittenTarget(event, 'grammar.hong_kong_superlatives');

@@ -386,7 +386,7 @@ function mission(
 
 export const hongKongChapter: TravelChapter = {
   id: 'new-york',
-  revision: 22,
+  revision: 23,
   title: 'Rutas por Hong Kong',
   stamp: 'Hong Kong',
   postcard: 'Invitación para Toronto',

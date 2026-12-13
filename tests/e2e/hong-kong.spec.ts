@@ -37,7 +37,7 @@ const torontoInvitation = 'hong-kong-toronto-invitation';
 const catalogPath = `/chapter-packs/${CHAPTER_CATALOG_FILE}`;
 const historicalCatalogPath = '/chapter-packs/catalog-v22.json';
 const previousRpgCatalogPath = '/chapter-packs/catalog-v23.json';
-const releaseRevisions = { core: 22, voice: 6 };
+const releaseRevisions = { core: 23, voice: 7 };
 const routeFit = {
   targetId: 'pattern.hong-kong.route-recommendation',
   dimension: 'writing',
@@ -1064,3 +1064,91 @@ for (const branch of ['sam', 'luz'] as const) {
     }
   });
 }
+
+test('Hong Kong offline recommendation repair and confirmation accept natural clauses', async ({
+  page,
+  context,
+  request,
+}) => {
+  test.setTimeout(240_000);
+  const { pack } = await release(request);
+  const missions = pack.story!.chapter.missions as unknown as TravelMission[];
+  const mission = missions.find(({ id }) => id === 'hong-kong-best-route')!;
+  await explore(page);
+  await openHongKong(page);
+  await close(page);
+  await readyOfflineShell(page, context);
+  await page.getByRole('tab', exact('Aprender')).click();
+  await click(page, 'Cursos A1–A2');
+  await click(page, 'Viajo y trabajo con confianza');
+  await click(page, 'Practicar las misiones de Hong Kong');
+  await click(page, 'Practicar las misiones');
+  await click(page, mission.title);
+  for (const step of mission.steps) {
+    if (step.id === 'hong-kong-recommend') break;
+    if (await teach(page, mission, step)) continue;
+    if (step.type !== 'exercise') throw new Error(step.id);
+    if (step.audio) {
+      await click(page, step.listeningButton ?? 'Escuchar el mensaje');
+      await expect
+        .poll(async () => (await activeStudy(page))?.listening?.activityId, { timeout: 30_000 })
+        .toBe(step.id);
+    }
+    await submitItem(
+      page,
+      step,
+      step.id === 'hong-kong-choose-traveler' ? 'I would like to help Luz.' : undefined,
+      activeStudy,
+    );
+  }
+  const mastery = async () =>
+    getUnifiedMastery((await state(page)).unifiedLearning, routeFit.targetId, 'writing');
+  const pending = { pendingErrors: ['hong_kong_rank_fact'], independentSuccesses: 0 };
+  await sendText(
+    page,
+    'hong-kong-recommend',
+    'I recommend the ferry because it has room for two bags and step-free access.',
+  );
+  expect((await activeStudy(page))?.result).toMatchObject({
+    outcome: 'context_mismatch',
+    errorType: 'hong_kong_rank_fact',
+  });
+  expect(await mastery()).toMatchObject(pending);
+  await close(page);
+  await page.reload();
+  await page.getByRole('tab', exact('Aprender')).click();
+  await click(page, 'Mis habilidades');
+  await page
+    .getByTestId(`learning-review-writing:${routeFit.targetId}`)
+    .getByRole('button', { name: /^Abrir repaso rápido:/ })
+    .click();
+  await expect(page.getByText('Revisa esta idea', { exact: true })).toBeVisible();
+  const guided = 'hong-kong-repair-recommendation-fact';
+  const confirm = 'hong-kong-confirm-recommendation-fact';
+  await field(page, guided).fill(
+    'I recommend a taxi because it has room for two bags and it has step-free access.',
+  );
+  await click(page, 'Comprobar respuesta');
+  await expect(page.getByText('¡Muy bien!', { exact: true })).toBeVisible();
+  expect(await mastery()).toMatchObject(pending);
+  await click(page, 'Probar otra escena');
+  await field(page, confirm).fill(
+    'I recommend the ferry because it has room for two bags and it has step-free access.',
+  );
+  await click(page, 'Comprobar respuesta');
+  await expect(page.getByText('¡Muy bien!', { exact: true })).toBeVisible();
+  expect(await mastery()).toMatchObject({ pendingErrors: [], independentSuccesses: 1 });
+  const events = (await state(page)).unifiedLearning.evidence.filter(({ exerciseId }) =>
+    [guided, confirm].includes(exerciseId),
+  );
+  expect(events).toHaveLength(2);
+  for (const [index, exerciseId] of [guided, confirm].entries()) {
+    expect(events[index]).toMatchObject({
+      exerciseId,
+      source: 'remediation',
+      outcome: 'target',
+      independent: index === 1,
+    });
+    expect(events[index].targets).toEqual([routeFit]);
+  }
+});

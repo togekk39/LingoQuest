@@ -16,6 +16,12 @@ import {
   type TravelOperation,
   type TravelState,
 } from '../src';
+import {
+  bagRecommendation,
+  recommendationForms,
+  reviewRecommendations,
+} from '../../../content/source/prerequisites/hong-kong-recommendations';
+import { evaluateScenarioTurn, startScenario } from '../src/scenario';
 import { rpgAnswerTargets } from '../src/rpg-answer-evidence';
 import { HONG_KONG_TRAVEL_TRACK } from '../src/travel-challenges';
 import type { TravelExerciseStep } from '../src/travel-content';
@@ -24,7 +30,7 @@ import { listeningFixture } from './listening-fixture';
 const chapter = 'new-york';
 const pack = parseChapterPack(
   readFileSync(
-    new URL('../../../apps/mobile/public/chapter-packs/22/new-york.json', import.meta.url),
+    new URL('../../../apps/mobile/public/chapter-packs/23/new-york.json', import.meta.url),
     'utf8',
   ),
   chapter,
@@ -620,7 +626,12 @@ test('Hong Kong directions and reasons recover from real route turns on their ow
   }
 });
 
-test('Hong Kong recommendation facts and superlative errors recover independently', async () => {
+test('Hong Kong recommendation facts and superlative errors recover independently', () =>
+  recoverRecommendations(false));
+test('Hong Kong repair and confirmation both accept repeated clauses', () =>
+  recoverRecommendations(true));
+
+async function recoverRecommendations(repeated: boolean) {
   const f = fixture();
   const { state, study, review } = f;
   const choice = await reach(f, 'hong-kong-best-route', 'hong-kong-choose-traveler');
@@ -673,6 +684,7 @@ test('Hong Kong recommendation facts and superlative errors recover independentl
   assert.deepEqual(mastery(because, 'grammar_production').pendingErrors, []);
 
   const supportKey = `writing:${fact}`;
+  const beforeBecause = writtenDimensions.map((d) => mastery(because, d));
   const guide = await review(supportKey);
   assert.equal(guide.exerciseId, 'hong-kong-repair-recommendation-fact');
   assert.deepEqual(guide.remediation, { phase: 'support', error: factError });
@@ -680,10 +692,14 @@ test('Hong Kong recommendation facts and superlative errors recover independentl
   const guided = await review(supportKey, {
     action: 'answer',
     token: guide.token,
-    answer: rightAnswer(item(guide.exerciseId)),
+    answer: repeated
+      ? { text: 'I recommend a taxi because it has room for two bags and it has step-free access.' }
+      : rightAnswer(item(guide.exerciseId)),
   });
   assert.equal(guided.guidedSuccess, true);
   assert.equal(evidence(guide.token).independent, false);
+  assert.deepEqual(evidence(guide.token).targets, factTarget);
+  assert.deepEqual(mastery(fact, 'writing').pendingErrors, [factError]);
   assert.equal(mastery(fact, 'writing').independentSuccesses, 0);
   const confirmation = await review(supportKey, { action: 'continue', token: guide.token });
   assert.equal(confirmation.exerciseId, 'hong-kong-confirm-recommendation-fact');
@@ -692,7 +708,9 @@ test('Hong Kong recommendation facts and superlative errors recover independentl
     action: 'answer',
     token: confirmation.token,
     answer: {
-      text: 'I recommend the ferry because it has step-free access and room for two bags.',
+      text: repeated
+        ? 'I recommend the ferry because it has room for two bags and it has step-free access.'
+        : 'I recommend the ferry because it has step-free access and room for two bags.',
     },
   };
   assert.equal((await review(supportKey, response)).result?.outcome, 'target');
@@ -701,6 +719,10 @@ test('Hong Kong recommendation facts and superlative errors recover independentl
   assert.deepEqual(mastery(fact, 'writing').pendingErrors, []);
   assert.equal(mastery(fact, 'writing').independentSuccesses, 1);
   assert.deepEqual(mastery(superlative, 'grammar_production'), grammarPending);
+  assert.deepEqual(
+    writtenDimensions.map((d) => mastery(because, d)),
+    beforeBecause,
+  );
   const ledger = state().unifiedLearning.evidence;
   await review(supportKey, response);
   assert.deepEqual(state().unifiedLearning.evidence, ledger);
@@ -730,7 +752,7 @@ test('Hong Kong recommendation facts and superlative errors recover independentl
   assert.deepEqual(evidence(grammarConfirm.token).targets, writtenTargets(superlative));
   assert.deepEqual(mastery(superlative, 'grammar_production').pendingErrors, []);
   assert.equal(mastery(fact, 'writing').independentSuccesses, 1);
-});
+}
 
 test('all four Hong Kong listening targets require their own recording and a distinct confirmation', async (t) => {
   for (const [mission, topic] of [
@@ -915,5 +937,109 @@ test('Hong Kong challenge admission requires current teaching and matching indep
     assert.equal(practice.questionsTotal, challengeQuestionCount(type));
     assert.equal(practice.deadlineAt, null);
     assert.ok(packs[type].some(({ id }) => id === practice.question?.id));
+  }
+});
+
+test('Hong Kong recommendation matrix grades the same structures against each published scene', () => {
+  const scenario = missions.find(({ id }) => id === 'hong-kong-best-route')!.scenario!;
+  const choose = item('hong-kong-choose-traveler').scenarioTurn!;
+  const main = item('hong-kong-recommend').scenarioTurn!;
+  const fact = { targetId: 'pattern.hong-kong.route-recommendation', dimension: 'writing' };
+  const reasons = writtenTargets('pattern.u08_l04.reason');
+  const rank = writtenTargets('grammar.hong_kong_superlatives');
+  const sam = {
+    traveler: 'Sam',
+    transport: 'MTR',
+    articles: ['the'],
+    allowImplicitTraveler: true,
+    reasons: 'speed-and-access',
+  } as const;
+  const models = {
+    Sam: (['recommend', 'best'] as const).flatMap(
+      (form) => recommendationForms({ ...sam, form }).expected,
+    ),
+    Luz: (['recommend', 'best'] as const).flatMap(
+      (form) => bagRecommendation('Luz', form).expected,
+    ),
+    Riley: reviewRecommendations('Riley'),
+    Vera: reviewRecommendations('Vera'),
+  };
+  for (const traveler of ['Sam', 'Luz'] as const) {
+    const selected = evaluateScenarioTurn(
+      scenario,
+      startScenario(scenario),
+      choose,
+      `I would like to help ${traveler}.`,
+    ).state!;
+    assert.equal(new Set(models[traveler]).size, traveler === 'Sam' ? 18 : 48);
+    for (const text of models[traveler]) {
+      const { state, verdict } = evaluateScenarioTurn(scenario, selected, main, text);
+      assert.equal(verdict.outcome, 'target', text);
+      assert.deepEqual(
+        verdict.targets,
+        [...(/the (best|fastest)/.test(text) ? rank : []), ...reasons, fact],
+        text,
+      );
+      assert.ok(state && 'kind' in state && state.kind === 'route');
+      assert.equal(state.original?.routeId, traveler === 'Sam' ? 'mtr' : 'taxi');
+    }
+    for (const text of models[traveler === 'Sam' ? 'Luz' : 'Sam'])
+      assert.equal(evaluateScenarioTurn(scenario, selected, main, text).state, undefined, text);
+  }
+  for (const [traveler, phase, route, other] of [
+    ['Riley', 'repair', 'taxi', 'Vera'],
+    ['Vera', 'confirm', 'ferry', 'Riley'],
+  ] as const) {
+    const step = item(`hong-kong-${phase}-recommendation-fact`);
+    const { exercise } = step;
+    const expected = models[traveler];
+    assert.equal(new Set(expected).size, 48);
+    assert.deepEqual(exercise.acceptedAnswers, expected);
+    const independent = models.Luz.map((text) =>
+      text.replace('Luz', traveler).replace('taxi', route),
+    );
+    assert.deepEqual(new Set(expected), new Set(independent));
+    for (const text of expected) {
+      const outcome = judgeAnswer(exercise, { text });
+      assert.equal(outcome, 'target', text);
+      assert.deepEqual(rpgAnswerTargets(step, { text }, outcome), [fact]);
+    }
+    for (const text of models[other])
+      assert.notEqual(judgeAnswer(exercise, { text }), 'target', text);
+    for (const article of ['a', 'the']) {
+      for (const reason of [
+        'it has room for two bags and step-free access',
+        'it has room for two bags and has step-free access',
+        'it has room for two bags and it has step-free access',
+        'it has step-free access and room for two bags',
+        'it has step-free access and has room for two bags',
+        'it has step-free access and it has room for two bags',
+      ]) {
+        const text = `I recommend ${article} ${route} because ${reason}.`;
+        assert.equal(judgeAnswer(exercise, { text }), 'target', text);
+        assert.equal(judgeAnswer(exercise, { text: `For ${traveler}, ${text}` }), 'target', text);
+      }
+    }
+    assert.equal(
+      judgeAnswer(exercise, {
+        text: `THE ${route}’s the best option for ${traveler} because it has step-free access and room for two bags!`,
+      }),
+      'target',
+    );
+    for (const text of [
+      `I recommend the ${route} because it has room for one bag and step-free access.`,
+      `I recommend the ${route} because it has room for two bags and only has stairs.`,
+      `I recommend the ${route} because it has room for two bags.`,
+      `I recommend the ${route} because it has step-free access.`,
+      `I don't recommend the ${route} because it has room for two bags and step-free access.`,
+      `I recommend the ${route} because it has room for two bags and it doesn't have step-free access.`,
+      `The ${route} has room for two bags and step-free access because I recommend it.`,
+      `I recommend the ${route} because it has room for two bags and step-free access. It only fits one bag.`,
+      `For ${other}, I recommend the ${route} because it has room for two bags and step-free access.`,
+      `The ${route} is the most best option for ${traveler} because it has room for two bags and step-free access.`,
+      `I recommend the ${route} because it is more faster and has room for two bags and step-free access.`,
+      `I recommend the ${route} because it has room for two bags and step-free access?`,
+    ])
+      assert.notEqual(judgeAnswer(exercise, { text }), 'target', text);
   }
 });

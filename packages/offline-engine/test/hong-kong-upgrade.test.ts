@@ -25,6 +25,7 @@ import {
   type TravelOperation,
   type TravelState,
 } from '../src';
+import { reviewRecommendations } from '../../../content/source/prerequisites/hong-kong-recommendations';
 import { challengeLearningGate } from '../src/challenge-learning';
 import { formalDefinitions } from '../src/learning-prerequisites';
 import type { TravelExerciseStep } from '../src/travel-content';
@@ -607,7 +608,7 @@ test('Hong Kong core 21 proven false Luz rejections preserve their original answ
       { targetId: superlatives, dimension: 'grammar_production' },
       { targetId: superlatives, dimension: 'writing' },
     ]);
-    assert.equal(player.upgrade(CHAPTER_CATALOG_FILE).revision, 22);
+    assert.equal(player.upgrade(CHAPTER_CATALOG_FILE).revision, 23);
     const updated = (await player.export()).state;
     const corrected = updated.unifiedLearning.evidence.find(({ id }) => id === failure.id);
     assert.deepEqual(corrected, {
@@ -654,9 +655,194 @@ test('Hong Kong core 21 genuine invalid routes keep their old rank obligations a
   ] as const) {
     const { player, before, old } = await recommendWithCore21(traveler, answer);
     assert.ok(rankMastery(old).every(({ pendingErrors }) => pendingErrors.includes(factError)));
-    assert.equal(player.upgrade(CHAPTER_CATALOG_FILE).revision, 22);
+    assert.equal(player.upgrade(CHAPTER_CATALOG_FILE).revision, 23);
     await player.restore({ ...before, state: old });
     assert.deepEqual(player.state().unifiedLearning, old.unifiedLearning);
     assert.deepEqual(rankMastery(player.state()), rankMastery(old));
   }
+});
+
+const core22 = load(chapterId, catalog('catalog-v25.json').chapters[chapterId]);
+const recommendationId = 'pattern.hong-kong.route-recommendation';
+const writingKey = `writing:${recommendationId}`;
+const repeatedTaxi =
+  'I recommend a taxi because it has room for two bags and it has step-free access.';
+const repeatedFerry =
+  'I recommend the ferry because it has room for two bags and it has step-free access.';
+
+async function core22Review(phase: 'repair' | 'confirm') {
+  const player = upgradePlayer(core22);
+  const token = await reachLegacy(player, 'hong-kong-best-route', 'hong-kong-recommend');
+  const mismatch = await player.study({ action: 'answer', token, answer: { text: originalLuz } });
+  assert.equal(mismatch.active?.result?.errorType, factError);
+  let review = await player.review(writingKey);
+  if (phase === 'confirm') {
+    const assisted = await player.review(writingKey, {
+      action: 'answer',
+      token: review.token,
+      answer: { text: originalLuz },
+    });
+    assert.equal(assisted.guidedSuccess, true);
+    review = await player.review(writingKey, { action: 'continue', token: review.token });
+  }
+  assert.equal(review.exerciseId, `hong-kong-${phase}-recommendation-fact`);
+  return { player, review };
+}
+
+for (const phase of ['repair', 'confirm'] as const) {
+  test(`Hong Kong Core 23 ${phase} migration models match the frozen release`, () => {
+    const published = load(chapterId, catalog('catalog-v26.json').chapters[chapterId]);
+    const steps = published.story!.practice as unknown as TravelExerciseStep[];
+    const question = steps.find((step) => step.id === `hong-kong-${phase}-recommendation-fact`)!;
+    assert.deepEqual(
+      reviewRecommendations(phase === 'repair' ? 'Riley' : 'Vera'),
+      question.exercise.acceptedAnswers,
+    );
+  });
+
+  test(`Hong Kong Core 22 ${phase} false negatives keep provenance and require fresh independent confirmation`, async () => {
+    const { player, review } = await core22Review(phase);
+    const { token } = review;
+    const before = await player.export();
+    const answer = { text: phase === 'repair' ? repeatedTaxi : repeatedFerry };
+    const failed = await player.review(writingKey, { action: 'answer', token, answer });
+    assert.equal(failed.result?.outcome, 'incorrect');
+    const old = player.state();
+    const failure = old.unifiedLearning.evidence.find((e) => e.id === token)!;
+    assert.equal(failure.materialVersion, 'new-york:22');
+    assert.deepEqual(failure.targets, [{ targetId: recommendationId, dimension: 'writing' }]);
+    const mastery = (state: OfflineState) =>
+      getUnifiedMastery(state.unifiedLearning, recommendationId, 'writing');
+    player.upgrade(CHAPTER_CATALOG_FILE);
+    const updated = (await player.export()).state;
+    assert.deepEqual(
+      updated.unifiedLearning.evidence.find((e) => e.id === token),
+      { ...failure, targets: [], previousIdentity: { targets: failure.targets } },
+    );
+    assert.deepEqual(updated.attempts, old.attempts);
+    assert.deepEqual(updated.chapterProgress, old.chapterProgress);
+    assert.equal(updated.xp, old.xp);
+    assert.deepEqual(mastery(updated), mastery(before.state));
+    assert.deepEqual(mastery(updated).pendingErrors, [factError]);
+    assert.equal(mastery(updated).independentSuccesses, 0);
+    for (const replacement of [
+      undefined,
+      phase === 'repair' ? repeatedFerry : repeatedTaxi,
+      answer.text.replace('.', '?'),
+    ]) {
+      const uncertain = structuredClone(old);
+      const attempt = uncertain.attempts[token];
+      if (!replacement) delete uncertain.attempts[token];
+      else
+        attempt.fingerprint = JSON.stringify({
+          ...JSON.parse(attempt.fingerprint),
+          answer: { text: replacement },
+        });
+      await player.restore({ ...before, state: uncertain });
+      assert.deepEqual(player.state().unifiedLearning, old.unifiedLearning);
+    }
+    await player.restore({ ...before, state: old });
+    assert.deepEqual(player.state().unifiedLearning, updated.unifiedLearning);
+    await player.restore(await player.export());
+    assert.deepEqual(player.state().unifiedLearning, updated.unifiedLearning);
+    let fresh = await player.review(writingKey);
+    assert.notEqual(fresh.token, token);
+    assert.equal(fresh.result, undefined);
+    if (fresh.remediation?.phase === 'support') {
+      const guided = await player.review(writingKey, {
+        action: 'answer',
+        token: fresh.token,
+        answer: { text: repeatedTaxi },
+      });
+      assert.equal(guided.guidedSuccess, true);
+      fresh = await player.review(writingKey, { action: 'continue', token: fresh.token });
+    }
+    assert.equal(fresh.remediation?.phase, 'confirmation');
+    const response = await player.review(writingKey, {
+      action: 'answer',
+      token: fresh.token,
+      answer: { text: repeatedFerry },
+    });
+    assert.equal(response.result?.outcome, 'target');
+    assert.equal(mastery(player.state()).independentSuccesses, 1);
+    assert.deepEqual(mastery(player.state()).pendingErrors, []);
+  });
+
+  test(`Hong Kong Core 22 ${phase} carries draft and available help without reusing assessment results`, async () => {
+    const { player, review } = await core22Review(phase);
+    const answer = { text: 'For ' + (phase === 'repair' ? 'Riley' : 'Vera') + ', I recommend' };
+    const { token } = review;
+    const hinted = await player.review(writingKey, { action: 'hint', token });
+    assert.equal(hinted.hint, phase === 'repair' ? true : undefined);
+    await player.review(writingKey, { action: 'draft', token, answer });
+    const before = await player.export();
+    player.upgrade(CHAPTER_CATALOG_FILE);
+    await player.restore(before);
+    const fresh = await player.review(writingKey, { action: 'answer', token, answer });
+    assert.equal(fresh.exerciseId, review.exerciseId);
+    assert.notEqual(fresh.token, token);
+    assert.notEqual(fresh.assessmentDigest, review.assessmentDigest);
+    assert.equal(fresh.result, undefined);
+    assert.equal(fresh.listening, undefined);
+    assert.equal(fresh.hint, hinted.hint);
+    assert.deepEqual(fresh.answer, answer);
+    assert.deepEqual(player.state().unifiedLearning, before.state.unifiedLearning);
+    await player.restore(await player.export());
+    const resumed = await player.review(writingKey);
+    assert.equal(resumed.token, fresh.token);
+    assert.deepEqual(resumed.answer, answer);
+    const result = await player.review(writingKey, {
+      action: 'answer',
+      token: fresh.token,
+      answer: { text: phase === 'repair' ? repeatedTaxi : repeatedFerry },
+    });
+    assert.equal(result.result?.outcome, 'target');
+    const learning = player.state().unifiedLearning;
+    assert.equal(
+      learning.evidence.find((e) => e.id === fresh.token)?.independent,
+      phase === 'confirm',
+    );
+    assert.deepEqual(
+      getUnifiedMastery(learning, recommendationId, 'writing').pendingErrors,
+      phase === 'repair' ? [factError] : [],
+    );
+  });
+}
+
+test('Hong Kong genuine Core 22 repair mistakes survive backup and retries stay supported', async () => {
+  const { player, review } = await core22Review('repair');
+  const response = await player.review(writingKey, {
+    action: 'answer',
+    token: review.token,
+    answer: { text: repeatedFerry },
+  });
+  assert.equal(response.result?.outcome, 'incorrect');
+  const original = player.state();
+  const backup = await player.export();
+  player.upgrade(CHAPTER_CATALOG_FILE);
+  await player.restore(backup);
+  assert.deepEqual(player.state().unifiedLearning, original.unifiedLearning);
+  const guided = await player.review(writingKey);
+  assert.notEqual(guided.token, review.token);
+  assert.equal(guided.result, undefined);
+  const failed = await player.review(writingKey, {
+    action: 'answer',
+    token: guided.token,
+    answer: { text: repeatedFerry },
+  });
+  assert.equal(failed.result?.outcome, 'incorrect');
+  const retry = await player.review(writingKey, { action: 'retry', token: guided.token });
+  const corrected = await player.review(writingKey, {
+    action: 'answer',
+    token: retry.token,
+    answer: { text: repeatedTaxi },
+  });
+  assert.equal(corrected.guidedSuccess, true);
+  const learning = player.state().unifiedLearning;
+  const attempt = learning.evidence.find((e) => e.id === retry.token)!;
+  assert.equal(attempt.retry, true);
+  assert.equal(attempt.independent, false);
+  const mastery = getUnifiedMastery(learning, recommendationId, 'writing');
+  assert.equal(mastery.independentSuccesses, 0);
+  assert.deepEqual(mastery.pendingErrors, [factError]);
 });
