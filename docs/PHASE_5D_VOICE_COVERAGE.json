@@ -7,7 +7,7 @@
     "textOnlyChallengeItems": 124
   },
   "baselineCatalog": "catalog-v16.json",
-  "currentCatalog": "catalog-v24.json",
+  "currentCatalog": "catalog-v25.json",
   "scope": {
     "inventoryBasis": "playback occurrences by material, entry point, speaker, and text",
     "measuresAreStatic": true,
@@ -4378,20 +4378,20 @@
         }
       },
       "new-york": {
-        "coreRevision": 21,
-        "materialRevision": 21,
-        "coreBytes": 876783,
+        "coreRevision": 22,
+        "materialRevision": 22,
+        "coreBytes": 894000,
         "embeddedClips": 0,
         "voiceAssets": 376,
         "voiceAssetIdentities": 432,
         "uniqueVoiceFiles": 382,
         "deliveryChunks": 5,
-        "totalDownloadBytes": 6358667,
+        "totalDownloadBytes": 6375894,
         "voicePack": {
           "id": "new-york",
-          "revision": 5,
-          "sizeBytes": 298748,
-          "sha256": "cb913f4fa2e81528615f6dc081df2eb39a908b411aa73cd993291a2a6e3971f1",
+          "revision": 6,
+          "sizeBytes": 298758,
+          "sha256": "a414bcc4ee6ac5e7e21daf09d3ad4cc57ab652733b5fa4abff6843c858cd7e81",
           "totalAssetBytes": 5183136
         }
       },

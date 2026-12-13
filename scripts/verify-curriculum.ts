@@ -485,17 +485,25 @@ function verifyHongKongRouteRepairs(
   const exercises = missions.flatMap(({ steps }) =>
     steps.filter((step) => step.type === 'exercise'),
   );
+  const written = ['grammar_production', 'writing'] as const;
   const repairs = [
-    ['hong-kong-give-directions', 'hong_kong_notice_fact', hkForms.directions.id],
-    ['hong-kong-send-update', 'hong_kong_reason_order', hkForms.because.id],
+    ['hong-kong-recommend', 'hong_kong_rank_fact', hkForms.routeRecommendation.id, ['writing']],
+    ['hong-kong-recommend', 'hong_kong_rank_form', hkForms.superlative.id, written],
+    ['hong-kong-give-directions', 'hong_kong_notice_fact', hkForms.directions.id, written],
+    ['hong-kong-send-update', 'hong_kong_reason_order', hkForms.because.id, written],
   ] as const;
-  for (const [id, error, targetId] of repairs) {
+  for (const [id, error, targetId, dimensions] of repairs) {
     const source = exercises.find((step) => step.id === id);
     assert.ok(source?.scenarioTurn?.action === 'route', id);
-    for (const dimension of ['grammar_production', 'writing'] as const) {
+    const errorTargets = source.scenarioTurn.errorTargets?.[error];
+    assert.deepEqual(
+      errorTargets,
+      dimensions.map((dimension) => ({ targetId, dimension })),
+      `${id} · ${error}: exact error scope`,
+    );
+    for (const dimension of dimensions) {
       const matches = (target: { targetId: string; dimension: string }) =>
         target.targetId === targetId && target.dimension === dimension;
-      assert.ok(source.scenarioTurn.errorTargets?.[error]?.some(matches), `${id} · ${dimension}`);
       const candidates = practice.filter(
         ({ exercise, targets }) =>
           exercise.learning?.remediates?.includes(error) && targets?.some(matches),
@@ -582,6 +590,7 @@ function verifyAdventure(
     [hongKongTargets.compare.id, 'hong-kong-compare'],
     [hongKongTargets.rank.id, 'hong-kong-best-route'],
     [hkForms.threshold.id, 'hong-kong-best-route'],
+    [hkForms.routeRecommendation.id, 'hong-kong-best-route'],
     [hongKongTargets.change.id, 'hong-kong-route-change'],
     [hkForms.directions.id, 'hong-kong-route-change'],
     [hkForms.because.id, 'hong-kong-route-change'],

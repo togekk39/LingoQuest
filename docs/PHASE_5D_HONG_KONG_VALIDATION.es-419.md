@@ -48,6 +48,47 @@ El registro incluye el modelo visible, las alternativas aceptadas y los errores 
 
 [Código de las evaluaciones](../content/source/hong-kong-assessments.ts) · [Código de los escenarios de ruta](../content/source/hong-kong-scenarios.ts)
 
+## Corrección final de aceptación de la PR n.º 42
+
+La corrección final parte de `efe97f96df6acdceda064e817365668c6999cfe8` en `codex/phase-5d-3c-hong-kong`. El catálogo v24 usa el núcleo 21 y la voz 5 de Hong Kong. [PR n.º 42 en borrador](https://github.com/togekk39/LingoQuest/pull/42)
+
+### Recomendación de taxi para Luz
+
+Al elegir a Luz en `hong-kong-recommend`, el núcleo 21 devolvía `context_mismatch` y `hong_kong_rank_fact` para «I recommend a taxi because it has room for two bags and step-free access.». La respuesta no guardaba el plan original y registraba un error de superlativo en producción gramatical y escritura. La actividad corregida acepta la oración, guarda el plan original de taxi para Luz y reproduce la respuesta de Mei para esa ruta. El plan cumple con los requisitos de dos maletas y acceso sin escalones, cuesta 60 HKD dentro de su presupuesto de 65 HKD y llega a las 10:15 antes de su hora límite de las 10:25. El desvío mantiene la llegada por la Entrada Sur a las 10:22.
+
+| Redacción aceptada                                                                       | Resultado en el núcleo 21       | Evidencia gramatical en el núcleo 22          |
+| ---------------------------------------------------------------------------------------- | ------------------------------- | --------------------------------------------- |
+| I recommend a taxi because it has room for two bags and step-free access.                | Error de datos de clasificación | Motivo con `because`                          |
+| I recommend a taxi because it has room for two bags and has step-free access.            | Error de datos de clasificación | Motivo con `because`                          |
+| I recommend a taxi because it has room for two bags and it has step-free access.         | Aceptada con crédito de motivo  | Motivo con `because`                          |
+| I recommend the taxi because it has room for two bags and step-free access.              | Error de datos de clasificación | Motivo con `because`                          |
+| I recommend a taxi because it has step-free access and room for two bags.                | Error de datos de clasificación | Motivo con `because`                          |
+| For Luz, I recommend a taxi because it has room for two bags and step-free access.       | Aceptada con crédito de motivo  | Motivo con `because`                          |
+| A taxi is the best option for Luz because it has room for two bags and step-free access. | Aceptada con crédito de motivo  | Motivo con `because` y superlativo con `best` |
+
+Para Sam se puede recomendar el MTR al indicar que es la ruta más rápida y que tiene acceso sin escalones en cualquiera de los órdenes permitidos. Las respuestas incluyen verbos coordinados, sujetos repetidos, «For Sam,» y la redacción «the best option for Sam». Cada ruta conserva la respuesta y el resultado previstos para el viajero elegido con sus variantes aceptadas.
+
+Una respuesta con los requisitos cumplidos demuestra el motivo con `pattern.u08_l04.reason` en producción gramatical y escritura, y la recomendación con dos datos de `pattern.hong-kong.route-recommendation` en escritura. La evidencia de superlativo en producción gramatical y escritura exige un superlativo válido que la persona haya usado. Esto incluye el ejemplo con `fastest` para Sam y el ejemplo con `best` para Luz. Los errores en los datos de la recomendación se vinculan al objetivo de escritura. Una forma incorrecta de superlativo con los datos correctos se vincula al objetivo de superlativo. Una recomendación aceptada se registra una sola vez y conserva las reglas de enseñanza y ayuda para determinar si es independiente.
+
+La actividad sigue exigiendo una ruta viable y los dos motivos apropiados para el viajero. Una persona u opción distinta, un dato erróneo de equipaje, acceso, tarifa u horario, un motivo omitido, una negación o una causa invertida impiden guardar la recomendación. Los errores de comparativo o superlativo se evalúan de acuerdo con los datos expresados. Una pregunta requiere una aclaración antes de guardar la ruta. Los pasos erróneos y los errores de entrada u hora siguen impidiendo confirmar el desvío. El registro reúne las variantes, los contraejemplos y los objetivos por grupo de respuesta. [Código de rutas](../content/source/hong-kong-scenarios.ts) · [Pruebas acotadas de rutas](../packages/offline-engine/test/hong-kong-route.test.ts) · [Pruebas de Historia](../packages/offline-engine/test/hong-kong-route-flow.test.ts)
+
+| Error de `hong-kong-recommend`                                                    | Objetivo                                                              | Refuerzo guiado y nueva confirmación                                                                                                                                                           |
+| --------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `hong_kong_rank_fact` por datos incorrectos en la recomendación                   | `pattern.hong-kong.route-recommendation` en escritura                 | `hong-kong-repair-recommendation-fact` guía la elección del taxi para Riley. `hong-kong-confirm-recommendation-fact` usa otra tabla para Vera, en la que el ferry cumple con ambos requisitos. |
+| `hong_kong_rank_form` por un error gramatical contemplado con los datos correctos | `grammar.hong_kong_superlatives` en producción gramatical y escritura | `hong-kong-repair-rank-form` practica un solo superlativo. `hong-kong-confirm-rank-form` pide la opción más rápida con los tiempos distintos de Kai.                                           |
+
+### Historial del núcleo 21
+
+La migración puntual reconoce las cuatro respuestas válidas para Luz que el núcleo 21 clasificaba como errores de datos. Comprueba que el evento de respuesta corresponda a `new-york:21` y `hong-kong-recommend`, que el resultado sea `context_mismatch` con `hong_kong_rank_fact`, que la huella coincida con el evento y una de las cuatro respuestas, y que se haya elegido a Luz anteriormente en el mismo modo. También toma en cuenta las selecciones o recomendaciones completadas entre ambos eventos. Para un rechazo erróneo comprobado, retira de la evaluación vigente solo los objetivos de superlativo en producción gramatical y escritura. Los objetivos antiguos quedan en `previousIdentity`. La respuesta, el resultado original, la hora y la fuente siguen disponibles.
+
+La corrección conserva los errores de datos genuinos, los casos ambiguos, la evidencia válida y las correcciones anteriores del núcleo 20. Se aplica al reabrir la app y al importar un respaldo. No suma puntaje ni éxito independiente y conserva la ruta y las recompensas guardadas. Una recomendación sin terminar se puede enviar con las reglas corregidas. La práctica anterior que reúna los requisitos sigue sujeta a las reglas actuales de los desafíos. [Migración de evidencia](../packages/offline-engine/src/learning-persistence.ts) · [Pruebas de actualización](../packages/offline-engine/test/hong-kong-upgrade.test.ts)
+
+### Paquete del catálogo v25
+
+El catálogo v25 combina el núcleo 22 y la voz 6. El núcleo 22 ocupa 894 000 bytes y su SHA-256 es `314fb54cc20125d697851a67681939cecaa96075e3ded6c32eb1b0ae405bd6fb`. El manifiesto de voz 6 ocupa 298 758 bytes y su SHA-256 es `a414bcc4ee6ac5e7e21daf09d3ad4cc57ab652733b5fa4abff6843c858cd7e81`. El SHA-256 del catálogo es `0c8f6348881633ae91dc262a5b799df15853f235b13c1eca1eb543bf194ae329`. La descarga completa ocupa 6 375 894 bytes. [Catálogo v25](../apps/mobile/public/chapter-packs/catalog-v25.json) · [Voz 6](../apps/mobile/public/chapter-packs/voice/new-york/6.json)
+
+La lista de compatibilidad verificada incluye los núcleos 19, 20, 21 y 22. Los 836 requisitos de reproducción de Hong Kong, con 18 respuestas de personajes y 16 actividades con grabación designada, se resuelven con los mismos 432 ID de audio y 382 MP3 en los mismos cinco bloques de la voz 5. Una actividad de escucha guardada antes de actualizar la voz conserva el borrador y las ayudas compatibles y requiere un comprobante de reproducción de la voz 6 vigente. [Informe de cobertura](PHASE_5D_VOICE_COVERAGE.json) · [Reproducción del paquete](CHAPTER_PACKS.es-419.md)
+
 ## Correcciones de aceptación de la PR n.º 42
 
 La base para esta revisión es `436d6f244bde46a698b2d66f117a1872ab73215c` en `codex/phase-5d-3c-hong-kong`. Su catálogo v23 combina el núcleo 20 con la voz 4. [PR n.º 42 en borrador](https://github.com/togekk39/LingoQuest/pull/42)
@@ -112,6 +153,16 @@ Las grabaciones requeridas usan los perfiles de producción y el reproductor uni
 El informe de v23 cubre los 836 requisitos de reproducción de Hong Kong sin voz del sistema. Incluye 14 respuestas acotadas del motor de rutas, cuatro respuestas fijas de ejercicios y 16 actividades con audio designado. La revisión de voz 4 contiene 432 identificadores de audio y 382 archivos MP3 distintos que suman 5 183 136 bytes en cinco bloques con sumas de verificación. El manifiesto ocupa 298 738 bytes y la descarga completa suma 6 335 015 bytes. La validación de señal cubre 288 identidades de voz recién producidas. Usa los perfiles existentes de Mei, Sam y Luz y el perfil propio de Ana en este capítulo. La revisión auditiva humana sigue pendiente. [Informe de cobertura](PHASE_5D_VOICE_COVERAGE.json) · [Manifiesto de voz 4](../apps/mobile/public/chapter-packs/voice/new-york/4.json) · [Validación de señal](PHASE_5D_HONG_KONG_VOICE_QUALITY.json)
 
 ## Resultados y aceptación pendiente
+
+### Comprobaciones de aceptación final del catálogo v25
+
+El núcleo revisado incluye 21 pasos de enseñanza, 75 evaluaciones y 19 ítems de desafíos. El verificador del currículo pasó 336 comprobaciones de respuestas. El registro vigente incluye 124 actividades, con cinco diálogos y cuatro prácticas orales. Pasaron las auditorías de cobertura e integridad para los 5 732 requisitos de reproducción de la aplicación, de los cuales 836 corresponden a Hong Kong. Pasaron las nueve pruebas de pronunciación. [Registro por actividad](PHASE_5D_HONG_KONG_VALIDATION.items.tsv) · [Validación de voz](PHASE_5D_VOICE_VALIDATION.es-419.md)
+
+Pasaron las siete pruebas de rutas en el motor. Envían siete formas de Luz y siete de Sam en puntos de Historia alcanzados durante la partida, comprueban la respuesta, el viajero guardado y la evidencia independiente de cada forma, y terminan ambas rutas en el enlace a Toronto. Pasaron las 15 pruebas de aprendizaje. La nueva prueba de Estudio confirma que un error de datos y un error real de superlativo abren su propio refuerzo guiado y una confirmación distinta, y que ambos se resuelven por separado. [Pruebas del flujo de Historia](../packages/offline-engine/test/hong-kong-route-flow.test.ts) · [Pruebas de aprendizaje](../packages/offline-engine/test/hong-kong-learning.test.ts)
+
+Pasaron las 11 pruebas de actualización y reproducción. Envían las cuatro respuestas rechazadas por error en el estado real de Historia o Estudio del núcleo 21. Después examinan el dominio vigente y el intento guardado al actualizar y restaurar un respaldo. Conservan los errores genuinos cuando se envía la misma oración del taxi para Sam o se recomienda una ruta incorrecta para Luz, así como los casos con una procedencia incompleta o incierta. La suite también comprueba la evidencia anterior válida y ambas actualizaciones de voz, de v23 a v24 y de v24 a v25. [Pruebas de actualización](../packages/offline-engine/test/hong-kong-upgrade.test.ts) · [Pruebas de reproducción](../packages/offline-engine/test/hong-kong-voice-upgrade.test.ts)
+
+La suite local `npm test` pasó 290 pruebas. La suite completa de Playwright contiene 103 pruebas de navegador. La PR en borrador registra los resultados finales con el SHA del commit, las ejecuciones de CI, la descarga del APK, el código de compilación, la firma y la suma de verificación de la descarga. [Verificación final y compilación Android de desarrollo](https://github.com/togekk39/LingoQuest/pull/42#espa%C3%B1ol-latinoam%C3%A9rica)
 
 ### Comprobaciones de las correcciones del catálogo v24
 

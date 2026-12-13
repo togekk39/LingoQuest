@@ -181,15 +181,15 @@ test('Hong Kong upgrades a real card receipt, legacy U08 progress and the Miami 
 });
 
 const core20 = load(chapterId, catalog('catalog-v23.json').chapters[chapterId]);
-const oldMissions = core20.story!.chapter.missions as unknown as TravelMission[];
+const core21 = load(chapterId, catalog('catalog-v24.json').chapters[chapterId]);
 const oldReview = core20.story!.practice as unknown as TravelExerciseStep[];
 const studyPath = `/v1/travel?chapter=${chapterId}&source=study`;
 const reviewPath = (target: string) =>
   `/v1/reviews/quick?chapter=${chapterId}&source=unified&target=${encodeURIComponent(target)}`;
 
-function upgradePlayer() {
+function upgradePlayer(initial = core20) {
   const voice = listeningFixture();
-  let installed = core20;
+  let installed = initial;
   let serialized: string | undefined;
   let sequence = 0;
   const reopen = () =>
@@ -198,7 +198,7 @@ function upgradePlayer() {
       getContent: () => content,
       getChapterCards: async (id) => (id === chapterId ? installed : null),
       clock: () => Date.UTC(2026, 11, 12),
-      randomId: () => `hk-core20-upgrade-${++sequence}`,
+      randomId: () => `hk-core${initial.revision}-upgrade-${++sequence}`,
       store: {
         getItem: async (key) => (key === OFFLINE_STATE_KEY ? (serialized ?? null) : null),
         setItem: async (key, value) => {
@@ -212,7 +212,8 @@ function upgradePlayer() {
   return {
     voice,
     state,
-    study: (operation: TravelOperation) => engine.request<TravelState>(studyPath, operation),
+    missions: initial.story!.chapter.missions as unknown as TravelMission[],
+    study: (operation?: TravelOperation) => engine.request<TravelState>(studyPath, operation),
     review: (target: string, operation?: unknown) =>
       engine.request<QuickReviewState>(reviewPath(target), operation),
     export: () => engine.request<{ state: OfflineState }>('/v1/me/export'),
@@ -221,9 +222,9 @@ function upgradePlayer() {
       await engine.request('/v1/me', undefined, 'DELETE');
       await engine.request('/v1/me/import', { backup });
     },
-    upgrade: () => {
-      installed = load(chapterId, catalog(CHAPTER_CATALOG_FILE).chapters[chapterId]);
-      assert.ok(installed.revision > core20.revision);
+    upgrade: (catalogName = 'catalog-v24.json') => {
+      installed = load(chapterId, catalog(catalogName).chapters[chapterId]);
+      assert.ok(installed.revision > initial.revision);
       engine = reopen();
       return installed;
     },
@@ -236,13 +237,13 @@ function rightAnswer(step: TravelExerciseStep) {
   return correctOptionId ? { optionId: correctOptionId } : { text: acceptedAnswers[0] };
 }
 
-async function reachCore20(
+async function reachLegacy(
   player: UpgradePlayer,
   missionId: string,
   stop: string,
   prior?: TravelState,
 ) {
-  const mission = oldMissions.find(({ id }) => id === missionId);
+  const mission = player.missions.find(({ id }) => id === missionId);
   assert.ok(mission);
   let view = prior ?? (await player.study({ action: 'start', missionId }));
   const first = mission.steps.findIndex(({ id }) => id === view.active?.stepId);
@@ -315,7 +316,7 @@ const incorrectCredits = [
 for (const fixture of incorrectCredits) {
   test(`Hong Kong core 20 ${fixture.id} remains an historical attempt after upgrade and restore`, async () => {
     const player = upgradePlayer();
-    await reachCore20(player, fixture.mission, fixture.stop);
+    await reachLegacy(player, fixture.mission, fixture.stop);
     const key = `grammar_production:${fixture.target}`;
     let active = await player.review(key);
     if (active.exerciseId !== fixture.id) {
@@ -397,14 +398,14 @@ for (const fixture of incorrectCredits) {
 test('Hong Kong core 20 comparative production and challenge proof survive upgrade and restore', async () => {
   const player = upgradePlayer();
   const exerciseId = 'hong-kong-compare-write-price';
-  const token = await reachCore20(player, 'hong-kong-compare', exerciseId);
+  const token = await reachLegacy(player, 'hong-kong-compare', exerciseId);
   const graded = await player.study({
     action: 'answer',
     token,
     answer: { text: 'The ferry’s cheaper than the taxi.' },
   });
   assert.equal(graded.active?.result?.outcome, 'target');
-  await reachCore20(player, 'hong-kong-best-route', 'hong-kong-rank-three');
+  await reachLegacy(player, 'hong-kong-best-route', 'hong-kong-rank-three');
   const before = await player.export();
   const targetId = 'grammar.comparatives';
   const verified = getUnifiedMastery(before.state.unifiedLearning, targetId, 'grammar_production');
@@ -427,12 +428,19 @@ test('Hong Kong core 20 comparative production and challenge proof survive upgra
   const restored = player.state();
   assert.deepEqual(restored.unifiedLearning, after.state.unifiedLearning);
   assert.equal(currentChallenge(restored, pack, challenge, [exercise]).ready, true);
+
+  const latest = player.upgrade(CHAPTER_CATALOG_FILE);
+  const updatedExercise = (latest.story!.chapter.missions as unknown as TravelMission[])
+    .flatMap(({ steps }) => steps)
+    .find(({ id }) => id === exerciseId);
+  assert.ok(updatedExercise?.type === 'exercise');
+  assert.equal(currentChallenge(restored, latest, challenge, [updatedExercise]).ready, true);
 });
 
 test('Hong Kong core 20 direction and cause failures keep their pending targets through backup and upgrade', async () => {
   const player = upgradePlayer();
   const missionId = 'hong-kong-route-change';
-  const direction = await reachCore20(player, missionId, 'hong-kong-give-directions');
+  const direction = await reachLegacy(player, missionId, 'hong-kong-give-directions');
   const wrongDirection = await player.study({
     action: 'answer',
     token: direction,
@@ -451,7 +459,7 @@ test('Hong Kong core 20 direction and cause failures keep their pending targets 
   });
   assert.equal(correctDirection.active?.result?.outcome, 'target');
   const advanced = await player.study({ action: 'advance', token: retry });
-  const notice = await reachCore20(player, missionId, 'hong-kong-send-update', advanced);
+  const notice = await reachLegacy(player, missionId, 'hong-kong-send-update', advanced);
   const wrongReason = await player.study({
     action: 'answer',
     token: notice,
@@ -496,7 +504,7 @@ test('Hong Kong core 20 direction and cause failures keep their pending targets 
 test('Hong Kong core 20 review with a revised question keeps its editable draft and support on a fresh attempt', async () => {
   const player = upgradePlayer();
   const key = 'grammar_production:grammar.hong_kong_superlatives';
-  const token = await reachCore20(player, 'hong-kong-best-route', 'hong-kong-recommend');
+  const token = await reachLegacy(player, 'hong-kong-best-route', 'hong-kong-recommend');
   const failed = await player.study({
     action: 'answer',
     token,
@@ -537,4 +545,118 @@ test('Hong Kong core 20 review with a revised question keeps its editable draft 
   assert.equal(resumed.token, retried.token);
   assert.equal(resumed.hint, true);
   assert.deepEqual(resumed.answer, answer);
+});
+
+const factError = 'hong_kong_rank_fact';
+const superlatives = 'grammar.hong_kong_superlatives';
+const originalLuz = 'I recommend a taxi because it has room for two bags and step-free access.';
+const core21RejectedLuz = [
+  originalLuz,
+  'I recommend a taxi because it has room for two bags and has step-free access.',
+  'I recommend the taxi because it has room for two bags and step-free access.',
+  'I recommend a taxi because it has step-free access and room for two bags.',
+];
+
+async function recommendWithCore21(traveler: 'Sam' | 'Luz', answer: string) {
+  const player = upgradePlayer(core21);
+  const token = await reachLegacy(player, 'hong-kong-best-route', 'hong-kong-choose-traveler');
+  const choice = await player.study({
+    action: 'answer',
+    token,
+    answer: { text: `I'll help ${traveler}.` },
+  });
+  assert.equal(choice.active?.result?.outcome, 'target');
+  const recommendation = await player.study({ action: 'advance', token });
+  assert.equal(recommendation.active?.stepId, 'hong-kong-recommend');
+  const attemptId = recommendation.active!.token;
+  const before = await player.export();
+  const result = await player.study({
+    action: 'answer',
+    token: attemptId,
+    answer: { text: answer },
+  });
+  assert.equal(result.active?.result?.outcome, 'context_mismatch');
+  assert.equal(result.active?.result?.errorType, factError);
+  const old = player.state();
+  const failure = old.unifiedLearning.evidence.find(({ id }) => id === attemptId);
+  assert.ok(failure);
+  assert.equal(failure.materialVersion, 'new-york:21');
+  const selection = old.unifiedLearning.evidence.find(({ id }) => id === token);
+  assert.equal(
+    selection?.practiceKey,
+    `hong-kong-best-route.choose-traveler.${traveler.toLowerCase()}`,
+  );
+  return { player, before, old, failure, selection, result };
+}
+
+function rankMastery(state: OfflineState) {
+  return [
+    getUnifiedMastery(state.unifiedLearning, superlatives, 'grammar_production'),
+    getUnifiedMastery(state.unifiedLearning, superlatives, 'writing'),
+  ];
+}
+
+test('Hong Kong core 21 proven false Luz rejections preserve their original answers without leaving a false obligation', async () => {
+  for (const answer of core21RejectedLuz) {
+    const { player, before, old, failure, selection, result } = await recommendWithCore21(
+      'Luz',
+      answer,
+    );
+    assert.ok(rankMastery(old).every(({ pendingErrors }) => pendingErrors.includes(factError)));
+    assert.deepEqual(failure.targets, [
+      { targetId: superlatives, dimension: 'grammar_production' },
+      { targetId: superlatives, dimension: 'writing' },
+    ]);
+    assert.equal(player.upgrade(CHAPTER_CATALOG_FILE).revision, 22);
+    const updated = (await player.export()).state;
+    const corrected = updated.unifiedLearning.evidence.find(({ id }) => id === failure.id);
+    assert.deepEqual(corrected, {
+      ...failure,
+      targets: [],
+      previousIdentity: { targets: failure.targets },
+    });
+    assert.deepEqual(updated.attempts[failure.id], old.attempts[failure.id]);
+    assert.equal(JSON.parse(updated.attempts[failure.id].fingerprint).answer.text, answer);
+    assert.deepEqual(rankMastery(updated), rankMastery(before.state));
+    assert.deepEqual(updated.chapterProgress, old.chapterProgress);
+    assert.equal(updated.xp, old.xp);
+    await player.restore({ ...before, state: old });
+    assert.deepEqual(player.state().unifiedLearning, updated.unifiedLearning);
+    const stable = await player.export();
+    await player.restore(stable);
+    assert.deepEqual(player.state().unifiedLearning, updated.unifiedLearning);
+
+    if (answer === originalLuz) {
+      const reopened = await player.study();
+      assert.equal(reopened.active?.stepId, 'hong-kong-recommend');
+      assert.deepEqual(reopened.active?.scenario, result.active?.scenario);
+      assert.equal(reopened.active?.result?.outcome, 'context_mismatch');
+
+      const noChoice = structuredClone(old);
+      noChoice.unifiedLearning.evidence = noChoice.unifiedLearning.evidence.filter(
+        ({ id }) => id !== selection?.id,
+      );
+      await player.restore({ ...before, state: noChoice });
+      assert.deepEqual(player.state().unifiedLearning, noChoice.unifiedLearning);
+
+      const noFingerprint = structuredClone(old);
+      delete noFingerprint.attempts[failure.id];
+      await player.restore({ ...before, state: noFingerprint });
+      assert.deepEqual(player.state().unifiedLearning, noFingerprint.unifiedLearning);
+    }
+  }
+});
+
+test('Hong Kong core 21 genuine invalid routes keep their old rank obligations after upgrade', async () => {
+  for (const [traveler, answer] of [
+    ['Sam', originalLuz],
+    ['Luz', 'I recommend the MTR because it is the fastest and has step-free access.'],
+  ] as const) {
+    const { player, before, old } = await recommendWithCore21(traveler, answer);
+    assert.ok(rankMastery(old).every(({ pendingErrors }) => pendingErrors.includes(factError)));
+    assert.equal(player.upgrade(CHAPTER_CATALOG_FILE).revision, 22);
+    await player.restore({ ...before, state: old });
+    assert.deepEqual(player.state().unifiedLearning, old.unifiedLearning);
+    assert.deepEqual(rankMastery(player.state()), rankMastery(old));
+  }
 });

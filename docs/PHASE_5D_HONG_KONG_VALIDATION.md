@@ -48,6 +48,47 @@ For a keyed answer, the ledger lists the displayed model, accepted alternatives 
 
 [Assessment source](../content/source/hong-kong-assessments.ts) · [Route scenario source](../content/source/hong-kong-scenarios.ts)
 
+## PR #42 final acceptance fix
+
+The final acceptance fix starts at `efe97f96df6acdceda064e817365668c6999cfe8` on `codex/phase-5d-3c-hong-kong`. Catalog v24 uses Hong Kong core 21 and voice 5. [Draft PR #42](https://github.com/togekk39/LingoQuest/pull/42)
+
+### Luz's taxi recommendation
+
+With Luz selected in `hong-kong-recommend`, core 21 returned `context_mismatch` and `hong_kong_rank_fact` for “I recommend a taxi because it has room for two bags and step-free access.” The response did not save an original plan and recorded a superlative error in grammar production and writing. The corrected exercise accepts the sentence, saves the original taxi plan for Luz and plays Mei's reply for the taxi route. The plan meets the two-bag and step-free requirements, costs HKD 60 within Luz's HKD 65 budget, and arrives at 10:15 before her 10:25 deadline. Her reroute still uses the South Entrance with a 10:22 arrival.
+
+| Accepted wording                                                                         | Core 21 outcome             | Core 22 grammar evidence                          |
+| ---------------------------------------------------------------------------------------- | --------------------------- | ------------------------------------------------- |
+| I recommend a taxi because it has room for two bags and step-free access.                | Rank fact error             | Reason with `because`                             |
+| I recommend a taxi because it has room for two bags and has step-free access.            | Rank fact error             | Reason with `because`                             |
+| I recommend a taxi because it has room for two bags and it has step-free access.         | Accepted with reason credit | Reason with `because`                             |
+| I recommend the taxi because it has room for two bags and step-free access.              | Rank fact error             | Reason with `because`                             |
+| I recommend a taxi because it has step-free access and room for two bags.                | Rank fact error             | Reason with `because`                             |
+| For Luz, I recommend a taxi because it has room for two bags and step-free access.       | Accepted with reason credit | Reason with `because`                             |
+| A taxi is the best option for Luz because it has room for two bags and step-free access. | Accepted with reason credit | Reason with `because` and superlative with `best` |
+
+Sam can recommend the MTR by naming the fastest route and its step-free access in either allowed order. The answer set includes coordinated verbs, repeated subjects, an explicit “For Sam,” and the supported “the best option for Sam” wording. Both routes keep the same authored reply and result for the selected traveler across their accepted variants.
+
+An eligible answer demonstrates the `because` pattern `pattern.u08_l04.reason` in grammar production and writing and the two-fact recommendation `pattern.hong-kong.route-recommendation` in writing. Superlative evidence in grammar production and writing requires a valid superlative the learner actually used. This includes Sam's `fastest` and Luz's `best` example. Recommendation fact errors target the writing requirement. A supported malformed superlative tied to the correct route facts targets the superlative form. An accepted recommendation is recorded once, with the ordinary teaching and support rules for independent evidence.
+
+The exercise still requires a feasible route and the two reasons appropriate to the traveler. A different traveler or mode, a mismatch in bags, access, fare or timing, a missing reason, negation or reversed cause fails without saving the recommendation. A comparative or superlative mistake is evaluated against the facts expressed, and a question asks for clarification before any route is saved. Incorrect directions or a wrong entry or arrival time still leave the reroute unconfirmed. The item ledger records accepted variants, counterexamples and the targets associated with each response group. [Route source](../content/source/hong-kong-scenarios.ts) · [Bounded route tests](../packages/offline-engine/test/hong-kong-route.test.ts) · [Story tests](../packages/offline-engine/test/hong-kong-route-flow.test.ts)
+
+| Error from `hong-kong-recommend`                                           | Target                                                             | Guided repair and fresh confirmation                                                                                                                                                   |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `hong_kong_rank_fact` for the wrong recommendation facts                   | `pattern.hong-kong.route-recommendation` in writing                | `hong-kong-repair-recommendation-fact` guides Riley's taxi choice. `hong-kong-confirm-recommendation-fact` uses Vera's different route table, where the ferry meets both requirements. |
+| `hong_kong_rank_form` for a supported grammar mistake with the right facts | `grammar.hong_kong_superlatives` in grammar production and writing | `hong-kong-repair-rank-form` practices a single superlative. `hong-kong-confirm-rank-form` asks which option is fastest using Kai's distinct times.                                    |
+
+### Core 21 history
+
+The targeted migration recognizes the four grounded Luz responses that core 21 classified as fact errors. It checks an answer event for `new-york:21` and `hong-kong-recommend`, its `context_mismatch` and `hong_kong_rank_fact` result, a saved attempt fingerprint that matches the event and one of the four responses, and a preceding successful selection of Luz in the same mode. An intervening choice or completed recommendation is taken into account. For a proven false rejection, only the superlative grammar-production and writing targets are taken out of the active projection. The old targets stay in `previousIdentity` and the answer, original outcome, timestamp and source remain available.
+
+The correction keeps genuine fact errors, ambiguous cases, valid evidence and the earlier core 20 corrections. It applies on reopen and backup import. It adds no score or independent success and leaves the learner's route and rewards as saved. An unfinished recommendation can be submitted under the corrected rules. Earlier eligible practice still has to meet the current challenge rules. [Evidence migration](../packages/offline-engine/src/learning-persistence.ts) · [Upgrade tests](../packages/offline-engine/test/hong-kong-upgrade.test.ts)
+
+### Catalog v25 package
+
+Catalog v25 pairs core 22 and voice 6. Core 22 is 894,000 bytes with SHA-256 `314fb54cc20125d697851a67681939cecaa96075e3ded6c32eb1b0ae405bd6fb`. The voice 6 manifest is 298,758 bytes with SHA-256 `a414bcc4ee6ac5e7e21daf09d3ad4cc57ab652733b5fa4abff6843c858cd7e81`. The catalog SHA-256 is `0c8f6348881633ae91dc262a5b799df15853f235b13c1eca1eb543bf194ae329`. The full download is 6,375,894 bytes. [Catalog v25](../apps/mobile/public/chapter-packs/catalog-v25.json) · [Voice 6](../apps/mobile/public/chapter-packs/voice/new-york/6.json)
+
+The checked compatibility list includes cores 19, 20, 21 and 22. All 836 Hong Kong playback requirements, including 18 submitted NPC replies and 16 designated listening activities, resolve to the same 432 asset identities and 382 MP3 files in the same five chunks as voice 5. A listening activity saved before the voice update keeps the compatible draft and aids and needs an active voice 6 playback receipt. [Coverage report](PHASE_5D_VOICE_COVERAGE.json) · [Package reproduction](CHAPTER_PACKS.md#hong-kong-final-acceptance-fix)
+
 ## PR #42 acceptance corrections
 
 The acceptance baseline is `436d6f244bde46a698b2d66f117a1872ab73215c` on `codex/phase-5d-3c-hong-kong`. Its catalog v23 combines core 20 and voice 4. [Draft PR #42](https://github.com/togekk39/LingoQuest/pull/42)
@@ -112,6 +153,16 @@ Required recordings use the unified production profiles and player. The listenin
 The v23 report covers all 836 Hong Kong playback requirements without system speech. It includes 14 bounded route-engine replies, four fixed exercise replies and 16 designated listening activities. Voice revision 4 contains 432 asset identities and 382 distinct MP3 files totaling 5,183,136 bytes within five checksummed chunks. The manifest is 298,738 bytes and the total download is 6,335,015 bytes. Signal validation covers 288 newly produced voice identities. It uses the existing Mei, Sam and Luz profiles and the chapter's distinct Ana profile. Human listening review is pending. [Coverage report](PHASE_5D_VOICE_COVERAGE.json) · [Voice manifest 4](../apps/mobile/public/chapter-packs/voice/new-york/4.json) · [Signal validation](PHASE_5D_HONG_KONG_VOICE_QUALITY.json)
 
 ## Results and open acceptance
+
+### Catalog v25 final acceptance checks
+
+The reviewed core contains 21 teaching steps, 75 assessments and 19 challenge items. The curriculum verifier passed 336 grading checks. The current ledger covers 124 activities, including five dialogues and four speaking activities. The coverage and integrity audits passed with 5,732 application playback requirements, including 836 for Hong Kong. The nine pronunciation tests passed. [Per-item ledger](PHASE_5D_HONG_KONG_VALIDATION.items.tsv) · [Voice validation](PHASE_5D_VOICE_VALIDATION.md)
+
+The seven live engine route tests passed. They submit seven Luz forms and seven Sam forms through reached Story checkpoints, check the reply, saved traveler and independent evidence for each form, and finish both routes at the Toronto handoff. The 15 learning tests passed. The new Study regression confirms that a fact error and a real superlative error open their respective guided and fresh confirmation pairs and are resolved separately. [Story flow tests](../packages/offline-engine/test/hong-kong-route-flow.test.ts) · [Learning tests](../packages/offline-engine/test/hong-kong-learning.test.ts)
+
+The 11 upgrade and playback tests passed. They submit all four false-negative responses through real core 21 Story or Study state, then examine the current mastery and saved attempt after upgrade and backup restore. They preserve a genuine error when the same taxi sentence is submitted for Sam, a wrong route for Luz, and cases with missing or uncertain provenance. The suite also covers valid older evidence and both voice upgrades from v23 to v24 and v24 to v25. [Upgrade tests](../packages/offline-engine/test/hong-kong-upgrade.test.ts) · [Playback tests](../packages/offline-engine/test/hong-kong-voice-upgrade.test.ts)
+
+The local `npm test` suite passed 290 tests. The complete Playwright suite contains 103 browser tests. The draft PR records the final test results with the commit SHA, CI runs, APK download, build code, signature and download checksum. [Final verification and Android development build](https://github.com/togekk39/LingoQuest/pull/42#final-verification-and-android-development-build)
 
 ### Catalog v24 correction checks
 

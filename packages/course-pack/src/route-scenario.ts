@@ -91,6 +91,7 @@ const answer = z
     travelerId: id.optional(),
     routeId: id.optional(),
     expected: z.array(text).min(1).max(32),
+    formErrorAnswers: z.array(text).min(1).max(32).optional(),
     reason: line.optional(),
     reply: line.optional(),
     targets: z.array(target).max(12).optional(),
@@ -124,10 +125,11 @@ export function validRouteTurns(
 ) {
   return (
     turns.length > 0 &&
-    turns.every(({ intent, answers }) =>
-      answers.every(({ travelerId, routeId, reason, reply }) => {
+    turns.every(({ intent, answers, formError }) =>
+      answers.every(({ travelerId, routeId, reason, reply, formErrorAnswers }) => {
         const traveler = definition.travelers.some(({ id }) => id === travelerId);
         const route = definition.routes.some(({ id }) => id === routeId);
+        if (formErrorAnswers && (intent !== 'recommend' || !formError)) return false;
         if (intent === 'inquire' || intent === 'choose-traveler') return traveler && !routeId;
         if (intent === 'recommend') return traveler && route && !!reason && !!reply;
         return !!definition.announcement && route && !!reply && (!travelerId || traveler);

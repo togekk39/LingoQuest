@@ -298,6 +298,7 @@ type WritingRepair = {
   error: LearningError;
   feedback: string;
   requires: Ref[];
+  writingOnly?: true;
   targetForms?: Ref[];
   confirmationForms?: Ref[];
   confirmationAlternatives?: { answers: string[]; form: Ref }[];
@@ -418,6 +419,28 @@ const writing: WritingRepair[] = [
       'Para otra visita, guía a Omar hacia la entrada oeste. El mapa indica girar a la izquierda en el cruce peatonal y seguir derecho hasta esa entrada. Escribe ambos pasos en inglés y en ese orden.',
       'Turn left at the crosswalk. Then go straight to the West Entrance.',
       'Turn left at the crosswalk, then go straight to the West Entrance.',
+    ],
+  },
+  {
+    topic: 'rank',
+    primary: f.routeRecommendation,
+    id: 'recommendation-fact',
+    error: 'hong_kong_rank_fact',
+    feedback:
+      'Comprueba las dos condiciones antes de recomendar. Menciona tanto el espacio para las maletas como el acceso sin escalones.',
+    requires: [f.because],
+    writingOnly: true,
+    guided: [
+      'Riley lleva dos maletas y necesita acceso sin escalones. En este viaje de práctica, el ferry admite una maleta y el taxi admite dos. Ambos tienen acceso sin escalones. Recomienda al equipo la opción que cumple las dos condiciones y explica por qué.',
+      'I recommend a taxi because it has room for two bags and step-free access.',
+      'I recommend the taxi because it has room for two bags and has step-free access.',
+      'I recommend the taxi because it has step-free access and room for two bags.',
+    ],
+    confirm: [
+      'Vera prepara otra excursión de práctica. Lleva dos maletas y necesita acceso sin escalones. El ferry de esta excursión admite dos maletas y tiene acceso sin escalones. El taxi solo admite una maleta y tiene acceso sin escalones. Recomienda la opción que cumple las dos condiciones y da tus dos razones.',
+      'I recommend the ferry because it has room for two bags and step-free access.',
+      'I recommend the ferry because it has room for two bags and has step-free access.',
+      'I recommend the ferry because it has step-free access and room for two bags.',
     ],
   },
   {
@@ -562,6 +585,7 @@ const writingPractice = writing.flatMap(
     error,
     feedback,
     requires,
+    writingOnly,
     targetForms,
     confirmationForms,
     confirmationAlternatives,
@@ -576,6 +600,7 @@ const writingPractice = writing.flatMap(
     return [
       hongKongWrite(topic, `repair-${id}`, guided[0], guided.slice(1), feedback, {
         primary,
+        writingOnly,
         targetForms,
         requires,
         guided: true,
@@ -590,6 +615,7 @@ const writingPractice = writing.flatMap(
         feedback,
         {
           primary,
+          writingOnly,
           targetForms: confirmationForms ?? targetForms,
           requires,
           ...(alternates && {

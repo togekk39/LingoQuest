@@ -1,4 +1,6 @@
 import type { RouteScenarioDefinition, RouteScenarioTurn } from '@lingoquest/course-pack';
+import { hongKongWritingTargets } from './hong-kong-assessments';
+import { hkForms as f } from './hong-kong-lessons';
 
 export const hongKongLine = (en: string, es: string) => ({ en, es });
 
@@ -126,6 +128,38 @@ export const hongKongDisruption: RouteScenarioDefinition = {
 };
 
 type Cases = RouteScenarioTurn['answers'];
+const withReasons = (recommendations: string[], reasons: string[]) =>
+  recommendations.flatMap((recommendation) =>
+    reasons.map((reason) => `${recommendation} because ${reason}.`),
+  );
+const samReasons = [
+  'it is the fastest and it has step-free access',
+  'it is the fastest and has step-free access',
+  'it has step-free access and it is the fastest',
+  'it has step-free access and is the fastest',
+  'it is the fastest route and it has step-free access',
+  'it is the fastest route and has step-free access',
+];
+const luzReasons = [
+  'it has room for two bags and it has step-free access',
+  'it has room for two bags and has step-free access',
+  'it has room for two bags and step-free access',
+  'it has step-free access and it has room for two bags',
+  'it has step-free access and has room for two bags',
+  'it has step-free access and room for two bags',
+];
+const recommendationFact = { targetId: f.routeRecommendation.id, dimension: 'writing' as const };
+const recommendTargets = [...hongKongWritingTargets(f.because), recommendationFact];
+const rankedRecommendTargets = [...hongKongWritingTargets(f.superlative), ...recommendTargets];
+const taxiRecommendation = {
+  travelerId: 'luz',
+  routeId: 'taxi',
+  reason: reasons.taxi,
+  reply: hongKongLine(
+    'For Luz, we will take a taxi. It fits both bags, has step-free access, and gets us there at ten fifteen.',
+    'Para Luz tomaremos un taxi. Caben las dos maletas, hay acceso sin escalones y llegaremos a las 10:15.',
+  ),
+};
 export const routeAnswers = {
   inquire: travelers.map(({ id: travelerId }) => ({
     travelerId,
@@ -149,32 +183,53 @@ export const routeAnswers = {
       travelerId: 'sam',
       routeId: 'mtr',
       reason: reasons.mtr,
-      expected: [
-        "I recommend the MTR because it's the fastest and it has step-free access.",
-        'I recommend the MTR because it is the fastest and has step-free access.',
-        'I recommend the MTR because it has step-free access and it is the fastest.',
-        'The MTR is the best option for Sam because it is the fastest and has step-free access.',
-        'For Sam, I recommend the MTR because it is the fastest and has step-free access.',
-      ],
+      expected: withReasons(
+        [
+          'I recommend the MTR',
+          'For Sam, I recommend the MTR',
+          'The MTR is the best option for Sam',
+        ],
+        samReasons,
+      ),
+      formErrorAnswers: withReasons(
+        ['I recommend the MTR', 'For Sam, I recommend the MTR'],
+        samReasons
+          .slice(0, 4)
+          .flatMap((reason) => [
+            reason.replace('the fastest', 'the most fastest'),
+            reason.replace('the fastest', 'more faster'),
+          ]),
+      ),
+      targets: rankedRecommendTargets,
       reply: hongKongLine(
         'For Sam, we will take the MTR. It is the fastest step-free route, and we will arrive at ten ten.',
         'Para Sam tomaremos el MTR. Es la ruta más rápida sin escalones y llegaremos a las 10:10.',
       ),
     },
     {
-      travelerId: 'luz',
-      routeId: 'taxi',
-      reason: reasons.taxi,
-      expected: [
-        'I recommend a taxi because it has room for two bags and it has step-free access.',
-        'I recommend the taxi because it has step-free access and room for two bags.',
-        'A taxi is the best option for Luz because it has room for two bags and step-free access.',
-        'For Luz, I recommend a taxi because it has room for two bags and step-free access.',
-      ],
-      reply: hongKongLine(
-        'For Luz, we will take a taxi. It fits both bags, has step-free access, and gets us there at ten fifteen.',
-        'Para Luz tomaremos un taxi. Caben las dos maletas, hay acceso sin escalones y llegaremos a las 10:15.',
+      ...taxiRecommendation,
+      expected: withReasons(
+        [
+          'I recommend a taxi',
+          'I recommend the taxi',
+          'For Luz, I recommend a taxi',
+          'For Luz, I recommend the taxi',
+        ],
+        luzReasons,
       ),
+      targets: recommendTargets,
+    },
+    {
+      ...taxiRecommendation,
+      expected: withReasons(
+        ['A taxi is the best option for Luz', 'The taxi is the best option for Luz'],
+        luzReasons,
+      ),
+      formErrorAnswers: withReasons(
+        ['A taxi is the most best option for Luz', 'The taxi is the most best option for Luz'],
+        luzReasons,
+      ),
+      targets: rankedRecommendTargets,
     },
   ],
   propose: [

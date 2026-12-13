@@ -9,6 +9,7 @@ import {
 } from '@lingoquest/course-pack';
 import {
   OFFLINE_STATE_KEY,
+  getUnifiedMastery,
   travelListeningItem,
   travelStepVocabulary,
   type OfflineState,
@@ -36,7 +37,11 @@ const torontoInvitation = 'hong-kong-toronto-invitation';
 const catalogPath = `/chapter-packs/${CHAPTER_CATALOG_FILE}`;
 const historicalCatalogPath = '/chapter-packs/catalog-v22.json';
 const previousRpgCatalogPath = '/chapter-packs/catalog-v23.json';
-const releaseRevisions = { core: 21, voice: 5 };
+const releaseRevisions = { core: 22, voice: 6 };
+const routeFit = {
+  targetId: 'pattern.hong-kong.route-recommendation',
+  dimension: 'writing',
+} as const;
 const card = (page: Page) => page.getByTestId(`chapter-lesson-${id}`);
 const adventureButton = 'Explorar aventura de este capítulo';
 const choice = (page: Page, name: string) => page.getByTestId(`story-choice-${name}`).click();
@@ -577,7 +582,7 @@ const branches = {
     order: ['luz', 'sam'],
     traveler: 'I would like to help Luz.',
     original: { routeId: 'taxi', entrance: 'north', arrival: 615 },
-    recommend: 'I recommend the taxi because it has step-free access and room for two bags.',
+    recommend: 'I recommend a taxi because it has room for two bags and step-free access.',
     propose: "Let's take a taxi to the South Entrance.",
     directions: 'Cross at the marked crosswalk. Then take the ramp to the South Entrance.',
     wrongDirections: 'Cross at the marked crosswalk. Then take the ramp to the North Entrance.',
@@ -747,15 +752,12 @@ async function scenario(
       answer = path.traveler;
       break;
     case 'recommend':
-      if (branch === 'luz') {
-        await rejectRouteAnswer(
-          page,
-          step,
-          'I recommend the Star Ferry because it is the cheapest and it has step-free access.',
-        );
-      } else {
+      if (branch === 'sam') {
+        await rejectRouteAnswer(page, step, path.recommend.replace('fastest', 'cheapest'));
+        const wrongFact = (await answerEvidence(page, step)).at(-1);
+        expect(wrongFact?.error).toBe('hong_kong_rank_fact');
+        expect(wrongFact?.targets).toEqual([routeFit]);
         for (const invalid of [
-          path.recommend.replace('fastest', 'cheapest'),
           branches.luz.recommend,
           path.recommend.replace('it is', 'it is not'),
           `${path.recommend} I do not recommend the MTR.`,
@@ -766,6 +768,8 @@ async function scenario(
       break;
     case 'propose':
       await rejectRouteAnswer(page, step, 'Let’s take the MTR to the North Entrance.');
+      if (branch === 'luz')
+        await rejectRouteAnswer(page, step, "Let's take the Star Ferry to the South Entrance.");
       answer = path.propose;
       break;
     case 'directions':
@@ -797,6 +801,10 @@ async function scenario(
       answer = path.notify;
       break;
   }
+  const beforeLuzRecommendation =
+    turn.intent === 'recommend' && branch === 'luz'
+      ? (await state(page)).unifiedLearning
+      : undefined;
   await sendText(page, step.id, answer);
   const result = await active(page);
   expect(result?.result?.outcome, `${step.id}: ${answer}`).toBe('target');
@@ -817,6 +825,31 @@ async function scenario(
       ]);
       await plannedRoute.scrollIntoViewIfNeeded();
       await capture(page, '03-route-ranking');
+    } else {
+      expect(result?.answer.text).toBe(path.recommend);
+      expect(result?.scenarioReply).toMatchObject({
+        speaker: 'Mei',
+        line: { en: expect.stringContaining('For Luz, we will take a taxi.') },
+      });
+      await expectAcceptedRouteForms(page, step, ['pattern.u08_l04.reason']);
+      const receipts = await answerEvidence(page, step);
+      expect(receipts).toHaveLength(1);
+      expect(receipts[0]).toMatchObject({ independent: true });
+      const rank = 'grammar.hong_kong_superlatives';
+      expect(receipts[0].targets).toContainEqual(routeFit);
+      expect(receipts[0].targets).not.toContainEqual(expect.objectContaining({ targetId: rank }));
+      const after = (await state(page)).unifiedLearning;
+      expect(getUnifiedMastery(after, routeFit.targetId, routeFit.dimension).pendingErrors).toEqual(
+        [],
+      );
+      for (const dimension of ['grammar_production', 'writing'] as const) {
+        const priorRank = getUnifiedMastery(beforeLuzRecommendation!, rank, dimension);
+        expect(getUnifiedMastery(after, rank, dimension)).toMatchObject({
+          independentSuccesses: priorRank.independentSuccesses,
+          pendingErrors: [],
+        });
+      }
+      await verifyReply(page, step, voices, heard, 'new-york.mei');
     }
   }
   if (turn.intent === 'propose') {

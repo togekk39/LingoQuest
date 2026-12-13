@@ -18,7 +18,7 @@ import { listeningFixture } from './listening-fixture';
 
 const published = parseChapterPack(
   readFileSync(
-    new URL('../../../apps/mobile/public/chapter-packs/21/new-york.json', import.meta.url),
+    new URL('../../../apps/mobile/public/chapter-packs/22/new-york.json', import.meta.url),
     'utf8',
   ),
   'new-york',

@@ -175,15 +175,23 @@ export function evaluateRouteTurn(
   const mismatch = () => reject(turn, contextFeedback[intent], turn.error);
   if (intent !== 'inquire' && /[?¿]/.test(raw.normalize('NFKC')))
     return { verdict: { outcome: 'ungradable', feedbackEs: clarification } };
-  const answer = turn.answers.find(
+  const accepted = turn.answers.find(
     (entry) =>
       (intent !== 'inquire' || entry.travelerId === personId) &&
       entry.expected.some((expected) => equivalentAnswerText(raw, expected)),
   );
+  const malformed =
+    !accepted && intent === 'recommend' && turn.formError
+      ? turn.answers.find(({ formErrorAnswers }) =>
+          formErrorAnswers?.some((expected) => equivalentAnswerText(raw, expected)),
+        )
+      : undefined;
+  const answer = accepted ?? malformed;
   if (!answer) {
     if (
       turn.formError &&
       ((intent === 'recommend' &&
+        !turn.answers.some(({ formErrorAnswers }) => formErrorAnswers) &&
         /\b(?:more cheaper|more faster|most cheapest|most fastest)\b/i.test(raw)) ||
         (intent === 'notify' &&
           /\b(?:out of service because we|because of the elevator is)\b/i.test(raw)))
@@ -222,6 +230,12 @@ export function evaluateRouteTurn(
         )
       )
         return mismatch();
+      if (malformed)
+        return reject(
+          turn,
+          'Usa una sola forma para expresar el superlativo, como the fastest o the best.',
+          turn.formError,
+        );
       next = { ...state, original: makePlan(definition, traveler.id, route, answer.reason) };
       break;
     case 'propose':

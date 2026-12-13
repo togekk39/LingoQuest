@@ -117,3 +117,18 @@ npm run voices:verify-integrity
 npm run voices:verify
 npm run packs:chapters -- --verify
 ```
+
+### Hong Kong final acceptance fix
+
+Catalog v25 pairs Hong Kong core revision 22 with voice revision 6. Core 22 carries the taxi and MTR recommendation variants, the scoped evidence targets and the matching recommendation repair. The original card retains `new-york:19` and U08 retains its published material. Catalog v24 continues to identify core 21 and voice 5. [Catalog v25](../apps/mobile/public/chapter-packs/catalog-v25.json) · [Final acceptance fix](PHASE_5D_HONG_KONG_VALIDATION.md#pr-42-final-acceptance-fix)
+
+With the active catalog pointer set to v25, build core 22 and publish the compatibility manifest. The publisher verifies each required recording against voice 5 before extending compatibility to cores 19, 20, 21 and 22. The asset IDs, digests, aliases and download chunks carry forward. The active manifest revision governs the listening receipt, and an unfinished listening answer and its aids can resume when playback needs to be repeated. [Voice 6](../apps/mobile/public/chapter-packs/voice/new-york/6.json) · [Voice upgrade test](../packages/offline-engine/test/hong-kong-voice-upgrade.test.ts)
+
+```sh
+CHAPTER_PACK_REVISION=22 npm run packs:chapters -- --chapter=new-york --core-only
+npx tsx scripts/publish-compatible-voice.ts new-york 22 6
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+```

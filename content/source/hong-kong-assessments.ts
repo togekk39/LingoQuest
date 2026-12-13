@@ -49,6 +49,7 @@ type Options = {
   targetForms?: Ref[];
   requires?: Ref[];
   guided?: true;
+  writingOnly?: true;
   review?: true;
   hint?: string;
   transfer?: true;
@@ -77,6 +78,7 @@ export function hongKongActivity(
     targetForms = [],
     requires = [],
     guided,
+    writingOnly,
     review,
     hint,
     transfer,
@@ -98,7 +100,7 @@ export function hongKongActivity(
       ? [skill]
       : skill === 'grammar'
         ? ['grammar_understanding']
-        : exercise.ungradable
+        : exercise.ungradable || writingOnly
           ? ['writing']
           : ['grammar_production', 'writing'];
   const targets = [primary, ...targetForms].flatMap(({ id: targetId }) =>

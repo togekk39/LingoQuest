@@ -117,3 +117,18 @@ npm run voices:verify-integrity
 npm run voices:verify
 npm run packs:chapters -- --verify
 ```
+
+### Corrección final de aceptación de Hong Kong
+
+El catálogo v25 combina el núcleo 22 de Hong Kong con la revisión de voz 6. El núcleo 22 incluye las variantes de recomendación de taxi y del MTR, los objetivos correspondientes y el refuerzo de recomendaciones. La tarjeta original conserva `new-york:19` y U08 conserva su material publicado. El catálogo v24 sigue identificando el núcleo 21 y la voz 5. [Catálogo v25](../apps/mobile/public/chapter-packs/catalog-v25.json) · [Corrección final de aceptación](PHASE_5D_HONG_KONG_VALIDATION.es-419.md)
+
+Con v25 configurado como catálogo activo, genera el núcleo 22 y publica el manifiesto de compatibilidad. El ensamblador verifica cada grabación requerida en la voz 5 antes de extender la compatibilidad a los núcleos 19, 20, 21 y 22. Los ID de audio, las sumas de verificación, los alias y los bloques de descarga se conservan. La revisión activa del manifiesto rige el comprobante de escucha. Una respuesta de escucha sin terminar y sus ayudas se pueden retomar al repetir la reproducción. [Voz 6](../apps/mobile/public/chapter-packs/voice/new-york/6.json) · [Prueba de actualización de voz](../packages/offline-engine/test/hong-kong-voice-upgrade.test.ts)
+
+```sh
+CHAPTER_PACK_REVISION=22 npm run packs:chapters -- --chapter=new-york --core-only
+npx tsx scripts/publish-compatible-voice.ts new-york 22 6
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+```

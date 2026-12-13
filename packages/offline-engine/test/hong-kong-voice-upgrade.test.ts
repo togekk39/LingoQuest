@@ -38,9 +38,9 @@ function installedRelease(version: number) {
   };
 }
 
-test('a Hong Kong listening draft survives a voice upgrade while old completion and callbacks expire', async () => {
-  const previous = installedRelease(23);
-  const current = installedRelease(24);
+async function checkVoiceUpgrade(catalog: number, previousVoice: number, currentVoice: number) {
+  const previous = installedRelease(catalog);
+  const current = installedRelease(catalog + 1);
   let installed = previous;
   const recording = ({ phrase, context }: Omit<ListeningItem, 'attemptScope'>) => {
     const match = findVoiceAsset(installed.manifest, chapter, {
@@ -143,7 +143,7 @@ test('a Hong Kong listening draft survives a voice upgrade while old completion 
   await study({ action: 'draft', token: originalToken, answer });
   await study({ action: 'listenWithHelp', token: originalToken });
   const oldProof = finish(originalToken, 0.75);
-  assert.equal(oldProof.revision, 4);
+  assert.equal(oldProof.revision, previousVoice);
   assert.deepEqual(
     (await study({ action: 'listened', token: originalToken, playback: oldProof })).active
       ?.listening,
@@ -170,7 +170,7 @@ test('a Hong Kong listening draft survives a voice upgrade while old completion 
   assert.deepEqual(evidence(), beforeUpgrade);
 
   const replay = finish(token, 1);
-  assert.equal(replay.revision, 5);
+  assert.equal(replay.revision, currentVoice);
   assert.equal(replay.assetId, oldProof.assetId);
   assert.equal(replay.digest, oldProof.digest);
   await study({ action: 'listened', token, playback: replay });
@@ -185,4 +185,12 @@ test('a Hong Kong listening draft survives a voice upgrade while old completion 
   const after = evidence();
   await study({ action: 'answer', token, answer });
   assert.deepEqual(evidence(), after);
-});
+}
+
+for (const [catalog, previousVoice, currentVoice] of [
+  [23, 4, 5],
+  [24, 5, 6],
+] as const) {
+  test(`a Hong Kong listening draft survives catalog ${catalog} to ${catalog + 1} while old playback expires`, () =>
+    checkVoiceUpgrade(catalog, previousVoice, currentVoice));
+}

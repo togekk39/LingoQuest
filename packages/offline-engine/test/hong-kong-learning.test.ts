@@ -24,7 +24,7 @@ import { listeningFixture } from './listening-fixture';
 const chapter = 'new-york';
 const pack = parseChapterPack(
   readFileSync(
-    new URL('../../../apps/mobile/public/chapter-packs/21/new-york.json', import.meta.url),
+    new URL('../../../apps/mobile/public/chapter-packs/22/new-york.json', import.meta.url),
     'utf8',
   ),
   chapter,
@@ -618,6 +618,118 @@ test('Hong Kong directions and reasons recover from real route turns on their ow
     await review(key, request);
     assert.deepEqual(state().unifiedLearning.evidence, ledger);
   }
+});
+
+test('Hong Kong recommendation facts and superlative errors recover independently', async () => {
+  const f = fixture();
+  const { state, study, review } = f;
+  const choice = await reach(f, 'hong-kong-best-route', 'hong-kong-choose-traveler');
+  const selected = await study({
+    action: 'answer',
+    token: choice.token,
+    answer: { text: 'I’ll help Luz.' },
+  });
+  assert.equal(selected.active?.result?.outcome, 'target');
+  const recommendation = (await study({ action: 'advance', token: choice.token })).active!;
+  assert.equal(recommendation.stepId, 'hong-kong-recommend');
+  const evidence = (token: string) => savedEvidence(state(), token);
+  const fact = 'pattern.hong-kong.route-recommendation';
+  const superlative = 'grammar.hong_kong_superlatives';
+  const because = 'pattern.u08_l04.reason';
+  const grammarError = 'hong_kong_rank_form';
+  const factError = 'hong_kong_rank_fact';
+  const factTarget = [{ targetId: fact, dimension: 'writing' }];
+  const mastery = (targetId: string, dimension: (typeof writtenDimensions)[number]) =>
+    getUnifiedMastery(state().unifiedLearning, targetId, dimension);
+
+  const malformed = await study({
+    action: 'answer',
+    token: recommendation.token,
+    answer: {
+      text: 'A taxi is the most best option for Luz because it has room for two bags and step-free access.',
+    },
+  });
+  assert.equal(malformed.active?.result?.outcome, 'incorrect');
+  assert.equal(malformed.active?.result?.errorType, grammarError);
+  assert.deepEqual(malformed.active?.scenario, recommendation.scenario);
+  assert.deepEqual(evidence(recommendation.token).targets, writtenTargets(superlative));
+  assert.deepEqual(mastery(fact, 'writing').pendingErrors, []);
+
+  const wrongToken = (await study({ action: 'retry', token: recommendation.token })).active!.token;
+  const mismatch = await study({
+    action: 'answer',
+    token: wrongToken,
+    answer: {
+      text: 'I recommend the Star Ferry because it has room for two bags and step-free access.',
+    },
+  });
+  assert.equal(mismatch.active?.result?.outcome, 'context_mismatch');
+  assert.equal(mismatch.active?.result?.errorType, factError);
+  assert.deepEqual(mismatch.active?.scenario, recommendation.scenario);
+  assert.deepEqual(evidence(wrongToken).targets, factTarget);
+  const grammarPending = mastery(superlative, 'grammar_production');
+  assert.deepEqual(grammarPending.pendingErrors, [grammarError]);
+  assert.deepEqual(mastery(fact, 'writing').pendingErrors, [factError]);
+  assert.deepEqual(mastery(because, 'grammar_production').pendingErrors, []);
+
+  const supportKey = `writing:${fact}`;
+  const guide = await review(supportKey);
+  assert.equal(guide.exerciseId, 'hong-kong-repair-recommendation-fact');
+  assert.deepEqual(guide.remediation, { phase: 'support', error: factError });
+  assert.equal(guide.prerequisiteInstruction, undefined);
+  const guided = await review(supportKey, {
+    action: 'answer',
+    token: guide.token,
+    answer: rightAnswer(item(guide.exerciseId)),
+  });
+  assert.equal(guided.guidedSuccess, true);
+  assert.equal(evidence(guide.token).independent, false);
+  assert.equal(mastery(fact, 'writing').independentSuccesses, 0);
+  const confirmation = await review(supportKey, { action: 'continue', token: guide.token });
+  assert.equal(confirmation.exerciseId, 'hong-kong-confirm-recommendation-fact');
+  assert.deepEqual(confirmation.remediation, { phase: 'confirmation', error: factError });
+  const response = {
+    action: 'answer',
+    token: confirmation.token,
+    answer: {
+      text: 'I recommend the ferry because it has step-free access and room for two bags.',
+    },
+  };
+  assert.equal((await review(supportKey, response)).result?.outcome, 'target');
+  assert.equal(evidence(confirmation.token).independent, true);
+  assert.deepEqual(evidence(confirmation.token).targets, factTarget);
+  assert.deepEqual(mastery(fact, 'writing').pendingErrors, []);
+  assert.equal(mastery(fact, 'writing').independentSuccesses, 1);
+  assert.deepEqual(mastery(superlative, 'grammar_production'), grammarPending);
+  const ledger = state().unifiedLearning.evidence;
+  await review(supportKey, response);
+  assert.deepEqual(state().unifiedLearning.evidence, ledger);
+
+  const grammarKey = `grammar_production:${superlative}`;
+  const grammarGuide = await review(grammarKey);
+  assert.equal(grammarGuide.exerciseId, 'hong-kong-repair-rank-form');
+  assert.deepEqual(grammarGuide.remediation, { phase: 'support', error: grammarError });
+  const grammarHelp = await review(grammarKey, {
+    action: 'answer',
+    token: grammarGuide.token,
+    answer: rightAnswer(item(grammarGuide.exerciseId)),
+  });
+  assert.equal(grammarHelp.guidedSuccess, true);
+  const grammarConfirm = await review(grammarKey, {
+    action: 'continue',
+    token: grammarGuide.token,
+  });
+  assert.equal(grammarConfirm.exerciseId, 'hong-kong-confirm-rank-form');
+  assert.deepEqual(grammarConfirm.remediation, { phase: 'confirmation', error: grammarError });
+  await review(grammarKey, {
+    action: 'answer',
+    token: grammarConfirm.token,
+    answer: { text: 'The taxi’s the fastest option.' },
+  });
+  assert.equal(evidence(grammarConfirm.token).independent, true);
+  assert.deepEqual(evidence(grammarConfirm.token).targets, writtenTargets(superlative));
+  assert.deepEqual(mastery(superlative, 'grammar_production').pendingErrors, []);
+  assert.equal(mastery(fact, 'writing').independentSuccesses, 1);
 });
 
 test('all four Hong Kong listening targets require their own recording and a distinct confirmation', async (t) => {

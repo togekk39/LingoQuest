@@ -229,3 +229,9 @@ Hong Kong voice revision 5 serves cores 19, 20 and 21 under `new-york`. The comp
 After upgrading an unfinished listening attempt from voice revision 4, replay the assigned recording before sending the answer. Check that the answer draft and explicit aids are still present. Earlier scored attempts retain their original recording reference. Human listening and physical Android checks remain pending. [Hong Kong validation](PHASE_5D_HONG_KONG_VALIDATION.md)
 
 The Study engine regression used playback receipts bound to the published manifests and verified MP3 bytes. It reopened the same attempt, rejected a late revision 4 receipt and recorded one supported success after revision 5 playback. A repeat submission left the evidence unchanged. [Voice upgrade regression](../packages/offline-engine/test/hong-kong-voice-upgrade.test.ts)
+
+### Hong Kong final acceptance · Catalog v25
+
+Voice revision 6 adds core revision 22 to the compatible cores 19, 20 and 21. The compatibility publisher resolved all 836 playback requirements, including the 18 NPC replies and 16 designated listening recordings. The manifest carries forward the recording IDs, aliases, SHA-256 digests and five download chunks from revision 5. [Catalog v25](../apps/mobile/public/chapter-packs/catalog-v25.json) · [Voice revision 6](../apps/mobile/public/chapter-packs/voice/new-york/6.json) · [Coverage totals](PHASE_5D_VOICE_COVERAGE.json)
+
+The Study engine regression reopened a v24 listening attempt on v25, preserved its draft and explicit aids, and rejected a late revision 5 receipt. The replay matched the same recording ID and digest under revision 6 and earned one supported success. Earlier scored attempts keep their original recording references. Human listening review and testing on a physical Android device remain pending. [Voice upgrade regression](../packages/offline-engine/test/hong-kong-voice-upgrade.test.ts)

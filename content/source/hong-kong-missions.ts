@@ -55,12 +55,10 @@ function routeTurn(
       : intent === 'notify'
         ? 'hong_kong_reason_order'
         : undefined;
-  const demonstrated = (routeId?: string) =>
-    (intent === 'recommend' && routeId === 'taxi' ? [f.because] : targetRefs).flatMap(targets);
   const answers = routeAnswers[intent].flatMap((answer) => {
     const credited = {
       ...answer,
-      targets: demonstrated('routeId' in answer ? answer.routeId : undefined),
+      targets: 'targets' in answer ? answer.targets : targetRefs.flatMap(targets),
     };
     if (intent !== 'notify') return [credited];
     const fronted = answer.expected.filter((text) => text.startsWith('Because '));
@@ -73,8 +71,12 @@ function routeTurn(
       { ...credited, expected: fronted, targets: [f.frontReason, f.update].flatMap(targets) },
     ];
   });
+  const recommendationFact = { targetId: f.routeRecommendation.id, dimension: 'writing' as const };
   const errorTargets = {
-    [error]: (intent === 'notify' ? [f.update] : targetRefs.slice(0, 1)).flatMap(targets),
+    [error]:
+      intent === 'recommend'
+        ? [recommendationFact]
+        : (intent === 'notify' ? [f.update] : targetRefs.slice(0, 1)).flatMap(targets),
     ...(formError && { [formError]: targetRefs.slice(0, 1).flatMap(targets) }),
   };
   return {
@@ -92,7 +94,10 @@ function routeTurn(
         ({ teaches }) => teaches ?? [],
       ),
     ),
-    targets: (targetRefs.length ? targetRefs : refs.slice(0, 1)).flatMap(targets),
+    targets: [
+      ...(targetRefs.length ? targetRefs : refs.slice(0, 1)).flatMap(targets),
+      ...(intent === 'recommend' ? [recommendationFact] : []),
+    ],
     ...(targetRefs.length && { errorTargets }),
     scenarioTurn: {
       action: 'route',
@@ -145,7 +150,12 @@ const recommend = routeTurn(
   'recommend',
   'Revisa la libreta. Recomienda una ruta a la persona que elegiste. Di en inglés qué ruta recomiendas y da dos razones relacionadas con sus necesidades.',
   'Usa I recommend… because… y une tus dos razones con and. Fíjate si la persona necesita la ruta más rápida o espacio para dos maletas.',
-  [f.superlative, f.threshold, f.because, ...hkTerms('fastest', 'stepFree', 'bag', 'mtr', 'taxi')],
+  [
+    f.superlative,
+    f.because,
+    f.routeRecommendation,
+    ...hkTerms('fastest', 'stepFree', 'bag', 'mtr', 'taxi'),
+  ],
   [f.superlative, f.because],
 );
 const propose = routeTurn(
@@ -376,7 +386,7 @@ function mission(
 
 export const hongKongChapter: TravelChapter = {
   id: 'new-york',
-  revision: 21,
+  revision: 22,
   title: 'Rutas por Hong Kong',
   stamp: 'Hong Kong',
   postcard: 'Invitación para Toronto',

@@ -1,5 +1,10 @@
 import { z } from 'zod';
-import { answerOutcomeSchema, learningErrorSchema } from '@lingoquest/contracts';
+import {
+  answerOutcomeSchema,
+  attemptSchema,
+  equivalentAnswerText,
+  learningErrorSchema,
+} from '@lingoquest/contracts';
 import {
   courseExerciseSchema,
   lessonSchema,
@@ -33,7 +38,7 @@ import { studyMaterialVersion } from './study-learning';
 import { travelPracticeStep } from './travel-review';
 import type { TravelChapter, TravelExerciseStep } from './travel-content';
 
-type LegacyState = Pick<OfflineState, 'mastery' | 'travelLearning'> &
+type LegacyState = Pick<OfflineState, 'mastery' | 'travelLearning' | 'attempts'> &
   Partial<Pick<OfflineState, 'unifiedLearning'>>;
 
 const challengeRunHistorySchema = z.object({
@@ -120,15 +125,7 @@ const hongKongRevision20Credit = new Map([
   ['hong-kong-confirm-interview-fact', 'pattern.hong-kong.volunteer-interest'],
 ]);
 
-function migrateHongKongReviewEvidence(event: LearningEvidence): LearningEvidence {
-  if (
-    event.materialVersion !== 'new-york:20' ||
-    event.activity !== 'answer' ||
-    learningEvidenceOutcome(event) !== 'target'
-  )
-    return event;
-  const affected = hongKongRevision20Credit.get(event.exerciseId);
-  if (!affected) return event;
+function removeWrittenTarget(event: LearningEvidence, affected: string): LearningEvidence {
   const targets = event.targets.filter(
     ({ targetId, dimension }) =>
       targetId !== affected || (dimension !== 'grammar_production' && dimension !== 'writing'),
@@ -145,12 +142,87 @@ function migrateHongKongReviewEvidence(event: LearningEvidence): LearningEvidenc
       };
 }
 
+function migrateHongKongReviewEvidence(event: LearningEvidence): LearningEvidence {
+  const affected = hongKongRevision20Credit.get(event.exerciseId);
+  return affected &&
+    event.materialVersion === 'new-york:20' &&
+    event.activity === 'answer' &&
+    learningEvidenceOutcome(event) === 'target'
+    ? removeWrittenTarget(event, affected)
+    : event;
+}
+
+const luzRecommendationsRejectedByCore21 = [
+  'I recommend a taxi because it has room for two bags and step-free access.',
+  'I recommend a taxi because it has room for two bags and has step-free access.',
+  'I recommend the taxi because it has room for two bags and step-free access.',
+  'I recommend a taxi because it has step-free access and room for two bags.',
+] as const;
+
+function rejectedLuzAnswer(
+  attempt: OfflineState['attempts'][string] | undefined,
+  event: LearningEvidence,
+) {
+  if (attempt?.result.outcome !== 'context_mismatch' || attempt.result.errorType !== event.error)
+    return false;
+  try {
+    const { clientAttemptId, lessonId, exerciseId, answer } = attemptSchema.parse(
+      JSON.parse(attempt.fingerprint),
+    );
+    const { text } = answer;
+    return (
+      clientAttemptId === event.id &&
+      lessonId === event.materialId &&
+      exerciseId === event.exerciseId &&
+      !!text &&
+      !/[?¿]/.test(text.normalize('NFKC')) &&
+      luzRecommendationsRejectedByCore21.some((model) => equivalentAnswerText(text, model))
+    );
+  } catch {
+    return false;
+  }
+}
+
+function migrateHongKongRecommendationEvidence(
+  evidence: readonly LearningEvidence[],
+  attempts: OfflineState['attempts'],
+) {
+  const selectedLuz = new Set<'story' | 'study'>();
+  return evidence.map((event) => {
+    const { source, activity, exerciseId, materialVersion, practiceKey, outcome } = event;
+    if (
+      materialVersion !== 'new-york:21' ||
+      activity !== 'answer' ||
+      (source !== 'story' && source !== 'study')
+    )
+      return event;
+    if (exerciseId === 'hong-kong-choose-traveler' && outcome === 'target') {
+      if (practiceKey === 'hong-kong-best-route.choose-traveler.luz') selectedLuz.add(source);
+      else selectedLuz.delete(source);
+    }
+    if (exerciseId !== 'hong-kong-recommend') return event;
+    if (outcome === 'target') selectedLuz.delete(source);
+    if (
+      !selectedLuz.has(source) ||
+      outcome !== 'context_mismatch' ||
+      event.error !== 'hong_kong_rank_fact' ||
+      event.contextId !== 'new-york.recommend' ||
+      !rejectedLuzAnswer(Object.hasOwn(attempts, event.id) ? attempts[event.id] : undefined, event)
+    )
+      return event;
+    return removeWrittenTarget(event, 'grammar.hong_kong_superlatives');
+  });
+}
+
 export function migrateUnifiedLearning(state: LegacyState): OfflineState['unifiedLearning'] {
   if (state.unifiedLearning)
     return {
       ...state.unifiedLearning,
-      evidence: state.unifiedLearning.evidence.map((event) =>
-        migrateHongKongReviewEvidence(migrateLisbonWordEvidence(event)),
+      evidence: migrateHongKongRecommendationEvidence(
+        state.unifiedLearning.evidence.map((event) =>
+          migrateHongKongReviewEvidence(migrateLisbonWordEvidence(event)),
+        ),
+        state.attempts,
       ),
     };
   const schedules = new Map<string, LegacyLearningSchedule>();

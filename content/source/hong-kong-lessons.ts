@@ -86,6 +86,15 @@ export const hkForms = {
     'The fare is too high. The bus has enough room for two bags.',
     'La tarifa es demasiado alta. En el autobús hay suficiente espacio para dos bolsos.',
   ]),
+  routeRecommendation: pattern(
+    'route-recommendation',
+    'Recomendar una ruta con dos datos correctos',
+    'recomendación de transporte + because + dos datos que cumplen las necesidades',
+    [
+      'I recommend the bus because it has room for both bags and it arrives on time.',
+      'Recomiendo el autobús porque tiene espacio para los dos bolsos y llega a tiempo.',
+    ],
+  ),
   because: studyPattern('u08_l04', 'reason'),
   frontReason: studyPattern('u08_l04', 'front-reason'),
   so: pattern('result', 'Dar un resultado con so', 'causa + so + resultado', [
@@ -960,6 +969,7 @@ export const hkTeaching = {
       ],
       hkForms.threshold,
       hkForms.because,
+      hkForms.routeRecommendation,
     ),
     instruction(
       'rank-explain',
