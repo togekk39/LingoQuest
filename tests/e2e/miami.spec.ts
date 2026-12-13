@@ -595,6 +595,7 @@ test('the old Miami card receipt and U07 completion keep their scope after insta
   await click(page, 'Explorar aventura de este capítulo');
   await page.getByTestId('story-hotspot-miami-arrival-open').click();
   await choice(page, 'miami-arrival-start');
+  await expect(wrapper(page, 'miami-arrival-sam')).toBeVisible();
   const baselineCheckpoint = (await chapterState(page))?.travel.active;
   expect(baselineCheckpoint).toMatchObject({ missionId: 'miami-arrival', contentRevision: 23 });
   const baselineStep = baselineCheckpoint!.stepId!;
