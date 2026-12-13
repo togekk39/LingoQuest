@@ -222,9 +222,15 @@ async function submitItem(page: Page, step: Exercise, answer?: string, checkpoin
     await sendText(page, step.id, answer ?? exercise.acceptedAnswers[0]);
   }
   await expect(feedback(page)).toBeVisible();
-  if (!exercise.ungradable)
-    expect((await checkpoint(page))?.result?.outcome, step.id).toBe('target');
-  await click(page, 'Seguir la historia');
+  const saved = await checkpoint(page);
+  expect(saved?.stepId).toBe(step.id);
+  expect(saved?.result?.outcome, step.id).toBe(exercise.ungradable ? 'ungradable' : 'target');
+  const advance = page.getByRole('button', exact('Seguir la historia'));
+  if (exercise.ungradable) {
+    await advance.scrollIntoViewIfNeeded();
+    await expect(advance).toBeInViewport();
+  }
+  await advance.click();
 }
 
 function designatedRecording(step: Exercise, voices: VoicePackManifest) {
@@ -1006,8 +1012,13 @@ for (const branch of ['sam', 'luz'] as const) {
         }
       }
       const finish = page.getByTestId('story-encounter-finish');
+      const next = page.getByTestId(`story-choice-${mission.id}-continue`);
+      // Wait through the save before deciding whether the encounter needs a manual return.
+      // Espera a que termine el guardado antes de decidir si hace falta volver manualmente.
+      await expect(finish.or(next)).toBeVisible();
       if (await finish.isVisible()) await finish.click();
-      await choice(page, `${mission.id}-continue`);
+      await expect(next).toBeVisible();
+      await next.click();
     }
 
     await choice(page, 'hong-kong-toronto-save');
