@@ -415,7 +415,10 @@ test('Study alone teaches all six objectives, persists choices, and unlocks inde
       ),
     );
   }
-  async function attempt(index: number, mode: 'absent' | 'critical' | 'rubric' | 'complete') {
+  async function attempt(
+    index: number,
+    mode: 'absent' | 'expired' | 'critical' | 'rubric' | 'complete',
+  ) {
     const form = forms[index];
     const current = (await d.exit({ action: 'start' })).active!;
     assert.equal(current.formId, form.id);
@@ -432,6 +435,15 @@ test('Study alone teaches all six objectives, persists choices, and unlocks inde
     };
     if (mode === 'critical') response.information[0] = (response.information[0] + 1) % 3;
     await d.exit({ action: 'draft', token, response });
+    if (mode === 'expired') {
+      const old = d.state();
+      old.chapterProgress!.toronto.bandExit!.active!.playback!.digest = 'f'.repeat(64);
+      d.restore(old);
+      const resumed = (await d.exit()).active!;
+      assert.equal(resumed.playback, undefined);
+      assert.deepEqual(resumed.information, response.information);
+      assert.equal(resumed.writing, response.writing);
+    }
     d.restart();
     assert.equal((await d.exit()).active?.writing, response.writing);
     await d.exit({ action: 'seal', token, response });
@@ -473,6 +485,9 @@ test('Study alone teaches all six objectives, persists choices, and unlocks inde
     [absent.listeningScore, absent.interactionScore, absent.explanationScore, absent.writingScore],
     Array(4).fill('unobserved'),
   );
+  const expired = await attempt(0, 'expired');
+  assert.equal(expired.listeningScore, 'unobserved');
+  assert.equal(expired.passed, false);
   assert.equal((await attempt(0, 'critical')).readingScore, 'missed');
   const low = await attempt(0, 'rubric');
   assert.deepEqual(

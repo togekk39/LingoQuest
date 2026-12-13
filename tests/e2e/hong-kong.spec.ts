@@ -979,7 +979,7 @@ for (const branch of ['sam', 'luz'] as const) {
     await close(page);
 
     if (branch === 'sam') {
-      await close(page);
+      await expect(page.getByRole('tab', exact('Mapa'))).toBeVisible();
       await openHongKong(page);
       await click(page, 'Quitar descarga');
       await click(page, 'Quitar recursos del dispositivo');
