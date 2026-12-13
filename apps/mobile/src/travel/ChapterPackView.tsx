@@ -28,6 +28,7 @@ import { chapterMediaUri } from '../lib/chapterStorage';
 import { useTheme } from '../theme';
 import { Button, Heading, Label } from '../ui';
 import { useChapterAudio } from './useChapterAudio';
+import { BandExit } from './BandExit';
 import { chapterReaderSections } from './chapterReaderSections';
 
 type SpokenPhrase = { en: string; es: string; speaker?: string };
@@ -375,6 +376,7 @@ export function ChapterPackView({
               {!!studyError && <ErrorCard message={studyError} />}
             </JournalLeaf>
           )}
+          {travelChapter?.exitForms && <BandExit forms={travelChapter.exitForms} />}
           {renderSections(lesson)}
           {pack.unit && (
             <ChapterUnit

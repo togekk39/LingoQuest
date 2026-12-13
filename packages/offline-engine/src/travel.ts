@@ -78,6 +78,30 @@ export const savedResultSchema = z
 const countrySchema = z.custom<HomeCountry>(
   (code) => typeof code === 'string' && Object.hasOwn(homeCountries, code),
 );
+const serviceAgreementSchema = z.discriminatedUnion('kind', [
+  z
+    .object({
+      kind: z.literal('booking'),
+      reference: z.string().max(40),
+      day: z.string().max(40),
+      original: z.string().max(10),
+      time: z.string().max(10),
+      feeCAD: z.number().nonnegative(),
+      refundCAD: z.number().nonnegative(),
+    })
+    .strict(),
+  z
+    .object({
+      kind: z.literal('calendar'),
+      day: z.string().max(40),
+      person: z.string().max(40),
+      time: z.string().max(10),
+      fixedPerson: z.string().max(40),
+      fixedTime: z.string().max(10),
+    })
+    .strict(),
+]);
+export type ServiceAgreement = z.infer<typeof serviceAgreementSchema>;
 const checkpointSchema = z
   .object({
     missionId: z.string().max(100),
@@ -122,6 +146,7 @@ export const travelStateSchema = z
     teamHistory: z.record(teamScenarioStateSchema).optional(),
     planHistory: z.record(planScenarioStateSchema).optional(),
     preparationHistory: z.record(preparationScenarioStateSchema).optional(),
+    agreements: z.record(serviceAgreementSchema).optional(),
     routeHistory: z.record(routeScenarioStateSchema).optional(),
     stamps: z.record(z.string().datetime()),
     note: z.string().max(500).optional(),
@@ -784,6 +809,13 @@ export function updateTravel(
       )
         current.scenario = evaluation.state;
       if (evaluation?.reply) current.scenarioReply = evaluation.reply;
+      if (current.result.correct && step.agreements && input.answer.text) {
+        const text = input.answer.text;
+        const matches = step.agreements.filter(({ answers }) =>
+          answers.some((model) => equivalentAnswerText(text, model)),
+        );
+        if (matches.length === 1) (travel.agreements ??= {})[mission.id] = matches[0].record;
+      }
     }
     if (
       input.action === 'retry' &&

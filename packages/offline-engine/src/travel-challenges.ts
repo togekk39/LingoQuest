@@ -5,6 +5,7 @@ export { travelChallengePools } from './home-content';
 
 export const HOME_TRAVEL_TRACK = 'home_journey';
 export const MIAMI_TRAVEL_TRACK = 'miami_journey';
+export const TORONTO_TRAVEL_TRACK = 'toronto_journey';
 export const HONG_KONG_TRAVEL_TRACK = 'hong_kong_journey';
 export const availableTravelRanks = 3;
 export function practiceHomeChallengeItems<T extends { ungradable?: unknown }>(
@@ -70,5 +71,13 @@ export const adventureChallengeTracks = [
     titleEs: 'Desafíos de Hong Kong',
     descriptionEs: 'Compara rutas, lee avisos y practica una entrevista de voluntariado.',
     course: adventureChallengeCourse('Del puerto a la comunidad'),
+  },
+  {
+    id: TORONTO_TRAVEL_TRACK,
+    chapterId: 'toronto',
+    unitId: 'lq-toronto-messages',
+    titleEs: 'Desafíos de Toronto',
+    descriptionEs: 'Revisa las reglas, las citas y los mensajes.',
+    course: adventureChallengeCourse('Un sábado en Toronto'),
   },
 ] as const;

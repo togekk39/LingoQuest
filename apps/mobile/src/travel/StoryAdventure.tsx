@@ -27,6 +27,7 @@ import {
 } from 'lucide-react-native';
 import {
   hongKongTorontoHandoff,
+  torontoLondonHandoff,
   lisbonMiamiHandoff,
   miamiHongKongHandoff,
   route,
@@ -202,7 +203,12 @@ export function StoryAdventure({
   const { colors } = useTheme();
   const { width, fontScale } = useWindowDimensions();
   const { scene, dialogue, encounter, hotspots, inventory, quests, turn, origin } = story;
-  const handoff = [lisbonMiamiHandoff, miamiHongKongHandoff, hongKongTorontoHandoff].find(
+  const handoff = [
+    lisbonMiamiHandoff,
+    miamiHongKongHandoff,
+    hongKongTorontoHandoff,
+    torontoLondonHandoff,
+  ].find(
     ({ sourceId, postcardId }) =>
       sourceId === chapter.id && inventory.some(({ id }) => id === postcardId),
   );

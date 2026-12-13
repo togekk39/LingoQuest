@@ -49,11 +49,16 @@ export async function writeImmutable(path: URL, bytes: string | Buffer) {
 const assetPath = (root: URL, sha256: string) => new URL(voiceAssetPath({ sha256 }), root);
 const npcPrefix = npcVoiceKey('');
 
-export async function buildVoiceChunks(root: URL, manifest: VoicePackManifest) {
-  const files = [...voicePackFiles(manifest).values()].sort((a, b) =>
-    a.sha256.localeCompare(b.sha256),
-  );
-  const chunks: NonNullable<VoicePackManifest['chunks']> = [];
+export async function buildVoiceChunks(
+  root: URL,
+  manifest: VoicePackManifest,
+  retained: NonNullable<VoicePackManifest['chunks']> = [],
+) {
+  const previous = new Set(retained.flatMap((chunk) => chunk.assets));
+  const files = [...voicePackFiles(manifest).values()]
+    .filter((asset) => !previous.has(asset.sha256))
+    .sort((a, b) => a.sha256.localeCompare(b.sha256));
+  const chunks: NonNullable<VoicePackManifest['chunks']> = [...retained];
   let group: VoiceAsset[] = [];
   let size = 0;
   const flush = async () => {
@@ -84,6 +89,7 @@ export function assessmentPhrases(
   for (const lesson of [pack.lesson, ...pack.additionalLessons]) {
     if (lesson.question.listening) phrases.add(lesson.question.listening.en);
   }
+  for (const form of pack.story?.chapter.exitForms ?? []) phrases.add(form.audio);
   const steps = [
     ...(pack.story?.chapter.missions.flatMap(({ steps }) => steps) ?? []),
     ...(pack.story?.practice ?? []),

@@ -242,7 +242,11 @@ export async function publishAdventureVoice(
     aliases: { [chapterId]: aliases },
     chunks: undefined,
   });
-  manifest.chunks = await buildVoiceChunks(root, manifest);
+  manifest.chunks = await buildVoiceChunks(
+    root,
+    manifest,
+    retainPreviousCore ? previous.chunks : undefined,
+  );
   const body = json(manifest);
   const reference: VoicePackReference = {
     id: chapterId,

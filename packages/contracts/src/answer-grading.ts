@@ -6,7 +6,7 @@ export interface AnswerKey {
   answerIntent?: 'statement';
   correctOptionId?: string;
   introduction?: { greetingRequired: boolean; model: string };
-  spelling?: { model: string };
+  spelling?: { model: string; surname?: true };
   communicationOnly?: { answers: string[]; feedbackEs: string };
   contextMismatch?: { answers: string[]; feedbackEs: string };
   ungradable?: { feedbackEs: string };
@@ -220,6 +220,51 @@ function comparableSpelling(value: string) {
     .replace(/[^\p{L}]/gu, '');
 }
 
+function surnameSpelling(response: string, name: string) {
+  const normalize = (text: string) =>
+    text
+      .normalize('NFC')
+      .toLowerCase()
+      .trim()
+      .replace(/[’‘ʼ]/g, "'")
+      .replace(/[‐‑]/g, '-')
+      .replace(/\s+/g, ' ');
+  const written = normalize(response),
+    expected = normalize(name);
+  if (written === expected) return true;
+  const pronounced = written
+    .replace(/\bn with a tilde\b/g, 'ñ')
+    .replace(/\b(zed|zee)\b/g, 'z')
+    .replace(/([aeiou])(?:[ ,.-]+)accent mark\b/g, (_, letter: string) =>
+      (letter + '\u0301').normalize('NFC'),
+    )
+    .replace(/\bhyphen\b/g, '~')
+    .replace(/\bapostrophe\b/g, "'")
+    .replace(/\bspace\b/g, '_');
+  if (!/^[\p{L}\p{M}\s.,'~_–-]+$/u.test(pronounced)) return false;
+  const spelled = pronounced.replace(/[\s,.–-]+/g, '');
+  if (/[~_']/.test(spelled)) {
+    const tagged = expected.replace(/-/g, '~').replace(/ /g, '_');
+    const explicit = (value: string) =>
+      value
+        .replace(/~/g, spelled.includes('~') ? '~' : '')
+        .replace(/_/g, spelled.includes('_') ? '_' : '');
+    return spelled === explicit(tagged);
+  }
+  const bareLetters = (value: string) =>
+    value
+      .normalize('NFD')
+      .replace(/\u0301/g, '')
+      .normalize('NFC')
+      .replace(/[^\p{L}]/gu, '');
+  // Allow conventional letter-by-letter input without accent names or separators.
+  // Admite el deletreo convencional sin nombrar los acentos ni los separadores.
+  return (
+    pronounced.split(/[\s,.–-]+/).every((token) => token.length <= 1) &&
+    bareLetters(pronounced) === bareLetters(expected)
+  );
+}
+
 export function judgeAnswer(
   exercise: GradedExercise,
   answer: Answer,
@@ -229,6 +274,8 @@ export function judgeAnswer(
   if (exercise.spelling) {
     if (!playerName) return 'ungradable';
     const response = answer.text?.trim();
+    if (exercise.spelling.surname)
+      return response && surnameSpelling(response, playerName) ? 'target' : 'incorrect';
     return response &&
       /^[\p{L}\p{M}\s.,'’‘ʼ·・\/\-‐‑–]+$/u.test(response) &&
       comparableSpelling(response) === comparableSpelling(playerName)

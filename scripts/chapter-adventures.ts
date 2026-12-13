@@ -1,3 +1,12 @@
+import { torontoChapter, torontoPractice } from '../content/source/toronto-missions';
+import { torontoAdventure } from '../content/source/toronto-story';
+import { torontoDefinitions, units as torontoUnits } from '../content/source/toronto-lessons';
+import {
+  challenges as torontoChallenges,
+  dependencies,
+} from '../content/source/toronto-challenges';
+import torontoReview from '../content/source/toronto-rpg-review.json';
+
 import { publicExercise } from '@lingoquest/offline-engine';
 import {
   chapter,
@@ -447,7 +456,27 @@ export const hongKongStory = {
   },
 };
 
+export const torontoStory = {
+  chapter: torontoChapter,
+  adventure: torontoAdventure,
+  practice: torontoPractice,
+  supportingLessons: torontoUnits.map(({ lesson }) => lesson),
+  challenges: torontoChallenges,
+  audit: {
+    teaching: torontoReview.teaching,
+    assessments: torontoReview.assessments,
+    definitions: torontoDefinitions,
+    challenges: Object.fromEntries(
+      Object.entries(torontoReview.challenges).map(([id, digest]) => [
+        id,
+        { digest, requires: dependencies[id] },
+      ]),
+    ),
+  },
+};
+
 type AuthoredAdventure =
+  | typeof torontoStory
   | typeof homeStory
   | typeof mexicoStory
   | typeof cartagenaStory
@@ -612,6 +641,16 @@ export const chapterAdventures = new Map<
         'Ali',
       ],
       phrases: adventurePhrases(hongKongStory),
+    },
+  ],
+  [
+    torontoChapter.id,
+    {
+      story: torontoStory,
+      productionVoice: true,
+      identityDeclarations: torontoDefinitions,
+      properNames: ['Toronto', 'Canada', 'T', 'A', 'B', 'C', 'D'],
+      phrases: adventurePhrases(torontoStory),
     },
   ],
 ]);

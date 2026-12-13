@@ -63,6 +63,7 @@ import {
   route as travelRoute,
   lisbonMiamiHandoff,
   miamiHongKongHandoff,
+  hongKongTorontoHandoff,
   salvadorLisbonHandoff,
 } from './travel-route';
 import {
@@ -187,6 +188,7 @@ import {
   adventureChallengeTracks,
   availableTravelRanks,
   HOME_TRAVEL_TRACK,
+  TORONTO_TRAVEL_TRACK,
   HONG_KONG_TRAVEL_TRACK,
   MIAMI_TRAVEL_TRACK,
   travelChallengeItems,
@@ -241,6 +243,7 @@ export {
   lisbonMiamiHandoff,
   miamiHongKongHandoff,
   hongKongTorontoHandoff,
+  torontoLondonHandoff,
   type Destination,
   type HomeCountry,
 } from './travel-route';
@@ -472,7 +475,7 @@ function reviewedAdventure(
 }
 
 function installedAdventure(pack: ChapterContent | null): InstalledAdventure | undefined {
-  if (!pack?.story || !pack.unit) return;
+  if (!pack?.story || (!pack.unit && !pack.story.supportingLessons?.length)) return;
   let chapter = pack.story.chapter as unknown as TravelChapter;
   let definition = pack.story.adventure as unknown as StoryDefinition;
   if (pack.chapterId === 'brazil' && pack.revision < 19) {
@@ -521,7 +524,7 @@ function installedAdventure(pack: ChapterContent | null): InstalledAdventure | u
   return reviewedAdventure(
     chapter,
     definition,
-    [...pack.unit.lessons, ...(pack.story.supportingLessons ?? [])],
+    [...(pack.unit?.lessons ?? []), ...(pack.story.supportingLessons ?? [])],
     pack.story.practice as TravelExerciseStep[],
     `${pack.chapterId}:${chapterMaterialRevision(pack)}`,
     pack.story.audit,
@@ -544,11 +547,14 @@ function installedHomeAdventure() {
   return cachedHomeAdventure;
 }
 
+import { bandExitSchema, bandExit } from './band-exit';
+export type { ExitView, ExitCommand, ExitResponse, Rating, Ratings } from './band-exit';
 const chapterProgressSchema = z
   .object({
     travel: travelStateSchema,
     story: storyStateSchema.optional(),
     study: travelStateSchema.optional(),
+    bandExit: bandExitSchema.optional(),
   })
   .strict();
 type ChapterProgress = z.infer<typeof chapterProgressSchema>;
@@ -1369,6 +1375,7 @@ export class OfflineEngine {
           const requested =
             route === '/v1/story' ||
             route === '/v1/story/encounter' ||
+            route === '/v1/band-exit' ||
             route === '/v1/travel' ||
             route === '/v1/speech/practice' ||
             isReview
@@ -1846,6 +1853,63 @@ export class OfflineEngine {
       }
       return entry;
     };
+    if (route === '/v1/band-exit') {
+      if (!adventure?.audit || activeChapter.id !== 'toronto' || !activeChapter.exitForms)
+        throw new LocalError('Descarga la aventura de Toronto.', 404);
+      const progress = journey() as ChapterProgress;
+      const receipts = state.unifiedLearning.evidence.filter(
+        (e) =>
+          e.materialVersion === adventure.version &&
+          e.format === 'instruction' &&
+          e.activity === 'introduced' &&
+          e.timestamp <= now &&
+          (e.source === 'story' || e.source === 'study'),
+      );
+      const prepared = activeChapter.missions.every((m) =>
+        m.steps.every(
+          (step) =>
+            step.type !== 'teach' ||
+            !step.instruction ||
+            (adventure.audit!.teaching[step.id] ===
+              rpgTeachingDigest(step, travelStepVocabulary(m, step)) &&
+              [
+                ...(step.instruction.references ?? []),
+                ...travelStepVocabulary(m, step).flatMap((word) => word.teaches ?? []),
+              ].every((ref) =>
+                receipts.some(
+                  (e) =>
+                    e.exerciseId === step.id &&
+                    e.teaches?.some((t) => t.id === ref.id && t.form === ref.form),
+                ),
+              )),
+        ),
+      );
+      const stateForExit = (progress.bandExit ??= { attempts: [] });
+      const pending = stateForExit.active;
+      if (pending?.playback && (method === 'GET' || pending.sealed)) {
+        const form = activeChapter.exitForms.find(({ id }) => id === pending.formId);
+        if (
+          form &&
+          !(await this.currentListeningPlayback(
+            travelListeningItem(activeChapter.id, form.id, form.audio),
+            pending.playback,
+          ))
+        )
+          delete pending.playback;
+      }
+      return done(
+        await bandExit(
+          stateForExit,
+          activeChapter.exitForms,
+          adventure.version,
+          prepared,
+          now,
+          this.id,
+          (item, proof) => this.verifyListeningPlayback(item, proof),
+          method === 'POST' ? body : undefined,
+        ),
+      );
+    }
     const homeVersion = `home:${chapter.revision}`;
     const auditedExercise = (step: TravelExerciseStep) =>
       !isHomeChapter || !!step.lessonId || !!activeChapter.reviewedHomeCore;
@@ -2007,6 +2071,7 @@ export class OfflineEngine {
           const playerName =
             identifiesPlayer || requiresSelectedName
               ? (travel.practiceName ??
+                state.travel?.practiceName ??
                 playerIntroductionName(state.user.name) ??
                 travel.introductionName)
               : undefined;
@@ -2222,11 +2287,15 @@ export class OfflineEngine {
       const travel = (progress.travel ??= emptyTravel());
       const firstVisit = method === 'GET' && route === '/v1/story' && !progress.story;
       const story = (progress.story ??= emptyStory(definition));
-      const incomingHandoff = [lisbonMiamiHandoff, miamiHongKongHandoff].find(
+      const incomingHandoff = [
+        lisbonMiamiHandoff,
+        miamiHongKongHandoff,
+        hongKongTorontoHandoff,
+      ].find(
         ({ destinationId }) =>
           destinationId === activeChapter.id &&
           method === 'GET' &&
-          (firstVisit || destinationId === miamiHongKongHandoff.destinationId),
+          (firstVisit || destinationId !== lisbonMiamiHandoff.destinationId),
       );
       if (incomingHandoff) {
         const { sourceId, postcardId, readEvent } = incomingHandoff;
@@ -3645,7 +3714,7 @@ export class OfflineEngine {
               const local = own(state.chapterProgress ?? {}, chapterId);
               const lessonIds = ['01', '02', '03', '04'].map((n) => `${unitId}_l${n}`);
               const objectives = entry.chapter.missions.filter(({ objectiveId }) => !!objectiveId);
-              const byObjective = id === HONG_KONG_TRAVEL_TRACK;
+              const byObjective = id === HONG_KONG_TRAVEL_TRACK || id === TORONTO_TRAVEL_TRACK;
               return [
                 {
                   id,
@@ -3742,7 +3811,12 @@ export class OfflineEngine {
       const input = runSchema
         .extend({
           trackId: runSchema.shape.trackId.or(
-            z.enum([HOME_TRAVEL_TRACK, MIAMI_TRAVEL_TRACK, HONG_KONG_TRAVEL_TRACK]),
+            z.enum([
+              HOME_TRAVEL_TRACK,
+              MIAMI_TRAVEL_TRACK,
+              HONG_KONG_TRAVEL_TRACK,
+              TORONTO_TRAVEL_TRACK,
+            ]),
           ),
         })
         .parse(body);

@@ -153,3 +153,29 @@ npm run voices:verify-integrity
 npm run voices:verify
 npm run packs:chapters -- --verify
 ```
+
+### RPG de Toronto · Catálogo v27
+
+Solo cambia Toronto respecto a v26. El núcleo 7 conserva la ficha y el alcance de la revisión 6. Contiene cinco misiones, seis lecciones de apoyo, desafíos opcionales y dos pruebas A2. La voz 3 admite los núcleos 6 y 7. El primer bloque de los cinco es el original de la voz 2. La descarga completa ocupa 4 810 485 bytes, incluidos 3 577 536 de audio. Si se interrumpe la activación, la combinación verificada sigue disponible sin conexión. [Toronto](PHASE_5D_TORONTO_VALIDATION.es-419.md)
+
+| File / Archivo                                                                   | Bytes   | SHA-256                                                            |
+| -------------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------ |
+| [catalog-v27.json](../apps/mobile/public/chapter-packs/catalog-v27.json)         | 7720    | `3230a0a85e2ff1b675686330ccc9d62cc1560ac3d6bfdd7538e620a82aa8c6b6` |
+| [7/toronto.json](../apps/mobile/public/chapter-packs/7/toronto.json)             | 1063630 | `a5b43b1cf45eada75d8160b87fbd695a9c7c432f73e51f3f4026e49d2fc2327f` |
+| [voice/toronto/3.json](../apps/mobile/public/chapter-packs/voice/toronto/3.json) | 169319  | `35ab750094a9c535e83cc348bb466c9afaf6282baa86d315b854be11566c9561` |
+| [catalog-v26.json](../apps/mobile/public/chapter-packs/catalog-v26.json)         | 7717    | `5373d9f1fbd222dc995b8d0cadcd7f87c83f59b812c686314455d22bf2189db6` |
+| [6/toronto.json](../apps/mobile/public/chapter-packs/6/toronto.json)             | 430770  | `4579f6077da943e8a7384685b3a3b81d930150e646f61f21bdbe180efef4af9a` |
+| [voice/toronto/2.json](../apps/mobile/public/chapter-packs/voice/toronto/2.json) | 13615   | `0661c7c0cb5de7f8d0217f96f978302397520a9a331ec6642296cd4a3b888d91` |
+
+Para reproducir la publicación, usa una copia limpia de preparación con el puntero v26 en los dos primeros comandos. Antes de publicar, genera las solicitudes sin grabación reutilizable con la versión fijada de Kokoro. Incluye las grabaciones específicas de evaluación en los directorios de candidatos. Selecciona v27 para las comprobaciones finales. Conserva los archivos ya publicados.
+
+```sh
+CHAPTER_PACK_REVISION=7 npm run packs:chapters -- --chapter=toronto --core-only
+npm run --silent voices:audit -- --requirements --staged-toronto=apps/mobile/public/chapter-packs/7/toronto.json > work/toronto-inventory.json
+npx tsx scripts/publish-toronto-voice.ts work/toronto-inventory.json work/toronto-candidates/*
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+node scripts/toronto-validation.mjs --verify
+```

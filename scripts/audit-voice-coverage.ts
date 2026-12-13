@@ -36,7 +36,17 @@ import {
 const root = new URL('../apps/mobile/public/chapter-packs/', import.meta.url);
 const docs = new URL('../docs/', import.meta.url);
 const priorCatalogFile = 'catalog-v16.json';
-const coreRpg = ['home', 'mexico', 'colombia', 'peru', 'brazil', 'chile', 'miami', 'new-york'];
+const coreRpg = [
+  'home',
+  'mexico',
+  'colombia',
+  'peru',
+  'brazil',
+  'chile',
+  'miami',
+  'new-york',
+  'toronto',
+];
 const hash = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
 const neural = new Set(['piper', 'piper-tts', 'kokoro', 'kokoro-onnx']);
 const file = (relative: string) => new URL(relative, root);
@@ -202,6 +212,7 @@ function materialRevision(pack: ChapterPack, requirement: VoiceRequirement) {
   if (
     pack.story &&
     [
+      'BandExit',
       'QuickReview',
       'TravelFlow',
       'TravelGuide',
@@ -209,6 +220,8 @@ function materialRevision(pack: ChapterPack, requirement: VoiceRequirement) {
       'TravelPronunciation',
     ].includes(requirement.entry)
   )
+    return String(pack.story.chapter.revision);
+  if (pack.chapterId === 'toronto' && pack.story && requirement.entry === 'LessonReference')
     return String(pack.story.chapter.revision);
   if (requirement.activityId.startsWith('travel-card/'))
     return String(chapterReferenceRevision(pack));
@@ -369,6 +382,7 @@ async function main() {
   const isBaseline = process.argv.includes('--baseline');
   const requirementsOnly = process.argv.includes('--requirements');
   const stagingOptions = [
+    { option: '--staged-toronto=', chapterId: 'toronto', priorCatalog: 'catalog-v26.json' },
     { option: '--staged-miami=', chapterId: 'miami', priorCatalog: 'catalog-v20.json' },
     { option: '--staged-hong-kong=', chapterId: 'new-york', priorCatalog: 'catalog-v22.json' },
   ];
@@ -429,9 +443,13 @@ async function main() {
     ) as QualityReport;
     assert.equal(quality.profileVersion, PRODUCTION_VOICE_PROFILE_VERSION);
     assert.deepEqual(quality.model, registry.models['kokoro-v1.0-int8']);
-    const chapterQualityReports = { miami: 'MIAMI', 'new-york': 'HONG_KONG' };
+    const chapterQualityReports = { miami: 'MIAMI', 'new-york': 'HONG_KONG', toronto: 'TORONTO' };
     for (const [id, reportName] of Object.entries(chapterQualityReports)) {
-      if (!current.packs[id].story || !(current.manifests[id]?.revision >= 4)) continue;
+      if (
+        !current.packs[id].story ||
+        !(current.manifests[id]?.revision >= (id === 'toronto' ? 3 : 4))
+      )
+        continue;
       const chapterQuality = JSON.parse(
         await readFile(new URL(`PHASE_5D_${reportName}_VOICE_QUALITY.json`, docs), 'utf8'),
       ) as QualityReport;

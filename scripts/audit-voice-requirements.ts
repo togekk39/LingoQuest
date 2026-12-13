@@ -10,7 +10,11 @@ import { route } from '../packages/offline-engine/src/travel-route';
 import type { StoryDefinition } from '../packages/offline-engine/src/story';
 import { chapter } from '../packages/offline-engine/src/travel-content';
 import { getVoiceCharacterId, getVoiceProfile, voicePreviews } from '../content/voice/registry';
-import { travelListeningVoice, travelVocabularyVoice } from '../content/voice/travel-voice';
+import {
+  travelTeachingPurpose,
+  travelListeningVoice,
+  travelVocabularyVoice,
+} from '../content/voice/travel-voice';
 import bundled from '../apps/mobile/src/content/bundled-course.json';
 import { chapterAdventures } from './chapter-adventures';
 import { scenarioVoiceLines } from './audit-voice-scenarios';
@@ -18,6 +22,7 @@ import { scenarioVoiceLines } from './audit-voice-scenarios';
 export type VoicePurpose =
   'assessment' | 'dialogue' | 'guidance' | 'pronunciation' | 'repair' | 'teaching' | 'vocabulary';
 type VoiceEntry =
+  | 'BandExit'
   | 'ChapterPackView'
   | 'LearningFlow'
   | 'LessonReference'
@@ -118,7 +123,9 @@ export function matchProductionVoice(
   });
   const exactContext =
     recordingContext ??
-    (chapterId === 'new-york' && requirement.category === 'npc-reply' ? context : undefined);
+    (['new-york', 'toronto'].includes(chapterId) && requirement.category === 'npc-reply'
+      ? context
+      : undefined);
   if (match && (!exactContext || match.asset.context === exactContext)) return match;
 }
 
@@ -302,6 +309,14 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
       for (const [index, { audio }] of story.runtime.placement.entries())
         if (audio)
           add(`placement/${index}`, audio, 'assessment', 'TravelPlacementFlow', 'authored-only');
+    for (const form of story.chapter.exitForms ?? []) {
+      const voice = travelListeningVoice(chapterId, form.id);
+      assert.ok(voice);
+      add(form.id, form.audio, 'assessment', 'BandExit', 'authored-only', {
+        characterIdHint: voice.characterId,
+        recordingContext: voice.context,
+      });
+    }
     const adventure: StoryDefinition = story.adventure;
     for (const dialogue of adventure.dialogues) {
       if (!dialogue.line) continue;
@@ -330,6 +345,7 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
         add(id, word.term, 'vocabulary', 'TravelFlow', policy, {
           characterIdHint: term.characterId,
           context: term.context,
+          category: term.purpose,
         });
         add(`${id}/example`, word.example.en, 'teaching', 'TravelFlow', policy, {
           speaker: word.exampleBy,
@@ -346,13 +362,13 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
           for (const [index, { en }] of step.examples.entries())
             add(`${step.id}/example/${index}`, en, 'teaching', 'TravelFlow', policy, {
               speaker: step.speaker,
-              category: 'grammar-example',
+              category: travelTeachingPurpose(chapterId, en),
             });
         if (step.type === 'speak') add(step.id, step.phrase, 'pronunciation', 'TravelFlow', policy);
         if (step.type !== 'exercise') continue;
         if (step.audio) {
           const recording = travelListeningVoice(chapterId, step.id);
-          if (chapterId === 'new-york')
+          if (['new-york', 'toronto'].includes(chapterId))
             assert.ok(recording, `Missing designated recording: ${chapterId}/${step.id}`);
           add(step.id, step.audio, 'assessment', 'TravelFlow', policy, {
             characterIdHint: recording?.characterId,
@@ -363,13 +379,13 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
           add(step.id, step.storyReply.line.en, 'dialogue', 'TravelFlow', 'npc-fixed', {
             speaker: step.storyReply.speaker,
             category: 'npc-reply',
-            ...(chapterId === 'new-york' && { context: step.id }),
+            ...(['new-york', 'toronto'].includes(chapterId) && { context: step.id }),
           });
         for (const [index, { speaker, line }] of (step.storyReplies ?? []).entries())
           add(`${step.id}/reply/${index}`, line.en, 'dialogue', 'TravelFlow', 'npc-fixed', {
             speaker,
             category: 'npc-reply',
-            ...(chapterId === 'new-york' && { context: step.id }),
+            ...(['new-york', 'toronto'].includes(chapterId) && { context: step.id }),
           });
       }
       const seen = new Set<string>();
@@ -388,7 +404,7 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
     for (const { id, audio, reviewMissionId } of story.practice)
       if (audio) {
         const recording = travelListeningVoice(chapterId, id);
-        if (chapterId === 'new-york')
+        if (['new-york', 'toronto'].includes(chapterId))
           assert.ok(recording, `Missing designated recording: ${chapterId}/${id}`);
         add(id, audio, 'assessment', 'QuickReview', 'authored-only', {
           category: 'review-listening',

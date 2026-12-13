@@ -37,6 +37,7 @@
     "PEN": ["Peruvian sol", "Peruvian soles", "céntimo", "céntimos"],
     "BRL": ["Brazilian real", "Brazilian reais", "centavo", "centavos"],
     "EUR": ["euro", "euros", "cent", "cents"],
+    "CAD": ["Canadian dollar", "Canadian dollars", "cent", "cents"],
     "HKD": ["Hong Kong dollar", "Hong Kong dollars", "cent", "cents"],
     "USD": ["US dollar", "US dollars", "cent", "cents"]
   },

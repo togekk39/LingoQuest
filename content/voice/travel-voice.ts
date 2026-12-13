@@ -1,6 +1,12 @@
 import type { TravelVocabulary } from '@lingoquest/offline-engine';
 import { getVoiceCharacterId } from './registry';
 
+export function travelTeachingPurpose(chapterId: string, phrase: string) {
+  return chapterId === 'toronto' && /^[A-Z](?:, [A-Z])+\.$/.test(phrase)
+    ? ('travel-vocabulary' as const)
+    : ('grammar-example' as const);
+}
+
 export function travelVocabularyVoice(
   chapterId: string,
   word: TravelVocabulary,
@@ -8,7 +14,12 @@ export function travelVocabularyVoice(
 ) {
   const speaker = kind === 'term' ? word.storyPrompt?.speaker : word.exampleBy;
   return {
-    purpose: kind === 'term' ? ('vocabulary' as const) : ('vocabulary-example' as const),
+    purpose:
+      kind === 'term'
+        ? chapterId === 'toronto' && ['photo ID', 'attend'].includes(word.term)
+          ? ('travel-vocabulary' as const)
+          : ('vocabulary' as const)
+        : ('vocabulary-example' as const),
     characterId: speaker ? getVoiceCharacterId(chapterId, speaker) : undefined,
     context: kind === 'term' ? word.teaches?.map(({ id }) => id).join(',') : undefined,
   };
@@ -66,6 +77,21 @@ const hongKongListeningSpeakers: Readonly<Record<string, string>> = Object.fromE
 );
 
 export function travelListeningVoice(chapterId: string, activityId: string) {
+  if (
+    chapterId === 'toronto' &&
+    /^toronto-(?:(?:exist|rules|book|arrangement|invite|a2-check)-listen(?:-guided|-confirm|-later)?|exit-(?:library|bikes))$/.test(
+      activityId,
+    )
+  ) {
+    const characterId = activityId.startsWith('toronto-rules-')
+      ? 'toronto.taylor'
+      : activityId.startsWith('toronto-arrangement-')
+        ? 'luz'
+        : activityId.startsWith('toronto-invite-')
+          ? 'sam'
+          : 'narrator';
+    return { characterId, context: chapterId + '/' + activityId + '@voice-1' };
+  }
   const speakers =
     chapterId === 'home'
       ? homeListeningSpeakers

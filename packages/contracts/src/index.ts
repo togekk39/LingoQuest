@@ -160,6 +160,12 @@ export const learningErrorSchema = z.enum([
   'hong_kong_reason_order',
   'hong_kong_interview_fact',
   'hong_kong_interview_form',
+  'toronto_facilities',
+  'toronto_requirements',
+  'toronto_booking',
+  'toronto_calendar',
+  'toronto_reply',
+  'toronto_exchange',
 ]);
 export type LearningError = z.infer<typeof learningErrorSchema>;
 export interface Translation {

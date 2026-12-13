@@ -11,6 +11,8 @@ import { revisedHongKongReview, supersededHongKongReview } from './hong-kong-rev
 
 const dayMs = 86_400_000;
 const reviewIntervals = [1, 3, 7, 14, 30];
+export const reviewDate = (timestamp: number, interval: number) =>
+  new Date(timestamp + reviewIntervals[interval] * dayMs).toISOString();
 const identifier = z.string().min(1).max(250);
 export const unifiedLearningDimensions = [
   'listening',
@@ -543,9 +545,7 @@ function reduceMastery(mastery: UnifiedMastery, evidence: LearningEvidence[]) {
       !mastery.nextReviewAt ||
       Date.parse(mastery.nextReviewAt) <= event.timestamp
     )
-      mastery.nextReviewAt = new Date(
-        event.timestamp + reviewIntervals[interval] * dayMs,
-      ).toISOString();
+      mastery.nextReviewAt = reviewDate(event.timestamp, interval);
   }
   mastery.pendingErrors = [...pendingErrors.keys()];
   return mastery;

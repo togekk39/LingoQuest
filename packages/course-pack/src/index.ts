@@ -109,7 +109,10 @@ const answerText = z
 const alternateAnswerMetadata = {
   answerIntent: z.literal('statement').optional(),
   introduction: z.object({ greetingRequired: z.boolean(), model: text }).strict().optional(),
-  spelling: z.object({ model: text }).strict().optional(),
+  spelling: z
+    .object({ model: text, surname: z.literal(true).optional() })
+    .strict()
+    .optional(),
   communicationOnly: z
     .object({ answers: z.array(answerText).max(100), feedbackEs: text })
     .strict()
@@ -467,6 +470,8 @@ const storyStepSchema = z
         (!scenarioTurn || (!!requiredReply && !storyReplies))),
   );
 
+export { type ExitForm } from './band-exit.ts';
+import { exitFormsSchema } from './band-exit.ts';
 export const chapterPackSchema = z
   .object({
     format: z.literal(CHAPTER_PACK_FORMAT),
@@ -492,6 +497,7 @@ export const chapterPackSchema = z
             postcard: text,
             message: text,
             collectible: text,
+            exitForms: exitFormsSchema.optional(),
             missions: z
               .array(
                 z
@@ -501,6 +507,7 @@ export const chapterPackSchema = z
                     place: text,
                     objective: text,
                     objectiveId: id.optional(),
+                    additionalObjectiveIds: z.array(id).min(1).optional(),
                     scenario: scenarioDefinitionSchema.optional(),
                     replacedSteps: z.record(id, id).optional(),
                     optional: z.literal(true).optional(),
@@ -671,12 +678,12 @@ export const chapterPackSchema = z
       if (!home || story.audit) {
         if (
           (home ? !story.runtime : !!story.runtime) ||
-          !unit ||
+          (!unit && (home || !story.audit || !story.supportingLessons?.length)) ||
           !adventure.scenes.every(({ art }) => Object.hasOwn(images, art))
         )
           return false;
         const storyLessons = [
-          ...unit.lessons,
+          ...(unit?.lessons ?? []),
           ...(story.supportingLessons ?? []),
           ...(story.runtime ? [story.runtime.lesson] : []),
         ];

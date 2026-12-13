@@ -1,17 +1,15 @@
+import { chapterRelease, installedChapter, explore, openFromMap, teach } from './adventure-helpers';
 import { readFileSync } from 'node:fs';
 import {
   CHAPTER_CATALOG_FILE,
   findVoiceAsset,
   voiceManifestPath,
-  type ChapterCatalog,
-  type ChapterPack,
   type VoicePackManifest,
 } from '@lingoquest/course-pack';
 import {
   OFFLINE_STATE_KEY,
   getUnifiedMastery,
   travelListeningItem,
-  travelStepVocabulary,
   type OfflineState,
   type TravelMission,
   type TravelStep,
@@ -55,37 +53,8 @@ const chapterState = async (page: Page) =>
 const active = async (page: Page) => (await chapterState(page))?.travel.active;
 const activeStudy = async (page: Page) => (await chapterState(page))?.study?.active;
 
-async function release(request: APIRequestContext, path = catalogPath) {
-  const response = await request.get(path);
-  expect(response.ok(), path).toBe(true);
-  const catalog: ChapterCatalog = await response.json();
-  const entry = catalog.chapters[id];
-  const core = await request.get(`/chapter-packs/${entry.revision}/${id}.json`);
-  expect(core.ok()).toBe(true);
-  const pack: ChapterPack = await core.json();
-  expect(entry.voicePack).toBeDefined();
-  const voice = await request.get(`/chapter-packs/${voiceManifestPath(entry.voicePack!)}`);
-  expect(voice.ok()).toBe(true);
-  const voices: VoicePackManifest = await voice.json();
-  return { catalog, entry, pack, voices };
-}
-
-async function explore(page: Page) {
-  await page.goto('/');
-  await page
-    .getByRole('button', exact('Explorar primero'))
-    .click({ timeout: initialChapterTimeout });
-}
-
-async function openFromMap(page: Page, label: string, chapterId: string) {
-  await page.getByRole('tab', exact('Mapa')).click();
-  await click(page, label);
-  await click(page, 'Abrir capítulo');
-  await expect(page.getByTestId(`chapter-lesson-${chapterId}`)).toBeVisible({
-    timeout: initialChapterTimeout,
-  });
-}
-
+const release = (request: APIRequestContext, path?: string) => chapterRelease(id, request, path);
+const installedRelease = (page: Page) => installedChapter(page, id);
 const openHongKong = (page: Page) => openFromMap(page, '8. Hong Kong', id);
 const close = (page: Page) => click(page, 'Cerrar y volver');
 
@@ -134,66 +103,7 @@ async function backupRoundTrip(page: Page) {
   return backup.state;
 }
 
-async function installedRelease(page: Page) {
-  return page.evaluate(async () => {
-    const get = (database: string, storeName: string, key: string) =>
-      new Promise<string | undefined>((resolve, reject) => {
-        const open = indexedDB.open(database);
-        open.onerror = () => reject(open.error);
-        open.onsuccess = () => {
-          const db = open.result;
-          if (!db.objectStoreNames.contains(storeName)) {
-            db.close();
-            resolve(undefined);
-            return;
-          }
-          const item = db.transaction(storeName).objectStore(storeName).get(key);
-          item.onsuccess = () => resolve(item.result);
-          item.onerror = () => reject(item.error);
-          db.close();
-        };
-      });
-    const pack = await get('lingoquest-chapter-packs', 'packs', 'new-york');
-    if (!pack) return undefined;
-    const { revision } = JSON.parse(pack);
-    const voice = await get(
-      'lingoquest-voice-assets',
-      'manifests',
-      `lq_chapter_voice:new-york:${revision}`,
-    );
-    return { core: revision, voice: voice ? JSON.parse(voice).reference.revision : undefined };
-  });
-}
-
 type Exercise = Extract<TravelStep, { type: 'exercise' }>;
-
-async function teach(page: Page, mission: TravelMission, step: TravelStep) {
-  await expect(wrapper(page, step.id)).toBeVisible();
-  if (step.type === 'dialogue') {
-    await page
-      .getByRole('button', { name: /^(Continuar|Escuchar la conversación|Completar misión)$/ })
-      .click();
-    return true;
-  }
-  if (step.type === 'teach') {
-    const vocabulary = travelStepVocabulary(mission, step);
-    for (const [index, word] of vocabulary.entries()) {
-      await expect(page.getByRole('button', exact(`Escuchar: ${word.term}`))).toBeVisible();
-      await click(
-        page,
-        index === vocabulary.length - 1 ? 'Ver la explicación' : 'Siguiente palabra',
-      );
-    }
-    await expect(wrapper(page, step.id).getByTestId('grammar-workbench')).toBeVisible();
-    await click(page, 'Probar en la historia');
-    return true;
-  }
-  if (step.type === 'speak') {
-    await click(page, 'Ahora no puedo hablar');
-    return true;
-  }
-  return false;
-}
 
 async function sendText(page: Page, name: string, answer: string) {
   await field(page, name).fill(answer);
@@ -948,6 +858,7 @@ for (const branch of ['sam', 'luz'] as const) {
     await readyOfflineShell(page, context);
     await click(page, adventureButton);
     if (branch === 'sam') {
+      await expect(page.getByTestId('story-hotspot-hong-kong-miami-invitation-open')).toBeVisible();
       const saved = await chapterState(page);
       expect(saved?.story?.inventory[invitation]).toBeDefined();
       expect(saved?.story?.events[`${invitation}-read`]).toBe(true);
@@ -1059,7 +970,13 @@ for (const branch of ['sam', 'luz'] as const) {
     await expect(page.getByTestId('chapter-lesson-toronto')).toBeVisible({
       timeout: initialChapterTimeout,
     });
-    await expect(page.getByRole('button', exact(adventureButton))).toHaveCount(0);
+    await expect(page.getByRole('button', exact(adventureButton))).toBeVisible();
+    await click(page, adventureButton);
+    await expect(page.getByTestId('story-hotspot-toronto-incoming')).toBeVisible();
+    const toronto = ((await state(page)) as OfflineState).chapterProgress!.toronto.story!;
+    expect(toronto.events['hong-kong-toronto-invitation-read']).toBe(true);
+    expect(toronto.inventory[torontoInvitation]).toBeDefined();
+    await close(page);
 
     if (branch === 'sam') {
       await close(page);

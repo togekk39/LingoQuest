@@ -585,7 +585,7 @@ function verifyAdventure(
     ...story.adventure.npcs.map(({ name }) => name),
     ...(authored.properNames ?? []),
   ];
-  const independentEntries = isHome || ['miami', 'new-york'].includes(pack.chapterId);
+  const independentEntries = isHome || ['miami', 'new-york', 'toronto'].includes(pack.chapterId);
   const hongKongReviewEntries = new Map([
     [hongKongTargets.compare.id, 'hong-kong-compare'],
     [hongKongTargets.rank.id, 'hong-kong-best-route'],
@@ -607,6 +607,12 @@ function verifyAdventure(
     priorTeaching: !isHome && independentEntries ? new Set() : priorTeaching,
     properNames,
     independentEntries,
+    ...(pack.chapterId === 'toronto' && {
+      practiceMission: (step: TravelExerciseStep) => {
+        assert.ok(step.reviewMissionId, step.id);
+        return step.reviewMissionId;
+      },
+    }),
     ...(pack.chapterId === 'new-york' && {
       practiceMission: ({ exercise }) => {
         const mission = hongKongReviewEntries.get(exercise.skillId);
@@ -849,8 +855,9 @@ async function verifyPublishedContent(
     if (id !== chapter.id) assert.equal(!!adventure, !!storyPublished, id);
     if (adventure) {
       priorTeaching = verifyAdventure(pack, adventure, studyLessons, priorTeaching);
-      const missionObjectives = adventure.story.chapter.missions.flatMap(({ objectiveId }) =>
-        objectiveId ? [objectiveId] : [],
+      const missionObjectives = adventure.story.chapter.missions.flatMap(
+        ({ objectiveId, additionalObjectiveIds }) =>
+          objectiveId ? [objectiveId, ...(additionalObjectiveIds ?? [])] : [],
       );
       if (missionObjectives.length)
         assert.deepEqual(
@@ -1056,6 +1063,19 @@ async function main() {
     console.log('Planned focal entries / Entradas clave previstas:', focalEntries);
   }
   await verifyPrerequisiteAnnotations(plan);
+  const toronto = chapterAdventures.get('toronto')!.story;
+  assert.ok('supportingLessons' in toronto);
+  for (const lesson of toronto.supportingLessons) {
+    assert.deepEqual(
+      {
+        prerequisites: lesson.grammar.prerequisiteSkillIds.map((id) => '`' + id + '`'),
+        newWords: lesson.vocabulary.filter((w) => w.status === 'new').map((w) => lexicalKey(w.en)),
+        review: lesson.vocabulary.filter((w) => w.status === 'review').map((w) => lexicalKey(w.en)),
+      },
+      plan.lessons.get(lesson.id),
+      lesson.id,
+    );
+  }
   await verifyPublishedContent(inventory, plan.units);
   console.log(
     'Curriculum verified / Currículo verificado: ' +

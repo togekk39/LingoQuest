@@ -43,7 +43,10 @@ import {
 import { api } from '../lib/api';
 import { getInstalledChapter, getInstalledChapterVoice } from '../lib/chapterPacks';
 import { getVoiceCharacterId } from '../../../../content/voice/registry';
-import { travelVocabularyVoice } from '../../../../content/voice/travel-voice';
+import {
+  travelVocabularyVoice,
+  travelTeachingPurpose,
+} from '../../../../content/voice/travel-voice';
 import type { VoiceCue, AssessmentPlayback } from '../features/voicePlayback';
 import { PlaybackSpeedControl } from '../features/PlaybackSpeedControl';
 import { ListeningPlaybackControls } from '../features/ListeningPlaybackControls';
@@ -374,7 +377,7 @@ export function TravelFlow({
     (embedded ||
       step.storyReplies ||
       scenarioTurn ||
-      (chapter.id === 'new-york' && step.storyReply))
+      (['new-york', 'toronto'].includes(chapter.id) && step.storyReply))
       ? travelStoryReply(step, current)
       : undefined;
   const replyPhrase = storyReply?.line.en;
@@ -1027,7 +1030,7 @@ export function TravelFlow({
             step={step}
             play={(phrase) =>
               void play(phrase, {
-                purpose: 'grammar-example',
+                purpose: travelTeachingPurpose(chapter.id, phrase),
                 characterId: teachingCharacter,
                 context: step.id,
               })

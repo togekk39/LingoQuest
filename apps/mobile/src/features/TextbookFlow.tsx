@@ -174,6 +174,16 @@ export function TextbookFlow({
               </Button>
             </JournalLeaf>
           ))}
+          <JournalLeaf style={{ gap: 8 }}>
+            <Label>A2 · Servicios, reservas y acuerdos</Label>
+            <Button
+              variant="secondary"
+              icon={BookOpen}
+              onPress={() => onPracticeChapter('toronto')}
+            >
+              Practicar las misiones de Toronto
+            </Button>
+          </JournalLeaf>
           {catalog.placementAvailable && (
             <Button variant="ghost" onPress={() => setPlacement(true)}>
               Encuentra tu punto de partida
