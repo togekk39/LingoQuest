@@ -16,7 +16,8 @@ const grid = z
 const task = z.object({ prompt: text, conditions: z.array(text).min(2).max(6) }).strict();
 export const exitFormSchema = z
   .object({
-    id: z.string().regex(/^toronto-exit-[a-z]+$/),
+    id: z.string().regex(/^[a-z][a-z-]*-exit-[a-z]+$/),
+    stage: z.enum(['initial', 'delayed']).optional(),
     setting: text,
     brief: text,
     audio: text,
@@ -29,11 +30,34 @@ export const exitFormSchema = z
     partner: text,
   })
   .strict();
+export type ExitForm = z.infer<typeof exitFormSchema>;
 export const exitFormsSchema = z
   .array(exitFormSchema)
-  .length(2)
-  .refine(
-    ([a, b]) =>
-      a.id !== b.id && a.setting !== b.setting && a.audio !== b.audio && a.reading !== b.reading,
-  );
-export type ExitForm = z.infer<typeof exitFormSchema>;
+  .min(2)
+  .max(60)
+  .refine((forms) => {
+    const legacy =
+      forms.length === 2 &&
+      forms.every((f, i) => !f.stage && f.id === ['toronto-exit-library', 'toronto-exit-bikes'][i]);
+    if (
+      !legacy &&
+      (!forms.every((f) => f.stage) ||
+        ['initial', 'delayed'].some((stage) => forms.filter((f) => f.stage === stage).length < 3))
+    )
+      return false;
+    return (
+      [
+        'id',
+        'setting',
+        'audio',
+        'reading',
+        'brief',
+        'partner',
+        'interaction',
+        'explanation',
+        'writing',
+        'listening',
+        'information',
+      ] as const
+    ).every((key) => new Set(forms.map((form) => JSON.stringify(form[key]))).size === forms.length);
+  });

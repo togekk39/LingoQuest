@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "profileVersion": "kokoro-production-v1",
+  "rendererVersion": "v1",
+  "model": {
+    "engine": "kokoro-onnx",
+    "runtimeVersion": "0.5.0",
+    "modelId": "kokoro-82m",
+    "modelVersion": "1.0-int8",
+    "licenseReference": "kokoro-v1.0",
+    "files": [
+      {
+        "path": "kokoro-v1.0.int8.onnx",
+        "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.int8.onnx",
+        "sha256": "6e742170d309016e5891a994e1ce1559c702a2ccd0075e67ef7157974f6406cb"
+      },
+      {
+        "path": "voices-v1.0.bin",
+        "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin",
+        "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"
+      }
+    ]
+  },
+  "quality": {
+    "voice.narrator.us.v1.assessment.5f16950e7b861d6822d3679b5be50ff7": {
+      "normalizedText": "Hello, this is Beth from Island Ferry. The early boat is full on Tuesday. You can leave from Bay Street at ten in the morning, or take the express boat from King Street at nine. Please email us before six this evening.",
+      "phonemes": "həlˈoʊ, ðɪs ɪz bˈɛθ fɹʌm ˈaɪlənd fˈɛɹi. ðɪ ˈɜːli bˈoʊt ɪz fˈʊl ˌɔn tˈuːzdeɪ. juː kæn lˈiːv fɹʌm bˈeɪ stɹˈiːt æt tˈɛn ɪnðə mˈɔːɹnɪŋ, ɔːɹ tˈeɪk ðɪ ɛkspɹˈɛs bˈoʊt fɹʌm kˈɪŋ stɹˈiːt æt nˈaɪn. plˈiːz ˈiːmeɪl ˌʌs bᵻfˌɔːɹ sˈɪks ðɪs ˈiːvnɪŋ.",
+      "audio": {
+        "durationSeconds": 13.68,
+        "peakDbfs": -5.14,
+        "rmsDbfs": -22.47,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f6e629a2ca3386094861c3a4c9a476f69cc7aad4c132931bb63dcf0a0ef2909d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.6439f67060072195bb9cc0e01c73e0e1": {
+      "normalizedText": "It is Lee from Park Repairs. Your coat will be ready on Friday at noon. Our front desk closes at four that afternoon. A friend can collect it for you, or we can deliver it on Saturday after lunch. Call by ten on Friday morning.",
+      "phonemes": "ɪɾ ɪz lˈiː fɹʌm pˈɑːɹk ɹᵻpˈɛɹz. jʊɹ kˈoʊt wɪl biː ɹˈɛdi ˌɔn fɹˈaɪdeɪ æt nˈuːn. ˌaʊɚ fɹˈʌnt dˈɛsk klˈoʊzᵻz æt fˈɔːɹ ðæt ˌæftɚnˈuːn. ɐ fɹˈɛnd kæn kəlˈɛkt ɪt fɔːɹ juː, ɔːɹ wiː kæn dᵻlˈɪvɚɹ ɪɾ ˌɔn sˈæɾɚdˌeɪ ˈæftɚ lˈʌntʃ. kˈɔːl baɪ tˈɛn ˌɔn fɹˈaɪdeɪ mˈɔːɹnɪŋ.",
+      "audio": {
+        "durationSeconds": 15.048,
+        "peakDbfs": -4.67,
+        "rmsDbfs": -22.49,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "cf769b9974231db7a00ff0a27899be9fac4439a85a17ce38bdb57c492c52d3e8",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.ba46779eb987d61e274fe69180c82531": {
+      "normalizedText": "This is Amy at the Science Museum. The lift in the old building is broken. The space tour starts at two in the afternoon upstairs. The ocean tour starts at three on the ground floor. Please tell us your choice before noon on Saturday.",
+      "phonemes": "ðɪs ɪz ˈeɪmi æt ðə sˈaɪəns mjuːzˈiəm. ðə lˈɪft ɪnðɪ ˈoʊld bˈɪldɪŋ ɪz bɹˈoʊkən. ðə spˈeɪs tˈʊɹ stˈɑːɹts æt tˈuː ɪnðɪ ˌæftɚnˈuːn ʌpstˈɛɹz. ðɪ ˈoʊʃən tˈʊɹ stˈɑːɹts æt θɹˈiː ɔnðə ɡɹˈaʊnd flˈɔːɹ. plˈiːz tˈɛl ˌʌs jʊɹ tʃˈɔɪs bᵻfˌɔːɹ nˈuːn ˌɔn sˈæɾɚdˌeɪ.",
+      "audio": {
+        "durationSeconds": 15.096,
+        "peakDbfs": -2.49,
+        "rmsDbfs": -23.46,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e5093bdde96806dfb381a7898a112e41a26f9963bb015d8d7f25f74092d725cb",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.f3079b09656975a1ab2b58e8a38eac0c": {
+      "normalizedText": "Hi, this is Dan at the tool desk. The large ladder is back early. Collect it at eight on Monday morning or take a small one at noon. Please return the large one by six that evening. Text us before five today.",
+      "phonemes": "hˈaɪ, ðɪs ɪz dˈæn æt ðə tˈuːl dˈɛsk. ðə lˈɑːɹdʒ lˈædɚɹ ɪz bˈæk ˈɜːli. kəlˈɛkt ɪɾ æɾ ˈeɪt ˌɔn mˈʌndeɪ mˈɔːɹnɪŋ ɔːɹ tˈeɪk ɐ smˈɔːl wˈʌn æt nˈuːn. plˈiːz ɹᵻtˈɜːn ðə lˈɑːɹdʒ wˈʌn baɪ sˈɪks ðæt ˈiːvnɪŋ. tˈɛkst ˌʌs bᵻfˌɔːɹ fˈaɪv tədˈeɪ.",
+      "audio": {
+        "durationSeconds": 13.944,
+        "peakDbfs": -6.55,
+        "rmsDbfs": -22.48,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b6fe3f0dd68b58f62c3e203a4e7b6ba74c19333be558a4dc410d5d8b3f0acc21",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    }
+  },
+  "exceptions": []
+}

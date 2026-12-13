@@ -79,7 +79,7 @@ const hongKongListeningSpeakers: Readonly<Record<string, string>> = Object.fromE
 export function travelListeningVoice(chapterId: string, activityId: string) {
   if (
     chapterId === 'toronto' &&
-    /^toronto-(?:(?:exist|rules|book|arrangement|invite|a2-check)-listen(?:-guided|-confirm|-later)?|exit-(?:library|bikes))$/.test(
+    /^toronto-(?:(?:exist|rules|book|arrangement|invite|a2-check)-listen(?:-guided|-confirm|-later)?|exit-(?:library|bikes|ferry|repair|museum|tools))$/.test(
       activityId,
     )
   ) {

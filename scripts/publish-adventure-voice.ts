@@ -130,6 +130,22 @@ export async function publishAdventureVoice(
       context,
       assessment,
     };
+    if (retainPreviousCore) {
+      const existing = findVoiceAsset(previous, chapterId, lookup);
+      if (
+        existing &&
+        existing.asset.context === context &&
+        priorQuality[existing.assetId]?.sha256 === existing.asset.sha256
+      ) {
+        if (assessment)
+          assert.equal(
+            aliases[assessmentRecordingKey(text, recordingContext!)],
+            existing.assetId,
+            key,
+          );
+        continue;
+      }
+    }
     const reusable =
       !assessment && !pronunciationContext && findVoiceAsset(previous, chapterId, lookup);
     if (reusable && (purpose !== 'npc-reply' || !context || reusable.asset.context === context))

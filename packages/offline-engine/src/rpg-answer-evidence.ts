@@ -1,6 +1,6 @@
 import {
-  equivalentAnswerText,
-  judgeAnswer,
+  equivalentExerciseAnswer,
+  exerciseAnswerKey,
   type Answer,
   type AnswerOutcome,
   type LearningError,
@@ -13,8 +13,14 @@ export interface RpgAnswerEvidence {
   targets: readonly UnifiedEvidenceTarget[];
 }
 
-function matchingGroups(groups: readonly RpgAnswerEvidence[], text: string) {
-  return groups.filter(({ answers }) => answers.some((model) => equivalentAnswerText(text, model)));
+function matchingGroups(
+  step: TravelExerciseStep,
+  groups: readonly RpgAnswerEvidence[],
+  text: string,
+) {
+  return groups.filter(({ answers }) =>
+    answers.some((model) => equivalentExerciseAnswer(step.exercise, text, model)),
+  );
 }
 
 export function exactRpgAnswerEvidence(step: TravelExerciseStep) {
@@ -32,18 +38,30 @@ export function exactRpgAnswerEvidence(step: TravelExerciseStep) {
   )
     return false;
   const declared = new Set(step.targets?.map(unifiedMasteryKey));
-  return (
-    groups.every(({ answers, targets }) => {
-      const keys = targets.map(unifiedMasteryKey);
-      return (
-        !!answers.length &&
-        !!keys.length &&
-        new Set(keys).size === keys.length &&
-        keys.every((key) => declared.has(key)) &&
-        answers.every((text) => judgeAnswer(exercise, { text }) === 'target')
-      );
-    }) && exercise.acceptedAnswers.every((text) => matchingGroups(groups, text).length === 1)
+  const allowed = new Set(
+    exercise.acceptedAnswers.map((text) => exerciseAnswerKey(exercise, text)),
   );
+  const assigned = new Set<string>();
+  for (const { answers, targets } of groups) {
+    const keys = targets.map(unifiedMasteryKey);
+    if (
+      !answers.length ||
+      !keys.length ||
+      new Set(keys).size !== keys.length ||
+      !keys.every((key) => declared.has(key))
+    )
+      return false;
+    const batch = new Set<string>();
+    for (const text of answers) {
+      if (exercise.answerIntent === 'statement' && /[?¿]/.test(text.normalize('NFKC')))
+        return false;
+      const key = exerciseAnswerKey(exercise, text);
+      if (!key || !allowed.has(key) || assigned.has(key)) return false;
+      batch.add(key);
+    }
+    for (const key of batch) assigned.add(key);
+  }
+  return allowed.size === assigned.size;
 }
 
 export function rpgAnswerTargets(
@@ -52,13 +70,15 @@ export function rpgAnswerTargets(
   outcome: AnswerOutcome,
   error?: LearningError,
 ): UnifiedEvidenceTarget[] {
+  if (outcome === 'communication_only' && step.exercise.communicationOnly?.writingOnly)
+    return (step.targets ?? []).filter((t) => t.dimension === 'writing');
   if (step.errorTargets && (outcome === 'incorrect' || outcome === 'context_mismatch'))
     return [...(error ? (step.errorTargets[error] ?? []) : [])];
   const groups = step.answerEvidence;
   if (!groups) return [...(step.targets ?? [])];
   if (outcome === 'target') {
     const text = answer.text ?? answer.tokens?.join(' ');
-    const matched = text ? matchingGroups(groups, text) : [];
+    const matched = text ? matchingGroups(step, groups, text) : [];
     return matched.length === 1 ? [...matched[0].targets] : [];
   }
   if (outcome === 'ungradable' || outcome === 'communication_only') return [];

@@ -382,7 +382,7 @@ async function main() {
   const isBaseline = process.argv.includes('--baseline');
   const requirementsOnly = process.argv.includes('--requirements');
   const stagingOptions = [
-    { option: '--staged-toronto=', chapterId: 'toronto', priorCatalog: 'catalog-v26.json' },
+    { option: '--staged-toronto=', chapterId: 'toronto', priorCatalog: 'catalog-v27.json' },
     { option: '--staged-miami=', chapterId: 'miami', priorCatalog: 'catalog-v20.json' },
     { option: '--staged-hong-kong=', chapterId: 'new-york', priorCatalog: 'catalog-v22.json' },
   ];
@@ -444,7 +444,12 @@ async function main() {
     assert.equal(quality.profileVersion, PRODUCTION_VOICE_PROFILE_VERSION);
     assert.deepEqual(quality.model, registry.models['kokoro-v1.0-int8']);
     const chapterQualityReports = { miami: 'MIAMI', 'new-york': 'HONG_KONG', toronto: 'TORONTO' };
-    for (const [id, reportName] of Object.entries(chapterQualityReports)) {
+    for (const [id, reportName] of [
+      ...Object.entries(chapterQualityReports),
+      ...((current.manifests.toronto?.revision ?? 0) >= 4
+        ? [['toronto', 'TORONTO_ACCEPTANCE']]
+        : []),
+    ]) {
       if (
         !current.packs[id].story ||
         !(current.manifests[id]?.revision >= (id === 'toronto' ? 3 : 4))

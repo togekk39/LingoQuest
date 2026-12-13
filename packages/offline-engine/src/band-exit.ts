@@ -32,8 +32,14 @@ const grid = z.array(z.number().int().min(-1).max(2)).length(4);
 const response = z
   .object({ listening: grid, information: grid, writing: z.string().max(2000) })
   .strict();
+const stage = z.enum(['initial', 'delayed']);
+const skills = ['listening', 'reading', 'interaction', 'explanation', 'writing'] as const;
+const skill = z.enum(skills);
+type Skill = z.infer<typeof skill>;
 const draft = response.extend({
   token: identifier,
+  stage: stage.optional(),
+  playbackBinding: z.string().length(64).optional(),
   version: identifier,
   formId: identifier,
   digest: z.string().regex(/^[0-9a-f]{64}$/),
@@ -44,6 +50,9 @@ const draft = response.extend({
 });
 const outcome = z.enum(['passed', 'missed', 'unobserved']);
 const result = draft.extend({
+  disposition: z.enum(['completed', 'abandoned', 'retired']).optional(),
+  needs: z.array(skill).max(5).optional(),
+  repaired: z.array(skill).max(5).optional(),
   finishedAt: z.number().int().nonnegative(),
   ratings: ratings.optional(),
   listeningScore: outcome,
@@ -54,7 +63,11 @@ const result = draft.extend({
   passed: z.boolean(),
 });
 export const bandExitSchema = z
-  .object({ active: draft.optional(), attempts: z.array(result) })
+  .object({
+    active: draft.optional(),
+    attempts: z.array(result),
+    due: z.string().datetime().optional(),
+  })
   .strict();
 type State = z.infer<typeof bandExitSchema>;
 export type Rating = z.infer<typeof rating>;
@@ -66,9 +79,15 @@ export interface ExitView extends State {
   due?: string;
   milestone: boolean;
   next?: string;
+  stage: z.infer<typeof stage>;
+  exhausted: boolean;
+  credited: string[];
+  remediation?: { token: string; skills: Skill[] };
 }
 const command = z.discriminatedUnion('action', [
   z.object({ action: z.literal('start') }).strict(),
+  z.object({ action: z.literal('abandon'), token: identifier }).strict(),
+  z.object({ action: z.literal('remediate'), token: identifier, skill }).strict(),
   z
     .object({
       action: z.literal('listened'),
@@ -101,22 +120,21 @@ export function assessPerformance(task: ExitForm['interaction'], score?: Rating)
     ? 'passed'
     : 'missed';
 }
-const identity = (form: ExitForm) => sha256Hex(canonicalStringify(form));
-function evaluate(
-  current: z.infer<typeof draft>,
-  form: ExitForm,
-  scores?: Ratings,
-): Pick<
-  ExitAttempt,
-  | 'listeningScore'
-  | 'readingScore'
-  | 'interactionScore'
-  | 'explanationScore'
-  | 'writingScore'
-  | 'passed'
-> {
+// Stage is routing metadata. Keep the identity of published tasks across bank upgrades.
+// La etapa determina la ruta. Conserva la identidad de tareas publicadas al ampliar el banco.
+function identity({ stage: _stage, ...task }: ExitForm) {
+  return sha256Hex(canonicalStringify(task));
+}
+const phase = (form: ExitForm) =>
+  form.stage ?? (form.id === 'toronto-exit-library' ? 'initial' : 'delayed');
+type Draft = z.infer<typeof draft>;
+function binding({ token, version, digest, playback }: Draft) {
+  return sha256Hex(canonicalStringify({ token, version, digest, playback }));
+}
+function evaluate(current: Draft, form: ExitForm, scores?: Ratings) {
   const listeningScore =
     current.playback?.mode === 'independent' &&
+    current.playbackBinding === binding(current) &&
     current.playback.phrase === form.audio &&
     current.playback.activityId === form.id
       ? assessGrid(form.listening, current.listening)
@@ -127,14 +145,66 @@ function evaluate(
   const writingScore = current.writing.trim()
     ? assessPerformance(form.writing, scores?.writing)
     : 'unobserved';
-  const passed =
-    current.sealed &&
-    current.prepared &&
-    [listeningScore, readingScore, interactionScore, explanationScore, writingScore].every(
-      (value) => value === 'passed',
-    );
-  return { listeningScore, readingScore, interactionScore, explanationScore, writingScore, passed };
+  const results = {
+    listeningScore,
+    readingScore,
+    interactionScore,
+    explanationScore,
+    writingScore,
+  } as const;
+  const needs = skills.filter((key) => results[`${key}Score`] !== 'passed');
+  return { ...results, needs, passed: current.sealed && current.prepared && needs.length === 0 };
 }
+function close(current: Draft, now: number, disposition: 'abandoned' | 'retired'): ExitAttempt {
+  return {
+    ...current,
+    disposition,
+    finishedAt: now,
+    passed: false,
+    needs: [],
+    listeningScore: 'unobserved',
+    readingScore: 'unobserved',
+    interactionScore: 'unobserved',
+    explanationScore: 'unobserved',
+    writingScore: 'unobserved',
+  };
+}
+
+// Terminal records outrank stale drafts. Different live drafts also count as exposures.
+// Los cierres prevalecen sobre borradores anteriores. Otros borradores también cuentan como exposición.
+export function mergeExitHistory(local: State, restored: State | undefined, now: number): State {
+  const entries = new Map<string, ExitAttempt>();
+  const key = (a: Draft) => JSON.stringify([a.token, a.formId, a.startedAt]);
+  for (const entry of [...local.attempts, ...(restored?.attempts ?? [])]) {
+    const known = entries.get(key(entry));
+    if (!known) entries.set(key(entry), entry);
+    else if (entry.repaired)
+      known.repaired = [...new Set([...(known.repaired ?? []), ...entry.repaired])];
+  }
+  let active: Draft | undefined;
+  for (const a of [local.active, restored?.active]) {
+    if (!a || entries.has(key(a))) continue;
+    if (!active) active = a;
+    else if (key(active) !== key(a)) entries.set(key(a), close(a, now, 'retired'));
+    else if (a.sealed && !active.sealed) active = a;
+  }
+  if (
+    active &&
+    [...entries.values()].some(
+      (a) =>
+        a.formId === active?.formId || a.digest === active?.digest || a.token === active?.token,
+    )
+  ) {
+    entries.set(key(active), close(active, now, 'retired'));
+    active = undefined;
+  }
+  return {
+    attempts: [...entries.values()].sort((a, b) => a.startedAt - b.startedAt),
+    active,
+    due: local.due ?? restored?.due,
+  };
+}
+
 export async function bandExit(
   state: State,
   forms: ExitForm[],
@@ -143,80 +213,178 @@ export async function bandExit(
   now: number,
   id: () => string,
   verify: (item: ListeningItem, proof: FormalListeningPlayback) => Promise<boolean>,
+  currentRecording: (item: ListeningItem, proof: FormalListeningPlayback) => Promise<boolean>,
   input?: unknown,
 ): Promise<ExitView> {
-  const status = () => {
-    const pass = (item: ExitAttempt, form: ExitForm) =>
-      item.version === version &&
-      item.formId === form.id &&
-      item.digest === identity(form) &&
-      item.finishedAt >= item.startedAt &&
-      item.passed &&
-      evaluate(item, form, item.ratings).passed;
-    const first = state.attempts.find((item) => pass(item, forms[0]));
-    const due = first ? reviewDate(first.finishedAt, 2) : undefined;
-    const milestone =
-      !!due &&
-      state.attempts.some((item) => item.startedAt >= Date.parse(due) && pass(item, forms[1]));
-    return {
-      prepared,
-      due,
-      milestone,
-      next: milestone || (due && now < Date.parse(due)) ? undefined : forms[first ? 1 : 0].id,
-    };
-  };
-  const { next } = status();
-  const form = prepared ? forms.find((f) => f.id === next) : undefined;
-  if (
-    state.active &&
-    (!form ||
-      state.active.version !== version ||
-      state.active.digest !== identity(form) ||
-      state.active.formId !== next)
-  )
-    delete state.active;
-  if (input !== undefined && form) {
-    const op = command.parse(input);
-    const current = state.active;
-    if (op.action === 'start') {
-      state.active ??= {
-        token: id(),
-        formId: form.id,
-        digest: identity(form),
-        version,
-        prepared,
-        startedAt: now,
-        writing: '',
-        listening: Array(4).fill(-1),
-        information: Array(4).fill(-1),
-        sealed: false,
-      };
-    } else if (current && current.token === op.token) {
+  const chapterId = version.split(':')[0];
+  const bank = forms.map((form) => ({ form, digest: identity(form), stage: phase(form) }));
+  const item = (form: ExitForm, attempt: Draft) => ({
+    ...travelListeningItem(chapterId, form.id, form.audio),
+    attemptScope: attempt.token,
+  });
+  const compatible = (a: Draft) =>
+    a.version === version ||
+    (version === 'toronto:8' &&
+      a.version === 'toronto:7' &&
+      ['toronto-exit-library', 'toronto-exit-bikes'].includes(a.formId));
+  const matches = (a: Draft) =>
+    bank.find(
+      (b) =>
+        b.form.id === a.formId &&
+        b.digest === a.digest &&
+        (!a.stage || a.stage === b.stage) &&
+        compatible(a),
+    );
+  async function checked(a: Draft, form: ExitForm) {
+    if (!a.playback || a.playback.mode !== 'independent') return false;
+    const expected = item(form, a);
+    if (
+      a.playbackBinding === undefined &&
+      a.version === 'toronto:7' &&
+      (await verify(expected, a.playback))
+    )
+      a.playbackBinding = binding(a);
+    return a.playbackBinding === binding(a) && (await currentRecording(expected, a.playback));
+  }
+  const inspect = async (): Promise<Omit<ExitView, 'attempts' | 'active'>> => {
+    const seenIds = new Set<string>(),
+      seenDigests = new Set<string>(),
+      tokens = new Set<string>();
+    const credited: string[] = [];
+    let due: string | undefined;
+    let remediation: ExitView['remediation'];
+    for (const attempt of state.attempts) {
+      const entry = matches(attempt);
+      const fresh =
+        !seenIds.has(attempt.formId) &&
+        !seenDigests.has(attempt.digest) &&
+        !tokens.has(attempt.token);
+      seenIds.add(attempt.formId);
+      seenDigests.add(attempt.digest);
+      tokens.add(attempt.token);
+      if (!entry) continue;
+      attempt.stage ??= entry.stage;
+      attempt.disposition ??= 'completed';
       if (
-        op.action === 'listened' &&
-        !current.sealed &&
-        op.playback.mode === 'independent' &&
-        (await verify(
-          { ...travelListeningItem('toronto', form.id, form.audio), attemptScope: current.token },
-          op.playback,
-        ))
+        !fresh ||
+        attempt.disposition !== 'completed' ||
+        credited.length === 2 ||
+        entry.stage !== (due ? 'delayed' : 'initial') ||
+        (due && attempt.startedAt < Date.parse(due))
       )
-        current.playback = op.playback;
-      if ((op.action === 'draft' || op.action === 'seal') && !current.sealed) {
-        Object.assign(current, op.response);
-        if (op.action === 'seal') current.sealed = true;
-      }
-      if (op.action === 'finish' && current.sealed && now >= current.startedAt) {
-        const scores = op.ratings;
-        state.attempts.push({
-          ...current,
-          finishedAt: now,
-          ...(scores && { ratings: scores }),
-          ...evaluate(current, form, scores),
-        });
-        delete state.active;
+        continue;
+      const hasProof = await checked(attempt, entry.form);
+      const scores = evaluate(attempt, entry.form, attempt.ratings);
+      if (
+        attempt.passed &&
+        attempt.finishedAt >= attempt.startedAt &&
+        attempt.finishedAt <= now &&
+        skills.every((s) => attempt[`${s}Score`] === 'passed') &&
+        hasProof &&
+        scores.passed
+      ) {
+        credited.push(attempt.token);
+        due ??= reviewDate(attempt.finishedAt, 2);
+        remediation = undefined;
+      } else if (!attempt.passed) {
+        attempt.needs ??= scores.needs;
+        const remaining = attempt.needs.filter((s) => !attempt.repaired?.includes(s));
+        if (remaining.length) remediation = { token: attempt.token, skills: remaining };
       }
     }
+    const stage = due ? ('delayed' as const) : ('initial' as const);
+    const milestone = credited.length === 2;
+    const fresh = bank.filter(
+      (b) => b.stage === stage && !seenIds.has(b.form.id) && !seenDigests.has(b.digest),
+    );
+    const active = state.active;
+    if (active) {
+      const entry = matches(active);
+      if (
+        !entry ||
+        !fresh.includes(entry) ||
+        tokens.has(active.token) ||
+        milestone ||
+        remediation ||
+        (due && active.startedAt < Date.parse(due))
+      ) {
+        state.attempts.push(close(active, now, 'retired'));
+        delete state.active;
+        return inspect();
+      }
+      active.stage ??= entry.stage;
+      if (active.playback && !(await checked(active, entry.form))) {
+        delete active.playback;
+        delete active.playbackBinding;
+      }
+    }
+    state.due = due;
+    const exhausted = !milestone && !fresh.length;
+    const next =
+      milestone || remediation || (due && now < Date.parse(due))
+        ? undefined
+        : (active?.formId ?? fresh[0]?.form.id);
+    return { prepared, stage, credited, due, milestone, next, remediation, exhausted };
+  };
+  const before = await inspect();
+  if (input === undefined) return { ...state, ...before };
+  const op = command.parse(input);
+  const current = state.active;
+  if (op.action === 'remediate') {
+    const pending = before.remediation;
+    if (pending?.token === op.token && pending.skills.includes(op.skill)) {
+      const record = state.attempts.find((a) => a.token === op.token)!;
+      (record.repaired ??= []).push(op.skill);
+    }
+  } else if (op.action === 'start') {
+    const entry = bank.find((b) => b.form.id === before.next);
+    if (prepared && !current && entry) {
+      const token = id();
+      if (!state.attempts.some((a) => a.token === token))
+        state.active = {
+          token,
+          formId: entry.form.id,
+          stage: entry.stage,
+          digest: entry.digest,
+          version,
+          prepared,
+          startedAt: now,
+          writing: '',
+          listening: Array(4).fill(-1),
+          information: Array(4).fill(-1),
+          sealed: false,
+        };
+    }
+  } else if (current && current.token === op.token) {
+    const form = matches(current)!.form;
+    if (op.action === 'abandon') {
+      state.attempts.push(close(current, now, 'abandoned'));
+      delete state.active;
+    }
+    if (
+      op.action === 'listened' &&
+      !current.sealed &&
+      op.playback.mode === 'independent' &&
+      (await verify(item(form, current), op.playback))
+    ) {
+      current.playback = op.playback;
+      current.playbackBinding = binding(current);
+    }
+    if ((op.action === 'draft' || op.action === 'seal') && !current.sealed) {
+      Object.assign(current, op.response);
+      if (op.action === 'seal') current.sealed = true;
+    }
+    if (op.action === 'finish' && current.sealed && now >= current.startedAt) {
+      const scores = op.ratings;
+      state.attempts.push({
+        ...current,
+        finishedAt: now,
+        disposition: 'completed',
+        ...(scores && { ratings: scores }),
+        ...evaluate(current, form, scores),
+      });
+      delete state.active;
+    }
   }
-  return { ...state, ...status() };
+  return { ...state, ...(await inspect()) };
 }

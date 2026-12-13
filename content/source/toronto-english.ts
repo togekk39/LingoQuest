@@ -1,35 +1,15 @@
-// Each generator takes the facts from one prompt. The shared grader matches the full response.
-// Cada generador recibe los datos de una consigna. El evaluador común coteja la respuesta completa.
-const unique = (answers: string[]) => [...new Set(answers)];
-const polite = (questions: string[]) =>
-  questions.flatMap((q) => [
-    q + '?',
-    q + ', please?',
-    q.replace(/^(Could I|Can I|Could you|Can you) /, '$1 please ') + '?',
-  ]);
-export const ask = (action: string) =>
-  unique(
-    polite(['Could I ' + action, 'Can I ' + action]).concat([
-      'I would like to ' + action + '.',
-      'I would like to ' + action + ', please.',
-    ]),
-  );
-const hours = [
-  'zero',
-  'one',
-  'two',
-  'three',
-  'four',
-  'five',
-  'six',
-  'seven',
-  'eight',
-  'nine',
-  'ten',
-  'eleven',
-  'twelve',
-];
-export const time = (hour: number) => [hours[hour], String(hour), hour + ':00'];
+import { ask, hours } from './prerequisites/toronto-answers';
+export {
+  ask,
+  booking,
+  confirmBooking,
+  describeRoom,
+  exchange,
+  move,
+  reply,
+  schedule,
+  time,
+} from './prerequisites/toronto-answers';
 const rooms = (room: string) => ['Room ' + room];
 export const availability = (room: string) =>
   rooms(room).flatMap((r) =>
@@ -63,9 +43,6 @@ export const facilities = (room: string, n: number) =>
         `${b} in ${r}. ${a} and ${c}.`,
         `${a} and equipment in ${r}. ${b}.`,
         `${c} and an accessible restroom in ${r}. ${b}.`,
-        `${b}, equipment and ${place} in ${r}.`,
-        `${b}, equipment, and ${place} in ${r}.`,
-        `${r} has ${number} chairs. ${a} and ${c}.`,
         `${b} in ${r}. ${c} and an accessible restroom.`,
       ];
     }),
@@ -114,21 +91,6 @@ export const permissions = (allowed: string, banned: string) =>
       ];
     }),
   );
-export const booking = (ref: string, hour: number) =>
-  time(hour).flatMap((t) =>
-    ['booking ' + ref, 'my booking ' + ref].flatMap((obj) =>
-      ['change', 'move', 'reschedule'].flatMap((verb) => {
-        const action = `${verb} ${obj} to ${t}`;
-        return [
-          `Could I ${action} because I work?`,
-          `I would like to ${action} because I work.`,
-          `Because I work, could I ${action}?`,
-          `Because I work, I would like to ${action}.`,
-          `Could I please ${action} because I work?`,
-        ];
-      }),
-    ),
-  );
 export const pronoun = (obj: 'it' | 'them') =>
   ['change', 'reschedule', 'move'].flatMap((v) => ask(v + ' ' + obj));
 export const cost = (kind: 'fee' | 'refund') => [
@@ -139,64 +101,6 @@ export const cost = (kind: 'fee' | 'refund') => [
   'Can you tell me how much the ' + kind + ' is?',
   ...(kind === 'fee' ? ['How much does it cost?', 'How much does the change cost?'] : []),
 ];
-export const confirmBooking = (ref: string, hour: number, fee: number) =>
-  time(hour).flatMap((t) =>
-    ['CAD ' + fee, hours[fee] + ' Canadian dollars', fee + ' Canadian dollars'].flatMap((price) =>
-      ['booking ' + ref, 'my booking ' + ref].flatMap((b) => [
-        `I confirm ${b} for ${t} with a fee of ${price}.`,
-        `I confirm ${b} at ${t} with a fee of ${price}.`,
-        `I confirm ${b} for ${t}. The fee is ${price}.`,
-        `I confirm ${b} at ${t}. The fee is ${price}.`,
-      ]),
-    ),
-  );
-export const move = (person: string, hour: number) =>
-  time(hour).flatMap((t) =>
-    ['Could we', 'Can we', 'Could you'].flatMap((op) => [
-      `${op} move the meeting with ${person} to ${t}?`,
-      `${op} move up the meeting with ${person} to ${t}?`,
-      `${op} meet ${person} at ${t}?`,
-      `${op} move the meeting with ${person} to ${t}, please?`,
-    ]),
-  );
-export const schedule = (person: string, hour: number, fixed: string, kept: number) =>
-  time(hour).flatMap((t) =>
-    time(kept).flatMap((k) => {
-      const a = `we are meeting ${person} at ${t}`;
-      const b = `we are still meeting ${fixed} at ${k}`;
-      return [
-        `${a}. ${b}.`,
-        `${a} and ${b}.`,
-        `${a}, and ${b}.`,
-        `${b}. ${a}.`,
-        `${b} and ${a}.`,
-        `${a} and still meeting ${fixed} at ${k}.`,
-        `${a}. We are meeting ${fixed} at ${k}.`,
-        `${a} and we are meeting ${fixed} at ${k}.`,
-        `At ${t}, we are meeting ${person}. ${b}.`,
-        `${b}, and ${a}.`,
-      ];
-    }),
-  );
-export const reply = (old: number, next: number) =>
-  [
-    [hours[old], hours[next]],
-    [String(old), String(next)],
-    [old + ':00', next + ':00'],
-  ].flatMap(([a, b]) =>
-    ['Hi Taylor,', 'Hello Taylor,', 'Hi,', 'Hello,'].flatMap((greeting) =>
-      ['Thanks!', 'Thank you!'].flatMap((end) => {
-        const late = `${b} works for me.`,
-          reason = `I cannot come at ${a}`;
-        return [
-          `${greeting} ${reason} because I work. ${late} ${end}`,
-          `${greeting} I work, so I cannot come at ${a}. ${late} ${end}`,
-          `${greeting} Because I work, I cannot come at ${a}. ${late} ${end}`,
-          `${greeting} Unfortunately, I cannot come at ${a} because I work. ${late} ${end}`,
-        ];
-      }),
-    ),
-  );
 export const receipt = () =>
   ['the', 'my', 'a'].flatMap((article) => [
     `Do I need ${article} receipt?`,
@@ -204,12 +108,6 @@ export const receipt = () =>
     `Do I need to bring ${article} receipt?`,
     `Do I have to show ${article} receipt?`,
   ]);
-export const exchange = (item: string, color: string, day: string) =>
-  ['it', 'this ' + item, 'the ' + item].flatMap((obj) =>
-    ['a ' + color + ' one', 'a ' + color + ' ' + item].flatMap((want) =>
-      ask(`exchange ${obj} for ${want} on ${day}`),
-    ),
-  );
 export const outcome = (item: string, wrong: string, correct: string, day: string) =>
   ['I will exchange it', 'I am exchanging it'].flatMap((verb) =>
     ['one', item].flatMap((noun) => {

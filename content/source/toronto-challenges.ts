@@ -31,7 +31,7 @@ const passages: [Topic, string, string, string, string][] = [
   [
     'exist',
     'East entrance closed. West entrance open at nine.',
-    '¿Cuándo abre la entrada oeste?',
+    '¿Cuándo abre la entrada oeste por la mañana?',
     'A las nueve.',
     'A las ocho.',
   ],
@@ -52,14 +52,14 @@ const passages: [Topic, string, string, string, string][] = [
   [
     'arrangement',
     'Luz: free at five. Sam: free from four to six.',
-    '¿A qué hora pueden reunirse?',
+    '¿A qué hora de la tarde pueden reunirse?',
     'A las cinco.',
     'A las seis.',
   ],
   [
     'invite',
     'Sam: I work at seven. Taylor: Seven works for me.',
-    '¿Quién puede ir a las siete?',
+    '¿Quién puede ir a las siete de la tarde?',
     'Taylor.',
     'Sam.',
   ],
@@ -75,6 +75,7 @@ function challenge(
   other: string,
   sentence?: string,
   passage?: string,
+  fragment?: string,
 ): CourseExercise {
   const id = 'toronto-' + mode + '-' + i,
     skillId = unit(topic).forms[key].id;
@@ -104,15 +105,29 @@ function challenge(
       correctOptionId,
     }),
     learning: {
-      conceptId: skillId,
+      conceptId: fragment ? 'pattern.toronto.' + fragment : skillId,
       contextId: id,
       skill: passage ? 'reading' : 'grammar',
       evidence: cloze ? 'production' : 'understanding',
     },
   };
 }
+const fragments = [
+  'singular',
+  'plural',
+  'quantity',
+  'availability',
+  'optional',
+  'ban',
+  'it',
+  'them',
+  'progressive',
+  'because',
+];
 export const challenges = {
-  grammar_rush: prompts.map(([t, k, p, s, r, a], i) => challenge(t, k, 'rush', i, p, r, a, s)),
+  grammar_rush: prompts.map(([t, k, p, s, r, a], i) =>
+    challenge(t, k, 'rush', i, p, r, a, s, undefined, fragments[i]),
+  ),
   cloze_battle: [0, 1, 4, 6, 8, 9].map((index, i) => {
     const [t, k, p, s, r, a] = prompts[index];
     return challenge(
@@ -124,6 +139,8 @@ export const challenges = {
       r,
       a,
       s.replace('three', 'four').replace('Sam', 'Luz').replace('pen', 'notebook'),
+      undefined,
+      fragments[index],
     );
   }),
   reading_quest: passages.map(([t, s, p, r, a], i) =>

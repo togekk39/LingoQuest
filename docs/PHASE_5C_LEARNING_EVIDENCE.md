@@ -39,3 +39,7 @@ Hints, translation, transcript, answer models, scaffolds, reorder tokens, and re
 ## Spoken practice
 
 Android can record a phrase locally for playback and comparison. The optional Android or browser speech service returns recognized words. The app compares those words with the visible reference or the authored introduction check. The activity ledger distinguishes recognized-content dispositions and the occurrence of a recording. It stores neither spoken words nor audio. The UI presents the transcript and content feedback separately from recording playback. Pronunciation quality and spontaneous communication remain unverified and need an appropriate assessment. [Practice UI](../apps/mobile/src/features/SpeakingPractice.tsx) · [Local speech evidence](../packages/offline-engine/src/speech-learning.ts)
+
+## Scope of an answer and an exit
+
+Use `answerEvidence` when correct alternatives demonstrate different targets. Restrict `communication_only` to writing communication when the form needs both structures. A grammar error stays pending until a fresh independent demonstration. Keep the raw attempt, timestamp, material, original outcome and `previousIdentity` when adjusting unsupported targets. Record exposure, first success, new-form reassessment and delayed retention apart from rehearsals. Repeating exposed tasks cannot establish independence. [Toronto examples](PHASE_5D_TORONTO_VALIDATION.md)

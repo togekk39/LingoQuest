@@ -9,7 +9,7 @@ import { z } from 'zod';
 import {
   answerOutcomeSchema,
   answerSchema,
-  equivalentAnswerText,
+  equivalentExerciseAnswer,
   playerIntroductionName,
   type AttemptInput,
   type AttemptResult,
@@ -79,6 +79,14 @@ const countrySchema = z.custom<HomeCountry>(
   (code) => typeof code === 'string' && Object.hasOwn(homeCountries, code),
 );
 const serviceAgreementSchema = z.discriminatedUnion('kind', [
+  z
+    .object({
+      kind: z.literal('invitation'),
+      day: z.string().max(40),
+      person: z.string().max(40),
+      time: z.string().max(10),
+    })
+    .strict(),
   z
     .object({
       kind: z.literal('booking'),
@@ -175,7 +183,7 @@ export function travelStoryReply(
     const text = answer.text;
     if (step.storyReplies && text)
       return step.storyReplies.find(({ answers }) =>
-        answers.some((model) => equivalentAnswerText(text, model)),
+        answers.some((model) => equivalentExerciseAnswer(step.exercise, text, model)),
       );
     return step.storyReply;
   }
@@ -812,7 +820,7 @@ export function updateTravel(
       if (current.result.correct && step.agreements && input.answer.text) {
         const text = input.answer.text;
         const matches = step.agreements.filter(({ answers }) =>
-          answers.some((model) => equivalentAnswerText(text, model)),
+          answers.some((model) => equivalentExerciseAnswer(step.exercise, text, model)),
         );
         if (matches.length === 1) (travel.agreements ??= {})[mission.id] = matches[0].record;
       }

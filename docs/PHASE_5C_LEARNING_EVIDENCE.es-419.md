@@ -39,3 +39,7 @@ Las pistas, traducciones, transcripciones, modelos, apoyos, palabras para ordena
 ## Práctica oral
 
 Android permite grabar una frase en el dispositivo para escucharla y compararla. El servicio opcional de voz de Android o del navegador devuelve las palabras reconocidas. La app compara esas palabras con el ejemplo visible o con el criterio previsto para la presentación. El registro distingue el resultado sobre el contenido reconocido de la existencia de una grabación. El texto y el audio quedan fuera del registro. La interfaz muestra la transcripción y los comentarios sobre el contenido por separado de la reproducción. La calidad de la pronunciación y la comunicación espontánea quedan sin verificar y requieren una evaluación adecuada. [Interfaz oral](../apps/mobile/src/features/SpeakingPractice.tsx) · [Evidencia oral local](../packages/offline-engine/src/speech-learning.ts)
+
+## Alcance de una respuesta y una salida
+
+Usa `answerEvidence` cuando las alternativas correctas demuestren objetivos distintos. Limita `communication_only` a comunicación escrita si el objetivo requiere ambas estructuras. El error gramatical sigue pendiente hasta una demostración independiente en otro caso. Al ajustar objetivos sin sustento conserva intento, fecha, material, resultado original y `previousIdentity`. Registra exposición, primer éxito, reevaluación con otra versión y retención diferida aparte de los ensayos. Repetir una tarea expuesta no acredita independencia. [Ejemplos de Toronto](PHASE_5D_TORONTO_VALIDATION.es-419.md)

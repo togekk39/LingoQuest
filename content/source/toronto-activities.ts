@@ -14,6 +14,8 @@ type Entry = {
   audio?: string;
   options?: string[];
   wrong?: string[];
+  clockHours?: number[];
+  communication?: string[];
 };
 type Stage = 'main' | 'guided' | 'confirm' | 'later' | 'practice';
 export const practice: TravelExerciseStep[] = [];
@@ -65,6 +67,20 @@ export function activity(
       ? ['writing']
       : ['grammar_production', 'writing'];
   const correct = options?.indexOf(answers[0]);
+  const targets = dimensions.map((dimension) => ({ targetId: primary, dimension }));
+  const pattern =
+    key === 'move'
+      ? /^Could we move /i
+      : key === 'return'
+        ? /^Could I (?:please )?exchange it for /i
+        : undefined;
+  const answerEvidence = pattern && [
+    { answers: answers.filter((a) => pattern.test(a)), targets },
+    {
+      answers: answers.filter((a) => !pattern.test(a)),
+      targets: targets.filter((t) => t.dimension === 'writing'),
+    },
+  ];
   return {
     id,
     type: 'exercise',
@@ -74,10 +90,11 @@ export function activity(
     requires: requirements(
       topic,
       [key, ...extra],
-      options ? [passage ?? audio!] : [passage ?? '', ...answers],
+      options ? [passage ?? audio!] : [passage ?? '', ...answers, ...(entry.communication ?? [])],
       key === 'spell',
     ),
-    targets: dimensions.map((dimension) => ({ targetId: primary, dimension })),
+    targets,
+    ...(answerEvidence && { answerEvidence }),
     ...(audio && { audio, transcript: audio, listeningButton: 'Escuchar el mensaje' }),
     ...(review && {
       reviewMissionId: missionId(topic),
@@ -90,6 +107,15 @@ export function activity(
       difficulty: 3,
       promptEs: prompt,
       acceptedAnswers: answers,
+      ...(entry.clockHours && { clockHours: entry.clockHours }),
+      ...(entry.communication && {
+        communicationOnly: {
+          writingOnly: true as const,
+          answers: entry.communication,
+          feedbackEs:
+            'Comunicaste los tres datos. Para demostrar ambas formas, usa there is para el baño o el equipo y there are para las sillas.',
+        },
+      }),
       feedbackEs: feedback,
       ...(passage && { passage }),
       ...(options && {
@@ -199,7 +225,7 @@ export function turn(
 export const directory = comprehension(
   'exist',
   'read',
-  'Busca en el directorio la entrada accesible y su hora de apertura.',
+  'Por la mañana, busca en el directorio la entrada accesible y su hora de apertura.',
   'Busca accessible y luego opens. Una entrada abierta puede tener escalones.',
   [
     [
@@ -328,7 +354,7 @@ export const rulesListen = comprehension(
 export const bookingRead = comprehension(
   'book',
   'read',
-  'Revisa las condiciones. Elige una opción permitida y la restricción correcta.',
+  'Los turnos van de la mañana al mediodía. Revisa las condiciones. Elige una opción permitida y la restricción correcta.',
   'Only limita el día. Full indica que no hay cupo. No refund se refiere al dinero que te devuelven.',
   [
     [
@@ -361,7 +387,7 @@ export const bookingRead = comprehension(
 export const bookingListen = comprehension(
   'book',
   'listen',
-  'Esta llamada es de otra reserva. Recupera la hora anterior, la nueva y el cargo en dólares canadienses.',
+  'Esta llamada es de otra reserva, entre la mañana y el mediodía. Recupera la hora anterior, la nueva y el cargo en dólares canadienses.',
   'Was señala la hora anterior y now la nueva. Escucha el importe después de fee.',
   [
     [
@@ -394,7 +420,7 @@ export const bookingListen = comprehension(
 export const calendarRead = comprehension(
   'arrangement',
   'read',
-  'Compara ambas agendas. La reunión con Luz es fija. Necesitan una hora completa con Sam. ¿Qué encuentro puedes proponer?',
+  'Compara ambas agendas de la tarde. La reunión con Luz es fija. Necesitan una hora completa con Sam. ¿Qué encuentro puedes proponer?',
   'Cruza los dos intervalos. Conserva la hora con Luz aunque a Sam le venga bien.',
   [
     [
@@ -427,7 +453,7 @@ export const calendarRead = comprehension(
 export const calendarListen = comprehension(
   'arrangement',
   'listen',
-  'En otro grupo, ¿qué cita ya está confirmada y qué sigue siendo una intención?',
+  'Para esta tarde, en otro grupo, ¿qué cita ya está confirmada y qué sigue siendo una intención?',
   'El horario publicado usa presente simple. Escucha are meeting para la cita acordada.',
   [
     [

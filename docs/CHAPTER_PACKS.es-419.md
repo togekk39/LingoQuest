@@ -167,11 +167,22 @@ Solo cambia Toronto respecto a v26. El núcleo 7 conserva la ficha y el alcance 
 | [6/toronto.json](../apps/mobile/public/chapter-packs/6/toronto.json)             | 430770  | `4579f6077da943e8a7384685b3a3b81d930150e646f61f21bdbe180efef4af9a` |
 | [voice/toronto/2.json](../apps/mobile/public/chapter-packs/voice/toronto/2.json) | 13615   | `0661c7c0cb5de7f8d0217f96f978302397520a9a331ec6642296cd4a3b888d91` |
 
-Para reproducir la publicación, usa una copia limpia de preparación con el puntero v26 en los dos primeros comandos. Antes de publicar, genera las solicitudes sin grabación reutilizable con la versión fijada de Kokoro. Incluye las grabaciones específicas de evaluación en los directorios de candidatos. Selecciona v27 para las comprobaciones finales. Conserva los archivos ya publicados.
+### Toronto · Catálogo v28
+
+El núcleo 8 conserva la referencia 6 y amplía el banco a seis evaluaciones. La voz 4 admite los núcleos 6, 7 y 8. Mantiene los cinco bloques anteriores y añade uno de 346 608 bytes para cuatro grabaciones nuevas. Descarga completa de 5 212 187 bytes. Se mantienen los otros 19 capítulos. [Validación](PHASE_5D_TORONTO_VALIDATION.es-419.md)
+
+| File / Archivo                                                                                                                                                                                             |   Bytes | SHA-256                                                            |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------: | ------------------------------------------------------------------ |
+| [catalog-v28.json](../apps/mobile/public/chapter-packs/catalog-v28.json)                                                                                                                                   |    7720 | `757c559673f09cb8899e081d9cca1bf82ad121451615dd83efee11d3054d03ec` |
+| [8/toronto.json](../apps/mobile/public/chapter-packs/8/toronto.json)                                                                                                                                       | 1113856 | `9534e70578de23293880d3ef972fdcc9da3249692b9cd0fde8d568d303b07533` |
+| [voice/toronto/4.json](../apps/mobile/public/chapter-packs/voice/toronto/4.json)                                                                                                                           |  174187 | `70022ad0ede541dd5592a0dd6d1edfac65f9a1e45b67c38088b6e55fa4ed1865` |
+| [voice/chunks/824e06f7b590ea16b8fa6d86fba0ea2c709709f7dd8dc735db0ed30b4cb8e2cf.bin](../apps/mobile/public/chapter-packs/voice/chunks/824e06f7b590ea16b8fa6d86fba0ea2c709709f7dd8dc735db0ed30b4cb8e2cf.bin) |  346608 | `824e06f7b590ea16b8fa6d86fba0ea2c709709f7dd8dc735db0ed30b4cb8e2cf` |
+
+Para reproducir la publicación usa una copia limpia con el puntero v27 para los primeros dos comandos. Compara el inventario con la voz 3 y sintetiza solo las solicitudes nuevas con el flujo fijado de Kokoro. Incluye los candidatos de evaluación. Selecciona v28 después de publicar y verifica los archivos sin sobrescribir versiones publicadas.
 
 ```sh
-CHAPTER_PACK_REVISION=7 npm run packs:chapters -- --chapter=toronto --core-only
-npm run --silent voices:audit -- --requirements --staged-toronto=apps/mobile/public/chapter-packs/7/toronto.json > work/toronto-inventory.json
+CHAPTER_PACK_REVISION=8 npm run packs:chapters -- --chapter=toronto --core-only
+npm run --silent voices:audit -- --requirements --staged-toronto=apps/mobile/public/chapter-packs/8/toronto.json > work/toronto-inventory.json
 npx tsx scripts/publish-toronto-voice.ts work/toronto-inventory.json work/toronto-candidates/*
 npm run voices:audit
 npm run voices:verify-integrity

@@ -107,6 +107,12 @@ const answerText = z
   .max(2000)
   .refine((value) => value.trim().length > 0);
 const alternateAnswerMetadata = {
+  clockHours: z
+    .array(z.number().int().min(0).max(23))
+    .min(1)
+    .max(24)
+    .refine((a) => new Set(a).size === a.length)
+    .optional(),
   answerIntent: z.literal('statement').optional(),
   introduction: z.object({ greetingRequired: z.boolean(), model: text }).strict().optional(),
   spelling: z
@@ -114,7 +120,11 @@ const alternateAnswerMetadata = {
     .strict()
     .optional(),
   communicationOnly: z
-    .object({ answers: z.array(answerText).max(100), feedbackEs: text })
+    .object({
+      answers: z.array(answerText).max(100),
+      feedbackEs: text,
+      writingOnly: z.literal(true).optional(),
+    })
     .strict()
     .optional(),
   contextMismatch: z

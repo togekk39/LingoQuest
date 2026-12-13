@@ -33,3 +33,7 @@ These checks apply to new runs, including replays. Stamps, scores, ranks and cha
 ## Offline coverage
 
 An installed pack provides media-dependent practice. The local review archive preserves eligible text questions and their original version, so reviewing earlier material can continue across chapters and pack changes. A replacement pack is validated before use. If a listening clip is unavailable, its question needs a supported audio source before independent listening can be measured. Pronunciation and spontaneous communication remain unverified by speech transcripts and local recordings. [Archiving and migration](PHASE_5C_LEARNING_ARCHITECTURE.md) · [Validation](PHASE_5C_VALIDATION.md)
+
+## Independent reassessment
+
+The ordinary review queue can repeat practice. Never return an exposed exit form as independent work. After failure, practice each missing modality without disclosing unused content. Select an unseen form in the same stage. `reviewDate(first.finishedAt, 2)` schedules the delayed bank at seven full days. Additional rehearsal cannot shorten the wait. A delayed failure keeps the first pass. An empty bank offers practice and continued travel. [A2 regression matrix](PHASE_5D_TORONTO_VALIDATION.md)

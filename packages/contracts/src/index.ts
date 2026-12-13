@@ -6,11 +6,14 @@ export {
 } from './challenge-selection.ts';
 export {
   equivalentAnswerText,
+  equivalentExerciseAnswer,
+  exerciseAnswerKey,
   judgeAnswer,
   spellingModel,
   normalizeAnswerText,
   type AnswerKey,
 } from './answer-grading.ts';
+export { hourWord, resolveClockHour } from './clock-times.ts';
 export {
   matchesIntroductionName,
   meetsIntroduction,

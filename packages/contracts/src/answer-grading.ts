@@ -1,13 +1,15 @@
+import { normalizeClockTimes } from './clock-times.ts';
 import type { Answer, AnswerOutcome, PublicExercise } from './index.ts';
 import { matchesIntroductionName, meetsIntroduction, readIntroduction } from './introduction.ts';
 
 export interface AnswerKey {
   acceptedAnswers: string[];
+  clockHours?: number[];
   answerIntent?: 'statement';
   correctOptionId?: string;
   introduction?: { greetingRequired: boolean; model: string };
   spelling?: { model: string; surname?: true };
-  communicationOnly?: { answers: string[]; feedbackEs: string };
+  communicationOnly?: { answers: string[]; feedbackEs: string; writingOnly?: true };
   contextMismatch?: { answers: string[]; feedbackEs: string };
   ungradable?: { feedbackEs: string };
 }
@@ -204,6 +206,20 @@ export function equivalentAnswerText(answer: string, model: string): boolean {
   return !!actual && (actual === expected || expanded(actual) === expanded(expected));
 }
 
+export function exerciseAnswerKey(exercise: Pick<AnswerKey, 'clockHours'>, text: string) {
+  const timed = exercise.clockHours ? normalizeClockTimes(text, exercise.clockHours) : text;
+  return timed ? expanded(normalizeAnswerText(timed)) : '';
+}
+
+export function equivalentExerciseAnswer(
+  exercise: Pick<AnswerKey, 'clockHours'>,
+  answer: string,
+  model: string,
+) {
+  const key = exerciseAnswerKey(exercise, answer);
+  return !!key && key === exerciseAnswerKey(exercise, model);
+}
+
 export function spellingModel(name: string) {
   return (
     name
@@ -232,37 +248,39 @@ function surnameSpelling(response: string, name: string) {
   const written = normalize(response),
     expected = normalize(name);
   if (written === expected) return true;
+  if (!/^[\p{L}\p{M}\s.,'–-]+$/u.test(written)) return false;
   const pronounced = written
     .replace(/\bn with a tilde\b/g, 'ñ')
     .replace(/\b(zed|zee)\b/g, 'z')
-    .replace(/([aeiou])(?:[ ,.-]+)accent mark\b/g, (_, letter: string) =>
+    .replace(/\b([aeiou])(?:[ ,.-]+)accent mark\b/g, (_, letter: string) =>
       (letter + '\u0301').normalize('NFC'),
     )
     .replace(/\bhyphen\b/g, '~')
     .replace(/\bapostrophe\b/g, "'")
     .replace(/\bspace\b/g, '_');
-  if (!/^[\p{L}\p{M}\s.,'~_–-]+$/u.test(pronounced)) return false;
-  const spelled = pronounced.replace(/[\s,.–-]+/g, '');
-  if (/[~_']/.test(spelled)) {
-    const tagged = expected.replace(/-/g, '~').replace(/ /g, '_');
-    const explicit = (value: string) =>
-      value
-        .replace(/~/g, spelled.includes('~') ? '~' : '')
-        .replace(/_/g, spelled.includes('_') ? '_' : '');
-    return spelled === explicit(tagged);
-  }
-  const bareLetters = (value: string) =>
-    value
+  // Repeated interletter dashes are separators. A lone dash names a hyphen.
+  // Las rayas entre todas las letras separan. Una sola indica un guion.
+  const separated =
+    (pronounced.match(/-/g)?.length ?? 0) > 1 &&
+    !/(?:^[-]|[-]$|[-]{2}| -|-[ ])/u.test(pronounced) &&
+    pronounced.split(/\s+/).every((part) => part.split('-').every((x) => /^\p{L}\p{M}*$/u.test(x)));
+  const tokens = pronounced
+    .replace(/-/g, separated ? ' ' : ' ~ ')
+    .replace(/([~_'])/g, ' $1 ')
+    .trim()
+    .split(/[\s,.–]+/);
+  if (!tokens.every((t) => /^(?:\p{L}\p{M}*|[~_'])$/u.test(t))) return false;
+  const spelled = tokens.join('');
+  let target = expected
+    .replace(/-/g, '~')
+    .replace(/ /g, '_')
+    .replace(/[~_']/g, (s) => (spelled.includes(s) ? s : ''));
+  if (!spelled.normalize('NFD').includes('\u0301'))
+    target = target
       .normalize('NFD')
       .replace(/\u0301/g, '')
-      .normalize('NFC')
-      .replace(/[^\p{L}]/gu, '');
-  // Allow conventional letter-by-letter input without accent names or separators.
-  // Admite el deletreo convencional sin nombrar los acentos ni los separadores.
-  return (
-    pronounced.split(/[\s,.–-]+/).every((token) => token.length <= 1) &&
-    bareLetters(pronounced) === bareLetters(expected)
-  );
+      .normalize('NFC');
+  return spelled === target;
 }
 
 export function judgeAnswer(
@@ -315,11 +333,19 @@ export function judgeAnswer(
   if (!response) return 'incorrect';
   if (exercise.answerIntent === 'statement' && /[?¿]/.test(response.normalize('NFKC')))
     return 'ungradable';
-  if (exercise.acceptedAnswers.some((model) => equivalentAnswerText(response, model)))
+  if (exercise.acceptedAnswers.some((model) => equivalentExerciseAnswer(exercise, response, model)))
     return 'target';
-  if (exercise.communicationOnly?.answers.some((model) => equivalentAnswerText(response, model)))
+  if (
+    exercise.communicationOnly?.answers.some((model) =>
+      equivalentExerciseAnswer(exercise, response, model),
+    )
+  )
     return 'communication_only';
-  if (exercise.contextMismatch?.answers.some((model) => equivalentAnswerText(response, model)))
+  if (
+    exercise.contextMismatch?.answers.some((model) =>
+      equivalentExerciseAnswer(exercise, response, model),
+    )
+  )
     return 'context_mismatch';
   return 'incorrect';
 }

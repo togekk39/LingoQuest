@@ -76,6 +76,7 @@ const facilities = series(
   'Usa there are para las sillas y there is para el baño y el equipo. Incluye la sala.',
   rooms.map((room, i) => ({
     prompt: `Escribe a Luz en inglés. En la sala ${room} hay baño accesible, equipo y ${[6, 3, 4, 2][i]} sillas. Indica la sala y los tres datos con there is y there are.`,
+    communication: en.describeRoom(room, [6, 3, 4, 2][i]),
     answers: en.facilities(room, [6, 3, 4, 2][i]),
     wrong: [`There are equipment in Room ${room}.`],
   })),
@@ -201,7 +202,8 @@ const request = series(
   'request',
   'Incluye la referencia completa, la hora y because I work. Usa Could I…? o I’d like to…',
   ['T42', 'T17', 'T25', 'T63'].map((ref, i) => ({
-    prompt: `Pide cambiar la reserva ${ref} a las ${[10, 9, 11, 8][i]} porque trabajas. Usa la referencia, la hora y el motivo en una sola oración con because.`,
+    prompt: `Pide cambiar la reserva ${ref} a las ${[10, 9, 11, 8][i]} de la mañana porque trabajas. Usa la referencia, la hora y el motivo en una sola oración con because.`,
+    clockHours: [[10, 9, 11, 8][i]],
     answers: en.booking(ref, [10, 9, 11, 8][i]),
   })),
 );
@@ -214,7 +216,8 @@ const confirm = series(
     const times = [[10, 11], [9], [11], [8]][i],
       fee = [5, 3, 4, 5][i];
     return {
-      prompt: `Confirma la reserva ${ref} para las ${times.join(' o las ')}. Acepta el cargo de CAD ${fee}. Empieza con I confirm e incluye la referencia, la hora y el cargo.`,
+      prompt: `Confirma la reserva ${ref} para las ${times.join(' o las ')} de la mañana. Acepta el cargo de CAD ${fee}. Empieza con I confirm e incluye la referencia, la hora y el cargo.`,
+      clockHours: times,
       answers: times.flatMap((t) => en.confirmBooking(ref, t, fee)),
     };
   }),
@@ -246,8 +249,9 @@ const change = series(
   'move',
   'Pide el cambio de la reunión flexible con Can we…? o Could we…? Nombra a la persona y la nueva hora.',
   [2, 3, 4, 5].map((t, i) => ({
-    prompt: `Propón adelantar la reunión con ${i % 2 ? 'Luz' : 'Sam'} a las ${t}. Incluye a la persona y la hora.`,
-    answers: en.move(i % 2 ? 'Luz' : 'Sam', t),
+    prompt: `Propón adelantar la reunión con ${i % 2 ? 'Luz' : 'Sam'} a las ${t} de la tarde. Incluye a la persona y la hora.`,
+    clockHours: [t + 12],
+    answers: en.move(i % 2 ? 'Luz' : 'Sam', t + 12),
   })),
 );
 const schedule = series(
@@ -259,8 +263,9 @@ const schedule = series(
     const a = i % 2 ? 'Luz' : 'Sam',
       b = i % 2 ? 'Sam' : 'Luz';
     return {
-      prompt: `Escribe al grupo con presente progresivo. Confirma la nueva cita con ${a} a las ${t} y conserva la de ${b} a las ${t + 1}.`,
-      answers: en.schedule(a, t, b, t + 1),
+      prompt: `Escribe al grupo con presente progresivo. Para esta tarde, confirma la nueva cita con ${a} a las ${t} y conserva la de ${b} a las ${t + 1}.`,
+      clockHours: [t + 12, t + 13],
+      answers: en.schedule(a, t + 12, b, t + 13),
       wrong: [`We are meeting ${b} at ${t}. We are still meeting ${a} at ${t + 1}.`],
     };
   }),
@@ -284,10 +289,17 @@ const invite = series(
   'reply',
   'Saluda, indica la hora que no funciona y por qué, propone la otra con works for me y cierra con un agradecimiento.',
   [6, 2, 4, 3].map((t) => ({
-    prompt: `Responde a Taylor. Saluda, di que no puedes ir a las ${t} porque trabajas, ofrece las ${t + 1} con works for me y da las gracias. Usa because o so.`,
-    answers: en.reply(t, t + 1),
+    prompt: `Responde a Taylor. Ambos horarios son p. m. Saluda, di que no puedes ir a las ${t} porque trabajas, ofrece las ${t + 1} con works for me y da las gracias. Usa because o so.`,
+    clockHours: [t + 12, t + 13],
+    answers: en.reply(t + 12, t + 13),
   })),
 );
+invite.agreements = [
+  {
+    answers: invite.exercise.acceptedAnswers,
+    record: { kind: 'invitation', day: 'Friday 18', person: 'Taylor', time: '19:00' },
+  },
+];
 const items = [
   ['bag', 'bolsa', 'red', 'blue', 'Friday', 'viernes'],
   ['pen', 'bolígrafo', 'blue', 'red', 'Monday', 'lunes'],
@@ -324,11 +336,17 @@ const recap = series(
     answers: en.outcome(item, wrong, right, day),
   })),
 );
-const model = (topic: Topic, key: string, prompt: string, answers: string[], feedback: string) =>
-  activity(topic, key, topic + '-try', { prompt, answers }, feedback, 'practice');
+const model = (
+  topic: Topic,
+  key: string,
+  prompt: string,
+  answers: string[],
+  feedback: string,
+  clockHours?: number[],
+) => activity(topic, key, topic + '-try', { prompt, answers, clockHours }, feedback, 'practice');
 export const torontoChapter: TravelChapter = {
   id: 'toronto',
-  revision: 7,
+  revision: 8,
   studySnapshots: true,
   title: 'Un sábado en Toronto',
   stamp: 'Toronto',
@@ -456,7 +474,7 @@ export const torontoChapter: TravelChapter = {
       talk(
         'clash',
         'Sam',
-        'El turno de trabajo cambió. La reserva T42 del sábado 12 a las nueve ya no te sirve. Las diez son tu primera opción y las once también te sirven.',
+        'El turno de trabajo cambió. La reserva T42 del sábado 12 a las nueve de la mañana ya no te sirve. Las diez son tu primera opción y las once también te sirven.',
         'Can you call the front desk and change the booking?',
         '¿Puedes llamar a recepción y cambiar la reserva?',
       ),
@@ -508,9 +526,10 @@ export const torontoChapter: TravelChapter = {
         model(
           'arrangement',
           'move',
-          'Ensaya una negociación. Propón ver a Luz a la una con Can we meet…?',
-          en.move('Luz', 1),
+          'Ensaya una negociación. Propón ver a Luz a la una de la tarde con Can we meet…?',
+          en.move('Luz', 13),
           'Can we meet Luz at one?',
+          [13],
         ),
         calendarListen,
         calendarRead,
@@ -544,9 +563,10 @@ export const torontoChapter: TravelChapter = {
         model(
           'invite',
           'invite',
-          'Ensaya con Taylor. No puedes ir a las dos por trabajo. Ofrece las tres, saluda y agradece.',
-          en.reply(2, 3),
+          'Ensaya con Taylor. No puedes ir a las dos de la tarde por trabajo. Ofrece las tres, saluda y agradece.',
+          en.reply(14, 15),
           'Hi Taylor, I can’t come at two because I work. Three works for me. Thanks!',
+          [14, 15],
         ),
         inviteRead,
         inviteListen,

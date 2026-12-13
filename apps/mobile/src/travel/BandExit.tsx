@@ -32,6 +32,28 @@ const criteria = [
   'Control del lenguaje',
   'Organización o interacción',
 ];
+const repairs = {
+  listening: [
+    'Escucha',
+    'Vuelve al aviso de la reserva en Estudio. Escucha sin leer y anota la hora anterior, la nueva y el cargo. Luego compara con la transcripción.',
+  ],
+  reading: [
+    'Lectura',
+    'Lee «Delivery on Monday only. Pick up any day. Bring your receipt.» ¿Puedes pedir envío el martes? No. Only limita el envío al lunes. Explica qué otra opción tienes.',
+  ],
+  interaction: [
+    'Conversación',
+    'Practica en voz alta con otra persona. Te ofrecen un horario imposible. Recházalo con cortesía, propón otro y confirma el acuerdo. Modelo: Could we meet at five instead?',
+  ],
+  explanation: [
+    'Explicación oral',
+    'Compara dos horarios con una razón. Modelo: I work until five, so six works better. Ahora explica por qué te conviene otro horario.',
+  ],
+  writing: [
+    'Mensaje escrito',
+    'Escribe una nota para cambiar una cita. Incluye qué cambió, día, hora y acción. Compárala con «Hi Sam, the shop is closed. Let’s meet on Monday at ten. Please bring the receipt.»',
+  ],
+};
 const path = '/v1/band-exit?chapter=toronto';
 
 function Observer({
@@ -52,7 +74,10 @@ function Observer({
       <Label>
         Solo para quien evalúa. Califica lo que observaste sin ayuda. Deja las demás tareas sin
         observar. 0 indica que no se logró, 1 que se entiende con errores y 2 que se logró con
-        claridad. Marca cada condición que se cumplió.
+        claridad. Marca cada condición que se cumplió. Verifica día, hora, período y plazo según el
+        contexto. Acepta formatos equivalentes de 12 o 24 horas. Pide aclaración si hay ambigüedad.
+        El código solo identifica el registro local. No acredita identidad ni capacitación. La
+        autoevaluación es práctica y no cuenta como observación externa.
       </Label>
       <TextInput
         accessibilityLabel="Código del evaluador"
@@ -167,6 +192,7 @@ export function BandExit({ forms }: { forms: ExitForm[] }) {
   const [draft, setDraft] = useState<ExitResponse>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [abandon, setAbandon] = useState(false);
   const [partner, setPartner] = useState(false);
   const [rating, setRating] = useState(false);
   const { colors } = useTheme();
@@ -189,6 +215,7 @@ export function BandExit({ forms }: { forms: ExitForm[] }) {
             writing: current.writing,
           },
         );
+      setAbandon(false);
       setPartner(false);
       setRating(false);
     } catch (e) {
@@ -223,11 +250,17 @@ export function BandExit({ forms }: { forms: ExitForm[] }) {
               {latest && (
                 <View style={layout} testID="exit-result">
                   <Label>
-                    {latest.passed
-                      ? 'Prueba superada'
-                      : latest.prepared
-                        ? 'Resultado de la prueba'
-                        : 'Práctica inicial'}
+                    {latest.disposition === 'abandoned'
+                      ? 'Prueba abandonada'
+                      : latest.disposition === 'retired'
+                        ? 'Prueba anterior archivada'
+                        : latest.passed && !view.credited.includes(latest.token)
+                          ? 'Resultado histórico sin verificar. Necesitas otra situación.'
+                          : latest.passed
+                            ? 'Prueba superada'
+                            : latest.prepared
+                              ? 'Resultado de la prueba'
+                              : 'Práctica inicial'}
                   </Label>
                   <Label>
                     Escucha · {labels[latest.listeningScore]}
@@ -236,6 +269,39 @@ export function BandExit({ forms }: { forms: ExitForm[] }) {
                     {'\n'}Explicación · {labels[latest.explanationScore]}
                     {'\n'}Mensaje · {labels[latest.writingScore]}
                   </Label>
+                </View>
+              )}
+              {view.exhausted && (
+                <Label>
+                  No quedan situaciones nuevas para esta etapa. Conservas tu progreso. Puedes
+                  repetir las misiones de práctica y seguir viajando.
+                </Label>
+              )}
+              {view.remediation && (
+                <View style={layout} testID="exit-repair">
+                  <Heading style={title}>Refuerzo antes de otra situación</Heading>
+                  <Label>
+                    Practica cada punto pendiente. Esta autoevaluación no otorga evidencia
+                    independiente.
+                  </Label>
+                  {view.remediation.skills.map((skill) => (
+                    <View key={skill} style={layout}>
+                      <Label>{repairs[skill][1]}</Label>
+                      <Button
+                        variant="secondary"
+                        loading={busy}
+                        onPress={() =>
+                          void refresh({
+                            action: 'remediate',
+                            token: view.remediation!.token,
+                            skill,
+                          })
+                        }
+                      >
+                        {'Practiqué · ' + repairs[skill][0]}
+                      </Button>
+                    </View>
+                  ))}
                 </View>
               )}
               {view.milestone ? (
@@ -254,7 +320,9 @@ export function BandExit({ forms }: { forms: ExitForm[] }) {
                   )}
                 </>
               ) : (
-                view.due && (
+                view.due &&
+                !view.exhausted &&
+                !view.remediation && (
                   <Label>Próxima prueba · {new Date(view.due).toLocaleString('es-419')}</Label>
                 )
               )}
@@ -262,6 +330,10 @@ export function BandExit({ forms }: { forms: ExitForm[] }) {
           )}
           {form && active && draft && (
             <View testID="exit-form" style={layout}>
+              <Label>
+                {view.stage === 'initial' ? 'Evaluación inicial' : 'Evaluación diferida'} ·{' '}
+                {view.attempts.length + 1}
+              </Label>
               <Heading style={title}>{form.setting}</Heading>
               <Label>{form.brief}</Label>
               {!active.prepared && <Label>Práctica inicial · sin acreditación</Label>}
@@ -390,6 +462,35 @@ export function BandExit({ forms }: { forms: ExitForm[] }) {
                     Finalizar sin evaluación externa
                   </Button>
                 </>
+              )}
+            </View>
+          )}
+          {active && (
+            <View style={layout}>
+              {abandon && (
+                <Label>
+                  Si abandonas, esta situación quedará en el historial y no se podrá volver a usar
+                  como prueba independiente. Para continuar después, pausa la evaluación.
+                </Label>
+              )}
+              <Button
+                variant="ghost"
+                disabled={busy}
+                onPress={() => {
+                  if (!abandon) {
+                    setAbandon(true);
+                    return;
+                  }
+                  stop();
+                  void refresh({ action: 'abandon', token: active.token });
+                }}
+              >
+                {abandon ? 'Confirmar abandono' : 'Abandonar evaluación'}
+              </Button>
+              {abandon && (
+                <Button variant="ghost" onPress={() => setAbandon(false)}>
+                  Seguir con la prueba
+                </Button>
               )}
             </View>
           )}

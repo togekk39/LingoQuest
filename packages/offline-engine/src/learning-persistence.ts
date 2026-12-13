@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { migrateTorontoEvidence } from './toronto-core7';
 import {
   answerOutcomeSchema,
   attemptSchema,
@@ -255,7 +256,10 @@ export function migrateUnifiedLearning(state: LegacyState): OfflineState['unifie
       ...state.unifiedLearning,
       evidence: migrateHongKongRecommendationEvidence(
         state.unifiedLearning.evidence.map((event) =>
-          migrateHongKongReviewEvidence(migrateLisbonWordEvidence(event)),
+          migrateTorontoEvidence(
+            migrateHongKongReviewEvidence(migrateLisbonWordEvidence(event)),
+            state.attempts,
+          ),
         ),
         state.attempts,
       ),

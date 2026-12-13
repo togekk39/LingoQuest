@@ -43,73 +43,83 @@ type Exercise = Extract<TravelStep, { type: 'exercise' }>;
 
 test.use({ viewport: { width: 390, height: 844 } });
 
-test('Toronto retains Core 6 and Voice 2 offline on interruption, then activates verified 7/3 together', async ({
-  page,
-  request,
-  context,
-}) => {
-  test.setTimeout(240_000);
-  const old = await chapterRelease(id, request, '/chapter-packs/catalog-v26.json');
-  const current = await chapterRelease(id, request);
-  const heard = await traceVoiceMedia(page);
-  const system = await traceUnexpectedSystemVoice(page);
-  const catalog = '**/chapter-packs/' + CHAPTER_CATALOG_FILE;
-  const manifest = '/chapter-packs/' + voiceManifestPath(current.entry.voicePack!);
-  const installation = () => installedChapter(page, id);
-  await context.route(catalog, (r) => r.fulfill({ json: old.catalog }));
-  await explore(page);
-  await chapter(page);
-  const card = page.getByTestId('chapter-lesson-toronto');
-  expect(await installation()).toEqual({ core: 6, voice: 2 });
-  const q = old.pack.lesson.question;
-  await card.getByRole('radio', exact(q.options[q.answerIndex])).click();
-  await card.getByRole('button', exact('Comprobar respuesta')).click();
-  await expect(card.getByText(/^¡Muy bien!/)).toBeVisible();
-  const receipt = (await state(page)).unifiedLearning.evidence.find(
-    (e) => e.exerciseId === 'published.toronto.card-1.question' && e.activity === 'answer',
-  );
-  expect(receipt).toMatchObject({
-    materialVersion: 'toronto:6',
-    independent: false,
-    outcome: 'target',
+for (const [core, voice] of [
+  [7, 3],
+  [8, 4],
+])
+  test(`Toronto retains Core 6 and Voice 2 offline on interruption, then activates verified ${core}/${voice} together`, async ({
+    page,
+    request,
+    context,
+  }) => {
+    test.setTimeout(240_000);
+    const old = await chapterRelease(id, request, '/chapter-packs/catalog-v26.json');
+    const current = await chapterRelease(
+      id,
+      request,
+      core === 7 ? '/chapter-packs/catalog-v27.json' : undefined,
+    );
+    const heard = await traceVoiceMedia(page);
+    const system = await traceUnexpectedSystemVoice(page);
+    const catalog = '**/chapter-packs/' + CHAPTER_CATALOG_FILE;
+    const manifest = '/chapter-packs/' + voiceManifestPath(current.entry.voicePack!);
+    const installation = () => installedChapter(page, id);
+    await context.route(catalog, (r) => r.fulfill({ json: old.catalog }));
+    await explore(page);
+    await chapter(page);
+    const card = page.getByTestId('chapter-lesson-toronto');
+    expect(await installation()).toEqual({ core: 6, voice: 2 });
+    const q = old.pack.lesson.question;
+    await card.getByRole('radio', exact(q.options[q.answerIndex])).click();
+    await card.getByRole('button', exact('Comprobar respuesta')).click();
+    await expect(card.getByText(/^¡Muy bien!/)).toBeVisible();
+    const receipt = (await state(page)).unifiedLearning.evidence.find(
+      (e) => e.exerciseId === 'published.toronto.card-1.question' && e.activity === 'answer',
+    );
+    expect(receipt).toMatchObject({
+      materialVersion: 'toronto:6',
+      independent: false,
+      outcome: 'target',
+    });
+    await context.unroute(catalog);
+    if (core === 7) await context.route(catalog, (r) => r.fulfill({ json: current.catalog }));
+    await context.route('**' + manifest, (r) => r.abort('failed'));
+    const failed = page.waitForEvent(
+      'requestfailed',
+      (r) => new URL(r.url()).pathname === manifest,
+    );
+    await page.reload();
+    await failed;
+    await readyOfflineShell(page, context);
+    await chapter(page);
+    expect(await installation()).toEqual({ core: 6, voice: 2 });
+    await expect(page.getByRole('button', exact(adventure))).toHaveCount(0);
+    const { speaker, en } = old.pack.lesson.dialogue[0];
+    const media = findVoiceAsset(old.voices, id, {
+      phrase: en,
+      characterId: getVoiceCharacterId(id, speaker),
+      purpose: 'lesson-dialogue',
+      context: 'card-1:dialogue:1',
+    })!;
+    const play = async () => {
+      const before = (await heard()).length;
+      await card.getByRole('button', exact('Escuchar ' + en)).click();
+      await expect.poll(async () => (await heard()).slice(before)).toContain(media.asset.sha256);
+      expect(await system()).toBe(0);
+    };
+    await play();
+    await context.unroute('**' + manifest);
+    await context.setOffline(false);
+    await page.reload();
+    await expect.poll(installation, { timeout: initialChapterTimeout }).toEqual({ core, voice });
+    await readyOfflineShell(page, context);
+    await page.reload();
+    await chapter(page);
+    await expect(page.getByRole('button', exact(adventure))).toBeVisible();
+    await play();
+    expect((await state(page)).unifiedLearning.evidence).toContainEqual(receipt);
+    expect((await progress(page))?.travel.stamps.toronto).toBeUndefined();
   });
-  await context.unroute(catalog);
-  await context.route('**' + manifest, (r) => r.abort('failed'));
-  const failed = page.waitForEvent('requestfailed', (r) => new URL(r.url()).pathname === manifest);
-  await page.reload();
-  await failed;
-  await readyOfflineShell(page, context);
-  await chapter(page);
-  expect(await installation()).toEqual({ core: 6, voice: 2 });
-  await expect(page.getByRole('button', exact(adventure))).toHaveCount(0);
-  const { speaker, en } = old.pack.lesson.dialogue[0];
-  const media = findVoiceAsset(old.voices, id, {
-    phrase: en,
-    characterId: getVoiceCharacterId(id, speaker),
-    purpose: 'lesson-dialogue',
-    context: 'card-1:dialogue:1',
-  })!;
-  const play = async () => {
-    const before = (await heard()).length;
-    await card.getByRole('button', exact('Escuchar ' + en)).click();
-    await expect.poll(async () => (await heard()).slice(before)).toContain(media.asset.sha256);
-    expect(await system()).toBe(0);
-  };
-  await play();
-  await context.unroute('**' + manifest);
-  await context.setOffline(false);
-  await page.reload();
-  await expect
-    .poll(installation, { timeout: initialChapterTimeout })
-    .toEqual({ core: 7, voice: 3 });
-  await readyOfflineShell(page, context);
-  await page.reload();
-  await chapter(page);
-  await expect(page.getByRole('button', exact(adventure))).toBeVisible();
-  await play();
-  expect((await state(page)).unifiedLearning.evidence).toContainEqual(receipt);
-  expect((await progress(page))?.travel.stamps.toronto).toBeUndefined();
-});
 
 test('Toronto direct Study repairs a wrong resource and confirms independently offline', async ({
   page,
@@ -216,7 +226,7 @@ async function answer(
         assetId: asset.assetId,
         digest: asset.asset.sha256,
         mode: 'independent',
-        revision: 3,
+        revision: 4,
       });
     }
   }
@@ -227,10 +237,11 @@ async function answer(
   } else {
     const custom: Record<string, string> = {
       'toronto-surname': 'M U N with a tilde O zed',
-      'toronto-request': 'I’d like to reschedule booking T42 to ten because I work.',
-      'toronto-confirm-booking': 'I confirm booking T42 for eleven. The fee is CAD 5.',
-      'toronto-schedule': 'We’re meeting Sam at two and still meeting Luz at three.',
-      'toronto-reply': "Hi Taylor, I work, so I can't come at six. Seven works for me. Thanks!",
+      'toronto-request': 'I’d like to reschedule booking T42 to 10:00 a.m. because I work.',
+      'toronto-confirm-booking': 'I confirm booking T42 for 11:00 a.m. The fee is CAD 5.',
+      'toronto-schedule': 'We’re meeting Sam at 14:00 and still meeting Luz at 15:00.',
+      'toronto-reply':
+        "Hi Taylor, I work, so I can't come at six p.m. Seven p.m. works for me. Thanks!",
       'toronto-exchange': 'Could I exchange the bag for a blue one on Friday, please?',
     };
     if (step.exercise.spelling) {
@@ -253,7 +264,7 @@ async function answer(
 }
 
 async function transfer(page: Page, form: ExitForm, index: number, voices: VoicePackManifest) {
-  await click(page, 'Ver mi evaluación A2');
+  if (index !== 1) await click(page, 'Ver mi evaluación A2');
   await click(page, 'Iniciar prueba independiente');
   const open = async () => (await progress(page))!.bandExit!;
   const expected = findVoiceAsset(voices, id, {
@@ -268,20 +279,26 @@ async function transfer(page: Page, form: ExitForm, index: number, voices: Voice
     .toBe(expected.asset.sha256);
   for (const q of [...form.listening, ...form.information]) {
     const row = page.getByText(new RegExp(q.prompt.replace(/[?]/g, '\\?') + '$')).locator('..');
-    await row.getByRole('button', exact(q.options[q.correct])).click();
+    const option = index === 0 && q === form.information[0] ? (q.correct + 1) % 3 : q.correct;
+    await row.getByRole('button', exact(q.options[option])).click();
   }
-  const message = index
-    ? 'Ren, I corrected the order to two adult bikes. Meet me at the shop at four on Sunday. We both need photo ID.'
-    : 'Jo, I corrected the booking to four people. We’re meeting in the garden room on Wednesday from eleven to twelve. Bring your library card.';
+  const message =
+    index === 1
+      ? 'Please change ticket F28 to one adult and one child. My daughter is eight and travels free with me. Could we take the Bay Street boat on Tuesday at 10 a.m. at no extra cost?'
+      : index
+        ? 'Ren, I corrected the order to two adult bikes. Meet me at the shop at four on Sunday. We both need photo ID.'
+        : 'Jo, I corrected the booking to four people. We’re meeting in the garden room on Wednesday from eleven to twelve. Bring your library card.';
   const input = page.getByRole('textbox', exact('Mensaje independiente'));
   await input.fill(message);
   if (!index) {
     await expect.poll(async () => (await open()).active?.writing).toBe(message);
+    const before = (await open()).active!;
     await click(page, 'Pausar evaluación');
     await page.reload();
     await chapter(page);
     await click(page, 'Ver mi evaluación A2');
     await expect(input).toHaveValue(message);
+    expect((await open()).active).toEqual(before);
   }
   await click(page, 'Entregar respuestas y pasar a la parte oral');
   await expect(input).toHaveCount(0);
@@ -301,29 +318,41 @@ async function transfer(page: Page, form: ExitForm, index: number, voices: Voice
     }
   }
   await click(page, 'Confirmo que observé las tareas sin ayuda');
-  await expect(page.getByTestId('exit-result')).toContainText('Prueba superada');
+  await expect(page.getByTestId('exit-result')).toContainText(
+    index ? 'Prueba superada' : 'Resultado de la prueba',
+  );
   const results = await open();
   expect(results.attempts[index]).toMatchObject({
-    passed: true,
+    passed: index > 0,
+    stage: index === 2 ? 'delayed' : 'initial',
     formId: form.id,
     writing: message,
     interactionScore: 'passed',
     explanationScore: 'passed',
     writingScore: 'passed',
     listeningScore: 'passed',
-    readingScore: 'passed',
+    readingScore: index ? 'passed' : 'missed',
   });
+  expect(new Set(results.attempts.map((a) => a.formId)).size).toBe(index + 1);
+  expect(new Set(results.attempts.map((a) => a.digest)).size).toBe(index + 1);
   if (!index) {
+    await expect(page.getByTestId('exit-repair')).toContainText('Refuerzo');
+    await expect(page.getByRole('button', exact('Iniciar prueba independiente'))).toHaveCount(0);
+    expect(results.attempts[0].needs).toEqual(['reading']);
+    await click(page, 'Practiqué · Lectura');
+    await expect.poll(async () => (await open()).attempts[0].repaired).toEqual(['reading']);
+  } else if (index === 1) {
+    expect(results.due).toBe(new Date(results.attempts[1].finishedAt + 7 * ms).toISOString());
     await expect(page.getByText(/^Próxima prueba/)).toBeVisible();
     await expect(page.getByRole('button', exact('Iniciar prueba independiente'))).toHaveCount(0);
-    await page.clock.setFixedTime(new Date(results.attempts[0].finishedAt + 7 * ms + 1000));
+    await page.clock.setFixedTime(new Date(results.attempts[1].finishedAt + 7 * ms + 1000));
     await page.reload();
     await chapter(page);
   } else
     await expect(page.getByText('Meta de aprendizaje A2 lograda', { exact: true })).toBeVisible();
 }
 
-test('Toronto offline Story resumes, saves London once and tests both independent exit forms at 390 × 844', async ({
+test('Toronto offline Story resumes, saves London once and repairs a failed exit and passes fresh initial and delayed forms at 390 × 844', async ({
   page,
   context,
   request,
@@ -413,7 +442,7 @@ test('Toronto offline Story resumes, saves London once and tests both independen
   await close(page);
   await chapter(page);
   const receipts = (await state(page)).unifiedLearning.evidence.filter(
-    (e) => e.materialVersion === 'toronto:7',
+    (e) => e.materialVersion === 'toronto:8',
   );
   expect(
     receipts.filter((e) => e.activity === 'answer' && e.independent && e.listening),
@@ -421,8 +450,12 @@ test('Toronto offline Story resumes, saves London once and tests both independen
   expect(
     receipts.some((e) => e.independent && e.targets.some((t) => t.dimension === 'speaking')),
   ).toBe(false);
-  for (const [i, form] of pack.story!.chapter.exitForms!.entries())
+  const forms = pack.story!.chapter.exitForms!;
+  for (const [i, form] of [forms[0], forms[2], forms[1]].entries())
     await transfer(page, form, i, voices);
+  const history = (await progress(page))!.bandExit!.attempts;
+  expect(history[2].startedAt - history[1].finishedAt).toBeGreaterThanOrEqual(7 * ms);
+  expect(saved.travel.agreements?.['toronto-invite']).toMatchObject({ time: '19:00' });
   expect((await progress(page))?.story?.inventory).toEqual(saved.story?.inventory);
   expect(await system()).toBe(0);
   expect((await heard()).length).toBeGreaterThan(0);

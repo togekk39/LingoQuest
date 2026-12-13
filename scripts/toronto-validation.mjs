@@ -4,9 +4,21 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { tsImport } from 'tsx/esm/api';
+const { canonicalStringify, sha256Hex, CHAPTER_CATALOG_FILE } = await tsImport(
+  '@lingoquest/course-pack',
+  import.meta.url,
+);
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = (path) => readFileSync(join(root, path), 'utf8');
-const core = JSON.parse(read('apps/mobile/public/chapter-packs/7/toronto.json'));
+const packs = 'apps/mobile/public/chapter-packs/';
+const catalog = JSON.parse(read(packs + CHAPTER_CATALOG_FILE));
+const entry = catalog.chapters.toronto;
+assert.equal(entry.revision, 8);
+assert.equal(entry.voicePack.revision, 4);
+const body8 = read(packs + '8/toronto.json');
+assert.equal(sha256Hex(body8), entry.sha256);
+const core = JSON.parse(body8);
 const { chapter, practice, audit, supportingLessons: lessons, challenges, adventure } = core.story;
 const coverage = read('docs/PHASE_5D_VOICE_COVERAGE.tsv')
   .trimEnd()
@@ -16,7 +28,7 @@ const columns = coverage.shift();
 const voice = coverage
   .filter((r) => r[0] === 'toronto')
   .map((r) => Object.fromEntries(columns.map((k, i) => [k, r[i]])));
-assert.equal(voice.length, 323);
+assert.equal(voice.length, 327);
 assert.ok(
   voice.every((r) => r.current_packaged_playable === 'true' && r.current_sha256.length === 64),
 );
@@ -41,7 +53,11 @@ const rows = [
     'reject_rechazar',
     'help_ayuda',
     'error_repair_error_refuerzo',
-    'voice_3_asset_ids_audios',
+    'voice_4_asset_ids_audios',
+    'clock_hours_horas',
+    'communication_only_solo_comunicación',
+    'answer_targets_objetivos_por_respuesta',
+    'form_sha256_prueba',
     'sha256',
   ],
 ];
@@ -62,6 +78,10 @@ function record({
   error = '',
   digest = '',
   key = id,
+  clockHours = [],
+  communication = [],
+  groups = [],
+  formDigest = '',
 }) {
   const clips = voice
     .filter((r) => r.activity_id === key || r.activity_id.startsWith(key + '/'))
@@ -82,6 +102,12 @@ function record({
     help,
     error,
     [...new Set(clips)].join(' | '),
+    clockHours.map((h) => String(h).padStart(2, '0') + ':00').join(' / '),
+    communication.join(' | '),
+    groups
+      .map((g) => g.targets.map((t) => t.dimension).join('+') + ' · ' + g.answers.join(' / '))
+      .join(' | '),
+    formDigest,
     digest,
   ]);
 }
@@ -161,7 +187,7 @@ function item(path, step, objective, challenge = false) {
       .join(' | '),
     dimension:
       stageTargets ??
-      ex?.dimension ??
+      (challenge ? key + '[' + ex.dimension + ']' : ex?.dimension) ??
       (step.type === 'speak' ? 'speaking / oral · practice / práctica' : 'exposure / exposición'),
     model: ex?.spelling
       ? 'Muñoz → M U N with a tilde O zed'
@@ -169,6 +195,9 @@ function item(path, step, objective, challenge = false) {
     count: ex?.spelling ? 'A–Z' : ex?.acceptedAnswers.length,
     reject: ex?.spelling ? 'M U Ñ O S' : rejected.slice(0, 4).join(' | '),
     help: ex?.feedbackEs,
+    clockHours: ex?.clockHours,
+    communication: ex?.communicationOnly?.answers,
+    groups: step.answerEvidence,
     error: ex?.learning?.errors?.join(' | '),
     digest,
   });
@@ -222,11 +251,16 @@ for (const d of adventure.dialogues)
     model: d.npcId,
     digest: sha(d),
   });
+for (const stage of ['initial', 'delayed'])
+  assert.equal(chapter.exitForms.filter((f) => f.stage === stage).length, 3);
 for (const form of chapter.exitForms) {
+  const { stage, ...taskBody } = form;
+  const formDigest = sha256Hex(canonicalStringify(taskBody));
   const base = {
     path: form.id,
+    formDigest,
     objective: 'lq-toronto-messages.a2-check',
-    stage: 'independent / independiente',
+    stage: stage === 'initial' ? 'initial / inicial' : 'delayed / diferida',
     requires: chapter.missions.flatMap((m) =>
       m.steps.filter((s) => s.type === 'teach').map((s) => ({ id: s.id })),
     ),

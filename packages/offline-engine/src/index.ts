@@ -547,7 +547,7 @@ function installedHomeAdventure() {
   return cachedHomeAdventure;
 }
 
-import { bandExitSchema, bandExit } from './band-exit';
+import { bandExitSchema, bandExit, mergeExitHistory } from './band-exit';
 export type { ExitView, ExitCommand, ExitResponse, Rating, Ratings } from './band-exit';
 const chapterProgressSchema = z
   .object({
@@ -1859,7 +1859,8 @@ export class OfflineEngine {
       const progress = journey() as ChapterProgress;
       const receipts = state.unifiedLearning.evidence.filter(
         (e) =>
-          e.materialVersion === adventure.version &&
+          (e.materialVersion === adventure.version ||
+            (adventure.version === 'toronto:8' && e.materialVersion === 'toronto:7')) &&
           e.format === 'instruction' &&
           e.activity === 'introduced' &&
           e.timestamp <= now &&
@@ -1885,18 +1886,6 @@ export class OfflineEngine {
         ),
       );
       const stateForExit = (progress.bandExit ??= { attempts: [] });
-      const pending = stateForExit.active;
-      if (pending?.playback && (method === 'GET' || pending.sealed)) {
-        const form = activeChapter.exitForms.find(({ id }) => id === pending.formId);
-        if (
-          form &&
-          !(await this.currentListeningPlayback(
-            travelListeningItem(activeChapter.id, form.id, form.audio),
-            pending.playback,
-          ))
-        )
-          delete pending.playback;
-      }
       return done(
         await bandExit(
           stateForExit,
@@ -1906,6 +1895,7 @@ export class OfflineEngine {
           now,
           this.id,
           (item, proof) => this.verifyListeningPlayback(item, proof),
+          async (item, proof) => !!(await this.currentListeningPlayback(item, proof)),
           method === 'POST' ? body : undefined,
         ),
       );
@@ -3277,6 +3267,13 @@ export class OfflineEngine {
         runs: {},
         runRequests: {},
       } as OfflineState;
+      for (const [chapterId, local] of Object.entries(state.chapterProgress ?? {})) {
+        if (!local.bandExit) continue;
+        const chapters = (next.chapterProgress ??= {});
+        const dest = own(chapters, chapterId) ?? { travel: emptyTravel() };
+        dest.bandExit = mergeExitHistory(local.bandExit, dest.bandExit, now);
+        set(chapters, chapterId, dest);
+      }
       const journeys = Object.values(next.chapterProgress ?? {}).flatMap(({ travel, study }) => [
         travel,
         study,
