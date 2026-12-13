@@ -82,3 +82,74 @@ npm run voices:verify-integrity
 npm run voices:verify
 npm run packs:chapters -- --verify
 ```
+
+### Hong Kong RPG delivery
+
+Catalog v23 selects Hong Kong core revision 20 and voice revision 4 under `new-york`. The original card keeps its revision 19 identity and U08 retains its published IDs and material. Voice revision 4 supports core revisions 19 and 20. The publisher checks the two cores, confirms the same card and U08 material, retains the previous asset records and aliases, and adds the verified recordings for the RPG. Older clients keep using catalog v22 and voice revision 3. [Catalog v23](../apps/mobile/public/chapter-packs/catalog-v23.json) · [Voice revision 4](../apps/mobile/public/chapter-packs/voice/new-york/4.json) · [Hong Kong validation](PHASE_5D_HONG_KONG_VALIDATION.md)
+
+Use the Phase 5D-3C source, the checked-in catalog v22 artifacts and the pinned voice environment and models. The staged audit reads the new core with the catalog v22 media to generate the inventory before the new manifest exists. Render the full chapter inventory, including fixed and conditional NPC replies and the designated listening recordings. [Pinned voice setup](THIRD_PARTY_VOICE_RESOURCES.md#reproduce-the-comparison)
+
+```sh
+mkdir -p work
+CHAPTER_PACK_REVISION=20 npm run packs:chapters -- --chapter=new-york --core-only
+npm run --silent voices:audit -- --requirements \
+  --staged-hong-kong=apps/mobile/public/chapter-packs/20/new-york.json > work/hong-kong-voice.json
+work/voice-env/bin/python -B scripts/render-voice.py --requirements work/hong-kong-voice.json \
+  --models-dir work/voice-models --output work/hong-kong-voice-render
+npx tsx scripts/publish-hong-kong-voice.ts work/hong-kong-voice.json work/hong-kong-voice-render
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+```
+
+### Hong Kong acceptance corrections
+
+Catalog v24 pairs Hong Kong core revision 21 with voice revision 5. Core 21 carries the revised answers, learning targets and review items with the original `new-york:19` card and U08 material. The publisher checks each required recording against the voice 4 manifest before publishing the compatibility extension for core revisions 19, 20 and 21. The asset IDs, digests, aliases and chunks carry forward from voice 4. Catalog v23 still points to core 20 and voice 4. [Catalog v24](../apps/mobile/public/chapter-packs/catalog-v24.json) · [Hong Kong acceptance corrections](PHASE_5D_HONG_KONG_VALIDATION.md#pr-42-acceptance-corrections)
+
+With the active catalog pointer set to v24, build the updated core and publish the verified compatibility manifest. The new manifest revision gives the player a new playback receipt scope. When playback must be repeated, preserve the unfinished answer and its aids.
+
+```sh
+CHAPTER_PACK_REVISION=21 npm run packs:chapters -- --chapter=new-york --core-only
+npx tsx scripts/publish-compatible-voice.ts new-york 21 5
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+```
+
+### Hong Kong final acceptance fix
+
+Catalog v25 pairs Hong Kong core revision 22 with voice revision 6. Core 22 carries the taxi and MTR recommendation variants, the scoped evidence targets and the matching recommendation repair. The original card retains `new-york:19` and U08 retains its published material. Catalog v24 continues to identify core 21 and voice 5. [Catalog v25](../apps/mobile/public/chapter-packs/catalog-v25.json) · [Final acceptance fix](PHASE_5D_HONG_KONG_VALIDATION.md#pr-42-final-acceptance-fix)
+
+With the active catalog pointer set to v25, build core 22 and publish the compatibility manifest. The publisher verifies each required recording against voice 5 before extending compatibility to cores 19, 20, 21 and 22. The asset IDs, digests, aliases and download chunks carry forward. The active manifest revision governs the listening receipt, and an unfinished listening answer and its aids can resume when playback needs to be repeated. [Voice 6](../apps/mobile/public/chapter-packs/voice/new-york/6.json) · [Voice upgrade test](../packages/offline-engine/test/hong-kong-voice-upgrade.test.ts)
+
+```sh
+CHAPTER_PACK_REVISION=22 npm run packs:chapters -- --chapter=new-york --core-only
+npx tsx scripts/publish-compatible-voice.ts new-york 22 6
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+```
+
+### Hong Kong recommendations · Catalog v26
+
+The new Hong Kong core shares the same recommendation forms across the adventure and adaptive review. The other 19 chapters keep their entries. The full Hong Kong download is 6,388,120 bytes, including the unchanged 5,183,136 media bytes. Core 19 remains the reference for the original card. Catalog v25 and earlier releases remain immutable. [Validation](PHASE_5D_HONG_KONG_VALIDATION.md)
+
+| File / Archivo                                                       |  Bytes | SHA-256                                                            |
+| -------------------------------------------------------------------- | -----: | ------------------------------------------------------------------ |
+| [Catalog v26](../apps/mobile/public/chapter-packs/catalog-v26.json)  |   7717 | `5373d9f1fbd222dc995b8d0cadcd7f87c83f59b812c686314455d22bf2189db6` |
+| [Core 23](../apps/mobile/public/chapter-packs/23/new-york.json)      | 906216 | `e842fe855a5378edd162df8fee246ea3bce4f51c3adb797bb61c97847a2a944c` |
+| [Voice 7](../apps/mobile/public/chapter-packs/voice/new-york/7.json) | 298768 | `9dfcd9d3185b7bc9fcc02c5781ac63c3f7318bd06128173eb2a31975332ea5d3` |
+
+To reproduce the publication from v25 in a clean staging directory, use the v26 catalog pointer and the following commands. The publisher verifies the existing recordings and extends compatibility to cores 19 through 23.
+
+```sh
+CHAPTER_PACK_REVISION=23 npm run packs:chapters -- --chapter=new-york --core-only
+npx tsx scripts/publish-compatible-voice.ts new-york 23 7
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+```

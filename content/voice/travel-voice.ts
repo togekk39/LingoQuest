@@ -51,13 +51,29 @@ const miamiListeningSpeakers: Readonly<Record<string, string>> = {
   'miami-ready-listen-later': 'narrator',
 };
 
+const hongKongListeningSpeakers: Readonly<Record<string, string>> = Object.fromEntries(
+  Object.entries({
+    compare: 'new-york.mei',
+    'best-route': 'sam',
+    routes: 'new-york.mei',
+    interview: 'luz',
+  }).flatMap(([topic, characterId]) =>
+    ['', '-guided', '-confirm', '-later'].map((suffix) => [
+      `hong-kong-${topic}-listen${suffix}`,
+      characterId,
+    ]),
+  ),
+);
+
 export function travelListeningVoice(chapterId: string, activityId: string) {
   const speakers =
     chapterId === 'home'
       ? homeListeningSpeakers
       : chapterId === 'miami'
         ? miamiListeningSpeakers
-        : undefined;
+        : chapterId === 'new-york'
+          ? hongKongListeningSpeakers
+          : undefined;
   if (!speakers || !Object.hasOwn(speakers, activityId)) return;
   const characterId = speakers[activityId];
   return { characterId, context: `${chapterId}/${activityId}@voice-1` };

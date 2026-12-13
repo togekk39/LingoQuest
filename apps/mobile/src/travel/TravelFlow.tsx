@@ -30,6 +30,7 @@ import {
   planTurnReady,
   preparationCanSelect,
   preparationTurnReady,
+  routeTurnReady,
   travelListeningItem,
   travelStepVocabulary,
   travelStoryReply,
@@ -75,6 +76,7 @@ import { useChapterAudio } from './useChapterAudio';
 import { EventJournal } from './EventJournal';
 import { PreparationBoard } from './PreparationBoard';
 import { PlanBoard } from './PlanBoard';
+import { RouteBoard } from './RouteBoard';
 import { TeamBoard } from './TeamBoard';
 import { ScenarioBoard } from './ScenarioBoard';
 import { illustrations, placeIllustration } from './illustrations';
@@ -349,19 +351,30 @@ export function TravelFlow({
     current.scenario && 'kind' in current.scenario && current.scenario.kind === 'preparation'
       ? current.scenario
       : undefined;
+  const route = scenario && 'kind' in scenario && scenario.kind === 'route' ? scenario : undefined;
+  const routeTurn = scenarioTurn?.action === 'route' ? scenarioTurn : undefined;
+  const routeState =
+    current.scenario && 'kind' in current.scenario && current.scenario.kind === 'route'
+      ? current.scenario
+      : undefined;
   const isInquiry = scenarioTurn?.action === 'inquire';
   const moreQuestions =
     !!(isInquiry && timeline && !eventScenarioReady(timeline, eventState)) ||
     !!(teamTurn && !teamTurnReady(teamTurn, teamState)) ||
     !!(plan && planTurn && !planTurnReady(planTurn, plan, planState)) ||
-    !!(preparationTurn && !preparationTurnReady(preparationTurn, preparationState));
+    !!(preparationTurn && !preparationTurnReady(preparationTurn, preparationState)) ||
+    !!(route && routeTurn && !routeTurnReady(route, routeTurn, routeState));
   const planningOrder = scenarioTurn?.action === 'request' && !scenarioResultAccepted;
   const showScenarioMenu =
     planningOrder ||
     (scenarioTurn?.action === 'replace' && !scenarioResultAccepted) ||
     (current.scenario?.phase === 'menu' && step.type === 'exercise' && !step.exercise.passage);
   const storyReply =
-    step.type === 'exercise' && (embedded || step.storyReplies || scenarioTurn)
+    step.type === 'exercise' &&
+    (embedded ||
+      step.storyReplies ||
+      scenarioTurn ||
+      (chapter.id === 'new-york' && step.storyReply))
       ? travelStoryReply(step, current)
       : undefined;
   const replyPhrase = storyReply?.line.en;
@@ -860,6 +873,24 @@ export function TravelFlow({
                   void act({ action: 'scenarioSpeaker', token: current.token, personId })
               : undefined
           }
+        />
+      )}
+      {route && routeState && !prerequisiteBlocked && (routeTurn || current.finished) && (
+        <RouteBoard
+          definition={route}
+          state={routeState}
+          intent={current.finished ? undefined : routeTurn?.intent}
+          selectedId={
+            current.scenarioSpeaker ??
+            route.travelers.find(({ id }) => !routeState.known.includes(id))?.id
+          }
+          onSelect={
+            routeTurn?.intent === 'inquire'
+              ? (personId) =>
+                  void act({ action: 'scenarioSpeaker', token: current.token, personId })
+              : undefined
+          }
+          disabled={busy || !!current.result}
         />
       )}
       {preparation &&

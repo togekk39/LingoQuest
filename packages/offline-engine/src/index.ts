@@ -59,7 +59,12 @@ import {
   type RunView,
   type User,
 } from '@lingoquest/contracts';
-import { route as travelRoute, lisbonMiamiHandoff, salvadorLisbonHandoff } from './travel-route';
+import {
+  route as travelRoute,
+  lisbonMiamiHandoff,
+  miamiHongKongHandoff,
+  salvadorLisbonHandoff,
+} from './travel-route';
 import {
   chapter,
   chapterStory,
@@ -111,9 +116,11 @@ import type { TravelChapter, TravelExerciseStep } from './travel-content';
 import { travelStepVocabulary } from './travel-vocabulary';
 import { rpgAnswerTargets } from './rpg-answer-evidence';
 import { rpgScenarioDigest, type ScenarioVerdict } from './scenario';
+import { revisedHongKongReview } from './hong-kong-review-revision';
 import {
   emptyUnifiedLearning,
   getUnifiedMastery,
+  gradableReviewAnswer,
   learningEvidenceOutcome,
   masteryAtLeast,
   recordUnifiedEvidence,
@@ -177,10 +184,11 @@ import {
 import { recordSpeechPractice } from './speech-learning';
 import {
   activeTravelCourse,
+  adventureChallengeTracks,
   availableTravelRanks,
   HOME_TRAVEL_TRACK,
+  HONG_KONG_TRAVEL_TRACK,
   MIAMI_TRAVEL_TRACK,
-  miamiChallengeCourse,
   travelChallengeItems,
 } from './travel-challenges';
 import {
@@ -210,6 +218,7 @@ export { homeContentFromPack } from './home-pack';
 export * from './learning-evidence';
 export * from './learning-registry';
 export { formatPlanTime, planTurnReady, type PlanScenarioState } from './plan-scenario';
+export { routePlanDetails, routeTurnReady, type RouteScenarioState } from './route-scenario';
 export { learningErrorFeedback } from './travel-learning';
 export { learningSkills, travelConcepts, travelCurriculum } from './travel-curriculum';
 export type { TravelReviewRow } from './travel-review';
@@ -231,6 +240,7 @@ export {
   salvadorLisbonHandoff,
   lisbonMiamiHandoff,
   miamiHongKongHandoff,
+  hongKongTorontoHandoff,
   type Destination,
   type HomeCountry,
 } from './travel-route';
@@ -1022,6 +1032,10 @@ const quickCheckpointSchema = z
       .strict()
       .optional(),
     reviewKey: z.string().min(1).max(250).optional(),
+    assessmentDigest: z
+      .string()
+      .regex(/^[a-f0-9]{64}$/)
+      .optional(),
   })
   .strict();
 type QuickCheckpoint = z.infer<typeof quickCheckpointSchema>;
@@ -1367,7 +1381,9 @@ export class OfflineEngine {
                 ? Object.keys(state.chapterProgress ?? {})
                 : [],
           );
-          if (isChallenge) ids.add('miami');
+          if (isChallenge) {
+            for (const { chapterId } of adventureChallengeTracks) ids.add(chapterId);
+          }
           const adventures = new Map<string, InstalledAdventure>();
           const home =
             !requested &&
@@ -1468,6 +1484,11 @@ export class OfflineEngine {
         feedbackEs: 'Abre el encuentro para continuar esta conversación.',
       });
     const outcome = scenarioVerdict?.outcome ?? judgeAnswer(exercise, parsed.answer, playerName);
+    const needsStatement =
+      !scenarioVerdict &&
+      outcome === 'ungradable' &&
+      !exercise.ungradable &&
+      exercise.answerIntent === 'statement';
     const correct = outcome === 'target';
     const now = this.clock();
     const learning =
@@ -1489,15 +1510,27 @@ export class OfflineEngine {
       exercise.type === 'meaning' && exercise.vocabularyIds?.length === 1;
     const checksErrors =
       context.errors ?? (exercise.spelling ? ['letter_order'] : exerciseCheckedErrors(exercise));
+    const contextError =
+      outcome === 'context_mismatch' && context.authored?.reviewedDigest && learning
+        ? context.authored.step.errorTargets
+          ? checksErrors.find(
+              (error) =>
+                context.authored?.step.errorTargets?.[error]?.length &&
+                learning.errorAnswers?.[error]?.some((sample) =>
+                  equivalentAnswerText(parsed.answer.text ?? '', sample),
+                ),
+            )
+          : learning.errorAnswers?.past_order?.some((sample) =>
+                equivalentAnswerText(parsed.answer.text ?? '', sample),
+              )
+            ? 'past_order'
+            : undefined
+        : undefined;
     const errorType = scenarioVerdict
       ? scenarioVerdict.error
-      : outcome === 'context_mismatch' &&
-          context.authored?.reviewedDigest &&
-          learning?.errorAnswers?.past_order?.some((sample) =>
-            equivalentAnswerText(parsed.answer.text ?? '', sample),
-          )
-        ? 'past_order'
-        : !formCorrect && outcome !== 'ungradable' && outcome !== 'context_mismatch'
+      : outcome === 'context_mismatch'
+        ? contextError
+        : !formCorrect && outcome !== 'ungradable'
           ? (introduction?.error ??
             (exercise.spelling ? 'letter_order' : undefined) ??
             (assessesLexicalSense &&
@@ -1542,16 +1575,18 @@ export class OfflineEngine {
         : { missing: [] };
     const evidenceOutcome =
       context.evidenceOutcome ?? (prerequisites?.missing.length === 0 ? undefined : 'ungradable');
-    const evidencedTargets = scenarioVerdict
-      ? (scenarioVerdict.targets ?? [])
-      : outcome === 'context_mismatch' && errorType === 'past_order'
-        ? (context.authored?.step.targets ?? []).filter(
-            ({ targetId, dimension }) =>
-              targetId === learning?.conceptId && dimension === 'grammar_production',
-          )
-        : context.authored?.step.targets
-          ? rpgAnswerTargets(context.authored.step, parsed.answer, outcome, errorType)
-          : exerciseEvidenceTargets(exercise, lesson.id, parsed.answer);
+    const evidencedTargets = needsStatement
+      ? []
+      : scenarioVerdict
+        ? (scenarioVerdict.targets ?? [])
+        : outcome === 'context_mismatch' && errorType === 'past_order'
+          ? (context.authored?.step.targets ?? []).filter(
+              ({ targetId, dimension }) =>
+                targetId === learning?.conceptId && dimension === 'grammar_production',
+            )
+          : context.authored?.step.targets
+            ? rpgAnswerTargets(context.authored.step, parsed.answer, outcome, errorType)
+            : exerciseEvidenceTargets(exercise, lesson.id, parsed.answer);
     const actualAlternative =
       !!scenarioVerdict?.targets?.length && outcome === 'communication_only';
     recordUnifiedEvidence(state.unifiedLearning, {
@@ -1634,7 +1669,10 @@ export class OfflineEngine {
             (communicates
               ? (exercise.communicationOnly?.feedbackEs ??
                 'Lograste comunicarte. Puedes practicar la expresión indicada.')
-              : (exercise.ungradable?.feedbackEs ?? 'Faltan datos para evaluar esta respuesta.'))),
+              : needsStatement
+                ? 'Escribe tu respuesta como una afirmación para que podamos anotarla.'
+                : (exercise.ungradable?.feedbackEs ??
+                  'Faltan datos para evaluar esta respuesta.'))),
         xpAwarded: 0,
         pending: false,
       };
@@ -2184,12 +2222,18 @@ export class OfflineEngine {
       const travel = (progress.travel ??= emptyTravel());
       const firstVisit = method === 'GET' && route === '/v1/story' && !progress.story;
       const story = (progress.story ??= emptyStory(definition));
-      if (firstVisit && activeChapter.id === lisbonMiamiHandoff.destinationId) {
-        const { sourceId, postcardId, readEvent } = lisbonMiamiHandoff;
+      const incomingHandoff = [lisbonMiamiHandoff, miamiHongKongHandoff].find(
+        ({ destinationId }) =>
+          destinationId === activeChapter.id &&
+          method === 'GET' &&
+          (firstVisit || destinationId === miamiHongKongHandoff.destinationId),
+      );
+      if (incomingHandoff) {
+        const { sourceId, postcardId, readEvent } = incomingHandoff;
         const prior = own(state.chapterProgress ?? {}, sourceId)?.story;
         if (prior?.events[readEvent] && own(prior.inventory, postcardId)) {
           set(story.events, readEvent, true);
-          set(story.inventory, postcardId, { used: false });
+          if (!own(story.inventory, postcardId)) set(story.inventory, postcardId, { used: false });
         }
       }
       if (story.revision > definition.revision)
@@ -2524,9 +2568,7 @@ export class OfflineEngine {
       const recentExercises = () =>
         (recent ??= new Set(
           state.unifiedLearning.evidence.flatMap((event) =>
-            event.source !== 'placement' &&
-            event.activity === 'answer' &&
-            learningEvidenceOutcome(event) !== 'ungradable' &&
+            gradableReviewAnswer(event, adventureExercises.get(event.exerciseId)?.version) &&
             event.timestamp <= now &&
             now - event.timestamp < dayMs
               ? [event.exerciseId]
@@ -2602,6 +2644,12 @@ export class OfflineEngine {
         (!target && isWaiting(scope) ? { ...scope, saved: undefined } : scope);
       const previous = slot.saved;
       const savedAuthored = previous && adventureExercises.get(previous.exerciseId);
+      const revisedAssessment =
+        previous &&
+        savedAuthored?.reviewedDigest &&
+        (previous.assessmentDigest
+          ? previous.assessmentDigest !== savedAuthored.reviewedDigest
+          : revisedHongKongReview(previous.exerciseId, savedAuthored.version));
       const remove = (key: string | undefined) => {
         if (key) delete checkpoints[key];
         else delete state[checkpointKey];
@@ -2779,16 +2827,27 @@ export class OfflineEngine {
         remediation?: QuickCheckpoint['remediation'],
         retry = false,
       ) => {
+        const assessmentDigest = adventureExercises.get(exercise.id)?.reviewedDigest;
+        const carry =
+          revisedAssessment && previous && !previous.result && previous.exerciseId === exercise.id;
         const saved: QuickCheckpoint = {
           token: this.id(),
           lessonId: lesson.id,
           exerciseId: exercise.id,
-          answer: {},
+          answer: carry ? previous.answer : {},
           starter,
           reason,
           reviewKey,
           remediation,
           ...(retry && { retry }),
+          ...(assessmentDigest && { assessmentDigest }),
+          ...(carry && {
+            hint: previous.hint,
+            transcript: previous.transcript,
+            guidedListening: previous.guidedListening,
+            prerequisite: previous.prerequisite,
+            retry: previous.retry,
+          }),
         };
         save(saved);
         return done(forReview(saved, exercise));
@@ -2819,7 +2878,7 @@ export class OfflineEngine {
         )
           return createRemediation(next, saved.reviewKey);
       };
-      const superseded = !!previous && !canResumeConfirmation(previous);
+      const superseded = !!previous && (!!revisedAssessment || !canResumeConfirmation(previous));
       if (superseded && previous) {
         remove(slot.key);
         const next = nextForSaved(previous);
@@ -3459,9 +3518,14 @@ export class OfflineEngine {
       requiredHomeMissions.length > 0 &&
       completedHomeMissions.length === requiredHomeMissions.length &&
       !!state.travel?.stamps[chapter.id];
-    const miamiAdventure = adventures.get('miami');
-    const miamiChallenges = !miamiAdventure?.requiresUpdate ? miamiAdventure?.challenges : undefined;
-    const miamiChallengeReviews = miamiAdventure?.audit?.challenges;
+    const challengeTrack = (id: string) =>
+      adventureChallengeTracks.find((track) => track.id === id);
+    const challengeAdventure = (chapterId: string) => {
+      const entry = adventures.get(chapterId);
+      return entry?.challenges && entry.audit?.challenges && !entry.requiresUpdate
+        ? entry
+        : undefined;
+    };
     let learningGate: ReturnType<typeof challengeLearningGate> | undefined;
     const chapterExercises = [...adventures.values()].flatMap(({ exercises }) =>
       [...exercises.values()].flatMap(({ step, lesson, version, reviewedDigest }) =>
@@ -3491,14 +3555,14 @@ export class OfflineEngine {
         ),
       ));
     const rankAdmission = (trackId: string, type: ChallengeType, level: number) => {
-      if (trackId === MIAMI_TRAVEL_TRACK) {
+      const track = challengeTrack(trackId);
+      if (track) {
+        const entry = challengeAdventure(track.chapterId);
         const candidates =
-          level === 1 && miamiChallengeReviews
-            ? (miamiChallenges?.[type] ?? []).filter((item) => !item.ungradable)
-            : [];
+          level === 1 ? (entry?.challenges?.[type] ?? []).filter((item) => !item.ungradable) : [];
         const count = challengeQuestionCount(type);
         if (candidates.length < count) return { taught: false, ready: false, items: [] };
-        const gate = challengeGate()('adventure', type, candidates, miamiChallengeReviews);
+        const gate = challengeGate()('adventure', type, candidates, entry?.audit?.challenges);
         const unavailable = new Set([...gate.missingTeaching, ...gate.missingPractice]);
         const items = candidates.filter(({ id }) => !unavailable.has(id)).slice(0, count);
         return {
@@ -3551,11 +3615,6 @@ export class OfflineEngine {
       challengeTypes.some((type) => rankAdmission(trackId, type, 1).ready);
     if (route === '/v1/challenges/tracks' && params.get('source') === 'travel') {
       const homeOpen = firstRankOpen(HOME_TRAVEL_TRACK);
-      const miamiStatuses =
-        miamiChallenges && miamiChallengeReviews
-          ? challengeTypes.map((type) => rankAdmission(MIAMI_TRAVEL_TRACK, type, 1))
-          : [];
-      const miamiOpen = miamiStatuses.some(({ ready }) => ready);
       return done({
         tracks: [
           {
@@ -3577,32 +3636,44 @@ export class OfflineEngine {
                 .map((p) => p.highestLevel),
             ),
           },
-          ...(miamiStatuses.length
-            ? [
+          ...adventureChallengeTracks.flatMap(
+            ({ chapterId, unitId, id, titleEs, descriptionEs }) => {
+              const entry = challengeAdventure(chapterId);
+              if (!entry) return [];
+              const statuses = challengeTypes.map((type) => rankAdmission(id, type, 1));
+              const unlocked = statuses.some(({ ready }) => ready);
+              const local = own(state.chapterProgress ?? {}, chapterId);
+              const lessonIds = ['01', '02', '03', '04'].map((n) => `${unitId}_l${n}`);
+              const objectives = entry.chapter.missions.filter(({ objectiveId }) => !!objectiveId);
+              const byObjective = id === HONG_KONG_TRAVEL_TRACK;
+              return [
                 {
-                  id: MIAMI_TRAVEL_TRACK,
-                  chapterId: 'miami',
-                  requiredUnitId: 'u07',
-                  titleEs: 'Desafíos de Miami',
-                  descriptionEs: 'Practica las experiencias, las fechas y los preparativos.',
-                  unlocked: miamiOpen,
-                  needsEvidence: !miamiOpen && miamiStatuses.some(({ taught }) => taught),
+                  id,
+                  chapterId,
+                  titleEs,
+                  descriptionEs,
+                  unlocked,
+                  requiredUnitId: unitId,
+                  needsEvidence: !unlocked && statuses.some(({ taught }) => taught),
                   available: true,
-                  completedLessons: ['u07_l01', 'u07_l02', 'u07_l03', 'u07_l04'].filter((id) =>
-                    state.completedLessons.includes(id),
-                  ).length,
-                  requiredLessons: 4,
+                  completedLessons: byObjective
+                    ? objectives.filter(
+                        ({ id }) => local?.travel.completed[id] || local?.study?.completed[id],
+                      ).length
+                    : lessonIds.filter((id) => state.completedLessons.includes(id)).length,
+                  requiredLessons: byObjective ? objectives.length : lessonIds.length,
                   published: false,
                   rankedAvailable: false,
                   highestPracticeLevel: Math.max(
                     0,
                     ...state.challengeProgress
-                      .filter((p) => p.trackId === MIAMI_TRAVEL_TRACK)
+                      .filter((p) => p.trackId === id)
                       .map((p) => p.highestLevel),
                   ),
                 },
-              ]
-            : []),
+              ];
+            },
+          ),
         ],
       });
     }
@@ -3636,25 +3707,21 @@ export class OfflineEngine {
     if (levelMatch) {
       const trackId = levelMatch[1];
       const isHomeTrack = trackId === HOME_TRAVEL_TRACK;
-      const isMiamiTrack = trackId === MIAMI_TRAVEL_TRACK;
+      const track = challengeTrack(trackId);
       if (
         !tracks.some(({ id }) => id === trackId) &&
         !isHomeTrack &&
-        !(isMiamiTrack && miamiChallenges && miamiChallengeReviews)
+        !(track && challengeAdventure(track.chapterId))
       )
         throw new LocalError('Tema no disponible.', 404);
-      const challengeContent = isMiamiTrack
-        ? miamiChallengeCourse
-        : isHomeTrack
-          ? activeTravelCourse
-          : content;
+      const challengeContent = track?.course ?? (isHomeTrack ? activeTravelCourse : content);
       const type = z
         .enum(['grammar_rush', 'cloze_battle', 'reading_quest'])
         .parse(params.get('type') ?? 'grammar_rush');
       const record = state.challengeProgress.find((p) => p.trackId === trackId && p.type === type);
       return done({
         levels: challengeContent.challengeLevels.map((level) => {
-          const unit = isMiamiTrack ? 'u07' : challengeUnit(challengeContent, level.level);
+          const unit = track?.unitId ?? challengeUnit(challengeContent, level.level);
           const { taught, ready: unlocked, items } = rankAdmission(trackId, type, level.level);
           return {
             level: level.level,
@@ -3674,23 +3741,21 @@ export class OfflineEngine {
     if (route === '/v1/challenges/runs' && method === 'POST') {
       const input = runSchema
         .extend({
-          trackId: runSchema.shape.trackId.or(z.enum([HOME_TRAVEL_TRACK, MIAMI_TRAVEL_TRACK])),
+          trackId: runSchema.shape.trackId.or(
+            z.enum([HOME_TRAVEL_TRACK, MIAMI_TRAVEL_TRACK, HONG_KONG_TRAVEL_TRACK]),
+          ),
         })
         .parse(body);
       const isHomeTrack = input.trackId === HOME_TRAVEL_TRACK;
-      const isMiamiTrack = input.trackId === MIAMI_TRAVEL_TRACK;
-      const challengeContent = isMiamiTrack
-        ? miamiChallengeCourse
-        : isHomeTrack
-          ? activeTravelCourse
-          : content;
+      const track = challengeTrack(input.trackId);
+      const challengeContent = track?.course ?? (isHomeTrack ? activeTravelCourse : content);
       if (input.mode !== 'practice')
         throw new LocalError(
           'Solo hay práctica local, sin clasificación en línea.',
           403,
           'RANKED_DISABLED',
         );
-      if (input.trackId !== 'present_simple' && !isHomeTrack && !isMiamiTrack)
+      if (input.trackId !== 'present_simple' && !isHomeTrack && !track)
         throw new LocalError(
           'Este tema aún no forma parte del contenido instalado.',
           404,
@@ -3736,8 +3801,8 @@ export class OfflineEngine {
         relaxed: input.relaxed,
         items,
         startedAt: now,
-        contentVersion: isMiamiTrack
-          ? miamiAdventure?.version
+        contentVersion: track
+          ? challengeAdventure(track.chapterId)?.version
           : isHomeTrack
             ? `home:${chapter.revision}`
             : studyMaterialVersion(content, ''),

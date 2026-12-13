@@ -238,18 +238,15 @@ export function exactRpgAssessment(
   if (!exactRpgReferences(step.requires, definitions) || !step.targets?.length) return false;
   if (!exactRpgAnswerEvidence(step)) return false;
   const declaredTargets = new Set(step.targets.map(unifiedMasteryKey));
-  const eventTurn =
-    step.scenarioTurn && 'eventTargets' in step.scenarioTurn ? step.scenarioTurn : undefined;
+  const turn = step.scenarioTurn;
+  const eventTurn = turn && 'eventTargets' in turn ? turn : undefined;
+  const mappedErrorTargets =
+    turn?.action === 'plan' || turn?.action === 'preparation' || turn?.action === 'route';
   const errorTargets =
-    step.scenarioTurn?.action === 'plan' || step.scenarioTurn?.action === 'preparation'
-      ? []
-      : step.scenarioTurn && 'errorTargets' in step.scenarioTurn
-        ? (step.scenarioTurn.errorTargets ?? [])
-        : [];
-  const planErrors =
-    step.scenarioTurn?.action === 'plan' || step.scenarioTurn?.action === 'preparation'
-      ? Object.values(step.scenarioTurn.errorTargets ?? {}).map((targets) => ({ targets }))
-      : [];
+    !mappedErrorTargets && turn && 'errorTargets' in turn ? (turn.errorTargets ?? []) : [];
+  const contextualErrors = mappedErrorTargets
+    ? Object.values(turn.errorTargets ?? {}).map((targets) => ({ targets }))
+    : [];
   for (const { targets } of [
     ...(step.scenarioTurn && 'formTargets' in step.scenarioTurn
       ? (step.scenarioTurn.formTargets ?? [])
@@ -261,8 +258,11 @@ export function exactRpgAssessment(
     ).map((targets) => ({ targets })),
     ...(eventTurn?.eventTargets ?? []),
     ...(step.scenarioTurn?.action === 'team' ? (step.scenarioTurn.taskTargets ?? []) : []),
+    ...(turn?.action === 'route'
+      ? turn.answers.map(({ targets }) => ({ targets: targets ?? [] }))
+      : []),
     ...errorTargets,
-    ...planErrors,
+    ...contextualErrors,
     ...Object.values(step.errorTargets ?? {}).map((targets) => ({ targets })),
   ]) {
     const keys = targets.map(unifiedMasteryKey);

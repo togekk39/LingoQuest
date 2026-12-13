@@ -3,6 +3,7 @@ import { matchesIntroductionName, meetsIntroduction, readIntroduction } from './
 
 export interface AnswerKey {
   acceptedAnswers: string[];
+  answerIntent?: 'statement';
   correctOptionId?: string;
   introduction?: { greetingRequired: boolean; model: string };
   spelling?: { model: string };
@@ -265,6 +266,8 @@ export function judgeAnswer(
   const response =
     answer.text ?? (exercise.type === 'reorder' ? answer.tokens?.join(' ') : undefined);
   if (!response) return 'incorrect';
+  if (exercise.answerIntent === 'statement' && /[?¿]/.test(response.normalize('NFKC')))
+    return 'ungradable';
   if (exercise.acceptedAnswers.some((model) => equivalentAnswerText(response, model)))
     return 'target';
   if (exercise.communicationOnly?.answers.some((model) => equivalentAnswerText(response, model)))

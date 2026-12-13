@@ -151,6 +151,15 @@ export const learningErrorSchema = z.enum([
   'miami_timeline_fact',
   'miami_experience_fact',
   'miami_preparation_state',
+  'hong_kong_route_fact',
+  'hong_kong_comparative_form',
+  'hong_kong_comparative_than',
+  'hong_kong_rank_fact',
+  'hong_kong_rank_form',
+  'hong_kong_notice_fact',
+  'hong_kong_reason_order',
+  'hong_kong_interview_fact',
+  'hong_kong_interview_form',
 ]);
 export type LearningError = z.infer<typeof learningErrorSchema>;
 export interface Translation {

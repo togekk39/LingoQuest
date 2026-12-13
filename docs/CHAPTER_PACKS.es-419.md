@@ -82,3 +82,74 @@ npm run voices:verify-integrity
 npm run voices:verify
 npm run packs:chapters -- --verify
 ```
+
+### Distribución de la aventura de Hong Kong
+
+El catálogo v23 selecciona la revisión 20 del paquete base de Hong Kong y la revisión de voz 4 con el ID `new-york`. La tarjeta original conserva su identidad de la revisión 19 y U08 conserva sus ID y materiales publicados. La revisión de voz 4 es compatible con las revisiones 19 y 20 del paquete base. El ensamblador revisa ambos paquetes, confirma que contienen la misma tarjeta y los mismos materiales de U08, conserva los registros y alias de los recursos anteriores e incorpora las grabaciones verificadas de la aventura. Los clientes anteriores siguen usando el catálogo v22 y la revisión de voz 3. [Catálogo v23](../apps/mobile/public/chapter-packs/catalog-v23.json) · [Revisión de voz 4](../apps/mobile/public/chapter-packs/voice/new-york/4.json) · [Validación de Hong Kong](PHASE_5D_HONG_KONG_VALIDATION.es-419.md)
+
+Usa el código de la fase 5D-3C, los recursos del catálogo v22 en el repositorio y el entorno de voz y los modelos fijados. La auditoría provisional lee el nuevo paquete base con los recursos de v22 para generar el inventario antes de que exista el manifiesto nuevo. Genera el inventario completo del capítulo, incluidas las respuestas fijas y condicionales de los personajes y las grabaciones designadas de escucha. [Configuración de voz fijada](THIRD_PARTY_VOICE_RESOURCES.es-419.md)
+
+```sh
+mkdir -p work
+CHAPTER_PACK_REVISION=20 npm run packs:chapters -- --chapter=new-york --core-only
+npm run --silent voices:audit -- --requirements \
+  --staged-hong-kong=apps/mobile/public/chapter-packs/20/new-york.json > work/hong-kong-voice.json
+work/voice-env/bin/python -B scripts/render-voice.py --requirements work/hong-kong-voice.json \
+  --models-dir work/voice-models --output work/hong-kong-voice-render
+npx tsx scripts/publish-hong-kong-voice.ts work/hong-kong-voice.json work/hong-kong-voice-render
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+```
+
+### Correcciones de aceptación de Hong Kong
+
+El catálogo v24 combina el núcleo 21 de Hong Kong con la revisión de voz 5. El núcleo 21 incluye las respuestas, los objetivos y el repaso corregidos junto con la tarjeta original `new-york:19` y el material de U08. El ensamblador verifica cada grabación requerida en el manifiesto de voz 4 antes de publicar la ampliación de compatibilidad para los núcleos 19, 20 y 21. Los ID de audio, las sumas de verificación, los alias y los bloques se conservan desde la voz 4. El catálogo v23 sigue apuntando al núcleo 20 y a la voz 4. [Catálogo v24](../apps/mobile/public/chapter-packs/catalog-v24.json) · [Correcciones de aceptación de Hong Kong](PHASE_5D_HONG_KONG_VALIDATION.es-419.md)
+
+Con v24 configurado como catálogo activo, genera el núcleo actualizado y publica el manifiesto de compatibilidad verificado. La nueva revisión de manifiesto establece un alcance nuevo para los comprobantes de reproducción del estudiante. Cuando se deba repetir la reproducción, conserva la respuesta sin terminar y sus ayudas.
+
+```sh
+CHAPTER_PACK_REVISION=21 npm run packs:chapters -- --chapter=new-york --core-only
+npx tsx scripts/publish-compatible-voice.ts new-york 21 5
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+```
+
+### Corrección final de aceptación de Hong Kong
+
+El catálogo v25 combina el núcleo 22 de Hong Kong con la revisión de voz 6. El núcleo 22 incluye las variantes de recomendación de taxi y del MTR, los objetivos correspondientes y el refuerzo de recomendaciones. La tarjeta original conserva `new-york:19` y U08 conserva su material publicado. El catálogo v24 sigue identificando el núcleo 21 y la voz 5. [Catálogo v25](../apps/mobile/public/chapter-packs/catalog-v25.json) · [Corrección final de aceptación](PHASE_5D_HONG_KONG_VALIDATION.es-419.md)
+
+Con v25 configurado como catálogo activo, genera el núcleo 22 y publica el manifiesto de compatibilidad. El ensamblador verifica cada grabación requerida en la voz 5 antes de extender la compatibilidad a los núcleos 19, 20, 21 y 22. Los ID de audio, las sumas de verificación, los alias y los bloques de descarga se conservan. La revisión activa del manifiesto rige el comprobante de escucha. Una respuesta de escucha sin terminar y sus ayudas se pueden retomar al repetir la reproducción. [Voz 6](../apps/mobile/public/chapter-packs/voice/new-york/6.json) · [Prueba de actualización de voz](../packages/offline-engine/test/hong-kong-voice-upgrade.test.ts)
+
+```sh
+CHAPTER_PACK_REVISION=22 npm run packs:chapters -- --chapter=new-york --core-only
+npx tsx scripts/publish-compatible-voice.ts new-york 22 6
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+```
+
+### Recomendaciones de Hong Kong · Catálogo v26
+
+El nuevo núcleo de Hong Kong comparte las formas de recomendación entre la aventura y el repaso adaptativo. Las entradas de los otros 19 capítulos se conservan. La descarga completa de Hong Kong ocupa 6 388 120 bytes e incluye los mismos 5 183 136 bytes de audio. El núcleo 19 sigue siendo la referencia para la ficha original. El catálogo v25 y las versiones anteriores siguen siendo inmutables. [Validación](PHASE_5D_HONG_KONG_VALIDATION.es-419.md)
+
+| File / Archivo                                                       |  Bytes | SHA-256                                                            |
+| -------------------------------------------------------------------- | -----: | ------------------------------------------------------------------ |
+| [Catalog v26](../apps/mobile/public/chapter-packs/catalog-v26.json)  |   7717 | `5373d9f1fbd222dc995b8d0cadcd7f87c83f59b812c686314455d22bf2189db6` |
+| [Core 23](../apps/mobile/public/chapter-packs/23/new-york.json)      | 906216 | `e842fe855a5378edd162df8fee246ea3bce4f51c3adb797bb61c97847a2a944c` |
+| [Voice 7](../apps/mobile/public/chapter-packs/voice/new-york/7.json) | 298768 | `9dfcd9d3185b7bc9fcc02c5781ac63c3f7318bd06128173eb2a31975332ea5d3` |
+
+Para reproducir la publicación desde v25 en un directorio de preparación limpio, usa el puntero del catálogo v26 y los siguientes comandos. El publicador verifica las grabaciones existentes y amplía la compatibilidad a los núcleos 19 a 23.
+
+```sh
+CHAPTER_PACK_REVISION=23 npm run packs:chapters -- --chapter=new-york --core-only
+npx tsx scripts/publish-compatible-voice.ts new-york 23 7
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+```

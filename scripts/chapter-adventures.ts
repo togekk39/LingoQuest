@@ -50,7 +50,15 @@ import { miamiFormalDefinitions } from '../content/source/miami-lessons';
 import { miamiPractice } from '../content/source/miami-practice';
 import { miamiChallengePools, miamiChallengeReviews } from '../content/source/miami-challenges';
 import miamiReview from '../content/source/miami-rpg-review.json';
-import { preparationScenarioVoiceLines } from '../packages/offline-engine/src/preparation-scenario';
+import { hongKongChapter } from '../content/source/hong-kong-missions';
+import { hongKongAdventure } from '../content/source/hong-kong-story';
+import { hongKongFormalDefinitions } from '../content/source/hong-kong-lessons';
+import { hongKongPractice } from '../content/source/hong-kong-practice';
+import {
+  hongKongChallengePools,
+  hongKongChallengeReviews,
+} from '../content/source/hong-kong-challenges';
+import hongKongReview from '../content/source/hong-kong-rpg-review.json';
 import { planScenarioPhrases } from '../packages/offline-engine/src/plan-scenario';
 import { teamScenarioPhrases } from '../packages/offline-engine/src/team-scenario';
 import { eventScenarioPhrases } from '../packages/offline-engine/src/event-scenario';
@@ -417,6 +425,28 @@ export const miamiStory = {
   },
 };
 
+const hongKongAudit: RpgAdventureAudit = {
+  ...hongKongReview,
+  definitions: hongKongFormalDefinitions,
+  challenges: hongKongChallengeReviews,
+};
+export const hongKongStory = {
+  chapter: hongKongChapter,
+  adventure: hongKongAdventure,
+  practice: hongKongPractice,
+  supportingLessons: [],
+  challenges: hongKongChallengePools,
+  audit: {
+    ...hongKongAudit,
+    definitions: portableDefinitions(
+      hongKongChapter,
+      hongKongPractice,
+      courseUnits.find(({ id }) => id === 'u08')!.lessons.map(({ id }) => id),
+      hongKongAudit,
+    ),
+  },
+};
+
 type AuthoredAdventure =
   | typeof homeStory
   | typeof mexicoStory
@@ -424,7 +454,8 @@ type AuthoredAdventure =
   | typeof cuscoStory
   | typeof salvadorStory
   | typeof lisbonStory
-  | typeof miamiStory;
+  | typeof miamiStory
+  | typeof hongKongStory;
 
 export function reviewedAdventure(story: AuthoredAdventure) {
   if (!('runtime' in story)) return story;
@@ -553,6 +584,34 @@ export const chapterAdventures = new Map<
         'Leo',
       ],
       phrases: adventurePhrases(miamiStory),
+    },
+  ],
+  [
+    hongKongStory.chapter.id,
+    {
+      story: hongKongStory,
+      productionVoice: true,
+      identityDeclarations: hongKongFormalDefinitions,
+      properNames: [
+        'Hong Kong',
+        'Kowloon',
+        'Central',
+        'MTR',
+        'Star Ferry',
+        'Toronto',
+        'Omar',
+        'Nina',
+        'Riley',
+        'Alex',
+        'Vera',
+        'Noah',
+        'Ari',
+        'Kai',
+        'Jo',
+        'Avery',
+        'Ali',
+      ],
+      phrases: adventurePhrases(hongKongStory),
     },
   ],
 ]);

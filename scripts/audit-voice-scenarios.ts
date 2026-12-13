@@ -11,6 +11,7 @@ import {
   type PlanScenarioState,
 } from '../packages/offline-engine/src/plan-scenario';
 import { preparationScenarioVoiceLines } from '../packages/offline-engine/src/preparation-scenario';
+import { routeScenarioReplyLines } from '../packages/offline-engine/src/route-scenario';
 import { menuScenarioPhrases, startScenario } from '../packages/offline-engine/src/scenario';
 import {
   advanceTeamTurn,
@@ -256,6 +257,17 @@ export function scenarioVoiceLines(mission: TravelMission): VoiceLine[] {
       text: line.en,
       scope: 'authored',
     }));
+  if (scenario.kind === 'route')
+    return mission.steps.flatMap((step) =>
+      step.type === 'exercise' && step.scenarioTurn?.action === 'route'
+        ? routeScenarioReplyLines(scenario, step.scenarioTurn).map(({ speaker, line }) => ({
+            speaker,
+            text: line.en,
+            scope: 'bounded',
+            context: step.id,
+          }))
+        : [],
+    );
   if (scenario.kind === 'preparation')
     return mission.steps.flatMap((step) =>
       step.type === 'exercise' && step.scenarioTurn?.action === 'preparation'

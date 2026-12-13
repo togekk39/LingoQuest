@@ -140,7 +140,7 @@ class PronunciationLexicon:
         if context in self.contexts:
             entry = self.contexts[context]
             overrides[entry['text']] = entry
-        alternatives = '|'.join(re.escape(word) for word in overrides)
+        alternatives = '|'.join(re.escape(word) for word in sorted(overrides, key=len, reverse=True))
         parts = re.split(rf'\b({alternatives})\b', text, flags=re.I)
         phonemes = []
         for part in parts:

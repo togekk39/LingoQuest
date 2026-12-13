@@ -26,6 +26,7 @@ import {
   type LucideIcon,
 } from 'lucide-react-native';
 import {
+  hongKongTorontoHandoff,
   lisbonMiamiHandoff,
   miamiHongKongHandoff,
   route,
@@ -201,7 +202,7 @@ export function StoryAdventure({
   const { colors } = useTheme();
   const { width, fontScale } = useWindowDimensions();
   const { scene, dialogue, encounter, hotspots, inventory, quests, turn, origin } = story;
-  const handoff = [lisbonMiamiHandoff, miamiHongKongHandoff].find(
+  const handoff = [lisbonMiamiHandoff, miamiHongKongHandoff, hongKongTorontoHandoff].find(
     ({ sourceId, postcardId }) =>
       sourceId === chapter.id && inventory.some(({ id }) => id === postcardId),
   );

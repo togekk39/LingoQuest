@@ -221,3 +221,23 @@ Physical Android operation and human listening remain pending for Miami, alongsi
 Voice revision 5 adds compatibility with core revision 24. It carries forward all 320 original asset identities and aliases, including the 13 designated listening activity recordings. The 243 MP3s and three download chunks retain their SHA-256 digests and byte lengths. The accepted-answer variants are used by the grader, and the clarification appears as on-screen text. Coverage is 590 of 590 with the same 45 bounded character replies. [Voice revision 5](../apps/mobile/public/chapter-packs/voice/miami/5.json) · [Coverage totals](PHASE_5D_VOICE_COVERAGE.json)
 
 Committed learning evidence retains its original recording reference. If an unfinished activity saved a playback completion on voice revision 4, replay its designated clip after installing revision 5. The existing playback check verifies the completion against the installed manifest revision and digest before using it for evidence. Human listening and physical Android checks remain pending. [Miami validation](PHASE_5D_MIAMI_VALIDATION.md)
+
+## Hong Kong acceptance fixes · Catalog v24
+
+Hong Kong voice revision 5 serves cores 19, 20 and 21 under `new-york`. The compatibility publisher resolved all 836 playback requirements, including the 18 NPC replies and 16 designated listening recordings. The voice asset IDs, aliases, digests and five download chunks carry forward from revision 4. [Catalog v24](../apps/mobile/public/chapter-packs/catalog-v24.json) · [Voice revision 5](../apps/mobile/public/chapter-packs/voice/new-york/5.json) · [Coverage totals](PHASE_5D_VOICE_COVERAGE.json)
+
+After upgrading an unfinished listening attempt from voice revision 4, replay the assigned recording before sending the answer. Check that the answer draft and explicit aids are still present. Earlier scored attempts retain their original recording reference. Human listening and physical Android checks remain pending. [Hong Kong validation](PHASE_5D_HONG_KONG_VALIDATION.md)
+
+The Study engine regression used playback receipts bound to the published manifests and verified MP3 bytes. It reopened the same attempt, rejected a late revision 4 receipt and recorded one supported success after revision 5 playback. A repeat submission left the evidence unchanged. [Voice upgrade regression](../packages/offline-engine/test/hong-kong-voice-upgrade.test.ts)
+
+### Hong Kong final acceptance · Catalog v25
+
+Voice revision 6 adds core revision 22 to the compatible cores 19, 20 and 21. The compatibility publisher resolved all 836 playback requirements, including the 18 NPC replies and 16 designated listening recordings. The manifest carries forward the recording IDs, aliases, SHA-256 digests and five download chunks from revision 5. [Catalog v25](../apps/mobile/public/chapter-packs/catalog-v25.json) · [Voice revision 6](../apps/mobile/public/chapter-packs/voice/new-york/6.json) · [Coverage totals](PHASE_5D_VOICE_COVERAGE.json)
+
+The Study engine regression reopened a v24 listening attempt on v25, preserved its draft and explicit aids, and rejected a late revision 5 receipt. The replay matched the same recording ID and digest under revision 6 and earned one supported success. Earlier scored attempts keep their original recording references. Human listening review and testing on a physical Android device remain pending. [Voice upgrade regression](../packages/offline-engine/test/hong-kong-voice-upgrade.test.ts)
+
+### Hong Kong recommendations · Catalog v26
+
+Voice 7 adds core 23 to the existing compatibility list for 19–22. The [manifest comparison and playback tests](../packages/offline-engine/test/hong-kong-voice-upgrade.test.ts) require exact equality with voice 6 except for revision and compatibility. All 432 asset identities, aliases, 382 MP3s, digests and five chunks are unchanged. The existing Kokoro voices, pronunciation and 5,183,136 media bytes carry forward without rendering. [Package hashes](CHAPTER_PACKS.md#hong-kong-recommendations--catalog-v26)
+
+The playback audit covers 836/836 requests for Hong Kong, including 18 NPC replies and 16 designated listening activities. Across the app it covers 5,732 requests and 313/313 formal listening requirements with zero missing recordings. The v25 → v26 test retains the draft and assistance, rejects a late voice 6 receipt and requires completed playback on voice 7 even for the same MP3. Human listening and offline physical Android checks remain open.

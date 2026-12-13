@@ -82,6 +82,14 @@ export const miamiHongKongHandoff = {
   sourceId: 'miami',
   destinationId: 'new-york',
   postcardId: 'miami-hong-kong-invitation',
+  readEvent: 'miami-hong-kong-invitation-read',
+};
+
+export const hongKongTorontoHandoff = {
+  sourceId: 'new-york',
+  destinationId: 'toronto',
+  postcardId: 'hong-kong-toronto-invitation',
+  readEvent: 'hong-kong-toronto-invitation-read',
 };
 
 export const routeCardRevisions: Readonly<
@@ -194,11 +202,16 @@ export const route: Destination[] = [
     location: 'Región administrativa especial de China',
     continent: 'Asia',
     description:
-      'Pregunta qué necesita cada viajero y compara cómo cruzar el puerto Victoria en metro o ferry.',
-    goals: ['Comparar rutas', 'Preguntar por las necesidades del grupo', 'Justificar una elección'],
+      'Ayuda a los viajeros a cruzar el puerto Victoria y participa en una entrevista para un intercambio comunitario.',
+    goals: [
+      'Preguntar por las necesidades del grupo',
+      'Comparar y cambiar rutas',
+      'Hablar de un turno de voluntariado',
+    ],
     band: 'A2',
     position: [114.1694, 22.3193],
     unitId: 'u08',
+    storyPublished: true,
   },
   {
     id: 'toronto',

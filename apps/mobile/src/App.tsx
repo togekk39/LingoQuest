@@ -708,9 +708,9 @@ function AppContent({ onMotionPreference }: { onMotionPreference: (value: boolea
           finishFlow();
           showChapterMap(currentChapterId);
         }}
-        onPracticeMiami={() => {
+        onPracticeChapter={(chapterId) => {
           finishFlow();
-          openChapter('miami');
+          openChapter(chapterId);
         }}
         onRefresh={() => void refresh().catch((e) => setNotice(e.message))}
         onVoiceSettings={openVoiceSettings}

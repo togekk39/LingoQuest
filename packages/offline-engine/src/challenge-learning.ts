@@ -76,6 +76,9 @@ const previousPracticeVersions = new Map([
   [`peru:${NPC_VOICE_PACK_REVISION}`, ['peru:15']],
   [`brazil:${NPC_VOICE_PACK_REVISION}`, ['brazil:18', 'brazil:19']],
   ['miami:24', ['miami:23']],
+  ['new-york:21', ['new-york:20']],
+  ['new-york:22', ['new-york:20', 'new-york:21']],
+  ['new-york:23', ['new-york:20', 'new-york:21', 'new-york:22']],
 ]);
 
 export function reviewedChallengeRequirements(
