@@ -34,6 +34,7 @@ export interface TravelExerciseStep {
   situation: string;
   response?: 'personal-introduction' | 'personal-spelling';
   requiredReply?: true;
+  visitTurn?: import('@lingoquest/course-pack').VisitTurn;
   journeyTurn?: import('@lingoquest/course-pack').JourneyTurn;
   agreements?: { answers: readonly string[]; record: import('./travel').ServiceAgreement }[];
   skipWhenMastered?: true;
@@ -128,6 +129,7 @@ export interface TravelChapter {
   missions: TravelMission[];
   reviewedHomeCore?: true;
   studySnapshots?: true;
+  museum?: import('@lingoquest/course-pack').MuseumDefinition;
   transport?: import('@lingoquest/course-pack').TransportDefinition;
   exitForms?: import('@lingoquest/course-pack').ExitForm[];
 }

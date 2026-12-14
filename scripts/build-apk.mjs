@@ -204,6 +204,9 @@ const torontoPack = JSON.parse(
     'utf8',
   ),
 );
+const parisPack = JSON.parse(
+  await readFile(join(chapterPacks, String(catalog.chapters.paris.revision), 'paris.json'), 'utf8'),
+);
 const londonPack = JSON.parse(
   await readFile(
     join(chapterPacks, String(catalog.chapters.london.revision), 'london.json'),
@@ -244,6 +247,9 @@ const payloadMarkers = [
     .find(({ id }) => id === 'miami-transfer')
     ?.steps.find(({ id }) => id === 'miami-picnic-confirm')?.exercise.promptEs,
   torontoPack.story.chapter.exitForms[0].reading,
+  parisPack.story.chapter.missions
+    .find((m) => m.id === 'paris-share')
+    .steps.find((s) => s.id === 'paris-send').exercise.promptEs,
   londonPack.story.chapter.missions
     .find((m) => m.id === 'london-update')
     .steps.find((s) => s.id === 'london-send').exercise.promptEs,

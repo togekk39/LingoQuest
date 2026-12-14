@@ -255,3 +255,13 @@ Kokoro usa la velocidad de producción. Sam conserva `am_michael` y Luz conserva
 ## Londres · Catálogo v30
 
 Voz 4 agrega compatibilidad con Core 8. La [comprobación de reutilización](PHASE_5D_LONDON_VOICE_QUALITY.json) compara cada identidad, huella, alias y bloque con Voz 3. Conserva los 148 MP3 distintos, incluidos los once originales, en los mismos cinco bloques. Se agregaron cero grabaciones. Las 134 revisiones de señal previas corresponden a esos mismos archivos. Los 193 usos, incluidas las 12 grabaciones de escucha designada, funcionan sin conexión. Se mantienen los perfiles estadounidenses y británicos y los requisitos de comprobación de la reproducción. Quedan pendientes la escucha humana y las pruebas en dispositivos.
+
+## París · Catálogo v31
+
+[Voz 3](PHASE_5D_PARIS_VOICE_QUALITY.json) cubre 229 de 229 solicitudes, incluidas 20 escuchas formales y cada respuesta de los personajes. Se conservan 11 identidades de París y se comparten tres de otros capítulos. Se verificaron 165 identidades nuevas. De los 178 MP3 distintos, 19 ya existían y se agregaron 159. Consulta el [registro](PHASE_5D_PARIS_VALIDATION.items.tsv) y la [validación](PHASE_5D_PARIS_VALIDATION.es-419.md).
+
+Kokoro mantiene el inglés estadounidense de Nina (`af_nova`), Alex (`am_echo`), Sam (`am_michael`), Luz (`af_bella`) y la narración (`af_heart`). Las pruebas comprueban el léxico, los fonemas, el nivel y la reproducción local. Falta escuchar nombres, términos de arte, horarios, pausas y naturalidad a velocidad normal y lenta, y comprobar la cancelación en un Android físico sin conexión.
+
+## París · Catálogo v32
+
+[Voz 4](PHASE_5D_PARIS_VOICE_QUALITY.json) añade compatibilidad con Core 8 y mantiene 6 y 7. Voz 3 y Voz 4 tienen los mismos recursos, alias, hashes y bloques. Se conservan las 179 identidades, 178 MP3 distintos, 3533472 bytes de audio y cinco bloques. No hicieron falta grabaciones ni identidades nuevas. Los 165 registros de calidad de París conservan sus hashes originales. Las 229 solicitudes se reproducen sin conexión, incluidos 20 contextos de escucha formal. La decodificación completa da 588.91 segundos y un pico máximo de −2.28 dBFS. Nina, Alex, Sam, Luz y la narración mantienen sus perfiles. La escucha formal sigue exigiendo un comprobante de reproducción completa. [Resultados y revisiones de escucha pendientes](PHASE_5D_PARIS_VALIDATION.es-419.md#publicación-inmutable)

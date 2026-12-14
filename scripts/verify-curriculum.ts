@@ -586,7 +586,7 @@ function verifyAdventure(
     ...(authored.properNames ?? []),
   ];
   const independentEntries =
-    isHome || ['miami', 'new-york', 'toronto', 'london'].includes(pack.chapterId);
+    isHome || ['miami', 'new-york', 'toronto', 'london', 'paris'].includes(pack.chapterId);
   const hongKongReviewEntries = new Map([
     [hongKongTargets.compare.id, 'hong-kong-compare'],
     [hongKongTargets.rank.id, 'hong-kong-best-route'],
@@ -608,7 +608,7 @@ function verifyAdventure(
     priorTeaching: !isHome && independentEntries ? new Set() : priorTeaching,
     properNames,
     independentEntries,
-    ...(['toronto', 'london'].includes(pack.chapterId) && {
+    ...(['toronto', 'london', 'paris'].includes(pack.chapterId) && {
       practiceMission: (step: TravelExerciseStep) => {
         assert.ok(step.reviewMissionId, step.id);
         return step.reviewMissionId;
@@ -874,7 +874,10 @@ async function verifyPublishedContent(
       }
       if (missionObjectives.length)
         assert.deepEqual(
-          (id === 'london' ? [...new Set(missionObjectives)] : missionObjectives).sort(),
+          (['london', 'paris'].includes(id)
+            ? [...new Set(missionObjectives)]
+            : missionObjectives
+          ).sort(),
           unitsByDestination
             .filter(({ stop }) => stop === id)
             .flatMap(({ lessonIds }) => lessonIds)
@@ -1076,7 +1079,7 @@ async function main() {
     console.log('Planned focal entries / Entradas clave previstas:', focalEntries);
   }
   await verifyPrerequisiteAnnotations(plan);
-  for (const chapterId of ['toronto', 'london']) {
+  for (const chapterId of ['toronto', 'london', 'paris']) {
     const story = chapterAdventures.get(chapterId)!.story;
     assert.ok('supportingLessons' in story);
     for (const lesson of story.supportingLessons) {

@@ -1,6 +1,8 @@
 import { z } from 'zod';
 import { transportDefinitionSchema, journeyTurnSchema } from './transport.ts';
 export * from './transport.ts';
+import { museumDefinitionSchema, visitTurnSchema } from './museum.ts';
+export * from './museum.ts';
 import { equivalentAnswerText, learningErrorSchema } from '@lingoquest/contracts';
 import { sha256Hex, utf8Bytes } from './hash.ts';
 import { chapterVoiceIndexSchema, voicePackReferenceSchema } from './voice-pack.ts';
@@ -108,8 +110,26 @@ const answerText = z
   .min(1)
   .max(2000)
   .refine((value) => value.trim().length > 0);
+const reasonFact = z.object({ id: z.string().min(1).max(80), text: answerText }).strict();
 const alternateAnswerMetadata = {
+  museumReasons: z
+    .array(
+      z
+        .object({
+          recipient: text,
+          activity: text,
+          shared: answerText.optional(),
+          first: reasonFact,
+          second: reasonFact,
+        })
+        .strict()
+        .refine((pair) => pair.first.id !== pair.second.id && pair.first.text !== pair.second.text),
+    )
+    .min(1)
+    .max(24)
+    .optional(),
   clockMinutes: z.array(z.number().int().min(0).max(1439)).min(1).max(24).optional(),
+  museumEnglish: z.literal(true).optional(),
   transportEnglish: z.literal(true).optional(),
   transportForms: z
     .object({
@@ -472,6 +492,7 @@ const storyStepSchema = z
     requiredReply: z.literal(true).optional(),
     skipWhenMastered: z.literal(true).optional(),
     storyReplies: travelStoryRepliesSchema.optional(),
+    visitTurn: visitTurnSchema.optional(),
     journeyTurn: journeyTurnSchema.optional(),
     scenarioTurn: scenarioTurnSchema.optional(),
     exercise: travelExercise.optional(),
@@ -525,6 +546,7 @@ export const chapterPackSchema = z
             message: text,
             collectible: text,
             exitForms: exitFormsSchema.optional(),
+            museum: museumDefinitionSchema.optional(),
             transport: transportDefinitionSchema.optional(),
             missions: z
               .array(

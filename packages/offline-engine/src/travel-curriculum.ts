@@ -338,10 +338,10 @@ const stages: Record<string, CurriculumStageContent> = {
     objectives: {
       vocabulary: 'Describir exposiciones, gustos y características de una visita.',
       grammar: 'Desarrollar razones y usar relativas con who, which y that.',
-      listening: 'Distinguir una recomendación y el motivo que la sostiene.',
+      listening: 'Identificar dos motivos, las prioridades de cada persona y el acuerdo final.',
       reading: 'Comparar dos descripciones y detectar a qué público interesan.',
-      writing: 'Escribir una recomendación breve que incluya una condición.',
-      speaking: 'Proponer una visita y practicar la entonación para dar turno a otra persona.',
+      writing: 'Resumir las preferencias, la recomendación y la decisión compartida.',
+      speaking: 'Describir, recomendar y negociar una visita en grupo.',
     },
     introduces: ['recommendations', 'relative-descriptions'],
     revisits: ['requests-preferences', 'reasons-and-results', 'option-comparison'],

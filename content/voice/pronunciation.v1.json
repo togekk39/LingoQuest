@@ -101,6 +101,11 @@
     "Kowloon": { "phonemes": "kaʊlˈuːn" },
     "MTR": { "phonemes": "ˌɛm tˌiː ˈɑɹ", "en-GB": "ˌɛm tˌiː ˈɑː" },
     "Star Ferry": { "phonemes": "stˈɑɹ fˈɛɹi", "en-GB": "stˈɑː fˈɛɹi" },
+    "Paris": { "phonemes": "pˈæɹɪs" },
+    "Istanbul": { "phonemes": "ˌɪstænbˈuːl" },
+    "Nina": { "phonemes": "nˈiːnə" },
+    "Alex": { "phonemes": "ˈælɪks" },
+    "sculpture": { "phonemes": "skˈʌlptʃɚ" },
     "Luz": { "phonemes": "luːs" },
     "Bia": { "phonemes": "ˈbiə" },
     "Rafa": { "phonemes": "ˈɹɑfə" }

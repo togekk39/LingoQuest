@@ -542,7 +542,13 @@ for (const branch of [0, 1])
       expect((await state(page)).xp).toBe(xp);
       await page.getByTestId('story-handoff-paris').click();
       await expect(page.getByTestId('chapter-lesson-paris')).toBeVisible();
-      await expect(page.getByRole('button', exact(adventure))).toHaveCount(0);
+      await expect(page.getByRole('button', exact(adventure))).toBeVisible();
+      await click(page, adventure);
+      await hotspot(page, 'paris-incoming');
+      await choice(page, 'close');
+      const arrival = (await state(page)).chapterProgress!.paris.story!;
+      expect(arrival.inventory[paris]).toEqual({ used: false });
+      expect(arrival.events[paris + '-read']).toBe(true);
       await close(page);
       expect((await heard()).length).toBeGreaterThan(0);
       expect(await system()).toBe(0);

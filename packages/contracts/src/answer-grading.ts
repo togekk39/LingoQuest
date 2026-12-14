@@ -2,10 +2,20 @@ import { normalizeClockTimes, normalizeMinuteClocks } from './clock-times.ts';
 import type { Answer, AnswerOutcome, PublicExercise } from './index.ts';
 import { matchesIntroductionName, meetsIntroduction, readIntroduction } from './introduction.ts';
 
+export interface MuseumReasonPair {
+  recipient: string;
+  activity: string;
+  shared?: string;
+  first: { id: string; text: string };
+  second: { id: string; text: string };
+}
+
 export interface AnswerKey {
+  museumReasons?: MuseumReasonPair[];
   acceptedAnswers: string[];
   clockHours?: number[];
   clockMinutes?: number[];
+  museumEnglish?: true;
   transportEnglish?: true;
   transportForms?: { bus?: 'replacement' | 'scheduled'; train?: true };
   messageFrames?: string[][][];
@@ -212,7 +222,13 @@ export function equivalentAnswerText(answer: string, model: string): boolean {
 
 type Equivalence = Pick<
   AnswerKey,
-  'clockHours' | 'clockMinutes' | 'transportEnglish' | 'transportForms' | 'messageFrames'
+  | 'clockHours'
+  | 'clockMinutes'
+  | 'museumEnglish'
+  | 'museumReasons'
+  | 'transportEnglish'
+  | 'transportForms'
+  | 'messageFrames'
 >;
 
 // Opt in per notice. Keep vehicle, tense and agreement distinct.
@@ -226,6 +242,87 @@ function serviceForms(forms: AnswerKey['transportForms'], key: string) {
   return key.replace(/\b(bus|train) (will )?depart(s?)\b/g, '$1 $2leave$3');
 }
 
+// Normalize only defining clauses after a licensed antecedent. Commas around extra information survive.
+// Normaliza solo las especificativas tras un antecedente válido. Se conservan las comas del inciso.
+function museumPhrase(key: string) {
+  if (/^frame:|[<>]/.test(key)) return '';
+  const phrase = key
+    .replace(/\b(artists?|visitors?|people|musicians?|students?|guides?) who\b/g, '$1 that')
+    .replace(
+      /\b(exhibits?|exhibitions?|workshops?|galler(?:y|ies)|museums?|place|activity|one|park|podcast) which\b/g,
+      '$1 that',
+    )
+    .replace(/\b(?:photo(?:graphy|graphic)?|picture) (?:exhibit|exhibition)\b/g, 'photo exhibit')
+    .replace(/\bexhibition\b/g, 'exhibit')
+    .replace(/\b(?:old|historical|historic) (?:photographs|photos|pictures)\b/g, 'old photos')
+    .replace(/\bdaily life\b/g, 'everyday life')
+    .replace(/\bwooden sculptures\b/g, 'wood sculptures')
+    .replace(/\binteractive workshop\b/g, 'workshop')
+    .replace(/\bi would (recommend|prefer)\b/g, 'i $1')
+    .replace(/\b(you|we) (should|could) try(?= the |$)/g, '$1 $2 visit')
+    .replace(/\bwill be back\b/g, 'will return')
+    .replace(/\b(?:could|can) you (?:please )?tell me what you like\b/g, 'what do you like')
+    .replace(/\b(nina|alex|sam|luz), (?=what|could|do|i |you |that |we )/g, '$1 ')
+    .replace(/^(for (?:nina|alex|sam|luz)), /, '$1 ')
+    .replace(/^(nina|alex|sam|luz),$/, '$1')
+    .replace(/, (nina|alex|sam|luz)$/, ' $1')
+    .replace(/, (but|and)(?= |$)/g, ' $1')
+    .replace(/\bhowever,(?= |$)/g, 'however')
+    .replace(/[.;] however(?= |$)/g, ' but')
+    .replace(/[.!] (?=[a-z])/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  // Bind the recipient before comparing the entire recommendation, including its reasons.
+  // Identifica al destinatario antes de comparar la recomendación completa con sus motivos.
+  const lead =
+    /^(for )?(nina|alex|luz|sam) ((?:i recommend(?: (?:to )?visit(?:ing)?)?|you (?:could|should) visit) the (?:photo exhibit|sculpture gallery|gallery|exhibit|workshop|museum))(?= because |$)/.exec(
+      phrase,
+    );
+  if (!lead) return phrase;
+  const [, preposition, name, recommendation] = lead;
+  const reason = phrase.slice(lead[0].length);
+  const subject = name === 'alex' || name === 'sam' ? 'he' : 'she';
+  const addressed = preposition
+    ? reason
+    : reason
+        .replace(/\byou can\b/g, subject + ' can')
+        .replace(/\byou (like|prefer)\b/g, subject + ' $1s');
+  return recommendation + ' for ' + name + addressed;
+}
+
+// Only the two reviewed facts after "because" can trade places. The full frame still has to match.
+// Solo los dos hechos revisados tras «because» pueden intercambiarse. Se valida el mensaje completo.
+function museumReasons(key: string, pairs?: MuseumReasonPair[]) {
+  if (!pairs) return key;
+  const split = key.indexOf(' because ');
+  if (split < 0) return key;
+  const lead = key.slice(0, split);
+  const tail = key.slice(split + ' because '.length);
+  for (const { recipient, activity, first, second, shared } of pairs) {
+    if (first.id === second.id) continue;
+    const place = activity.toLowerCase();
+    const audience = recipient.toLowerCase();
+    const addressed =
+      lead.endsWith(place + ' for ' + audience) ||
+      lead.endsWith(place + ' is worth visiting for ' + audience);
+    if (!addressed && !(audience === 'students' && lead.endsWith(' to the ' + place))) continue;
+    const prefix = shared ? shared + ' ' : '';
+    const canonical = prefix + first.text + ' and ' + second.text;
+    const variants = [prefix + second.text + ' and ' + first.text];
+    if (shared) {
+      variants.push(
+        prefix + first.text + ' and ' + prefix + second.text,
+        prefix + second.text + ' and ' + prefix + first.text,
+      );
+    }
+    for (const variant of variants) {
+      if (tail === variant || tail.startsWith(variant + ' we '))
+        return lead + ' because ' + canonical + tail.slice(variant.length);
+    }
+  }
+  return key;
+}
+
 function phraseKey(exercise: Equivalence, text: string) {
   const timed = exercise.clockMinutes
     ? normalizeMinuteClocks(text, exercise.clockMinutes)
@@ -233,6 +330,8 @@ function phraseKey(exercise: Equivalence, text: string) {
       ? normalizeClockTimes(text, exercise.clockHours)
       : text;
   const key = timed ? expanded(normalizeAnswerText(timed)) : '';
+  if (exercise.museumEnglish)
+    return museumReasons(museumPhrase(key.replace(/,(?=[a-z])/g, ', ')), exercise.museumReasons);
   if (!exercise.transportEnglish) return key;
   return serviceForms(exercise.transportForms, key)
     .replace(/\b(?:underground|subway)\b/g, 'tube')
@@ -263,7 +362,10 @@ function phraseKey(exercise: Equivalence, text: string) {
 export function exerciseAnswerKey(exercise: Equivalence, text: string) {
   const key = phraseKey(exercise, text);
   if (!key || !exercise.messageFrames) return key;
-  return matchMessageFrame(key, exercise.messageFrames, (phrase) => phraseKey(exercise, phrase));
+  return (
+    matchMessageFrame(key, exercise.messageFrames, (phrase) => phraseKey(exercise, phrase)) ||
+    (exercise.museumEnglish ? key : '')
+  );
 }
 
 export function matchMessageFrame(
@@ -416,6 +518,18 @@ export function judgeAnswer(
     )
   )
     return 'communication_only';
+  if (exercise.museumEnglish && exercise.communicationOnly) {
+    // A modal alternative can communicate a recommendation without demonstrating the target.
+    // Un modal puede comunicar una recomendación sin demostrar la estructura solicitada.
+    const key = exerciseAnswerKey(exercise, response);
+    if (
+      /^you should visit /.test(key) &&
+      exercise.communicationOnly.answers.some(
+        (model) => exerciseAnswerKey(exercise, model) === key.replace(/^you should /, 'you could '),
+      )
+    )
+      return 'communication_only';
+  }
   if (
     exercise.contextMismatch?.answers.some((model) =>
       equivalentExerciseAnswer(exercise, response, model),

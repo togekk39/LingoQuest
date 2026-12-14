@@ -1,0 +1,2690 @@
+{
+  "schemaVersion": 1,
+  "profileVersion": "kokoro-production-v1",
+  "rendererVersion": "v1",
+  "model": {
+    "engine": "kokoro-onnx",
+    "runtimeVersion": "0.5.0",
+    "modelId": "kokoro-82m",
+    "modelVersion": "1.0-int8",
+    "licenseReference": "kokoro-v1.0",
+    "files": [
+      {
+        "path": "kokoro-v1.0.int8.onnx",
+        "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.int8.onnx",
+        "sha256": "6e742170d309016e5891a994e1ce1559c702a2ccd0075e67ef7157974f6406cb"
+      },
+      {
+        "path": "voices-v1.0.bin",
+        "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin",
+        "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"
+      }
+    ]
+  },
+  "quality": {
+    "voice.narrator.us.v1.vocabulary-example.14e0ee55bd0f167b502dd8d2792b3f50": {
+      "normalizedText": "An exhibit can tell a story.",
+      "phonemes": "ɐn ɛɡzˈɪbɪt kæn tˈɛl ɐ stˈɔːɹi.",
+      "audio": {
+        "durationSeconds": 1.656,
+        "peakDbfs": -6.69,
+        "rmsDbfs": -22.81,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b62795246e834ede697d202ac0c363c0a5b963fdaf92f3d675c2197091a15a5e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.e008106f9237955e9b1716517210fa81": {
+      "normalizedText": "The workshop teaches new skills.",
+      "phonemes": "ðə wˈɜːkʃɑːp tˈiːtʃᵻz nˈuː skˈɪlz.",
+      "audio": {
+        "durationSeconds": 1.8,
+        "peakDbfs": -7.1,
+        "rmsDbfs": -22.82,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "275ee8358f89ff72ca52fcd0920accd947d0904c661a159eabcec5c8f99bfcf2",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.104ab21595d9cf110e777866144a5df3": {
+      "normalizedText": "The audience can ask questions.",
+      "phonemes": "ðɪ ˈɔːdiəns kæn ˈæsk kwˈɛstʃənz.",
+      "audio": {
+        "durationSeconds": 1.848,
+        "peakDbfs": -6.59,
+        "rmsDbfs": -22.79,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "81f189292a36ddbe6c7ba2454d605aca7a31983bea76846a794875e16fd4b0ba",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.a74001d7359ca6d529bbfaf8de5ff34a": {
+      "normalizedText": "The main feature is the light.",
+      "phonemes": "ðə mˈeɪn fˈiːtʃɚɹ ɪz ðə lˈaɪt.",
+      "audio": {
+        "durationSeconds": 1.8,
+        "peakDbfs": -9.14,
+        "rmsDbfs": -22.78,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "aaea8e207a0d67d7cefcd2f99b93a778dee8acb339b38c6d6e76cb1bfda6bb0e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.8b01613fd94e0f9eb52083989501d509": {
+      "normalizedText": "Is this visit suitable for children?",
+      "phonemes": "ɪz ðɪs vˈɪzɪt sˈuːɾəbəl fɔːɹ tʃˈɪldɹən?",
+      "audio": {
+        "durationSeconds": 2.112,
+        "peakDbfs": -6.43,
+        "rmsDbfs": -22.77,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "bb91c8c4cd536ff6ba9588957e2e38d0c8312d6500884ac883c80e6c7a266a15",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.b0b8ad5f1517bec2f59de28c13c6e00b": {
+      "normalizedText": "The museum opens at ten.",
+      "phonemes": "ðə mjuːzˈiəm ˈoʊpənz æt tˈɛn.",
+      "audio": {
+        "durationSeconds": 1.56,
+        "peakDbfs": -8.45,
+        "rmsDbfs": -22.93,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ff4e0f472ded2062184c36f14c141ec92ade72469502e97df7ab2cf180b8be41",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.aa82a4719ffd246a2f039958f60d2685": {
+      "normalizedText": "This photo shows a street.",
+      "phonemes": "ðɪs fˈoʊɾoʊ ʃˈoʊz ɐ stɹˈiːt.",
+      "audio": {
+        "durationSeconds": 1.56,
+        "peakDbfs": -5.45,
+        "rmsDbfs": -22.84,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c5a42e17bd1e93501665c26c763e7e581fa0a4e9ab537d026f9593762c3dc5cb",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.427ffad3861b537a189e5a69ea9d6c97": {
+      "normalizedText": "There is an accessible entrance.",
+      "phonemes": "ðɛɹ ɪz ɐn æksˈɛsəbəl ˈɛntɹəns.",
+      "audio": {
+        "durationSeconds": 1.728,
+        "peakDbfs": -7.32,
+        "rmsDbfs": -22.8,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "33a58a38b0e53b79bfabda999b513d9b073a39c250447eca91a8c5bc7c53ebbf",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.adea4365bd4d5dce246b44bf4dd9ba28": {
+      "normalizedText": "An exhibit that shows street life is downstairs.",
+      "phonemes": "ɐn ɛɡzˈɪbɪt ðæt ʃˈoʊz stɹˈiːt lˈaɪf ɪz dˈaʊnstɛɹz.",
+      "audio": {
+        "durationSeconds": 2.784,
+        "peakDbfs": -7.2,
+        "rmsDbfs": -22.64,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d10e927119d625905f7c7d2d3ffd9abe5513a53ece9e3aa57d8342933cdd129d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.118df8f23ab78eb675610d970f9907c3": {
+      "normalizedText": "The artists who paint portraits are here.",
+      "phonemes": "ðɪ ˈɑːɹɾɪsts hˌuː pˈeɪnt pˈɔːɹtɹɪts ɑːɹ hˈɪɹ.",
+      "audio": {
+        "durationSeconds": 1.992,
+        "peakDbfs": -5.31,
+        "rmsDbfs": -22.77,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ff67c7c4996aa7b95dd1f4239c6aa42369eb3cd4c356fc0546a6215e0c9478bb",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.5f573c4d7a2bd67da71ba60c4f87c7f0": {
+      "normalizedText": "The exhibit which Sam likes is open. The exhibit Sam likes is open.",
+      "phonemes": "ðɪ ɛɡzˈɪbɪt wˌɪtʃ sˈæm lˈaɪks ɪz ˈoʊpən. ðɪ ɛɡzˈɪbɪt sˈæm lˈaɪks ɪz ˈoʊpən.",
+      "audio": {
+        "durationSeconds": 4.296,
+        "peakDbfs": -6.68,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4bf2d2df3e7909a5b93a8315c27cc3716dbd0e57bbe936425b49b6ca2e1839d3",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.135982c2cf0d013133ada928ac28218c": {
+      "normalizedText": "Luz, what are you interested in? Do we need an accessible entrance?",
+      "phonemes": "luːs, wˌʌt ɑːɹ juː ˈɪntɹɛstᵻd ˈɪn? dˈuː wiː nˈiːd ɐn æksˈɛsəbəl ˈɛntɹəns?",
+      "audio": {
+        "durationSeconds": 3.672,
+        "peakDbfs": -5.23,
+        "rmsDbfs": -22.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c88f28037df23805701b2ed58ffe428d10daccb555b84c734baf12eb8666d4e7",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.627b19077632babfe36d86cf17f4bddc": {
+      "normalizedText": "A workshop which teaches traditional techniques is upstairs.",
+      "phonemes": "ɐ wˈɜːkʃɑːp wˌɪtʃ tˈiːtʃᵻz tɹɐdˈɪʃənəl tɛknˈiːks ɪz ʌpstˈɛɹz.",
+      "audio": {
+        "durationSeconds": 3.336,
+        "peakDbfs": -6.06,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b36483f43e39c8d5369d24865c05b51b32128eb2b59250310d946b9c8b15cef7",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.lesson-dialogue.12c2ea5329910aa181dc1a070bb5f138": {
+      "normalizedText": "Which artists do you mean?",
+      "phonemes": "wˌɪtʃ ˈɑːɹɾɪsts dˈuː juː mˈiːn?",
+      "audio": {
+        "durationSeconds": 1.512,
+        "peakDbfs": -5.55,
+        "rmsDbfs": -22.87,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "85aad8eaa04310df06fa9840199b9df965089ba22a3d2ada3913c82123d02f7b",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.lesson-dialogue.83af1622ba42c1d7a53a529df4cd8fca": {
+      "normalizedText": "The ones that paint portraits.",
+      "phonemes": "ðə wˈʌnz ðæt pˈeɪnt pˈɔːɹtɹɪts.",
+      "audio": {
+        "durationSeconds": 1.488,
+        "peakDbfs": -7.49,
+        "rmsDbfs": -22.91,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "450f90c7955d9442878c894f1462c4999b6f08ef07d523f22c8043d45bae4a08",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.2b5f5ceb12cccaaa4d1f330208699753": {
+      "normalizedText": "I recommend this book.",
+      "phonemes": "aɪ ɹˌɛkəmˈɛnd ðɪs bˈʊk.",
+      "audio": {
+        "durationSeconds": 1.32,
+        "peakDbfs": -9.78,
+        "rmsDbfs": -22.92,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "64b98cee90506cd8095c8cd09c7422ad2983d7d4a7496071878be4de786893ac",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.68faf44bd033795d34ed1ac83a80df7c": {
+      "normalizedText": "It is worth reading.",
+      "phonemes": "ɪɾ ɪz wˈɜːθ ɹˈiːdɪŋ.",
+      "audio": {
+        "durationSeconds": 1.152,
+        "peakDbfs": -7.73,
+        "rmsDbfs": -23.05,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d4fc600eed41284a7cc099a7158d428998f18e580fc8acd5fd0d7b451af28b4e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.880ae451b4a3c10da6ed51a326a02cfc": {
+      "normalizedText": "I prefer making things.",
+      "phonemes": "aɪ pɹɪfˈɜː mˌeɪkɪŋ θˈɪŋz.",
+      "audio": {
+        "durationSeconds": 1.56,
+        "peakDbfs": -7.23,
+        "rmsDbfs": -22.79,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "669b780e45d3dffa2c243f8d6730c9e048ec833601aa0b201546f5c8a5d92726",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.fdd9a82969af2d57f4413a3f48441e37": {
+      "normalizedText": "The class is interactive.",
+      "phonemes": "ðə klˈæs ɪz ˌɪntɚɹˈæktɪv.",
+      "audio": {
+        "durationSeconds": 1.632,
+        "peakDbfs": -7.81,
+        "rmsDbfs": -22.87,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "630981ece75b171f35956159fac62606091719b44ce043a038b86544a8f475be",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.8e623d42f94b049de4565f2b500a7384": {
+      "normalizedText": "The highlight is a live show.",
+      "phonemes": "ðə hˈaɪlaɪt ɪz ɐ lˈaɪv ʃˈoʊ.",
+      "audio": {
+        "durationSeconds": 1.68,
+        "peakDbfs": -5.85,
+        "rmsDbfs": -22.85,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f68010337affaf3d159f1ef41d6805b50a0e43e7d679ce16f9865083d808f871",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.ccca3206c065bba92925eccc624efab3": {
+      "normalizedText": "We shared an experience.",
+      "phonemes": "wiː ʃˈɛɹd ɐn ɛkspˈiəɹɪəns.",
+      "audio": {
+        "durationSeconds": 1.488,
+        "peakDbfs": -9.19,
+        "rmsDbfs": -22.85,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5fcfb50e15c93c51ff57744f02676d47ddb4200712681483b884a64ef0636a8e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.667aec66e222c30fb236853216ff7d33": {
+      "normalizedText": "I'd recommend visiting the market because it has local food and you can meet farmers.",
+      "phonemes": "aɪd ɹˌɛkəmˈɛnd vˈɪzɪɾɪŋ ðə mˈɑːɹkɪt bɪkˈʌz ɪt hɐz lˈoʊkəl fˈuːd ænd juː kæn mˈiːt fˈɑːɹmɚz.",
+      "audio": {
+        "durationSeconds": 5.016,
+        "peakDbfs": -2.57,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "eb4a9486a49155852d1381cd21b4336551e7fdabb949fcbda205a236d5d610ac",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.8e3e960734791897e6219a5b88c72c1b": {
+      "normalizedText": "I recommend the market.",
+      "phonemes": "aɪ ɹˌɛkəmˈɛnd ðə mˈɑːɹkɪt.",
+      "audio": {
+        "durationSeconds": 1.416,
+        "peakDbfs": -4.56,
+        "rmsDbfs": -22.95,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3617e309b541aec6442139f732f33e1ee309da52a8c1990952642c9bae9a6601",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.845a7d43955dc443781b7e38fa1ef09c": {
+      "normalizedText": "You could try the workshop. You should visit the gallery.",
+      "phonemes": "juː kʊd tɹˈaɪ ðə wˈɜːkʃɑːp. juː ʃˌʊd vˈɪzɪt ðə ɡˈælɚɹi.",
+      "audio": {
+        "durationSeconds": 2.976,
+        "peakDbfs": -8.19,
+        "rmsDbfs": -22.64,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8d8527ade9f1340c224142ccace02ddbfc06cf5409fae5dc28cc90a087a30820",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.59dd0570796728bb1da19eaded25f22a": {
+      "normalizedText": "The gallery is worth visiting because you can see the artists at work.",
+      "phonemes": "ðə ɡˈælɚɹi ɪz wˈɜːθ vˈɪzɪɾɪŋ bɪkˈʌz juː kæn sˈiː ðɪ ˈɑːɹɾɪsts æt wˈɜːk.",
+      "audio": {
+        "durationSeconds": 3.96,
+        "peakDbfs": -6.41,
+        "rmsDbfs": -22.59,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "47a14da8db7f1cf0bcce7e0449e9b3d29e857eaaf1d558538048cc2349dd586a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.f844e93dfeaec911346974f32417942b": {
+      "normalizedText": "For example, you can ask how they make a sculpture.",
+      "phonemes": "fɔːɹ ɛɡzˈæmpəl, juː kæn ˈæsk hˌaʊ ðeɪ mˌeɪk ˈeɪ skˈʌlptʃɚ.",
+      "audio": {
+        "durationSeconds": 3.024,
+        "peakDbfs": -4.39,
+        "rmsDbfs": -22.67,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "978f99da04d88dd38eb75fe774c2f573dbca64beb90d9f7af9b731063ae731fe",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.lesson-dialogue.0102370ae0631b416e478a9cfdea96ea": {
+      "normalizedText": "Do you prefer watching or making things?",
+      "phonemes": "dˈuː juː pɹɪfˈɜː wˈɑːtʃɪŋ ɔːɹ mˌeɪkɪŋ θˈɪŋz?",
+      "audio": {
+        "durationSeconds": 2.352,
+        "peakDbfs": -4.58,
+        "rmsDbfs": -22.7,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ee5ca4e3d087d12c2a3f75356596d1082f6fd4e096d2a92acb5e9ac8074cdd87",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.lesson-dialogue.abf97ce7423f7c82abe910f7ebd79c1a": {
+      "normalizedText": "I like making things. What would you recommend?",
+      "phonemes": "aɪ lˈaɪk mˌeɪkɪŋ θˈɪŋz. wˌʌt wʊd juː ɹˌɛkəmˈɛnd?",
+      "audio": {
+        "durationSeconds": 2.568,
+        "peakDbfs": -5.72,
+        "rmsDbfs": -22.68,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d315ec9cc59e36f89800de268f582b551f608680e3987a021e7e7a01d805bc03",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.f9732dc10a7d8b043a6cff5ffad22f66": {
+      "normalizedText": "The tradeoff is less time together.",
+      "phonemes": "ðə tɹˈeɪdɔf ɪz lˈɛs tˈaɪm təɡˈɛðɚ.",
+      "audio": {
+        "durationSeconds": 2.064,
+        "peakDbfs": -6.33,
+        "rmsDbfs": -22.74,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b8a77ec624d0556777a5187684f4bffc49921bed59df7c2b3d48ccdfc617f550",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.23a5bc7e7bff78eccd03b9427951a64e": {
+      "normalizedText": "That is a good point.",
+      "phonemes": "ðæt ɪz ɐ ɡˈʊd pˈɔɪnt.",
+      "audio": {
+        "durationSeconds": 1.272,
+        "peakDbfs": -8.15,
+        "rmsDbfs": -22.93,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6b988a0c3a1de52bfc88a448ec8057f230995daf3044da390e01da2c7f58ecbd",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.a877ec617ef24a6e201525ae26212453": {
+      "normalizedText": "I agree with you.",
+      "phonemes": "aɪ ɐɡɹˈiː wɪð juː.",
+      "audio": {
+        "durationSeconds": 1.008,
+        "peakDbfs": -5.51,
+        "rmsDbfs": -23.11,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d8f2facdea4fbbd936e691732a56e63f06c3bbaabcb04ac5f88f3d6b10ed0da7",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.4440c4ab03bbb2e7d4ba0c1472d0d134": {
+      "normalizedText": "It is free. However, it is full.",
+      "phonemes": "ɪɾ ɪz fɹˈiː. haʊˈɛvɚ, ɪɾ ɪz fˈʊl.",
+      "audio": {
+        "durationSeconds": 2.016,
+        "peakDbfs": -5.34,
+        "rmsDbfs": -22.75,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "debf62e1215e15641f8bb3c23a5be498dcdac586d48029a85f64e0b227d4e262",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.09693c841680c8f8237739f580f5677d": {
+      "normalizedText": "Our priority is access.",
+      "phonemes": "ˌaʊɚ pɹaɪˈɔːɹᵻɾi ɪz ˈæksɛs.",
+      "audio": {
+        "durationSeconds": 1.584,
+        "peakDbfs": -6.3,
+        "rmsDbfs": -22.87,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "81836b2638fd7192e2dcdcd633e17643c8a8b9cea93d486d86d824c4088dc534",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.c1aead5d28b8d60c40978d5fa51a19ab": {
+      "normalizedText": "I see your point, but I prefer the park because we can walk.",
+      "phonemes": "aɪ sˈiː jʊɹ pˈɔɪnt, bˌʌt aɪ pɹɪfˈɜː ðə pˈɑːɹk bɪkˈʌz wiː kæn wˈɔːk.",
+      "audio": {
+        "durationSeconds": 3.432,
+        "peakDbfs": -4.87,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "288853ae9c4ca9f59f7e36b117a1027a4922597a439603490b086081ca9c1200",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.ad7e3d1957edaf7bc3637c228b4faa1f": {
+      "normalizedText": "We agreed on the park. We will skip the movie.",
+      "phonemes": "wiː ɐɡɹˈiːd ɔnðə pˈɑːɹk. wiː wɪl skˈɪp ðə mˈuːvi.",
+      "audio": {
+        "durationSeconds": 2.496,
+        "peakDbfs": -7.01,
+        "rmsDbfs": -22.72,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "90d76f09f50358ac433b7e77b6f53818418f42869544f8ca9830ada70266a7f5",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.c3e2bd69c7cd04b45181ed8903029b78": {
+      "normalizedText": "The park, which is nearby, is accessible.",
+      "phonemes": "ðə pˈɑːɹk, wˌɪtʃ ɪz nɪɹbˈaɪ, ɪz æksˈɛsəbəl.",
+      "audio": {
+        "durationSeconds": 2.544,
+        "peakDbfs": -7.17,
+        "rmsDbfs": -22.7,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d27bc3a1834aa330262684b31c35d40e0e3eca12a358bc57b3b2e0ecccb83bae",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.1c2a94ad7304dd52adc07dd459b147ed": {
+      "normalizedText": "I agree that the movie sounds interesting. However, we have limited time.",
+      "phonemes": "aɪ ɐɡɹˈiː ðætðə mˈuːvi sˈaʊndz ˈɪntɹɛstɪŋ. haʊˈɛvɚ, wiː hæv lˈɪmɪɾᵻd tˈaɪm.",
+      "audio": {
+        "durationSeconds": 4.368,
+        "peakDbfs": -5.6,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "11e987ae9edaa9df6ee06c117a01e4a42ebad155a7f5c19ca4cbf69d5da0e0c5",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.152cb51c06a9b320a2393fba7e20f0a0": {
+      "normalizedText": "You prefer music. I recommended a concert because we love singing. We chose a play instead.",
+      "phonemes": "juː pɹɪfˈɜː mjˈuːzɪk. aɪ ɹˌɛkəmˈɛndᵻd ɐ kˈɑːnsɚt bɪkˈʌz wiː lˈʌv sˈɪŋɪŋ. wiː tʃˈoʊz ɐ plˈeɪ ɪnstˈɛd.",
+      "audio": {
+        "durationSeconds": 5.832,
+        "peakDbfs": -4.83,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e5fe1359fadf9994296fe52dbfe1e7b83d6295bd856ae33c10bde066073bf9ad",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.lesson-dialogue.6c2d5e09f7dcfc3043ccba9daa36e195": {
+      "normalizedText": "The park is close. What do you think?",
+      "phonemes": "ðə pˈɑːɹk ɪz klˈoʊs. wˌʌt dˈuː juː θˈɪŋk?",
+      "audio": {
+        "durationSeconds": 2.28,
+        "peakDbfs": -4.69,
+        "rmsDbfs": -22.69,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3afc4f1e530aa3ed53b4284a80fc242e2783827e35b66ad125c58be7335163ed",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.lesson-dialogue.77caacdca1adc3868e147434d82398c3": {
+      "normalizedText": "That's a good point. However, it may rain.",
+      "phonemes": "ðæts ɐ ɡˈʊd pˈɔɪnt. haʊˈɛvɚ, ɪt mˈeɪ ɹˈeɪn.",
+      "audio": {
+        "durationSeconds": 2.4,
+        "peakDbfs": -5.67,
+        "rmsDbfs": -22.68,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5efbfa253eda5f5576d09c855beeb99b4fd7918f27c19bb6afabf13120e9e08a",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.paris.nina.us.v1.story-dialogue.b283506a177f51f16b765bb00d3c7615": {
+      "normalizedText": "Welcome to Paris! Can you help us find the right rooms?",
+      "phonemes": "wˈɛlkʌm tuː pˈæɹɪs! kæn juː hˈɛlp ˌʌs fˈaɪnd ðə ɹˈaɪt ɹˈuːmz?",
+      "audio": {
+        "durationSeconds": 2.952,
+        "peakDbfs": -4.45,
+        "rmsDbfs": -22.69,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "34b28dc30685489aed2c2c0046c13cf8ea291e47b4b294bf83f75abce182f23b",
+      "voiceProfileId": "paris.nina.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.paris.alex.us.v1.story-dialogue.8cf4224414fb853f3e8ae909e88677a2": {
+      "normalizedText": "We all have different interests. What would you like to know?",
+      "phonemes": "wiː ˈɔːl hæv dˈɪfɹənt ˈɪntɹɛsts. wˌʌt wʊd juː lˈaɪk tə nˈoʊ?",
+      "audio": {
+        "durationSeconds": 3.024,
+        "peakDbfs": -6.02,
+        "rmsDbfs": -22.67,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c883f2dfc69648f83f23cef3578eee0dba86951afb828a46fd7403847d075bc5",
+      "voiceProfileId": "paris.alex.us.v1",
+      "voiceId": "am_echo",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.paris.nina.us.v1.story-dialogue.ec9e3d48590f452f6b8c58fcda53815f": {
+      "normalizedText": "Which activity would you recommend for one of us?",
+      "phonemes": "wˌɪtʃ æktˈɪvᵻɾi wʊd juː ɹˌɛkəmˈɛnd fɔːɹ wˈʌn ʌv ˌʌs?",
+      "audio": {
+        "durationSeconds": 2.64,
+        "peakDbfs": -3.67,
+        "rmsDbfs": -22.69,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e54e2d7a7caefc633285f23af0fa3e13dd5441e87606c40b700106d81b61ce97",
+      "voiceProfileId": "paris.nina.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.story-dialogue.b2ed842c6700da74e5ee3986a5dd660b": {
+      "normalizedText": "Can we find something we can all do together?",
+      "phonemes": "kæn wiː fˈaɪnd sˈʌmθɪŋ wiː kæn ˈɔːl dˈuː təɡˈɛðɚ?",
+      "audio": {
+        "durationSeconds": 2.4,
+        "peakDbfs": -6.47,
+        "rmsDbfs": -22.69,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "54c9b920370ca156e0791f5ae2fd1cb4faf0673e6387764c2ee8d25359ad3f1b",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.story-dialogue.9ae8347a7fce63a349aad423d924a445": {
+      "normalizedText": "Could you send everyone our decision?",
+      "phonemes": "kʊd juː sˈɛnd ˈɛvɹɪwˌʌn ˌaʊɚ dᵻsˈɪʒən?",
+      "audio": {
+        "durationSeconds": 2.112,
+        "peakDbfs": -3.37,
+        "rmsDbfs": -22.72,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1d9ae8718b1236331441827e5d33b4fc70c0e5ff023bb9d585bc0eb58157c9a8",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.paris.alex.us.v1.story-dialogue.84f364a3d5e213ea1c59657722a10d46": {
+      "normalizedText": "Our friends in Istanbul would love to see your photos. Here is your invitation.",
+      "phonemes": "ˌaʊɚ fɹˈɛndz ˈɪn ˌɪstænbˈuːl wʊd lˈʌv tə sˈiː jʊɹ fˈoʊɾoʊz. hˈɪɹ ɪz jʊɹ ɪnvɪtˈeɪʃən.",
+      "audio": {
+        "durationSeconds": 4.584,
+        "peakDbfs": -3.07,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2188ba06998bd1c834b953ac201796d99a3a97e702e5454aaca68e90ef52153d",
+      "voiceProfileId": "paris.alex.us.v1",
+      "voiceId": "am_echo",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.40f4bc0ae063862316f27434e1626766": {
+      "normalizedText": "exhibit",
+      "phonemes": "ɛɡzˈɪbɪt",
+      "audio": {
+        "durationSeconds": 0.792,
+        "peakDbfs": -8.04,
+        "rmsDbfs": -23.38,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "cb4fddb3c388494812f077eb3105fba65bff9dd1b68fad2d52a4bfc3ab74571c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.22b3ec82e1cd5077e154cef5711a2078": {
+      "normalizedText": "workshop",
+      "phonemes": "wˈɜːkʃɑːp",
+      "audio": {
+        "durationSeconds": 0.864,
+        "peakDbfs": -8.3,
+        "rmsDbfs": -23.27,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b7fcf27d7ff5429ada59476f35bd53d08e690c992fedaf749f6217f0fe2bac64",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.106fcf277abf34b96ecf349a703301a2": {
+      "normalizedText": "audience",
+      "phonemes": "ˈɔːdiəns",
+      "audio": {
+        "durationSeconds": 0.768,
+        "peakDbfs": -10.3,
+        "rmsDbfs": -23.37,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "549c3df97d0a161eb481d5ce35f996bd90abaff843c01fb6de229ba57f8afe40",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.ce7ccd1279b37c79ec40172b5a624afa": {
+      "normalizedText": "feature",
+      "phonemes": "fˈiːtʃɚ",
+      "audio": {
+        "durationSeconds": 0.768,
+        "peakDbfs": -8.83,
+        "rmsDbfs": -23.32,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "bc8efbef28e0ee6b72734fa2f5f9b2755d63290abdec6a70a252715eda0f1888",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.2fdf276145a5c2a5d80cf0a3d08e56bf": {
+      "normalizedText": "suitable",
+      "phonemes": "sˈuːɾəbəl",
+      "audio": {
+        "durationSeconds": 0.744,
+        "peakDbfs": -8.47,
+        "rmsDbfs": -23.29,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "22467a2820304df7d037a836bc1d3499819f362bc64cf6c4f7e16982c8214abc",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.0d56cbe60980170b7b710c463d0df6f7": {
+      "normalizedText": "museum",
+      "phonemes": "mjuːzˈiəm",
+      "audio": {
+        "durationSeconds": 0.792,
+        "peakDbfs": -11.17,
+        "rmsDbfs": -23.4,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e3d78bd754948f39ba9e9b7f409c73748bac17aa6b14b5b01cfc53ec7d40905c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.c8321340278e2805a1a6053e6f5fd8a2": {
+      "normalizedText": "photo",
+      "phonemes": "fˈoʊɾoʊ",
+      "audio": {
+        "durationSeconds": 0.696,
+        "peakDbfs": -7.81,
+        "rmsDbfs": -23.48,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c527f23ab78294efdf68358b082c7782639e49071e141c76be9b8f69ec2c5d8a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.5deb756900e7d34485732f3e448fb198": {
+      "normalizedText": "accessible",
+      "phonemes": "æksˈɛsəbəl",
+      "audio": {
+        "durationSeconds": 0.84,
+        "peakDbfs": -4.74,
+        "rmsDbfs": -23.26,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "30d2c9c2e0bbf227e6d87d99aa87ac9c9570a8e4b40f0e1387f7f9d39dae7019",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.paris.nina.us.v1.lesson-dialogue.0526c06c1d49ce3054b1502ba005b89e": {
+      "normalizedText": "Alex and I are visiting the museum too. Shall we look around?",
+      "phonemes": "ˈælɪks ænd aɪ ɑːɹ vˈɪzɪɾɪŋ ðə mjuːzˈiəm tˈuː. ʃˌæl wiː lˈʊk ɚɹˈaʊnd?",
+      "audio": {
+        "durationSeconds": 3.48,
+        "peakDbfs": -6.67,
+        "rmsDbfs": -22.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c2a1a5525afc8a4d1f9a7146d3aa9c7df80358476d1a146f562e69350525d125",
+      "voiceProfileId": "paris.nina.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.ed92a0dc3991046beb7eca0233a6c14c": {
+      "normalizedText": "This workshop teaches printing. You can take one print home.",
+      "phonemes": "ðɪs wˈɜːkʃɑːp tˈiːtʃᵻz pɹˈɪntɪŋ. juː kæn tˈeɪk wˈʌn pɹˈɪnt hˈoʊm.",
+      "audio": {
+        "durationSeconds": 3.504,
+        "peakDbfs": -6.85,
+        "rmsDbfs": -22.64,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "dd20d9b13ebf877772891d5bf719c6b87f8104bae72e86b66f1925987178324e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.7d6cc64a400726a48e2578efdb38b898": {
+      "normalizedText": "Ask questions about the maps.",
+      "phonemes": "ˈæsk kwˈɛstʃənz ɐbˌaʊt ðə mˈæps.",
+      "audio": {
+        "durationSeconds": 1.728,
+        "peakDbfs": -5.8,
+        "rmsDbfs": -22.86,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "029b3d7c0993011d167cef93c77205318604abdc72e4b09db5db572623aa7077",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.6fa0f6db416ca764ae616f2ae3fe3668": {
+      "normalizedText": "Look at the old photos of everyday life in Paris. They show families at work and at home.",
+      "phonemes": "lˈʊk æt ðɪ ˈoʊld fˈoʊɾoʊz ʌv ˈɛvɹɪdˌeɪ lˈaɪf ˈɪn pˈæɹɪs. ðeɪ ʃˈoʊ fˈæmɪliz æt wˈɜːk ænd æt hˈoʊm.",
+      "audio": {
+        "durationSeconds": 5.376,
+        "peakDbfs": -6.51,
+        "rmsDbfs": -22.54,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "58e9179898e9b6b64195a45aab816e24c9a3abfa848102e9599b830d61f55a87",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.9b7adcc2807b9b41bc873756785ccd4b": {
+      "normalizedText": "In the sculpture gallery, artists who work with wood answer questions.",
+      "phonemes": "ɪnðə skˈʌlptʃɚ ɡˈælɚɹi, ˈɑːɹɾɪsts hˌuː wˈɜːk wɪð wˈʊd ˈænsɚ kwˈɛstʃənz.",
+      "audio": {
+        "durationSeconds": 3.864,
+        "peakDbfs": -4.56,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2f4ea7c90ac8f89fd5b5654e7de654fd7a35603b046c123d67e2f994d3a791b3",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.34ff5091647840d42650364b2e839355": {
+      "normalizedText": "At an interactive workshop you make prints with ink and paper.",
+      "phonemes": "æɾ ɐn ˌɪntɚɹˈæktɪv wˈɜːkʃɑːp juː mˌeɪk pɹˈɪnts wɪð ˈɪŋk ænd pˈeɪpɚ.",
+      "audio": {
+        "durationSeconds": 3.552,
+        "peakDbfs": -4.95,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0dd6cb10263246fe396ffed724480ea86f660162fc4964f001f5943b063bba4f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.37ef456ed88ffd81c8d5c67f77f7c0ef": {
+      "normalizedText": "A photo exhibit shows history. A guide tells stories about people in the streets.",
+      "phonemes": "ɐ fˈoʊɾoʊ ɛɡzˈɪbɪt ʃˈoʊz hˈɪstɚɹi. ɐ ɡˈaɪd tˈɛlz stˈɔːɹiz ɐbˌaʊt pˈiːpəl ɪnðə stɹˈiːts.",
+      "audio": {
+        "durationSeconds": 4.992,
+        "peakDbfs": -2.86,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "345b28571147568c20d3c92e401f1a9214df7d951e500766b8fbc697a852f939",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.c33875dd40a33a8ef0477d85294d3346": {
+      "normalizedText": "A workshop that teaches painting. The workshop that Luz likes.",
+      "phonemes": "ɐ wˈɜːkʃɑːp ðæt tˈiːtʃᵻz pˈeɪntɪŋ. ðə wˈɜːkʃɑːp ðˈæt luːs lˈaɪks.",
+      "audio": {
+        "durationSeconds": 3.744,
+        "peakDbfs": -5.93,
+        "rmsDbfs": -22.59,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c9a4d4478874abff6f72b88acff6c68c0ac7a940ff77a082be2f20504d2502d8",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.b01be54569bfa7611e415467da5f0ed7": {
+      "normalizedText": "I can see the past here. These pictures show how people lived.",
+      "phonemes": "aɪ kæn sˈiː ðə pˈæst hˈɪɹ. ðiːz pˈɪktʃɚz ʃˈoʊ hˌaʊ pˈiːpəl lˈɪvd.",
+      "audio": {
+        "durationSeconds": 3.696,
+        "peakDbfs": -3.59,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "51c35ffcd39b5efb4827c18f98696cac09ae4d5904f0df2318f02b83781d626c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.e667abccf12632cfbe1c6415032529d9": {
+      "normalizedText": "You can watch them carve wood and talk to them about their art.",
+      "phonemes": "juː kæn wˈɑːtʃ ðˌɛm kˈɑːɹv wˈʊd ænd tˈɔːk tə ðˌɛm ɐbˌaʊt ðɛɹ ˈɑːɹt.",
+      "audio": {
+        "durationSeconds": 3.432,
+        "peakDbfs": -7.03,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d60bf2a49876c317a9f10dba95cc2e97927ea7a7c882a22da6718d32d6c96cc3",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.aea7ff9c399a673c0d0f5d697c24e63c": {
+      "normalizedText": "Visitors who love music meet musicians who play jazz.",
+      "phonemes": "vˈɪzɪɾɚz hˌuː lˈʌv mjˈuːzɪk mˈiːt mjuːzˈɪʃənz hˌuː plˈeɪ dʒˈæz.",
+      "audio": {
+        "durationSeconds": 3.456,
+        "peakDbfs": -5.82,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "9d3db3a2c940023bb9c7a5f40f82f1f3e8de2aca55137dba50165750682be01b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.paris.alex.us.v1.lesson-dialogue.6cd9b821437cc00b59bab364ca99626b": {
+      "normalizedText": "Can you tell the activities apart?",
+      "phonemes": "kæn juː tˈɛl ðɪ æktˈɪvᵻɾiz ɐpˈɑːɹt?",
+      "audio": {
+        "durationSeconds": 2.136,
+        "peakDbfs": -6.57,
+        "rmsDbfs": -22.74,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4a7cbe456b0e5e5e9fdb5722aea3c139ee60c2b937056046fb226c57602842bc",
+      "voiceProfileId": "paris.alex.us.v1",
+      "voiceId": "am_echo",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.paris.nina.us.v1.assessment.9454a317fa0ea219b69ba23df0121d6f": {
+      "normalizedText": "Look at these pictures. They show how people lived in Paris. You can see families at work and at home.",
+      "phonemes": "lˈʊk æt ðiːz pˈɪktʃɚz. ðeɪ ʃˈoʊ hˌaʊ pˈiːpəl lˈɪvd ˈɪn pˈæɹɪs. juː kæn sˈiː fˈæmɪliz æt wˈɜːk ænd æt hˈoʊm.",
+      "audio": {
+        "durationSeconds": 5.424,
+        "peakDbfs": -5.36,
+        "rmsDbfs": -22.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "56bd041c99e36e74d420712b7bafbb2df1acd95ff78168710cfb73d5a30099e7",
+      "voiceProfileId": "paris.nina.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.paris.alex.us.v1.assessment.ef4e74597b0887f37a2c8a45f4e49526": {
+      "normalizedText": "The artists work with wood. You can watch them carve and ask questions about their work.",
+      "phonemes": "ðɪ ˈɑːɹɾɪsts wˈɜːk wɪð wˈʊd. juː kæn wˈɑːtʃ ðˌɛm kˈɑːɹv ænd ˈæsk kwˈɛstʃənz ɐbˌaʊt ðɛɹ wˈɜːk.",
+      "audio": {
+        "durationSeconds": 4.608,
+        "peakDbfs": -4.69,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c34f42009161099568488a7bd06a31de87672461952b417965b69a02c54c25cc",
+      "voiceProfileId": "paris.alex.us.v1",
+      "voiceId": "am_echo",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.npc-reply.1037dd5e448127a450a77aa1871bff62": {
+      "normalizedText": "You mean the photo exhibit. Those pictures tell us how people lived.",
+      "phonemes": "juː mˈiːn ðə fˈoʊɾoʊ ɛɡzˈɪbɪt. ðoʊz pˈɪktʃɚz tˈɛl ˌʌs hˌaʊ pˈiːpəl lˈɪvd.",
+      "audio": {
+        "durationSeconds": 4.152,
+        "peakDbfs": -4.4,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "99a66916d0962d7742f825c84d71d3feb88a249aa7e0f9a8beb001d3aa9cd1d6",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.npc-reply.89158261f67093f2a0667f42d672a927": {
+      "normalizedText": "That must be the interactive workshop. We can make our own prints there.",
+      "phonemes": "ðæt mˈʌst biː ðɪ ˌɪntɚɹˈæktɪv wˈɜːkʃɑːp. wiː kæn mˌeɪk ˌaʊɚɹ ˈoʊn pɹˈɪnts ðˈɛɹ.",
+      "audio": {
+        "durationSeconds": 4.2,
+        "peakDbfs": -2.67,
+        "rmsDbfs": -22.94,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7c2704031bc3667c70bd54e62417c172411f212e18aec477d177b800c8ad2944",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.npc-reply.24b346df92c29ccb3ce3b271c9cdc9ed": {
+      "normalizedText": "I know where to go! Those artists are at the sculpture gallery.",
+      "phonemes": "aɪ nˈoʊ wˌɛɹ tə ɡˈoʊ! ðoʊz ˈɑːɹɾɪsts ɑːɹ æt ðə skˈʌlptʃɚ ɡˈælɚɹi.",
+      "audio": {
+        "durationSeconds": 3.288,
+        "peakDbfs": -5.88,
+        "rmsDbfs": -22.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "9cbef7f56d87d0ac03de41fc1b904869b9f6e16167d830dc273de2f0cc17a666",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.pronunciation.3cf720368c09d31548f54e5b5c499c68": {
+      "normalizedText": "An exhibit that shows everyday life. A workshop which teaches printing.",
+      "phonemes": "ɐn ɛɡzˈɪbɪt ðæt ʃˈoʊz ˈɛvɹɪdˌeɪ lˈaɪf. ɐ wˈɜːkʃɑːp wˌɪtʃ tˈiːtʃᵻz pɹˈɪntɪŋ.",
+      "audio": {
+        "durationSeconds": 4.464,
+        "peakDbfs": -7.09,
+        "rmsDbfs": -22.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c538117890ce054dd0961d93b4cba1e882a73f1c17000a6854d25f1036427031",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.lesson-dialogue.1b0a2f04c6f62034412bc35f0b2df617": {
+      "normalizedText": "What matters to each of us?",
+      "phonemes": "wˌʌt mˈæɾɚz tʊ ˈiːtʃ əv ˌʌs?",
+      "audio": {
+        "durationSeconds": 1.392,
+        "peakDbfs": -6.39,
+        "rmsDbfs": -22.93,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "763e8bbf7a6d567fda0d50ad949400c94834447e88f5634b7e297eae6d2728f3",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.49d5b8dc3bfe3fb33880c52efabd3e14": {
+      "normalizedText": "The pictures show the past. Sam wants to see them.",
+      "phonemes": "ðə pˈɪktʃɚz ʃˈoʊ ðə pˈæst. sˈæm wˈɔnts tə sˈiː ðˌɛm.",
+      "audio": {
+        "durationSeconds": 2.976,
+        "peakDbfs": -7.48,
+        "rmsDbfs": -22.67,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5c0df9493f7c388989501f139cca5eec531c1e523c7277012835ebd0756235c0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.29169ccb60d0eebbcb2bfd344343a96c": {
+      "normalizedText": "The workshop has ink and paper. Luz likes making things.",
+      "phonemes": "ðə wˈɜːkʃɑːp hɐz ˈɪŋk ænd pˈeɪpɚ. luːs lˈaɪks mˌeɪkɪŋ θˈɪŋz.",
+      "audio": {
+        "durationSeconds": 3.504,
+        "peakDbfs": -6.04,
+        "rmsDbfs": -22.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "9a8d7781ebf2d8b0204f3e2d28d625628dc93e11794fe24ff47654ac0135c9c5",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.d8d62e01b68765706ce65c3e065ab956": {
+      "normalizedText": "The gallery visit starts at ten.",
+      "phonemes": "ðə ɡˈælɚɹi vˈɪzɪt stˈɑːɹts æt tˈɛn.",
+      "audio": {
+        "durationSeconds": 1.728,
+        "peakDbfs": -6.77,
+        "rmsDbfs": -22.77,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c4be5ae134eb245c850fd4f961057fa1cc4f9760e5004f6e8830ca4ddad1a0f0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.e664797d74e813b7c4f49097fb877882": {
+      "normalizedText": "This class only teaches painting.",
+      "phonemes": "ðɪs klˈæs ˈoʊnli tˈiːtʃᵻz pˈeɪntɪŋ.",
+      "audio": {
+        "durationSeconds": 1.92,
+        "peakDbfs": -4.77,
+        "rmsDbfs": -22.77,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "accea5b709eca6fd6f6b3e6d294651e225dbf95aebc10b303080fe8b31f58e68",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.79a36e066eac513a31f39c3d365894e8": {
+      "normalizedText": "Sam, what do you like? Luz, what do you prefer? Alex, what are you interested in?",
+      "phonemes": "sˈæm, wˌʌt dˈuː juː lˈaɪk? luːs, wˌʌt dˈuː juː pɹɪfˈɜː? ˈælɪks, wˌʌt ɑːɹ juː ˈɪntɹɛstᵻd ˈɪn?",
+      "audio": {
+        "durationSeconds": 4.632,
+        "peakDbfs": -2.39,
+        "rmsDbfs": -22.63,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "fbd5aebff0cb37f4e7a8fac35eb74670aef80bfd1609010ab448723575a11c4a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.bfd114eddc7d3b41c4aae9ac916cec82": {
+      "normalizedText": "Do we need step-free access? When do we have to be back?",
+      "phonemes": "dˈuː wiː nˈiːd stˈɛpfɹˈiː ˈæksɛs? wˌɛn dˈuː wiː hæv təbi bˈæk?",
+      "audio": {
+        "durationSeconds": 3.072,
+        "peakDbfs": -8.85,
+        "rmsDbfs": -22.65,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "cd194a5c5ac93a2ba49ec15da80d060f5293f5eee788021ee7b650c5f39974ec",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.41bd0cdb7af495c4f0d7767610fd36fb": {
+      "normalizedText": "What time does the workshop start? Could you tell me what you like?",
+      "phonemes": "wˌʌt tˈaɪm dˈʌz ðə wˈɜːkʃɑːp stˈɑːɹt? kʊd juː tˈɛl mˌiː wʌt juː lˈaɪk?",
+      "audio": {
+        "durationSeconds": 3.264,
+        "peakDbfs": -7.55,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5422b01c28c97b7a0249462d68923ddbb2d7db9f86e7efac5ea1a1e0df055ca1",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.2884bebbea9f4a4e8e0b4157964ddd31": {
+      "normalizedText": "Sam likes the exhibit that shows old maps. Luz likes artists who make prints.",
+      "phonemes": "sˈæm lˈaɪks ðɪ ɛɡzˈɪbɪt ðæt ʃˈoʊz ˈoʊld mˈæps. luːs lˈaɪks ˈɑːɹɾɪsts hˌuː mˌeɪk pɹˈɪnts.",
+      "audio": {
+        "durationSeconds": 4.752,
+        "peakDbfs": -4.27,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4920fdcdd0aa1e9257cddfbf1fc1acde7d4b80862a741ef834c0ce951a8bf3a9",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.37172413bfd5cff898551d1dbcd87061": {
+      "normalizedText": "The photo exhibit shows everyday life. Visitors can meet artists who work with wood in the sculpture gallery.",
+      "phonemes": "ðə fˈoʊɾoʊ ɛɡzˈɪbɪt ʃˈoʊz ˈɛvɹɪdˌeɪ lˈaɪf. vˈɪzɪɾɚz kæn mˈiːt ˈɑːɹɾɪsts hˌuː wˈɜːk wɪð wˈʊd ɪnðə skˈʌlptʃɚ ɡˈælɚɹi.",
+      "audio": {
+        "durationSeconds": 6.72,
+        "peakDbfs": -5.8,
+        "rmsDbfs": -22.54,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "adb9cea0689952328a02852a90b63de22a6330d18c8a232ae0e53adc30d8e19d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.4bd50563135811c9c8a3f159fd4f2c86": {
+      "normalizedText": "Make prints at the interactive workshop. The group needs a place without stairs.",
+      "phonemes": "mˌeɪk pɹˈɪnts æt ðɪ ˌɪntɚɹˈæktɪv wˈɜːkʃɑːp. ðə ɡɹˈuːp nˈiːdz ɐ plˈeɪs wɪðˌaʊt stˈɛɹz.",
+      "audio": {
+        "durationSeconds": 4.56,
+        "peakDbfs": -5.81,
+        "rmsDbfs": -22.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f7877232acb647d1e11c3b2e55b4b943d121c912208bd13c5b8c711cd631033b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.c8df5159110b6dffa95d237ce8d52b3f": {
+      "normalizedText": "Walk five minutes each way. Check the available places before you leave.",
+      "phonemes": "wˈɔːk fˈaɪv mˈɪnɪts ˈiːtʃ wˈeɪ. tʃˈɛk ðɪ ɐvˈeɪləbəl plˈeɪsᵻz bᵻfˌɔːɹ juː lˈiːv.",
+      "audio": {
+        "durationSeconds": 4.416,
+        "peakDbfs": -6.3,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d07d74a7c02e222dfe0c68706a94a27ee1af6c9f141e108b4c8691f94c4608e8",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.f1b80b3ef541f326d333a485596dbfdd": {
+      "normalizedText": "I love history and street photos. I want to talk to a guide about art.",
+      "phonemes": "aɪ lˈʌv hˈɪstɚɹi ænd stɹˈiːt fˈoʊɾoʊz. aɪ wˈɔnt tə tˈɔːk tʊ ɐ ɡˈaɪd ɐbˌaʊt ˈɑːɹt.",
+      "audio": {
+        "durationSeconds": 4.536,
+        "peakDbfs": -5.88,
+        "rmsDbfs": -22.59,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "afbd2b43c282288c2443919d12dffafc9646283c9675dbfb396725ab084b6afd",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.pronunciation.14e2cfdefa05ae66657cbbd992bb5dc5": {
+      "normalizedText": "Nina, what do you like? Alex, what are you interested in? Do we need step-free access?",
+      "phonemes": "nˈiːnə, wˌʌt dˈuː juː lˈaɪk? ˈælɪks, wˌʌt ɑːɹ juː ˈɪntɹɛstᵻd ˈɪn? dˈuː wiː nˈiːd stˈɛpfɹˈiː ˈæksɛs?",
+      "audio": {
+        "durationSeconds": 5.064,
+        "peakDbfs": -4.97,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4d728f40f11783d87ba40f4a845a303047c5ade7551ddf4241c0e8b13309e6dd",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.paris.nina.us.v1.npc-reply.39975a094e977dc1d965658c9695aec7": {
+      "normalizedText": "I love old photos that show everyday life in Paris.",
+      "phonemes": "aɪ lˈʌv ˈoʊld fˈoʊɾoʊz ðæt ʃˈoʊ ˈɛvɹɪdˌeɪ lˈaɪf ˈɪn pˈæɹɪs.",
+      "audio": {
+        "durationSeconds": 3.456,
+        "peakDbfs": -6.03,
+        "rmsDbfs": -22.63,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7fc032a64ad6552dd84f6a89082a35cc341c5ad40d8609ba1b5ec337cc767499",
+      "voiceProfileId": "paris.nina.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.paris.alex.us.v1.npc-reply.85ff2065fd602cb6aa144a68936532ac": {
+      "normalizedText": "I like wood sculptures. I would love to meet the artists.",
+      "phonemes": "aɪ lˈaɪk wˈʊd skˈʌlptʃɚz. aɪ wʊd lˈʌv tə mˈiːt ðɪ ˈɑːɹɾɪsts.",
+      "audio": {
+        "durationSeconds": 3.456,
+        "peakDbfs": -5.45,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "810618a5b8fe87804021a7107d5d805bdfb074768fc7d279e14653def9a38360",
+      "voiceProfileId": "paris.alex.us.v1",
+      "voiceId": "am_echo",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.npc-reply.478a9b2af11a083fdb33be2ca36ec0b4": {
+      "normalizedText": "Yes, we need step-free access for the whole group.",
+      "phonemes": "jˈɛs, wiː nˈiːd stˈɛpfɹˈiː ˈæksɛs fɚðə hˈoʊl ɡɹˈuːp.",
+      "audio": {
+        "durationSeconds": 2.736,
+        "peakDbfs": -7.66,
+        "rmsDbfs": -22.67,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "08a24d6627438b979591b3a2848b9c6a1c297e22dd2333575c762bad85925734",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.npc-reply.86df49d706b377efd4ffcfe1c30157a4": {
+      "normalizedText": "We have to be back at the desk by ten forty-five.",
+      "phonemes": "wiː hæv təbi bˈæk æt ðə dˈɛsk baɪ tˈɛn fˈɔːɹɾifˈaɪv.",
+      "audio": {
+        "durationSeconds": 2.76,
+        "peakDbfs": -4.27,
+        "rmsDbfs": -22.68,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "375eb73b9cea3f37740f2435680be7bdc5e8bbfa17a850a71e504b5c77427d08",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.npc-reply.ff77add369f919d479bb866d29003b8f": {
+      "normalizedText": "The workshop starts at ten fifteen.",
+      "phonemes": "ðə wˈɜːkʃɑːp stˈɑːɹts æt tˈɛn fˈɪftiːn.",
+      "audio": {
+        "durationSeconds": 2.04,
+        "peakDbfs": -5.78,
+        "rmsDbfs": -22.72,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "cae5bfcf1502f5bac59cbb74e4bf1c692c417233ad8f497daed76a949f799e24",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.npc-reply.1244d64c182af4e65b8b1da0a951e15c": {
+      "normalizedText": "The photo exhibit starts at ten ten.",
+      "phonemes": "ðə fˈoʊɾoʊ ɛɡzˈɪbɪt stˈɑːɹts æt tˈɛn tˈɛn.",
+      "audio": {
+        "durationSeconds": 2.232,
+        "peakDbfs": -3.66,
+        "rmsDbfs": -22.76,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "add123ee4716db01d05c2fab216a0f6e70443fc862d93cde41ac9ba684943ed9",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.npc-reply.3b9bf6542282b3dbd98a8ded6890feb4": {
+      "normalizedText": "The sculpture gallery visit starts at ten fifteen.",
+      "phonemes": "ðə skˈʌlptʃɚ ɡˈælɚɹi vˈɪzɪt stˈɑːɹts æt tˈɛn fˈɪftiːn.",
+      "audio": {
+        "durationSeconds": 2.808,
+        "peakDbfs": -3.14,
+        "rmsDbfs": -22.63,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d3d55f46a0d7d4d330bd6d671268de2264eb161069ff1a38c60d7648ed4a58d7",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.51a7dc8728e62a02a827e2aea166f2dc": {
+      "normalizedText": "recommend",
+      "phonemes": "ɹˌɛkəmˈɛnd",
+      "audio": {
+        "durationSeconds": 0.816,
+        "peakDbfs": -7.14,
+        "rmsDbfs": -23.26,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "400e3d64bc21756d1358da98fd51bfc6ee17cbd74ebe79235b124574a9d57282",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.9476085606b968df2190e3a96e63f827": {
+      "normalizedText": "worth",
+      "phonemes": "wˈɜːθ",
+      "audio": {
+        "durationSeconds": 0.648,
+        "peakDbfs": -7.99,
+        "rmsDbfs": -23.45,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "895f544d1d95c1e661ecfb554ed1c4583c190f36d6898922ffed31c55bc1abf0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.93a341f1d6d80d10b6e518613922eef8": {
+      "normalizedText": "prefer",
+      "phonemes": "pɹɪfˈɜː",
+      "audio": {
+        "durationSeconds": 0.696,
+        "peakDbfs": -9.39,
+        "rmsDbfs": -23.4,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "88415aa92b84c9db68273c845662e4dac6c6ceb8f1d0c22f31f98016a9442c80",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.3f066e2453a843bcbe6285072fe88a36": {
+      "normalizedText": "interactive",
+      "phonemes": "ˌɪntɚɹˈæktɪv",
+      "audio": {
+        "durationSeconds": 0.96,
+        "peakDbfs": -7.87,
+        "rmsDbfs": -23.18,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6578ed48bdff7312612ac73792ddbff5be5829aa68186f338e5d2e3e115e92e4",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.d5c07f46ce948044c4f43bb8c215b4fb": {
+      "normalizedText": "highlight",
+      "phonemes": "hˈaɪlaɪt",
+      "audio": {
+        "durationSeconds": 0.768,
+        "peakDbfs": -10.15,
+        "rmsDbfs": -23.45,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "73153cf1e1ceb5a401e4e532dc79fd00d097edd4abd6a6e66cb2773357a6944d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.f0368eea798f69ff1e3526644c9a388a": {
+      "normalizedText": "experience",
+      "phonemes": "ɛkspˈiəɹɪəns",
+      "audio": {
+        "durationSeconds": 0.984,
+        "peakDbfs": -2.28,
+        "rmsDbfs": -24.03,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c897477f7db25343084f1370697e89354a79da2740070e37a97736282ec25d79",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.paris.alex.us.v1.lesson-dialogue.aa36f3c67340c9152e9765cc5e833b74": {
+      "normalizedText": "Can you explain why it would suit me?",
+      "phonemes": "kæn juː ɛksplˈeɪn wˌaɪ ɪt wʊd sˈuːt mˌiː?",
+      "audio": {
+        "durationSeconds": 2.16,
+        "peakDbfs": -6.45,
+        "rmsDbfs": -22.72,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "438e8194c7b6e9ac2a60c22260e3b540dba4aaa0395cf66055d465a9246eeeb4",
+      "voiceProfileId": "paris.alex.us.v1",
+      "voiceId": "am_echo",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.baee543340357afcbb7f88d9b62dd023": {
+      "normalizedText": "It tells stories about the city.",
+      "phonemes": "ɪt tˈɛlz stˈɔːɹiz ɐbˌaʊt ðə sˈɪɾi.",
+      "audio": {
+        "durationSeconds": 1.656,
+        "peakDbfs": -5.33,
+        "rmsDbfs": -22.83,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "08ed5b5ce5a45589c0036a38111293de4c35a5caeb1c36776832c2bbd21b7b11",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.469f06c018432a16afa3c084fa608f0c": {
+      "normalizedText": "There are three places in the museum class about painting.",
+      "phonemes": "ðɛɹˌɑːɹ θɹˈiː plˈeɪsᵻz ɪnðə mjuːzˈiəm klˈæs ɐbˌaʊt pˈeɪntɪŋ.",
+      "audio": {
+        "durationSeconds": 3.288,
+        "peakDbfs": -2.75,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1a7693629722d06e70f9cb7d7969e24a7e7f7cafef753f7e56d8c642b1b8249d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.2eba1fbde8b80b8e5cb4cc63c6f00237": {
+      "normalizedText": "I think the photo exhibit is wonderful. It shows old photos and brings everyday life to the audience.",
+      "phonemes": "aɪ θˈɪŋk ðə fˈoʊɾoʊ ɛɡzˈɪbɪt ɪz wˈʌndɚfəl. ɪt ʃˈoʊz ˈoʊld fˈoʊɾoʊz ænd bɹˈɪŋz ˈɛvɹɪdˌeɪ lˈaɪf tə ðɪ ˈɔːdiəns.",
+      "audio": {
+        "durationSeconds": 6.432,
+        "peakDbfs": -2.6,
+        "rmsDbfs": -22.51,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c90175cb69f87de2d10cfa6d2ce2e588c854c546f8dfaf52b6e5bab2e05d6f4f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.b5a13a61d99fdb7b5c970e64df896fb1": {
+      "normalizedText": "I recommend the sculpture gallery for visitors who like wood. You can meet the artists and ask questions.",
+      "phonemes": "aɪ ɹˌɛkəmˈɛnd ðə skˈʌlptʃɚ ɡˈælɚɹi fɔːɹ vˈɪzɪɾɚz hˌuː lˈaɪk wˈʊd. juː kæn mˈiːt ðɪ ˈɑːɹɾɪsts ænd ˈæsk kwˈɛstʃənz.",
+      "audio": {
+        "durationSeconds": 6.12,
+        "peakDbfs": -3.06,
+        "rmsDbfs": -22.5,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f14582eef0d0099d088c538ead737282a5e9684d49cf1be9ab8d1b3917b2c4b2",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.d306fe2c83547d349c3d778bb4bbf1eb": {
+      "normalizedText": "You can make prints and take one home. The workshop has six places.",
+      "phonemes": "juː kæn mˌeɪk pɹˈɪnts ænd tˈeɪk wˈʌn hˈoʊm. ðə wˈɜːkʃɑːp hɐz sˈɪks plˈeɪsᵻz.",
+      "audio": {
+        "durationSeconds": 4.104,
+        "peakDbfs": -5.49,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7d0ee3a9aaaa47d7a327236cff5caf76954bb2667c735f07fa7987577cea5d25",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.1197b23e7d4a68fa00e0332acc3dec59": {
+      "normalizedText": "The best part is the music. It starts at ten and ends at ten thirty.",
+      "phonemes": "ðə bˈɛst pˈɑːɹt ɪz ðə mjˈuːzɪk. ɪt stˈɑːɹts æt tˈɛn ænd ˈɛndz æt tˈɛn θˈɜːɾi.",
+      "audio": {
+        "durationSeconds": 4.2,
+        "peakDbfs": -5.65,
+        "rmsDbfs": -22.59,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d01f99fbf43f72852d167e3542e5fc496f08517e941f40c23de36fa226e3dab9",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.d43483724a3c9217e3d3eb16d9939994": {
+      "normalizedText": "For Sam, I recommend visiting the gallery because it features wood sculptures and he can meet the artists.",
+      "phonemes": "fɔːɹ sˈæm, aɪ ɹˌɛkəmˈɛnd vˈɪzɪɾɪŋ ðə ɡˈælɚɹi bɪkˈʌz ɪt fˈiːtʃɚz wˈʊd skˈʌlptʃɚz ænd hiː kæn mˈiːt ðɪ ˈɑːɹɾɪsts.",
+      "audio": {
+        "durationSeconds": 6.36,
+        "peakDbfs": -3.81,
+        "rmsDbfs": -22.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "bc53588ca0768f99136bd6aaa4d7e60ac9389cfe1c55016025d4443a1506a42d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.75f56b4ba0d19496dd18f75a7e82f725": {
+      "normalizedText": "I recommend visiting the exhibit for Luz because it shows old photos and she likes history.",
+      "phonemes": "aɪ ɹˌɛkəmˈɛnd vˈɪzɪɾɪŋ ðɪ ɛɡzˈɪbɪt fɔːɹ luːs bɪkˈʌz ɪt ʃˈoʊz ˈoʊld fˈoʊɾoʊz ænd ʃiː lˈaɪks hˈɪstɚɹi.",
+      "audio": {
+        "durationSeconds": 5.76,
+        "peakDbfs": -5.14,
+        "rmsDbfs": -22.53,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "03ff5a40c687c5afce21e598a947e67c0272ff9a57c02bd5447912128b790261",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.2619d7b7ea3ad1210d7e860667e49e5a": {
+      "normalizedText": "It ends at ten twenty. We can be back by ten forty.",
+      "phonemes": "ɪɾ ˈɛndz æt tˈɛn twˈɛnti. wiː kæn biː bˈæk baɪ tˈɛn fˈɔːɹɾi.",
+      "audio": {
+        "durationSeconds": 3.384,
+        "peakDbfs": -3.28,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "03325e5919e0adc01a76feca1346c379577c004948aae2739c3a9a52c1a81c78",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.08507e22842e240ddc06ac50e090d3c0": {
+      "normalizedText": "You should try the class because it is interactive and you can learn to paint.",
+      "phonemes": "juː ʃˌʊd tɹˈaɪ ðə klˈæs bɪkˈʌz ɪɾ ɪz ˌɪntɚɹˈæktɪv ænd juː kæn lˈɜːn tə pˈeɪnt.",
+      "audio": {
+        "durationSeconds": 4.128,
+        "peakDbfs": -7.91,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0efbe68009281ae6ee7064a44f6f86b42f46e129e5e70326a1bda233dda9fe16",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.965a3a9c135ecaa640b7777329d872ff": {
+      "normalizedText": "I recommend the workshop. You can make prints and take one home. It has six places.",
+      "phonemes": "aɪ ɹˌɛkəmˈɛnd ðə wˈɜːkʃɑːp. juː kæn mˌeɪk pɹˈɪnts ænd tˈeɪk wˈʌn hˈoʊm. ɪt hɐz sˈɪks plˈeɪsᵻz.",
+      "audio": {
+        "durationSeconds": 5.376,
+        "peakDbfs": -5.15,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7750578698c92710b873a6bd894f041800e044b8a199f9a72254bdfd0ec55332",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.paris.nina.us.v1.npc-reply.a9ff6c76e0632bebf6fea3bbeb9cd5ec": {
+      "normalizedText": "That sounds like my kind of exhibit. What time does it end?",
+      "phonemes": "ðæt sˈaʊndz lˈaɪk maɪ kˈaɪnd ʌv ɛɡzˈɪbɪt. wˌʌt tˈaɪm dˈʌz ɪɾ ˈɛnd?",
+      "audio": {
+        "durationSeconds": 3.168,
+        "peakDbfs": -5.05,
+        "rmsDbfs": -22.64,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3ba59cb5ea827132235def7edbb5ad53650ffd6e03faf493b37ba0c5eca8192e",
+      "voiceProfileId": "paris.nina.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.paris.alex.us.v1.npc-reply.e946b5c33255ddb69e8a4d59d5b0ea6e": {
+      "normalizedText": "I would like to talk to the artists. What time does the gallery visit end?",
+      "phonemes": "aɪ wʊd lˈaɪk tə tˈɔːk tə ðɪ ˈɑːɹɾɪsts. wˌʌt tˈaɪm dˈʌz ðə ɡˈælɚɹi vˈɪzɪt ˈɛnd?",
+      "audio": {
+        "durationSeconds": 3.96,
+        "peakDbfs": -4.9,
+        "rmsDbfs": -22.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f748878f322d0a09bb654478e237d35a159613b571cc012923146ca346374bc0",
+      "voiceProfileId": "paris.alex.us.v1",
+      "voiceId": "am_echo",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.paris.nina.us.v1.npc-reply.1c1f14e33ed04e4aa8779b3e24b67c98": {
+      "normalizedText": "Ten thirty works for me. Thank you!",
+      "phonemes": "tˈɛn θˈɜːɾi wˈɜːks fɔːɹ mˌiː. θˈæŋk juː!",
+      "audio": {
+        "durationSeconds": 2.064,
+        "peakDbfs": -5.78,
+        "rmsDbfs": -22.73,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "46355cbcbf9c01ba09690348bd3e0f1e04a056cbc0cb5476e4c28695e89d99f5",
+      "voiceProfileId": "paris.nina.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.paris.alex.us.v1.npc-reply.41c938fb097ff28725c0010f1a96cecd": {
+      "normalizedText": "Great, I can stay until ten thirty-five.",
+      "phonemes": "ɡɹˈeɪt, aɪ kæn stˈeɪ ʌntˈɪl tˈɛn θˈɜːɾifˈaɪv.",
+      "audio": {
+        "durationSeconds": 2.688,
+        "peakDbfs": -5.49,
+        "rmsDbfs": -22.64,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1bd3ddc32b1b9c55cf6a17a6350e4142985c73983ed24710b3349b276163f8bb",
+      "voiceProfileId": "paris.alex.us.v1",
+      "voiceId": "am_echo",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.pronunciation.0930637cba25c7b0d30e9b9950588227": {
+      "normalizedText": "For Nina, I recommend visiting the photo exhibit because it shows old photos and everyday life. It ends at ten thirty.",
+      "phonemes": "fɔːɹ nˈiːnə, aɪ ɹˌɛkəmˈɛnd vˈɪzɪɾɪŋ ðə fˈoʊɾoʊ ɛɡzˈɪbɪt bɪkˈʌz ɪt ʃˈoʊz ˈoʊld fˈoʊɾoʊz ænd ˈɛvɹɪdˌeɪ lˈaɪf. ɪɾ ˈɛndz æt tˈɛn θˈɜːɾi.",
+      "audio": {
+        "durationSeconds": 8.016,
+        "peakDbfs": -3.08,
+        "rmsDbfs": -22.49,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "626161dbda55c5a69f8a0b2bf1a94b4b9aba0a4ec43ce53e4e0b6bb5f0bc0307",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.a32fc85fe09013e459829162c15ec744": {
+      "normalizedText": "tradeoff",
+      "phonemes": "tɹˈeɪdɔf",
+      "audio": {
+        "durationSeconds": 0.792,
+        "peakDbfs": -8.9,
+        "rmsDbfs": -23.37,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "66375a41e5c658e150924b709a6159c895f8df8c069ab9a4e41bc2c6ca43b599",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.316e934139692adb91ea9b0cb6bfb870": {
+      "normalizedText": "point",
+      "phonemes": "pˈɔɪnt",
+      "audio": {
+        "durationSeconds": 0.648,
+        "peakDbfs": -10.62,
+        "rmsDbfs": -23.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e9957916af77eb22588d4b75382f2dc8f177a68f100a784fb97ff3880e323a4f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.2cda2f47634f243b39f2a3b992f25316": {
+      "normalizedText": "agree",
+      "phonemes": "ɐɡɹˈiː",
+      "audio": {
+        "durationSeconds": 0.744,
+        "peakDbfs": -6.7,
+        "rmsDbfs": -23.46,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "05ca760b3fb45f0e071955c4db8c362ac156835909df38629a6e2cac7d1f5a20",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.b1ebea3594e32346b4bde03fecb31b27": {
+      "normalizedText": "however",
+      "phonemes": "haʊˈɛvɚ",
+      "audio": {
+        "durationSeconds": 0.672,
+        "peakDbfs": -9.29,
+        "rmsDbfs": -23.52,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c15c4ce72fbfc8ae8706b38b705363dd00bcba7f6e9180bfec8bf32fc2bb748f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.56cddcbd337734ce1934478c9aa5cada": {
+      "normalizedText": "priority",
+      "phonemes": "pɹaɪˈɔːɹᵻɾi",
+      "audio": {
+        "durationSeconds": 0.816,
+        "peakDbfs": -9.93,
+        "rmsDbfs": -23.32,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "be403b7712853f8b2b3b56fcae09bd79df9e1aab4078f09115307d8402cb5f41",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.lesson-dialogue.86658b9cdfaef0822bb6c0ac2c5e5154": {
+      "normalizedText": "We can only choose one activity today.",
+      "phonemes": "wiː kæn ˈoʊnli tʃˈuːz wˈʌn æktˈɪvᵻɾi tədˈeɪ.",
+      "audio": {
+        "durationSeconds": 2.376,
+        "peakDbfs": -4.67,
+        "rmsDbfs": -22.66,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "03dcdf84322428c1dc443c1c28a3846db68a9301415698502db7a84f73dc44e8",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.9251980ea12b7ddee14ad52e92560461": {
+      "normalizedText": "The class that teaches printing is full. The maps are in the gallery.",
+      "phonemes": "ðə klˈæs ðæt tˈiːtʃᵻz pɹˈɪntɪŋ ɪz fˈʊl. ðə mˈæps ɑːɹ ɪnðə ɡˈælɚɹi.",
+      "audio": {
+        "durationSeconds": 3.84,
+        "peakDbfs": -7.16,
+        "rmsDbfs": -22.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "530701d23b8d574df975fdbafc88c2fffe33aeede8ba45ea094c95e6e4424def",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.21b8c6eeb0449e318580880ff4cec5cf": {
+      "normalizedText": "Sam prefers to meet artists. That is a good point. The park is close.",
+      "phonemes": "sˈæm pɹɪfˈɜːz tə mˈiːt ˈɑːɹɾɪsts. ðæt ɪz ɐ ɡˈʊd pˈɔɪnt. ðə pˈɑːɹk ɪz klˈoʊs.",
+      "audio": {
+        "durationSeconds": 4.368,
+        "peakDbfs": -4.47,
+        "rmsDbfs": -22.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "78fc2d8c4c5c540cdc06d44a1e24c0e501cd892bf9e1eb0e5db560e2904ee64e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.562ea0eeb00752629fba51611290fadf": {
+      "normalizedText": "The exhibit that shows old photos is upstairs.",
+      "phonemes": "ðɪ ɛɡzˈɪbɪt ðæt ʃˈoʊz ˈoʊld fˈoʊɾoʊz ɪz ʌpstˈɛɹz.",
+      "audio": {
+        "durationSeconds": 2.76,
+        "peakDbfs": -5.88,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d94062acb05376a2e15e95c7298faa26b3e6982b480f4973fd936a89bfd328ff",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.4fb90752a89d03e3a6f70d3f1a2214d0": {
+      "normalizedText": "The photo exhibit, which shows old photos, is upstairs.",
+      "phonemes": "ðə fˈoʊɾoʊ ɛɡzˈɪbɪt, wˌɪtʃ ʃˈoʊz ˈoʊld fˈoʊɾoʊz, ɪz ʌpstˈɛɹz.",
+      "audio": {
+        "durationSeconds": 3.528,
+        "peakDbfs": -5.27,
+        "rmsDbfs": -22.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6e94a04778b43b47977e63b92e80f33f8934eb68d9a41e6535e98ca8696fc6b5",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.b94a063b675211dfc61e11bae86279e3": {
+      "normalizedText": "Our guide, who works here, is ready. The workshop, which is on the ground floor, is accessible.",
+      "phonemes": "ˌaʊɚ ɡˈaɪd, hˌuː wˈɜːks hˈɪɹ, ɪz ɹˈɛdi. ðə wˈɜːkʃɑːp, wˌɪtʃ ɪz ɔnðə ɡɹˈaʊnd flˈɔːɹ, ɪz æksˈɛsəbəl.",
+      "audio": {
+        "durationSeconds": 5.568,
+        "peakDbfs": -6.13,
+        "rmsDbfs": -22.54,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "9a46a8d154b7f8464d68189ef0b3f6c7744c7820e34dc9cce96952d2433c2332",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.6c4f16bd9dcb6f84b06f3f161ee4d1ca": {
+      "normalizedText": "I prefer the photo exhibit because I like history. You prefer the workshop because we can make prints.",
+      "phonemes": "aɪ pɹɪfˈɜː ðə fˈoʊɾoʊ ɛɡzˈɪbɪt bɪkˈʌz aɪ lˈaɪk hˈɪstɚɹi. juː pɹɪfˈɜː ðə wˈɜːkʃɑːp bɪkˈʌz wiː kæn mˌeɪk pɹˈɪnts.",
+      "audio": {
+        "durationSeconds": 6.192,
+        "peakDbfs": -4.97,
+        "rmsDbfs": -22.53,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c57c68006eec30c03ff25fc646140f954395d576e15273bb739b95cf36c6346f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.e6eb79269d2aaf61d8c7527a53a9289e": {
+      "normalizedText": "I understand why you prefer the gallery, but I recommend the workshop because it is interactive.",
+      "phonemes": "aɪ ˌʌndɚstˈænd wˌaɪ juː pɹɪfˈɜː ðə ɡˈælɚɹi, bˌʌt aɪ ɹˌɛkəmˈɛnd ðə wˈɜːkʃɑːp bɪkˈʌz ɪɾ ɪz ˌɪntɚɹˈæktɪv.",
+      "audio": {
+        "durationSeconds": 5.832,
+        "peakDbfs": -6,
+        "rmsDbfs": -22.5,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a233e619ddd0c1ff7016c8541b05cb2dfe84c066cd5bd6407cafdaa84ce12587",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.ff37d2ed85e3fe6690921f86ca954938": {
+      "normalizedText": "We chose the music class. We will skip the gallery and be back at ten forty.",
+      "phonemes": "wiː tʃˈoʊz ðə mjˈuːzɪk klˈæs. wiː wɪl skˈɪp ðə ɡˈælɚɹi ænd biː bˈæk æt tˈɛn fˈɔːɹɾi.",
+      "audio": {
+        "durationSeconds": 4.272,
+        "peakDbfs": -6.37,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "75ab0970caffb4047783c0e36b78407027520e305641d05aa3bbe55d5fba0ae1",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.4238f37dbdbd7d67430889e303a2ad39": {
+      "normalizedText": "You want to see old photos. I want to work with wood. We agreed on the sculpture gallery.",
+      "phonemes": "juː wˈɔnt tə sˈiː ˈoʊld fˈoʊɾoʊz. aɪ wˈɔnt tə wˈɜːk wɪð wˈʊd. wiː ɐɡɹˈiːd ɔnðə skˈʌlptʃɚ ɡˈælɚɹi.",
+      "audio": {
+        "durationSeconds": 5.304,
+        "peakDbfs": -4.15,
+        "rmsDbfs": -22.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "041f90c9c7bde0e84d5eacf4a88c731dce4207015b34e2198cf7346270e7754b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.9ef4dc709aeb3ba7629376a8898e83e1": {
+      "normalizedText": "The group needs step-free access and five places. We must return by ten forty-five.",
+      "phonemes": "ðə ɡɹˈuːp nˈiːdz stˈɛpfɹˈiː ˈæksɛs ænd fˈaɪv plˈeɪsᵻz. wiː mˈʌst ɹᵻtˈɜːn baɪ tˈɛn fˈɔːɹɾifˈaɪv.",
+      "audio": {
+        "durationSeconds": 5.568,
+        "peakDbfs": -4.52,
+        "rmsDbfs": -22.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "05497b6daf2e1b4e8f7622c45d96dc3b13f2185bcdc9bbd63723a19bc0d7bcc2",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.assessment.4950ef360424be701b14fac2d029f676": {
+      "normalizedText": "Luz, you prefer the workshop because we can make prints. I prefer the photo exhibit because I like history.",
+      "phonemes": "luːs, juː pɹɪfˈɜː ðə wˈɜːkʃɑːp bɪkˈʌz wiː kæn mˌeɪk pɹˈɪnts. aɪ pɹɪfˈɜː ðə fˈoʊɾoʊ ɛɡzˈɪbɪt bɪkˈʌz aɪ lˈaɪk hˈɪstɚɹi.",
+      "audio": {
+        "durationSeconds": 6.912,
+        "peakDbfs": -2.29,
+        "rmsDbfs": -23.39,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e16b792c467d1d99f076697b557fce0f2ad9b785c550ab1525f452956384f2ed",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.assessment.88821c6c149e46f1293a065113a37f7f": {
+      "normalizedText": "Sam, I see your point. However, we have limited time. We agreed on the workshop. We will skip the photo exhibit.",
+      "phonemes": "sˈæm, aɪ sˈiː jʊɹ pˈɔɪnt. haʊˈɛvɚ, wiː hæv lˈɪmɪɾᵻd tˈaɪm. wiː ɐɡɹˈiːd ɔnðə wˈɜːkʃɑːp. wiː wɪl skˈɪp ðə fˈoʊɾoʊ ɛɡzˈɪbɪt.",
+      "audio": {
+        "durationSeconds": 7.056,
+        "peakDbfs": -6.48,
+        "rmsDbfs": -22.53,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1bb6d718b80a342d474b174daf9169acaf2f2ba6f98f40a0ba5bfb2121e48e1d",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.lesson-dialogue.4e3415e7a73b8432b2f9910197ec06b5": {
+      "normalizedText": "I prefer making prints. Sam wants to see the old photos. Which should we do?",
+      "phonemes": "aɪ pɹɪfˈɜː mˌeɪkɪŋ pɹˈɪnts. sˈæm wˈɔnts tə sˈiː ðɪ ˈoʊld fˈoʊɾoʊz. wˌɪtʃ ʃˌʊd wiː dˈuː?",
+      "audio": {
+        "durationSeconds": 4.656,
+        "peakDbfs": -3.16,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1d31f398031ddd0b894cc1f3a529a50da75b8bb1d32b8c845da3d6cb0e734283",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.npc-reply.05de99fcd184a369b174ee4272cca933": {
+      "normalizedText": "All right. Let us see the photos and skip the workshop. Can you confirm when we will be back?",
+      "phonemes": "ˈɔːl ɹˈaɪt. lˈɛt ˌʌs sˈiː ðə fˈoʊɾoʊz ænd skˈɪp ðə wˈɜːkʃɑːp. kæn juː kənfˈɜːm wɛn wiː wɪl biː bˈæk?",
+      "audio": {
+        "durationSeconds": 5.256,
+        "peakDbfs": -6.95,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f7373a83f6a928f5aa8074d109fd8ba4070977e971ceba9e43cc35e9790b42b3",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.npc-reply.dd02204f4109f88c305fdfe0794fb69f": {
+      "normalizedText": "All right. Let us make prints and skip the photo exhibit. When will we be back?",
+      "phonemes": "ˈɔːl ɹˈaɪt. lˈɛt ˌʌs mˌeɪk pɹˈɪnts ænd skˈɪp ðə fˈoʊɾoʊ ɛɡzˈɪbɪt. wˌɛn wɪl wiː biː bˈæk?",
+      "audio": {
+        "durationSeconds": 4.824,
+        "peakDbfs": -4.15,
+        "rmsDbfs": -22.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "76f33884ed573436a0f262b672e4bc5e7149a3fbe9fb50cec18ab16df0c2869f",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.npc-reply.6372ffeb28e9c9bfdd1147393d457936": {
+      "normalizedText": "We all agree. See you back here at ten thirty-five.",
+      "phonemes": "wiː ˈɔːl ɐɡɹˈiː. sˈiː juː bˈæk hˈɪɹ æt tˈɛn θˈɜːɾifˈaɪv.",
+      "audio": {
+        "durationSeconds": 3.216,
+        "peakDbfs": -3.17,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "43b16b009cd2493eb7f75c4753570a721fc57a76b010ebe65d0890a85ebc4952",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.npc-reply.63956c4062b3ebb5cc2195c083a69d45": {
+      "normalizedText": "We all agree. See you back here at ten forty.",
+      "phonemes": "wiː ˈɔːl ɐɡɹˈiː. sˈiː juː bˈæk hˈɪɹ æt tˈɛn fˈɔːɹɾi.",
+      "audio": {
+        "durationSeconds": 2.592,
+        "peakDbfs": -6.99,
+        "rmsDbfs": -22.73,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c9c9fb35ed29355ca66f7a486608b2cf752a9817afcf57f3d1637aa841ed8f27",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.pronunciation.963b3262a9c0d92f057d3187802b29ec": {
+      "normalizedText": "Sam, I understand why you prefer the photo exhibit, but I prefer the workshop because we can make prints. We agreed on the workshop.",
+      "phonemes": "sˈæm, aɪ ˌʌndɚstˈænd wˌaɪ juː pɹɪfˈɜː ðə fˈoʊɾoʊ ɛɡzˈɪbɪt, bˌʌt aɪ pɹɪfˈɜː ðə wˈɜːkʃɑːp bɪkˈʌz wiː kæn mˌeɪk pɹˈɪnts. wiː ɐɡɹˈiːd ɔnðə wˈɜːkʃɑːp.",
+      "audio": {
+        "durationSeconds": 8.688,
+        "peakDbfs": -4.22,
+        "rmsDbfs": -22.49,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5ef81cff0f03bf6625e93da844ecd84bb216e301206d2dc5069c646a895f6bc3",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.lesson-dialogue.c6a2828f756944f674df826660718aba": {
+      "normalizedText": "Please tell the group what we decided and why.",
+      "phonemes": "plˈiːz tˈɛl ðə ɡɹˈuːp wʌt wiː dᵻsˈaɪdᵻd ænd wˈaɪ.",
+      "audio": {
+        "durationSeconds": 2.712,
+        "peakDbfs": -2.76,
+        "rmsDbfs": -22.69,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "21c1779d99abfec29d99e001f03d1b8e6fe9e9efcea83e7c2ca3ac6a7b2d31be",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.539546095a1b0a01e5296cf858c8d961": {
+      "normalizedText": "You prefer the park. He likes music. We have twenty minutes.",
+      "phonemes": "juː pɹɪfˈɜː ðə pˈɑːɹk. hiː lˈaɪks mjˈuːzɪk. wiː hæv twˈɛnti mˈɪnɪts.",
+      "audio": {
+        "durationSeconds": 3.576,
+        "peakDbfs": -6.36,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f3b6d383fbe8eb00e503c2cd84cde989614d2a5b6a0fee36b8804d26be6db3ba",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.e74a99bdd3d39934542f0355ac232e16": {
+      "normalizedText": "Sam prefers the gallery and Luz prefers the concert. The gallery is the place that shows maps.",
+      "phonemes": "sˈæm pɹɪfˈɜːz ðə ɡˈælɚɹi ænd luːs pɹɪfˈɜːz ðə kˈɑːnsɚt. ðə ɡˈælɚɹi ɪz ðə plˈeɪs ðæt ʃˈoʊz mˈæps.",
+      "audio": {
+        "durationSeconds": 5.976,
+        "peakDbfs": -5.77,
+        "rmsDbfs": -22.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0ec8cbb2fabb26370d4ead048605d15003b85faef5ff6a7eab769da906b11cba",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.653088408a144630949b92a03288d534": {
+      "normalizedText": "I recommended the photo exhibit for Sam because it shows old photos and everyday life.",
+      "phonemes": "aɪ ɹˌɛkəmˈɛndᵻd ðə fˈoʊɾoʊ ɛɡzˈɪbɪt fɔːɹ sˈæm bɪkˈʌz ɪt ʃˈoʊz ˈoʊld fˈoʊɾoʊz ænd ˈɛvɹɪdˌeɪ lˈaɪf.",
+      "audio": {
+        "durationSeconds": 5.64,
+        "peakDbfs": -5.31,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "503f02f71fd5b1110af00473f28fd6e6614ea3e5caa565050780613ec379b8cf",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.6686e85c64c66cad6474820216ca8f68": {
+      "normalizedText": "I recommended the sculpture gallery for Luz because it features wood sculptures and she can meet the artists.",
+      "phonemes": "aɪ ɹˌɛkəmˈɛndᵻd ðə skˈʌlptʃɚ ɡˈælɚɹi fɔːɹ luːs bɪkˈʌz ɪt fˈiːtʃɚz wˈʊd skˈʌlptʃɚz ænd ʃiː kæn mˈiːt ðɪ ˈɑːɹɾɪsts.",
+      "audio": {
+        "durationSeconds": 6.336,
+        "peakDbfs": -3.88,
+        "rmsDbfs": -22.54,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "886200ad4aa0868afd11c294a48f4256e8055dec7318e616644dea807a0e4440",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.fb329da595f39e273abaf26e494fea86": {
+      "normalizedText": "We chose the interactive workshop. We will skip the concert. We will meet at ten forty.",
+      "phonemes": "wiː tʃˈoʊz ðɪ ˌɪntɚɹˈæktɪv wˈɜːkʃɑːp. wiː wɪl skˈɪp ðə kˈɑːnsɚt. wiː wɪl mˈiːt æt tˈɛn fˈɔːɹɾi.",
+      "audio": {
+        "durationSeconds": 5.04,
+        "peakDbfs": -5.21,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "80593388775750a51504ec13f60e519c3bfbab88db36cc659a37b49fdf91b308",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.142cbc27de8831d2d22409283aed7c27": {
+      "normalizedText": "The workshop is the one that teaches printing. We can make prints.",
+      "phonemes": "ðə wˈɜːkʃɑːp ɪz ðə wˈʌn ðæt tˈiːtʃᵻz pɹˈɪntɪŋ. wiː kæn mˌeɪk pɹˈɪnts.",
+      "audio": {
+        "durationSeconds": 3.816,
+        "peakDbfs": -6.66,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "224b471c3024f02269ec96bf1e89e12f3aaf6983356a901d26113ea8a2cfba44",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.2ccb366bc3efffb017ad37af69a936e3": {
+      "normalizedText": "I recommend listening to the music podcast because the students like songs and it is short.",
+      "phonemes": "aɪ ɹˌɛkəmˈɛnd lˈɪsənɪŋ tə ðə mjˈuːzɪk pˈɑːdkæst bɪkˈʌz ðə stˈuːdənts lˈaɪk sˈɔŋz ænd ɪɾ ɪz ʃˈɔːɹt.",
+      "audio": {
+        "durationSeconds": 5.52,
+        "peakDbfs": -4.75,
+        "rmsDbfs": -22.52,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "709dc9dd8bfb3ca8b067393961ca55023d266ab4b6ccc5ed99dcb946d3a0e57e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.aea425f0302d5d5508d3ca912325ce2a": {
+      "normalizedText": "Our school club has ten minutes. The history podcast tells stories. The art podcast is about painting.",
+      "phonemes": "ˌaʊɚ skˈuːl klˈʌb hɐz tˈɛn mˈɪnɪts. ðə hˈɪstɚɹi pˈɑːdkæst tˈɛlz stˈɔːɹiz. ðɪ ˈɑːɹt pˈɑːdkæst ɪz ɐbˌaʊt pˈeɪntɪŋ.",
+      "audio": {
+        "durationSeconds": 6.432,
+        "peakDbfs": -5.73,
+        "rmsDbfs": -22.54,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "353560a1ec35e5f74101144dbc097e099370b91944d64f0536f8d1aca653fd36",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.3209690153d678eaef0f4ad2fcc886f3": {
+      "normalizedText": "We love sports, but we need a short episode. We will discuss it after class.",
+      "phonemes": "wiː lˈʌv spˈɔːɹts, bˌʌt wiː nˈiːd ɐ ʃˈɔːɹt ˈɛpɪsˌoʊd. wiː wɪl dɪskˈʌs ɪɾ ˈæftɚ klˈæs.",
+      "audio": {
+        "durationSeconds": 4.704,
+        "peakDbfs": -2.3,
+        "rmsDbfs": -22.7,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7c0af5c63d0ecce1b20d8a1ea39911b94ea582ae3e8f227e1d8d4d3c834e463e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.paris.nina.us.v1.assessment.fd1ec41e76d98d9e7325bf5ab0d948f6": {
+      "normalizedText": "Look at the artists here. They carve wood and answer questions about their art.",
+      "phonemes": "lˈʊk æt ðɪ ˈɑːɹɾɪsts hˈɪɹ. ðeɪ kˈɑːɹv wˈʊd ænd ˈænsɚ kwˈɛstʃənz ɐbˌaʊt ðɛɹ ˈɑːɹt.",
+      "audio": {
+        "durationSeconds": 3.912,
+        "peakDbfs": -5.25,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "974763124c01894940e3b123b2c86428ef2c5b075da333bb900184b4023e2126",
+      "voiceProfileId": "paris.nina.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.paris.nina.us.v1.assessment.38ac0c99671c0b7a8be6d73e8c6c2655": {
+      "normalizedText": "You can see the past in these photos. A guide tells stories about people in the streets.",
+      "phonemes": "juː kæn sˈiː ðə pˈæst ɪn ðiːz fˈoʊɾoʊz. ɐ ɡˈaɪd tˈɛlz stˈɔːɹiz ɐbˌaʊt pˈiːpəl ɪnðə stɹˈiːts.",
+      "audio": {
+        "durationSeconds": 4.728,
+        "peakDbfs": -4.96,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "fa6ebff42a8dac92814e4efaa90d69c44807701480b5b6fa8d016518aece695a",
+      "voiceProfileId": "paris.nina.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.paris.nina.us.v1.assessment.73bf43b9b1bf755c5bd7102b1d69fa52": {
+      "normalizedText": "Look at the ink and paper. In this workshop you can make prints and take one home.",
+      "phonemes": "lˈʊk æt ðɪ ˈɪŋk ænd pˈeɪpɚ. ɪn ðɪs wˈɜːkʃɑːp juː kæn mˌeɪk pɹˈɪnts ænd tˈeɪk wˈʌn hˈoʊm.",
+      "audio": {
+        "durationSeconds": 4.344,
+        "peakDbfs": -5.05,
+        "rmsDbfs": -22.59,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2b5030a8cbbdf70a3dc1a4e0ba53d0032a73cab3abb0b357498dcbb2895ae4e3",
+      "voiceProfileId": "paris.nina.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.paris.alex.us.v1.assessment.d77fad27a36132a34fdce5f265af841c": {
+      "normalizedText": "These pictures show families at home. A guide tells stories about everyday life.",
+      "phonemes": "ðiːz pˈɪktʃɚz ʃˈoʊ fˈæmɪliz æt hˈoʊm. ɐ ɡˈaɪd tˈɛlz stˈɔːɹiz ɐbˌaʊt ˈɛvɹɪdˌeɪ lˈaɪf.",
+      "audio": {
+        "durationSeconds": 4.68,
+        "peakDbfs": -3.35,
+        "rmsDbfs": -22.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2ed988634067c9a7e4bc343f6f42c26f7628c96eea639ace3ea467fe0d548482",
+      "voiceProfileId": "paris.alex.us.v1",
+      "voiceId": "am_echo",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.paris.alex.us.v1.assessment.21f3d11635b596ee515bcf3b0bbf5a5d": {
+      "normalizedText": "Here you work with ink and paper. You make prints with the artists.",
+      "phonemes": "hˈɪɹ juː wˈɜːk wɪð ˈɪŋk ænd pˈeɪpɚ. juː mˌeɪk pɹˈɪnts wɪððɪ ˈɑːɹɾɪsts.",
+      "audio": {
+        "durationSeconds": 3.648,
+        "peakDbfs": -5.6,
+        "rmsDbfs": -22.59,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "883ef87fbc8d52f8dfa5ce360dda357334eeab933ac6097f00e6e988b9e965b3",
+      "voiceProfileId": "paris.alex.us.v1",
+      "voiceId": "am_echo",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.paris.alex.us.v1.assessment.14dbf6a924f71c1a3d89b4a792d78305": {
+      "normalizedText": "The artists paint portraits. You can watch them at work and ask questions.",
+      "phonemes": "ðɪ ˈɑːɹɾɪsts pˈeɪnt pˈɔːɹtɹɪts. juː kæn wˈɑːtʃ ðˌɛm æt wˈɜːk ænd ˈæsk kwˈɛstʃənz.",
+      "audio": {
+        "durationSeconds": 4.152,
+        "peakDbfs": -4.71,
+        "rmsDbfs": -22.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "fad618726cf2d224753f5b430044cc0c5651a393f431cb14ce0bfe296ec8b201",
+      "voiceProfileId": "paris.alex.us.v1",
+      "voiceId": "am_echo",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.e325c6665c8dad6cce211e1c2fd6e2c3": {
+      "normalizedText": "I recommend the gallery. You can meet the artists and ask questions. It starts at ten.",
+      "phonemes": "aɪ ɹˌɛkəmˈɛnd ðə ɡˈælɚɹi. juː kæn mˈiːt ðɪ ˈɑːɹɾɪsts ænd ˈæsk kwˈɛstʃənz. ɪt stˈɑːɹts æt tˈɛn.",
+      "audio": {
+        "durationSeconds": 5.208,
+        "peakDbfs": -5.68,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4825b29f6e56a1ffaf4e669c652953ae6b1f5fec19b5d7cb9b4c2ce710ba18ff",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.3604becceb1698f22c6e7727af3f912e": {
+      "normalizedText": "I recommend the photo exhibit. It shows old photos and you can learn about everyday life.",
+      "phonemes": "aɪ ɹˌɛkəmˈɛnd ðə fˈoʊɾoʊ ɛɡzˈɪbɪt. ɪt ʃˈoʊz ˈoʊld fˈoʊɾoʊz ænd juː kæn lˈɜːn ɐbˌaʊt ˈɛvɹɪdˌeɪ lˈaɪf.",
+      "audio": {
+        "durationSeconds": 5.688,
+        "peakDbfs": -3.36,
+        "rmsDbfs": -22.54,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "af035ad39a63208b390a51b868acbb337776f6b7005eee77b04edb42a6622257",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.d490f23e856d6127809ed0e474cc17d3": {
+      "normalizedText": "I recommend the interactive class. You can learn to paint and meet local artists.",
+      "phonemes": "aɪ ɹˌɛkəmˈɛnd ðɪ ˌɪntɚɹˈæktɪv klˈæs. juː kæn lˈɜːn tə pˈeɪnt ænd mˈiːt lˈoʊkəl ˈɑːɹɾɪsts.",
+      "audio": {
+        "durationSeconds": 4.92,
+        "peakDbfs": -7.47,
+        "rmsDbfs": -22.54,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0e9f280e4da9b3143361bef86aa4f50d253be6a2ea51d0c34ea94c1e4276914f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.assessment.5516dfb1a10ae5490a282dad94c2972b": {
+      "normalizedText": "Luz, you want to see old photos. I want to make prints in the workshop.",
+      "phonemes": "luːs, juː wˈɔnt tə sˈiː ˈoʊld fˈoʊɾoʊz. aɪ wˈɔnt tə mˌeɪk pɹˈɪnts ɪnðə wˈɜːkʃɑːp.",
+      "audio": {
+        "durationSeconds": 4.416,
+        "peakDbfs": -3.77,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2e33094c504c2c47098510a8277c2754d261b0ba34fdadcaec97470f21189e98",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.assessment.b3f2f88d0a943d171054efec59a2058f": {
+      "normalizedText": "You want to work with wood, Luz. I prefer the music class because I like singing.",
+      "phonemes": "juː wˈɔnt tə wˈɜːk wɪð wˈʊd, luːs. aɪ pɹɪfˈɜː ðə mjˈuːzɪk klˈæs bɪkˈʌz aɪ lˈaɪk sˈɪŋɪŋ.",
+      "audio": {
+        "durationSeconds": 4.656,
+        "peakDbfs": -3.59,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "64d02a4b9268698664c868712d4f6c0acbe6295f191aef2dd25bb88dd6eb1bc6",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.assessment.a604cc58aa8d30887795eab3ad0989a2": {
+      "normalizedText": "Luz, you like music. I prefer the gallery because I want to meet artists.",
+      "phonemes": "luːs, juː lˈaɪk mjˈuːzɪk. aɪ pɹɪfˈɜː ðə ɡˈælɚɹi bɪkˈʌz aɪ wˈɔnt tə mˈiːt ˈɑːɹɾɪsts.",
+      "audio": {
+        "durationSeconds": 4.776,
+        "peakDbfs": -2.89,
+        "rmsDbfs": -22.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "28605b6baf5ecd2e536cc54ffd421f82fb2043d5c565f56dfa129b12afd85c30",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.assessment.4e26441463d3b2ea14b3b64c4a93aba1": {
+      "normalizedText": "Sam, I agree. We chose the workshop. We will skip the exhibit and make prints.",
+      "phonemes": "sˈæm, aɪ ɐɡɹˈiː. wiː tʃˈoʊz ðə wˈɜːkʃɑːp. wiː wɪl skˈɪp ðɪ ɛɡzˈɪbɪt ænd mˌeɪk pɹˈɪnts.",
+      "audio": {
+        "durationSeconds": 4.92,
+        "peakDbfs": -7.26,
+        "rmsDbfs": -22.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "cb88c03893385e8030cf7aaba8091f00076926155b517209b889ccadf896268e",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.assessment.7aae723873066ae6b6f4d490017e1def": {
+      "normalizedText": "Sam, I understand your point. We agreed on the music class. We will skip the gallery.",
+      "phonemes": "sˈæm, aɪ ˌʌndɚstˈænd jʊɹ pˈɔɪnt. wiː ɐɡɹˈiːd ɔnðə mjˈuːzɪk klˈæs. wiː wɪl skˈɪp ðə ɡˈælɚɹi.",
+      "audio": {
+        "durationSeconds": 5.208,
+        "peakDbfs": -6.68,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "34453a0484d456c8e793f76a2687b73408f1c1e56e04e5f98f7e1af119ce16a7",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.assessment.a1d8fe9d676d350d4004548ab8b466f1": {
+      "normalizedText": "Sam, I agree that music is interesting. However, we chose the gallery. We will skip the class.",
+      "phonemes": "sˈæm, aɪ ɐɡɹˈiː ðæt mjˈuːzɪk ɪz ˈɪntɹɛstɪŋ. haʊˈɛvɚ, wiː tʃˈoʊz ðə ɡˈælɚɹi. wiː wɪl skˈɪp ðə klˈæs.",
+      "audio": {
+        "durationSeconds": 5.832,
+        "peakDbfs": -6.25,
+        "rmsDbfs": -22.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3213b9d584d934de4cbe0754bd7d2657e7bb75cc4342defb9ac0836c50f6929e",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    }
+  },
+  "exceptions": [],
+  "reuse": {
+    "coreRevision": 8,
+    "voiceRevision": 4,
+    "compatibleCores": [
+      6,
+      7,
+      8
+    ],
+    "priorManifestSha256": "e7abf935c4b6267639ddf1bad199e9496ea4c998cde314223685ac06709212df",
+    "manifestSha256": "4bb1de7d4a31c295b79696236158952542012ed1c93143e78f713e6ab358da50",
+    "retainedIdentities": 179,
+    "retainedFiles": 178,
+    "retainedChunks": 5,
+    "distinctFiles": 178,
+    "reusedFiles": 178,
+    "newRecordings": 0,
+    "newIdentities": 0,
+    "retainedQualityRecords": 165,
+    "reusedFromOtherChapters": 0,
+    "playbackRequests": 229,
+    "formalListening": 20,
+    "assetBytes": 3533472
+  }
+}

@@ -1,3 +1,5 @@
+import { assessMuseum } from './museum-assessment';
+import { hasParisCorrections, migrateParisEvidence } from './paris-core7';
 import { migrateLondonEvidence } from './london-core7';
 import { assessTransport, demonstratesTransportFragment } from './transport-assessment';
 import {
@@ -67,6 +69,7 @@ import {
   miamiHongKongHandoff,
   hongKongTorontoHandoff,
   torontoLondonHandoff,
+  londonParisHandoff,
   salvadorLisbonHandoff,
 } from './travel-route';
 import {
@@ -193,6 +196,7 @@ import {
   HOME_TRAVEL_TRACK,
   TORONTO_TRAVEL_TRACK,
   LONDON_TRAVEL_TRACK,
+  PARIS_TRAVEL_TRACK,
   HONG_KONG_TRAVEL_TRACK,
   MIAMI_TRAVEL_TRACK,
   travelChallengeItems,
@@ -249,6 +253,7 @@ export {
   hongKongTorontoHandoff,
   torontoLondonHandoff,
   londonParisHandoff,
+  parisIstanbulHandoff,
   type Destination,
   type HomeCountry,
 } from './travel-route';
@@ -1409,6 +1414,12 @@ export class OfflineEngine {
             )
           )
             ids.add('london');
+          if (
+            (route === '/v1/me/progress' || route === '/v1/me/export') &&
+            verb === 'GET' &&
+            hasParisCorrections(state)
+          )
+            ids.add('paris');
           const adventures = new Map<string, InstalledAdventure>();
           const home =
             !requested &&
@@ -1436,6 +1447,8 @@ export class OfflineEngine {
             throw new LocalError('Descarga el capítulo para practicar.', 404);
           const london = adventures.get('london');
           if (london?.version === 'london:8') migrateLondonEvidence(state, london.exercises);
+          const paris = adventures.get('paris');
+          if (paris) migrateParisEvidence(state, paris.chapter, paris.exercises, this.id);
           result = await this.dispatch(state, content, path, body, verb, adventures);
           for (const { chapter, practice, version, definitions } of adventures.values())
             rememberChapterReview(result.state, chapter, practice, version, definitions);
@@ -1506,14 +1519,18 @@ export class OfflineEngine {
       throw new LocalError('Ejercicio no disponible en el curso instalado.', 404);
     const scenarioVerdict: ScenarioVerdict | undefined =
       context.scenarioVerdict ??
-      (context.authored?.step.scenarioTurn || context.authored?.step.journeyTurn
+      (context.authored?.step.scenarioTurn ||
+      context.authored?.step.visitTurn ||
+      context.authored?.step.journeyTurn
         ? {
             outcome: 'ungradable' as const,
             feedbackEs: 'Abre el encuentro para continuar esta conversación.',
           }
-        : context.authored && exercise.transportForms
-          ? assessTransport(context.authored.step, parsed.answer)
-          : undefined);
+        : context.authored && exercise.museumEnglish
+          ? assessMuseum(context.authored.step, parsed.answer)
+          : context.authored && exercise.transportForms
+            ? assessTransport(context.authored.step, parsed.answer)
+            : undefined);
     const outcome = scenarioVerdict?.outcome ?? judgeAnswer(exercise, parsed.answer, playerName);
     const needsStatement =
       !scenarioVerdict &&
@@ -1621,6 +1638,7 @@ export class OfflineEngine {
             : exerciseEvidenceTargets(exercise, lesson.id, parsed.answer);
     const actualAlternative =
       !exercise.transportForms &&
+      !exercise.museumEnglish &&
       !!scenarioVerdict?.targets?.length &&
       outcome === 'communication_only';
     recordUnifiedEvidence(state.unifiedLearning, {
@@ -1968,6 +1986,8 @@ export class OfflineEngine {
         );
       });
     const travelView = (travel: TravelState): TravelState => {
+      if (travel.active && travel.visit)
+        travel = { ...travel, active: { ...travel.active, visit: travel.visit } };
       if (travel.active && travel.journey)
         travel = { ...travel, active: { ...travel.active, journey: travel.journey } };
       const current = travel.active;
@@ -2311,6 +2331,7 @@ export class OfflineEngine {
         miamiHongKongHandoff,
         hongKongTorontoHandoff,
         torontoLondonHandoff,
+        londonParisHandoff,
       ].find(
         ({ destinationId }) =>
           destinationId === activeChapter.id &&
@@ -3110,9 +3131,11 @@ export class OfflineEngine {
                   ...(previous.prerequisite && { aids: ['guided'] }),
                   ...(isArchived && { contentVersion: archivedVersion?.version }),
                   ...(previous.remediation &&
-                    (previous.remediation.phase === 'support' || step?.exercise.transportForms) && {
+                    (previous.remediation.phase === 'support' ||
+                      step?.exercise.transportForms ||
+                      step?.exercise.museumEnglish) && {
                       remediates: [previous.remediation.error],
-                      ...(step?.exercise.transportForms && {
+                      ...((step?.exercise.transportForms || step?.exercise.museumEnglish) && {
                         errors: [previous.remediation.error],
                       }),
                     }),
@@ -3308,6 +3331,10 @@ export class OfflineEngine {
       ) {
         const london = installedAdventure((await this.options.getChapterCards?.('london')) ?? null);
         if (london?.version === 'london:8') migrateLondonEvidence(next, london.exercises);
+      }
+      if (hasParisCorrections(next)) {
+        const paris = installedAdventure((await this.options.getChapterCards?.('paris')) ?? null);
+        if (paris) migrateParisEvidence(next, paris.chapter, paris.exercises, this.id);
       }
       for (const [chapterId, local] of Object.entries(state.chapterProgress ?? {})) {
         if (!local.bandExit) continue;
@@ -3756,7 +3783,8 @@ export class OfflineEngine {
               const byObjective =
                 id === HONG_KONG_TRAVEL_TRACK ||
                 id === TORONTO_TRAVEL_TRACK ||
-                id === LONDON_TRAVEL_TRACK;
+                id === LONDON_TRAVEL_TRACK ||
+                id === PARIS_TRAVEL_TRACK;
               return [
                 {
                   id,
@@ -3859,6 +3887,7 @@ export class OfflineEngine {
               HONG_KONG_TRAVEL_TRACK,
               TORONTO_TRAVEL_TRACK,
               LONDON_TRAVEL_TRACK,
+              PARIS_TRAVEL_TRACK,
             ]),
           ),
         })

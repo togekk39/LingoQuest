@@ -175,6 +175,30 @@ export const learningErrorFeedback: Record<LearningError, string> = {
   hong_kong_interview_fact: 'Verifica el nombre, la disponibilidad y el ejemplo en la ficha.',
   hong_kong_interview_form:
     'Usa would like to + verbo base y el pasado simple para contar el ejemplo.',
+  relative_reference:
+    'Revisa a quién o a qué identifica la descripción. Relaciona el antecedente con su actividad.',
+  relative_pronoun:
+    'Usa who o that para personas y which o that para cosas cuando las identificas.',
+  relative_order:
+    'Después del nombre, incluye el sujeto de la acción. Solo puedes omitir un relativo que funciona como objeto.',
+  relative_extra:
+    'Separa el dato extra con comas. Usa which para cosas o who para personas. No uses that entre comas.',
+  recommend_gerund:
+    'Después de recommend usa un sustantivo o un verbo en -ing. Practica recommend visiting.',
+  worth_gerund: 'Después de is worth usa la forma en -ing, por ejemplo worth visiting.',
+  visitor_match: 'Revisa el nombre de la persona y la actividad que coincide con su interés.',
+  visitor_reason:
+    'Une dos motivos diferentes que aparezcan en la ficha y respondan al interés de esa persona.',
+  visit_constraint:
+    'Comprueba los lugares disponibles, la ruta sin escalones y la hora de regreso, incluida la caminata.',
+  visit_view: 'Responde a la persona que prefiere la otra opción y reconoce su prioridad.',
+  advice_base: 'Usa el verbo base después de should o could, sin to ni terminación -ing.',
+  visit_concession:
+    'Reconoce la otra postura. Introduce el contraste con but o con una nueva oración que empiece por However.',
+  visit_summary:
+    'Incluye ambas preferencias, la descripción, tu propuesta con motivos, el acuerdo, la renuncia y el siguiente paso.',
+  visit_review:
+    'Distingue una opinión de un dato comprobable. Busca las dos razones del comentario.',
   transport_passive:
     'Con un servicio en singular usa is y el participio suspended. Con varios servicios usa are.',
   transport_verb:

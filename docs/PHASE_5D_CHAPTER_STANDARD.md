@@ -123,3 +123,11 @@ Apply this rule to every mixed assessment, including Paris, Istanbul, Cairo, Sin
 Compose taught vocabulary and structures through shared, context-specific rules. Define the referent, allowable noun variants, tense, inflection, question frames and time values. Reuse them for grading and selecting the actual character reply. Keep distinct people, services and routes distinct. Independently write new combinations and near misses beyond model sentences. Check Story, direct Study, guided repair, independent confirmation, delayed transfer and applicable challenges.
 
 Before publication, test all six rows of the [London decision table](PHASE_5D_LONDON_VALIDATION.md#assessment-decisions) against the installed pack. Inspect the saved evidence and review queue. A valid turn must reveal only the requested fact and keep the others intact. Repeating it cannot earn another independent success. A communication-only turn must have an explicit next step.
+
+## Semantic equivalence and missing forms in B1 and B2
+
+Apply both rules to every subsequent B1 and B2 chapter, across Story, Study, review, transfer and applicable challenges.
+
+**Semantic equivalence.** Accept either order of two independently verified components when each keeps the same referent, facts and function and the exchange preserves meaning. Declare the pair, activity, recipient, permitted wording and pronouns in reviewed material. Match the whole response offline. Preserve sequence, condition and consequence, cause, negation, subject and object, relative clause scope, concession and saved decisions. Test both orders and reject a missing, duplicated, contradictory or misattributed fact. Verify the resulting reply and persisted state.
+
+**Missing form is not a grammar error.** A grammatical, accurate alternative can communicate without demonstrating the requested construction. Recognize that success and invite another attempt with the requested form. Require positive evidence of faulty order, inflection or reference before assigning a defect. Leave uncertain language ungraded. Verify stored targets and pending errors against the [Paris examples](PHASE_5D_PARIS_VALIDATION.md#acceptance-corrections).

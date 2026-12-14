@@ -236,3 +236,50 @@ npm run voices:audit
 node scripts/london-validation.mjs --verify
 npm run packs:chapters -- --verify
 ```
+
+### Paris RPG · Catalog v31
+
+Only Paris changes. Core 7 preserves the card from `6/paris.json`, its images and its learning identity through `referenceRevision: 6`. Voice 3 supports both cores and retains all 11 assets, aliases and the 183456-byte chunk. A fresh install takes 4525178 bytes including 3533472 audio bytes. An interrupted download leaves 6/2 in place until the entire 7/3 pair verifies. [Checks and chunks](PHASE_5D_PARIS_VALIDATION.md)
+
+| File / Archivo | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [catalog-v31.json](../apps/mobile/public/chapter-packs/catalog-v31.json) | 7726 | `033bde70aedc7365268ea343bff6c144b49166ebc98d14575e8895936bbb576d` |
+| [7/paris.json](../apps/mobile/public/chapter-packs/7/paris.json) | 856456 | `9ef3b4720e9f410871440a38daf8bbcba6ca876ff063b0d70e348b097010eb67` |
+| [voice/paris/3.json](../apps/mobile/public/chapter-packs/voice/paris/3.json) | 135250 | `e7abf935c4b6267639ddf1bad199e9496ea4c998cde314223685ac06709212df` |
+
+To reproduce the pack, use the reviewed Paris sources in a clean staging tree with v30 as the last catalog. Between inventory and publication, render requests without `previousAssetSha256` through production Kokoro. Put verified candidate directories under `work/paris-candidates/`. On an existing immutable release run only the verification commands.
+
+```sh
+CHAPTER_PACK_REVISION=7 npm run packs:chapters -- --chapter=paris --core-only
+npm run --silent voices:audit -- --requirements --staged-paris=apps/mobile/public/chapter-packs/7/paris.json > work/paris-inventory.json
+npx tsx scripts/publish-paris-voice.ts work/paris-inventory.json work/paris-candidates/*
+npm run voices:audit
+node scripts/paris-validation.mjs
+npm run packs:chapters -- --verify
+npm run voices:verify-integrity
+npm run voices:verify
+node scripts/paris-validation.mjs --verify
+```
+
+### Paris RPG · Catalog v32
+
+Only Paris changes. Core 8 keeps the Core 6 card, images and identity (`referenceRevision: 6`). It adds reviewed reason pairs and communication alternatives. Voice 4 supports cores 6, 7 and 8. It reuses all 179 identities, aliases, 178 MP3s and five chunks from Voice 3. A full download takes 4531511 bytes, including 3533472 audio bytes. An interruption leaves 6/2 or 7/3 available until 8/4 verifies. See the [validation and chunks](PHASE_5D_PARIS_VALIDATION.md).
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [catalog-v32.json](../apps/mobile/public/chapter-packs/catalog-v32.json) | 7726 | `5023fc22631e622ff63e08b1c1b9eeef4d1f423364098fcb172ccdba8a360ec3` |
+| [8/paris.json](../apps/mobile/public/chapter-packs/8/paris.json) | 862780 | `e0e729d239b60d48f0906c969100194c4a4baa14e08ae24736ebf367ad406992` |
+| [voice/paris/4.json](../apps/mobile/public/chapter-packs/voice/paris/4.json) | 135259 | `4bb1de7d4a31c295b79696236158952542012ed1c93143e78f713e6ab358da50` |
+
+Reproduce in a staging copy with the Core 8 sources and v31 as the last catalog. Keep v31, 7/3 and every earlier release intact. The compatibility publisher checks each request without rendering audio. The v31 instructions above apply at commit `c2d3aac9`.
+
+```sh
+CHAPTER_PACK_REVISION=8 npm run packs:chapters -- --chapter=paris --core-only
+npx tsx scripts/publish-compatible-voice.ts paris 8 4
+npm run voices:audit
+node scripts/paris-validation.mjs
+npm run packs:chapters -- --verify
+npm run voices:verify-integrity
+npm run voices:verify
+node scripts/paris-validation.mjs --verify
+```

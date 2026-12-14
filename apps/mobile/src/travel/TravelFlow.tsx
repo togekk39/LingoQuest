@@ -16,6 +16,7 @@ import {
   View,
   type ImageSourcePropType,
 } from 'react-native';
+import { clockLabel } from '@lingoquest/contracts';
 import { Check, Compass, RotateCcw, Stamp, Volume2 } from 'lucide-react-native';
 import {
   findVoiceAsset,
@@ -363,7 +364,13 @@ export function TravelFlow({
   const isInquiry = scenarioTurn?.action === 'inquire';
   const journeyTurn = step.type === 'exercise' ? step.journeyTurn : undefined;
   const journey = current.journey;
+  const visit = current.visit;
+  const [showBrochure, setShowBrochure] = useState(false);
+  const visitTurn = step.type === 'exercise' ? step.visitTurn : undefined;
+  const interview = mission.id === 'paris-visitors';
+  const planning = mission.id === 'paris-decision' || mission.id === 'paris-share';
   const moreQuestions =
+    (visitTurn === 'ask' && visit?.asked.length !== 4) ||
     (journeyTurn === 'ask' && (!journey?.exit || !journey.lift)) ||
     !!(isInquiry && timeline && !eventScenarioReady(timeline, eventState)) ||
     !!(teamTurn && !teamTurnReady(teamTurn, teamState)) ||
@@ -380,7 +387,7 @@ export function TravelFlow({
     (embedded ||
       step.storyReplies ||
       scenarioTurn ||
-      (['new-york', 'toronto', 'london'].includes(chapter.id) && step.storyReply))
+      (['new-york', 'toronto', 'london', 'paris'].includes(chapter.id) && step.storyReply))
       ? travelStoryReply(step, current)
       : undefined;
   const replyPhrase = storyReply?.line.en;
@@ -686,7 +693,9 @@ export function TravelFlow({
         {!current.result.identityMismatch &&
           (!requiredReply ||
             current.result.correct ||
-            (!journeyTurn && current.result.communicationOnly)) && (
+            (!journeyTurn &&
+              !(step.type === 'exercise' && step.exercise.museumEnglish) &&
+              current.result.communicationOnly)) && (
             <Action journal busy={busy} onPress={advance} style={inline && s.storyAction}>
               {current.result.correct || current.result.communicationOnly || selfCheck
                 ? moreQuestions
@@ -840,6 +849,94 @@ export function TravelFlow({
           <Label style={{ flex: 1 }}>Retomamos donde lo dejaste. {mission.objective}</Label>
         </JournalLeaf>
       )}
+      {visit &&
+        !current.finished &&
+        !prerequisiteBlocked &&
+        step.type === 'exercise' &&
+        !step.audio &&
+        !step.exercise.ungradable &&
+        step.id !== 'paris-podcast' && (
+          <JournalLeaf compact kind="notebook" testID="visit-notes" style={{ gap: 5 }}>
+            <Label style={s.missionBriefTitle}>
+              {visit.snapshot ? 'Caso de práctica · Datos del organizador' : 'Libreta del museo'}
+            </Label>
+            {interview && (
+              <>
+                {chapter.museum?.visitors.map((v) => (
+                  <Label key={v.name}>
+                    {v.name} · {visit.interests[v.name] ?? 'Por preguntar'}
+                  </Label>
+                ))}
+                {visit.starts.map((key) => (
+                  <Label key={key}>
+                    {visit.program.activities[key].title} ·{' '}
+                    {clockLabel(visit.program.activities[key].start)}
+                  </Label>
+                ))}
+                <Label>
+                  Acceso · {visit.access ? 'Sin escalones' : 'Por confirmar'} · Regreso límite ·{' '}
+                  {visit.deadline ? clockLabel(visit.deadline) : 'Por confirmar'}
+                </Label>
+              </>
+            )}
+            {mission.id === 'paris-experience' &&
+              chapter.museum?.visitors.map((v) => (
+                <Label key={v.name}>
+                  {v.name} ·{' '}
+                  {visit.interests[v.name] ?? (visit.snapshot ? v.interest : 'Por preguntar')}
+                </Label>
+              ))}
+            {visit.original && (
+              <Label>
+                Propuesta para {visit.original.visitor} ·{' '}
+                {visit.program.activities[visit.original.activity].title} ·{' '}
+                {visit.original.reasons.join(' + ')}
+              </Label>
+            )}
+            {planning && (
+              <Label>
+                Sam · Historia · Luz · Crear grabados{'\n'}
+                {visit.program.group.size} personas · Sin escalones ·{' '}
+                {clockLabel(visit.program.group.ready)}–{clockLabel(visit.program.group.deadline)}
+              </Label>
+            )}
+            {visit.proposal && (
+              <Label>
+                {visit.decision ? 'Acuerdo' : 'Propuesta grupal'} ·{' '}
+                {visit.program.activities[visit.proposal].title}
+              </Label>
+            )}
+            {visit.decision && (
+              <Label>
+                Dejamos {visit.tradeoff} para después. Regreso ·{' '}
+                {clockLabel(
+                  visit.program.activities[visit.decision].start +
+                    visit.program.activities[visit.decision].duration +
+                    visit.program.activities[visit.decision].walk,
+                )}
+              </Label>
+            )}
+            <Action journal secondary onPress={() => setShowBrochure(!showBrochure)}>
+              {showBrochure ? 'Cerrar folleto' : 'Consultar folleto'}
+            </Action>
+            {showBrochure && (
+              <>
+                <Label>Programa ficticio · Camina cinco minutos en cada sentido.</Label>
+                {Object.values(visit.program.activities).map((a) => (
+                  <View key={a.title}>
+                    <Label style={s.missionBriefTitle}>
+                      {a.title} · {clockLabel(a.start)}–{clockLabel(a.start + a.duration)}
+                    </Label>
+                    <Label>
+                      {a.feature} {a.places} lugares ·{' '}
+                      {a.accessible ? 'Sin escalones' : 'Solo escaleras'}
+                    </Label>
+                  </View>
+                ))}
+              </>
+            )}
+          </JournalLeaf>
+        )}
       {journey &&
         !current.finished &&
         !prerequisiteBlocked &&
