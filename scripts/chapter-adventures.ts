@@ -1,3 +1,11 @@
+import { parisChapter, parisPractice } from '../content/source/paris-missions';
+import { parisAdventure } from '../content/source/paris-story';
+import { parisDefinitions, units as parisUnits } from '../content/source/paris-lessons';
+import {
+  challenges as parisChallenges,
+  dependencies as parisDependencies,
+} from '../content/source/paris-challenges';
+import parisReview from '../content/source/paris-rpg-review.json';
 import { londonChapter, londonPractice } from '../content/source/london-missions';
 import { londonAdventure } from '../content/source/london-story';
 import { londonDefinitions, units as londonUnits } from '../content/source/london-lessons';
@@ -502,7 +510,27 @@ export const londonStory = {
   },
 };
 
+export const parisStory = {
+  chapter: parisChapter,
+  adventure: parisAdventure,
+  practice: parisPractice,
+  supportingLessons: parisUnits.map(({ lesson }) => lesson),
+  challenges: parisChallenges,
+  audit: {
+    teaching: parisReview.teaching,
+    assessments: parisReview.assessments,
+    definitions: parisDefinitions,
+    challenges: Object.fromEntries(
+      Object.entries(parisReview.challenges).map(([id, digest]) => [
+        id,
+        { digest, requires: parisDependencies[id] },
+      ]),
+    ),
+  },
+};
+
 type AuthoredAdventure =
+  | typeof parisStory
   | typeof londonStory
   | typeof torontoStory
   | typeof homeStory
@@ -679,6 +707,16 @@ export const chapterAdventures = new Map<
       identityDeclarations: torontoDefinitions,
       properNames: ['Toronto', 'Canada', 'T', 'A', 'B', 'C', 'D'],
       phrases: adventurePhrases(torontoStory),
+    },
+  ],
+  [
+    parisChapter.id,
+    {
+      story: parisStory,
+      productionVoice: true,
+      identityDeclarations: parisDefinitions,
+      properNames: ['Paris', 'Istanbul'],
+      phrases: adventurePhrases(parisStory),
     },
   ],
   [

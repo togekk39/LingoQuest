@@ -187,6 +187,20 @@ export const learningErrorSchema = z.enum([
   'indirect_order',
   'transport_certainty',
   'transport_relay',
+  'relative_reference',
+  'relative_pronoun',
+  'relative_order',
+  'relative_extra',
+  'recommend_gerund',
+  'worth_gerund',
+  'visitor_match',
+  'visitor_reason',
+  'visit_constraint',
+  'visit_view',
+  'advice_base',
+  'visit_concession',
+  'visit_summary',
+  'visit_review',
 ]);
 export type LearningError = z.infer<typeof learningErrorSchema>;
 export interface Translation {

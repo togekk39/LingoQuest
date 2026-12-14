@@ -255,3 +255,9 @@ Kokoro runs at the production rate. Sam uses `am_michael` and Luz uses `af_bella
 ## London · Catalog v30
 
 Voice 4 adds compatibility with Core 8. The [reuse check](PHASE_5D_LONDON_VOICE_QUALITY.json) compares every identity, hash, alias and chunk with Voice 3. It retains all 148 distinct MP3s, including the original eleven, in the same five chunks. Zero recordings were added. The 134 earlier signal reviews still apply to those exact files. All 193 uses, including 12 designated listening recordings, resolve offline. The existing US and UK profiles and playback proof requirements remain in effect. Human listening and device checks remain pending.
+
+## Paris · Catalog v31
+
+[Voice 3](PHASE_5D_PARIS_VOICE_QUALITY.json) covers 229 of 229 requests, including 20 formal listening prompts and every character reply. It retains 11 Paris identities and shares three identities with other chapters. The pipeline verified 165 new identities. Of the 178 distinct MP3 files, 19 already existed and 159 are new. See the [ledger](PHASE_5D_PARIS_VALIDATION.items.tsv) and [validation](PHASE_5D_PARIS_VALIDATION.md).
+
+Kokoro keeps American English for Nina (`af_nova`), Alex (`am_echo`), Sam (`am_michael`), Luz (`af_bella`) and narration (`af_heart`). Checks cover the lexicon, phonemes, audio levels and local playback. Listen to names, art terms, times, pauses and naturalness at normal and slow speed and test cancellation on a physical Android device offline.

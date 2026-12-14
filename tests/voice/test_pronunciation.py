@@ -38,6 +38,15 @@ class VoicePronunciationTest(unittest.TestCase):
                 self.assertEqual(self.lexicon.phonemes('Holborn', locale, None, lambda text, _: text.strip()), name)
                 self.assertEqual(self.lexicon.normalize('At 09:25.', locale), 'At nine twenty-five.')
 
+    def test_paris_exchange_and_us_art_vocabulary(self):
+        cases = {'Paris': 'pˈæɹɪs', 'Nina': 'nˈiːnə', 'Alex': 'ˈælɪks',
+                 'sculpture': 'skˈʌlptʃɚ', 'Istanbul': 'ˌɪstænbˈuːl'}
+        for word, expected in cases.items():
+            with self.subTest(word=word):
+                self.assertEqual(self.lexicon.phonemes(
+                    word, 'en-US', None, lambda text, _: text.strip()), expected)
+        self.assertEqual(self.lexicon.normalize('At 10:35.', 'en-US'), 'At ten thirty-five.')
+
     def test_dates_times_and_contractions(self):
         cases = [
             ('Room 207 is open at 12 p.m.', 'Room two oh seven is open at twelve P M.'),

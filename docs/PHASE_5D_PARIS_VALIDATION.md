@@ -1,0 +1,115 @@
+# Phase 5D-4B · Paris B1 validation
+
+[Español (Latinoamérica)](PHASE_5D_PARIS_VALIDATION.es-419.md) · [196-item ledger](PHASE_5D_PARIS_VALIDATION.items.tsv) · [Draft and build record](https://github.com/togekk39/LingoQuest/pulls?q=is%3Apr+head%3Acodex%2Fphase-5d-4b-paris)
+
+Paris is stop 11 of 20, the second B1 adventure. The base is the [London #44 merge](https://github.com/togekk39/LingoQuest/commit/888f6daade85389cacfd6d7fb423059709e7c792). The player joins Sam and Luz at a community photography exchange with Nina and Alex. The visitor program, times, capacity and access are fictional. There are no prices, timers, lives or B1 exit. Tokyo keeps the exit. Toronto keeps its six A2 forms, exposures, seven-day follow-up and milestones.
+
+## Curriculum and tasks
+
+The [master plan](curriculum/curriculum-master-plan.md) and [lessons](../content/source/paris-lessons.ts) use the unit `lq-paris-recommendations`. The ledger maps each activity to its visible instruction, lexical examples, form, sources, accepted clauses, targets, distractors, help, replies, audio IDs and digest. The 18 teaching steps precede assessment in Story and direct Study. The curriculum checker covers 90 exercises and 25 optional items. The 22 graded families each have separate guided, confirmation and delayed material.
+
+| Objective / Objetivo | Prerequisite edges / Requisitos |
+| --- | --- |
+| `lq-paris-recommendations.define` | `lq-home-plaza.origins:form` · `lq-nyc-options.compare:form` · `lq-london-disruptions.notices:r` |
+| `lq-paris-recommendations.recommend` | `lq-paris-recommendations.define:form` · `lq-nyc-options.interview:s` · `lq-nyc-options.routes:form` |
+| `lq-paris-recommendations.agree-view` | `lq-paris-recommendations.recommend:s` · `lq-paris-recommendations.define:form` · `lq-london-disruptions.conditions:s` |
+
+| Objective | Introduce | Revisit |
+| --- | --- | --- |
+| `define` | exhibit, workshop, audience, feature, suitable | museum, photo, accessible |
+| `recommend` | recommend, worth, prefer, interactive, highlight | exhibit, suitable, experience |
+| `agree-view` | tradeoff, point, agree, however, priority | prefer, recommend, audience |
+
+| Mission | Objective | What demonstrates learning |
+| --- | --- | --- |
+| Discover the Exhibits · `paris-discover` | `define` | Listen to Nina and Alex, read the brochure, then give clues. Sam identifies photography or printmaking from a complete definition. Luz identifies the wood artists. Write a subject and an object relative, then rehearse two spoken descriptions. |
+| Understand the Visitors · `paris-visitors` | `define` | Ask Nina and Alex separately, then check access and the return deadline in any order. A start-time question reveals only that activity's time. Cross-read both answers and the brochure, match both visitors and write the defining clauses. |
+| Recommend an Experience · `paris-experience` | `recommend` | Listen for a recommendation and two reasons. Separate the reviewer's opinion from capacity. Practice a modal, *worth* and *recommend*. Name a visitor, activity and two reasons, answer the visitor's question about the end time and rehearse aloud. |
+| Different Opinions, One Decision · `paris-decision` | `agree-view` | Read essential and extra information. Hear Sam and Luz's rehearsal, identify their priorities and the rehearsal outcome. Use today's minutes to acknowledge the person making a concession, propose a feasible visit with a reason and confirm the accepted plan and return. |
+| Share the Group's Decision · `paris-share` | All three | Tell the exchange group about both interests, a defining feature, the individual recommendation and reasons, the negotiated choice, what was deferred and the meeting. Apply the reasoning to a school podcast and self-check a new club message. |
+
+## Saved decisions
+
+The [program](../content/source/paris-sources.ts) starts at reception at 10:05. Five people need step-free access and must return by 10:45. Walk five minutes each way and attend one full 20-minute session. The [engine](../packages/offline-engine/src/museum.ts) checks both walks, start, duration, capacity and access in minutes. Sam prefers history and Luz prefers making things. The rehearsal is separate from their live agreement.
+
+| Individual fit and reasons | Session | Capacity and access | Group decision |
+| --- | --- | --- | --- |
+| Nina wants historical photographs showing everyday life. | Photo exhibit 10:10–10:30 | 8, step-free | Acknowledge Luz, defer printmaking, return 10:35. |
+| Alex wants to see wood sculptures and meet the artists. | Sculpture gallery 10:15–10:35 | 3, stairs | Individual recommendation only. |
+| Luz wants to make prints with ink and paper. | Workshop 10:15–10:35 | 6, step-free | Acknowledge Sam, defer photos, return 10:40. |
+
+Either individual recommendation can precede either agreement. The follow-up asks for the individual end time. The final frame checks one of four saved combinations, including the group return. A valid message for another combination fails. Separate `travel.visit` and `study.visit` records preserve the program version, questions, answers, original message, reasons, proposal, agreement, tradeoff and final text. Checkpoints preserve drafts. Later Study entries can supply labeled practice facts without filling in the interview log.
+
+The London postcard `london-paris-invitation` sets `london-paris-invitation-read` on arrival. A map visitor can enter directly. Completing Paris and saving `paris-istanbul-invitation` records `paris-istanbul-invitation-read` once. The invitation leads to the existing Istanbul, Türkiye card at `rome`. No new destination or Istanbul adventure is included.
+
+
+## Evidence and repair
+
+The [English matcher](../packages/contracts/src/answer-grading.ts) applies scoped alternatives to a whole reviewed answer or one ordered set of clauses. The [assessment](../packages/offline-engine/src/museum-assessment.ts) limits diagnostic substitutions to the current task and branch. They can identify an error but cannot pass the answer. In a mixed task, `answerEvidence` and `errorTargets` separate writing from grammar production. Listening and reading use their own dimensions.
+
+| Facts and reference | Requested form | Outcome and evidence |
+| --- | --- | --- |
+| Right | Present | Record the demonstrated targets. Help limits independence. |
+| Right | Natural alternative | `communication_only` gives writing evidence. A required turn offers a retry. Missing grammar stays pending. |
+| Right | Recognizable error | Repair only the demonstrated form error. |
+| Wrong | Well formed | Repair only the fact. A different saved branch gives `context_mismatch`. |
+| Wrong | Recognizable error | Record one proven form error if the corrected sentence matches a bounded fact comparison. |
+| Unclear | Unclear | `ungradable` offers support without an error, success or state change. |
+
+| Independently written input | Expected behavior |
+| --- | --- |
+| Artists who work with wood. / Artists that carve wood. | Identifying people accepts *who* or *that*. *Artists which work with wood* triggers `relative_pronoun`. Missing the subject relative in a requested definition triggers `relative_order`. |
+| An exhibition which shows historical photos. / An exhibit that shows old photos. | Identifying things accepts *which* or *that* without commas. *An exhibit which shows maps* triggers `relative_reference` in the guessing task. |
+| The exhibit Nina likes. | The object can be omitted. This communicates, while *The exhibit which Nina likes* also shows the requested pronoun. |
+| The photo exhibit, which is on the ground floor, is accessible. | Extra information needs both commas and *which* for things or *who* for people. Missing a comma or using *that* triggers `relative_extra`. A natural paraphrase may communicate without earning this form. |
+| I’d recommend the workshop. / You could try the workshop. / The workshop is worth visiting. | Noun, modal plus base and *worth* plus gerund demonstrate different forms. *Worth to visit* and *should visiting* trigger `worth_gerund` and `advice_base`. |
+| For Nina, I’d recommend visiting the photography exhibit because it shows historical photographs and daily life. | Correct recommendation. *Recommend to visit* triggers `recommend_gerund`. Switching to Alex triggers `visitor_match`. An incompatible reason triggers `visitor_reason`. |
+| Sam, that's a good point. However, I prefer the workshop because we can make prints. | Also accept *I understand your point, but* and agreement with the expressed preference. Check the speaker, concession and feasibility separately through `visit_view`, `visit_concession` and `visit_constraint`. |
+| We chose the photo exhibit. We'll be back at 10:35. | Correct only for the photo agreement. In the final task, omitting the tradeoff or changing the agreement triggers `visit_summary`. |
+
+[OfflineEngine tests](../packages/offline-engine/test/paris.test.ts) follow six real errors through guided repair, a new independent case and another case eight days later. The wrong visitor and infeasible visit affect writing only. Wrong pronoun, extra clause, *recommend* and *worth* errors affect grammar only. The pending error remains after guidance and clears at confirmation. Independent successes progress from 0 to 1 to 2. A modal does not clear gerund practice. *Artists who paint portraits* leads to *Musicians who play jazz* and later *Artists who make prints*. Reading practice distinguishes an opinion from a limit (`visit_review`). Optional cloze evidence covers only the tested form. The existing 13 ranks remain.
+
+## Immutable publication
+
+Core 7 retains **Una exposición para el grupo**, `lesson`, `additionalLessons`, `unit`, images, exercises, answers and `referenceRevision: 6`. All 19 other catalog entries are unchanged. Voice 3 supports cores 6 and 7. It preserves 11 identities with every alias, hash and the first chunk. Three identities are shared and 165 newly verified. Of 178 distinct MP3 files, 19 are reused and 159 added. The audio total is 3533472 bytes.
+
+| File / Archivo | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [catalog-v31.json](../apps/mobile/public/chapter-packs/catalog-v31.json) | 7726 | `033bde70aedc7365268ea343bff6c144b49166ebc98d14575e8895936bbb576d` |
+| [7/paris.json](../apps/mobile/public/chapter-packs/7/paris.json) | 856456 | `9ef3b4720e9f410871440a38daf8bbcba6ca876ff063b0d70e348b097010eb67` |
+| [voice/paris/3.json](../apps/mobile/public/chapter-packs/voice/paris/3.json) | 135250 | `e7abf935c4b6267639ddf1bad199e9496ea4c998cde314223685ac06709212df` |
+| [Chunk / Bloque 1](../apps/mobile/public/chapter-packs/voice/chunks/185ec9b47ff5aded2730697fedaa322e5fb83db903e71f410db17350a55095e8.bin) | 183456 | `185ec9b47ff5aded2730697fedaa322e5fb83db903e71f410db17350a55095e8` |
+| [Chunk / Bloque 2](../apps/mobile/public/chapter-packs/voice/chunks/dfac0de9b1e125e9c97fd0bbc5188a49d8e60d03a930d81b531982e9164593d8.bin) | 1042560 | `dfac0de9b1e125e9c97fd0bbc5188a49d8e60d03a930d81b531982e9164593d8` |
+| [Chunk / Bloque 3](../apps/mobile/public/chapter-packs/voice/chunks/67243a985c01f940b43f2557c7e76846591904c6400cb9df2f6e3538245db089.bin) | 1043424 | `67243a985c01f940b43f2557c7e76846591904c6400cb9df2f6e3538245db089` |
+| [Chunk / Bloque 4](../apps/mobile/public/chapter-packs/voice/chunks/9ce904e2b9f44062305f81e883426fe577c2048fbd2c766559d1ede56cbb8c4d.bin) | 1047456 | `9ce904e2b9f44062305f81e883426fe577c2048fbd2c766559d1ede56cbb8c4d` |
+| [Chunk / Bloque 5](../apps/mobile/public/chapter-packs/voice/chunks/2db686e901f7569da8573513a02f31648fea7550516b0d8ab8cb10c5219ddb81.bin) | 216576 | `2db686e901f7569da8573513a02f31648fea7550516b0d8ab8cb10c5219ddb81` |
+
+[Quality and reuse](PHASE_5D_PARIS_VOICE_QUALITY.json) · [Coverage](PHASE_5D_VOICE_COVERAGE.tsv) · [Staging](CHAPTER_PACKS.md#paris-rpg--catalog-v31)
+
+All 229 requests play from the pack, including 20 formal listening contexts. The five main recordings use `paris.nina.us.v1`, `paris.alex.us.v1`, `narrator.us.v1`, `sam.us.v1` and `luz.us.v1` in order. The production Kokoro profiles and the same packaged reply selection apply offline. Transcripts stay hidden before assessment. Completed playback, replay, slower speed, cancellation and help follow the shared listening evidence policy.
+
+## Reproduction and acceptance
+
+The curriculum and release checks cover 24 units, 83 lessons and 20 stops. Paris passes 398 curriculum checks, 725 ledger checks and 14 dedicated engine tests. Toronto and London reproduce 312 and 170 entries. The [mobile browser suite](../tests/e2e/paris.spec.ts) uses 390 × 844, checks interrupted updates, offline play, two routes, saved facts, Study remediation, receipts, pause, restart, backup and one-time rewards. London covers the incoming handoff. Run the browser command against the web export served with `PORT=3000 npm run preview`.
+
+```sh
+npm run curriculum:verify
+npm run packs:verify
+npm run packs:chapters -- --verify
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+node scripts/toronto-validation.mjs --verify
+node scripts/london-validation.mjs --verify
+node scripts/paris-validation.mjs --verify
+python3 -B -m unittest discover -s tests/voice
+npm run check
+npm test
+npm run build:web
+npm run build:android
+npm run test:e2e -- --workers=2
+```
+
+The [commit-specific build record](https://github.com/togekk39/LingoQuest/pulls?q=is%3Apr+head%3Acodex%2Fphase-5d-4b-paris) is the final part of this report. It pairs the full head SHA with the Actions runs, test totals, native English voice tests, development APK download, size, SHA-256 and signature verification. These values are generated after commit creation. Use only artifacts from that head.
+
+Independent review remains open for language, listening quality, real learner transfer, accessibility, and offline playback and installation on physical Android hardware. Speaking and open writing use self-checks. Recognition and constrained answers cannot establish fluency, pronunciation or free B1 writing. The official [Paris Musées](https://www.parismusees.paris.fr/) request returned HTTP 403 in this environment. External cultural verification remains open.

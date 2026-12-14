@@ -6,6 +6,7 @@ export interface AnswerKey {
   acceptedAnswers: string[];
   clockHours?: number[];
   clockMinutes?: number[];
+  museumEnglish?: true;
   transportEnglish?: true;
   transportForms?: { bus?: 'replacement' | 'scheduled'; train?: true };
   messageFrames?: string[][][];
@@ -212,7 +213,12 @@ export function equivalentAnswerText(answer: string, model: string): boolean {
 
 type Equivalence = Pick<
   AnswerKey,
-  'clockHours' | 'clockMinutes' | 'transportEnglish' | 'transportForms' | 'messageFrames'
+  | 'clockHours'
+  | 'clockMinutes'
+  | 'museumEnglish'
+  | 'transportEnglish'
+  | 'transportForms'
+  | 'messageFrames'
 >;
 
 // Opt in per notice. Keep vehicle, tense and agreement distinct.
@@ -226,6 +232,36 @@ function serviceForms(forms: AnswerKey['transportForms'], key: string) {
   return key.replace(/\b(bus|train) (will )?depart(s?)\b/g, '$1 $2leave$3');
 }
 
+// Normalize only defining clauses after a licensed antecedent. Commas around extra information survive.
+// Normaliza solo las especificativas tras un antecedente válido. Se conservan las comas del inciso.
+function museumPhrase(key: string) {
+  if (/^frame:|[<>]/.test(key)) return '';
+  return key
+    .replace(/\b(artists?|visitors?|people|musicians?|students?|guides?) who\b/g, '$1 that')
+    .replace(
+      /\b(exhibits?|exhibitions?|workshops?|galler(?:y|ies)|museums?|place|activity|one|park|podcast) which\b/g,
+      '$1 that',
+    )
+    .replace(/\b(?:photo(?:graphy|graphic)?|picture) (?:exhibit|exhibition)\b/g, 'photo exhibit')
+    .replace(/\bexhibition\b/g, 'exhibit')
+    .replace(/\b(?:old|historical|historic) (?:photographs|photos|pictures)\b/g, 'old photos')
+    .replace(/\bdaily life\b/g, 'everyday life')
+    .replace(/\bwooden sculptures\b/g, 'wood sculptures')
+    .replace(/\binteractive workshop\b/g, 'workshop')
+    .replace(/\bi would recommend\b/g, 'i recommend')
+    .replace(/\bwill be back\b/g, 'will return')
+    .replace(/\b(?:could|can) you (?:please )?tell me what you like\b/g, 'what do you like')
+    .replace(/\b(nina|alex|sam|luz), (?=what|could|do|i |you |that |we )/g, '$1 ')
+    .replace(/^(for (?:nina|alex|sam|luz)), /, '$1 ')
+    .replace(/^(nina|alex|sam|luz),$/, '$1')
+    .replace(/, (nina|alex|sam|luz)$/, ' $1')
+    .replace(/, (but|and)(?= |$)/g, ' $1')
+    .replace(/\bhowever,(?= |$)/g, 'however')
+    .replace(/[.!] (?=[a-z])/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 function phraseKey(exercise: Equivalence, text: string) {
   const timed = exercise.clockMinutes
     ? normalizeMinuteClocks(text, exercise.clockMinutes)
@@ -233,6 +269,7 @@ function phraseKey(exercise: Equivalence, text: string) {
       ? normalizeClockTimes(text, exercise.clockHours)
       : text;
   const key = timed ? expanded(normalizeAnswerText(timed)) : '';
+  if (exercise.museumEnglish) return museumPhrase(key.replace(/,(?=[a-z])/g, ', '));
   if (!exercise.transportEnglish) return key;
   return serviceForms(exercise.transportForms, key)
     .replace(/\b(?:underground|subway)\b/g, 'tube')
@@ -263,7 +300,10 @@ function phraseKey(exercise: Equivalence, text: string) {
 export function exerciseAnswerKey(exercise: Equivalence, text: string) {
   const key = phraseKey(exercise, text);
   if (!key || !exercise.messageFrames) return key;
-  return matchMessageFrame(key, exercise.messageFrames, (phrase) => phraseKey(exercise, phrase));
+  return (
+    matchMessageFrame(key, exercise.messageFrames, (phrase) => phraseKey(exercise, phrase)) ||
+    (exercise.museumEnglish ? key : '')
+  );
 }
 
 export function matchMessageFrame(

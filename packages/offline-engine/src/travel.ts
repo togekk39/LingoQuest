@@ -6,7 +6,8 @@ import {
 } from './listening-playback';
 import type { FoundationPathEntry } from './foundation-path';
 import { z } from 'zod';
-import { journeySchema, type Journey } from '@lingoquest/course-pack';
+import { beginVisit, evaluateVisit } from './museum';
+import { visitSchema, type Visit, journeySchema, type Journey } from '@lingoquest/course-pack';
 import { beginJourney, evaluateJourney, storyReplyIndex } from './transport';
 import {
   answerOutcomeSchema,
@@ -131,6 +132,7 @@ const checkpointSchema = z
     retry: z.boolean().optional(),
     prerequisitePrepared: z.literal(true).optional(),
     result: savedResultSchema.optional(),
+    pausedVisit: visitSchema.optional(),
     pausedJourney: journeySchema.optional(),
     scenario: scenarioStateSchema.optional(),
     scenarioReply: scenarioReplySchema.optional(),
@@ -158,6 +160,7 @@ export const travelStateSchema = z
     planHistory: z.record(planScenarioStateSchema).optional(),
     preparationHistory: z.record(preparationScenarioStateSchema).optional(),
     agreements: z.record(serviceAgreementSchema).optional(),
+    visit: visitSchema.optional(),
     journey: journeySchema.optional(),
     routeHistory: z.record(routeScenarioStateSchema).optional(),
     stamps: z.record(z.string().datetime()),
@@ -171,6 +174,7 @@ export type TravelState = z.infer<typeof travelStateSchema> & {
 };
 export type TravelCheckpoint = z.infer<typeof checkpointSchema> & {
   prerequisiteInstruction?: Pick<ReviewInstruction, 'sections'>;
+  visit?: Visit;
   journey?: Journey;
   prerequisiteUnavailable?: true;
   prerequisiteUpdateRequired?: true;
@@ -185,7 +189,8 @@ export function travelStoryReply(
   if (!result || result.identityMismatch) return;
   if (result.correct || result.communicationOnly) {
     if (step.scenarioTurn) return scenarioReply;
-    if (step.exercise.transportForms && result.communicationOnly) return;
+    if ((step.exercise.transportForms || step.exercise.museumEnglish) && result.communicationOnly)
+      return;
     const text = answer.text;
     if (step.storyReplies && text) return step.storyReplies[storyReplyIndex(step, text)];
     return step.storyReply;
@@ -554,15 +559,24 @@ export function updateTravel(
     const paused = (travel.paused ??= {});
     if (current && !current.finished && current.contentRevision === chapter.revision)
       paused[current.missionId] =
-        studySnapshot && chapter.transport && travel.journey
-          ? { ...current, pausedJourney: travel.journey }
-          : current;
+        studySnapshot && chapter.museum && travel.visit
+          ? { ...current, pausedVisit: travel.visit }
+          : studySnapshot && chapter.transport && travel.journey
+            ? { ...current, pausedJourney: travel.journey }
+            : current;
     const saved = paused[input.missionId];
     travel.active =
       saved?.contentRevision === chapter.revision
         ? saved
         : checkpoint(chapter, input.missionId, entry, id());
     const next = travel.active;
+    if (chapter.museum && mission) {
+      if (studySnapshot && next.pausedVisit) {
+        travel.visit = next.pausedVisit;
+        delete next.pausedVisit;
+      } else if (!saved)
+        travel.visit = beginVisit(chapter.museum, mission, travel.visit, studySnapshot);
+    }
     if (chapter.transport && mission) {
       if (studySnapshot && next.pausedJourney) {
         travel.journey = next.pausedJourney;
@@ -787,6 +801,10 @@ export function updateTravel(
                 route?.travelers.find(({ id }) => !routeState?.known.includes(id))?.id,
             )
           : undefined;
+      const museum =
+        step.visitTurn && chapter.museum
+          ? evaluateVisit(chapter.museum, travel.visit, step, input.answer, studySnapshot)
+          : undefined;
       const transport =
         step.journeyTurn && chapter.transport
           ? evaluateJourney(
@@ -813,6 +831,7 @@ export function updateTravel(
           listeningPrompt: step.audio,
           referenceAnswer: !!current.answerShown,
           retry: !!(current.retry || current.identityRetry),
+          ...(museum && { scenarioVerdict: museum.verdict }),
           ...(transport && { scenarioVerdict: transport.verdict }),
           ...(step.scenarioTurn && {
             scenarioVerdict: evaluation?.verdict ?? {
@@ -835,6 +854,7 @@ export function updateTravel(
         if (model) current.result.feedbackEs += ' ' + model;
       }
       current.answer = input.answer;
+      if (museum?.visit && current.result.correct) travel.visit = museum.visit;
       if (transport && current.result.correct) travel.journey = transport.journey;
       if (
         evaluation?.state &&
@@ -874,7 +894,7 @@ export function updateTravel(
       current.result.identityMismatch ||
       ((step.requiredReply || step.scenarioTurn || step.response === 'personal-introduction') &&
         !current.result.correct &&
-        (!current.result.communicationOnly || !!step.journeyTurn))
+        (!current.result.communicationOnly || !!step.journeyTurn || !!step.exercise.museumEnglish))
     )
       return;
   }
@@ -891,6 +911,10 @@ export function updateTravel(
     if (step.type === 'teach' || (step.type === 'dialogue' && step.line))
       introduce(current.token, input.translationShown);
   } else if (!skipKnown) return;
+  if (step.type === 'exercise' && step.visitTurn === 'ask' && travel.visit?.asked.length !== 4) {
+    travel.active = checkpoint(chapter, mission.id, current.step, id(), current);
+    return;
+  }
   if (
     step.type === 'exercise' &&
     step.journeyTurn === 'ask' &&

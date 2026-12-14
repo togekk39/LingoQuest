@@ -236,3 +236,27 @@ npm run voices:audit
 node scripts/london-validation.mjs --verify
 npm run packs:chapters -- --verify
 ```
+
+### RPG de París · Catálogo v31
+
+Solo cambia París. Core 7 conserva la ficha de `6/paris.json`, sus imágenes y su identidad de aprendizaje con `referenceRevision: 6`. Voz 3 admite ambos materiales. Conserva los 11 audios, todos los alias y el bloque de 183456 bytes. La instalación nueva ocupa 4525178 bytes, incluidos 3533472 de audio. Una descarga interrumpida conserva 6/2 hasta verificar 7/3 en conjunto. [Pruebas y bloques](PHASE_5D_PARIS_VALIDATION.es-419.md)
+
+| File / Archivo | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [catalog-v31.json](../apps/mobile/public/chapter-packs/catalog-v31.json) | 7726 | `033bde70aedc7365268ea343bff6c144b49166ebc98d14575e8895936bbb576d` |
+| [7/paris.json](../apps/mobile/public/chapter-packs/7/paris.json) | 856456 | `9ef3b4720e9f410871440a38daf8bbcba6ca876ff063b0d70e348b097010eb67` |
+| [voice/paris/3.json](../apps/mobile/public/chapter-packs/voice/paris/3.json) | 135250 | `e7abf935c4b6267639ddf1bad199e9496ea4c998cde314223685ac06709212df` |
+
+Para reproducir el paquete, usa los archivos fuente revisados de París en un entorno de preparación cuyo último catálogo sea v30. Entre el inventario y la publicación, genera solo las solicitudes sin `previousAssetSha256` con el proceso Kokoro de producción. Guarda los directorios de candidatos verificados en `work/paris-candidates/`. Para una versión ya publicada ejecuta solo las verificaciones.
+
+```sh
+CHAPTER_PACK_REVISION=7 npm run packs:chapters -- --chapter=paris --core-only
+npm run --silent voices:audit -- --requirements --staged-paris=apps/mobile/public/chapter-packs/7/paris.json > work/paris-inventory.json
+npx tsx scripts/publish-paris-voice.ts work/paris-inventory.json work/paris-candidates/*
+npm run voices:audit
+node scripts/paris-validation.mjs
+npm run packs:chapters -- --verify
+npm run voices:verify-integrity
+npm run voices:verify
+node scripts/paris-validation.mjs --verify
+```
