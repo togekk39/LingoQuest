@@ -190,3 +190,49 @@ npm run voices:verify
 npm run packs:chapters -- --verify
 node scripts/toronto-validation.mjs --verify
 ```
+
+### RPG de Londres · Catálogo v29
+
+Solo Londres cambia de 6/2 a 7/3. Core 7 mantiene `referenceRevision: 6` para **Un transbordo imprevisto**. Voz 3 admite ambos núcleos y conserva el bloque histórico de 227 808 bytes, las once identidades, sus alias y archivos. Los cuatro bloques nuevos elevan el total de audio a 3 475 584 bytes. La instalación completa ocupa 4 391 900 bytes con ambos archivos JSON. Si se interrumpe la actualización, la instalación verificada sigue activa. [Validación](PHASE_5D_LONDON_VALIDATION.es-419.md)
+
+| File / Archivo | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [catalog-v29.json](../apps/mobile/public/chapter-packs/catalog-v29.json) | 7723 | `ab641e998af1403972f87403e1eb8b9bb079e9e8a5c848f655d0f25757ad5056` |
+| [7/london.json](../apps/mobile/public/chapter-packs/7/london.json) | 801049 | `daf28f72b672b636f5f9514683e19885ee20508084f7387e64b3f6d4022ad6fc` |
+| [voice/london/3.json](../apps/mobile/public/chapter-packs/voice/london/3.json) | 115267 | `cb85572b61c2f212c41310b3749a20f81922df45b05d629b9504b1a9b0b1e426` |
+| [catalog-v28.json](../apps/mobile/public/chapter-packs/catalog-v28.json) | 7720 | `757c559673f09cb8899e081d9cca1bf82ad121451615dd83efee11d3054d03ec` |
+| [6/london.json](../apps/mobile/public/chapter-packs/6/london.json) | 404922 | `92c66e77bc55500b643528d17eba0056c2e9a715139255412fc864123979d864` |
+| [voice/london/2.json](../apps/mobile/public/chapter-packs/voice/london/2.json) | 8672 | `7fbf03bde5f65ab1ffdccafef7c1055befddbe9efcbab2634099c826184e7e6f` |
+
+Para reproducir, usa una copia de preparación limpia basada en v28. Genera las solicitudes nuevas con el modelo de Kokoro fijado y los perfiles de producción, incluidos los doce contextos de evaluación. Conserva los archivos históricos sin cambios.
+
+```sh
+CHAPTER_PACK_REVISION=7 npm run packs:chapters -- --chapter=london --core-only
+npm run --silent voices:audit -- --requirements --staged-london=apps/mobile/public/chapter-packs/7/london.json > work/london-inventory.json
+npx tsx scripts/publish-london-voice.ts work/london-inventory.json work/london-candidates/*
+npm run voices:audit
+npm run packs:chapters -- --verify
+npm run voices:verify-integrity
+npm run voices:verify
+node scripts/london-validation.mjs --verify
+```
+
+### Corrección de evaluación de Londres · Catálogo v30
+
+Solo cambia Londres. Core 8 incluye combinaciones según el contexto, objetivos distintos por error y tres pasos de repaso adicionales para el andén. La ficha original conserva la referencia 6. Voz 4 mantiene cada recurso, alias y bloque de Voz 3. Admite Core 6, 7 y 8. Una instalación nueva requiere 4,419,874 bytes, incluidos 3,475,584 de audio. Tanto 6/2 como 7/3 se pueden usar tras una interrupción. Activa 8/4 después de verificar el conjunto completo.
+
+| File / Archivo | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [catalog-v30.json](../apps/mobile/public/chapter-packs/catalog-v30.json) | 7723 | `f4a733d367d6532289eb6086a8064eceb6f3a38851a1693c7bc4b4906cce3e25` |
+| [8/london.json](../apps/mobile/public/chapter-packs/8/london.json) | 829014 | `5469bb16cbf47b838a77435a4cb6fc2062c0d276504e8511a8bfa8f0930026d9` |
+| [voice/london/4.json](../apps/mobile/public/chapter-packs/voice/london/4.json) | 115276 | `c72cbbdd539a9a253fdd05aa24399e79597225bec95fdcb79d9133775c26bb12` |
+
+Reproduce en un entorno limpio de preparación con v29 como último catálogo publicado. Usa las fuentes revisadas de v30, conserva inmutables los archivos anteriores y reutiliza las grabaciones. [Evidencia de evaluación y actualización](PHASE_5D_LONDON_VALIDATION.es-419.md)
+
+```sh
+CHAPTER_PACK_REVISION=8 npm run packs:chapters -- --chapter=london --core-only
+npx tsx scripts/publish-compatible-voice.ts london 8 4
+npm run voices:audit
+node scripts/london-validation.mjs --verify
+npm run packs:chapters -- --verify
+```

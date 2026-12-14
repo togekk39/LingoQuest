@@ -1,3 +1,11 @@
+import { londonChapter, londonPractice } from '../content/source/london-missions';
+import { londonAdventure } from '../content/source/london-story';
+import { londonDefinitions, units as londonUnits } from '../content/source/london-lessons';
+import {
+  challenges as londonChallenges,
+  dependencies as londonDependencies,
+} from '../content/source/london-challenges';
+import londonReview from '../content/source/london-rpg-review.json';
 import { torontoChapter, torontoPractice } from '../content/source/toronto-missions';
 import { torontoAdventure } from '../content/source/toronto-story';
 import { torontoDefinitions, units as torontoUnits } from '../content/source/toronto-lessons';
@@ -475,7 +483,27 @@ export const torontoStory = {
   },
 };
 
+export const londonStory = {
+  chapter: londonChapter,
+  adventure: londonAdventure,
+  practice: londonPractice,
+  supportingLessons: londonUnits.map(({ lesson }) => lesson),
+  challenges: londonChallenges,
+  audit: {
+    teaching: londonReview.teaching,
+    assessments: londonReview.assessments,
+    definitions: londonDefinitions,
+    challenges: Object.fromEntries(
+      Object.entries(londonReview.challenges).map(([id, digest]) => [
+        id,
+        { digest, requires: londonDependencies[id] },
+      ]),
+    ),
+  },
+};
+
 type AuthoredAdventure =
+  | typeof londonStory
   | typeof torontoStory
   | typeof homeStory
   | typeof mexicoStory
@@ -651,6 +679,24 @@ export const chapterAdventures = new Map<
       identityDeclarations: torontoDefinitions,
       properNames: ['Toronto', 'Canada', 'T', 'A', 'B', 'C', 'D'],
       phrases: adventurePhrases(torontoStory),
+    },
+  ],
+  [
+    londonChapter.id,
+    {
+      story: londonStory,
+      productionVoice: true,
+      identityDeclarations: londonDefinitions,
+      properNames: [
+        'London',
+        'Holborn',
+        'Bank',
+        'Liverpool Street',
+        'Oxford Circus',
+        'Bond Street',
+        'Central',
+      ],
+      phrases: adventurePhrases(londonStory),
     },
   ],
 ]);

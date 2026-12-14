@@ -245,3 +245,13 @@ La auditoría cubre las 836 solicitudes de Hong Kong, incluidas 18 respuestas de
 ## Toronto · Catálogo v28
 
 Las [adiciones de voz 4](PHASE_5D_TORONTO_ACCEPTANCE_VOICE_QUALITY.json) contienen las cuatro grabaciones de escucha nuevas de Kokoro. Siguen vigentes los controles de [voz 3](PHASE_5D_TORONTO_VOICE_QUALITY.json) y anteriores. Las 327 necesidades se resuelven sin conexión. Cada una de las seis grabaciones de salida tiene su contexto. Verifica token, recurso, revisión, resumen y reproducción completa a velocidad normal. Comprueba claridad de horas y plazos, consistencia de la voz y ausencia de saturación. Prueba sin conexión en un dispositivo Android físico. La escucha humana sigue pendiente tras los controles automáticos. [Inventario y resúmenes](PHASE_5D_TORONTO_VALIDATION.es-419.md)
+
+## Londres · Catálogo v29
+
+El [informe de calidad de Voz 3](PHASE_5D_LONDON_VOICE_QUALITY.json) cubre 134 identidades recién verificadas. El manifiesto incluye además las once grabaciones originales y tres frases de apoyo compartidas. Al identificar los archivos por contenido se agregan 129 MP3 al repositorio. Las 148 identidades corresponden a archivos distintos en cinco bloques. Los 193 usos en Londres incluyen diez respuestas de personajes y doce contextos de evaluación. En toda la app hay audio sin conexión para 6222/6222 usos, 833/833 usos dinámicos y 355/355 escuchas designadas.
+
+Kokoro usa la velocidad de producción. Sam conserva `am_michael` y Luz conserva `af_bella`. La estación usa `bf_isabella`, Ellis usa `bm_george` y Robin usa `bf_emma`. Probar las grabaciones mono de 24 kHz a velocidad normal y con apoyo. Revisar Holborn, Bank, horas relativas, diferencias entre minutos, pausas en las condiciones y la distinción entre salida confirmada y estimación. La señal y la reproducción en navegador se verifican automáticamente. Faltan la escucha humana y las pruebas en Android físico. [Evidencia de Londres](PHASE_5D_LONDON_VALIDATION.es-419.md)
+
+## Londres · Catálogo v30
+
+Voz 4 agrega compatibilidad con Core 8. La [comprobación de reutilización](PHASE_5D_LONDON_VOICE_QUALITY.json) compara cada identidad, huella, alias y bloque con Voz 3. Conserva los 148 MP3 distintos, incluidos los once originales, en los mismos cinco bloques. Se agregaron cero grabaciones. Las 134 revisiones de señal previas corresponden a esos mismos archivos. Los 193 usos, incluidas las 12 grabaciones de escucha designada, funcionan sin conexión. Se mantienen los perfiles estadounidenses y británicos y los requisitos de comprobación de la reproducción. Quedan pendientes la escucha humana y las pruebas en dispositivos.

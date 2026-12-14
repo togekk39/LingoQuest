@@ -37,3 +37,9 @@ Un paquete instalado ofrece práctica que depende de los recursos audiovisuales.
 ## Reevaluación independiente
 
 La cola normal puede repetir la práctica. Nunca devuelvas una prueba de salida expuesta como trabajo independiente. Tras un fallo practica cada modalidad pendiente sin revelar material inédito. Elige otra versión de la misma etapa. `reviewDate(first.finishedAt, 2)` programa el banco diferido a los siete días completos. Los ensayos adicionales no acortan la espera. Un fallo diferido conserva el primer éxito. Si el banco se agota, ofrece práctica y permite continuar el viaje. [Pruebas A2](PHASE_5D_TORONTO_VALIDATION.es-419.md)
+
+## Repasar solo lo que demuestra la respuesta
+
+Elige el apoyo por objetivo, dimensión y error identificado. Usa las mismas combinaciones de la tarea original con datos nuevos y pertinentes. Un error de andén requiere interpretar otro aviso. Un error de pasiva requiere elegir la concordancia y el participio en otro informe. Una pregunta directa o con infinitivo no resuelve el orden de la interrogativa indirecta con verbo conjugado. Si durante la confirmación gramatical se pregunta por la entrada equivocada, conserva la forma pendiente y asigna el nuevo error de acceso a la dimensión de la tarea.
+
+Exige práctica guiada, una respuesta sin ayuda en otro contexto y una oportunidad de transferencia diferida por error. La guía registra apoyo sin sumar aciertos independientes. Limita la confirmación al error elegido. Comprueba que persista otro error pendiente, que repetir un envío no dé crédito adicional y que interrumpir o restaurar la sesión conserve el apoyo previo. Verifica la evidencia efectiva, `pendingErrors`, `remediationSupport` y los conteos independientes en el motor instalado.

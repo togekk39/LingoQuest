@@ -1,0 +1,2187 @@
+{
+  "schemaVersion": 1,
+  "profileVersion": "kokoro-production-v1",
+  "rendererVersion": "v1",
+  "model": {
+    "engine": "kokoro-onnx",
+    "runtimeVersion": "0.5.0",
+    "modelId": "kokoro-82m",
+    "modelVersion": "1.0-int8",
+    "licenseReference": "kokoro-v1.0",
+    "files": [
+      {
+        "path": "kokoro-v1.0.int8.onnx",
+        "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.int8.onnx",
+        "sha256": "6e742170d309016e5891a994e1ce1559c702a2ccd0075e67ef7157974f6406cb"
+      },
+      {
+        "path": "voices-v1.0.bin",
+        "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin",
+        "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"
+      }
+    ]
+  },
+  "quality": {
+    "voice.narrator.us.v1.vocabulary-example.61517fe7dc3b94235b1fd628954e7174": {
+      "normalizedText": "Service suspended. Please use the buses.",
+      "phonemes": "sˈɜːvɪs səspˈɛndᵻd. plˈiːz jˈuːs ðə bˈʌsᵻz.",
+      "audio": {
+        "durationSeconds": 2.76,
+        "peakDbfs": -6.14,
+        "rmsDbfs": -22.68,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f1fad041625d99299c3cfb44b679c9ac0650686ccb5ab186c02e5de37050d956",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.c147ad8f1eadb8520a9896640dab7e67": {
+      "normalizedText": "A delay can affect your transfer.",
+      "phonemes": "ɐ dᵻlˈeɪ kæn ɐfˈɛkt jʊɹ tɹˈænsfɜː.",
+      "audio": {
+        "durationSeconds": 1.848,
+        "peakDbfs": -4.85,
+        "rmsDbfs": -22.83,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e36e749fb3c26e9386843177286c5e00d510e51942c1bb984786e6aca9f22478",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.6abb175d4170ec2018c60dc96cdd134c": {
+      "normalizedText": "A replacement service runs from the station.",
+      "phonemes": "ɐ ɹᵻplˈeɪsmənt sˈɜːvɪs ɹˈʌnz fɹʌmðə stˈeɪʃən.",
+      "audio": {
+        "durationSeconds": 2.496,
+        "peakDbfs": -5.18,
+        "rmsDbfs": -22.69,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "9d6e93ea93020c52a78004bc14fcc75eca077e045562eb5b49896dd3c0c3a70f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.85aeddc3cccc260177a278f0bfdaf8d8": {
+      "normalizedText": "Check the platform before you board.",
+      "phonemes": "tʃˈɛk ðə plˈætfɔːɹm bᵻfˌɔːɹ juː bˈɔːɹd.",
+      "audio": {
+        "durationSeconds": 1.944,
+        "peakDbfs": -3.18,
+        "rmsDbfs": -22.75,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "749f5b5de753a41a9d7581b1f8d847bdc07a50f0daf063a15b5139976ad11e72",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.f786ed06bc24cf74ce237b9dae6d7cf8": {
+      "normalizedText": "Listen for the next update.",
+      "phonemes": "lˈɪsən fɚðə nˈɛkst ˈʌpdeɪt.",
+      "audio": {
+        "durationSeconds": 1.656,
+        "peakDbfs": -7.18,
+        "rmsDbfs": -22.91,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "66987163a3b7bb1ac231d7f4f75ac02087d9e6a118fafb4e87fcb68d19bfbd0e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.55bfc3c3c78dc81c107966902a22eef0": {
+      "normalizedText": "There is one transfer.",
+      "phonemes": "ðɛɹ ɪz wˈʌn tɹˈænsfɜː.",
+      "audio": {
+        "durationSeconds": 1.32,
+        "peakDbfs": -8.74,
+        "rmsDbfs": -22.92,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "41932af7a3d23fe1483f79f7802a729fc5f15873c41f36814fb0ed5e9b7289c6",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.6d66c7e3b69e46bce4538a5a0c5ab17b": {
+      "normalizedText": "Can we get there on time?",
+      "phonemes": "kæn wiː ɡɛt ðɛɹ ˌɔn tˈaɪm?",
+      "audio": {
+        "durationSeconds": 1.32,
+        "peakDbfs": -7.67,
+        "rmsDbfs": -22.96,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2fcf7fbfd446a42445966baed2832385012b47edf7fe2755fc4f17137b2b03de",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.5b4fe3f625b0ab8e2f540c6efb96d887": {
+      "normalizedText": "Walking is our backup.",
+      "phonemes": "wˈɔːkɪŋ ɪz ˌaʊɚ bˈækʌp.",
+      "audio": {
+        "durationSeconds": 1.416,
+        "peakDbfs": -6.71,
+        "rmsDbfs": -22.92,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e087e999c05d4270444982f1bfae3f1f2306904f78080876e3988a94301c08e1",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.9c68523099c142f53a6f68e028db705d": {
+      "normalizedText": "No service between these stations. The service is suspended between Bank and Liverpool Street.",
+      "phonemes": "nˈoʊ sˈɜːvɪs bᵻtwˌiːn ðiːz stˈeɪʃənz. ðə sˈɜːvɪs ɪz səspˈɛndᵻd bᵻtwˌiːn bˈæŋk ænd lˈɪvɚpˌuːl stɹˈiːt.",
+      "audio": {
+        "durationSeconds": 5.856,
+        "peakDbfs": -4.61,
+        "rmsDbfs": -22.54,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2427ff6716452c6408453fb9941f97aadc1381e28f298c519610f5e6a8eebb41",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.fd14848b5dee4f6969ac34213274ad89": {
+      "normalizedText": "Replacement buses from the east exit. The next bus leaves at nine thirty.",
+      "phonemes": "ɹᵻplˈeɪsmənt bˈʌsᵻz fɹʌmðɪ ˈiːst ˈɛɡzɪt. ðə nˈɛkst bˈʌs lˈiːvz æt nˈaɪn θˈɜːɾi.",
+      "audio": {
+        "durationSeconds": 4.632,
+        "peakDbfs": -5.37,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2978474876441312359cbbc75a726a4d7d338b68a68d2dae55faef0737b7bd68",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.86cf80ac0769757e7bbfe96385738dff": {
+      "normalizedText": "We will walk at nine twenty-five and arrive at nine forty-five.",
+      "phonemes": "wiː wɪl wˈɔːk æt nˈaɪn twˈɛntifˈaɪv ænd ɚɹˈaɪv æt nˈaɪn fˈɔːɹɾifˈaɪv.",
+      "audio": {
+        "durationSeconds": 3.912,
+        "peakDbfs": -3.63,
+        "rmsDbfs": -25.24,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1b5996189d2cd05d63564d0f028bba5c91af83cc4e868229f6e56703c6e819d8",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.2da1220eded29a4a78439345dd0034ac": {
+      "normalizedText": "The station is closed because of a signal fault. Please use the west entrance.",
+      "phonemes": "ðə stˈeɪʃən ɪz klˈoʊzd bɪkˈʌz əvə sˈɪɡnəl fˈɔlt. plˈiːz jˈuːs ðə wˈɛst ˈɛntɹəns.",
+      "audio": {
+        "durationSeconds": 4.656,
+        "peakDbfs": -3.06,
+        "rmsDbfs": -22.53,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ba88a1c122444816787adb72b757517a10f1b4508674b3c40585352526947c71",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.lesson-dialogue.57484dee727f81e7d775f76a4b8b2eaa": {
+      "normalizedText": "Is our train still running?",
+      "phonemes": "ɪz ˌaʊɚ tɹˈeɪn stˈɪl ɹˈʌnɪŋ?",
+      "audio": {
+        "durationSeconds": 1.464,
+        "peakDbfs": -6.24,
+        "rmsDbfs": -22.89,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "69925757473f7fd3c0f9ec56929e88b8f6e18ea80af7a13a7c7f9e04bf044d43",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.lesson-dialogue.5f40007bcfbd1749093def8b5163015e": {
+      "normalizedText": "No. A bus leaves in ten minutes.",
+      "phonemes": "nˈoʊ. ɐ bˈʌs lˈiːvz ɪn tˈɛn mˈɪnɪts.",
+      "audio": {
+        "durationSeconds": 2.184,
+        "peakDbfs": -4.5,
+        "rmsDbfs": -22.73,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5ad050ac2c295ca32a849dd2f7b2e5da8e59a4a6cb0bb4329317148fb67d72fe",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.cd004fbbd5c521ff29b584af93504f2a": {
+      "normalizedText": "Take a map in case the path is closed.",
+      "phonemes": "tˈeɪk ɐ mˈæp ɪn kˈeɪs ðə pˈæθ ɪz klˈoʊzd.",
+      "audio": {
+        "durationSeconds": 2.232,
+        "peakDbfs": -7.89,
+        "rmsDbfs": -22.76,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6246697d07334cbf9ac49d30e091fb69cc61c6598c8a6221abaa76291816d5ca",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.a7cb2ae7f35c9ef8b22e8af23c5e6da9": {
+      "normalizedText": "The bus is an alternative.",
+      "phonemes": "ðə bˈʌs ɪz ɐn ɔːltˈɜːnətˌɪv.",
+      "audio": {
+        "durationSeconds": 1.752,
+        "peakDbfs": -7.08,
+        "rmsDbfs": -22.8,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "68e7b37c46360782d74dbe5d47764ce0c84d0ed6c569dbe6b1409995d3b9a80c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.ec7a5faa6c1923717f40f687dddbcd1d": {
+      "normalizedText": "We might miss the train.",
+      "phonemes": "wiː mˌaɪt mˈɪs ðə tɹˈeɪn.",
+      "audio": {
+        "durationSeconds": 1.344,
+        "peakDbfs": -7.42,
+        "rmsDbfs": -22.94,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "763b9c847179b83e87273a2500cf9160ceee493caa96bf31b973c115965a15ab",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.cc1b8ac4be369110d4e6d7b2a1842ea5": {
+      "normalizedText": "Can we make it by ten?",
+      "phonemes": "kæn wiː mˌeɪk ɪt baɪ tˈɛn?",
+      "audio": {
+        "durationSeconds": 1.416,
+        "peakDbfs": -4.69,
+        "rmsDbfs": -22.84,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3852caf69c7b41c1ca2f5e681ee7aae24dedb38d95a0e9382a6c647e1dea8480",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.acf5f4c1bb217c0060ececfed1d09a21": {
+      "normalizedText": "Allow time for the transfer.",
+      "phonemes": "ɐlˈaʊ tˈaɪm fɚðə tɹˈænsfɜː.",
+      "audio": {
+        "durationSeconds": 1.56,
+        "peakDbfs": -7.92,
+        "rmsDbfs": -22.87,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "79ed0e0023f6039e2b2aed024cc60fc0e2bb479e84854981fe24720c1ce816ab",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.f86d1967869d503226717f6c97e313d1": {
+      "normalizedText": "We have an appointment at noon.",
+      "phonemes": "wiː hæv ɐn ɐpˈɔɪntmənt æt nˈuːn.",
+      "audio": {
+        "durationSeconds": 1.56,
+        "peakDbfs": -4.5,
+        "rmsDbfs": -22.82,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "36e1d604d45ab2c86795e6547adbe4817db3ff4cf56f10a9eb38c2aac02a1103",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.defc6b3f3125caa73a552f63205bf0b6": {
+      "normalizedText": "If the train is delayed, we will take the bus.",
+      "phonemes": "ɪf ðə tɹˈeɪn ɪz dᵻlˈeɪd, wiː wɪl tˈeɪk ðə bˈʌs.",
+      "audio": {
+        "durationSeconds": 2.592,
+        "peakDbfs": -6.67,
+        "rmsDbfs": -22.7,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ee9681891be10191106f74b026038301d67a3706326ac88c72cc01ea594468a6",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.c167c29ebf4eb1ae45d927b1786a5d10": {
+      "normalizedText": "When we arrive, we will call the office.",
+      "phonemes": "wˌɛn wiː ɚɹˈaɪv, wiː wɪl kˈɔːl ðɪ ˈɑːfɪs.",
+      "audio": {
+        "durationSeconds": 2.208,
+        "peakDbfs": -6.29,
+        "rmsDbfs": -22.76,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d3552c0c70a55a8f58f1194f90e7d3db62d7f37bd6ecf531719bbfe3d84ca3f4",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.585edb693b22912c67ca73916948c05d": {
+      "normalizedText": "We will leave early in case there is another delay.",
+      "phonemes": "wiː wɪl lˈiːv ˈɜːli ɪn kˈeɪs ðɛɹ ɪz ɐnˈʌðɚ dᵻlˈeɪ.",
+      "audio": {
+        "durationSeconds": 2.856,
+        "peakDbfs": -5.66,
+        "rmsDbfs": -22.66,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5363ab5c0c72d1cdda497629f90730a7c24718dbd5a514d7f52b83d37a174668",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.5788ca74a9789cc79c27148f03c7074a": {
+      "normalizedText": "We will walk because the bus is full.",
+      "phonemes": "wiː wɪl wˈɔːk bɪkˈʌz ðə bˈʌs ɪz fˈʊl.",
+      "audio": {
+        "durationSeconds": 1.968,
+        "peakDbfs": -7.82,
+        "rmsDbfs": -22.76,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2f4da29fc52366cebd5126579265be36308f0851263e26108b790a72f0ac4f4b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.lesson-dialogue.ec38d5ee3830d690f95b6fbf9b0c68f9": {
+      "normalizedText": "What if we miss the train?",
+      "phonemes": "wˌʌt ɪf wiː mˈɪs ðə tɹˈeɪn?",
+      "audio": {
+        "durationSeconds": 1.464,
+        "peakDbfs": -3.51,
+        "rmsDbfs": -22.89,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4f41e6edb77ba213a30f834ec4eeb59e17beb480acd78f1899510446d0fbc5b9",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.lesson-dialogue.0fb4f0d72399b742b952332867732729": {
+      "normalizedText": "We will take the next bus.",
+      "phonemes": "wiː wɪl tˈeɪk ðə nˈɛkst bˈʌs.",
+      "audio": {
+        "durationSeconds": 1.392,
+        "peakDbfs": -8.45,
+        "rmsDbfs": -22.86,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "98ee637860fbbb8076d3a8c5e3fba38560d91d57064b29c20090e17fdcfb5558",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.fcf82e8e69a6988a69ff3aea2fe82cf4": {
+      "normalizedText": "Could you tell me where the station is?",
+      "phonemes": "kʊd juː tˈɛl mˌiː wˌɛɹ ðə stˈeɪʃən ɪz?",
+      "audio": {
+        "durationSeconds": 1.728,
+        "peakDbfs": -7.94,
+        "rmsDbfs": -22.79,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "74acc3f3aa6d664988c66d16f0ad4a5ece5bb4d63db9e69c81db87356589b541",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.1237f84bb56c9b0d21d4bf1b54de140b": {
+      "normalizedText": "We have a connection at Bank.",
+      "phonemes": "wiː hæv ɐ kənˈɛkʃən æt bˈæŋk.",
+      "audio": {
+        "durationSeconds": 1.488,
+        "peakDbfs": -5.89,
+        "rmsDbfs": -22.84,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "89e25a3a41643313c433645462251c8a2ded2e7f951925e643851a4dbd3a4bbc",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.1988c1356596f573ec041f9c98386c90": {
+      "normalizedText": "That is an estimate.",
+      "phonemes": "ðæt ɪz ɐn ˈɛstᵻmət.",
+      "audio": {
+        "durationSeconds": 1.272,
+        "peakDbfs": -5.7,
+        "rmsDbfs": -22.99,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "dba572ab3422df254a9526a26d134556eddba1614d2c9ce759b4df1be8a7b9bb",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.677148d08b00e16e7153ceff609b678b": {
+      "normalizedText": "As far as I know, the train is still delayed.",
+      "phonemes": "æz fˈɑːɹ æz aɪ nˈoʊ, ðə tɹˈeɪn ɪz stˈɪl dᵻlˈeɪd.",
+      "audio": {
+        "durationSeconds": 2.448,
+        "peakDbfs": -4.39,
+        "rmsDbfs": -22.71,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1a41f42df559f0dab1edc8ecf07dfb944a7dd1abd0505b5e39750e788602b238",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.e0e78e637220672efd7c9b19b46cecac": {
+      "normalizedText": "Could you tell me when the next bus leaves?",
+      "phonemes": "kʊd juː tˈɛl mˌiː wɛn ðə nˈɛkst bˈʌs lˈiːvz?",
+      "audio": {
+        "durationSeconds": 1.992,
+        "peakDbfs": -7.59,
+        "rmsDbfs": -22.73,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "aa16151231c316b1f5ec809f48eb57cf5febc416a1257786eb23fd4777c4ce92",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.5d0f7d54f00d88feb65afcd82c9a96f3": {
+      "normalizedText": "Do you know which platform the train leaves from? Could you confirm whether the entrance is open?",
+      "phonemes": "dˈuː juː nˈoʊ wˌɪtʃ plˈætfɔːɹm ðə tɹˈeɪn lˈiːvz fɹʌm? kʊd juː kənfˈɜːm wˈɛðɚ ðɪ ˈɛntɹəns ɪz ˈoʊpən?",
+      "audio": {
+        "durationSeconds": 4.968,
+        "peakDbfs": -4.6,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "91503c44c88140c26cb89a50feaaf5aefa6275e3faa5c4adc3723adba48d50c1",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.4907731ec1943b8dbde13d6eb7090376": {
+      "normalizedText": "So, if I understand correctly, we need to use the west exit.",
+      "phonemes": "sˈoʊ, ɪf aɪ ˌʌndɚstˈænd kɚɹˈɛktli, wiː nˈiːd tə jˈuːz ðə wˈɛst ˈɛɡzɪt.",
+      "audio": {
+        "durationSeconds": 3.864,
+        "peakDbfs": -3.37,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1211556aa70f54fea5e22aa28a92269a7656d2a7aa4c15146dcfa63f07d0e33a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.5d60956d4267569e3d882f40e1c0ad58": {
+      "normalizedText": "The departure is confirmed. The arrival time is only an estimate.",
+      "phonemes": "ðə dᵻpˈɑːɹtʃɚɹ ɪz kənfˈɜːmd. ðɪ ɚɹˈaɪvəl tˈaɪm ɪz ˈoʊnli ɐn ˈɛstᵻmət.",
+      "audio": {
+        "durationSeconds": 4.176,
+        "peakDbfs": -4.81,
+        "rmsDbfs": -22.59,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "618e78ebf6b5cc3139a64ea28c5432190ce087b8dc821d73cfbcf549af4df8ee",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.lesson-dialogue.b7ff714faf2c15c756f61fcf638b5301": {
+      "normalizedText": "Is the connection certain?",
+      "phonemes": "ɪz ðə kənˈɛkʃən sˈɜːʔn?",
+      "audio": {
+        "durationSeconds": 1.416,
+        "peakDbfs": -7.28,
+        "rmsDbfs": -22.87,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6649697dddbee41c3d1897a92b5bc26b71b7e536d3ca3ab25b6b6a65df482cd4",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.lesson-dialogue.f694d1b7bd2df92ab31856dee1c96e3f": {
+      "normalizedText": "No, the time may change.",
+      "phonemes": "nˈoʊ, ðə tˈaɪm mˈeɪ tʃˈeɪndʒ.",
+      "audio": {
+        "durationSeconds": 1.632,
+        "peakDbfs": -7.7,
+        "rmsDbfs": -22.82,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f4b30f99c465ef34441f2f5b71785e12430c6620b4bbea2b90dceab64c5f151c",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.london.ellis.gb.v1.story-dialogue.5b54eb9186d39100526344f9bfa2277f": {
+      "normalizedText": "Our train has disappeared from the board. Did you hear the announcement?",
+      "phonemes": "ˌaʊə tɹˈeɪn hɐz dˌɪsɐpˈiəd fɹʌmðə bˈɔːd. dˈɪd juː hˈiə ðɪ ɐnˈaʊnsmənt?",
+      "audio": {
+        "durationSeconds": 4.08,
+        "peakDbfs": -8.44,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5f5fa3bcc97668fbc256244939dbf3cecd6990167dd8e4106d9b8ddbdaade248",
+      "voiceProfileId": "london.ellis.gb.v1",
+      "voiceId": "bm_george",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.story-dialogue.3103ecd27cc2654da3a923eaac558b35": {
+      "normalizedText": "How much time do we really have?",
+      "phonemes": "hˌaʊ mˈʌtʃ tˈaɪm dˈuː wiː ɹˈiəli hˈæv?",
+      "audio": {
+        "durationSeconds": 1.824,
+        "peakDbfs": -3.75,
+        "rmsDbfs": -22.76,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "823bd6fcaf9ccb43cc0bcf8c97a5377d652464c5d28a14aaff5349d85337b32c",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.story-dialogue.4b08610c07f6a2afd66cace08d48533b": {
+      "normalizedText": "We need a backup before we leave.",
+      "phonemes": "wiː nˈiːd ɐ bˈækʌp bᵻfˌɔːɹ wiː lˈiːv.",
+      "audio": {
+        "durationSeconds": 1.728,
+        "peakDbfs": -8.09,
+        "rmsDbfs": -22.85,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d0a7417c2e6c68ac9faa9cb04cfceb46492dba1a36ab0f4493ee1566c45f3690",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.london.robin.gb.v1.story-dialogue.96d59e2d5ab80a2dcba41c202809592d": {
+      "normalizedText": "Good morning. What would you like to check?",
+      "phonemes": "ɡˈʊd mˈɔːnɪŋ. wˌɒt wʊd juː lˈaɪk tə tʃˈɛk?",
+      "audio": {
+        "durationSeconds": 1.944,
+        "peakDbfs": -8.11,
+        "rmsDbfs": -22.76,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "dd0bd29cd4f5d91dbf9352282dae75bd03f93897dc2d95d22ad5d6c03039852a",
+      "voiceProfileId": "london.robin.gb.v1",
+      "voiceId": "bf_emma",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.london.ellis.gb.v1.story-dialogue.dd8c507f3da51776ed065d1c35abb10a": {
+      "normalizedText": "Could you send them our plan while I get my photos ready?",
+      "phonemes": "kʊd juː sˈɛnd ðˌɛm ˌaʊə plˈan wˌaɪl aɪ ɡɛt maɪ fˈəʊtəʊz ɹˈɛdi?",
+      "audio": {
+        "durationSeconds": 3.456,
+        "peakDbfs": -5.27,
+        "rmsDbfs": -22.63,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "752ee45fada9562fc5a287bdfed07f0b85351d6e78c934ffc2c06e27fa62e574",
+      "voiceProfileId": "london.ellis.gb.v1",
+      "voiceId": "bm_george",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.london.robin.gb.v1.story-dialogue.db2737652a3c3d8cfb83ad236613a73a": {
+      "normalizedText": "A friend at a museum in Paris loved your photos. She would like to meet you there.",
+      "phonemes": "ɐ fɹˈɛnd atə mjuːzˈiəm ɪn pˈaɹɪs lˈʌvd jɔː fˈəʊtəʊz. ʃiː wʊd lˈaɪk tə mˈiːt juː ðˈeə.",
+      "audio": {
+        "durationSeconds": 4.224,
+        "peakDbfs": -5.04,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "552a059ce1ae25aa0a9b9e87680acf32e6dc3b08a8e7e98e83afcc320fb9f501",
+      "voiceProfileId": "london.robin.gb.v1",
+      "voiceId": "bf_emma",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.4bc335978e66181e4e962e66ec95a077": {
+      "normalizedText": "service suspended",
+      "phonemes": "sˈɜːvɪs səspˈɛndᵻd",
+      "audio": {
+        "durationSeconds": 1.224,
+        "peakDbfs": -7.09,
+        "rmsDbfs": -22.97,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4a4e5f3c7f3d60272bc32d0eda4dc6dbd16d071620e2faa5af055568874bfda5",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.cc0ede5695c23ef34de36a9269425067": {
+      "normalizedText": "delay",
+      "phonemes": "dᵻlˈeɪ",
+      "audio": {
+        "durationSeconds": 0.648,
+        "peakDbfs": -8.29,
+        "rmsDbfs": -23.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "184f87a194e76a20ea37d58c5183210eac1444cab9206bc462eb39020624890d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.23ceb0744b2048adcdb7bd8a64a80e71": {
+      "normalizedText": "replacement service",
+      "phonemes": "ɹᵻplˈeɪsmənt sˈɜːvɪs",
+      "audio": {
+        "durationSeconds": 1.296,
+        "peakDbfs": -7.38,
+        "rmsDbfs": -22.98,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e2b1ea77d8e4498da21ee2b0b09eac430edf0353c93e6454807a7e1c7fdce349",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.46707103be74c787a02515a3417b9844": {
+      "normalizedText": "platform",
+      "phonemes": "plˈætfɔːɹm",
+      "audio": {
+        "durationSeconds": 0.816,
+        "peakDbfs": -7.61,
+        "rmsDbfs": -23.29,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7a0ce4b920876fd1db9cdedd4dbae6f74e1f6b911d640d77d4a65e68ccd16cec",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.225e78bba204b18526cbb4ea230562a5": {
+      "normalizedText": "update",
+      "phonemes": "ˈʌpdeɪt",
+      "audio": {
+        "durationSeconds": 0.768,
+        "peakDbfs": -9.1,
+        "rmsDbfs": -23.32,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ea4d629b10922b4aa2ed0470f7b37b46e12b6c50ffbf8a429cb73ece4a60788b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.0b1610d570faff79f28122ce57edda0a": {
+      "normalizedText": "transfer",
+      "phonemes": "tɹˈænsfɜː",
+      "audio": {
+        "durationSeconds": 0.816,
+        "peakDbfs": -8.75,
+        "rmsDbfs": -23.26,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "eed96b770a13fee95a43c0c68800a87b4f889146bea304a213a22bf18721ef4b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.05bf83a4775dce61e6d31b9a563c8567": {
+      "normalizedText": "on time",
+      "phonemes": "ˌɔn tˈaɪm",
+      "audio": {
+        "durationSeconds": 0.792,
+        "peakDbfs": -4.75,
+        "rmsDbfs": -23.29,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "96a07b08b7ae06d3c669294659a97e7d354baf66dc1e36ebb8e9d49df2090315",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.215844b899402b69519ffb943ff8fe23": {
+      "normalizedText": "backup",
+      "phonemes": "bˈækʌp",
+      "audio": {
+        "durationSeconds": 0.672,
+        "peakDbfs": -7.73,
+        "rmsDbfs": -23.43,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b663b21fb5bcb039ffbac4da1a63a32ef1ec16f03870b66640d563f34644e26c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.london.ellis.gb.v1.lesson-dialogue.4bc86d245da7d68a76965bc4bdc51b45": {
+      "normalizedText": "My interview is at ten. Can you help me understand the announcement?",
+      "phonemes": "maɪ ˈɪntəvjˌuː ɪz at tˈɛn. kan juː hˈɛlp mˌiː ˌʌndəstˈand ðɪ ɐnˈaʊnsmənt?",
+      "audio": {
+        "durationSeconds": 4.008,
+        "peakDbfs": -7.27,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6ae755b6ceeccb8ba9f4bbb2b0a7080cfc9a2287d232101daa4388750487c5f2",
+      "voiceProfileId": "london.ellis.gb.v1",
+      "voiceId": "bm_george",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.8b0ef63057cb8eaec6fc0397b004df70": {
+      "normalizedText": "In London the Underground is the Tube. In New York we take the subway.",
+      "phonemes": "ɪn lˈʌndən ðɪ ˈʌndɚɡɹˌaʊnd ɪz ðə tˈuːb. ɪn nˈuː jˈɔːɹk wiː tˈeɪk ðə sˈʌbweɪ.",
+      "audio": {
+        "durationSeconds": 4.272,
+        "peakDbfs": -7.29,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "084cb36f335d3e6e8cfe828b10c467192088514eae246b2121e43c2d77aa4344",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.be638ff4075bcd8200b1b3a032a5c1c6": {
+      "normalizedText": "Join the queue for the lift. In the US, stand in line for the elevator.",
+      "phonemes": "dʒˈɔɪn ðə kjˈuː fɚðə lˈɪft. ɪnðə jˌuːˈɛs, stˈænd ɪn lˈaɪn fɚðɪ ˈɛlɪvˌeɪɾɚ.",
+      "audio": {
+        "durationSeconds": 4.512,
+        "peakDbfs": -4.24,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b9ebb0764376f551ebbfffbfb2545c1be2e8cbd46d70e347b1db3366032d8b4f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.15cf7e593a19fd4c7e19fb2102f0afc7": {
+      "normalizedText": "Check the timetable for a coach to the city centre.",
+      "phonemes": "tʃˈɛk ðə tˈaɪmteɪbəl fɚɹə kˈoʊtʃ tə ðə sˈɪɾi sˈɛntɚ.",
+      "audio": {
+        "durationSeconds": 2.784,
+        "peakDbfs": -4.29,
+        "rmsDbfs": -22.67,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3e77ff6fb6cca038fbddbf8e116f7e534e688e6158c5e8f9863615b1da38a697",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.fe49f9bdccc495dd524786952a3ea7b7": {
+      "normalizedText": "Check the schedule for an intercity bus downtown. A return ticket is often called a round-trip ticket in the US.",
+      "phonemes": "tʃˈɛk ðə skˈɛdʒuːl fɚɹən ˌɪntɚsˈɪɾi bˈʌs dˈaʊntaʊn. ɐ ɹᵻtˈɜːn tˈɪkɪt ɪz ˈɔfən kˈɔːld ɐ ɹˈaʊndtɹˈɪp tˈɪkɪt ɪnðə jˌuːˈɛs.",
+      "audio": {
+        "durationSeconds": 7.344,
+        "peakDbfs": -4.02,
+        "rmsDbfs": -22.49,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f509235173294054a5527a6863f97ec2967e3490da084383b84eb25090078468",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.51190ef2d34d17d5aa443051b7dc8382": {
+      "normalizedText": "This is a service update for passengers on the Central line. A signal fault has stopped trains.",
+      "phonemes": "ðɪs ɪz ɐ sˈɜːvɪs ˈʌpdeɪt fɔːɹ pˈæsɪndʒɚz ɔnðə sˈɛntɹəl lˈaɪn. ɐ sˈɪɡnəl fˈɔlt hɐz stˈɑːpt tɹˈeɪnz.",
+      "audio": {
+        "durationSeconds": 5.832,
+        "peakDbfs": -3.99,
+        "rmsDbfs": -22.52,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "33138f5a5e8f2667160a4d6b24ada400b3696d22433a5825c60e22ff6c44a699",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.23f3b6594e7a89e61e79ad4306114679": {
+      "normalizedText": "The first train may run at nine fifty. This is an estimate, not a promise.",
+      "phonemes": "ðə fˈɜːst tɹˈeɪn mˈeɪ ɹˈʌn æt nˈaɪn fˈɪfti. ðɪs ɪz ɐn ˈɛstᵻmət, nˌɑːɾə pɹˈɑːmɪs.",
+      "audio": {
+        "durationSeconds": 4.56,
+        "peakDbfs": -3.3,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0db2b6630b1680dcf2b2056e29a5721cc67dc3cdd6a18b6df3d85632c01eefc7",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.70fe43dc3e7a4b6102b6f11d373ca34c": {
+      "normalizedText": "Platforms one and ten are closed until noon. For now, please leave platform six and follow the signs to the replacement bus.",
+      "phonemes": "plˈætfɔːɹmz wˈʌn ænd tˈɛn ɑːɹ klˈoʊzd ʌntˈɪl nˈuːn. fɔːɹ nˈaʊ, plˈiːz lˈiːv plˈætfɔːɹm sˈɪks ænd fˈɑːloʊ ðə sˈaɪnz tə ðə ɹᵻplˈeɪsmənt bˈʌs.",
+      "audio": {
+        "durationSeconds": 7.92,
+        "peakDbfs": -4.16,
+        "rmsDbfs": -22.5,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "65a11b843b914eae600dde69f40e292373a7a3d1103a6e4d3918ab25b63df265",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.6f61b036b7e7b24aa436d7a2504ee45c": {
+      "normalizedText": "The Tube is suspended. We cannot take the train. Use the bus from the north exit.",
+      "phonemes": "ðə tˈuːb ɪz səspˈɛndᵻd. wiː kænˈɑːt tˈeɪk ðə tɹˈeɪn. jˈuːs ðə bˈʌs fɹʌmðə nˈɔːɹθ ˈɛɡzɪt.",
+      "audio": {
+        "durationSeconds": 5.088,
+        "peakDbfs": -4.99,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4b0393ac8cb182dbdc8bc998f0b082a34ee4f788f28c94e35acca21bdd2de19b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.london.aviso-del-metro.gb.v1.assessment.8073c6b0681b04df5367b3d1862e344b": {
+      "normalizedText": "This is a service update for passengers on the Central line. A signal fault has stopped trains between Holborn and Bank. The first train may run at nine forty. This is an estimate, not a promise. For now, please leave platform one and follow the signs to the replacement bus.",
+      "phonemes": "ðɪs ɪz ɐ sˈɜːvɪs ˈʌpdeɪt fɔː pˈasɪndʒəz ɒnðə sˈɛntɹəl lˈaɪn. ɐ sˈɪɡnəl fˈɒlt hɐz stˈɒpt tɹˈeɪnz bɪtwˈiːn ˈhəʊbən and bˈaŋk. ðə fˈɜːst tɹˈeɪn mˈeɪ ɹˈʌn at nˈaɪn fˈɔːti. ðɪs ɪz ɐn ˈɛstɪmət, nˌɒtə pɹˈɒmɪs. fɔː nˈaʊ, plˈiːz lˈiːv plˈatfɔːm wˈɒn and fˈɒləʊ ðə sˈaɪnz tə ðə ɹɪplˈeɪsmənt bˈʌs.",
+      "audio": {
+        "durationSeconds": 15.36,
+        "peakDbfs": -5.97,
+        "rmsDbfs": -22.45,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7e9e195c57aaf586381c03150cb0770fc36e98d285379961a6fed0ca80de1fa1",
+      "voiceProfileId": "london.aviso-del-metro.gb.v1",
+      "voiceId": "bf_isabella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.lesson-dialogue.0339f8a242de794f2ad6e76f543da5e6": {
+      "normalizedText": "Does that mean we need to leave this platform?",
+      "phonemes": "dˈʌz ðæt mˈiːn wiː nˈiːd tə lˈiːv ðɪs plˈætfɔːɹm?",
+      "audio": {
+        "durationSeconds": 2.736,
+        "peakDbfs": -3.98,
+        "rmsDbfs": -22.69,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8571d11557c7ef1aa32a9bb21084dddd9daa2ba05d9cee48044f7560c1b44577",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.pronunciation.15542b7f623cafe54bfe109b83aeb5cc": {
+      "normalizedText": "A signal fault has stopped trains between Holborn and Bank. Leave platform one and follow the signs for buses. The train may run at nine forty.",
+      "phonemes": "ɐ sˈɪɡnəl fˈɔlt hɐz stˈɑːpt tɹˈeɪnz bᵻtwˈiːn ˈhoʊbən ænd bˈæŋk. lˈiːv plˈætfɔːɹm wˈʌn ænd fˈɑːloʊ ðə sˈaɪnz fɔːɹ bˈʌsᵻz. ðə tɹˈeɪn mˈeɪ ɹˈʌn æt nˈaɪn fˈɔːɹɾi.",
+      "audio": {
+        "durationSeconds": 9.144,
+        "peakDbfs": -4.02,
+        "rmsDbfs": -22.48,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7cc47f74a74b023f796760915bc23686eab99c489b3e67904a7c330430047120",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.london.ellis.gb.v1.lesson-dialogue.d6dcfff555f8cabfc1058bfce31adce3": {
+      "normalizedText": "My interview starts at ten, but I have to check in earlier.",
+      "phonemes": "maɪ ˈɪntəvjˌuː stˈɑːts at tˈɛn, bˌʌt aɪ hav tə tʃˈɛk ɪn ˈɜːlɪə.",
+      "audio": {
+        "durationSeconds": 3.864,
+        "peakDbfs": -7.99,
+        "rmsDbfs": -22.63,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f17714207457d2b638565f0ec17d06a193b1d5f6cb3b5538a25cb2a1882e44dd",
+      "voiceProfileId": "london.ellis.gb.v1",
+      "voiceId": "bm_george",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.f6a23b2a1476d2aef0a6aed77fd1a350": {
+      "normalizedText": "From Holborn to Bank, leave early. Normal timetable. The train leaves at eight fifteen and arrives at eight twenty.",
+      "phonemes": "fɹʌm ˈhoʊbən tə bˈæŋk, lˈiːv ˈɜːli. nˈɔːɹməl tˈaɪmteɪbəl. ðə tɹˈeɪn lˈiːvz æɾ ˈeɪt fˈɪftiːn ænd ɚɹˈaɪvz æɾ ˈeɪt twˈɛnti.",
+      "audio": {
+        "durationSeconds": 7.464,
+        "peakDbfs": -5.28,
+        "rmsDbfs": -22.52,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "af0a260e35fa28df4c4318752fb495480525f407f52c675661896a1538063350",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.e0dc40046cd84998be2c3bcdca2f83cc": {
+      "normalizedText": "Update. No service until at least nine. The first train may run later.",
+      "phonemes": "ˈʌpdeɪt. nˈoʊ sˈɜːvɪs ʌntˈɪl æt lˈiːst nˈaɪn. ðə fˈɜːst tɹˈeɪn mˈeɪ ɹˈʌn lˈeɪɾɚ.",
+      "audio": {
+        "durationSeconds": 4.368,
+        "peakDbfs": -4.65,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8ca976b4a5110939f12dd8a317edee4b506131be2cca7023468d7e62a1593074",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.4d6fba82811243c933ad118cdd1edd81": {
+      "normalizedText": "Replacement service. Wait five minutes, ride for ten minutes and walk for five minutes.",
+      "phonemes": "ɹᵻplˈeɪsmənt sˈɜːvɪs. wˈeɪt fˈaɪv mˈɪnɪts, ɹˈaɪd fɔːɹ tˈɛn mˈɪnɪts ænd wˈɔːk fɔːɹ fˈaɪv mˈɪnɪts.",
+      "audio": {
+        "durationSeconds": 5.328,
+        "peakDbfs": -5.04,
+        "rmsDbfs": -22.54,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6276bdb73c9cebfe7600164ab9aa5e9080110691a42e43ddf657aa63f02d0719",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.2f0c9c50f03f931927703fef482c84ba": {
+      "normalizedText": "Office email. Please check in by eight forty for your interview at nine.",
+      "phonemes": "ˈɑːfɪs ˈiːmeɪl. plˈiːz tʃˈɛk ɪn baɪ ˈeɪt fˈɔːɹɾi fɔːɹ jʊɹ ˈɪntɚvjˌuː æt nˈaɪn.",
+      "audio": {
+        "durationSeconds": 4.152,
+        "peakDbfs": -2.96,
+        "rmsDbfs": -22.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "77254c40061d60ce3d86bbcb560b96817ffaa9bf88eb20f985670649ad9e6e11",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.fe5b867cf3744e7a863649d2b78f2a60": {
+      "normalizedText": "We will take the replacement bus at eight fifteen and arrive at eight thirty.",
+      "phonemes": "wiː wɪl tˈeɪk ðə ɹᵻplˈeɪsmənt bˈʌs æɾ ˈeɪt fˈɪftiːn ænd ɚɹˈaɪv æɾ ˈeɪt θˈɜːɾi.",
+      "audio": {
+        "durationSeconds": 4.416,
+        "peakDbfs": -5.36,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2c11f7bfff4a25649966fbb774dfd4ba705e83445e68d3202ff5f5d704e47d10",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.56035aaa28ca1f5920c9aed49db783c5": {
+      "normalizedText": "We will walk at eight ten and get there at eight thirty-five.",
+      "phonemes": "wiː wɪl wˈɔːk æɾ ˈeɪt tˈɛn ænd ɡɛt ðɛɹ æɾ ˈeɪt θˈɜːɾifˈaɪv.",
+      "audio": {
+        "durationSeconds": 3.408,
+        "peakDbfs": -2.82,
+        "rmsDbfs": -23.4,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "37f70bf175691cc160a3f78435b5b0265bb47a370acfd5285bf50f650bc464dc",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.1c977e42e5a2424a090c7512732a5cab": {
+      "normalizedText": "The path opens at eight ten. Allow twenty or thirty minutes on foot.",
+      "phonemes": "ðə pˈæθ ˈoʊpənz æɾ ˈeɪt tˈɛn. ɐlˈaʊ twˈɛnti ɔːɹ θˈɜːɾi mˈɪnɪts ˌɔn fˈʊt.",
+      "audio": {
+        "durationSeconds": 4.152,
+        "peakDbfs": -5.87,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "42f5a123980e8c2b13630c3e89303e5f3c2a41afda8b1a2cc301a2e9446d7ee1",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.4efdd44505e1c03ab5b0d64d2d860507": {
+      "normalizedText": "The next bus leaves at half past nine. The train departs at a quarter past ten.",
+      "phonemes": "ðə nˈɛkst bˈʌs lˈiːvz æt hˈæf pˈæst nˈaɪn. ðə tɹˈeɪn dᵻpˈɑːɹts æɾə kwˈɔːɹɾɚ pˈæst tˈɛn.",
+      "audio": {
+        "durationSeconds": 4.608,
+        "peakDbfs": -5.6,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "91f3b60776973af1a5b38822da5d28ae94cde4a81698f87e730d2c85e30c66ff",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.london.ellis.gb.v1.npc-reply.2ab98afa792b98310662cd390c7c292c": {
+      "normalizedText": "By bus, we should arrive at nine thirty-five. That gives us ten minutes before check-in closes.",
+      "phonemes": "baɪ bˈʌs, wiː ʃˌʊd ɐɹˈaɪv at nˈaɪn θˈɜːtifˈaɪv. ðat ɡˈɪvz ˌʌs tˈɛn mˈɪnɪts bɪfˌɔː tʃˈɛkɪn klˈəʊzɪz.",
+      "audio": {
+        "durationSeconds": 6.072,
+        "peakDbfs": -8.07,
+        "rmsDbfs": -22.54,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "9b74cdcfc1de7ed451bfa7f1fefdcf647c12561a01d586c83500f4212f84d65d",
+      "voiceProfileId": "london.ellis.gb.v1",
+      "voiceId": "bm_george",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.london.ellis.gb.v1.npc-reply.91e37daec257b6427e5aaadd8135fa05": {
+      "normalizedText": "On foot, we should arrive at nine forty. That gives us five minutes before check-in closes.",
+      "phonemes": "ˌɒn fˈʊt, wiː ʃˌʊd ɐɹˈaɪv at nˈaɪn fˈɔːti. ðat ɡˈɪvz ˌʌs fˈaɪv mˈɪnɪts bɪfˌɔː tʃˈɛkɪn klˈəʊzɪz.",
+      "audio": {
+        "durationSeconds": 5.712,
+        "peakDbfs": -8.1,
+        "rmsDbfs": -22.54,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "36ae4e80708c3971ca6e1c1641b2df7dc8be7c660ad57373d20e217f8bc8f308",
+      "voiceProfileId": "london.ellis.gb.v1",
+      "voiceId": "bm_george",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.2865f10f97056de9a8820858f5c61e70": {
+      "normalizedText": "in case",
+      "phonemes": "ɪn kˈeɪs",
+      "audio": {
+        "durationSeconds": 0.816,
+        "peakDbfs": -8.64,
+        "rmsDbfs": -23.24,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "251906635158fb73b42b1e2f331f905f7b39c1524b6d141df0e11c38b393b4b0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.0d8abdf1c4ffe73b684c57b764b695a9": {
+      "normalizedText": "alternative",
+      "phonemes": "ɔːltˈɜːnətˌɪv",
+      "audio": {
+        "durationSeconds": 0.72,
+        "peakDbfs": -9.41,
+        "rmsDbfs": -23.41,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "213d1a2e8de2a1fd8cf3ed40e32c5f161c4dc499113aade073ea4bac5bfe6dc6",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.8ee3e72ee30cdba7aef119f3f3375e6b": {
+      "normalizedText": "miss",
+      "phonemes": "mˈɪs",
+      "audio": {
+        "durationSeconds": 0.624,
+        "peakDbfs": -9.6,
+        "rmsDbfs": -23.53,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c43033b52e1c0a490c32da23aacd37dd6ef27345ffe0aabc55581c856e8c234d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.5cf653010f75b039d5f8fbad063d82e4": {
+      "normalizedText": "make it",
+      "phonemes": "mˈeɪk ɪt",
+      "audio": {
+        "durationSeconds": 0.744,
+        "peakDbfs": -10.14,
+        "rmsDbfs": -23.35,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b5d58437bc88e33b414ac1c376e006254f9eb692bc9a44fdaf547bfbc6824e71",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.91ff10a47321ca1c01ea990b2556c38c": {
+      "normalizedText": "allow time",
+      "phonemes": "ɐlˈaʊ tˈaɪm",
+      "audio": {
+        "durationSeconds": 0.912,
+        "peakDbfs": -3.34,
+        "rmsDbfs": -23.19,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4d6dc330ff1e835cdbfcb45ad2904e63bdd0915f92d67447282c2d881ac07d5c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.93d34f2b68d73e82cc89ef4046dde964": {
+      "normalizedText": "appointment",
+      "phonemes": "ɐpˈɔɪntmənt",
+      "audio": {
+        "durationSeconds": 0.864,
+        "peakDbfs": -6.79,
+        "rmsDbfs": -23.28,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "302dee59e957444efefd0b185bb995752d80831c45baf564b3dc3c80c4ef99e0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.lesson-dialogue.5831105674f9c103925cb77208c0cf0d": {
+      "normalizedText": "What will we do if our first plan falls through?",
+      "phonemes": "wˌʌt wɪl wiː dˈuː ɪf ˌaʊɚ fˈɜːst plˈæn fˈɔːlz θɹˈuː?",
+      "audio": {
+        "durationSeconds": 2.232,
+        "peakDbfs": -4.68,
+        "rmsDbfs": -22.72,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "9d12bb7d23f516ff430e2f30b94180caf955c22d466142dd3513cdd04ce2c3d1",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.1d50a1595a8d3a5ef50fb7a06ccfc730": {
+      "normalizedText": "We will take the bus and arrive at eight twenty. If the bus is full, we will walk and arrive at eight thirty.",
+      "phonemes": "wiː wɪl tˈeɪk ðə bˈʌs ænd ɚɹˈaɪv æɾ ˈeɪt twˈɛnti. ɪf ðə bˈʌs ɪz fˈʊl, wiː wɪl wˈɔːk ænd ɚɹˈaɪv æɾ ˈeɪt θˈɜːɾi.",
+      "audio": {
+        "durationSeconds": 6.36,
+        "peakDbfs": -6.01,
+        "rmsDbfs": -22.52,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "235b489709dbe46fddd748102efc918ae59fbb42dee3a9a300bd1b464682554a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.9e32a7b5888b3fce31ae3e1c0c0879ea": {
+      "normalizedText": "We will walk and arrive at eight forty. If the path is closed, we will take the replacement bus and arrive at eight forty-five.",
+      "phonemes": "wiː wɪl wˈɔːk ænd ɚɹˈaɪv æɾ ˈeɪt fˈɔːɹɾi. ɪf ðə pˈæθ ɪz klˈoʊzd, wiː wɪl tˈeɪk ðə ɹᵻplˈeɪsmənt bˈʌs ænd ɚɹˈaɪv æɾ ˈeɪt fˈɔːɹɾifˈaɪv.",
+      "audio": {
+        "durationSeconds": 7.848,
+        "peakDbfs": -6.3,
+        "rmsDbfs": -22.5,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2789af3a4ce533f09c66c2eada924495e5b8fa45854ed06fae5e0348f0e07c20",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.7227359f2cd06271c139bdd8ed65e1bf": {
+      "normalizedText": "We will call the office when we get there. We will take a map in case we miss the train.",
+      "phonemes": "wiː wɪl kˈɔːl ðɪ ˈɑːfɪs wɛn wiː ɡɛt ðˈɛɹ. wiː wɪl tˈeɪk ɐ mˈæp ɪn kˈeɪs wiː mˈɪs ðə tɹˈeɪn.",
+      "audio": {
+        "durationSeconds": 4.584,
+        "peakDbfs": -4.47,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6cade64998b48ca2113f2321ed15ba6667cc51e7e67cc3db64a30e4e853414af",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.6f7894a29576d74030e1702b99b62eba": {
+      "normalizedText": "The bus leaves at ten. We can check the path at nine. The train is late.",
+      "phonemes": "ðə bˈʌs lˈiːvz æt tˈɛn. wiː kæn tʃˈɛk ðə pˈæθ æt nˈaɪn. ðə tɹˈeɪn ɪz lˈeɪt.",
+      "audio": {
+        "durationSeconds": 4.344,
+        "peakDbfs": -5.96,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0f27b3b56cb34b9f7f2781e4100f960d98cb4d45f7f46d9c7ad5303bff46e525",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.62b287ee859ed533721a6acae300a18f": {
+      "normalizedText": "Here is the plan for today. We are here until noon. The office opens at eight. Check the signs before you leave.",
+      "phonemes": "hˈɪɹ ɪz ðə plˈæn fɔːɹ tədˈeɪ. wiː ɑːɹ hˈɪɹ ʌntˈɪl nˈuːn. ðɪ ˈɑːfɪs ˈoʊpənz æɾ ˈeɪt. tʃˈɛk ðə sˈaɪnz bᵻfˌɔːɹ juː lˈiːv.",
+      "audio": {
+        "durationSeconds": 7.08,
+        "peakDbfs": -2.69,
+        "rmsDbfs": -22.52,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "92200101764f0a683ea094b12302cfacf8ce7cb8a90de7805c6d802e89723936",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.bd20b92d3bef5c4830f20cd66db845cd": {
+      "normalizedText": "If the train is full, take the bus. If the bus is late, walk. Either way, call me when you arrive.",
+      "phonemes": "ɪf ðə tɹˈeɪn ɪz fˈʊl, tˈeɪk ðə bˈʌs. ɪf ðə bˈʌs ɪz lˈeɪt, wˈɔːk. ˈiːðɚ wˈeɪ, kˈɔːl mˌiː wɛn juː ɚɹˈaɪv.",
+      "audio": {
+        "durationSeconds": 5.976,
+        "peakDbfs": -4.94,
+        "rmsDbfs": -22.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "55082af041eff36a2b837c4d31d92ac56bd2ad39b8bdae0b483cc0dc5ba60bab",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.efd3c78a2885942b9daeef5638c7386e": {
+      "normalizedText": "The path may be closed. Keep the map in case you need it.",
+      "phonemes": "ðə pˈæθ mˈeɪ biː klˈoʊzd. kˈiːp ðə mˈæp ɪn kˈeɪs juː nˈiːd ɪt.",
+      "audio": {
+        "durationSeconds": 3.336,
+        "peakDbfs": -7.06,
+        "rmsDbfs": -22.66,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a5f026848d3c432084084b7af31b7bd84f1be957d6e26921fc59d24bc25479c8",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.971fc55176ec4f81fcef413616e785df": {
+      "normalizedText": "We will take a taxi because the station is closed.",
+      "phonemes": "wiː wɪl tˈeɪk ɐ tˈæksi bɪkˈʌz ðə stˈeɪʃən ɪz klˈoʊzd.",
+      "audio": {
+        "durationSeconds": 2.976,
+        "peakDbfs": -4.54,
+        "rmsDbfs": -22.63,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6c1db99d68b7ae761ab3685192149433a47db1fd503ecacf96097ead85e093dc",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.london.ellis.gb.v1.assessment.0be3ad92262fec1ff4b80e1f91b576d3": {
+      "normalizedText": "Here is the plan for today. The office opens at nine. Check the signs before you leave. If the bus is full, walk. If the path is closed, take the replacement bus. Either way, call the office when you arrive.",
+      "phonemes": "hˈiəɹ ɪz ðə plˈan fɔː tədˈeɪ. ðɪ ˈɒfɪs ˈəʊpənz at nˈaɪn. tʃˈɛk ðə sˈaɪnz bɪfˌɔː juː lˈiːv. ɪf ðə bˈʌs ɪz fˈʊl, wˈɔːk. ɪf ðə pˈaθ ɪz klˈəʊzd, tˈeɪk ðə ɹɪplˈeɪsmənt bˈʌs. ˈaɪðə wˈeɪ, kˈɔːl ðɪ ˈɒfɪs wɛn juː ɐɹˈaɪv.",
+      "audio": {
+        "durationSeconds": 13.656,
+        "peakDbfs": -6.34,
+        "rmsDbfs": -22.48,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b6e5e88cbf23901e997827c4cd5f45b292949e942f88a0b0bbb123459a57c8ce",
+      "voiceProfileId": "london.ellis.gb.v1",
+      "voiceId": "bm_george",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.london.ellis.gb.v1.npc-reply.f396bad28000c58fbf0a50e071693df8": {
+      "normalizedText": "Right. If there is no room on the bus, we will walk. We can still make it by nine forty-five.",
+      "phonemes": "ɹˈaɪt. ɪf ðeəɹ ɪz nˈəʊ ɹˈuːm ɒnðə bˈʌs, wiː wɪl wˈɔːk. wiː kan stˈɪl mˌeɪk ɪt baɪ nˈaɪn fˈɔːtifˈaɪv.",
+      "audio": {
+        "durationSeconds": 5.976,
+        "peakDbfs": -6.73,
+        "rmsDbfs": -22.52,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a5afcb7b9ca724b4e8c9369bb0fec060ffce353573c36ba12652f3ba3d3832fc",
+      "voiceProfileId": "london.ellis.gb.v1",
+      "voiceId": "bm_george",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.london.ellis.gb.v1.npc-reply.7491a91710a8af7d6d4a2f62c0f558d0": {
+      "normalizedText": "Agreed. We will check the path first. If it is closed, the bus gives us ten minutes to spare.",
+      "phonemes": "ɐɡɹˈiːd. wiː wɪl tʃˈɛk ðə pˈaθ fˈɜːst. ɪf ɪt ɪz klˈəʊzd, ðə bˈʌs ɡˈɪvz ˌʌs tˈɛn mˈɪnɪts tə spˈeə.",
+      "audio": {
+        "durationSeconds": 5.904,
+        "peakDbfs": -7.62,
+        "rmsDbfs": -22.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1f570175136761d3338695066f845d2e8e18b92cccdd1dde26920225acbebf0d",
+      "voiceProfileId": "london.ellis.gb.v1",
+      "voiceId": "bm_george",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.pronunciation.b0ba165b672f60124a786355afec51aa": {
+      "normalizedText": "If the bus is full, we will walk and arrive at nine forty. When we arrive, we will call the office.",
+      "phonemes": "ɪf ðə bˈʌs ɪz fˈʊl, wiː wɪl wˈɔːk ænd ɚɹˈaɪv æt nˈaɪn fˈɔːɹɾi. wˌɛn wiː ɚɹˈaɪv, wiː wɪl kˈɔːl ðɪ ˈɑːfɪs.",
+      "audio": {
+        "durationSeconds": 5.976,
+        "peakDbfs": -6.41,
+        "rmsDbfs": -22.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "fbec78021d6c0d4874d3c09db8db90a397e23a7c74c5b9e5afd90986b6e55b65",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.72e29c171f210d6f98996da64723726a": {
+      "normalizedText": "could you tell me",
+      "phonemes": "kʊd juː tˈɛl mˌiː",
+      "audio": {
+        "durationSeconds": 0.96,
+        "peakDbfs": -7.33,
+        "rmsDbfs": -23.14,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1780c3eae088264d62c2b38c80a7c1fa94b3ab9faa5f4674199759158b37fdf8",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.3c329ca86aa43bfe2051974bb87bd0d9": {
+      "normalizedText": "connection",
+      "phonemes": "kənˈɛkʃən",
+      "audio": {
+        "durationSeconds": 0.792,
+        "peakDbfs": -9.09,
+        "rmsDbfs": -23.39,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "48893fabbb8877a65e3deee8cf9af2967a65c6fc9dc565dee114df7d07e9288d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.398f60ca892ef608e64388588334c63f": {
+      "normalizedText": "estimate",
+      "phonemes": "ˈɛstᵻmət",
+      "audio": {
+        "durationSeconds": 0.744,
+        "peakDbfs": -5.43,
+        "rmsDbfs": -23.43,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "89f410e8f8d6a4db4329a6b68b53f169783bc59bf2c6a6e839ca4c027c1bf0f5",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.b58327601f7800e25451d05036b2f75c": {
+      "normalizedText": "as far as I know",
+      "phonemes": "æz fˈɑːɹ æz aɪ nˈoʊ",
+      "audio": {
+        "durationSeconds": 1.176,
+        "peakDbfs": -8.37,
+        "rmsDbfs": -22.99,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4290b3bf445fb6d9e9aeaed39aa83b5b5db5ee91de0a0a620fc715778f6aaf04",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.london.robin.gb.v1.lesson-dialogue.cfb357962eca89113105eb7d398c334d": {
+      "normalizedText": "Travel desk. How can I help you?",
+      "phonemes": "tɹˈavəl dˈɛsk. hˌaʊ kan aɪ hˈɛlp juː?",
+      "audio": {
+        "durationSeconds": 1.848,
+        "peakDbfs": -7.37,
+        "rmsDbfs": -22.77,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0d84fac14c2592fa31f4cddd64ec7e92ce7b6c8008ccd0d862783e3e15dc773a",
+      "voiceProfileId": "london.robin.gb.v1",
+      "voiceId": "bf_emma",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.b96f40fe965c3cd767070ac30ae993ec": {
+      "normalizedText": "Which exit leads to the station? Could you tell me which exit leads to the station?",
+      "phonemes": "wˌɪtʃ ˈɛɡzɪt lˈiːdz tə ðə stˈeɪʃən? kʊd juː tˈɛl mˌiː wˌɪtʃ ˈɛɡzɪt lˈiːdz tə ðə stˈeɪʃən?",
+      "audio": {
+        "durationSeconds": 4.848,
+        "peakDbfs": -2.53,
+        "rmsDbfs": -24.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "cb93e638429a47fedb1eb369a10a81e7e5c1ff152e480961ce3ec9ac1ba66a32",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.bf35b18c63374592c203f3432b5bbf1e": {
+      "normalizedText": "Does the lift work? Do you know if the lift works? Is the lift working?",
+      "phonemes": "dˈʌz ðə lˈɪft wˈɜːk? dˈuː juː nˈoʊ ɪf ðə lˈɪft wˈɜːks? ɪz ðə lˈɪft wˈɜːkɪŋ?",
+      "audio": {
+        "durationSeconds": 3.792,
+        "peakDbfs": -7.39,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6487d1e54ae7065793a3945ab7bcc12e7445101bcd4f8eeeb9456d2b33041d8b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.a9d8d9a50ef036413d69222b5e7aa6b1": {
+      "normalizedText": "Could you confirm whether the elevator is open? Can you tell me where the bus stop is?",
+      "phonemes": "kʊd juː kənfˈɜːm wˈɛðɚ ðɪ ˈɛlɪvˌeɪɾɚɹ ɪz ˈoʊpən? kæn juː tˈɛl mˌiː wˌɛɹ ðə bˈʌs stˈɑːp ɪz?",
+      "audio": {
+        "durationSeconds": 4.632,
+        "peakDbfs": -4.52,
+        "rmsDbfs": -22.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "344f3fef1e0e349c7d272f0c8b4f2bbb79aea9d578df82eff9058c5cc2f85243",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.ddb07436aab29b9143d4d2555ab9b742": {
+      "normalizedText": "What time should we leave? So, if I understand correctly, we use Exit Six and the lift is closed.",
+      "phonemes": "wˌʌt tˈaɪm ʃˌʊd wiː lˈiːv? sˈoʊ, ɪf aɪ ˌʌndɚstˈænd kɚɹˈɛktli, wiː jˈuːz ˈɛɡzɪt sˈɪks ænd ðə lˈɪft ɪz klˈoʊzd.",
+      "audio": {
+        "durationSeconds": 6.192,
+        "peakDbfs": -3.53,
+        "rmsDbfs": -22.53,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "52c1d1aa9a17fc1f397719db4bc5f6b59aabe6c8cd92ee6fca9876be4e424c80",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.4af273ed9f70dfcc2fb577c41047f922": {
+      "normalizedText": "Station notice. The replacement bus leaves at eight twenty. Use the north entrance for access.",
+      "phonemes": "stˈeɪʃən nˈoʊɾɪs. ðə ɹᵻplˈeɪsmənt bˈʌs lˈiːvz æɾ ˈeɪt twˈɛnti. jˈuːs ðə nˈɔːɹθ ˈɛntɹəns fɔːɹ ˈæksɛs.",
+      "audio": {
+        "durationSeconds": 5.976,
+        "peakDbfs": -6.73,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f5263c4eaccca70722984fc4111626c8feecb358a57e74d438c9b3bcfa22e57e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.ab6cdb2e2982e93a3b808ab6a2f82c53": {
+      "normalizedText": "New update. The south entrance is closed. The train time is still uncertain.",
+      "phonemes": "nˈuː ˈʌpdeɪt. ðə sˈaʊθ ˈɛntɹəns ɪz klˈoʊzd. ðə tɹˈeɪn tˈaɪm ɪz stˈɪl ʌnsˈɜːʔn.",
+      "audio": {
+        "durationSeconds": 4.776,
+        "peakDbfs": -5.08,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d4824449bcf836914b10d5b38cb7eef6fdbbbaf590fedfa6358b08cda558b314",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.6d0f940d5a7557c34e2bce22c17d0797": {
+      "normalizedText": "Hello, this is the travel desk. I can confirm the connection at noon. The sign says nine thirty, but that is only an estimate.",
+      "phonemes": "həlˈoʊ, ðɪs ɪz ðə tɹˈævəl dˈɛsk. aɪ kæn kənfˈɜːm ðə kənˈɛkʃən æt nˈuːn. ðə sˈaɪn sˈɛz nˈaɪn θˈɜːɾi, bˌʌt ðæt ɪz ˈoʊnli ɐn ˈɛstᵻmət.",
+      "audio": {
+        "durationSeconds": 8.112,
+        "peakDbfs": -2.56,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "18f1b635632ffd2c0349780cb185e0b16cf3583800c6c12d2ee7954f96d0aa98",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.d5473d0403f1407bcca388ada582d825": {
+      "normalizedText": "As far as I know, the bus leaves at nine twenty and the train at ten forty. Could you tell me when the train leaves?",
+      "phonemes": "æz fˈɑːɹ æz aɪ nˈoʊ, ðə bˈʌs lˈiːvz æt nˈaɪn twˈɛnti ænd ðə tɹˈeɪn æt tˈɛn fˈɔːɹɾi. kʊd juː tˈɛl mˌiː wɛn ðə tɹˈeɪn lˈiːvz?",
+      "audio": {
+        "durationSeconds": 6.504,
+        "peakDbfs": -5.39,
+        "rmsDbfs": -22.52,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "cfd451589558fd8617b1b2ff50bc92d8920c07706eefb7e17f5891fb1da941f5",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.london.robin.gb.v1.assessment.5ea56debd1760d4d52cbbc75296e0280": {
+      "normalizedText": "Hello, this is the travel desk. I can confirm the replacement bus leaves at nine twenty. The sign says the train leaves at nine forty, but that is only an estimate. As far as I know, the connection is still uncertain.",
+      "phonemes": "həlˈəʊ, ðɪs ɪz ðə tɹˈavəl dˈɛsk. aɪ kan kənfˈɜːm ðə ɹɪplˈeɪsmənt bˈʌs lˈiːvz at nˈaɪn twˈɛnti. ðə sˈaɪn sˈɛz ðə tɹˈeɪn lˈiːvz at nˈaɪn fˈɔːti, bˌʌt ðat ɪz ˈəʊnli ɐn ˈɛstɪmət. az fˈɑːɹ az aɪ nˈəʊ, ðə kənˈɛkʃən ɪz stˈɪl ʌnsˈɜːtən.",
+      "audio": {
+        "durationSeconds": 12.552,
+        "peakDbfs": -4.18,
+        "rmsDbfs": -22.47,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "654d36f0095e7f51661b5267a9ee23c66fae290661ee33e38fd82d09b5a5f573",
+      "voiceProfileId": "london.robin.gb.v1",
+      "voiceId": "bf_emma",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.london.robin.gb.v1.npc-reply.cff5938af4904a336e5dc59c53ed1eb0": {
+      "normalizedText": "Use Exit Four. The bus stop is just outside.",
+      "phonemes": "jˈuːs ˈɛɡzɪt fˈɔː. ðə bˈʌs stˈɒp ɪz dʒˈʌst aʊtsˈaɪd.",
+      "audio": {
+        "durationSeconds": 2.736,
+        "peakDbfs": -3.75,
+        "rmsDbfs": -22.63,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b8cda4890a6f70321142c66c5c3eb5b42ec5f78b08979b420d04df8fdc25da57",
+      "voiceProfileId": "london.robin.gb.v1",
+      "voiceId": "bf_emma",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.london.robin.gb.v1.npc-reply.e95e792c5e33f359aefbf7735e33face": {
+      "normalizedText": "Yes, the lift is working. You can use it now.",
+      "phonemes": "jˈɛs, ðə lˈɪft ɪz wˈɜːkɪŋ. juː kan jˈuːz ɪt nˈaʊ.",
+      "audio": {
+        "durationSeconds": 2.496,
+        "peakDbfs": -6.6,
+        "rmsDbfs": -22.72,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f1811e9c5838d00a7f65cdbf766c0f68d6d14043e9849c7b66b409c31d5cbbc5",
+      "voiceProfileId": "london.robin.gb.v1",
+      "voiceId": "bf_emma",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.london.robin.gb.v1.npc-reply.c812c7044b659b78c305750c6919d9b2": {
+      "normalizedText": "The next bus leaves at nine twenty.",
+      "phonemes": "ðə nˈɛkst bˈʌs lˈiːvz at nˈaɪn twˈɛnti.",
+      "audio": {
+        "durationSeconds": 2.064,
+        "peakDbfs": -7.1,
+        "rmsDbfs": -22.7,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "233deeaea7dbfea7cff8937b0340e10828cd7c96a9f418869ade557d68880109",
+      "voiceProfileId": "london.robin.gb.v1",
+      "voiceId": "bf_emma",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.london.robin.gb.v1.npc-reply.f8cf47c749b47513a6b5570db0e6a11f": {
+      "normalizedText": "Exactly. The train time is still only an estimate.",
+      "phonemes": "ɛɡzˈaktli. ðə tɹˈeɪn tˈaɪm ɪz stˈɪl ˈəʊnli ɐn ˈɛstɪmət.",
+      "audio": {
+        "durationSeconds": 2.856,
+        "peakDbfs": -3.89,
+        "rmsDbfs": -22.66,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b1182eeebd1519762b2b88fd2fd10ead6e6fe744844f20285560911166f418e4",
+      "voiceProfileId": "london.robin.gb.v1",
+      "voiceId": "bf_emma",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.pronunciation.2f7d8616544476565c054bfe404a5cac": {
+      "normalizedText": "Could you tell me where the bus stop is? Do you know if the lift is working? So, we need to follow the signs. Is that right?",
+      "phonemes": "kʊd juː tˈɛl mˌiː wˌɛɹ ðə bˈʌs stˈɑːp ɪz? dˈuː juː nˈoʊ ɪf ðə lˈɪft ɪz wˈɜːkɪŋ? sˈoʊ, wiː nˈiːd tə fˈɑːloʊ ðə sˈaɪnz. ɪz ðæt ɹˈaɪt?",
+      "audio": {
+        "durationSeconds": 7.176,
+        "peakDbfs": -6.03,
+        "rmsDbfs": -22.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "28c3d36bd24cf9163bb83b6523f2f57871707983550560c4cbf21a668eb5b3b1",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.lesson-dialogue.527ae3b551b9520ca0bc281238cc71d4": {
+      "normalizedText": "Can you let the office know what happened and when to expect us?",
+      "phonemes": "kæn juː lˈɛt ðɪ ˈɑːfɪs nˈoʊ wʌt hˈæpənd ænd wɛn tʊ ɛkspˈɛkt ˌʌs?",
+      "audio": {
+        "durationSeconds": 3.504,
+        "peakDbfs": -4.07,
+        "rmsDbfs": -22.68,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "bc23569fee3e52d5f5995327ddbd72180e1dc87c92d90f3da68b8a503ef9b145",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.9828261b055492c31c9cc48077c136ee": {
+      "normalizedText": "Hello, the Tube is suspended, so we cannot take the train.",
+      "phonemes": "həlˈoʊ, ðə tˈuːb ɪz səspˈɛndᵻd, sˌoʊ wiː kænˈɑːt tˈeɪk ðə tɹˈeɪn.",
+      "audio": {
+        "durationSeconds": 3.48,
+        "peakDbfs": -5.55,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6b6a31c8e86f30fbc132f6d7b2155727e4d29f97eefc97bb632bbab271a6f4fb",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.8700685e92e2d95f6dc7eb48ae0faa67": {
+      "normalizedText": "We will take the bus. We expect to arrive at eight twenty-five.",
+      "phonemes": "wiː wɪl tˈeɪk ðə bˈʌs. wiː ɛkspˈɛkt tʊ ɚɹˈaɪv æɾ ˈeɪt twˈɛntifˈaɪv.",
+      "audio": {
+        "durationSeconds": 3.792,
+        "peakDbfs": -5.96,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a64ff58b0c53042eabf4ce155702000f55a0f90356c44085f7ecd63b5eabd729",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.bd649cf6429adb494b6c27b2bdf5c844": {
+      "normalizedText": "If the bus is full, we will walk. If the path is closed, we will take a taxi.",
+      "phonemes": "ɪf ðə bˈʌs ɪz fˈʊl, wiː wɪl wˈɔːk. ɪf ðə pˈæθ ɪz klˈoʊzd, wiː wɪl tˈeɪk ɐ tˈæksi.",
+      "audio": {
+        "durationSeconds": 4.776,
+        "peakDbfs": -4.48,
+        "rmsDbfs": -22.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "03314a6c29d7d2c46a0db2e8e888c0d24b7262f2ea1b2fe6f4b214fb3dc98457",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.fbdc7e6d05402c57b577afa1e493763d": {
+      "normalizedText": "The train time is only an estimate. We will call the office when we arrive.",
+      "phonemes": "ðə tɹˈeɪn tˈaɪm ɪz ˈoʊnli ɐn ˈɛstᵻmət. wiː wɪl kˈɔːl ðɪ ˈɑːfɪs wɛn wiː ɚɹˈaɪv.",
+      "audio": {
+        "durationSeconds": 4.392,
+        "peakDbfs": -4.76,
+        "rmsDbfs": -22.59,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e436f15deea30d85f716e29efd8dd355a08a9d6f107a8107935705a6007dce62",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.137f7aa89d57581994a4a065f2993b6e": {
+      "normalizedText": "Hi everyone, the station is closed. I will text when I arrive.",
+      "phonemes": "hˈaɪ ˈɛvɹɪwˌʌn, ðə stˈeɪʃən ɪz klˈoʊzd. aɪ wɪl tˈɛkst wɛn aɪ ɚɹˈaɪv.",
+      "audio": {
+        "durationSeconds": 3.864,
+        "peakDbfs": -4.27,
+        "rmsDbfs": -22.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7052a4d327f37cb4487d742797ad7108b9821aea46155931d9034fd1daa303e3",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.2b4e6ea8feebc005470c04073df19b2b": {
+      "normalizedText": "Could you tell me which room we are in?",
+      "phonemes": "kʊd juː tˈɛl mˌiː wˌɪtʃ ɹˈuːm wiː ɑːɹ ˈɪn?",
+      "audio": {
+        "durationSeconds": 1.752,
+        "peakDbfs": -8.39,
+        "rmsDbfs": -22.8,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a2a65ae3f22c8b1b59ad73f9e48ec2b7a52f92b9d38f36d8bec2ebd25fe39b2f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.ff4e994d5b11efb34e3c5cba2847fc3a": {
+      "normalizedText": "I will take a taxi. If I miss it, I will join online.",
+      "phonemes": "aɪ wɪl tˈeɪk ɐ tˈæksi. ɪf aɪ mˈɪs ɪt, aɪ wɪl dʒˈɔɪn ˈɑːnlaɪn.",
+      "audio": {
+        "durationSeconds": 3.576,
+        "peakDbfs": -3.15,
+        "rmsDbfs": -22.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ece25fb0a750a99cbce29d3cec86d255c3b617853a4f6983e5431205d278672d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.91c538a78f6604be9cf356e39525ef58": {
+      "normalizedText": "The Underground is suspended. We cannot take the train at eight ten.",
+      "phonemes": "ðɪ ˈʌndɚɡɹˌaʊnd ɪz səspˈɛndᵻd. wiː kænˈɑːt tˈeɪk ðə tɹˈeɪn æɾ ˈeɪt tˈɛn.",
+      "audio": {
+        "durationSeconds": 3.96,
+        "peakDbfs": -7.06,
+        "rmsDbfs": -22.59,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a9c3b7f7bfdde8afe7f4497ea9fd1881484eee486db11b06262893d324a7a1b0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.401361d9c5ac04f14a9bd8098fbb3d75": {
+      "normalizedText": "We will walk and expect to arrive at eight thirty-five. We should get there at eight thirty-five.",
+      "phonemes": "wiː wɪl wˈɔːk ænd ɛkspˈɛkt tʊ ɚɹˈaɪv æɾ ˈeɪt θˈɜːɾifˈaɪv. wiː ʃˌʊd ɡɛt ðɛɹ æɾ ˈeɪt θˈɜːɾifˈaɪv.",
+      "audio": {
+        "durationSeconds": 5.592,
+        "peakDbfs": -6.57,
+        "rmsDbfs": -22.54,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "571e4a3346cc5722a50aedd3311514fb6442091c913cf4db5d3b2de4560c36b3",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.2f7fd3449aacfcb31fc3872594f62632": {
+      "normalizedText": "We will take the replacement bus and expect to arrive at eight twenty-five.",
+      "phonemes": "wiː wɪl tˈeɪk ðə ɹᵻplˈeɪsmənt bˈʌs ænd ɛkspˈɛkt tʊ ɚɹˈaɪv æɾ ˈeɪt twˈɛntifˈaɪv.",
+      "audio": {
+        "durationSeconds": 4.224,
+        "peakDbfs": -5.06,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e13fc22f1962021baaace9891704d965dc517075a184fdb4628adc0331d968bf",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.eeb2a2a9a383146b44daeaf6f1177243": {
+      "normalizedText": "The train may run at eight thirty. That time is not confirmed. When we arrive, we will call you.",
+      "phonemes": "ðə tɹˈeɪn mˈeɪ ɹˈʌn æɾ ˈeɪt θˈɜːɾi. ðæt tˈaɪm ɪz nˌɑːt kənfˈɜːmd. wˌɛn wiː ɚɹˈaɪv, wiː wɪl kˈɔːl juː.",
+      "audio": {
+        "durationSeconds": 5.592,
+        "peakDbfs": -6.02,
+        "rmsDbfs": -22.52,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "fc281ff84cc805f7bd0f009f024088d3bd931035d6a15069d7bff81e97c6281d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.npc-reply.2ded0cad4580ffd0cc0528d2dfe991bb": {
+      "normalizedText": "They have your message. They expect us at nine thirty-five if we can get on the bus.",
+      "phonemes": "ðeɪ hæv jʊɹ mˈɛsɪdʒ. ðeɪ ɛkspˈɛkt ˌʌs æt nˈaɪn θˈɜːɾifˈaɪv ɪf wiː kæn ɡɛt ɔnðə bˈʌs.",
+      "audio": {
+        "durationSeconds": 4.776,
+        "peakDbfs": -7.94,
+        "rmsDbfs": -22.59,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "62aa52dea40b876630a25d893688be869b694d7f951ac4ae317c6a1aefcf81f0",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.npc-reply.864dd94457a916513736e45551d5a6b2": {
+      "normalizedText": "They know we are walking. They expect us at nine forty if the path is open.",
+      "phonemes": "ðeɪ nˈoʊ wiː ɑːɹ wˈɔːkɪŋ. ðeɪ ɛkspˈɛkt ˌʌs æt nˈaɪn fˈɔːɹɾi ɪf ðə pˈæθ ɪz ˈoʊpən.",
+      "audio": {
+        "durationSeconds": 4.56,
+        "peakDbfs": -7.85,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "55e0c9616674d728978f7f4a44dadacc98af718626428f8d54560291e3a30672",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.london.aviso-del-metro.gb.v1.assessment.314baf9d3895368088c12eeb18de302b": {
+      "normalizedText": "A signal fault has stopped trains between Bank and Liverpool Street. The service may run at nine thirty. For now, please leave platform five and use the north exit.",
+      "phonemes": "ɐ sˈɪɡnəl fˈɒlt hɐz stˈɒpt tɹˈeɪnz bɪtwˌiːn bˈaŋk and lˈɪvəpˌuːl stɹˈiːt. ðə sˈɜːvɪs mˈeɪ ɹˈʌn at nˈaɪn θˈɜːti. fɔː nˈaʊ, plˈiːz lˈiːv plˈatfɔːm fˈaɪv and jˈuːs ðə nˈɔːθ ˈɛɡzɪt.",
+      "audio": {
+        "durationSeconds": 9.384,
+        "peakDbfs": -6.12,
+        "rmsDbfs": -22.51,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "daebd596781017b10dcd62a4ed429f3be5394cdd9272785afa9ede6f347d07de",
+      "voiceProfileId": "london.aviso-del-metro.gb.v1",
+      "voiceId": "bf_isabella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.london.aviso-del-metro.gb.v1.assessment.9406e16f06b7aee7839cebb6d34359ee": {
+      "normalizedText": "The station at Holborn is closed because of a signal fault. No service between Holborn and Oxford Circus. Trains may run at ten. Please follow the signs to the west entrance for the replacement bus.",
+      "phonemes": "ðə stˈeɪʃən at ˈhəʊbən ɪz klˈəʊzd bɪkˈɒz əvə sˈɪɡnəl fˈɒlt. nˈəʊ sˈɜːvɪs bɪtwˈiːn ˈhəʊbən and ˈɒksfəd sˈɜːkəs. tɹˈeɪnz mˈeɪ ɹˈʌn at tˈɛn. plˈiːz fˈɒləʊ ðə sˈaɪnz tə ðə wˈɛst ˈɛntɹəns fəðə ɹɪplˈeɪsmənt bˈʌs.",
+      "audio": {
+        "durationSeconds": 11.16,
+        "peakDbfs": -5.55,
+        "rmsDbfs": -22.48,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ac3166516049959dfa44462e14dbae04603a026dd38adc90a1c887f5343d6851",
+      "voiceProfileId": "london.aviso-del-metro.gb.v1",
+      "voiceId": "bf_isabella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.london.aviso-del-metro.gb.v1.assessment.e0343444623b4e3e3b3300f49267588c": {
+      "normalizedText": "This is a service update. A signal fault has stopped trains between Oxford Circus and Bond Street. No service until nine fifty. The first train may run at ten. Please leave platform six and use the east exit.",
+      "phonemes": "ðɪs ɪz ɐ sˈɜːvɪs ˈʌpdeɪt. ɐ sˈɪɡnəl fˈɒlt hɐz stˈɒpt tɹˈeɪnz bɪtwˌiːn ˈɒksfəd sˈɜːkəs and bˈɒnd stɹˈiːt. nˈəʊ sˈɜːvɪs ʌntˈɪl nˈaɪn fˈɪfti. ðə fˈɜːst tɹˈeɪn mˈeɪ ɹˈʌn at tˈɛn. plˈiːz lˈiːv plˈatfɔːm sˈɪks and jˈuːs ðɪ ˈiːst ˈɛɡzɪt.",
+      "audio": {
+        "durationSeconds": 12.48,
+        "peakDbfs": -4.78,
+        "rmsDbfs": -22.48,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3b9eae5352eee47852c7255fe343d4d61dcd85ddfbf129d74cdc809f2c78e48b",
+      "voiceProfileId": "london.aviso-del-metro.gb.v1",
+      "voiceId": "bf_isabella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.london.ellis.gb.v1.assessment.094a04736cae03d2ef49a55362c1e4cc": {
+      "normalizedText": "The office opens at ten. If the bus is late, take a taxi. If the train is full, take the bus. Either way, call me when you arrive.",
+      "phonemes": "ðɪ ˈɒfɪs ˈəʊpənz at tˈɛn. ɪf ðə bˈʌs ɪz lˈeɪt, tˈeɪk ɐ tˈaksi. ɪf ðə tɹˈeɪn ɪz fˈʊl, tˈeɪk ðə bˈʌs. ˈaɪðə wˈeɪ, kˈɔːl mˌiː wɛn juː ɐɹˈaɪv.",
+      "audio": {
+        "durationSeconds": 8.64,
+        "peakDbfs": -7.04,
+        "rmsDbfs": -22.52,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "364bff34869dc115109a708b4b776520345c165377fdb24ea2180b99eb2554f0",
+      "voiceProfileId": "london.ellis.gb.v1",
+      "voiceId": "bm_george",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.london.ellis.gb.v1.assessment.80fbdb4a1727a1f9d23b52bd1aeb6833": {
+      "normalizedText": "Check the signs before you leave. If the train is delayed, walk. If the path is closed, take a taxi. Either way, call me when you leave.",
+      "phonemes": "tʃˈɛk ðə sˈaɪnz bɪfˌɔː juː lˈiːv. ɪf ðə tɹˈeɪn ɪz dɪlˈeɪd, wˈɔːk. ɪf ðə pˈaθ ɪz klˈəʊzd, tˈeɪk ɐ tˈaksi. ˈaɪðə wˈeɪ, kˈɔːl mˌiː wɛn juː lˈiːv.",
+      "audio": {
+        "durationSeconds": 8.904,
+        "peakDbfs": -6.46,
+        "rmsDbfs": -22.5,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "fdf4f2c3eeedc5bc7721d4b3d105309e1b2fbec61f29e20d4db89078344acb41",
+      "voiceProfileId": "london.ellis.gb.v1",
+      "voiceId": "bm_george",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.london.ellis.gb.v1.assessment.369da4e7ad6dfcf29a05d00e0c347c5b": {
+      "normalizedText": "The office opens at noon. If the train is full, take a taxi. If the bus is late, walk. Either way, check the signs before you leave.",
+      "phonemes": "ðɪ ˈɒfɪs ˈəʊpənz at nˈuːn. ɪf ðə tɹˈeɪn ɪz fˈʊl, tˈeɪk ɐ tˈaksi. ɪf ðə bˈʌs ɪz lˈeɪt, wˈɔːk. ˈaɪðə wˈeɪ, tʃˈɛk ðə sˈaɪnz bɪfˌɔː juː lˈiːv.",
+      "audio": {
+        "durationSeconds": 8.808,
+        "peakDbfs": -7.26,
+        "rmsDbfs": -22.51,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a141186b8de14bb2133e6e6bb26530cdb8af448471583cfe2fc24c1be2a16574",
+      "voiceProfileId": "london.ellis.gb.v1",
+      "voiceId": "bm_george",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.london.robin.gb.v1.assessment.bb96c05ac204d2779d6787965d81f4f4": {
+      "normalizedText": "This is the travel desk. The sign says ten. I can confirm the train leaves at ten, but the bus time is only an estimate.",
+      "phonemes": "ðɪs ɪz ðə tɹˈavəl dˈɛsk. ðə sˈaɪn sˈɛz tˈɛn. aɪ kan kənfˈɜːm ðə tɹˈeɪn lˈiːvz at tˈɛn, bˌʌt ðə bˈʌs tˈaɪm ɪz ˈəʊnli ɐn ˈɛstɪmət.",
+      "audio": {
+        "durationSeconds": 6.912,
+        "peakDbfs": -5.34,
+        "rmsDbfs": -22.52,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "cbbd2da77ce2b7dd6b44063db1074d8c16dde85f9a684d60b40ba52ba750e082",
+      "voiceProfileId": "london.robin.gb.v1",
+      "voiceId": "bf_emma",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.london.robin.gb.v1.assessment.643e7f8bb31871120950f831f88d8e8c": {
+      "normalizedText": "Hello, I can confirm the south entrance is open. The sign says the bus leaves at noon. As far as I know, that time is still uncertain.",
+      "phonemes": "həlˈəʊ, aɪ kan kənfˈɜːm ðə sˈaʊθ ˈɛntɹəns ɪz ˈəʊpən. ðə sˈaɪn sˈɛz ðə bˈʌs lˈiːvz at nˈuːn. az fˈɑːɹ az aɪ nˈəʊ, ðat tˈaɪm ɪz stˈɪl ʌnsˈɜːtən.",
+      "audio": {
+        "durationSeconds": 7.536,
+        "peakDbfs": -5.92,
+        "rmsDbfs": -22.52,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "245111439a26a2803b76396d7fa2e08cac85a040c0ad5a6b133187e8df63fc73",
+      "voiceProfileId": "london.robin.gb.v1",
+      "voiceId": "bf_emma",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.london.robin.gb.v1.assessment.d36dc7d9aec1a5a8a08253f3c043fa09": {
+      "normalizedText": "Hello, this is the travel desk. I can confirm the connection at nine thirty. The sign says the lift is working, but that is still uncertain.",
+      "phonemes": "həlˈəʊ, ðɪs ɪz ðə tɹˈavəl dˈɛsk. aɪ kan kənfˈɜːm ðə kənˈɛkʃən at nˈaɪn θˈɜːti. ðə sˈaɪn sˈɛz ðə lˈɪft ɪz wˈɜːkɪŋ, bˌʌt ðat ɪz stˈɪl ʌnsˈɜːtən.",
+      "audio": {
+        "durationSeconds": 7.872,
+        "peakDbfs": -5.85,
+        "rmsDbfs": -22.51,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "bdd05b024fcd949e7409305b9c0f6b41030f113132e2d65a3476e9d39e2448cd",
+      "voiceProfileId": "london.robin.gb.v1",
+      "voiceId": "bf_emma",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    }
+  },
+  "exceptions": [],
+  "reuse": {
+    "coreRevision": 8,
+    "voiceRevision": 4,
+    "compatibleCores": [
+      6,
+      7,
+      8
+    ],
+    "priorManifestSha256": "cb85572b61c2f212c41310b3749a20f81922df45b05d629b9504b1a9b0b1e426",
+    "manifestSha256": "c72cbbdd539a9a253fdd05aa24399e79597225bec95fdcb79d9133775c26bb12",
+    "retainedIdentities": 148,
+    "retainedFiles": 148,
+    "retainedChunks": 5,
+    "newRecordings": 0,
+    "assetBytes": 3475584
+  }
+}

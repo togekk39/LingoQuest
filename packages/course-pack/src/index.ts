@@ -1,4 +1,6 @@
 import { z } from 'zod';
+import { transportDefinitionSchema, journeyTurnSchema } from './transport.ts';
+export * from './transport.ts';
 import { equivalentAnswerText, learningErrorSchema } from '@lingoquest/contracts';
 import { sha256Hex, utf8Bytes } from './hash.ts';
 import { chapterVoiceIndexSchema, voicePackReferenceSchema } from './voice-pack.ts';
@@ -107,6 +109,20 @@ const answerText = z
   .max(2000)
   .refine((value) => value.trim().length > 0);
 const alternateAnswerMetadata = {
+  clockMinutes: z.array(z.number().int().min(0).max(1439)).min(1).max(24).optional(),
+  transportEnglish: z.literal(true).optional(),
+  transportForms: z
+    .object({
+      bus: z.enum(['scheduled', 'replacement']).optional(),
+      train: z.literal(true).optional(),
+    })
+    .strict()
+    .optional(),
+  messageFrames: z
+    .array(z.array(z.array(answerText).min(1).max(20)).min(1).max(12))
+    .min(1)
+    .max(8)
+    .optional(),
   clockHours: z
     .array(z.number().int().min(0).max(23))
     .min(1)
@@ -203,7 +219,7 @@ export const lessonSchema = z
     estimatedMinutes: z.number().int().min(1).max(120),
     objectiveEs: text,
     contextEs: text,
-    cefr: z.enum(['A1', 'A2']),
+    cefr: z.enum(['A1', 'A2', 'B1']),
     order: z.number().int().min(1).max(1000),
     properNames: z.array(text).max(50).optional(),
     vocabulary: z.array(vocabularyItemSchema).min(1).max(15),
@@ -456,6 +472,7 @@ const storyStepSchema = z
     requiredReply: z.literal(true).optional(),
     skipWhenMastered: z.literal(true).optional(),
     storyReplies: travelStoryRepliesSchema.optional(),
+    journeyTurn: journeyTurnSchema.optional(),
     scenarioTurn: scenarioTurnSchema.optional(),
     exercise: travelExercise.optional(),
     requires: storyRequirementsSchema.optional(),
@@ -508,6 +525,7 @@ export const chapterPackSchema = z
             message: text,
             collectible: text,
             exitForms: exitFormsSchema.optional(),
+            transport: transportDefinitionSchema.optional(),
             missions: z
               .array(
                 z

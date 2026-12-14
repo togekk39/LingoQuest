@@ -90,7 +90,10 @@ export function reviewCandidate(
       dimension,
     })),
     guided: !!exercise.learning?.guided || exercise.type === 'reorder',
-    errors: exerciseCheckedErrors(exercise),
+    errors:
+      exercise.transportForms && exercise.learning?.remediates
+        ? exercise.learning.remediates
+        : exerciseCheckedErrors(exercise),
     remediates: exercise.learning?.remediates,
     prerequisites,
     recommendUnverified,

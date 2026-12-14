@@ -46,6 +46,7 @@ const coreRpg = [
   'miami',
   'new-york',
   'toronto',
+  'london',
 ];
 const hash = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
 const neural = new Set(['piper', 'piper-tts', 'kokoro', 'kokoro-onnx']);
@@ -221,7 +222,11 @@ function materialRevision(pack: ChapterPack, requirement: VoiceRequirement) {
     ].includes(requirement.entry)
   )
     return String(pack.story.chapter.revision);
-  if (pack.chapterId === 'toronto' && pack.story && requirement.entry === 'LessonReference')
+  if (
+    ['toronto', 'london'].includes(pack.chapterId) &&
+    pack.story &&
+    requirement.entry === 'LessonReference'
+  )
     return String(pack.story.chapter.revision);
   if (requirement.activityId.startsWith('travel-card/'))
     return String(chapterReferenceRevision(pack));
@@ -382,6 +387,7 @@ async function main() {
   const isBaseline = process.argv.includes('--baseline');
   const requirementsOnly = process.argv.includes('--requirements');
   const stagingOptions = [
+    { option: '--staged-london=', chapterId: 'london', priorCatalog: 'catalog-v28.json' },
     { option: '--staged-toronto=', chapterId: 'toronto', priorCatalog: 'catalog-v27.json' },
     { option: '--staged-miami=', chapterId: 'miami', priorCatalog: 'catalog-v20.json' },
     { option: '--staged-hong-kong=', chapterId: 'new-york', priorCatalog: 'catalog-v22.json' },
@@ -443,7 +449,12 @@ async function main() {
     ) as QualityReport;
     assert.equal(quality.profileVersion, PRODUCTION_VOICE_PROFILE_VERSION);
     assert.deepEqual(quality.model, registry.models['kokoro-v1.0-int8']);
-    const chapterQualityReports = { miami: 'MIAMI', 'new-york': 'HONG_KONG', toronto: 'TORONTO' };
+    const chapterQualityReports = {
+      miami: 'MIAMI',
+      'new-york': 'HONG_KONG',
+      toronto: 'TORONTO',
+      london: 'LONDON',
+    };
     for (const [id, reportName] of [
       ...Object.entries(chapterQualityReports),
       ...((current.manifests.toronto?.revision ?? 0) >= 4
@@ -452,7 +463,7 @@ async function main() {
     ]) {
       if (
         !current.packs[id].story ||
-        !(current.manifests[id]?.revision >= (id === 'toronto' ? 3 : 4))
+        !(current.manifests[id]?.revision >= (['toronto', 'london'].includes(id) ? 3 : 4))
       )
         continue;
       const chapterQuality = JSON.parse(

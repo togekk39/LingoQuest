@@ -585,7 +585,8 @@ function verifyAdventure(
     ...story.adventure.npcs.map(({ name }) => name),
     ...(authored.properNames ?? []),
   ];
-  const independentEntries = isHome || ['miami', 'new-york', 'toronto'].includes(pack.chapterId);
+  const independentEntries =
+    isHome || ['miami', 'new-york', 'toronto', 'london'].includes(pack.chapterId);
   const hongKongReviewEntries = new Map([
     [hongKongTargets.compare.id, 'hong-kong-compare'],
     [hongKongTargets.rank.id, 'hong-kong-best-route'],
@@ -607,7 +608,7 @@ function verifyAdventure(
     priorTeaching: !isHome && independentEntries ? new Set() : priorTeaching,
     properNames,
     independentEntries,
-    ...(pack.chapterId === 'toronto' && {
+    ...(['toronto', 'london'].includes(pack.chapterId) && {
       practiceMission: (step: TravelExerciseStep) => {
         assert.ok(step.reviewMissionId, step.id);
         return step.reviewMissionId;
@@ -859,9 +860,21 @@ async function verifyPublishedContent(
         ({ objectiveId, additionalObjectiveIds }) =>
           objectiveId ? [objectiveId, ...(additionalObjectiveIds ?? [])] : [],
       );
+      if (id === 'london') {
+        const ids = ['notices', 'conditions', 'confirm-info'].map(
+          (suffix) => 'lq-london-disruptions.' + suffix,
+        );
+        assert.deepEqual(
+          adventure.story.chapter.missions.map((m) => [
+            m.objectiveId,
+            ...(m.additionalObjectiveIds ?? []),
+          ]),
+          [[ids[0]], [ids[0]], [ids[1]], [ids[2]], ids],
+        );
+      }
       if (missionObjectives.length)
         assert.deepEqual(
-          missionObjectives.sort(),
+          (id === 'london' ? [...new Set(missionObjectives)] : missionObjectives).sort(),
           unitsByDestination
             .filter(({ stop }) => stop === id)
             .flatMap(({ lessonIds }) => lessonIds)
@@ -1063,18 +1076,24 @@ async function main() {
     console.log('Planned focal entries / Entradas clave previstas:', focalEntries);
   }
   await verifyPrerequisiteAnnotations(plan);
-  const toronto = chapterAdventures.get('toronto')!.story;
-  assert.ok('supportingLessons' in toronto);
-  for (const lesson of toronto.supportingLessons) {
-    assert.deepEqual(
-      {
-        prerequisites: lesson.grammar.prerequisiteSkillIds.map((id) => '`' + id + '`'),
-        newWords: lesson.vocabulary.filter((w) => w.status === 'new').map((w) => lexicalKey(w.en)),
-        review: lesson.vocabulary.filter((w) => w.status === 'review').map((w) => lexicalKey(w.en)),
-      },
-      plan.lessons.get(lesson.id),
-      lesson.id,
-    );
+  for (const chapterId of ['toronto', 'london']) {
+    const story = chapterAdventures.get(chapterId)!.story;
+    assert.ok('supportingLessons' in story);
+    for (const lesson of story.supportingLessons) {
+      assert.deepEqual(
+        {
+          prerequisites: lesson.grammar.prerequisiteSkillIds.map((id) => '`' + id + '`'),
+          newWords: lesson.vocabulary
+            .filter((w) => w.status === 'new')
+            .map((w) => lexicalKey(w.en)),
+          review: lesson.vocabulary
+            .filter((w) => w.status === 'review')
+            .map((w) => lexicalKey(w.en)),
+        },
+        plan.lessons.get(lesson.id),
+        lesson.id,
+      );
+    }
   }
   await verifyPublishedContent(inventory, plan.units);
   console.log(

@@ -28,6 +28,7 @@ import {
 import {
   hongKongTorontoHandoff,
   torontoLondonHandoff,
+  londonParisHandoff,
   lisbonMiamiHandoff,
   miamiHongKongHandoff,
   route,
@@ -208,6 +209,7 @@ export function StoryAdventure({
     miamiHongKongHandoff,
     hongKongTorontoHandoff,
     torontoLondonHandoff,
+    londonParisHandoff,
   ].find(
     ({ sourceId, postcardId }) =>
       sourceId === chapter.id && inventory.some(({ id }) => id === postcardId),

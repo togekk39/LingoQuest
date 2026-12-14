@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import {
   learningErrorSchema,
+  normalizeMinuteClocks,
   type Answer,
   type ExerciseType,
   type LearningError,
@@ -174,6 +175,26 @@ export const learningErrorFeedback: Record<LearningError, string> = {
   hong_kong_interview_fact: 'Verifica el nombre, la disponibilidad y el ejemplo en la ficha.',
   hong_kong_interview_form:
     'Usa would like to + verbo base y el pasado simple para contar el ejemplo.',
+  transport_passive:
+    'Con un servicio en singular usa is y el participio suspended. Con varios servicios usa are.',
+  transport_verb:
+    'Revisa el verbo que concuerda con el sujeto. The train leaves, the lift works, the entrance is open.',
+  transport_fact:
+    'Vuelve al aviso más reciente. Comprueba el servicio, la causa y el tramo afectado.',
+  transport_access:
+    'Distingue andén, salida y entrada. Revisa el número y si el ascensor funciona.',
+  transport_clock:
+    'Suma espera, viaje y caminata. Revisa minutos, mañana o tarde y el límite de llegada.',
+  transport_trigger:
+    'Comprueba el plan inicial y qué cambio activa la alternativa. Usa presente después de if.',
+  transport_link:
+    'If indica posibilidad, when indica tiempo previsto, because explica la causa e in case marca una precaución.',
+  indirect_order:
+    'Después de la introducción usa sujeto + verbo. Evita invertir el sujeto o repetir does.',
+  transport_certainty:
+    'Una estimación puede cambiar. Usa may o only an estimate y separa lo confirmado.',
+  transport_relay:
+    'Revisa el orden de los datos, lo que cambió, la hora prevista y el próximo contacto.',
   toronto_facilities: 'Verifica la sala y la cantidad. Usa are con el plural e is con equipment.',
   toronto_requirements: 'Distingue lo obligatorio, lo opcional y lo prohibido. Revisa el objeto.',
   toronto_booking:
@@ -268,6 +289,7 @@ export function findLearningError(
   target: LearningTarget,
   answer: Answer,
   accepted: string[],
+  clockMinutes?: readonly number[],
 ): LearningError | undefined {
   if (answer.optionId !== undefined) {
     return target.optionErrors && Object.hasOwn(target.optionErrors, answer.optionId)
@@ -280,6 +302,48 @@ export function findLearningError(
     target.errorAnswers?.[error]?.some((value) => sameWords(tokens(value), actual)),
   );
   if (explicit) return explicit;
+  if (target.contextId.startsWith('london.') && target.errors?.length) {
+    // Only older packs used a family fallback. Reviewed forms need the complete exercise.
+    // Solo los paquetes anteriores usan la categoría general. Las formas revisadas requieren la actividad completa.
+    if (target.errors.some((e) => ['transport_verb', 'transport_passive', 'will_base'].includes(e)))
+      return;
+    const value = (answer.text ?? '').toLowerCase();
+    const checks = (error: LearningError) => target.errors?.includes(error);
+    if (
+      checks('transport_certainty') &&
+      /\btrain (?:will|is confirmed|is guaranteed|definitely)\b/.test(value)
+    )
+      return 'transport_certainty';
+    if (
+      checks('transport_link') &&
+      /\b(?:when the (?:path|bus)|if we (?:arrive|get there)|(?:if|when) (?:we|the (?:path|bus)) will)\b/.test(
+        value,
+      )
+    )
+      return 'transport_link';
+    if (checks('indirect_order') && /\b(?:when|what time) (?:does|do|will)\b/.test(value))
+      return 'indirect_order';
+    if (
+      checks('transport_fact') &&
+      (/\b(?:wait|take the train)\b/.test(value) ||
+        (/\bbetween\b/.test(value) &&
+          !accepted.some((a) => value.includes(a.toLowerCase().match(/between [^.]+/)?.[0] ?? a))))
+    )
+      return 'transport_fact';
+    if (checks('transport_clock') && clockMinutes) {
+      const times = normalizeMinuteClocks(value, clockMinutes)?.match(/\b\d{1,2}:\d{2}\b/g) ?? [];
+      const models = accepted.map((a) => a.match(/\b\d{2}:\d{2}\b/g) ?? []);
+      if (times.length && !models.some((m) => times.every((time, i) => time === m[i])))
+        return 'transport_clock';
+    }
+    if (
+      checks('transport_trigger') &&
+      /\bif the (?:path|bus)\b/.test(value) &&
+      !accepted.some((a) => value.includes(a.toLowerCase().match(/if the [^,.]+/)?.[0] ?? a))
+    )
+      return 'transport_trigger';
+    return target.errors[0];
+  }
   if (
     target.contextId.startsWith('toronto.') &&
     target.errors?.length === 1 &&

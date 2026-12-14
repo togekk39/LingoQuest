@@ -361,7 +361,10 @@ export function TravelFlow({
       ? current.scenario
       : undefined;
   const isInquiry = scenarioTurn?.action === 'inquire';
+  const journeyTurn = step.type === 'exercise' ? step.journeyTurn : undefined;
+  const journey = current.journey;
   const moreQuestions =
+    (journeyTurn === 'ask' && (!journey?.exit || !journey.lift)) ||
     !!(isInquiry && timeline && !eventScenarioReady(timeline, eventState)) ||
     !!(teamTurn && !teamTurnReady(teamTurn, teamState)) ||
     !!(plan && planTurn && !planTurnReady(planTurn, plan, planState)) ||
@@ -377,7 +380,7 @@ export function TravelFlow({
     (embedded ||
       step.storyReplies ||
       scenarioTurn ||
-      (['new-york', 'toronto'].includes(chapter.id) && step.storyReply))
+      (['new-york', 'toronto', 'london'].includes(chapter.id) && step.storyReply))
       ? travelStoryReply(step, current)
       : undefined;
   const replyPhrase = storyReply?.line.en;
@@ -681,7 +684,9 @@ export function TravelFlow({
             </Action>
           )}
         {!current.result.identityMismatch &&
-          (!requiredReply || current.result.correct || current.result.communicationOnly) && (
+          (!requiredReply ||
+            current.result.correct ||
+            (!journeyTurn && current.result.communicationOnly)) && (
             <Action journal busy={busy} onPress={advance} style={inline && s.storyAction}>
               {current.result.correct || current.result.communicationOnly || selfCheck
                 ? moreQuestions
@@ -835,6 +840,52 @@ export function TravelFlow({
           <Label style={{ flex: 1 }}>Retomamos donde lo dejaste. {mission.objective}</Label>
         </JournalLeaf>
       )}
+      {journey &&
+        !current.finished &&
+        !prerequisiteBlocked &&
+        journeyTurn &&
+        journeyTurn !== 'choose' && (
+          <JournalLeaf compact kind="notebook" testID="journey-notes" style={{ gap: 4 }}>
+            <Label style={s.missionBriefTitle}>
+              {journey.snapshot ? 'Caso de práctica' : 'Tu nota de viaje'}
+            </Label>
+            {journey.original && (
+              <Label>
+                Plan A · {journey.original.route === 'bus' ? 'Bus' : 'A pie'} ·{' '}
+                {journey.original.departure} → {journey.original.arrival}
+              </Label>
+            )}
+            {journey.revised && (
+              <Label>
+                Plan B ·{' '}
+                {journey.revised.trigger === 'bus-full'
+                  ? 'Si el bus está lleno, ir a pie'
+                  : 'Si el camino está cerrado, tomar el bus'}{' '}
+                · {journey.revised.backup.arrival}
+              </Label>
+            )}
+            {(journeyTurn === 'ask' || journeyTurn === 'check') && (
+              <>
+                <Label>Salida al bus · {journey.exit ?? 'Por confirmar'}</Label>
+                <Label>
+                  Ascensor ·{' '}
+                  {journey.lift
+                    ? journey.lift === 'working'
+                      ? 'Funciona'
+                      : 'Cerrado'
+                    : 'Por confirmar'}
+                </Label>
+                {journey.departure && <Label>Bus · {journey.departure}</Label>}
+              </>
+            )}
+            {journeyTurn === 'send' && (
+              <Label>
+                Metro suspendido · Tren de las {chapter.transport?.train} cancelado. Posible regreso
+                a las {journey.estimate}. Llamar al llegar.
+              </Label>
+            )}
+          </JournalLeaf>
+        )}
       {!prerequisiteBlocked && mission.scenario && !('kind' in mission.scenario) && (
         <ScenarioBoard
           key={mission.scenario.id}
