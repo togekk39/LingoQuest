@@ -115,7 +115,9 @@ export function VocabularyCard({
             Revelar significado
           </Button>
         )}
-        {revealed && <Label style={[styles.copy, { color: C.muted }]}>{word.explanation}</Label>}
+        {revealed && word.explanation !== word.meaning && (
+          <Label style={[styles.copy, { color: C.muted }]}>{word.explanation}</Label>
+        )}
       </WordSlip>
       <Section title={word.exampleBy ? `Ejemplo de ${word.exampleBy}` : 'En una conversación'}>
         <Text {...english} style={[styles.quotation, { color: C.ink }]}>

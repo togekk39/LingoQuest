@@ -139,6 +139,11 @@ test('Paris direct Study repairs a relative pronoun error and confirms independe
   await click(page, mission.title);
   for (const step of mission.steps) {
     if (step.id === 'paris-artists') break;
+    if (step.type === 'teach' && step.vocabularyTerms?.includes('exhibit')) {
+      await expect(
+        page.getByTestId('illustrated-vocabulary').getByText('exposición', { exact: true }),
+      ).toHaveCount(1);
+    }
     if (await teach(page, mission, step)) continue;
     if (step.type !== 'exercise') throw Error(step.id);
     await answer(page, step, 'study');
@@ -334,7 +339,7 @@ for (const branch of [0, 1])
         'paris-follow': branch ? 'It finishes at ten thirty-five.' : 'It ends at half past ten.',
         'paris-propose': branch
           ? 'Luz, I understand why you prefer the workshop, but I prefer the photo exhibit because it shows history.'
-          : "Sam, that's a good point. However, I prefer the interactive workshop because we can make prints.",
+          : 'Sam, I understand your point. However, I prefer the interactive workshop because we can make prints.',
         'paris-confirm': branch
           ? 'We chose the photo exhibit. We’ll be back at 10:35.'
           : 'We agreed on the workshop. We will return at ten forty.',

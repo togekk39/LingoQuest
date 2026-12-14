@@ -236,7 +236,7 @@ function serviceForms(forms: AnswerKey['transportForms'], key: string) {
 // Normaliza solo las especificativas tras un antecedente válido. Se conservan las comas del inciso.
 function museumPhrase(key: string) {
   if (/^frame:|[<>]/.test(key)) return '';
-  return key
+  const phrase = key
     .replace(/\b(artists?|visitors?|people|musicians?|students?|guides?) who\b/g, '$1 that')
     .replace(
       /\b(exhibits?|exhibitions?|workshops?|galler(?:y|ies)|museums?|place|activity|one|park|podcast) which\b/g,
@@ -248,7 +248,8 @@ function museumPhrase(key: string) {
     .replace(/\bdaily life\b/g, 'everyday life')
     .replace(/\bwooden sculptures\b/g, 'wood sculptures')
     .replace(/\binteractive workshop\b/g, 'workshop')
-    .replace(/\bi would recommend\b/g, 'i recommend')
+    .replace(/\bi would (recommend|prefer)\b/g, 'i $1')
+    .replace(/\b(you|we) (should|could) try(?= the |$)/g, '$1 $2 visit')
     .replace(/\bwill be back\b/g, 'will return')
     .replace(/\b(?:could|can) you (?:please )?tell me what you like\b/g, 'what do you like')
     .replace(/\b(nina|alex|sam|luz), (?=what|could|do|i |you |that |we )/g, '$1 ')
@@ -257,9 +258,26 @@ function museumPhrase(key: string) {
     .replace(/, (nina|alex|sam|luz)$/, ' $1')
     .replace(/, (but|and)(?= |$)/g, ' $1')
     .replace(/\bhowever,(?= |$)/g, 'however')
+    .replace(/[.;] however(?= |$)/g, ' but')
     .replace(/[.!] (?=[a-z])/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
+  // Bind the recipient before comparing the entire recommendation, including its reasons.
+  // Identifica al destinatario antes de comparar la recomendación completa con sus motivos.
+  const lead =
+    /^(for )?(nina|alex|luz|sam) ((?:i recommend(?: (?:to )?visit(?:ing)?)?|you (?:could|should) visit) the (?:photo exhibit|sculpture gallery|gallery|exhibit|workshop|museum))(?= because |$)/.exec(
+      phrase,
+    );
+  if (!lead) return phrase;
+  const [, preposition, name, recommendation] = lead;
+  const reason = phrase.slice(lead[0].length);
+  const subject = name === 'alex' || name === 'sam' ? 'he' : 'she';
+  const addressed = preposition
+    ? reason
+    : reason
+        .replace(/\byou can\b/g, subject + ' can')
+        .replace(/\byou (like|prefer)\b/g, subject + ' $1s');
+  return recommendation + ' for ' + name + addressed;
 }
 
 function phraseKey(exercise: Equivalence, text: string) {
@@ -456,6 +474,18 @@ export function judgeAnswer(
     )
   )
     return 'communication_only';
+  if (exercise.museumEnglish && exercise.communicationOnly) {
+    // A modal alternative can communicate a recommendation without demonstrating the target.
+    // Un modal puede comunicar una recomendación sin demostrar la estructura solicitada.
+    const key = exerciseAnswerKey(exercise, response);
+    if (
+      /^you should visit /.test(key) &&
+      exercise.communicationOnly.answers.some(
+        (model) => exerciseAnswerKey(exercise, model) === key.replace(/^you should /, 'you could '),
+      )
+    )
+      return 'communication_only';
+  }
   if (
     exercise.contextMismatch?.answers.some((model) =>
       equivalentExerciseAnswer(exercise, response, model),

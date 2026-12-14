@@ -1,6 +1,6 @@
 # Phase 5D-4B · Paris B1 validation
 
-[Español (Latinoamérica)](PHASE_5D_PARIS_VALIDATION.es-419.md) · [196-item ledger](PHASE_5D_PARIS_VALIDATION.items.tsv) · [Draft and build record](https://github.com/togekk39/LingoQuest/pulls?q=is%3Apr+head%3Acodex%2Fphase-5d-4b-paris)
+[Español (Latinoamérica)](PHASE_5D_PARIS_VALIDATION.es-419.md) · [196-item ledger](PHASE_5D_PARIS_VALIDATION.items.tsv) · [Draft and build record](https://github.com/togekk39/LingoQuest/pull/45)
 
 Paris is stop 11 of 20, the second B1 adventure. The base is the [London #44 merge](https://github.com/togekk39/LingoQuest/commit/888f6daade85389cacfd6d7fb423059709e7c792). The player joins Sam and Luz at a community photography exchange with Nina and Alex. The visitor program, times, capacity and access are fictional. There are no prices, timers, lives or B1 exit. Tokyo keeps the exit. Toronto keeps its six A2 forms, exposures, seven-day follow-up and milestones.
 
@@ -67,11 +67,13 @@ The [English matcher](../packages/contracts/src/answer-grading.ts) applies scope
 | Sam, that's a good point. However, I prefer the workshop because we can make prints. | Also accept *I understand your point, but* and agreement with the expressed preference. Check the speaker, concession and feasibility separately through `visit_view`, `visit_concession` and `visit_constraint`. |
 | We chose the photo exhibit. We'll be back at 10:35. | Correct only for the photo agreement. In the final task, omitting the tradeoff or changing the agreement triggers `visit_summary`. |
 
+The shared rule accepts *For Luz, I’d recommend visiting the gallery because it has music and she can meet artists* during confirmation and *Alex, I recommend visiting the exhibit because it shows history and you like old photos* at delayed review. The name binds *you* to the addressee. *I understand your point. However,* works when replying to the correct preference. *You should visit* may communicate the idea while leaving the gerund pending.
+
 [OfflineEngine tests](../packages/offline-engine/test/paris.test.ts) follow six real errors through guided repair, a new independent case and another case eight days later. The wrong visitor and infeasible visit affect writing only. Wrong pronoun, extra clause, *recommend* and *worth* errors affect grammar only. The pending error remains after guidance and clears at confirmation. Independent successes progress from 0 to 1 to 2. A modal does not clear gerund practice. *Artists who paint portraits* leads to *Musicians who play jazz* and later *Artists who make prints*. Reading practice distinguishes an opinion from a limit (`visit_review`). Optional cloze evidence covers only the tested form. The existing 13 ranks remain.
 
 ## Immutable publication
 
-Core 7 retains **Una exposición para el grupo**, `lesson`, `additionalLessons`, `unit`, images, exercises, answers and `referenceRevision: 6`. All 19 other catalog entries are unchanged. Voice 3 supports cores 6 and 7. It preserves 11 identities with every alias, hash and the first chunk. Three identities are shared and 165 newly verified. Of 178 distinct MP3 files, 19 are reused and 159 added. The audio total is 3533472 bytes.
+Core 7 retains **Una exposición para el grupo**, `lesson`, `additionalLessons`, `unit`, images, exercises, answers and `referenceRevision: 6`. All 19 other catalog entries are unchanged. Voice 3 supports cores 6 and 7. It preserves 11 identities with every alias, hash and the first chunk. Three identities are shared and 165 newly verified. Of 178 distinct MP3 files, 19 are reused and 159 added. The audio total is 3533472 bytes. FFmpeg decoded all 178 MP3 files in full, totaling 588.91 seconds with a maximum peak of −2.28 dBFS. All five chunk hashes verified.
 
 | File / Archivo | Bytes | SHA-256 |
 | --- | ---: | --- |
@@ -110,6 +112,6 @@ npm run build:android
 npm run test:e2e -- --workers=2
 ```
 
-The [commit-specific build record](https://github.com/togekk39/LingoQuest/pulls?q=is%3Apr+head%3Acodex%2Fphase-5d-4b-paris) is the final part of this report. It pairs the full head SHA with the Actions runs, test totals, native English voice tests, development APK download, size, SHA-256 and signature verification. These values are generated after commit creation. Use only artifacts from that head.
+The [commit-specific build record](https://github.com/togekk39/LingoQuest/pull/45) is the final part of this report. It pairs the full head SHA with the Actions runs, test totals, native English voice tests, development APK download, size, SHA-256 and signature verification. These values are generated after commit creation. Use only artifacts from that head.
 
 Independent review remains open for language, listening quality, real learner transfer, accessibility, and offline playback and installation on physical Android hardware. Speaking and open writing use self-checks. Recognition and constrained answers cannot establish fluency, pronunciation or free B1 writing. The official [Paris Musées](https://www.parismusees.paris.fr/) request returned HTTP 403 in this environment. External cultural verification remains open.

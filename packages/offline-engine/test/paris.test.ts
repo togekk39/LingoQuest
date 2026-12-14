@@ -358,6 +358,22 @@ test('Independent combinations bind a whole clause to its antecedent and the add
     ['object', 'The exhibition which Nina likes.'],
     ['extra', 'The photography exhibit, which is on the ground floor, is accessible!'],
     ['worth', 'The interactive workshop is worth visiting.'],
+    [
+      'recommend',
+      'Alex, I’d recommend visiting the sculpture gallery because you can see wooden sculptures and meet the artists.',
+    ],
+    [
+      'recommend-guided',
+      'For Sam, I recommend visiting the workshop because it is interactive and he can make prints.',
+    ],
+    [
+      'recommend-confirm',
+      'For Luz, I’d recommend visiting the gallery because it has music and she can meet artists.',
+    ],
+    [
+      'recommend-later',
+      'Alex, I recommend visiting the exhibit because it shows history and you like old photos.',
+    ],
     ['advice', 'You could try the interactive workshop.'],
     ['advice', 'You should visit the workshop.'],
     ['ask', 'What are you interested in, Alex?'],
@@ -380,6 +396,8 @@ test('Independent combinations bind a whole clause to its antecedent and the add
   for (const lead of [
     'I see your point, but',
     'I understand your point but',
+    'I understand your point. However,',
+    'I agree that the photography exhibit sounds good. However,',
     'I agree that the photo exhibit sounds interesting, but',
     "That's a good point. However,",
     'I understand why you prefer the photography exhibit, but',
@@ -394,6 +412,15 @@ test('Independent combinations bind a whole clause to its antecedent and the add
     ['advice', "I'd recommend the workshop."],
     ['worth', 'I recommend visiting the workshop.'],
     ['worth', 'You should visit the workshop.'],
+    ['worth', 'You could try the interactive workshop.'],
+    [
+      'recommend-confirm',
+      'For Luz, you should visit the gallery because it has music and she can meet artists.',
+    ],
+    [
+      'recommend-later',
+      'Alex, you could try the exhibit because it shows history and you like old photos.',
+    ],
     [
       'recommend',
       'For Nina, you could visit the photo exhibit because it shows old photos and everyday life.',
@@ -435,6 +462,18 @@ test('A known wrong fact, a malformed clause and an unknown answer have differen
       grammar,
     ],
     ['worth', 'The workshop is worth to visit.', 'worth_gerund', grammar],
+    [
+      'recommend-confirm',
+      'For Luz, I recommend to visit the gallery because it has music and she can meet artists.',
+      'recommend_gerund',
+      grammar,
+    ],
+    [
+      'recommend',
+      'Nina, I recommend visiting the sculpture gallery because he can see wood sculptures and meet the artists.',
+      'visitor_match',
+      writing,
+    ],
     ['advice', 'You should visiting the workshop.', 'advice_base', grammar],
     [
       'recommend',

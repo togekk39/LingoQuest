@@ -1,6 +1,6 @@
 # Fase 5D-4B · Validación de París B1
 
-[English](PHASE_5D_PARIS_VALIDATION.md) · [Registro de 196 elementos](PHASE_5D_PARIS_VALIDATION.items.tsv) · [Borrador y registro de compilación](https://github.com/togekk39/LingoQuest/pulls?q=is%3Apr+head%3Acodex%2Fphase-5d-4b-paris)
+[English](PHASE_5D_PARIS_VALIDATION.md) · [Registro de 196 elementos](PHASE_5D_PARIS_VALIDATION.items.tsv) · [Borrador y registro de compilación](https://github.com/togekk39/LingoQuest/pull/45)
 
 París es la parada 11 de 20 y la segunda aventura B1. La base es la [integración de Londres #44](https://github.com/togekk39/LingoQuest/commit/888f6daade85389cacfd6d7fb423059709e7c792). El jugador acompaña a Sam y Luz a un intercambio de fotografía comunitaria con Nina y Alex. El programa de visitas, los horarios, el cupo y el acceso son ficticios. No hay precios, cronómetros, vidas ni evaluación final de B1. Esa evaluación sigue en Tokio. Toronto conserva sus seis formas de A2, el historial de exposición, el seguimiento a los siete días y los hitos.
 
@@ -67,11 +67,13 @@ El [comparador de inglés](../packages/contracts/src/answer-grading.ts) aplica a
 | Sam, that's a good point. However, I prefer the workshop because we can make prints. | También se acepta *I understand your point, but* y reconocer la preferencia expresada. Se revisan por separado interlocutor, concesión y viabilidad mediante `visit_view`, `visit_concession` y `visit_constraint`. |
 | We chose the photo exhibit. We'll be back at 10:35. | Solo vale para el acuerdo de las fotos. En la tarea final, omitir la concesión o cambiar el acuerdo activa `visit_summary`. |
 
+La misma regla admite *For Luz, I’d recommend visiting the gallery because it has music and she can meet artists* en la confirmación y *Alex, I recommend visiting the exhibit because it shows history and you like old photos* en el repaso diferido. El nombre vincula *you* con el destinatario. Se acepta *I understand your point. However,* al responder a la preferencia correcta. *You should visit* puede comunicar la idea sin resolver el gerundio pendiente.
+
 Las [pruebas de OfflineEngine](../packages/offline-engine/test/paris.test.ts) siguen seis errores reales desde la guía hasta un caso independiente y otro ocho días después. Equivocarse de visitante o proponer una visita inviable solo afecta la escritura. Los errores de pronombre, cláusula explicativa, *recommend* y *worth* solo afectan la gramática. La guía conserva el error pendiente y la confirmación lo resuelve. Los aciertos independientes pasan de 0 a 1 y luego a 2. Un modal no resuelve el refuerzo de gerundio. *Artists who paint portraits* lleva a *Musicians who play jazz* y después a *Artists who make prints*. La lectura distingue una opinión de un límite (`visit_review`). Completar un espacio solo acredita la forma evaluada. Se conservan los 13 rangos.
 
 ## Publicación inmutable
 
-Core 7 conserva **Una exposición para el grupo**, `lesson`, `additionalLessons`, `unit`, imágenes, ejercicios, respuestas y `referenceRevision: 6`. Las otras 19 entradas del catálogo siguen intactas. Voz 3 admite los materiales 6 y 7. Conserva 11 identidades con todos sus alias, hashes y el primer bloque. Se comparten tres identidades y se verificaron 165 nuevas. De los 178 MP3 distintos, se reutilizan 19 y se agregan 159. Los audios suman 3533472 bytes.
+Core 7 conserva **Una exposición para el grupo**, `lesson`, `additionalLessons`, `unit`, imágenes, ejercicios, respuestas y `referenceRevision: 6`. Las otras 19 entradas del catálogo siguen intactas. Voz 3 admite los materiales 6 y 7. Conserva 11 identidades con todos sus alias, hashes y el primer bloque. Se comparten tres identidades y se verificaron 165 nuevas. De los 178 MP3 distintos, se reutilizan 19 y se agregan 159. Los audios suman 3533472 bytes. FFmpeg decodificó los 178 MP3 completos. La duración total es de 588.91 s con un pico máximo de −2.28 dBFS. Se verificaron los hashes de los cinco bloques.
 
 | File / Archivo | Bytes | SHA-256 |
 | --- | ---: | --- |
@@ -110,6 +112,6 @@ npm run build:android
 npm run test:e2e -- --workers=2
 ```
 
-El [registro de compilación del commit](https://github.com/togekk39/LingoQuest/pulls?q=is%3Apr+head%3Acodex%2Fphase-5d-4b-paris) completa este informe. Vincula el SHA completo de la rama con las ejecuciones de Actions, el total de pruebas, la voz nativa en inglés y la descarga, el tamaño, el SHA-256 y la verificación de firma del APK de desarrollo. Estos datos se generan después de crear el commit. Usa solo los archivos de ese commit.
+El [registro de compilación del commit](https://github.com/togekk39/LingoQuest/pull/45) completa este informe. Vincula el SHA completo de la rama con las ejecuciones de Actions, el total de pruebas, la voz nativa en inglés y la descarga, el tamaño, el SHA-256 y la verificación de firma del APK de desarrollo. Estos datos se generan después de crear el commit. Usa solo los archivos de ese commit.
 
 Queda pendiente la revisión independiente del idioma, la escucha, la transferencia con estudiantes reales, la accesibilidad y la instalación y reproducción sin conexión en un Android físico. El habla y la escritura abierta usan autoevaluación. El reconocimiento y las respuestas acotadas no demuestran fluidez, pronunciación ni escritura libre B1. La consulta al sitio oficial de [Paris Musées](https://www.parismusees.paris.fr/) devolvió HTTP 403 en este entorno. Queda pendiente la verificación cultural externa.
