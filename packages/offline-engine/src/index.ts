@@ -1,3 +1,5 @@
+import { migrateLondonEvidence } from './london-core7';
+import { assessTransport, demonstratesTransportFragment } from './transport-assessment';
 import {
   cardListeningItem,
   formalListeningPlaybackSchema,
@@ -750,8 +752,13 @@ function recordAssessmentAnswer(
   lessonId = context.materialId,
   answer?: Answer,
 ) {
+  const relevant =
+    !exercise.transportForms ||
+    exercise.type !== 'cloze' ||
+    context.outcome === 'target' ||
+    demonstratesTransportFragment(exercise, answer?.text ?? '');
   const error =
-    context.outcome === 'incorrect' && exercise.learning && answer
+    relevant && context.outcome === 'incorrect' && exercise.learning && answer
       ? findLearningError(exercise.learning, answer, exercise.acceptedAnswers)
       : undefined;
   recordUnifiedEvidence(state.unifiedLearning, {
@@ -763,7 +770,7 @@ function recordAssessmentAnswer(
     aids,
     retry: false,
     independent: aids.length === 0,
-    targets: exerciseEvidenceTargets(exercise, lessonId),
+    targets: relevant ? exerciseEvidenceTargets(exercise, lessonId) : [],
     error,
   });
 }
@@ -1394,6 +1401,14 @@ export class OfflineEngine {
           if (isChallenge) {
             for (const { chapterId } of adventureChallengeTracks) ids.add(chapterId);
           }
+          if (
+            route === '/v1/me' &&
+            verb === 'GET' &&
+            state.unifiedLearning.evidence.some(
+              (e) => e.materialVersion === 'london:7' && !e.previousIdentity,
+            )
+          )
+            ids.add('london');
           const adventures = new Map<string, InstalledAdventure>();
           const home =
             !requested &&
@@ -1419,6 +1434,8 @@ export class OfflineEngine {
             (!isReview || !archivedChapterReviews(state).has(requested))
           )
             throw new LocalError('Descarga el capítulo para practicar.', 404);
+          const london = adventures.get('london');
+          if (london?.version === 'london:8') migrateLondonEvidence(state, london.exercises);
           result = await this.dispatch(state, content, path, body, verb, adventures);
           for (const { chapter, practice, version, definitions } of adventures.values())
             rememberChapterReview(result.state, chapter, practice, version, definitions);
@@ -1489,10 +1506,14 @@ export class OfflineEngine {
       throw new LocalError('Ejercicio no disponible en el curso instalado.', 404);
     const scenarioVerdict: ScenarioVerdict | undefined =
       context.scenarioVerdict ??
-      ((context.authored?.step.scenarioTurn || context.authored?.step.journeyTurn) && {
-        outcome: 'ungradable' as const,
-        feedbackEs: 'Abre el encuentro para continuar esta conversación.',
-      });
+      (context.authored?.step.scenarioTurn || context.authored?.step.journeyTurn
+        ? {
+            outcome: 'ungradable' as const,
+            feedbackEs: 'Abre el encuentro para continuar esta conversación.',
+          }
+        : context.authored && exercise.transportForms
+          ? assessTransport(context.authored.step, parsed.answer)
+          : undefined);
     const outcome = scenarioVerdict?.outcome ?? judgeAnswer(exercise, parsed.answer, playerName);
     const needsStatement =
       !scenarioVerdict &&
@@ -1599,7 +1620,9 @@ export class OfflineEngine {
             ? rpgAnswerTargets(context.authored.step, parsed.answer, outcome, errorType)
             : exerciseEvidenceTargets(exercise, lesson.id, parsed.answer);
     const actualAlternative =
-      !!scenarioVerdict?.targets?.length && outcome === 'communication_only';
+      !exercise.transportForms &&
+      !!scenarioVerdict?.targets?.length &&
+      outcome === 'communication_only';
     recordUnifiedEvidence(state.unifiedLearning, {
       id: parsed.clientAttemptId,
       source,
@@ -3086,9 +3109,13 @@ export class OfflineEngine {
                   }),
                   ...(previous.prerequisite && { aids: ['guided'] }),
                   ...(isArchived && { contentVersion: archivedVersion?.version }),
-                  ...(previous.remediation?.phase === 'support' && {
-                    remediates: [previous.remediation.error],
-                  }),
+                  ...(previous.remediation &&
+                    (previous.remediation.phase === 'support' || step?.exercise.transportForms) && {
+                      remediates: [previous.remediation.error],
+                      ...(step?.exercise.transportForms && {
+                        errors: [previous.remediation.error],
+                      }),
+                    }),
                   ...(step?.audio &&
                     !previous.listened &&
                     !(savedAuthored?.authoredAudio && previous.transcript) && {
@@ -3274,6 +3301,14 @@ export class OfflineEngine {
         runs: {},
         runRequests: {},
       } as OfflineState;
+      if (
+        next.unifiedLearning.evidence.some(
+          (e) => e.materialVersion === 'london:7' && !e.previousIdentity,
+        )
+      ) {
+        const london = installedAdventure((await this.options.getChapterCards?.('london')) ?? null);
+        if (london?.version === 'london:8') migrateLondonEvidence(next, london.exercises);
+      }
       for (const [chapterId, local] of Object.entries(state.chapterProgress ?? {})) {
         if (!local.bandExit) continue;
         const chapters = (next.chapterProgress ??= {});

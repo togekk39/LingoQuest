@@ -216,3 +216,23 @@ npm run voices:verify-integrity
 npm run voices:verify
 node scripts/london-validation.mjs --verify
 ```
+
+### London assessment correction · Catalog v30
+
+Only London changes. Core 8 carries the scoped answer combinations, separate error targets and an extra three-step platform review. The original card still refers to revision 6. Voice 4 retains every Voice 3 asset, alias and chunk. It supports Core 6, 7 and 8. A fresh install needs 4,419,874 bytes including 3,475,584 audio bytes. Both 6/2 and 7/3 remain usable after interruption. Switch to 8/4 after verifying the complete pair.
+
+| File / Archivo | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [catalog-v30.json](../apps/mobile/public/chapter-packs/catalog-v30.json) | 7723 | `f4a733d367d6532289eb6086a8064eceb6f3a38851a1693c7bc4b4906cce3e25` |
+| [8/london.json](../apps/mobile/public/chapter-packs/8/london.json) | 829014 | `5469bb16cbf47b838a77435a4cb6fc2062c0d276504e8511a8bfa8f0930026d9` |
+| [voice/london/4.json](../apps/mobile/public/chapter-packs/voice/london/4.json) | 115276 | `c72cbbdd539a9a253fdd05aa24399e79597225bec95fdcb79d9133775c26bb12` |
+
+Reproduce in a clean staging tree with v29 as the last published catalog. Use the reviewed v30 sources, keep prior files immutable and reuse the existing voice files. [Assessment and upgrade evidence](PHASE_5D_LONDON_VALIDATION.md)
+
+```sh
+CHAPTER_PACK_REVISION=8 npm run packs:chapters -- --chapter=london --core-only
+npx tsx scripts/publish-compatible-voice.ts london 8 4
+npm run voices:audit
+node scripts/london-validation.mjs --verify
+npm run packs:chapters -- --verify
+```

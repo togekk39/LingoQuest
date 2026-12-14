@@ -43,3 +43,11 @@ Android can record a phrase locally for playback and comparison. The optional An
 ## Scope of an answer and an exit
 
 Use `answerEvidence` when correct alternatives demonstrate different targets. Restrict `communication_only` to writing communication when the form needs both structures. A grammar error stays pending until a fresh independent demonstration. Keep the raw attempt, timestamp, material, original outcome and `previousIdentity` when adjusting unsupported targets. Record exposure, first success, new-form reassessment and delayed retention apart from rehearsals. Repeating exposed tasks cannot establish independence. [Toronto examples](PHASE_5D_TORONTO_VALIDATION.md)
+
+## Evidence for a mixed task
+
+Grade facts, the required form and the communication outcome separately. Use shared contextual combinations of taught words and structures. Consider the full response against the actual saved branch. A recognized form error affects the specified grammar target. A recognized fact error affects the relevant task dimension. Neither failure credits completion. Where both errors can be established, record only supported findings. The current single-error event gives a demonstrable form repair priority. An unrecognized message receives clarification and no diagnostic target.
+
+Use the same target resolver for an ordinary answer, a review and a journey verdict. Keep communication-only writing evidence separate from independent production. For example, asking which exit to use shows a useful request without demonstrating embedded subject and finite verb order. Verify the stored effective outcome as well as the response shown to the learner.
+
+For an immutable revision, correct only recoverable contexts with a matching submission fingerprint, item, material, version and result. Keep the attempt and original outcome. Save the prior targets and changed diagnostic fields in `previousIdentity`. Remove disproved burdens without awarding new independent successes. Prove replay and backup import are idempotent. Keep ambiguous history available for fresh confirmation.

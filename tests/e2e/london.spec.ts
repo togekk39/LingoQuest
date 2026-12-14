@@ -44,74 +44,84 @@ type Exercise = Extract<TravelStep, { type: 'exercise' }>;
 
 test.use({ viewport: { width: 390, height: 844 } });
 
-test('London keeps 6/2 offline after interruption, then switches to verified 7/3', async ({
-  page,
-  request,
-  context,
-}) => {
-  test.setTimeout(240_000);
-  const old = await chapterRelease(id, request, '/chapter-packs/catalog-v28.json');
-  const current = await chapterRelease(id, request);
-  const heard = await traceVoiceMedia(page);
-  const system = await traceUnexpectedSystemVoice(page);
-  const catalog = '**/chapter-packs/' + CHAPTER_CATALOG_FILE;
-  const manifest = '/chapter-packs/' + voiceManifestPath(current.entry.voicePack!);
-  const installation = () => installedChapter(page, id);
-  await context.route(catalog, (r) => r.fulfill({ json: old.catalog }));
-  await explore(page);
-  await chapter(page);
-  const card = page.getByTestId('chapter-lesson-london');
-  expect(await installation()).toEqual({ core: 6, voice: 2 });
-  const q = old.pack.lesson.question;
-  await card.getByRole('radio', exact(q.options[q.answerIndex])).click();
-  await card.getByRole('button', exact('Comprobar respuesta')).click();
-  await expect(card.getByText(/^¡Muy bien!/)).toBeVisible();
-  const receipt = (await state(page)).unifiedLearning.evidence.find(
-    (e) => e.exerciseId === 'published.london.card-1.question' && e.activity === 'answer',
-  );
-  expect(receipt).toMatchObject({
-    materialVersion: 'london:6',
-    independent: false,
-    outcome: 'target',
-  });
-  await context.unroute(catalog);
+for (const [core, voice, version] of [
+  [6, 2, 28],
+  [7, 3, 29],
+])
+  test(
+    'London keeps ' +
+      core +
+      '/' +
+      voice +
+      ' offline after interruption, then switches to verified 8/4',
+    async ({ page, request, context }) => {
+      test.setTimeout(240_000);
+      const old = await chapterRelease(id, request, '/chapter-packs/catalog-v' + version + '.json');
+      const current = await chapterRelease(id, request);
+      const heard = await traceVoiceMedia(page);
+      const system = await traceUnexpectedSystemVoice(page);
+      const catalog = '**/chapter-packs/' + CHAPTER_CATALOG_FILE;
+      const manifest = '/chapter-packs/' + voiceManifestPath(current.entry.voicePack!);
+      const installation = () => installedChapter(page, id);
+      await context.route(catalog, (r) => r.fulfill({ json: old.catalog }));
+      await explore(page);
+      await chapter(page);
+      const card = page.getByTestId('chapter-lesson-london');
+      expect(await installation()).toEqual({ core, voice });
+      const q = old.pack.lesson.question;
+      await card.getByRole('radio', exact(q.options[q.answerIndex])).click();
+      await card.getByRole('button', exact('Comprobar respuesta')).click();
+      await expect(card.getByText(/^¡Muy bien!/)).toBeVisible();
+      const receipt = (await state(page)).unifiedLearning.evidence.find(
+        (e) => e.exerciseId === 'published.london.card-1.question' && e.activity === 'answer',
+      );
+      expect(receipt).toMatchObject({
+        materialVersion: 'london:6',
+        independent: false,
+        outcome: 'target',
+      });
+      await context.unroute(catalog);
 
-  await context.route('**' + manifest, (r) => r.abort('failed'));
-  const failed = page.waitForEvent('requestfailed', (r) => new URL(r.url()).pathname === manifest);
-  await page.reload();
-  await failed;
-  await readyOfflineShell(page, context);
-  await chapter(page);
-  expect(await installation()).toEqual({ core: 6, voice: 2 });
-  await expect(page.getByRole('button', exact(adventure))).toHaveCount(0);
-  const { speaker, en } = old.pack.lesson.dialogue[0];
-  const media = findVoiceAsset(old.voices, id, {
-    phrase: en,
-    characterId: getVoiceCharacterId(id, speaker),
-    purpose: 'lesson-dialogue',
-    context: 'card-1:dialogue:1',
-  })!;
-  const play = async () => {
-    const before = (await heard()).length;
-    await card.getByRole('button', exact('Escuchar ' + en)).click();
-    await expect.poll(async () => (await heard()).slice(before)).toContain(media.asset.sha256);
-    expect(await system()).toBe(0);
-  };
-  await play();
-  await context.unroute('**' + manifest);
-  await context.setOffline(false);
-  await page.reload();
-  await expect
-    .poll(installation, { timeout: initialChapterTimeout })
-    .toEqual({ core: 7, voice: 3 });
-  await readyOfflineShell(page, context);
-  await page.reload();
-  await chapter(page);
-  await expect(page.getByRole('button', exact(adventure))).toBeVisible();
-  await play();
-  expect((await state(page)).unifiedLearning.evidence).toContainEqual(receipt);
-  expect((await progress(page))?.travel.stamps.london).toBeUndefined();
-});
+      await context.route('**' + manifest, (r) => r.abort('failed'));
+      const failed = page.waitForEvent(
+        'requestfailed',
+        (r) => new URL(r.url()).pathname === manifest,
+      );
+      await page.reload();
+      await failed;
+      await readyOfflineShell(page, context);
+      await chapter(page);
+      expect(await installation()).toEqual({ core, voice });
+      await expect(page.getByRole('button', exact(adventure))).toHaveCount(core === 6 ? 0 : 1);
+      const { speaker, en } = old.pack.lesson.dialogue[0];
+      const media = findVoiceAsset(old.voices, id, {
+        phrase: en,
+        characterId: getVoiceCharacterId(id, speaker),
+        purpose: 'lesson-dialogue',
+        context: 'card-1:dialogue:1',
+      })!;
+      const play = async () => {
+        const before = (await heard()).length;
+        await card.getByRole('button', exact('Escuchar ' + en)).click();
+        await expect.poll(async () => (await heard()).slice(before)).toContain(media.asset.sha256);
+        expect(await system()).toBe(0);
+      };
+      await play();
+      await context.unroute('**' + manifest);
+      await context.setOffline(false);
+      await page.reload();
+      await expect
+        .poll(installation, { timeout: initialChapterTimeout })
+        .toEqual({ core: 8, voice: 4 });
+      await readyOfflineShell(page, context);
+      await page.reload();
+      await chapter(page);
+      await expect(page.getByRole('button', exact(adventure))).toBeVisible();
+      await play();
+      expect((await state(page)).unifiedLearning.evidence).toContainEqual(receipt);
+      expect((await progress(page))?.travel.stamps.london).toBeUndefined();
+    },
+  );
 
 test('London direct Study repairs a wrong departure and confirms independently offline', async ({
   page,
@@ -192,6 +202,87 @@ test('London direct Study repairs a wrong departure and confirms independently o
     });
 });
 
+test('London Study isolates a wrong platform and confirms without redoing the passive', async ({
+  page,
+  request,
+  context,
+}) => {
+  test.setTimeout(240_000);
+  const { pack } = await chapterRelease(id, request);
+  const mission = pack.story!.chapter.missions[0] as unknown as TravelMission;
+  await explore(page);
+  await page.getByRole('tab', exact('Aprender')).click();
+  await click(page, 'Cursos A1–A2');
+  await click(page, 'Practicar las misiones de Londres');
+  await expect(page.getByTestId('chapter-lesson-london')).toBeVisible({
+    timeout: initialChapterTimeout,
+  });
+  await readyOfflineShell(page, context);
+  await click(page, 'Practicar las misiones');
+  await click(page, mission.title);
+  for (const step of mission.steps) {
+    if (step.id === 'london-report') break;
+    if (await teach(page, mission, step)) continue;
+    if (step.type !== 'exercise') throw Error(step.id);
+    await answer(page, step, 'study');
+  }
+  const target = 'lq-london-disruptions.notices';
+  const mastery = async () =>
+    getUnifiedMastery((await state(page)).unifiedLearning, target, 'writing');
+  const input = field(page, 'london-report');
+  await input.fill('The service is suspended between Holborn and Bank. Leave platform 2.');
+  await input.press('Enter');
+  await expect(page.getByTestId('answer-feedback')).toBeVisible();
+  const saved = await progress(page);
+  expect(saved?.study?.active?.result).toMatchObject({
+    correct: false,
+    errorType: 'transport_access',
+  });
+  expect(saved?.travel.active).toBeUndefined();
+  expect(saved?.story).toBeUndefined();
+  const pending = { pendingErrors: ['transport_access'], independentSuccesses: 0 };
+  expect(await mastery()).toMatchObject(pending);
+  const grammar = async () =>
+    getUnifiedMastery((await state(page)).unifiedLearning, target, 'grammar_production');
+  const unaffected = { pendingErrors: [], incorrectAttempts: 0, independentSuccesses: 0 };
+  expect(await grammar()).toMatchObject(unaffected);
+  await close(page);
+  await page.reload();
+  await page.getByRole('tab', exact('Aprender')).click();
+  await click(page, 'Mis habilidades');
+  await page
+    .getByTestId('learning-review-writing:' + target)
+    .getByRole('button', { name: /^Abrir repaso rápido:/ })
+    .click();
+  await expect(page.getByText('Revisa esta idea', { exact: true })).toBeVisible();
+  const base = 'london-platform-';
+  for (const [stage, text] of [
+    ['guided', 'Platform 3.'],
+    ['confirm', 'Platform 5.'],
+  ]) {
+    await field(page, base + stage).fill(text);
+    await click(page, 'Comprobar respuesta');
+    await expect(page.getByText('¡Muy bien!', { exact: true })).toBeVisible();
+    if (stage === 'guided') {
+      expect(await mastery()).toMatchObject(pending);
+      await click(page, 'Probar otra escena');
+    }
+  }
+  expect(await mastery()).toMatchObject({ pendingErrors: [], independentSuccesses: 1 });
+  expect(await grammar()).toMatchObject(unaffected);
+  const events = (await state(page)).unifiedLearning.evidence.filter(
+    (e) => e.exerciseId.startsWith(base) && e.activity === 'answer',
+  );
+  expect(events).toHaveLength(2);
+  for (const [i, event] of events.entries())
+    expect(event).toMatchObject({
+      source: 'remediation',
+      outcome: 'target',
+      independent: i === 1,
+      targets: [{ targetId: target, dimension: 'writing' }],
+    });
+});
+
 async function answer(
   page: Page,
   step: Exercise,
@@ -225,7 +316,7 @@ async function answer(
         assetId: asset.assetId,
         digest: asset.asset.sha256,
         mode: 'independent',
-        revision: 3,
+        revision: 4,
       });
     }
   }
@@ -315,6 +406,9 @@ for (const branch of [0, 1])
         ? 'The subway is suspended. We cannot take the train at quarter past nine. We’ll walk and expect to arrive at nine forty. If the path is closed, we’ll take the bus. The train time is not confirmed. We’ll call you when we arrive.'
         : 'The Underground is suspended. We cannot take the train at 9:15 a.m. We will take the bus and expect to arrive at 09:35. We will walk if the bus is full. The train may run at nine forty. When we arrive, we will call the office.';
       const inputs: Record<string, string> = {
+        'london-timetable': branch
+          ? 'The replacement bus leaves at nine twenty.'
+          : 'The next replacement bus departs at 9:20 a.m.',
         'london-choose': branch
           ? 'We’ll go on foot at quarter past nine and arrive at nine forty.'
           : 'We’ll take the bus at nine twenty and arrive at nine thirty-five.',
@@ -370,7 +464,9 @@ for (const branch of [0, 1])
               step,
               'story',
               voices,
-              'Could you tell me when the next bus leaves?',
+              branch
+                ? 'Could you tell me when the next bus leaves?'
+                : 'Could you tell me what time the replacement bus leaves?',
               true,
               !!branch,
             );
@@ -378,7 +474,9 @@ for (const branch of [0, 1])
             expect((await journey())?.lift).toBeUndefined();
             expect((await journey())?.exit).toBeUndefined();
             const questions = [
-              'Do you know which exit leads to the bus stop?',
+              branch
+                ? 'Do you know which exit leads to the bus stop?'
+                : 'Could you tell me which exit the replacement bus leaves from?',
               'Could you confirm whether the elevator is working?',
             ];
             await answer(page, step, 'story', voices, questions[branch], true);
@@ -428,7 +526,7 @@ for (const branch of [0, 1])
       });
       expect(Object.keys(saved.travel.completed)).toEqual(missions.map((m) => m.id));
       const records = (await state(page)).unifiedLearning.evidence.filter(
-        (e) => e.materialVersion === 'london:7' && e.activity === 'answer',
+        (e) => e.materialVersion === 'london:8' && e.activity === 'answer',
       );
       expect(records.filter((e) => e.listening && e.independent)).toHaveLength(3);
       expect(

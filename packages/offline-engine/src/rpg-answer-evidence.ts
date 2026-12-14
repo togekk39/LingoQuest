@@ -70,6 +70,7 @@ export function rpgAnswerTargets(
   outcome: AnswerOutcome,
   error?: LearningError,
 ): UnifiedEvidenceTarget[] {
+  if (step.exercise.transportForms && outcome === 'ungradable') return [];
   if (outcome === 'communication_only' && step.exercise.communicationOnly?.writingOnly)
     return (step.targets ?? []).filter((t) => t.dimension === 'writing');
   if (step.errorTargets && (outcome === 'incorrect' || outcome === 'context_mismatch'))

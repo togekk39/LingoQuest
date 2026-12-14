@@ -625,7 +625,7 @@ Build longer exposure in the same subject areas. The B1 project unit includes mu
 
 ### `lq-london-disruptions` · Disruptions and contingencies (`london`, B1)
 
-**Story** · A transit disruption threatens an interview. The player coordinates a workable alternative. London Core 7 teaches all three objectives in five missions. Study uses the same references. Both routes preserve the original choice, the backup and the remaining uncertainty. The study group message uses self-assessment. [Evidence](../PHASE_5D_LONDON_VALIDATION.md)
+**Story** · A transit disruption threatens an interview. The player coordinates a workable alternative. London Core 8 teaches all three objectives in five missions. Study uses the same references. Both routes preserve the original choice, the backup and the remaining uncertainty. The study group message uses self-assessment. [Evidence](../PHASE_5D_LONDON_VALIDATION.md)
 
 **Transfer** · Changing a work or study appointment during a service outage.
 

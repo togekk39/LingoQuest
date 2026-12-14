@@ -5,6 +5,7 @@ import {
   type TransportDefinition,
 } from '@lingoquest/course-pack';
 import type { TravelExerciseStep, TravelMission } from './travel-content';
+import { assessTransport } from './transport-assessment';
 import { findLearningError } from './travel-learning';
 import type { ScenarioVerdict } from './scenario';
 
@@ -40,6 +41,14 @@ export function beginJourney(
   return next;
 }
 
+export function storyReplyIndex(step: TravelExerciseStep, text: string) {
+  return (
+    step.storyReplies?.findIndex((r) =>
+      r.answers.some((model) => equivalentExerciseAnswer(step.exercise, text, model)),
+    ) ?? -1
+  );
+}
+
 export function evaluateJourney(
   definition: TransportDefinition,
   saved: Journey,
@@ -47,36 +56,44 @@ export function evaluateJourney(
   answer: Answer,
   study: boolean,
 ): { verdict: ScenarioVerdict; journey: Journey } {
-  const { exercise, journeyTurn, targets } = step;
+  const { exercise, journeyTurn } = step;
   const text = answer.text ?? '';
-  const outcome = judgeAnswer(exercise, answer);
   const branch = definition.plans.findIndex(
     (p) => saved.original && canonicalStringify(p.primary) === canonicalStringify(saved.original),
   );
-  const reply =
-    step.storyReplies?.findIndex((r) =>
-      r.answers.some((model) => equivalentExerciseAnswer(exercise, text, model)),
-    ) ?? -1;
+  const reply = storyReplyIndex(step, text);
   const retry = (feedbackEs: string) => ({
     verdict: { outcome: 'ungradable' as const, feedbackEs },
     journey: saved,
   });
-  const wrong = (feedbackEs: string) => ({
-    verdict: {
-      outcome: 'incorrect' as const,
-      error:
-        exercise.learning &&
-        findLearningError(
-          exercise.learning,
-          answer,
-          exercise.acceptedAnswers,
-          exercise.clockMinutes,
-        ),
-      feedbackEs,
-      targets,
-    },
-    journey: saved,
-  });
+  const followsPlan = journeyTurn === 'revise' || journeyTurn === 'send';
+  if (exercise.transportForms && followsPlan && branch < 0)
+    return retry('Revisa primero el plan inicial y sus horas.');
+  const assessment = exercise.transportForms
+    ? assessTransport(step, answer, followsPlan ? branch : undefined)
+    : undefined;
+  if (assessment && assessment.outcome !== 'target') return { verdict: assessment, journey: saved };
+  const outcome = assessment?.outcome ?? judgeAnswer(exercise, answer);
+  const targets = assessment ? assessment.targets : step.targets;
+  const wrong = (feedbackEs: string) =>
+    assessment
+      ? retry(feedbackEs)
+      : {
+          verdict: {
+            outcome: 'incorrect' as const,
+            error:
+              exercise.learning &&
+              findLearningError(
+                exercise.learning,
+                answer,
+                exercise.acceptedAnswers,
+                exercise.clockMinutes,
+              ),
+            feedbackEs,
+            targets,
+          },
+          journey: saved,
+        };
   if (outcome === 'communication_only')
     return {
       verdict: {

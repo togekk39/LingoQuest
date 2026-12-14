@@ -216,3 +216,23 @@ npm run voices:verify-integrity
 npm run voices:verify
 node scripts/london-validation.mjs --verify
 ```
+
+### Corrección de evaluación de Londres · Catálogo v30
+
+Solo cambia Londres. Core 8 incluye combinaciones según el contexto, objetivos distintos por error y tres pasos de repaso adicionales para el andén. La ficha original conserva la referencia 6. Voz 4 mantiene cada recurso, alias y bloque de Voz 3. Admite Core 6, 7 y 8. Una instalación nueva requiere 4,419,874 bytes, incluidos 3,475,584 de audio. Tanto 6/2 como 7/3 se pueden usar tras una interrupción. Activa 8/4 después de verificar el conjunto completo.
+
+| File / Archivo | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [catalog-v30.json](../apps/mobile/public/chapter-packs/catalog-v30.json) | 7723 | `f4a733d367d6532289eb6086a8064eceb6f3a38851a1693c7bc4b4906cce3e25` |
+| [8/london.json](../apps/mobile/public/chapter-packs/8/london.json) | 829014 | `5469bb16cbf47b838a77435a4cb6fc2062c0d276504e8511a8bfa8f0930026d9` |
+| [voice/london/4.json](../apps/mobile/public/chapter-packs/voice/london/4.json) | 115276 | `c72cbbdd539a9a253fdd05aa24399e79597225bec95fdcb79d9133775c26bb12` |
+
+Reproduce en un entorno limpio de preparación con v29 como último catálogo publicado. Usa las fuentes revisadas de v30, conserva inmutables los archivos anteriores y reutiliza las grabaciones. [Evidencia de evaluación y actualización](PHASE_5D_LONDON_VALIDATION.es-419.md)
+
+```sh
+CHAPTER_PACK_REVISION=8 npm run packs:chapters -- --chapter=london --core-only
+npx tsx scripts/publish-compatible-voice.ts london 8 4
+npm run voices:audit
+node scripts/london-validation.mjs --verify
+npm run packs:chapters -- --verify
+```

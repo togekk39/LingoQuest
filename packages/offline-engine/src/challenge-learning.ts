@@ -77,6 +77,7 @@ const previousPracticeVersions = new Map([
   [`brazil:${NPC_VOICE_PACK_REVISION}`, ['brazil:18', 'brazil:19']],
   ['miami:24', ['miami:23']],
   ['toronto:8', ['toronto:7']],
+  ['london:8', ['london:7']],
   ['new-york:21', ['new-york:20']],
   ['new-york:22', ['new-york:20', 'new-york:21']],
   ['new-york:23', ['new-york:20', 'new-york:21', 'new-york:22']],

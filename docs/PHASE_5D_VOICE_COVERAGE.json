@@ -7,7 +7,7 @@
     "textOnlyChallengeItems": 124
   },
   "baselineCatalog": "catalog-v16.json",
-  "currentCatalog": "catalog-v29.json",
+  "currentCatalog": "catalog-v30.json",
   "scope": {
     "inventoryBasis": "playback occurrences by material, entry point, speaker, and text",
     "measuresAreStatic": true,
@@ -4492,20 +4492,20 @@
         }
       },
       "london": {
-        "coreRevision": 7,
-        "materialRevision": 7,
-        "coreBytes": 801049,
+        "coreRevision": 8,
+        "materialRevision": 8,
+        "coreBytes": 829014,
         "embeddedClips": 0,
         "voiceAssets": 148,
         "voiceAssetIdentities": 148,
         "uniqueVoiceFiles": 148,
         "deliveryChunks": 5,
-        "totalDownloadBytes": 4391900,
+        "totalDownloadBytes": 4419874,
         "voicePack": {
           "id": "london",
-          "revision": 3,
-          "sizeBytes": 115267,
-          "sha256": "cb85572b61c2f212c41310b3749a20f81922df45b05d629b9504b1a9b0b1e426",
+          "revision": 4,
+          "sizeBytes": 115276,
+          "sha256": "c72cbbdd539a9a253fdd05aa24399e79597225bec95fdcb79d9133775c26bb12",
           "totalAssetBytes": 3475584
         }
       },

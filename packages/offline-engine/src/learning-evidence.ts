@@ -88,6 +88,9 @@ export const learningEvidenceSchema = z
     previousIdentity: z
       .object({
         targets: z.array(targetSchema).max(100),
+        error: learningErrorSchema.optional(),
+        errors: z.array(learningErrorSchema).max(learningErrorSchema.options.length).optional(),
+        languageOutcome: answerOutcomeSchema.optional(),
         teaches: z.array(teachingReferenceSchema).max(100).optional(),
       })
       .strict()

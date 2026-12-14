@@ -111,6 +111,13 @@ const answerText = z
 const alternateAnswerMetadata = {
   clockMinutes: z.array(z.number().int().min(0).max(1439)).min(1).max(24).optional(),
   transportEnglish: z.literal(true).optional(),
+  transportForms: z
+    .object({
+      bus: z.enum(['scheduled', 'replacement']).optional(),
+      train: z.literal(true).optional(),
+    })
+    .strict()
+    .optional(),
   messageFrames: z
     .array(z.array(z.array(answerText).min(1).max(20)).min(1).max(12))
     .min(1)

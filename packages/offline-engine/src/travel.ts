@@ -7,7 +7,7 @@ import {
 import type { FoundationPathEntry } from './foundation-path';
 import { z } from 'zod';
 import { journeySchema, type Journey } from '@lingoquest/course-pack';
-import { beginJourney, evaluateJourney } from './transport';
+import { beginJourney, evaluateJourney, storyReplyIndex } from './transport';
 import {
   answerOutcomeSchema,
   answerSchema,
@@ -185,11 +185,9 @@ export function travelStoryReply(
   if (!result || result.identityMismatch) return;
   if (result.correct || result.communicationOnly) {
     if (step.scenarioTurn) return scenarioReply;
+    if (step.exercise.transportForms && result.communicationOnly) return;
     const text = answer.text;
-    if (step.storyReplies && text)
-      return step.storyReplies.find(({ answers }) =>
-        answers.some((model) => equivalentExerciseAnswer(step.exercise, text, model)),
-      );
+    if (step.storyReplies && text) return step.storyReplies[storyReplyIndex(step, text)];
     return step.storyReply;
   }
   if (

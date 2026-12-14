@@ -1,3 +1,4 @@
+import { assessTransport, demonstratesTransportFragment } from '../src/transport-assessment';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
@@ -700,4 +701,586 @@ test('Resuming the desk retrieves its own unanswered questions and draft after a
   assert.equal(saved.journey?.exit, 4);
   assert.equal(saved.journey?.lift, undefined);
   assert.equal((await d.story()).journey, undefined);
+});
+
+const latest = release(30);
+const current = latest.pack.story!;
+const scenes = current.chapter.missions as unknown as TravelMission[];
+const activities = [
+  ...scenes.flatMap((m) => m.steps.filter((s): s is TravelExerciseStep => s.type === 'exercise')),
+  ...(current.practice as TravelExerciseStep[]),
+];
+const task = (name: string) => activities.find((s) => s.id === 'london-' + name)!;
+const assess = (name: string, text: string) => assessTransport(task(name), { text });
+const evidence = (d: Device, id: string) =>
+  d.state().unifiedLearning.evidence.find((e) => e.id === id)!;
+const writing = 'writing',
+  grammar = 'grammar_production';
+const dimensions = (targets?: ReadonlyArray<{ dimension: string }>) =>
+  targets?.map((t) => t.dimension);
+
+test('Core 8 and Voice 4 keep all prior media, reference cards and the other 19 catalog entries', () => {
+  assert.deepEqual([latest.pack.revision, latest.voices.revision], [8, 4]);
+  assert.equal(chapterReferenceRevision(latest.pack), 6);
+  assert.deepEqual(latest.voices.compatibleChapters.london, [6, 7, 8]);
+  for (const [key, value] of Object.entries(catalog))
+    if (key !== 'london') assert.deepEqual(latest.catalog[key], value);
+  for (const k of ['assets', 'aliases', 'chunks'] as const)
+    assert.deepEqual(latest.voices[k], voices[k]);
+  for (const k of ['images', 'lesson', 'additionalLessons', 'unit'] as const)
+    assert.deepEqual(latest.pack[k], pack[k]);
+  assert.equal(activities.filter((s) => s.audio).length, 12);
+  assert.equal(Object.keys(latest.voices.assets).length, 148);
+});
+
+test('Core 8 uses complete scoped service combinations across tasks and exact Robin replies', () => {
+  const t = current.chapter.transport!;
+  const question = task('ask');
+  for (const noun of ['bus', 'next bus', 'replacement bus', 'next replacement bus']) {
+    for (const verb of ['leaves', 'departs']) {
+      for (const time of ['09:20', 'nine twenty', '9:20 a.m.']) {
+        const text = 'The ' + noun + ' ' + verb + ' at ' + time + '.';
+        assert.equal(assess('timetable', text).outcome, 'target', text);
+        assert.equal(
+          assess('open-question', text + ' Do you know what time the next train departs?').outcome,
+          'target',
+        );
+      }
+      for (const start of [
+        'Could you tell me',
+        'Could you please tell me',
+        'Do you know',
+        'Can you tell me',
+        'Could you confirm',
+      ]) {
+        for (const wh of ['which exit', 'where', 'when', 'what time']) {
+          const exit = ['which exit', 'where'].includes(wh);
+          const text = start + ' ' + wh + ' the ' + noun + ' ' + verb + (exit ? ' from?' : '?');
+          const { verdict, journey } = evaluateJourney(t, {}, question, { text }, false);
+          assert.equal(verdict.outcome, 'target', text);
+          assert.deepEqual(dimensions(verdict.targets), [writing, grammar]);
+          assert.deepEqual(journey, exit ? { exit: 4 } : { departure: '09:20' });
+          assert.equal(verdict.evidenceContext, exit ? 'exit' : 'departure');
+        }
+      }
+    }
+  }
+  for (const [name, text] of [
+    ['ask', 'Could you tell me whether the elevator is working?'],
+    ['ask', 'Do you know if the lift works?'],
+    ['ask-guided', 'Do you know when the next train departs?'],
+    ['ask-confirm', 'Could you please tell me if the south entrance is open?'],
+    ['ask-later', 'Can you tell me which platform the next train departs from?'],
+    ['timetable-guided', 'The next train departs at eight twenty-five.'],
+    ['timetable-confirm', 'The next bus leaves at quarter to eleven.'],
+    ['timetable-later', 'The train departs at two twenty p.m.'],
+    [
+      'open-question-guided',
+      'The next train departs at 08:15. Can you tell me what time the next bus leaves?',
+    ],
+    ['open-question-confirm', 'The bus departs at 10:25. Do you know when the train departs?'],
+    [
+      'open-question-later',
+      'The next train leaves at 14:20. Could you confirm what time the bus leaves?',
+    ],
+  ])
+    assert.equal(assess(name, text).outcome, 'target', text);
+  for (const text of [
+    'The coach leaves at nine twenty.',
+    'The train departs at nine twenty.',
+    'The replacement bus leaves at 09:20 minutes.',
+    'The bus departs at half past nine.',
+    'The replacement bus leaves at quarter to ten.',
+    'The next replacement bus leaves at 9:20 p.m.',
+  ])
+    assert.notEqual(assess('timetable', text).outcome, 'target', text);
+  assert.notEqual(
+    assess('timetable-confirm', 'The replacement bus leaves at 10:45.').outcome,
+    'target',
+  );
+  for (const subway of ['Tube', 'Underground', 'subway'])
+    assert.equal(
+      assess(
+        'report',
+        'The ' + subway + ' is suspended between Holborn and Bank. Leave platform 1.',
+      ).outcome,
+      'target',
+    );
+  const fragment = current.challenges!.cloze_battle[5];
+  assert.equal(demonstratesTransportFragment(fragment, 'the next bus leaves'), false);
+  assert.ok(demonstratesTransportFragment(fragment, 'does the next train depart'));
+  for (const [i, text, expected] of [
+    [1, 'departs', 'target'],
+    [5, 'the next train departs', 'target'],
+    [5, 'the bus leaves', 'incorrect'],
+    [5, 'does the next train leave', 'incorrect'],
+  ] as const)
+    assert.equal(judgeAnswer(current.challenges!.cloze_battle[i], { text }), expected);
+});
+
+const wrongPlatform = 'The service is suspended between Holborn and Bank. Leave platform 2.';
+const wrongPassive = 'The service are suspended between Holborn and Bank. Leave platform 1.';
+const north = 'Could you tell me whether the north entrance is open?';
+const infinitive = 'Could you tell me which exit to use for the bus?';
+const directExit = 'Which exit should we use for the replacement bus?';
+const exitQuestion = 'Could you tell me which exit the replacement bus leaves from?';
+const inverted = 'Could you tell me which exit does the replacement bus leave from?';
+const timetableText = 'The replacement bus leaves at 09:20.';
+const wrongBackup =
+  'We will take the bus and arrive at 09:35. If the bus is full, we will take the bus and arrive at 09:40. When we arrive, we will call the office.';
+const update =
+  'The Tube is suspended. We cannot take the train at 09:15. We will take the replacement bus and expect to arrive at 09:35. If the bus is full, we will walk. The train may run at 09:40. When we arrive, we will call the office.';
+test('A whole-message comparison distinguishes transport facts, grammar, alternatives and unknown replies', () => {
+  for (const [name, text, error, dimension] of [
+    ['report', wrongPlatform, 'transport_access', writing],
+    ['report', wrongPassive, 'transport_passive', grammar],
+    [
+      'report',
+      'The service is suspended between Holborn and Oxford Circus. Leave platform 1.',
+      'transport_fact',
+      writing,
+    ],
+    [
+      'report-guided',
+      'The service are suspended between Bank and Liverpool Street. Leave platform 3.',
+      'transport_passive',
+      grammar,
+    ],
+    ['timetable', 'The next replacement bus departs at 9:25 a.m.', 'transport_clock', writing],
+    ['timetable', 'The train departs at nine twenty.', 'transport_fact', writing],
+    ['timetable', 'The bus leave at 09:20.', 'transport_verb', grammar],
+    ['choose', 'We will take the train at 09:20 and arrive at 09:35.', 'transport_fact', writing],
+    [
+      'choose',
+      'We will take the replacement bus at 09:20 and arrive at 09:45.',
+      'transport_clock',
+      writing,
+    ],
+    ['choose', 'We will walks at 09:15 and arrive at 09:40.', 'will_base', grammar],
+    ['revise', wrongBackup, 'transport_trigger', writing],
+    [
+      'revise',
+      wrongBackup
+        .replace('we will take the bus and arrive at 09:40', 'we will walk and arrive at 09:40')
+        .replace('bus is full', 'path is closed'),
+      'transport_trigger',
+      writing,
+    ],
+    ['when', 'When we arrive, we will call Sam.', 'transport_fact', writing],
+    ['when', 'When we will arrive, we will call the office.', 'transport_link', grammar],
+    ['precaution', 'We will take a map because the path is closed.', 'transport_link', grammar],
+    ['precaution', 'We will take a map in case the bus is late.', 'transport_trigger', writing],
+    ['reason', 'We will walk because the station are closed.', 'transport_verb', grammar],
+    ['reason', 'We will walk because the train is delayed.', 'transport_fact', writing],
+    ['ask', inverted, 'indirect_order', grammar],
+    ['ask', 'Could you tell me when does the bus leave?', 'indirect_order', grammar],
+    ['ask', 'Could you tell me whether is the lift working?', 'indirect_order', grammar],
+    ['ask', 'Could you tell me when the train leaves?', 'transport_fact', writing],
+    ['ask-guided', 'Could you tell me when the train leave?', 'transport_verb', grammar],
+    ['ask-confirm', north, 'transport_access', writing],
+    [
+      'check',
+      'So, if I understand correctly, we use Exit 5 and the elevator is working.',
+      'transport_access',
+      writing,
+    ],
+    [
+      'check',
+      'So, if I understand correctly, we use Exit 4 and the lift are working.',
+      'transport_verb',
+      grammar,
+    ],
+    [
+      'open-question',
+      'The bus leaves at nine twenty. The train will leave at nine forty.',
+      'transport_certainty',
+      writing,
+    ],
+    [
+      'open-question',
+      'The bus leaves at 09:30. Could you tell me when the train leaves?',
+      'transport_clock',
+      writing,
+    ],
+    ['send', update.replace('may run', 'will run'), 'transport_certainty', writing],
+    ['send', update.replace('09:40', '09:41'), 'transport_clock', writing],
+    ['send', update.replace('If the bus', 'When the bus'), 'transport_link', grammar],
+    ['send', update.replace('is suspended', 'are suspended'), 'transport_passive', grammar],
+    ['send', 'The Tube is suspended.', 'transport_relay', writing],
+  ]) {
+    const verdict = assess(name, text);
+    assert.deepEqual(
+      [verdict.outcome, verdict.error, dimensions(verdict.targets)],
+      ['incorrect', error, [dimension]],
+      text,
+    );
+  }
+  for (const [name, text] of [
+    ['ask', infinitive],
+    ['ask', directExit],
+    ['timetable', 'The next replacement bus will depart at nine twenty.'],
+    ['report', 'They have suspended the service between Holborn and Bank. Leave platform 1.'],
+  ]) {
+    const verdict = assess(name, text);
+    assert.deepEqual(
+      [verdict.outcome, verdict.error, dimensions(verdict.targets)],
+      ['communication_only', undefined, [writing]],
+      text,
+    );
+  }
+  for (const name of ['ask', 'report', 'when', 'revise', 'send']) {
+    const unknown = assess(name, 'Maybe Robin and a bus at 9:20?');
+    assert.deepEqual(
+      [unknown.outcome, unknown.error, unknown.targets],
+      ['ungradable', undefined, []],
+    );
+  }
+});
+
+async function atTask(name: string, old = false) {
+  const d = device(old ? pack : latest.pack);
+  const item = old ? step(name) : task(name);
+  await play(
+    d,
+    (old ? missions : scenes).find((m) => m.steps.includes(item))!,
+    'study',
+    0,
+    false,
+    item.id,
+  );
+  const token = (await d.study()).active!.token;
+  const mastery = (dimension: typeof writing | typeof grammar) =>
+    getUnifiedMastery(d.state().unifiedLearning, item.exercise.skillId, dimension);
+  const review = (dimension: typeof writing | typeof grammar, op?: unknown) =>
+    d.engine.request<QuickReviewState>(
+      '/v1/reviews/quick?chapter=london&source=unified&target=' +
+        encodeURIComponent(dimension + ':' + item.exercise.skillId),
+      op,
+    );
+  const attempt = async (text: string) => {
+    const view = await d.study({ action: 'answer', token, answer: { text } });
+    const receipt = evidence(d, token);
+    assert.equal(receipt.outcome, view.active?.result?.outcome);
+    assert.equal(receipt.error, view.active?.result?.errorType);
+    await d.study({ action: 'answer', token, answer: { text } });
+    assert.deepEqual(
+      d.state().unifiedLearning.evidence.filter((e) => e.id === token),
+      [receipt],
+    );
+    return receipt;
+  };
+  return { d, token, mastery, review, attempt };
+}
+
+test('Core 8 Study and adaptive review isolate facts and forms through independent confirmation and delayed transfer', async () => {
+  for (const [name, text, dimension, error, family] of [
+    ['report', wrongPlatform, writing, 'transport_access', 'platform'],
+    ['report', wrongPassive, grammar, 'transport_passive', 'report'],
+    ['timetable', 'The bus leaves at 21:20.', writing, 'transport_clock', 'timetable'],
+    ['timetable', 'The bus leave at nine twenty.', grammar, 'transport_verb', 'timetable'],
+    ['ask', inverted, grammar, 'indirect_order', 'ask'],
+    ['ask', 'Do you know when the train departs?', writing, 'transport_fact', 'ask'],
+    ['when', 'When we will arrive, we will call the office.', grammar, 'transport_link', 'when'],
+    ['choose', 'We will walks at 09:15 and arrive at 09:40.', grammar, 'will_base', 'choose'],
+    ['send', 'The Tube is suspended.', writing, 'transport_relay', 'send'],
+    ['revise', wrongBackup, writing, 'transport_trigger', 'revise'],
+    ['send', update.replace('may run', 'will run'), writing, 'transport_certainty', 'send'],
+  ] as const) {
+    const { d, attempt, review, mastery } = await atTask(name);
+    const other = dimension === writing ? grammar : writing;
+    const before = mastery(other);
+    const wrong = await attempt(text);
+    assert.deepEqual(
+      [wrong.outcome, wrong.error, dimensions(wrong.targets)],
+      ['incorrect', error, [dimension]],
+      text,
+    );
+    assert.deepEqual(mastery(other), before, text);
+    assert.deepEqual(mastery(dimension).pendingErrors, [error]);
+    assert.equal(mastery(dimension).independentSuccesses, 0);
+    const next = (op?: unknown) => review(dimension, op);
+    for (const stage of ['guided', 'confirm', 'later']) {
+      if (stage === 'later') d.tick();
+      const view = await next();
+      const variant = task(family + '-' + stage);
+      assert.equal(view.exerciseId, variant.id, error + ' ' + stage);
+      const answer = { text: variant.exercise.acceptedAnswers[0] };
+      const result = await next({ action: 'answer', token: view.token, answer });
+      assert.equal(result.result?.outcome, 'target', variant.id);
+      const receipt = evidence(d, view.token);
+      assert.equal(receipt.independent, stage !== 'guided');
+      const record = mastery(dimension);
+      assert.deepEqual(record.pendingErrors, stage === 'guided' ? [error] : []);
+      assert.equal(
+        record.independentSuccesses,
+        stage === 'guided' ? 0 : stage === 'confirm' ? 1 : 2,
+      );
+      if (stage !== 'later') assert.deepEqual(receipt.remediates, [error]);
+      if (stage === 'guided')
+        assert.equal(record.remediationSupport[error]?.exerciseId, variant.id);
+      else assert.deepEqual(record.remediationSupport, {});
+      if (family === 'platform') assert.deepEqual(mastery(grammar), before);
+      await next({ action: 'dismiss', token: view.token });
+    }
+  }
+});
+
+test('A communicative answer never clears a pending indirect form. The addressed entrance remains a separate review', async () => {
+  const { d, review, attempt, mastery } = await atTask('ask');
+  await attempt(inverted);
+  const submit = async (text: string, id: string) => {
+    const view = await review(grammar);
+    assert.equal(view.exerciseId, 'london-ask-' + id);
+    await review(grammar, { action: 'answer', token: view.token, answer: { text } });
+    const receipt = evidence(d, view.token);
+    await review(grammar, { action: 'dismiss', token: view.token });
+    return receipt;
+  };
+  await submit('Do you know what time the next train departs?', 'guided');
+  const alternative = await submit('Is the south entrance open?', 'confirm');
+  assert.equal(alternative.outcome, 'communication_only');
+  assert.equal(alternative.languageOutcome, undefined);
+  assert.deepEqual(dimensions(alternative.targets), [writing]);
+  assert.deepEqual(mastery(grammar).pendingErrors, ['indirect_order']);
+  assert.equal(mastery(grammar).independentSuccesses, 0);
+  assert.equal(mastery(writing).communicationSuccesses, 1);
+  const confirmation = await submit(
+    'Could you please tell me which platform the next train departs from?',
+    'later',
+  );
+  assert.equal(confirmation.independent, true);
+  assert.deepEqual(mastery(grammar).pendingErrors, []);
+  assert.equal(mastery(grammar).independentSuccesses, 1);
+  const second = await atTask('ask');
+  await second.attempt(inverted);
+  for (const text of ['Do you know when the train leaves?', north]) {
+    const v = await second.review(grammar);
+    await second.review(grammar, { action: 'answer', token: v.token, answer: { text } });
+    await second.review(grammar, { action: 'dismiss', token: v.token });
+  }
+  assert.deepEqual(second.mastery(writing).pendingErrors, ['transport_access']);
+  assert.deepEqual(second.mastery(grammar).pendingErrors, ['indirect_order']);
+  assert.equal(second.mastery(grammar).incorrectAttempts, 1);
+  assert.ok(second.mastery(grammar).remediationSupport.indirect_order);
+  const independent = await second.review(grammar);
+  assert.equal(independent.exerciseId, 'london-ask-later');
+  await second.review(grammar, {
+    action: 'answer',
+    token: independent.token,
+    answer: { text: 'Do you know which platform the train leaves from?' },
+  });
+  assert.deepEqual(second.mastery(grammar).pendingErrors, []);
+  assert.deepEqual(second.mastery(writing).pendingErrors, ['transport_access']);
+});
+
+test('Natural questions preserve other facts, prevent repeat credit and permit a finite retry before check-back', async () => {
+  const bus = await atTask('timetable');
+  const passed = await bus.attempt(timetableText);
+  assert.deepEqual(
+    [passed.outcome, passed.error, dimensions(passed.targets)],
+    ['target', undefined, [writing, grammar]],
+  );
+  for (const text of [infinitive, directExit]) {
+    const { d, token, attempt, mastery } = await atTask('ask');
+    const event = await attempt(text);
+    assert.deepEqual(
+      [event.outcome, event.error, dimensions(event.targets)],
+      ['communication_only', undefined, [writing]],
+    );
+    assert.equal(mastery(grammar).independentSuccesses, 0);
+    assert.equal(mastery(writing).communicationSuccesses, 1);
+    assert.equal(mastery(writing).independentSuccesses, 0);
+    assert.equal((await d.study()).journey?.exit, undefined);
+    const retry = await d.study({ action: 'retry', token });
+    const answered = await d.study({
+      action: 'answer',
+      token: retry.active!.token,
+      answer: { text: exitQuestion },
+    });
+    assert.equal(answered.journey?.exit, 4);
+    assert.equal(
+      travelStoryReply(task('ask'), answered.active!)?.line.en,
+      'Use Exit Four. The bus stop is just outside.',
+    );
+    assert.equal(mastery(grammar).independentSuccesses, 0);
+  }
+  const { d, attempt, token, mastery } = await atTask('ask');
+  const correct = await attempt(exitQuestion);
+  assert.equal(correct.practiceKey, 'exit');
+  assert.equal(mastery(grammar).independentSuccesses, 1);
+  const q = (token: string, text: string) => d.study({ action: 'answer', token, answer: { text } });
+  const next = await d.study({ action: 'advance', token });
+  const repeat = await q(
+    next.active!.token,
+    'Do you know where the next replacement bus departs from?',
+  );
+  assert.equal(repeat.active?.result?.outcome, 'ungradable');
+  assert.deepEqual(evidence(d, next.active!.token).targets, []);
+  assert.equal(repeat.journey?.lift, undefined);
+  assert.equal(mastery(grammar).independentSuccesses, 1);
+  const follow = await d.study({ action: 'retry', token: repeat.active!.token });
+  const lift = await q(follow.active!.token, 'Do you know if the elevator works?');
+  assert.deepEqual(lift.journey, { exit: 4, lift: 'working' });
+  assert.equal(
+    travelStoryReply(task('ask'), lift.active!)?.line.en,
+    'Yes, the lift is working. You can use it now.',
+  );
+  const readback = await d.study({ action: 'advance', token: lift.active!.token });
+  assert.equal(readback.active?.stepId, 'london-check');
+  const confirmed = await q(
+    readback.active!.token,
+    'So, if I understand correctly, we use Exit 4 and the elevator is working.',
+  );
+  assert.equal(confirmed.journey?.checked, true);
+});
+
+test('Both Core 8 routes survive restart, export and restore. A message for the other plan earns no form error', async () => {
+  for (const [source, branch] of [
+    ['study', 0],
+    ['story', 1],
+  ] as const) {
+    const d = device(latest.pack);
+    for (const m of scenes) await play(d, m, source, branch);
+    const saved = (await d[source]()).journey!;
+    assert.equal(saved.sent, task('send').exercise.acceptedAnswers[branch]);
+    assert.deepEqual(saved.revised, current.chapter.transport!.plans[branch]);
+    for (const name of ['revise', 'send']) {
+      const s = task(name);
+      const { journey, verdict } = evaluateJourney(
+        current.chapter.transport!,
+        saved,
+        s,
+        { text: s.exercise.acceptedAnswers[1 - branch] },
+        false,
+      );
+      assert.deepEqual(journey, saved);
+      assert.deepEqual(
+        [verdict.error, dimensions(verdict.targets)],
+        ['transport_trigger', [writing]],
+      );
+    }
+    assert.ok(
+      d
+        .state()
+        .chapterReviewArchive?.london.practice.some(
+          ({ step }) => step.errorTargets?.transport_passive,
+        ),
+    );
+  }
+});
+
+test('Core 7 corrections require the original matching fingerprint, preserve attempts and replay idempotently after backup restore', async () => {
+  for (const [name, text, diagnosis, targets, effective] of [
+    ['report', wrongPlatform, 'transport_access', [writing], 'incorrect'],
+    ['report', wrongPassive, 'transport_passive', [grammar], 'incorrect'],
+    ['timetable', timetableText, undefined, [], 'ungradable'],
+    ['ask', exitQuestion, undefined, [], 'ungradable'],
+    ['ask', infinitive, undefined, [writing], 'communication_only'],
+    ['ask', 'When does the next bus leave?', undefined, [writing], 'communication_only'],
+    ['ask', inverted, 'indirect_order', [grammar], 'incorrect'],
+  ] as const) {
+    const { d, attempt, mastery, token } = await atTask(name, true);
+    const original = await attempt(text);
+    const backup = await d.engine.request('/v1/me/export');
+    const saved = d.state();
+    const raw = saved.attempts[token];
+    assert.equal(original.materialVersion, 'london:7');
+    assert.equal(JSON.parse(raw.fingerprint).answer.text, text);
+    if ([exitQuestion, timetableText].includes(text)) assert.equal(original.outcome, 'incorrect');
+    if (text === infinitive) assert.equal(original.outcome, 'target');
+    d.restart(latest.pack);
+    await d.study();
+    const fixed = evidence(d, token);
+    assert.deepEqual(fixed.previousIdentity?.targets, original.targets, text);
+    assert.equal(fixed.previousIdentity?.error, original.error);
+    assert.deepEqual(
+      [fixed.error, dimensions(fixed.targets), fixed.languageOutcome ?? fixed.outcome],
+      [diagnosis, targets, effective],
+      text,
+    );
+    for (const key of [
+      'id',
+      'outcome',
+      'timestamp',
+      'materialVersion',
+      'contextId',
+      'independent',
+      'aids',
+    ] as const)
+      assert.deepEqual(fixed[key], original[key]);
+    assert.deepEqual(d.state().attempts[token], raw);
+    assert.equal(mastery(grammar).independentSuccesses, 0);
+    assert.equal(mastery(writing).independentSuccesses, 0);
+    assert.deepEqual(mastery(grammar).pendingErrors, targets[0] === grammar ? [diagnosis] : []);
+    assert.deepEqual(
+      mastery(writing).pendingErrors,
+      diagnosis && targets[0] === writing ? [diagnosis] : [],
+    );
+    await d.engine.request('/v1/me/import', { backup });
+    assert.deepEqual(evidence(d, token), fixed);
+    const upgraded = await d.engine.request('/v1/me/export');
+    await d.engine.request('/v1/me/import', { backup: upgraded });
+    d.restart();
+    await d.study();
+    assert.deepEqual(evidence(d, token), fixed);
+    assert.deepEqual(d.state().attempts[token], raw);
+    const mismatch = structuredClone(saved);
+    mismatch.attempts[token].fingerprint = JSON.stringify({
+      ...JSON.parse(raw.fingerprint),
+      clientAttemptId: 'different-attempt',
+    });
+    d.restart(latest.pack, mismatch);
+    await d.study();
+    assert.deepEqual(evidence(d, token), original);
+    const incomplete = structuredClone(saved);
+    delete incomplete.attempts[token];
+    d.restart(latest.pack, incomplete);
+    await d.study();
+    assert.deepEqual(evidence(d, token), original);
+  }
+  const old = await atTask('ask', true);
+  await old.attempt(inverted);
+  let last = '';
+  for (const text of ['Do you know when the train leaves?', north]) {
+    const view = await old.review(writing);
+    last = view.token;
+    await old.review(writing, { action: 'answer', token: last, answer: { text } });
+    await old.review(writing, { action: 'dismiss', token: last });
+  }
+  assert.equal(evidence(old.d, last).error, 'indirect_order');
+  old.d.restart(latest.pack);
+  await old.d.study();
+  assert.equal(evidence(old.d, last).error, 'transport_access');
+  assert.deepEqual(dimensions(evidence(old.d, last).targets), [writing]);
+  assert.deepEqual(old.mastery(grammar).pendingErrors, ['indirect_order']);
+  assert.deepEqual(old.mastery(writing).pendingErrors, ['transport_access']);
+  const { d, attempt, token } = await atTask('revise', true);
+  const original = await attempt(wrongBackup);
+  d.restart(latest.pack);
+  await d.study();
+  assert.deepEqual(evidence(d, token), original);
+});
+
+test('The Core 7 desk draft, earlier answer, hint and current step survive Core 8 installation and restore', async () => {
+  const { d, attempt, token } = await atTask('ask', true);
+  await attempt('Could you tell me where the bus stop is?');
+  const next = (await d.study({ action: 'advance', token })).active!.token;
+  const answer = { text: 'Could you tell me whether the elevator' };
+  await d.study({ action: 'hint', token: next });
+  await d.study({ action: 'draft', token: next, answer });
+  d.restart(latest.pack);
+  const backup = await d.engine.request('/v1/me/export');
+  await d.engine.request('/v1/me/import', { backup });
+  const resumed = await d.study();
+  assert.equal(resumed.active?.stepId, 'london-ask');
+  assert.deepEqual(resumed.active?.answer, answer);
+  assert.ok(resumed.active?.hint);
+  assert.equal(resumed.journey?.exit, 4);
+  const view = await d.study({
+    action: 'answer',
+    token: resumed.active!.token,
+    answer: { text: 'Do you know if the elevator works?' },
+  });
+  assert.equal(view.journey?.lift, 'working');
+  assert.equal(evidence(d, resumed.active!.token).independent, false);
 });

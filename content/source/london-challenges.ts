@@ -54,7 +54,7 @@ const prompts: [Topic, string, string, string, string, string][] = [
   [
     'confirm-info',
     'confirm-info',
-    'Pregunta cuándo sale el tren. Usa the train y leaves.',
+    'Pregunta cuándo sale el tren. Incluye el sujeto y el verbo en presente.',
     'Could you tell me when ___?',
     'the train leaves',
     'does the train leave',
@@ -140,7 +140,9 @@ function challenge(
         : 'desk',
     topic,
     key,
-    passage ? [passage] : [sentence!, right, ...(cloze ? [] : [other])],
+    passage
+      ? [passage]
+      : [sentence!, right, ...(cloze ? (right === 'leaves' ? ['departs'] : []) : [other])],
   );
   return {
     id,
@@ -149,7 +151,13 @@ function challenge(
     promptEs,
     difficulty: 4,
     transportEnglish: true,
-    acceptedAnswers: cloze && right === 'whether' ? [right, 'if'] : [right],
+    ...(cloze && right === 'the train leaves' && { transportForms: { train: true as const } }),
+    acceptedAnswers:
+      cloze && right === 'whether'
+        ? [right, 'if']
+        : cloze && right === 'leaves'
+          ? [right, 'departs']
+          : [right],
     feedbackEs: unit(topic).lesson.grammar!.explanationEs,
     dimension: cloze ? 'grammar_production' : 'grammar_understanding',
     ...(sentence && { sentence }),

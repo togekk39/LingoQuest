@@ -382,6 +382,7 @@ const archivedPracticeSchema = stepSchema
     requires: z.array(referenceSchema).min(1).max(150),
     targets: rpgAssessmentTargetsSchema.optional(),
     answerEvidence: rpgAnswerEvidenceSchema.optional(),
+    errorTargets: z.record(learningErrorSchema, rpgAssessmentTargetsSchema).optional(),
   })
   .strict();
 const chapterArchiveEntrySchema = z

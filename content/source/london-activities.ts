@@ -25,6 +25,43 @@ export type Item = {
   times?: number[];
   wrong?: string;
 };
+// Each column names the only errors that can affect that dimension.
+// Cada columna indica los únicos errores que pueden afectar esa dimensión.
+const assessment: Record<string, { facts: LearningError[]; forms: LearningError[] }> = {
+  report: { facts: ['transport_access', 'transport_fact'], forms: ['transport_passive'] },
+  platform: { facts: ['transport_access'], forms: [] },
+  timetable: { facts: ['transport_clock', 'transport_fact'], forms: ['transport_verb'] },
+  choose: { facts: ['transport_clock', 'transport_fact'], forms: ['will_base'] },
+  revise: {
+    facts: ['transport_trigger', 'transport_clock', 'transport_fact'],
+    forms: ['transport_link', 'will_base', 'transport_verb'],
+  },
+  when: { facts: ['transport_fact'], forms: ['transport_link', 'will_base', 'transport_verb'] },
+  precaution: {
+    facts: ['transport_trigger', 'transport_fact'],
+    forms: ['transport_link', 'will_base', 'transport_verb'],
+  },
+  reason: { facts: ['transport_fact'], forms: ['transport_link', 'will_base', 'transport_verb'] },
+  ask: {
+    facts: ['transport_access', 'transport_fact'],
+    forms: ['indirect_order', 'transport_verb'],
+  },
+  check: { facts: ['transport_access'], forms: ['transport_verb'] },
+  'open-question': {
+    facts: ['transport_certainty', 'transport_clock', 'transport_fact'],
+    forms: ['indirect_order', 'transport_verb'],
+  },
+  send: {
+    facts: [
+      'transport_relay',
+      'transport_clock',
+      'transport_trigger',
+      'transport_fact',
+      'transport_certainty',
+    ],
+    forms: ['transport_link', 'will_base', 'transport_verb', 'transport_passive'],
+  },
+};
 export const practice: TravelExerciseStep[] = [];
 type Stage = 'main' | 'guided' | 'confirm' | 'later' | 'practice';
 export function activity(
@@ -48,18 +85,26 @@ export function activity(
     : distractors
       ? ('reading' as const)
       : ('writing' as const);
-  const related: Record<string, LearningError[]> = {
-    report: ['transport_fact'],
-    choose: ['transport_fact'],
-    revise: ['transport_clock', 'transport_link'],
-    'open-question': ['indirect_order', 'transport_clock'],
-    send: ['transport_clock', 'transport_link', 'transport_trigger', 'transport_certainty'],
+  const policy = assessment[name];
+  const errors = policy ? [...policy.facts, ...policy.forms] : [error];
+  const remediates = name === 'report' ? errors.filter((e) => e !== 'transport_access') : errors;
+  const replacement =
+    stage === 'main' &&
+    ['timetable', 'choose', 'revise', 'ask', 'open-question', 'send'].includes(name);
+  const transportForms = {
+    ...(replacement
+      ? { bus: 'replacement' as const }
+      : ['timetable', 'open-question'].includes(name) && { bus: 'scheduled' as const }),
+    ...(['timetable', 'ask', 'open-question'].includes(name) && { train: true as const }),
   };
-  const errors = [error, ...(related[name] ?? [])];
   const position = (name.length + ['main', 'guided', 'confirm', 'later'].indexOf(stage)) % 3;
   const options = distractors?.slice();
   options?.splice(position, 0, answers[0]);
-  const grammar = !options && !['route', 'check', 'certainty', 'relay'].includes(key);
+  const grammar = policy
+    ? policy.forms.length > 0
+    : !options && !['route', 'check', 'certainty', 'relay'].includes(key);
+  const task = { targetId: skillId, dimension: skill };
+  const form = { targetId: skillId, dimension: 'grammar_production' as const };
   return {
     id,
     type: 'exercise',
@@ -71,10 +116,12 @@ export function activity(
       passage ?? '',
       ...(!options ? [...answers, ...(alternative ?? []), ...(frames?.flat(2) ?? [])] : []),
     ]),
-    targets: [
-      { targetId: skillId, dimension: skill },
-      ...(grammar ? [{ targetId: skillId, dimension: 'grammar_production' as const }] : []),
-    ],
+    targets: grammar ? [task, form] : [task],
+    ...(policy && {
+      errorTargets: Object.fromEntries(
+        errors.map((e) => [e, [policy.forms.includes(e) ? form : task]]),
+      ),
+    }),
     ...(audio && { audio, transcript: audio, listeningButton: 'Escuchar el mensaje' }),
     ...(review && {
       reviewMissionId: missionId(scene),
@@ -92,6 +139,7 @@ export function activity(
       ...(!options &&
         key !== 'confirm-info' &&
         key !== 'certainty' && { answerIntent: 'statement' as const }),
+      ...(policy && { transportForms }),
       ...(times && { clockMinutes: times }),
       ...(frames && { messageFrames: frames }),
       ...(alternative && {
@@ -115,7 +163,7 @@ export function activity(
         skill,
         evidence: stage === 'later' ? 'transfer' : options ? 'understanding' : 'production',
         errors,
-        ...(review && { remediates: errors }),
+        ...(review && { remediates }),
         ...(guided && { guided: true as const }),
         ...(data.wrong && { errorAnswers: { [error]: [data.wrong] } }),
         ...(options && {

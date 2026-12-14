@@ -50,8 +50,7 @@ export const ask = [
   indirect(
     'which exit leads to the bus stop',
     'which exit we need for the bus',
-    'which exit to use for the bus',
-    'where the replacement bus leaves from',
+    'where the bus leaves from',
     'where the bus stop is',
     'which exit we should use for the bus',
     'which exit the bus leaves from',
@@ -64,20 +63,19 @@ export const ask = [
     'if the lift is open',
     'whether the lift is open',
   ),
-  indirect(
-    'when the next bus leaves',
-    'when the bus leaves',
-    'what time the bus leaves',
-    'what time the next bus leaves',
-    'when the replacement bus leaves',
-  ),
+  indirect('when the bus leaves', 'what time the bus leaves'),
 ];
 export const direct = [
   'Which exit leads to the bus stop?',
   'Where is the bus stop?',
   'Is the lift working?',
   'Does the lift work?',
-  'When does the next bus leave?',
+  ...indirect('which exit to use for the bus', 'which exit to take for the bus'),
+  'Which exit should we use for the bus?',
+  'Which exit do we need for the bus?',
+  'Which exit does the bus leave from?',
+  'Where does the bus leave from?',
+  'What time does the bus leave?',
   'When does the bus leave?',
 ];
 export function timetable(vehicle: string, time: number) {
@@ -106,6 +104,7 @@ export function passive(from: string, to: string, platform: number): Item {
         ),
     ),
     alternative: [
+      'They have suspended the service ' + section + '. Leave platform ' + platform + '.',
       'No service ' + section + '. Leave platform ' + platform + '.',
       'A signal fault has stopped trains ' + section + '. Leave platform ' + platform + '.',
     ],
@@ -114,9 +113,7 @@ export function passive(from: string, to: string, platform: number): Item {
 }
 type Leg = typeof bus;
 function action(route: Leg['route']) {
-  return route === 'bus'
-    ? ['take the replacement bus', 'take the bus', 'catch the bus']
-    : ['walk', 'go on foot'];
+  return route === 'bus' ? ['take the bus', 'catch the bus'] : ['walk', 'go on foot'];
 }
 function arrival(route: Leg, departure: boolean) {
   return action(route.route).flatMap((verb) =>

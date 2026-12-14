@@ -175,6 +175,10 @@ export const learningErrorFeedback: Record<LearningError, string> = {
   hong_kong_interview_fact: 'Verifica el nombre, la disponibilidad y el ejemplo en la ficha.',
   hong_kong_interview_form:
     'Usa would like to + verbo base y el pasado simple para contar el ejemplo.',
+  transport_passive:
+    'Con un servicio en singular usa is y el participio suspended. Con varios servicios usa are.',
+  transport_verb:
+    'Revisa el verbo que concuerda con el sujeto. The train leaves, the lift works, the entrance is open.',
   transport_fact:
     'Vuelve al aviso más reciente. Comprueba el servicio, la causa y el tramo afectado.',
   transport_access:
@@ -299,6 +303,10 @@ export function findLearningError(
   );
   if (explicit) return explicit;
   if (target.contextId.startsWith('london.') && target.errors?.length) {
+    // Only older packs used a family fallback. Reviewed forms need the complete exercise.
+    // Solo los paquetes anteriores usan la categoría general. Las formas revisadas requieren la actividad completa.
+    if (target.errors.some((e) => ['transport_verb', 'transport_passive', 'will_base'].includes(e)))
+      return;
     const value = (answer.text ?? '').toLowerCase();
     const checks = (error: LearningError) => target.errors?.includes(error);
     if (

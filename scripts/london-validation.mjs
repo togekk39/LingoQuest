@@ -10,12 +10,68 @@ const { canonicalStringify, sha256Hex, parseChapterPack, parseVoicePackManifest 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
 const packs = 'apps/mobile/public/chapter-packs/';
-const entry = JSON.parse(read(packs + 'catalog-v29.json')).chapters.london;
-const body = read(packs + '7/london.json');
+const entry = JSON.parse(read(packs + 'catalog-v30.json')).chapters.london;
+const body = read(packs + '8/london.json');
 assert.equal(sha256Hex(body), entry.sha256);
 const core = parseChapterPack(body, 'london');
-const voices = parseVoicePackManifest(read(packs + 'voice/london/3.json'), entry.voicePack);
+const voices = parseVoicePackManifest(read(packs + 'voice/london/4.json'), entry.voicePack);
+const prior = JSON.parse(read(packs + 'catalog-v29.json')).chapters.london;
+const previousVoices = parseVoicePackManifest(read(packs + 'voice/london/3.json'), prior.voicePack);
+for (const field of ['assets', 'chunks', 'aliases'])
+  assert.deepEqual(voices[field], previousVoices[field]);
+assert.deepEqual(voices.compatibleChapters.london, [6, 7, 8]);
+const reportPath = 'docs/PHASE_5D_LONDON_VOICE_QUALITY.json';
+const report = JSON.parse(read(reportPath));
+for (const [id, review] of Object.entries(report.quality))
+  assert.equal(voices.assets[id].sha256, review.sha256);
+const assets = Object.values(voices.assets);
+const reuse = {
+  coreRevision: core.revision,
+  voiceRevision: voices.revision,
+  compatibleCores: voices.compatibleChapters.london,
+  priorManifestSha256: prior.voicePack.sha256,
+  manifestSha256: entry.voicePack.sha256,
+  retainedIdentities: assets.length,
+  retainedFiles: new Set(assets.map((a) => a.sha256)).size,
+  retainedChunks: voices.chunks.length,
+  newRecordings: 0,
+  assetBytes: entry.voicePack.totalAssetBytes,
+};
+if (process.argv.includes('--verify')) assert.deepEqual(report.reuse, reuse);
+else writeFileSync(new URL(reportPath, root), JSON.stringify({ ...report, reuse }, null, 2) + '\n');
 const { chapter, practice, audit, supportingLessons: lessons, challenges, adventure } = core.story;
+const formErrors = new Set([
+  'indirect_order',
+  'transport_verb',
+  'transport_passive',
+  'will_base',
+  'transport_link',
+]);
+const mixed = chapter.missions
+  .flatMap((m) => m.steps)
+  .filter((step) => step.exercise?.transportForms);
+assert.equal(mixed.length, 11);
+for (const step of [...mixed, ...practice.filter((step) => step.exercise.transportForms)]) {
+  const e = step.exercise;
+  assert.deepEqual(Object.keys(step.errorTargets).sort(), [...e.learning.errors].sort());
+  for (const [error, targets] of Object.entries(step.errorTargets)) {
+    const dimension = formErrors.has(error) ? 'grammar_production' : 'writing';
+    assert.deepEqual(targets, [{ dimension, targetId: e.skillId }], step.id + ' ' + error);
+    for (const stage of ['guided', 'confirm', 'later']) {
+      assert.ok(
+        practice.some(
+          (candidate) =>
+            candidate.id.endsWith('-' + stage) &&
+            candidate.exercise.learning.remediates?.includes(error) &&
+            candidate.errorTargets?.[error]?.some(
+              (t) => t.targetId === e.skillId && t.dimension === dimension,
+            ),
+        ),
+        step.id + ' ' + error + ' ' + stage,
+      );
+    }
+  }
+}
 assert.equal(chapter.missions.length, 5);
 assert.equal(chapter.exitForms, undefined);
 const links = new Map(lessons.map((l) => [l.id, l.grammar.prerequisiteSkillIds]));
@@ -55,7 +111,10 @@ const rows = [
     'error_repair_error_refuerzo',
     'help_ayuda',
     'npc_replies_respuestas',
-    'voice_3_asset_ids_audios',
+    'voice_4_asset_ids_audios',
+    'forms_variantes',
+    'error_targets_objetivos_por_error',
+    'remediates_refuerza',
     'sha256',
   ],
 ];
@@ -139,6 +198,9 @@ function record(
     ex?.feedbackEs,
     list(replies?.map((r) => r.speaker + ' · ' + r.line.en)),
     list([...new Set(audio.map((r) => r.current_asset_id))]),
+    ex?.transportForms ? JSON.stringify(ex.transportForms) : '',
+    source.errorTargets ? JSON.stringify(source.errorTargets) : '',
+    list(ex?.learning?.remediates),
     digest ?? sha256Hex(canonicalStringify(source)),
   ]);
 }

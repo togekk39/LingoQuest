@@ -43,3 +43,11 @@ Android permite grabar una frase en el dispositivo para escucharla y compararla.
 ## Alcance de una respuesta y una salida
 
 Usa `answerEvidence` cuando las alternativas correctas demuestren objetivos distintos. Limita `communication_only` a comunicación escrita si el objetivo requiere ambas estructuras. El error gramatical sigue pendiente hasta una demostración independiente en otro caso. Al ajustar objetivos sin sustento conserva intento, fecha, material, resultado original y `previousIdentity`. Registra exposición, primer éxito, reevaluación con otra versión y retención diferida aparte de los ensayos. Repetir una tarea expuesta no acredita independencia. [Ejemplos de Toronto](PHASE_5D_TORONTO_VALIDATION.es-419.md)
+
+## Evidencia de una tarea mixta
+
+Evalúa por separado los hechos, la forma solicitada y el resultado comunicativo. Usa combinaciones compartidas de palabras y estructuras enseñadas según su contexto. Compara la respuesta completa con la ruta guardada. Un error de forma comprobado afecta el objetivo gramatical correspondiente. Un dato equivocado afecta la dimensión pertinente de la tarea. Ninguno acredita la tarea completa. Si se comprueban ambos, registra solo hallazgos respaldados. El evento actual admite un solo error y prioriza una corrección de forma demostrable. Si el mensaje no se reconoce, solicita una aclaración sin asignar un diagnóstico.
+
+Usa el mismo mecanismo para seleccionar objetivos en respuestas comunes, repasos y viajes. Distingue la comunicación escrita de la producción independiente. Por ejemplo, preguntar qué salida usar cumple una función útil sin demostrar el orden del sujeto y el verbo conjugado en una interrogativa indirecta. Comprueba el resultado efectivo guardado y la respuesta visible.
+
+Para una revisión inmutable, corrige únicamente contextos recuperables con huella de envío, actividad, material, versión y resultado coincidentes. Conserva el intento y el resultado original. Guarda los objetivos anteriores y los campos diagnósticos modificados en `previousIdentity`. Retira las cargas refutadas sin otorgar aciertos independientes. Comprueba que repetir la migración e importar la copia sean operaciones idempotentes. Conserva el historial ambiguo para una nueva confirmación.

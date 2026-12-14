@@ -37,3 +37,9 @@ An installed pack provides media-dependent practice. The local review archive pr
 ## Independent reassessment
 
 The ordinary review queue can repeat practice. Never return an exposed exit form as independent work. After failure, practice each missing modality without disclosing unused content. Select an unseen form in the same stage. `reviewDate(first.finishedAt, 2)` schedules the delayed bank at seven full days. Additional rehearsal cannot shorten the wait. A delayed failure keeps the first pass. An empty bank offers practice and continued travel. [A2 regression matrix](PHASE_5D_TORONTO_VALIDATION.md)
+
+## Review only what the answer establishes
+
+Select support by target, dimension and identified error. Use the same scoped combinations as the original task with new facts. A platform error calls for interpreting a different notice. A passive error calls for choosing agreement and a participle in a different report. A direct question or a question with an infinitive cannot clear embedded finite order. If the learner asks about the wrong entrance during grammar confirmation, keep the form pending and route the new access error to the task dimension.
+
+Require guided practice, an unaided response in another context and a later transfer opportunity per error. Guidance records support without adding independent successes. Restrict a confirmation to its selected error. Verify that another pending error survives, that a replay adds no credit and that interrupted or restored sessions preserve prior support. Check the effective evidence, `pendingErrors`, `remediationSupport` and independent counts in the installed engine.

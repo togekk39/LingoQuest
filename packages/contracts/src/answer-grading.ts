@@ -7,6 +7,7 @@ export interface AnswerKey {
   clockHours?: number[];
   clockMinutes?: number[];
   transportEnglish?: true;
+  transportForms?: { bus?: 'replacement' | 'scheduled'; train?: true };
   messageFrames?: string[][][];
   answerIntent?: 'statement';
   correctOptionId?: string;
@@ -211,8 +212,19 @@ export function equivalentAnswerText(answer: string, model: string): boolean {
 
 type Equivalence = Pick<
   AnswerKey,
-  'clockHours' | 'clockMinutes' | 'transportEnglish' | 'messageFrames'
+  'clockHours' | 'clockMinutes' | 'transportEnglish' | 'transportForms' | 'messageFrames'
 >;
+
+// Opt in per notice. Keep vehicle, tense and agreement distinct.
+// Cada aviso habilita sus variantes. Se conservan vehículo, tiempo y concordancia.
+function serviceForms(forms: AnswerKey['transportForms'], key: string) {
+  if (!forms) return key;
+  if (forms.bus === 'replacement')
+    key = key.replace(/\bthe (?:next )?replacement bus\b/g, 'the bus');
+  if (forms.bus) key = key.replace(/\bthe next bus\b/g, 'the bus');
+  if (forms.train) key = key.replace(/\bthe next train\b/g, 'the train');
+  return key.replace(/\b(bus|train) (will )?depart(s?)\b/g, '$1 $2leave$3');
+}
 
 function phraseKey(exercise: Equivalence, text: string) {
   const timed = exercise.clockMinutes
@@ -222,7 +234,7 @@ function phraseKey(exercise: Equivalence, text: string) {
       : text;
   const key = timed ? expanded(normalizeAnswerText(timed)) : '';
   if (!exercise.transportEnglish) return key;
-  return key
+  return serviceForms(exercise.transportForms, key)
     .replace(/\b(?:underground|subway)\b/g, 'tube')
     .replace(
       /^((?:hi|hello|good morning),? )(?=the (?:tube|service|train service) is suspended\b)/,
@@ -251,12 +263,20 @@ function phraseKey(exercise: Equivalence, text: string) {
 export function exerciseAnswerKey(exercise: Equivalence, text: string) {
   const key = phraseKey(exercise, text);
   if (!key || !exercise.messageFrames) return key;
-  for (const [index, frame] of exercise.messageFrames.entries()) {
+  return matchMessageFrame(key, exercise.messageFrames, (phrase) => phraseKey(exercise, phrase));
+}
+
+export function matchMessageFrame(
+  key: string,
+  frames: string[][][],
+  normalize: (phrase: string) => string,
+) {
+  for (const [index, frame] of frames.entries()) {
     let remaining = new Set([key]);
     for (const alternatives of frame) {
       const next = new Set<string>();
       for (const phrase of alternatives) {
-        const part = phraseKey(exercise, phrase);
+        const part = normalize(phrase);
         for (const rest of remaining) {
           if (rest === part) next.add('');
           else if (rest.startsWith(part + ' ')) next.add(rest.slice(part.length + 1));

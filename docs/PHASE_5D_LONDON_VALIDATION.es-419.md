@@ -1,8 +1,52 @@
 # Fase 5D-4A · Validación de Londres B1
 
-[English](PHASE_5D_LONDON_VALIDATION.md) · [Registro de 167 elementos](PHASE_5D_LONDON_VALIDATION.items.tsv) · [PR en borrador e informe de compilación por commit](https://github.com/togekk39/LingoQuest/pull/44)
+[English](PHASE_5D_LONDON_VALIDATION.md) · [Registro de 170 elementos](PHASE_5D_LONDON_VALIDATION.items.tsv) · [PR en borrador e informe de compilación por commit](https://github.com/togekk39/LingoQuest/pull/44)
 
 Londres es la parada 10 de 20 y la primera aventura B1. Parte de Toronto #43 en `b2bfcb681957e3af0123ce137b51e3142ebb77e1`. Quien juega acompaña a Sam y Luz a un intercambio comunitario de fotografía. Ellis necesita ayuda para llegar a una entrevista cerca de Bank. Robin atiende las llamadas de información. La historia no exige tiempo límite, vidas, una prueba A2 ni una evaluación final B1. La evaluación de B1 corresponde a Tokio.
+
+## Corrección de aceptación desde Core 7
+
+La base es [4d989b8](https://github.com/togekk39/LingoQuest/commit/4d989b8fcf40d26861e62173191622f0758889c8). Las listas de ejemplos separadas omitían combinaciones válidas. El error predeterminado y el resultado del viaje podían extender un fallo a todas las dimensiones de la actividad. Core 8 comparte las reglas de servicio entre la evaluación y la selección de la respuesta. Para un servicio de reemplazo, *the bus*, *the next bus*, *the replacement bus* y *the next replacement bus* se refieren a la misma salida. El tren programado admite *the train* y *the next train*. *Leaves* y *departs* conservan la flexión. Ninguna regla intercambia tren, bus y autobús interurbano.
+
+| Respuesta independiente | Core 7 | Core 8 |
+| --- | --- | --- |
+| The replacement bus leaves at 09:20. | Error de hora | Horario correcto, escritura y gramática |
+| Could you tell me which exit the replacement bus leaves from? | Error de orden | Subordinada correcta, Robin revela solo la salida cuatro |
+| The service is suspended between Holborn and Bank. Leave platform 2. | Error de acceso en ambas dimensiones | Solo acceso, escritura |
+| The service are suspended between Holborn and Bank. Leave platform 1. | Error de acceso | Solo concordancia de la pasiva, gramática |
+| Could you tell me whether the north entrance is open? | Error de orden al confirmar la entrada sur | Solo acceso, escritura |
+| Could you tell me which exit to use for the bus? | Gramática completa | Solo comunicación escrita |
+
+## Decisiones de evaluación
+
+| Datos de la tarea | Estructura solicitada | Resultado y evidencia efectiva |
+| --- | --- | --- |
+| Coinciden | Demostrada | Completar el turno y registrar los objetivos demostrados. La ayuda limita la independencia. |
+| Coinciden | Alternativa natural | Registrar comunicación escrita. Dejar la forma pendiente. |
+| Coinciden | Error de forma reconocible | Rechazar y evaluar solo gramática. |
+| Incorrectos | Bien formada | Rechazar y evaluar solo el dato de la tarea. |
+| Incorrectos | Error de forma reconocible | Rechazar. El registro admite un error y prioriza una corrección de forma comprobada si la discrepancia restante también corresponde a una comparación acotada de datos. |
+| Dudosos | Dudosa | Pedir otro intento. Sin objetivo, error ni acierto. |
+
+Las [reglas de evaluación](../packages/offline-engine/src/transport-assessment.ts) comparan toda la respuesta con una oración revisada o una secuencia completa y ordenada para la ruta guardada. Las sustituciones diagnósticas nunca convierten un error en acierto. El [registro](PHASE_5D_LONDON_VALIDATION.items.tsv) detalla la política por actividad. La comprensión y la escucha mantienen sus dimensiones. El reto opcional de completar la interrogativa comprueba el sujeto pedido antes de atribuir un error gramatical.
+
+| Error | Dimensión en tarea mixta | Qué comprueba la siguiente consigna |
+| --- | --- | --- |
+| `transport_access` | writing | Entrada, salida, andén o estado del ascensor. Leer la indicación de andén en Bank, Oxford Circus y Holborn y responder con el número. |
+| `transport_fact` | writing | Otro servicio, tramo, acción, destinatario o motivo |
+| `transport_clock` | writing | Horario, salida o llegada con minutos y período |
+| `transport_trigger` | writing | Qué plan cambia, bajo qué condición y cuál es la alternativa |
+| `transport_certainty` | writing | Distinguir información confirmada, estimada y pendiente |
+| `transport_relay` | writing | Reponer la parte que falta en el mensaje, incluido el siguiente contacto |
+| `transport_passive` | grammar_production | Servicio en singular, concordancia de *be* y participio en otro aviso |
+| `transport_verb` | grammar_production | Concordancia del verbo conjugado en la cláusula pedida |
+| `will_base` | grammar_production | Verbo base después de *will* |
+| `transport_link` | grammar_production | Elección de *if*, *when*, *in case* o *because* y tiempo de la subordinada |
+| `indirect_order` | grammar_production | Sujeto y verbo conjugado en una nueva interrogativa indirecta |
+
+“Which exit should we use for the replacement bus?” y la pregunta con infinitivo conservan el logro comunicativo. Robin espera una pregunta con verbo conjugado. Se puede reintentar de inmediato con una pista sobre sujeto y verbo. No se adelantan datos ni se otorga crédito gramatical independiente o recompensa duplicada. La matriz comprueba 160 combinaciones de sustantivo, verbo, introducción e interrogativo. Cada pregunta puede revelar la hora, la salida o el estado del ascensor. La confirmación sigue exigiendo la salida y el ascensor.
+
+La [migración](../packages/offline-engine/src/london-core7.ts) usa actividades de Core 8 con huella verificada y datos fijos sin cambios, las identidades de material, contexto y actividad de Core 7, el resultado coincidente y la huella de envío reconstruida. Conserva el intento, el texto, la fecha, la versión y el resultado original. Un falso negativo pierde la carga sin recibir un acierto. Se corrige el objetivo de un diagnóstico equivocado. Un acierto previo con infinitivo o una pregunta directa con crédito excesivo conservan solo comunicación. Los objetivos y campos diagnósticos previos quedan en `previousIdentity`. No se modifican huellas ausentes o inconsistentes ni rutas sin constancia del estado original. Se ofrece otra tarea independiente. Las pruebas repiten el proceso tras exportar, importar y reiniciar.
 
 ## Qué hace quien aprende
 
@@ -48,18 +92,21 @@ La tarea califica una secuencia de cláusulas completas con alternativas, contra
 
 Los ejercicios con minutos usan la hora local en minutos desde la medianoche en [clock-times.ts](../packages/contracts/src/clock-times.ts). En contexto matutino coinciden 09:25, 9:25 a.m. y *nine twenty-five*. *Half past nine* equivale a 09:30, *quarter to ten* a 09:45 y *quarter past ten* a 10:15. Por la tarde, 14:20 coincide con *two twenty p.m.*. Sin período explícito debe existir una sola lectura posible. Fallan los períodos, minutos y unidades incorrectos. Llegada, límite y estimación mantienen sus propias cláusulas. Toronto conserva la evaluación de horas en punto. El curso enseña inglés estadounidense e introduce en contexto Tube/subway, lift/elevator, queue/line, return/round-trip ticket, timetable/schedule, city centre/downtown y coach/intercity bus.
 
-Cada una de las 17 tareas evaluadas tiene un refuerzo guiado, una confirmación independiente y un contexto diferido distintos. Ocho familias de errores cubren hechos, acceso, horas, condiciones de cambio, conectores, orden indirecto, certeza y transmisión incompleta. Las pruebas provocan un error de cada familia, comprueban que la guía deja el error pendiente y resuelven un ejercicio nuevo sin ayuda antes de adelantar ocho días el reloj de prueba. Los 23 ejercicios opcionales siguen la política de 13 rangos y el primer nivel del capítulo. Completar una misión por sí solo no acredita desempeño lingüístico independiente.
+Las 17 tareas evaluadas tienen refuerzo guiado, confirmación independiente y un contexto diferido. Las pruebas comprueban que la guía deja pendiente el error, evalúan un caso nuevo sin ayuda y adelantan el reloj ocho días. Los 23 ejercicios opcionales mantienen la política de 13 rangos y el primer nivel del capítulo. Terminar una misión por sí solo no acredita un acierto independiente.
 
 ## Continuidad y audio sin conexión
 
 El inventario y el evento de lectura de origen trasladan `toronto-london-invitation` y `toronto-london-invitation-read` a Londres. Desde el mapa, sin esos datos, aparece el aviso de bienvenida. Guardar `london-paris-invitation` registra `london-paris-invitation-read` una sola vez. París abre la ficha existente. Toronto conserva sus seis pruebas A2, intentos, exposición, primer éxito, hitos y seguimiento a los siete días.
 
-**Un transbordo imprevisto** conserva la ficha completa, la lección, la respuesta, los ejemplos, las imágenes y `referenceRevision: 6`. Solo cambia Londres en el catálogo v29. Voz 3 admite Core 6 y 7. Mantiene las once identidades de Voz 2, los alias, los bytes y el bloque original. Tres grabaciones de apoyo compartidas y 134 identidades recién verificadas completan 148 MP3 distintos en cinco bloques. Tras eliminar duplicados se agregan 129 archivos MP3. Los 193 usos funcionan sin conexión, incluidas diez respuestas y doce contextos de escucha designada. [Calidad de audio](PHASE_5D_LONDON_VOICE_QUALITY.json) · [Perfiles y revisión](PHASE_5D_VOICE_VALIDATION.es-419.md) · [Publicación](CHAPTER_PACKS.es-419.md)
+**Un transbordo imprevisto** conserva la ficha, la lección, la respuesta, los ejemplos, las imágenes y `referenceRevision: 6`. Solo cambia Londres en el catálogo v30. Voz 4 admite Core 6, 7 y 8. Conserva las 148 identidades, huellas, alias y archivos MP3 distintos de Voz 3, incluidas las once grabaciones históricas. Se reutilizan los cinco bloques sin generar grabaciones. Los 193 usos funcionan sin conexión, incluidas diez respuestas y doce contextos de escucha designada. [Calidad de audio](PHASE_5D_LONDON_VOICE_QUALITY.json) · [Perfiles y revisión](PHASE_5D_VOICE_VALIDATION.es-419.md) · [Publicación](CHAPTER_PACKS.es-419.md)
 
-Sam y Luz conservan sus perfiles estadounidenses. Ellis, Robin y la estación usan perfiles británicos de Kokoro. La reproducción completa a velocidad normal debe coincidir con el intento, el identificador, la revisión, el contexto y la huella de la grabación. Las cancelaciones, las reproducciones parciales o lentas, el apoyo con transcripción y la voz del sistema no acreditan una escucha independiente. Si se interrumpe la actualización, Core 6 y Voz 2 siguen disponibles.
+Sam y Luz conservan sus perfiles estadounidenses. Ellis, Robin y la estación usan perfiles británicos de Kokoro. La reproducción completa a velocidad normal debe coincidir con el intento, el identificador, la revisión, el contexto y la huella de la grabación. Las cancelaciones, las reproducciones parciales o lentas, el apoyo con transcripción y la voz del sistema no acreditan una escucha independiente. Si se interrumpe la actualización, siguen disponibles tanto 6/2 como 7/3.
 
 | File / Archivo | Bytes | SHA-256 |
 | --- | ---: | --- |
+| [catalog-v30.json](../apps/mobile/public/chapter-packs/catalog-v30.json) | 7723 | `f4a733d367d6532289eb6086a8064eceb6f3a38851a1693c7bc4b4906cce3e25` |
+| [8/london.json](../apps/mobile/public/chapter-packs/8/london.json) | 829014 | `5469bb16cbf47b838a77435a4cb6fc2062c0d276504e8511a8bfa8f0930026d9` |
+| [voice/london/4.json](../apps/mobile/public/chapter-packs/voice/london/4.json) | 115276 | `c72cbbdd539a9a253fdd05aa24399e79597225bec95fdcb79d9133775c26bb12` |
 | [catalog-v29.json](../apps/mobile/public/chapter-packs/catalog-v29.json) | 7723 | `ab641e998af1403972f87403e1eb8b9bb079e9e8a5c848f655d0f25757ad5056` |
 | [7/london.json](../apps/mobile/public/chapter-packs/7/london.json) | 801049 | `daf28f72b672b636f5f9514683e19885ee20508084f7387e64b3f6d4022ad6fc` |
 | [voice/london/3.json](../apps/mobile/public/chapter-packs/voice/london/3.json) | 115267 | `cb85572b61c2f212c41310b3749a20f81922df45b05d629b9504b1a9b0b1e426` |
@@ -69,7 +116,9 @@ Sam y Luz conservan sus perfiles estadounidenses. Ellis, Robin y la estación us
 
 ## Reproducción y aceptación
 
-La auditoría curricular cubre 14 pasos de enseñanza, 70 entradas de ejercicios, 23 retos y 483 pruebas de calificación. El registro agrega 714 comprobaciones de respuestas. Las [pruebas del motor](../packages/offline-engine/test/london.test.ts) revisan identidad, estado, errores, variantes horarias y recuperación. [Londres](../tests/e2e/london.spec.ts) cubre la interrupción de la instalación, Estudio directo y ambas rutas sin conexión a 390 × 844. [Toronto](../tests/e2e/toronto.spec.ts) revisa la transición real antes de la prueba A2 y vuelve a Londres después del éxito diferido.
+La auditoría curricular cubre 14 pasos de enseñanza, 73 entradas de ejercicios, 23 retos y 506 pruebas de calificación. El registro agrega 704 comprobaciones de respuestas. Las [pruebas del motor](../packages/offline-engine/test/london.test.ts) revisan identidad, estado, errores, variantes horarias y recuperación. [Londres](../tests/e2e/london.spec.ts) cubre la interrupción de la instalación, Estudio directo y ambas rutas sin conexión a 390 × 844. [Toronto](../tests/e2e/toronto.spec.ts) revisa la transición real antes de la prueba A2 y vuelve a Londres después del éxito diferido.
+
+En la ejecución local pasaron las 332 pruebas de Node, incluidos 20 casos de Londres, y las 10 pruebas de voz de Python. Se compilaron los paquetes web y Android. En Core 8 las pruebas de OfflineEngine verifican las dimensiones guardadas, los errores pendientes, el apoyo, los conteos independientes, las dos rutas y la recuperación de borradores y pistas. Las seis pruebas de navegador de Londres cubren las dos actualizaciones interrumpidas, la corrección de hora y andén, las respuestas de Robin, la confirmación y los dos envíos finales. El registro del PR incluye los resultados por commit.
 
 ```sh
 npm ci

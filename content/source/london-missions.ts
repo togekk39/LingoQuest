@@ -63,6 +63,29 @@ function mission(
     steps: [intro, ...introductions[scene], ...steps],
   };
 }
+for (const [index, stage] of (['guided', 'confirm', 'later'] as const).entries()) {
+  const platform = [3, 5, 2][index];
+  const station = ['Bank', 'Oxford Circus', 'Holborn'][index];
+  practice.push(
+    activity(
+      'alert',
+      'notices',
+      'notices',
+      'platform',
+      'transport_access',
+      'Busca el número después de platform en la instrucción de salida. Responde solo con Platform y ese número.',
+      {
+        prompt:
+          station + '. Lee el aviso. ¿De qué andén debes salir? Escribe Platform y el número.',
+        passage:
+          'Platform ' + (platform + 1) + ' is closed. Please leave platform ' + platform + '.',
+        answers: ['Platform ' + platform + '.', 'Leave platform ' + platform + '.'],
+        wrong: 'Platform ' + (platform + 1) + '.',
+      },
+      stage,
+    ),
+  );
+}
 const report = series(
   'alert',
   'notices',
@@ -232,7 +255,7 @@ const questions = series(
   'confirm-info',
   'ask',
   'indirect_order',
-  'Usa Could you tell me o Do you know con el orden de una afirmación. Para sí o no, agrega if o whether.',
+  'Vuelve a preguntar con Could you tell me o Do you know, luego la palabra interrogativa y sujeto + verbo conjugado. Para sí o no, usa if o whether.',
   [
     {
       prompt:
@@ -244,7 +267,7 @@ const questions = series(
     {
       prompt: 'Pregunta indirectamente cuándo sale el tren.',
       answers: indirect('when the train leaves', 'what time the train leaves'),
-      alternative: ['When does the train leave?'],
+      alternative: ['When does the train leave?', 'What time does the train leave?'],
     },
     {
       prompt: 'Pregunta indirectamente si la entrada sur está abierta.',
@@ -257,7 +280,10 @@ const questions = series(
         'which platform the train leaves from',
         'what platform the train leaves from',
       ),
-      alternative: ['Which platform does the train leave from?'],
+      alternative: [
+        'Which platform does the train leave from?',
+        'What platform does the train leave from?',
+      ],
     },
   ],
 );
@@ -319,6 +345,18 @@ const known = series(
         (q) => 'The ' + a + ' leaves at ' + clockLabel(time) + '. ' + q,
       ),
       times: [time],
+      alternative: ['When', 'What time'].map(
+        (word) =>
+          'The ' +
+          a +
+          ' leaves at ' +
+          clockLabel(time) +
+          '. ' +
+          word +
+          ' does the ' +
+          b +
+          ' leave?',
+      ),
     };
   }),
 );
@@ -372,7 +410,7 @@ transfer.exercise.ungradable = {
 };
 export const londonChapter: TravelChapter = {
   id: 'london',
-  revision: 7,
+  revision: 8,
   studySnapshots: true,
   transport,
   title: 'Un cambio de ruta en Londres',

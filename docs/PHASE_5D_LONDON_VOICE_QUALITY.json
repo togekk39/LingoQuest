@@ -2167,5 +2167,21 @@
       "listeningReview": "pending"
     }
   },
-  "exceptions": []
+  "exceptions": [],
+  "reuse": {
+    "coreRevision": 8,
+    "voiceRevision": 4,
+    "compatibleCores": [
+      6,
+      7,
+      8
+    ],
+    "priorManifestSha256": "cb85572b61c2f212c41310b3749a20f81922df45b05d629b9504b1a9b0b1e426",
+    "manifestSha256": "c72cbbdd539a9a253fdd05aa24399e79597225bec95fdcb79d9133775c26bb12",
+    "retainedIdentities": 148,
+    "retainedFiles": 148,
+    "retainedChunks": 5,
+    "newRecordings": 0,
+    "assetBytes": 3475584
+  }
 }
