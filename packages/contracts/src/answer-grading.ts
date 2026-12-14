@@ -2,7 +2,16 @@ import { normalizeClockTimes, normalizeMinuteClocks } from './clock-times.ts';
 import type { Answer, AnswerOutcome, PublicExercise } from './index.ts';
 import { matchesIntroductionName, meetsIntroduction, readIntroduction } from './introduction.ts';
 
+export interface MuseumReasonPair {
+  recipient: string;
+  activity: string;
+  shared?: string;
+  first: { id: string; text: string };
+  second: { id: string; text: string };
+}
+
 export interface AnswerKey {
+  museumReasons?: MuseumReasonPair[];
   acceptedAnswers: string[];
   clockHours?: number[];
   clockMinutes?: number[];
@@ -216,6 +225,7 @@ type Equivalence = Pick<
   | 'clockHours'
   | 'clockMinutes'
   | 'museumEnglish'
+  | 'museumReasons'
   | 'transportEnglish'
   | 'transportForms'
   | 'messageFrames'
@@ -280,6 +290,39 @@ function museumPhrase(key: string) {
   return recommendation + ' for ' + name + addressed;
 }
 
+// Only the two reviewed facts after "because" can trade places. The full frame still has to match.
+// Solo los dos hechos revisados tras «because» pueden intercambiarse. Se valida el mensaje completo.
+function museumReasons(key: string, pairs?: MuseumReasonPair[]) {
+  if (!pairs) return key;
+  const split = key.indexOf(' because ');
+  if (split < 0) return key;
+  const lead = key.slice(0, split);
+  const tail = key.slice(split + ' because '.length);
+  for (const { recipient, activity, first, second, shared } of pairs) {
+    if (first.id === second.id) continue;
+    const place = activity.toLowerCase();
+    const audience = recipient.toLowerCase();
+    const addressed =
+      lead.endsWith(place + ' for ' + audience) ||
+      lead.endsWith(place + ' is worth visiting for ' + audience);
+    if (!addressed && !(audience === 'students' && lead.endsWith(' to the ' + place))) continue;
+    const prefix = shared ? shared + ' ' : '';
+    const canonical = prefix + first.text + ' and ' + second.text;
+    const variants = [prefix + second.text + ' and ' + first.text];
+    if (shared) {
+      variants.push(
+        prefix + first.text + ' and ' + prefix + second.text,
+        prefix + second.text + ' and ' + prefix + first.text,
+      );
+    }
+    for (const variant of variants) {
+      if (tail === variant || tail.startsWith(variant + ' we '))
+        return lead + ' because ' + canonical + tail.slice(variant.length);
+    }
+  }
+  return key;
+}
+
 function phraseKey(exercise: Equivalence, text: string) {
   const timed = exercise.clockMinutes
     ? normalizeMinuteClocks(text, exercise.clockMinutes)
@@ -287,7 +330,8 @@ function phraseKey(exercise: Equivalence, text: string) {
       ? normalizeClockTimes(text, exercise.clockHours)
       : text;
   const key = timed ? expanded(normalizeAnswerText(timed)) : '';
-  if (exercise.museumEnglish) return museumPhrase(key.replace(/,(?=[a-z])/g, ', '));
+  if (exercise.museumEnglish)
+    return museumReasons(museumPhrase(key.replace(/,(?=[a-z])/g, ', ')), exercise.museumReasons);
   if (!exercise.transportEnglish) return key;
   return serviceForms(exercise.transportForms, key)
     .replace(/\b(?:underground|subway)\b/g, 'tube')

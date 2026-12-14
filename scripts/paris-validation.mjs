@@ -10,14 +10,22 @@ const { canonicalStringify, sha256Hex, parseChapterPack, parseVoicePackManifest 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
 const packs = 'apps/mobile/public/chapter-packs/';
-const entry = JSON.parse(read(packs + 'catalog-v31.json')).chapters.paris;
-const body = read(packs + '7/paris.json');
+const entry = JSON.parse(read(packs + 'catalog-v32.json')).chapters.paris;
+const body = read(packs + '8/paris.json');
 assert.equal(sha256Hex(body), entry.sha256);
 const core = parseChapterPack(body, 'paris');
-const voices = parseVoicePackManifest(read(packs + 'voice/paris/3.json'), entry.voicePack);
-const prior = JSON.parse(read(packs + 'catalog-v30.json')).chapters.paris;
-const previousVoices = parseVoicePackManifest(read(packs + 'voice/paris/2.json'), prior.voicePack);
-assert.deepEqual(voices.compatibleChapters.paris, [6, 7]);
+const voices = parseVoicePackManifest(read(packs + 'voice/paris/4.json'), entry.voicePack);
+const prior = JSON.parse(read(packs + 'catalog-v31.json')).chapters.paris;
+const previousVoices = parseVoicePackManifest(read(packs + 'voice/paris/3.json'), prior.voicePack);
+assert.deepEqual(voices.compatibleChapters.paris, [6, 7, 8]);
+assert.deepEqual(previousVoices.compatibleChapters.paris, [6, 7]);
+assert.equal(sha256Hex(read(packs + '7/paris.json')), prior.sha256);
+assert.deepEqual(voices.assets, previousVoices.assets);
+assert.deepEqual(voices.aliases, previousVoices.aliases);
+assert.deepEqual(voices.chunks, previousVoices.chunks);
+assert.equal(voices.chunks.length, 5);
+assert.equal(Object.keys(voices.assets).length, 179);
+assert.equal(entry.voicePack.totalAssetBytes, 3533472);
 const original = parseChapterPack(read(packs + '6/paris.json'), 'paris');
 assert.equal(core.referenceRevision, 6);
 for (const key of ['lesson', 'additionalLessons', 'unit'])
@@ -29,8 +37,8 @@ for (const [key, id] of Object.entries(previousVoices.aliases.paris))
   assert.equal(voices.aliases.paris[key], id);
 assert.deepEqual(voices.chunks.slice(0, previousVoices.chunks.length), previousVoices.chunks);
 const catalog = (v) => JSON.parse(read(packs + 'catalog-v' + v + '.json')).chapters;
-const before = catalog(30),
-  after = catalog(31);
+const before = catalog(31),
+  after = catalog(32);
 assert.equal(Object.keys(after).length, 20);
 for (const id of Object.keys(before))
   if (id !== 'paris') assert.deepEqual(after[id], before[id], id);
@@ -59,11 +67,17 @@ const reuse = {
   distinctFiles: files.length,
   reusedFiles: files.filter((hash) => existingFiles.has(hash)).length,
   newRecordings: files.filter((hash) => !existingFiles.has(hash)).length,
-  newIdentities: Object.keys(report.quality).length,
-  reusedFromOtherChapters:
-    Object.keys(voices.assets).length - assets.length - Object.keys(report.quality).length,
+  newIdentities: Object.keys(voices.assets).length - assets.length,
+  retainedQualityRecords: Object.keys(report.quality).length,
+  reusedFromOtherChapters: 0,
+  playbackRequests: 229,
+  formalListening: 20,
   assetBytes: entry.voicePack.totalAssetBytes,
 };
+assert.equal(reuse.distinctFiles, 178);
+assert.equal(reuse.reusedFiles, 178);
+assert.equal(reuse.newRecordings, 0);
+assert.equal(reuse.newIdentities, 0);
 if (process.argv.includes('--verify')) assert.deepEqual(report.reuse, reuse);
 else writeFileSync(new URL(reportPath, root), JSON.stringify({ ...report, reuse }, null, 2) + '\n');
 const { chapter, practice, audit, supportingLessons: lessons, challenges, adventure } = core.story;
@@ -156,8 +170,9 @@ const rows = [
     'error_repair_error_refuerzo',
     'help_ayuda',
     'npc_replies_respuestas',
-    'voice_3_asset_ids_audios',
+    'voice_4_asset_ids_audios',
     'forms_variantes',
+    'reason_pairs_pares_de_motivos',
     'error_targets_objetivos_por_error',
     'remediates_refuerza',
     'sha256',
@@ -169,6 +184,54 @@ function grading(ex, answer, outcome) {
   assert.equal(judgeAnswer(ex, answer), outcome, ex.id + ' ' + JSON.stringify(answer));
   checks++;
 }
+// Exercise every declared pair in each compatible frame, including alternative advice.
+// Prueba cada par declarado en todas las secuencias compatibles, incluso los consejos alternativos.
+let reasonContexts = 0;
+for (const { exercise: ex } of [...mixed, ...practice]) {
+  const pairs = ex.museumReasons;
+  const paired = /^paris-(recommend|podcast)(-guided|-confirm|-later)?$|^paris-send$/.test(ex.id);
+  assert.equal(!!pairs, paired, ex.id);
+  if (!pairs) continue;
+  const models = ex.messageFrames?.map((frame) => frame.map((slot) => slot[0]).join(' ')) ?? [
+    ...ex.acceptedAnswers,
+    ...(ex.communicationOnly?.answers ?? []),
+  ];
+  const used = new Set();
+  for (const model of models) {
+    const [lead, tail] = model.split(' because ');
+    const suffix = tail.slice(tail.indexOf('.'));
+    const outcome = judgeAnswer(ex, { text: model });
+    assert.ok(outcome === 'target' || outcome === 'communication_only');
+    const allowed = pairs.filter(({ activity, recipient }) =>
+      lead.endsWith(
+        recipient === 'students' ? 'to the ' + activity : activity + ' for ' + recipient,
+      ),
+    );
+    assert.ok(allowed.length, model);
+    for (const pair of allowed) {
+      used.add(pair);
+      const { first, second, shared } = pair;
+      assert.notEqual(first.id, second.id);
+      assert.notEqual(first.text, second.text);
+      const reason = (a, b) =>
+        lead +
+        ' because ' +
+        (shared ? shared + ' ' : '') +
+        a.text +
+        (b ? ' and ' + b.text : '') +
+        suffix;
+      grading(ex, { text: reason(first, second) }, outcome);
+      grading(ex, { text: reason(second, first) }, outcome);
+      for (const single of [first, second]) {
+        grading(ex, { text: reason(single) }, 'incorrect');
+        grading(ex, { text: reason(single, single) }, 'incorrect');
+      }
+      reasonContexts++;
+    }
+  }
+  assert.equal(used.size, pairs.length, ex.id);
+}
+assert.ok(reasonContexts > 0);
 function record(
   path,
   id,
@@ -246,6 +309,7 @@ function record(
     list(replies?.map((r) => r.speaker + ' · ' + r.line.en)),
     list([...new Set(audio.map((r) => r.current_asset_id))]),
     ex?.museumEnglish ? JSON.stringify(ex.museumEnglish) : '',
+    ex?.museumReasons ? JSON.stringify(ex.museumReasons) : '',
     source.errorTargets ? JSON.stringify(source.errorTargets) : '',
     list(ex?.learning?.remediates),
     digest ?? sha256Hex(canonicalStringify(source)),
@@ -372,6 +436,8 @@ console.log(
   'items / elementos,',
   checks,
   'grading checks / pruebas de calificación,',
+  reasonContexts,
+  'reason pairs in context / pares de motivos en contexto',
   voice.length,
   'voice requests / solicitudes de voz',
 );

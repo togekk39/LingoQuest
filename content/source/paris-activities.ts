@@ -1,4 +1,4 @@
-import type { LearningError } from '@lingoquest/contracts';
+import type { LearningError, MuseumReasonPair } from '@lingoquest/contracts';
 import type {
   TravelExerciseStep,
   TravelStep,
@@ -22,6 +22,8 @@ export type Item = {
   distractors?: [string, string];
   alternative?: string[];
   frames?: Frame[];
+  reasons?: MuseumReasonPair[];
+  alternativeFeedback?: string;
   times?: number[];
   wrong?: string;
   mismatch?: string[];
@@ -130,12 +132,14 @@ export function activity(
       ...(data.mismatch && { contextMismatch: { answers: data.mismatch, feedbackEs: feedback } }),
       ...(times && { clockMinutes: times }),
       ...(frames && { messageFrames: frames }),
+      ...(data.reasons && { museumReasons: data.reasons }),
       ...(alternative && {
         communicationOnly: {
           answers: alternative,
           feedbackEs:
+            data.alternativeFeedback ??
             'Comunicaste la idea. Para practicar la estructura indicada, vuelve a intentarlo. ' +
-            feedback,
+              feedback,
           writingOnly: true as const,
         },
       }),

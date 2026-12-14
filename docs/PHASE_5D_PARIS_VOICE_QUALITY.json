@@ -2665,22 +2665,26 @@
   },
   "exceptions": [],
   "reuse": {
-    "coreRevision": 7,
-    "voiceRevision": 3,
+    "coreRevision": 8,
+    "voiceRevision": 4,
     "compatibleCores": [
       6,
-      7
+      7,
+      8
     ],
-    "priorManifestSha256": "dba423ddf7b683e1541a38324f4c67d7bdb48cd36135ba741e6a2dc4d48e56a7",
-    "manifestSha256": "e7abf935c4b6267639ddf1bad199e9496ea4c998cde314223685ac06709212df",
-    "retainedIdentities": 11,
-    "retainedFiles": 11,
-    "retainedChunks": 1,
+    "priorManifestSha256": "e7abf935c4b6267639ddf1bad199e9496ea4c998cde314223685ac06709212df",
+    "manifestSha256": "4bb1de7d4a31c295b79696236158952542012ed1c93143e78f713e6ab358da50",
+    "retainedIdentities": 179,
+    "retainedFiles": 178,
+    "retainedChunks": 5,
     "distinctFiles": 178,
-    "reusedFiles": 19,
-    "newRecordings": 159,
-    "newIdentities": 165,
-    "reusedFromOtherChapters": 3,
+    "reusedFiles": 178,
+    "newRecordings": 0,
+    "newIdentities": 0,
+    "retainedQualityRecords": 165,
+    "reusedFromOtherChapters": 0,
+    "playbackRequests": 229,
+    "formalListening": 20,
     "assetBytes": 3533472
   }
 }

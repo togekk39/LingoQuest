@@ -43,13 +43,16 @@ type Exercise = Extract<TravelStep, { type: 'exercise' }>;
 
 test.use({ viewport: { width: 390, height: 844 } });
 
-for (const [core, voice, version] of [[6, 2, 30]])
+for (const [core, voice, version] of [
+  [6, 2, 30],
+  [7, 3, 31],
+])
   test(
     'Paris keeps ' +
       core +
       '/' +
       voice +
-      ' offline after interruption, then switches to verified 7/3',
+      ' offline after interruption, then switches to verified 8/4',
     async ({ page, request, context }) => {
       test.setTimeout(240_000);
       const old = await chapterRelease(id, request, '/chapter-packs/catalog-v' + version + '.json');
@@ -108,7 +111,7 @@ for (const [core, voice, version] of [[6, 2, 30]])
       await page.reload();
       await expect
         .poll(installation, { timeout: initialChapterTimeout })
-        .toEqual({ core: 7, voice: 3 });
+        .toEqual({ core: 8, voice: 4 });
       await readyOfflineShell(page, context);
       await page.reload();
       await chapter(page);
@@ -236,7 +239,7 @@ async function answer(
         assetId: asset.assetId,
         digest: asset.asset.sha256,
         mode: 'independent',
-        revision: 3,
+        revision: 4,
       });
     }
   }
@@ -325,8 +328,8 @@ for (const branch of [0, 1])
       const notes = page.getByTestId('visit-notes');
       const visit = async () => (await progress(page))?.travel.visit;
       const finalText = branch
-        ? 'Luz prefers the workshop and Sam prefers the photo exhibit. The workshop is the one which teaches printing. I recommended the sculpture gallery for Alex because he can see wood sculptures and meet the artists. We chose the photo exhibit. We’ll skip the interactive workshop. We’ll meet at ten thirty-five.'
-        : 'Sam prefers the photo exhibit and Luz prefers the workshop. The photo exhibit is the one that shows everyday life. I recommended the photo exhibit for Nina because it shows old photos and everyday life. We agreed on the workshop. We will skip the photo exhibit. We will meet at 10:40.';
+        ? 'Luz prefers the workshop and Sam prefers the photo exhibit. The workshop is the one which teaches printing. I recommended the sculpture gallery for Alex because he can meet the artists and it features wood sculptures. We chose the photo exhibit. We’ll skip the interactive workshop. We’ll meet at ten thirty-five.'
+        : 'Sam prefers the photo exhibit and Luz prefers the workshop. The photo exhibit is the one that shows everyday life. I recommended the photo exhibit for Nina because she likes old photos and it shows everyday life. We agreed on the workshop. We will skip the photo exhibit. We will meet at 10:40.';
       const inputs: Record<string, string> = {
         'paris-guess': branch
           ? 'I mean the workshop which teaches printing.'
@@ -334,8 +337,8 @@ for (const branch of [0, 1])
         'paris-artists': branch ? 'The artists who carve wood.' : 'Artists that work with wood.',
         'paris-object': 'The exhibit which Nina likes.',
         'paris-recommend': branch
-          ? 'For Alex, I’d recommend visiting the sculpture gallery because he can meet the artists and see wood sculptures.'
-          : 'I recommend visiting the photography exhibit for Nina because it shows old photos and everyday life.',
+          ? 'Alex, I’d recommend visiting the sculpture gallery because you can meet the artists and it features wooden sculptures.'
+          : 'For Nina, I’d recommend visiting the photography exhibit because she likes historical photographs and it shows daily life.',
         'paris-follow': branch ? 'It finishes at ten thirty-five.' : 'It ends at half past ten.',
         'paris-propose': branch
           ? 'Luz, I understand why you prefer the workshop, but I prefer the photo exhibit because it shows history.'
@@ -398,6 +401,37 @@ for (const branch of [0, 1])
             continue;
           }
           let retry = false;
+          if (step.visitTurn === 'artists') {
+            const token = (await progress(page))!.travel.active!.token;
+            const grammar = async () =>
+              getUnifiedMastery(
+                (await state(page)).unifiedLearning,
+                step.exercise.skillId,
+                'grammar_production',
+              );
+            const before = await grammar();
+            await field(page, step.id).fill('Artists work with wood.');
+            await click(page, 'Comprobar respuesta');
+            const feedback = page.getByTestId('answer-feedback');
+            await expect(feedback).toContainText('Lograste comunicarte');
+            await expect(feedback).toContainText('La pista se entiende.');
+            await expect(feedback).toContainText('who o that');
+            await expect(page.getByTestId('travel-story-reply')).toHaveCount(0);
+            await expect(page.getByRole('button', exact('Seguir la historia'))).toHaveCount(0);
+            const entries = (await state(page)).unifiedLearning.evidence.filter(
+              (e) => e.id === token,
+            );
+            expect(entries).toHaveLength(1);
+            expect(entries[0]).toMatchObject({
+              outcome: 'communication_only',
+              targets: [{ targetId: step.exercise.skillId, dimension: 'writing' }],
+            });
+            expect(entries[0].error).toBeUndefined();
+            expect(await grammar()).toEqual(before);
+            expect((await visit())?.guesses).toEqual([branch ? 'workshop' : 'photos']);
+            await click(page, 'Intentar otra vez');
+            retry = true;
+          }
           if (step.visitTurn === 'recommend' || step.visitTurn === 'send') {
             const token = (await progress(page))!.travel.active!.token;
             const wrong =
@@ -423,8 +457,14 @@ for (const branch of [0, 1])
             retry = true;
           }
           await answer(page, step, 'story', voices, inputs[step.id], false, retry);
+          if (step.visitTurn === 'artists')
+            expect((await visit())?.guesses).toEqual([branch ? 'workshop' : 'photos', 'carving']);
           if (step.visitTurn === 'recommend')
-            expect((await visit())?.original?.visitor).toBe(branch ? 'Alex' : 'Nina');
+            expect((await visit())?.original).toMatchObject({
+              visitor: branch ? 'Alex' : 'Nina',
+              activity: branch ? 'carving' : 'photos',
+              message: inputs[step.id],
+            });
         }
         const finish = page.getByTestId('story-encounter-finish');
         const next = page.getByTestId('story-choice-' + mission.id + '-continue');
@@ -448,12 +488,15 @@ for (const branch of [0, 1])
         sent: finalText,
         deadline: 645,
         access: true,
-        original: { visitor: branch ? 'Alex' : 'Nina' },
+        original: { visitor: branch ? 'Alex' : 'Nina', message: inputs['paris-recommend'] },
       });
       expect(Object.keys(saved.travel.completed)).toEqual(missions.map((m) => m.id));
       const records = (await state(page)).unifiedLearning.evidence.filter(
-        (e) => e.materialVersion === 'paris:7' && e.activity === 'answer',
+        (e) => e.materialVersion === 'paris:8' && e.activity === 'answer',
       );
+      expect(
+        records.some((e) => e.error === 'visitor_reason' || e.error === 'relative_order'),
+      ).toBe(false);
       expect(records.filter((e) => e.listening && e.independent)).toHaveLength(5);
       expect(
         records.some((e) => e.independent && e.targets.some((t) => t.dimension === 'speaking')),

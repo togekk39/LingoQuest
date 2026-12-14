@@ -51,3 +51,9 @@ Grade facts, the required form and the communication outcome separately. Use sha
 Use the same target resolver for an ordinary answer, a review and a journey verdict. Keep communication-only writing evidence separate from independent production. For example, asking which exit to use shows a useful request without demonstrating embedded subject and finite verb order. Verify the stored effective outcome as well as the response shown to the learner.
 
 For an immutable revision, correct only recoverable contexts with a matching submission fingerprint, item, material, version and result. Keep the attempt and original outcome. Save the prior targets and changed diagnostic fields in `previousIdentity`. Remove disproved burdens without awarding new independent successes. Prove replay and backup import are idempotent. Keep ambiguous history available for fresh confirmation.
+
+## Evidence for equivalent answers and missing forms
+
+For every subsequent B1 and B2 chapter, enforce **semantic equivalence** at the point of assessment. Two reviewed components in a different order earn identical targets and outcomes when their facts, referents, function and meaning survive the exchange. Apply the same independence checks to either order. Save the actual submitted wording. Order alone must never increment an error count.
+
+**Missing form is not a grammar error.** A valid statement such as *Artists work with wood* can support writing through `communication_only`. It supplies no `grammar_production` target. Preserve earned grammar, pending errors and remediation support. Require an observed defect to diagnose order or inflection. *Artists who they work with wood* supplies that evidence. Keep uncertain answers `ungradable`. When replay proves a historical diagnosis false, retain the raw result and its prior identity without retroactive success.

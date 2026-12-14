@@ -13,6 +13,7 @@ export {
   spellingModel,
   normalizeAnswerText,
   type AnswerKey,
+  type MuseumReasonPair,
 } from './answer-grading.ts';
 export {
   hourWord,

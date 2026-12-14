@@ -43,3 +43,9 @@ The ordinary review queue can repeat practice. Never return an exposed exit form
 Select support by target, dimension and identified error. Use the same scoped combinations as the original task with new facts. A platform error calls for interpreting a different notice. A passive error calls for choosing agreement and a participle in a different report. A direct question or a question with an infinitive cannot clear embedded finite order. If the learner asks about the wrong entrance during grammar confirmation, keep the form pending and route the new access error to the task dimension.
 
 Require guided practice, an unaided response in another context and a later transfer opportunity per error. Guidance records support without adding independent successes. Restrict a confirmation to its selected error. Verify that another pending error survives, that a replay adds no credit and that interrupted or restored sessions preserve prior support. Check the effective evidence, `pendingErrors`, `remediationSupport` and independent counts in the installed engine.
+
+## Equivalent meaning and omitted practice forms
+
+In all subsequent B1 and B2 chapters, apply **semantic equivalence** to the original item, guided repair, independent confirmation and delayed review. Reuse the reviewed pairing rule with the facts of each new case. Accept a change of order that preserves facts, referents, function and meaning. It creates no error or extra practice. Keep the remaining sequence and each saved decision intact.
+
+**Missing form is not a grammar error.** A grammatical, accurate alternative earns only the communication it demonstrates. Do not schedule a grammar repair, lower grammar mastery or clear an earlier error on that basis. A required turn can prompt for the form and allow a supported retry. After an observed error, retain its support until a different unaided case confirms the specific target. Check the next delayed case separately.

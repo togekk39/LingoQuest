@@ -5,6 +5,7 @@ import type { ScenarioVerdict } from './scenario';
 import { assessMuseum } from './museum-assessment';
 import { storyReplyIndex } from './transport';
 
+export const visitPracticeMessage = 'Caso de práctica';
 const options = ['photos', 'workshop'] as const;
 const questions = ['Nina', 'Alex', 'access', 'deadline'] as const;
 
@@ -56,7 +57,7 @@ export function beginVisit(
       visitor: v.name,
       activity: v.choice,
       reasons: v.reasons,
-      message: 'Caso de práctica',
+      message: visitPracticeMessage,
     };
     visit.proposal = visit.decision ?? options[1];
     visit.decision = visit.proposal;

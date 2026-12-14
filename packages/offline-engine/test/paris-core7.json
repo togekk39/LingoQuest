@@ -1,0 +1,76 @@
+[
+  {
+    "event": {
+      "id": "paris-device-12",
+      "source": "study",
+      "materialId": "lq-paris-recommendations.define",
+      "exerciseId": "paris-artists",
+      "materialVersion": "paris:7",
+      "timestamp": 1797153000000,
+      "contextId": "paris.artists",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "incorrect",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.paris.people",
+          "dimension": "grammar_production"
+        }
+      ],
+      "error": "relative_order",
+      "errors": ["relative_reference", "relative_pronoun", "relative_order"],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"paris-device-12\",\"lessonId\":\"lq-paris-recommendations.define\",\"exerciseId\":\"paris-artists\",\"answer\":{\"text\":\"Artists work with wood.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "incorrect",
+        "feedbackEs": "Buen intento. Puedes volver a intentarlo. Después del nombre, incluye el sujeto de la acción. Solo puedes omitir un relativo que funciona como objeto. Empieza con Artists who … o Artists that … Añade la acción y el material.",
+        "errorType": "relative_order",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "paris-device-11",
+      "source": "study",
+      "materialId": "lq-paris-recommendations.define",
+      "exerciseId": "paris-guess",
+      "materialVersion": "paris:7",
+      "timestamp": 1797153000000,
+      "contextId": "paris.guess",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "incorrect",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "lq-paris-recommendations.define",
+          "dimension": "grammar_production"
+        }
+      ],
+      "error": "relative_order",
+      "errors": ["relative_reference", "relative_pronoun", "relative_order"],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"paris-device-11\",\"lessonId\":\"lq-paris-recommendations.define\",\"exerciseId\":\"paris-guess\",\"answer\":{\"text\":\"An exhibit shows old photos.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "incorrect",
+        "feedbackEs": "Buen intento. Puedes volver a intentarlo. Después del nombre, incluye el sujeto de la acción. Solo puedes omitir un relativo que funciona como objeto. Empieza con An exhibit that shows … o A workshop which teaches … Usa un rasgo que permita adivinar la sala.",
+        "errorType": "relative_order",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  }
+]

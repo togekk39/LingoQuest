@@ -1,4 +1,5 @@
 import { assessMuseum } from './museum-assessment';
+import { hasParisCorrections, migrateParisEvidence } from './paris-core7';
 import { migrateLondonEvidence } from './london-core7';
 import { assessTransport, demonstratesTransportFragment } from './transport-assessment';
 import {
@@ -1413,6 +1414,12 @@ export class OfflineEngine {
             )
           )
             ids.add('london');
+          if (
+            (route === '/v1/me/progress' || route === '/v1/me/export') &&
+            verb === 'GET' &&
+            hasParisCorrections(state)
+          )
+            ids.add('paris');
           const adventures = new Map<string, InstalledAdventure>();
           const home =
             !requested &&
@@ -1440,6 +1447,8 @@ export class OfflineEngine {
             throw new LocalError('Descarga el capítulo para practicar.', 404);
           const london = adventures.get('london');
           if (london?.version === 'london:8') migrateLondonEvidence(state, london.exercises);
+          const paris = adventures.get('paris');
+          if (paris) migrateParisEvidence(state, paris.chapter, paris.exercises, this.id);
           result = await this.dispatch(state, content, path, body, verb, adventures);
           for (const { chapter, practice, version, definitions } of adventures.values())
             rememberChapterReview(result.state, chapter, practice, version, definitions);
@@ -3322,6 +3331,10 @@ export class OfflineEngine {
       ) {
         const london = installedAdventure((await this.options.getChapterCards?.('london')) ?? null);
         if (london?.version === 'london:8') migrateLondonEvidence(next, london.exercises);
+      }
+      if (hasParisCorrections(next)) {
+        const paris = installedAdventure((await this.options.getChapterCards?.('paris')) ?? null);
+        if (paris) migrateParisEvidence(next, paris.chapter, paris.exercises, this.id);
       }
       for (const [chapterId, local] of Object.entries(state.chapterProgress ?? {})) {
         if (!local.bandExit) continue;

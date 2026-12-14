@@ -102,7 +102,7 @@ const rehearsal = activity(
 );
 export const parisChapter: TravelChapter = {
   id: 'paris',
-  revision: 7,
+  revision: 8,
   studySnapshots: true,
   museum,
   title: 'Una exposición para el grupo',

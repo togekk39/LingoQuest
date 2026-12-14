@@ -349,9 +349,9 @@ async function main() {
     for (let version = catalogVersion - 1; version >= 1; version--) {
       const earlier = version === catalogVersion - 1 ? previousCatalog : await readCatalog(version);
       await verifyCatalog(earlier, false);
-      if (version >= 20 && version <= 30) {
+      if (version >= 20 && version <= 31) {
         const updated =
-          version === 30
+          version >= 30
             ? 'paris'
             : version >= 28
               ? 'london'

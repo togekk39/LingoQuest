@@ -1,4 +1,4 @@
-import { clockLabel, type LearningError } from '@lingoquest/contracts';
+import { clockLabel, type LearningError, type MuseumReasonPair } from '@lingoquest/contracts';
 import type { VisitTurn } from '@lingoquest/course-pack';
 import type { TravelExerciseStep } from '../../packages/offline-engine/src/travel-content';
 import { series, type Frame, type Item } from './paris-activities';
@@ -45,8 +45,14 @@ function exchange(step: TravelExerciseStep, turn: VisitTurn, ...replies: Reply[]
   }
   return step;
 }
+const descriptionFeedback = (person: boolean) =>
+  'La pista se entiende. Ahora practica la cláusula que identifica ' +
+  (person ? 'a la persona con who o that.' : 'la actividad con which o that.');
 const describe = (noun: string, action: string, es: string) =>
-  simple('Da una pista con un relativo. ' + es, noun + ' that ' + action + '.');
+  simple('Da una pista con un relativo. ' + es, noun + ' that ' + action + '.', {
+    alternative: [noun + ' ' + action + '.'],
+    alternativeFeedback: descriptionFeedback(['Artists', 'Musicians'].includes(noun)),
+  });
 export const guess = exchange(
   sequence(
     'discover',
@@ -74,7 +80,24 @@ export const guess = exchange(
           ],
         ],
         {
-          alternative: ['An exhibit with old photos.', 'A workshop where you can make prints.'],
+          alternative: [
+            'An exhibit with old photos.',
+            'A workshop where you can make prints.',
+            ...['An exhibit', 'The exhibit'].flatMap((noun) =>
+              [
+                'shows old photos.',
+                'shows everyday life.',
+                'shows old photos of everyday life.',
+                'features old photos.',
+              ].map((action) => noun + ' ' + action),
+            ),
+            ...['A workshop', 'The workshop'].flatMap((noun) =>
+              ['teaches printing.', 'teaches visitors to make prints.'].map(
+                (action) => noun + ' ' + action,
+              ),
+            ),
+          ],
+          alternativeFeedback: descriptionFeedback(false),
           mismatch: ['An exhibit that shows wood sculptures.'],
         },
       ),
@@ -112,7 +135,18 @@ export const artists = exchange(
             ['that work with wood.', 'that carve wood.', 'that make wood sculptures.'],
           ],
         ],
-        { alternative: ['Wood artists.'], mismatch: ['Artists who work with paper.'] },
+        {
+          alternative: [
+            'Wood artists.',
+            ...['Artists', 'The artists'].flatMap((noun) =>
+              ['work with wood.', 'carve wood.', 'make wood sculptures.'].map(
+                (action) => noun + ' ' + action,
+              ),
+            ),
+          ],
+          alternativeFeedback: descriptionFeedback(true),
+          mismatch: ['Artists who work with paper.'],
+        },
       ),
       describe('Artists', 'paint portraits', 'Artistas que pintan retratos.'),
       describe('Musicians', 'play jazz', 'Músicos que tocan jazz.'),
@@ -292,7 +326,47 @@ export const match = exchange(
   'match',
 );
 
+type Fact = [id: string, text: string];
+function pair(
+  recipient: string,
+  activity: string,
+  [a, left]: Fact,
+  [b, right]: Fact,
+  shared?: string,
+): MuseumReasonPair {
+  return {
+    recipient,
+    activity,
+    first: { id: a, text: left },
+    second: { id: b, text: right },
+    ...(shared && { shared }),
+  };
+}
 const activities = ['the photo exhibit', 'the sculpture gallery'];
+const photo = (a: Fact, b: Fact, shared?: string) =>
+  pair(museum.visitors[0].name, activities[0], a, b, shared);
+const carving = (a: Fact, b: Fact, shared?: string) =>
+  pair(museum.visitors[1].name, activities[1], a, b, shared);
+const oldPhotos: Fact = ['historical-photos', 'it shows old photos'];
+const meet: Fact = ['meet-artists', 'he can meet the artists'];
+const visitReasons = [
+  photo(oldPhotos, ['everyday-life', 'it tells stories about everyday life']),
+  photo(['historical-photos', 'old photos'], ['everyday-life', 'everyday life'], 'it shows'),
+  photo(oldPhotos, ['history-interest', 'she likes history']),
+  photo(oldPhotos, ['everyday-life', 'she can learn about everyday life']),
+  photo(['everyday-life', 'it shows everyday life'], ['historical-photos', 'she likes old photos']),
+  carving(['wood-sculptures', 'it features wood sculptures'], meet),
+  carving(
+    ['wood-sculptures', 'it shows wood sculptures'],
+    ['meet-artists', 'he can talk to the artists'],
+  ),
+  carving(
+    ['wood-sculptures', 'see wood sculptures'],
+    ['meet-artists', 'meet the artists'],
+    'he can',
+  ),
+  carving(['wood-sculptures', 'it has wood sculptures'], meet),
+];
 const reasons = [
   [
     'it shows old photos and it tells stories about everyday life.',
@@ -324,12 +398,15 @@ const recommendFrames = museum.visitors.map(({ name }, i) => {
     reasons[i],
   ];
 });
-function recommendation(name: string, place: string, because: string, es: string): Item {
-  const suffix = place + ' for ' + name + ' because ' + because + '.';
+function recommendation(name: string, place: string, first: Fact, second: Fact, es: string): Item {
+  const suffix = place + ' for ' + name + ' because ' + first[1] + ' and ' + second[1] + '.';
   return simple(
     es + ' Recomienda la visita para ' + name + ' y explica ambos motivos con because.',
     'I recommend visiting ' + suffix,
-    { alternative: ['I recommend ' + suffix, 'You could visit ' + suffix] },
+    {
+      alternative: ['I recommend ' + suffix, 'You could visit ' + suffix],
+      reasons: [pair(name, place, first, second)],
+    },
   );
 }
 export const recommendVisit = exchange(
@@ -366,6 +443,7 @@ export const recommendVisit = exchange(
           ]),
         ],
         {
+          reasons: visitReasons,
           alternative: [
             'I recommend the photo exhibit for Nina because ' + reasons[0][0],
             'You should visit the sculpture gallery for Alex because ' + reasons[1][0],
@@ -379,19 +457,22 @@ export const recommendVisit = exchange(
       recommendation(
         'Sam',
         'the workshop',
-        'it is interactive and he can make prints',
+        ['interactive-experience', 'it is interactive'],
+        ['make-prints', 'he can make prints'],
         'Taller interactivo donde Sam puede hacer grabados.',
       ),
       recommendation(
         'Luz',
         'the gallery',
-        'it has music and she can meet artists',
+        ['music', 'it has music'],
+        ['meet-artists', 'she can meet artists'],
         'Galería con música donde Luz puede conocer artistas.',
       ),
       recommendation(
         'Alex',
         'the exhibit',
-        'it shows history and he likes old photos',
+        ['history', 'it shows history'],
+        ['historical-photos', 'he likes old photos'],
         'Exposición que muestra historia. A Alex le gustan las fotos antiguas.',
       ),
     ],
@@ -705,7 +786,7 @@ export const send = exchange(
       frame(
         'Al grupo del museo. Escribe seis frases en orden. Preferencias de Sam y Luz, descripción con relativo, recomendación individual original con dos motivos, decisión, lo que dejan y próxima reunión al regresar. Revisa el destinatario y las horas.',
         summaries,
-        { times: [635, 640] },
+        { times: [635, 640], reasons: visitReasons },
       ),
       ...[
         ['Sam', 'Luz', 'photos', 'music', 'the gallery', 'art', 'the park', 'the gallery', 'ten'],
@@ -795,6 +876,14 @@ export const podcast = sequence(
         interest +
         ' and it is short.',
       {
+        reasons: [
+          pair(
+            'students',
+            topic + ' podcast',
+            ['interest-' + interest, 'the students like ' + interest],
+            ['under-ten-minutes', 'it is short'],
+          ),
+        ],
         alternative: [
           'You could listen to the ' +
             topic +

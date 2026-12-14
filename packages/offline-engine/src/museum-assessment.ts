@@ -55,11 +55,14 @@ const forms: Partial<Record<LearningError, Comparison>> = {
   relative_order: (s) =>
     s
       .replace(
-        /\b(exhibit|workshop|artists|musicians|activity|one) (shows|teaches|work|make|carve|paint|play|features)\b/g,
+        /\b(is (?:an? |the )?(?:exhibit|workshop|artists|musicians|activity|one)) (shows|teaches|work|make|carve|paint|play|features)\b/g,
         '$1 that $2',
       )
       .replace(/\bthat likes (nina|alex|sam|luz)\b/g, 'that $1 likes')
-      .replace(/\bthat (?:they|it) (work|make|carve|paint|show|shows|teaches|play)\b/g, 'that $1')
+      .replace(
+        /\bthat (?:they|it) (work|make|carve|paint|show|shows|teaches|play|features)\b/g,
+        'that $1',
+      )
       .replace(/\bthat (nina|alex|sam|luz) likes it\b/g, 'that $1 likes'),
   recommend_gerund: (s) => s.replace(/\brecommend (?:to )?(visit|listen)\b/g, 'recommend $1ing'),
   worth_gerund: (s) => s.replace(/\bworth (?:to )?visit\b/g, 'worth visiting'),
