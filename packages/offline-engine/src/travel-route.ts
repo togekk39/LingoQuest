@@ -99,6 +99,12 @@ export const torontoLondonHandoff = {
   readEvent: 'toronto-london-invitation-read',
 };
 
+export const istanbulCairoHandoff = {
+  sourceId: 'rome',
+  destinationId: 'cairo',
+  postcardId: 'istanbul-cairo-invitation',
+  readEvent: 'istanbul-cairo-invitation-read',
+} as const;
 export const parisIstanbulHandoff = {
   sourceId: 'paris',
   destinationId: 'rome',
@@ -276,6 +282,7 @@ export const route: Destination[] = [
     goals: ['Describir un problema', 'Negociar una solución', 'Confirmar el acuerdo por escrito'],
     band: 'B1',
     position: [28.9784, 41.0082],
+    storyPublished: true,
   },
   {
     id: 'cairo',

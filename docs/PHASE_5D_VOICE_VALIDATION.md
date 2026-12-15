@@ -265,3 +265,9 @@ Kokoro keeps American English for Nina (`af_nova`), Alex (`am_echo`), Sam (`am_m
 ## Paris · Catalog v32
 
 [Voice 4](PHASE_5D_PARIS_VOICE_QUALITY.json) adds compatibility with Core 8 alongside 6 and 7. Voice 3 and Voice 4 have identical assets, aliases, hashes and chunks. All 179 identities, 178 distinct MP3s, 3533472 audio bytes and five chunks carry over. No new recordings or identities were needed. The 165 existing Paris quality records remain tied to their original hashes. All 229 requests play offline, including 20 formal listening contexts. Full decoding gives 588.91 seconds and a maximum peak of −2.28 dBFS. Nina, Alex, Sam, Luz and the narrator keep their profiles. Formal listening still requires a completed playback receipt. [Results and remaining listening checks](PHASE_5D_PARIS_VALIDATION.md#immutable-publication)
+
+## Istanbul · Catalog v33
+
+[Voice 3](PHASE_5D_ISTANBUL_VOICE_QUALITY.json) covers all 287 `rome` requests in the [inventory](PHASE_5D_VOICE_COVERAGE.tsv). All 24 formal listening prompts and 15 character replies play independently of system speech. Separate contexts distinguish bag storage from sending directions. Maya, Deniz, Sam, Luz and narration retain their profiles. The 186 MP3s include ten from Voice 2, eight reused from other chapters and 168 new files. Five chunks total 3,590,496 bytes.
+
+During [Istanbul review](PHASE_5D_ISTANBUL_VALIDATION.md), check stress, pauses, times and the words *Istanbul*, *Bosphorus*, *Deniz*, *accommodation*, *inconvenience* and *alternative arrangement* at normal and reduced speed. Lexicon and signal checks are automated. Human listening and Android device checks remain open.

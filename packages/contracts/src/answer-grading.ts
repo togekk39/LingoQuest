@@ -15,6 +15,7 @@ export interface AnswerKey {
   acceptedAnswers: string[];
   clockHours?: number[];
   clockMinutes?: number[];
+  lodgingEnglish?: true;
   museumEnglish?: true;
   transportEnglish?: true;
   transportForms?: { bus?: 'replacement' | 'scheduled'; train?: true };
@@ -224,6 +225,7 @@ type Equivalence = Pick<
   AnswerKey,
   | 'clockHours'
   | 'clockMinutes'
+  | 'lodgingEnglish'
   | 'museumEnglish'
   | 'museumReasons'
   | 'transportEnglish'
@@ -330,6 +332,19 @@ function phraseKey(exercise: Equivalence, text: string) {
       ? normalizeClockTimes(text, exercise.clockHours)
       : text;
   const key = timed ? expanded(normalizeAnswerText(timed)) : '';
+  if (exercise.lodgingEnglish)
+    return key
+      .replace(/[.!?,]+(?= |$)/g, '')
+      .replace(/\b(could (?:you|we)|would it be possible to) please /g, '$1 ')
+      .replace(/\b2 (nights|guests|people)\b/g, 'two $1')
+      .replace(/\bat the same price\b/g, 'at the original price')
+      .replace(
+        /\bfor two nights (?:with no extra fee|at no extra cost|without an extra fee)\b/g,
+        'for two nights at the original price',
+      )
+      .replace(/\bat the original price for two nights\b/g, 'for two nights at the original price')
+      .replace(/\b(a|the) (?:ceiling )?leak\b/g, '$1 leak')
+      .replace(/\s+/g, ' ');
   if (exercise.museumEnglish)
     return museumReasons(museumPhrase(key.replace(/,(?=[a-z])/g, ', ')), exercise.museumReasons);
   if (!exercise.transportEnglish) return key;
@@ -364,7 +379,7 @@ export function exerciseAnswerKey(exercise: Equivalence, text: string) {
   if (!key || !exercise.messageFrames) return key;
   return (
     matchMessageFrame(key, exercise.messageFrames, (phrase) => phraseKey(exercise, phrase)) ||
-    (exercise.museumEnglish ? key : '')
+    (exercise.lodgingEnglish ? 'text:' + key : exercise.museumEnglish ? key : '')
   );
 }
 

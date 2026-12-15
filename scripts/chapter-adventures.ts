@@ -1,3 +1,11 @@
+import { istanbulChapter, istanbulPractice } from '../content/source/istanbul-missions';
+import { istanbulAdventure } from '../content/source/istanbul-story';
+import { istanbulDefinitions, units as istanbulUnits } from '../content/source/istanbul-lessons';
+import {
+  challenges as istanbulChallenges,
+  dependencies as istanbulDependencies,
+} from '../content/source/istanbul-challenges';
+import istanbulReview from '../content/source/istanbul-rpg-review.json';
 import { parisChapter, parisPractice } from '../content/source/paris-missions';
 import { parisAdventure } from '../content/source/paris-story';
 import { parisDefinitions, units as parisUnits } from '../content/source/paris-lessons';
@@ -510,6 +518,25 @@ export const londonStory = {
   },
 };
 
+export const istanbulStory = {
+  chapter: istanbulChapter,
+  adventure: istanbulAdventure,
+  practice: istanbulPractice,
+  supportingLessons: istanbulUnits.map(({ lesson }) => lesson),
+  challenges: istanbulChallenges,
+  audit: {
+    teaching: istanbulReview.teaching,
+    assessments: istanbulReview.assessments,
+    definitions: istanbulDefinitions,
+    challenges: Object.fromEntries(
+      Object.entries(istanbulReview.challenges).map(([id, digest]) => [
+        id,
+        { digest, requires: istanbulDependencies[id] },
+      ]),
+    ),
+  },
+};
+
 export const parisStory = {
   chapter: parisChapter,
   adventure: parisAdventure,
@@ -530,6 +557,7 @@ export const parisStory = {
 };
 
 type AuthoredAdventure =
+  | typeof istanbulStory
   | typeof parisStory
   | typeof londonStory
   | typeof torontoStory
@@ -707,6 +735,16 @@ export const chapterAdventures = new Map<
       identityDeclarations: torontoDefinitions,
       properNames: ['Toronto', 'Canada', 'T', 'A', 'B', 'C', 'D'],
       phrases: adventurePhrases(torontoStory),
+    },
+  ],
+  [
+    istanbulChapter.id,
+    {
+      story: istanbulStory,
+      productionVoice: true,
+      identityDeclarations: istanbulDefinitions,
+      properNames: ['Istanbul', 'Bosphorus', 'Cairo', 'BQ'],
+      phrases: adventurePhrases(istanbulStory),
     },
   ],
   [

@@ -1,3 +1,4 @@
+import { assessLodging } from './lodging-assessment';
 import { assessMuseum } from './museum-assessment';
 import { hasParisCorrections, migrateParisEvidence } from './paris-core7';
 import { migrateLondonEvidence } from './london-core7';
@@ -70,6 +71,7 @@ import {
   hongKongTorontoHandoff,
   torontoLondonHandoff,
   londonParisHandoff,
+  parisIstanbulHandoff,
   salvadorLisbonHandoff,
 } from './travel-route';
 import {
@@ -254,6 +256,7 @@ export {
   torontoLondonHandoff,
   londonParisHandoff,
   parisIstanbulHandoff,
+  istanbulCairoHandoff,
   type Destination,
   type HomeCountry,
 } from './travel-route';
@@ -1520,17 +1523,20 @@ export class OfflineEngine {
     const scenarioVerdict: ScenarioVerdict | undefined =
       context.scenarioVerdict ??
       (context.authored?.step.scenarioTurn ||
+      context.authored?.step.lodgingTurn ||
       context.authored?.step.visitTurn ||
       context.authored?.step.journeyTurn
         ? {
             outcome: 'ungradable' as const,
             feedbackEs: 'Abre el encuentro para continuar esta conversación.',
           }
-        : context.authored && exercise.museumEnglish
-          ? assessMuseum(context.authored.step, parsed.answer)
-          : context.authored && exercise.transportForms
-            ? assessTransport(context.authored.step, parsed.answer)
-            : undefined);
+        : context.authored && exercise.lodgingEnglish
+          ? assessLodging(context.authored.step, parsed.answer)
+          : context.authored && exercise.museumEnglish
+            ? assessMuseum(context.authored.step, parsed.answer)
+            : context.authored && exercise.transportForms
+              ? assessTransport(context.authored.step, parsed.answer)
+              : undefined);
     const outcome = scenarioVerdict?.outcome ?? judgeAnswer(exercise, parsed.answer, playerName);
     const needsStatement =
       !scenarioVerdict &&
@@ -1638,6 +1644,7 @@ export class OfflineEngine {
             : exerciseEvidenceTargets(exercise, lesson.id, parsed.answer);
     const actualAlternative =
       !exercise.transportForms &&
+      !exercise.lodgingEnglish &&
       !exercise.museumEnglish &&
       !!scenarioVerdict?.targets?.length &&
       outcome === 'communication_only';
@@ -1986,6 +1993,8 @@ export class OfflineEngine {
         );
       });
     const travelView = (travel: TravelState): TravelState => {
+      if (travel.active && travel.lodging)
+        travel = { ...travel, active: { ...travel.active, lodging: travel.lodging } };
       if (travel.active && travel.visit)
         travel = { ...travel, active: { ...travel.active, visit: travel.visit } };
       if (travel.active && travel.journey)
@@ -2332,6 +2341,7 @@ export class OfflineEngine {
         hongKongTorontoHandoff,
         torontoLondonHandoff,
         londonParisHandoff,
+        parisIstanbulHandoff,
       ].find(
         ({ destinationId }) =>
           destinationId === activeChapter.id &&
@@ -3133,9 +3143,12 @@ export class OfflineEngine {
                   ...(previous.remediation &&
                     (previous.remediation.phase === 'support' ||
                       step?.exercise.transportForms ||
-                      step?.exercise.museumEnglish) && {
+                      step?.exercise.museumEnglish ||
+                      step?.exercise.lodgingEnglish) && {
                       remediates: [previous.remediation.error],
-                      ...((step?.exercise.transportForms || step?.exercise.museumEnglish) && {
+                      ...((step?.exercise.transportForms ||
+                        step?.exercise.museumEnglish ||
+                        step?.exercise.lodgingEnglish) && {
                         errors: [previous.remediation.error],
                       }),
                     }),

@@ -77,6 +77,14 @@ const hongKongListeningSpeakers: Readonly<Record<string, string>> = Object.fromE
 );
 
 export function travelListeningVoice(chapterId: string, activityId: string) {
+  if (chapterId === 'rome' && /^istanbul-.*-listen(?:-guided|-confirm|-later)?$/.test(activityId)) {
+    const characterId = !activityId.endsWith('-listen')
+      ? 'narrator'
+      : activityId === 'istanbul-maya-listen'
+        ? 'rome.maya'
+        : 'rome.deniz';
+    return { characterId, context: chapterId + '/' + activityId + '@voice-1' };
+  }
   if (chapterId === 'paris') {
     const role = /^paris-(photos|wood|review|sam|luz)-listen(?:-guided|-confirm|-later)?$/.exec(
       activityId,

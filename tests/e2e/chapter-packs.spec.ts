@@ -82,7 +82,14 @@ test('the atlas and offline cards use the rebalanced route without promoting his
       unit: 'u08',
       storyRevision: 23,
     },
-    { number: 12, id: 'rome', name: 'Estambul', previous: 'Roma', position: [28.9784, 41.0082] },
+    {
+      number: 12,
+      id: 'rome',
+      name: 'Estambul',
+      previous: 'Roma',
+      position: [28.9784, 41.0082],
+      storyRevision: 20,
+    },
     {
       number: 16,
       id: 'australia',
@@ -161,6 +168,10 @@ test('the atlas and offline cards use the rebalanced route without promoting his
     ).json();
     expect(revised.unit?.id).toBe(unit);
     expect(revised.story?.chapter.revision).toBe(storyRevision);
+    if (id === 'rome') {
+      expect(chapterMaterialRevision(revised)).toBe(20);
+      expect(chapterReferenceRevision(revised)).toBe(19);
+    }
     if (id === 'new-york') {
       expect(chapterMaterialRevision(revised)).toBe(23);
       expect(chapterReferenceRevision(revised)).toBe(19);

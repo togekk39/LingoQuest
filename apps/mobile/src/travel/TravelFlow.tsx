@@ -16,6 +16,7 @@ import {
   View,
   type ImageSourcePropType,
 } from 'react-native';
+import { LodgingNotes } from './LodgingNotes';
 import { clockLabel } from '@lingoquest/contracts';
 import { Check, Compass, RotateCcw, Stamp, Volume2 } from 'lucide-react-native';
 import {
@@ -264,7 +265,10 @@ export function TravelFlow({
   const scenarioTurn = step.type === 'exercise' ? step.scenarioTurn : undefined;
   const requiredReply =
     step.type === 'exercise' &&
-    (step.requiredReply || scenarioTurn || step.response === 'personal-introduction');
+    (step.lodgingTurn ||
+      step.requiredReply ||
+      scenarioTurn ||
+      step.response === 'personal-introduction');
   const selfCheck = step.type === 'exercise' && !!step.exercise.ungradable;
   const cue = inline ? travelStoryCue(mission, current) : undefined;
   const speaker = cue?.speaker;
@@ -370,6 +374,7 @@ export function TravelFlow({
   const interview = mission.id === 'paris-visitors';
   const planning = mission.id === 'paris-decision' || mission.id === 'paris-share';
   const moreQuestions =
+    (step.type === 'exercise' && step.lodgingTurn === 'ask' && !!current.lodging?.unknown.length) ||
     (visitTurn === 'ask' && visit?.asked.length !== 4) ||
     (journeyTurn === 'ask' && (!journey?.exit || !journey.lift)) ||
     !!(isInquiry && timeline && !eventScenarioReady(timeline, eventState)) ||
@@ -387,7 +392,7 @@ export function TravelFlow({
     (embedded ||
       step.storyReplies ||
       scenarioTurn ||
-      (['new-york', 'toronto', 'london', 'paris'].includes(chapter.id) && step.storyReply))
+      (['new-york', 'toronto', 'london', 'paris', 'rome'].includes(chapter.id) && step.storyReply))
       ? travelStoryReply(step, current)
       : undefined;
   const replyPhrase = storyReply?.line.en;
@@ -694,7 +699,10 @@ export function TravelFlow({
           (!requiredReply ||
             current.result.correct ||
             (!journeyTurn &&
-              !(step.type === 'exercise' && step.exercise.museumEnglish) &&
+              !(
+                step.type === 'exercise' &&
+                (step.exercise.museumEnglish || step.exercise.lodgingEnglish)
+              ) &&
               current.result.communicationOnly)) && (
             <Action journal busy={busy} onPress={advance} style={inline && s.storyAction}>
               {current.result.correct || current.result.communicationOnly || selfCheck
@@ -849,6 +857,17 @@ export function TravelFlow({
           <Label style={{ flex: 1 }}>Retomamos donde lo dejaste. {mission.objective}</Label>
         </JournalLeaf>
       )}
+      {current.lodging &&
+        !current.finished &&
+        !prerequisiteBlocked &&
+        step.type === 'exercise' &&
+        !step.audio &&
+        !step.exercise.ungradable &&
+        step.id !== 'istanbul-delivery' &&
+        step.id !== 'istanbul-timeline-read' &&
+        step.id !== 'istanbul-rehearse-practice' && (
+          <LodgingNotes state={current.lodging} incident={mission.id === 'istanbul-incident'} />
+        )}
       {visit &&
         !current.finished &&
         !prerequisiteBlocked &&

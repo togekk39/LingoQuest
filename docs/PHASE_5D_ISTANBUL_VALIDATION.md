@@ -1,0 +1,105 @@
+# Phase 5D-4C · Istanbul B1 RPG
+
+[Español (Latinoamérica)](PHASE_5D_ISTANBUL_VALIDATION.es-419.md) · [Item ledger](PHASE_5D_ISTANBUL_VALIDATION.items.tsv) · [Build and test results](https://github.com/togekk39/LingoQuest/pull/46)
+
+Stop 12, Istanbul, Türkiye (Estambul), is the third B1 candidate. The starting point is [Paris #45](https://github.com/togekk39/LingoQuest/pull/45), accepted and merged at `828a4d4ff88438028a516bf1a10017cd9675f81e`. Eleven chapters have passed independent acceptance. This draft retains the single chapter and pack ID `rome`. Cairo has its existing card and an invitation only.
+
+## Teaching and evidence
+
+The three objectives retain all eight edges from the [master plan](curriculum/curriculum-master-plan.md). These are curriculum links. Travel remains open without a delayed Toronto pass. The six A2 forms, exposure history and seven-day follow-up stay in Toronto. Tokyo owns the B1 exit.
+
+| Objective | Prerequisites | New | Review |
+| --- | --- | --- | --- |
+| `lq-rome-problems.background` | `lq-cusco-past.past-ask:form`, `lq-salvador-actions.habit-now:form`, `lq-toronto-messages.a2-check:s` | unpack, leak, notice, report, while | happen, arrive, yesterday |
+| `lq-rome-problems.negotiate` | `lq-rome-problems.background:s`, `lq-toronto-messages.book:form`, `lq-london-disruptions.confirm-info:s` | available room, replacement, resolve, inconvenience, alternative arrangement | refund, report, unfortunately |
+| `lq-rome-problems.followup` | `lq-rome-problems.negotiate:s`, `lq-toronto-messages.invite:w` | follow-up, reference, pending, resolved, appreciate | replacement, confirm, fee |
+
+Each row below uses the `istanbul-` prefix. The [source](../content/source/istanbul-missions.ts) and the ledger connect the teaching references, evidence dimensions, variants, counterexamples, audio identities, feedback and content digests. Direct Study includes the local teaching pages before assessment.
+
+| Mission | Objectives | Instruction and evidence |
+| --- | --- | --- |
+| What Happened? · `incident` | background | `incident-teach-1…3` models an ongoing action, agreement and a completed interruption. Listen to Maya, order three notes, contrast singular and plural, submit a three-sentence account and retell it to Luz. |
+| Check the Booking · `booking` | background, negotiate | `booking-teach-1…4` covers the booking, fault, policy and inquiries. Read across three sources, ask four separate questions in any order and rehearse asking reception. |
+| Ask for a Solution · `solution` | negotiate | `solution-teach-1…4` contrasts possibility with a reasoned request. Write the booking, fault, impact and polite request. Practice the complaint aloud, listen for two remedies and a limit, then compare room terms. |
+| Negotiate the Agreement · `agreement` | negotiate | `agreement-teach-1…5` covers proposals, conditions and acceptance. Select a room, hear its counteroffer, request details, respond with *if*, rehearse aloud and explicitly accept location, room type, nights, price and availability. |
+| Confirm It in Writing · `followup` | background, negotiate, followup | `followup-teach-1…8` covers reference, commitments, deadlines and status. Use *it* for the key and *this* for the agreement, listen to the selected voicemail, compare the claim and reply, summarize aloud and write to Deniz. |
+
+The transfer case concerns a missing order despite a delivery notice. The controlled `delivery` task combines the waiting background, notice, missing item, inquiry, conditional replacement and provider's resend deadline. The open `parcel-free` task asks the learner to check those points, the receipt question and a courteous ending. A person can assess the full text. Recording, comparison with a model and optional offline recognition support speaking. Recognition cannot establish pronunciation, fluency or spontaneous ability and never blocks the route.
+
+## Booking and branch checks
+
+The player travels with Sam and Luz and joins Maya after the ferry from the European to the Asian side of the Bosphorus. Alex's photo exchange appears with `paris-istanbul-invitation` and `paris-istanbul-invitation-read` from `paris`. Direct arrival has a separate opening. The [route reference](PHASE_5D_GLOBAL_ROUTE_REBALANCE.md) cites [Şehir Hatları](https://sehirhatlari.istanbul/en/seferler). This environment returned HTTP 403 for the operator, so independent external verification is open. The lodging, times, policy, incident and charges are fictional.
+
+Version 1 retains [booking BQ-27 and the timeline](../content/source/istanbul-case.ts). Maya and the player have one confirmed double for two guests and two nights at the original price. They arrive at 15:00. The player notices the ceiling leak while unpacking at 15:10 and reports it at 15:15. The room is unusable. They need a replacement before 16:00. Each question reveals just one fact about today's repair, another double here, two nights nearby or a surcharge. Deniz cannot finish repairs today. Both doubles are available for both nights at the original price. The 15:20 single fits only one guest for one night.
+
+| Proposal | Counteroffer and inquiry | Accepted terms | Follow-up still due |
+| --- | --- | --- | --- |
+| `here` | Wait in the lobby. Ask where to wait and leave bags. | Double here for two nights, original price, ready at 15:50. | Deniz promises bag storage by 15:45. Receipt pending. |
+| `nearby` | Walk ten minutes. Request the address and directions. | Double nearby for two nights, original price, ready at 15:40. | Deniz promises the address and directions by 15:30. Receipt pending. |
+
+A proposal stays open through the counteroffer, details and conditional response. Explicit acceptance creates the agreement. Only the matching voicemail, written reply and stored terms can support the final message. It must describe the problem, agreed terms, future availability, person, action, deadline and pending receipt, then close politely. Sending leaves the service pending. Story and Study share valid learning while keeping separate inquiries, proposals, drafts and commitments. A labeled Study brief can supply an example agreement with an empty inquiry history. The single stamp and `rome` → `cairo` invitation use `istanbul-cairo-invitation` and `istanbul-cairo-invitation-read`. Retry, resume and restore preserve the reward.
+
+## Bounded English grading
+
+[Independent examples](../packages/offline-engine/test/istanbul.test.ts) run against the installed release. [Assessment](../packages/offline-engine/src/lodging-assessment.ts) reuses whole-message frames, the minute clock and answer-specific evidence. It applies reviewed local substitutions only. Event order, cause, recipient and deadline keep their roles.
+
+| Facts and form | Example or contrast | Evidence and repair |
+| --- | --- | --- |
+| Both demonstrated | *I was unpacking when I noticed the leak.* Also *While I was unpacking, I noticed the leak.*, *I noticed the leak while I was unpacking.* and *When I noticed the leak, I was unpacking.* | `target` for the demonstrated writing and grammar. *While* frames an ongoing action here. *When* can introduce a point or a period. |
+| Correct alternative | *I unpacked my luggage and noticed a leak.* or *Could you arrange another room?* in the possibility task | `communication_only` counts communication. The requested form stays open without a new error. |
+| Clear form error | *I were unpacking*, *I was unpack*, *when I notice*, *when while*, *Would it be possible to moving…*, *Could you arranged…* or *send them* for a single key | Targeted grammar support. The two request structures have separate repair targets. |
+| Wrong facts with good grammar | Maya discovers the leak, two rooms, two days, a refund, free lodging, a swapped branch, different sender, changed deadline or a sent receipt | `context_mismatch` on the relevant contextual skill. No grammar debit. Missing required clauses keep the agreement open. |
+| Both wrong | *I were unpacking when Maya noticed the leak.* | Address a recognized form error only when correction leads to an identifiable model or factual mismatch. No transaction. |
+| Uncertain | *I need help with something.* or an unrecognized denial | `ungradable` offers clarification and practice without a diagnosis or a change of state. |
+
+The reservation and fault may trade places before impact and request. *For two nights at the original price* and *at the original price for two nights* have equal value. For this afternoon only, 15:30, *three thirty p.m.* and *half past three* agree. *A quarter to four* belongs to bag storage. *By* sets a deadline. *At* marks availability. Neither branch implies a repair or refund.
+
+Each of 29 main graded activities has guided repair, independent confirmation and delayed transfer. Thirty extra short items isolate facts in mixed tasks. The engine tests check pending errors, guidance, communication and independent successes, then advance eight days. A natural alternative leaves a real grammar error pending. Optional pools include 12 grammar, 12 cloze and five reading items under the existing 13-rank policy. A cloze records only its tested fragment.
+
+## Distribution and compatibility
+
+Catalog v33 changes one of 20 entries. Core 20 preserves the complete Core 19 card *Resolver un problema durante el viaje*, answers, images, lesson, additional lessons and unit. With `referenceRevision: 19`, the card retains the `.route-19` context. Historical Rome Core 6 keeps its original context. The engine exports and restores both histories. The browser interrupts a 19/2 upgrade and retries the verified pair before offline use.
+
+| File / Archivo | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [catalog-v33.json](../apps/mobile/public/chapter-packs/catalog-v33.json) | 7730 | `e8d387628da79224ed5a93de4fcf4064407e0a53a4c509fffb0edea170f6b39e` |
+| [20/rome.json](../apps/mobile/public/chapter-packs/20/rome.json) | 1109567 | `be1dcf12986f58133c7992dfd39f0e8e9474ba05ce47d452a063662eea6de0d4` |
+| [voice/rome/3.json](../apps/mobile/public/chapter-packs/voice/rome/3.json) | 142615 | `cf77cbf9099f55133a88ffff4ab3417a35edfd1a21c15ed6f911c9c1d8ac72b9` |
+| 1 · Voice 2 / Voz 2 | 231696 | `e05ea731b11339cfcfb3746bb5ebe315e0a1bf71481caf930a576ee5423ced77` |
+| 2 | 1036368 | `be1dded6af280652ac83e74c65e10800ad884cf1951a93fb2005cce618d48403` |
+| 3 | 1038960 | `ec1872878271fcf16692451d8924655e4b074bb1b344bb1204f89121f4d8995d` |
+| 4 | 1041120 | `77fc504b9b5b5963472b3a86867ed19b234c3a944964b9982f84d671a22c5ae2` |
+| 5 | 242352 | `9e5520444e9cc6af2d87dc9304f6e0cd80b219b89d50f1175ab68b6d701f5717` |
+
+[Voice 3](PHASE_5D_ISTANBUL_VOICE_QUALITY.json) supports Cores 19 and 20. All ten previous identities, MP3s, hashes, aliases and the first chunk remain. The 176 added identities include eight files shared with other chapters and 168 new MP3s. There are 186 distinct files, 3,590,496 bytes in five chunks and 173 newly measured quality records. The [inventory](PHASE_5D_VOICE_COVERAGE.tsv) covers 287/287 requests, including 24 designated listening recordings and 15 NPC replies without system speech. The [reproduction steps](CHAPTER_PACKS.md) use `kokoro-production-v1`.
+
+## Reproducible results
+
+Curriculum verification checks 24 teaching steps, 148 assessment records and 29 challenges for Istanbul. The ledger checks 265 rows and 940 grading probes. The [mobile suite](../tests/e2e/istanbul.spec.ts) exercises both offline routes at 390 × 844, direct Study, an interrupted upgrade, playback, saved evidence, restart and backup. The Paris suite tests the incoming handoff.
+
+```sh
+git rev-parse HEAD
+npm run curriculum:verify
+npm run packs:verify
+npm run packs:chapters -- --verify
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+node scripts/toronto-validation.mjs --verify
+node scripts/london-validation.mjs --verify
+node scripts/paris-validation.mjs --verify
+node scripts/istanbul-validation.mjs --verify
+python3 -B -m unittest discover -s tests/voice
+npm run check
+npm test
+npm run build:web
+npm run build:android
+# Serve the exported web app in another terminal / Sirve la aplicación web en otra terminal
+PORT=3000 npm run preview
+# Test against that server / Ejecuta las pruebas contra ese servidor
+npm run test:e2e -- --workers=2
+```
+
+The [commit-specific build record](https://github.com/togekk39/LingoQuest/pull/46) completes this report with the full head SHA, CI and browser results, native English voice tests, APK link, size, SHA-256 and signature check. These are generated after the commit exists. Match the checkout and APK metadata to that head. [Android Actions](../.github/workflows/android-apk.yml) runs `:offline-tts:testReleaseUnitTest` and `apksigner verify --verbose --print-certs` on the development build.
+
+Independent language review, human listening at normal and reduced speed, learner retention and transfer, accessibility, and installation, recording and offline playback on physical Android devices remain open. Constrained writing provides evidence only for the tested components.

@@ -197,6 +197,28 @@ export const learningErrorFeedback: Record<LearningError, string> = {
     'Reconoce la otra postura. Introduce el contraste con but o con una nueva oración que empiece por However.',
   visit_summary:
     'Incluye ambas preferencias, la descripción, tu propuesta con motivos, el acuerdo, la renuncia y el siguiente paso.',
+  incident_time: 'Compara la hora de llegada, la del incidente y la del aviso.',
+  incident_person: 'Comprueba quién estaba haciendo cada cosa y quién dio el aviso.',
+  incident_order: 'Ubica la acción en curso, el hecho puntual y lo que ocurrió después.',
+  ongoing_form: 'Después de was o were, forma la acción en curso con el verbo en -ing.',
+  interruption_form:
+    'Para el hecho puntual en pasado usa la forma de pasado simple, por ejemplo noticed.',
+  time_clause:
+    'Después de while indica la acción en curso. Con when puedes situar el hecho puntual.',
+  could_request: 'Después de Could you usa la forma base, por ejemplo arrange.',
+  possible_request: 'Después de Would it be possible to usa el verbo base, por ejemplo move.',
+  room_type: 'Compara el tipo de habitación y el número de huéspedes.',
+  room_nights: 'Comprueba las noches. Dos días no garantizan dos noches.',
+  room_fee: 'Mantener la tarifa no implica reembolso ni alojamiento gratis.',
+  room_offer: 'Revisa la ubicación, la hora y la condición de la contrapropuesta.',
+  room_condition:
+    'Usa el presente para la condición con if y could más verbo base para la propuesta.',
+  room_promise: 'Incluye el compromiso concreto que falta y separa la propuesta del acuerdo.',
+  promise_owner: 'Comprueba quién ofreció realizar la gestión y quién la recibirá.',
+  promise_deadline: 'Usa by con la hora límite de la gestión y at con la hora prevista de entrega.',
+  promise_status: 'Distingue lo acordado, lo que falta hacer y lo que sigue sin confirmar.',
+  cohesive_reference:
+    'Comprueba a qué se refiere this o it. Nombra primero el acuerdo o documento.',
   visit_review:
     'Distingue una opinión de un dato comprobable. Busca las dos razones del comentario.',
   transport_passive:

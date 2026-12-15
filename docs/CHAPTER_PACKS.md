@@ -283,3 +283,29 @@ npm run voices:verify-integrity
 npm run voices:verify
 node scripts/paris-validation.mjs --verify
 ```
+
+### Istanbul RPG · Catalog v33
+
+Only `rome` changes. Core 20 keeps the Istanbul card from Core 19, its answers, images and identity through `referenceRevision: 19`. Core 6 remains Rome. Voice 3 serves both 19 and 20 and preserves the ten files, aliases and first chunk from Voice 2. [Validation and chunks](PHASE_5D_ISTANBUL_VALIDATION.md)
+
+| File / Archivo | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [catalog-v33.json](../apps/mobile/public/chapter-packs/catalog-v33.json) | 7730 | `e8d387628da79224ed5a93de4fcf4064407e0a53a4c509fffb0edea170f6b39e` |
+| [20/rome.json](../apps/mobile/public/chapter-packs/20/rome.json) | 1109567 | `be1dcf12986f58133c7992dfd39f0e8e9474ba05ce47d452a063662eea6de0d4` |
+| [voice/rome/3.json](../apps/mobile/public/chapter-packs/voice/rome/3.json) | 142615 | `cf77cbf9099f55133a88ffff4ab3417a35edfd1a21c15ed6f911c9c1d8ac72b9` |
+
+To reproduce, use the Istanbul sources in a clean staging tree with v32 as the last catalog and the [pinned environment and models](THIRD_PARTY_VOICE_RESOURCES.md) under `work/models`. Render only requests without previous audio. Publication reuses identical files. Run only verification steps in the published tree.
+
+```sh
+CHAPTER_PACK_REVISION=20 npm run packs:chapters -- --chapter=rome --core-only
+npm run --silent voices:audit -- --requirements --staged-istanbul=apps/mobile/public/chapter-packs/20/rome.json > work/istanbul-inventory.json
+node -e 'console.log(JSON.stringify(require("./work/istanbul-inventory.json").filter(r => !r.previousAssetSha256)))' > work/istanbul-requests.json
+python3 -B scripts/render-voice.py --models-dir work/models --requirements work/istanbul-requests.json --output work/istanbul-voices
+npx tsx scripts/publish-istanbul-voice.ts work/istanbul-inventory.json work/istanbul-voices
+npm run voices:audit
+node scripts/istanbul-validation.mjs
+npm run packs:chapters -- --verify
+npm run voices:verify-integrity
+npm run voices:verify
+node scripts/istanbul-validation.mjs --verify
+```
