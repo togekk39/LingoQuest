@@ -321,3 +321,29 @@ npm run voices:verify-integrity
 npm run voices:verify
 node scripts/istanbul-validation.mjs --verify
 ```
+
+### Cairo RPG · Catalog v35
+
+Only `cairo` changes. Core 7 keeps the original card, additional lessons, images, progress and `referenceRevision: 6`. Voice 3 supports Core 6 and 7. Keep the verified 6/2 pair until the new pair passes verification. The interrupted manifest and corrupt core tests reopen the old card and play its recording before retrying. The old answer stays guided. See [Cairo](PHASE_5D_CAIRO_VALIDATION.md).
+
+| File / Archivo | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [catalog-v35.json](../apps/mobile/public/chapter-packs/catalog-v35.json) | 7734 | `11aa5919eebd7e0981af8c9f601259263c0b47d9425e35375bf0078b67f10b3c` |
+| [7/cairo.json](../apps/mobile/public/chapter-packs/7/cairo.json) | 1006372 | `60c5bc764e81bed63fcb08d9a9d3a496f06ace06285062777181ea45d1e10f45` |
+| [voice/cairo/3.json](../apps/mobile/public/chapter-packs/voice/cairo/3.json) | 140796 | `aea22fdd5eea67c4ff8a6a695cadfa9e819446fddd7f3505d8947d2145ea9c96` |
+
+To reproduce the candidate, start with the v34 assets and the current sources in a separate checkout. Keep all published revisions immutable.
+
+```sh
+CHAPTER_PACK_REVISION=7 npm run packs:chapters -- --chapter=cairo --core-only
+npm run --silent voices:audit -- --requirements --staged-cairo=apps/mobile/public/chapter-packs/7/cairo.json > work/cairo-inventory.json
+node -e 'console.log(JSON.stringify(require("./work/cairo-inventory.json").filter(r => !r.previousAssetSha256)))' > work/cairo-requests.json
+python3 -B scripts/render-voice.py --models-dir work/models --requirements work/cairo-requests.json --output work/cairo-voices
+npx tsx scripts/publish-cairo-voice.ts work/cairo-inventory.json work/cairo-voices
+npm run voices:audit
+node scripts/cairo-validation.mjs
+npm run packs:chapters -- --verify
+npm run voices:verify-integrity
+npm run voices:verify
+node scripts/cairo-validation.mjs --verify
+```

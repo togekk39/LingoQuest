@@ -15,6 +15,7 @@ export interface AnswerKey {
   acceptedAnswers: string[];
   clockHours?: number[];
   clockMinutes?: number[];
+  briefingEnglish?: true;
   lodgingEnglish?: true;
   lodgingFollowUp?: true;
   museumEnglish?: true;
@@ -226,6 +227,7 @@ type Equivalence = Pick<
   AnswerKey,
   | 'clockHours'
   | 'clockMinutes'
+  | 'briefingEnglish'
   | 'lodgingEnglish'
   | 'lodgingFollowUp'
   | 'museumEnglish'
@@ -338,16 +340,51 @@ function museumReasons(key: string, pairs?: MuseumReasonPair[]) {
   return key;
 }
 
+const briefingMinutes = [570, 600, 780, 840, 900, 960];
+function mixedIntent(exercise: Equivalence) {
+  return (
+    hasMixedLodgingIntent(exercise) ||
+    !!(exercise.briefingEnglish && exercise.acceptedAnswers?.some((s) => s.includes('?')))
+  );
+}
+
+// Keep condition polarity, recipients, action order and question boundaries in the key.
+// Conserva la polaridad, los destinatarios, la secuencia y los límites de cada pregunta.
+function briefingPhrase(key: string) {
+  return key
+    .replace(/[.,!;]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(
+      /\bplease (?=(?:tell|ask|remind|meet|use|show|bring|do not|wait|check|join|go|enter)\b)/g,
+      '',
+    )
+    .replace(/\bmeet up at\b/g, 'meet at')
+    .replace(/\bmeeting point\b/g, 'gathering point')
+    .replace(/\bthe shaded north gate\b/g, 'the north gate')
+    .replace(/\bthe main entry\b/g, 'the main entrance')
+    .replace(/\bevent pass\b/g, 'pass')
+    .replace(/\bneed to use the ramp\b/g, 'need the ramp')
+    .replace(/\bafterwards\b/g, 'afterward')
+    .replace(
+      /\b(?:visitors|people) who (do not )?need the ramp (?:should |must )?use the (north gate|main entrance)\b/g,
+      'people who $1need the ramp should use the $2',
+    )
+    .replace(/\broom (4|7)\b/g, (_, n: string) => 'room ' + (n === '4' ? 'four' : 'seven'));
+}
+
 export function exercisePhraseKey(exercise: Equivalence, text: string) {
-  const timed = exercise.clockMinutes
-    ? normalizeMinuteClocks(text, exercise.clockMinutes)
-    : exercise.clockHours
-      ? normalizeClockTimes(text, exercise.clockHours)
-      : text;
+  const timed = exercise.briefingEnglish
+    ? normalizeMinuteClocks(text.replace(/\bis still (?!at\b)/gi, 'is still at '), briefingMinutes)
+    : exercise.clockMinutes
+      ? normalizeMinuteClocks(text, exercise.clockMinutes)
+      : exercise.clockHours
+        ? normalizeClockTimes(text, exercise.clockHours)
+        : text;
   // A question mark may end only the reviewed question slot of a mixed message.
   // El signo de interrogación solo puede cerrar la pregunta revisada del mensaje mixto.
   const normalize = (part: string) => expanded(normalizeAnswerText(part));
-  const mixed = hasMixedLodgingIntent(exercise);
+  const mixed = mixedIntent(exercise);
   let key = !timed
     ? ''
     : mixed
@@ -359,6 +396,7 @@ export function exercisePhraseKey(exercise: Equivalence, text: string) {
           .join(' ? ')
           .trim()
       : normalize(timed);
+  if (exercise.briefingEnglish) return briefingPhrase(key);
   if (exercise.lodgingFollowUp)
     key = key
       .replace(
@@ -427,7 +465,7 @@ export function exercisePhraseKey(exercise: Equivalence, text: string) {
 // Compara una secuencia completa de cláusulas. Las alternativas no se mezclan entre rutas.
 export function exerciseAnswerKey(exercise: Equivalence, text: string) {
   const key = exercisePhraseKey(exercise, text);
-  const mixed = hasMixedLodgingIntent(exercise);
+  const mixed = mixedIntent(exercise);
   const frames =
     exercise.messageFrames ??
     (mixed
@@ -438,7 +476,11 @@ export function exerciseAnswerKey(exercise: Equivalence, text: string) {
   if (!key || !frames) return key;
   return (
     matchMessageFrame(key, frames, (phrase) => exercisePhraseKey(exercise, phrase), mixed) ||
-    (exercise.lodgingEnglish ? 'text:' + key : exercise.museumEnglish ? key : '')
+    (exercise.lodgingEnglish || exercise.briefingEnglish
+      ? 'text:' + key
+      : exercise.museumEnglish
+        ? key
+        : '')
   );
 }
 
@@ -596,7 +638,7 @@ export function judgeAnswer(
   if (!response) return 'incorrect';
   if (exercise.answerIntent === 'statement' && /[?¿]/.test(response.normalize('NFKC')))
     return 'ungradable';
-  const mixed = hasMixedLodgingIntent(exercise);
+  const mixed = mixedIntent(exercise);
   const normalized = mixed ? response.normalize('NFKC') : response;
   if (mixed && /¿(?!\s*(?:could|would|is there|when will)\b)/i.test(normalized))
     return 'ungradable';

@@ -642,7 +642,11 @@ for (const branch of ['here', 'nearby'] as const)
     expect((await state(page)).xp).toBe(xp);
     await page.getByTestId('story-handoff-cairo').click();
     await expect(page.getByTestId('chapter-lesson-cairo')).toBeVisible();
-    await expect(page.getByRole('button', exact(adventure))).toHaveCount(0);
+    await click(page, adventure);
+    await hotspot(page, 'cairo-incoming');
+    await expect(page.getByTestId('story-hotspot-cairo-walk-in')).toHaveCount(0);
+    await choice(page, 'close');
+    expect((await state(page)).chapterProgress?.cairo.story?.inventory[invitation]).toBeTruthy();
     await close(page);
     expect((await heard()).length).toBeGreaterThan(0);
     const backup = await backupRoundTrip(page);

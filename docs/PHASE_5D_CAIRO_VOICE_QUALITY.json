@@ -1,0 +1,2898 @@
+{
+  "schemaVersion": 1,
+  "profileVersion": "kokoro-production-v1",
+  "rendererVersion": "v1",
+  "model": {
+    "engine": "kokoro-onnx",
+    "runtimeVersion": "0.5.0",
+    "modelId": "kokoro-82m",
+    "modelVersion": "1.0-int8",
+    "licenseReference": "kokoro-v1.0",
+    "files": [
+      {
+        "path": "kokoro-v1.0.int8.onnx",
+        "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.int8.onnx",
+        "sha256": "6e742170d309016e5891a994e1ce1559c702a2ccd0075e67ef7157974f6406cb"
+      },
+      {
+        "path": "voices-v1.0.bin",
+        "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin",
+        "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"
+      }
+    ]
+  },
+  "quality": {
+    "voice.narrator.us.v1.vocabulary-example.5ef997f6839b2793905736e14b929dec": {
+      "normalizedText": "Wait here unless you have a pass.",
+      "phonemes": "wˈeɪt hˈɪɹ ʌnlˈɛs juː hæv ɐ pˈæs.",
+      "audio": {
+        "durationSeconds": 1.896,
+        "peakDbfs": -6.3,
+        "rmsDbfs": -22.77,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "304f966a6283f1941b97f736fa0f97aa080361a6c1ba270b009145e8aff0dc19",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.f2fd4c23c7142440d785b186a8c16d6d": {
+      "normalizedText": "There is one exception to this rule.",
+      "phonemes": "ðɛɹ ɪz wˈʌn ɛksˈɛpʃən tə ðɪs ɹˈuːl.",
+      "audio": {
+        "durationSeconds": 1.848,
+        "peakDbfs": -6.95,
+        "rmsDbfs": -22.78,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "bc86f1bf804fc3ea696b81272b16b93e5a662dcd7b05491c55b9eef96fc42426",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.2ae0f91d5c759aed2ea958a2394225c6": {
+      "normalizedText": "The gate is open.",
+      "phonemes": "ðə ɡˈeɪt ɪz ˈoʊpən.",
+      "audio": {
+        "durationSeconds": 1.2,
+        "peakDbfs": -6.96,
+        "rmsDbfs": -22.96,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ae523bf4a3abd41138220b336ffe80b7ecad24681e4663a9631e5dc86f4803dc",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.7a65992a8b36c9ff44efdeb30bfa6a2d": {
+      "normalizedText": "Is the path shaded?",
+      "phonemes": "ɪz ðə pˈæθ ʃˈeɪdᵻd?",
+      "audio": {
+        "durationSeconds": 1.2,
+        "peakDbfs": -5.7,
+        "rmsDbfs": -23.03,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "46ae2d500f7e960d0895c7f346a84333a8b566d225c67815f596f86a695c66c1",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.626101f7ad81ecf5f16c3e8743a6cdda": {
+      "normalizedText": "Proceed to the desk.",
+      "phonemes": "pɹəsˈiːd tə ðə dˈɛsk.",
+      "audio": {
+        "durationSeconds": 1.248,
+        "peakDbfs": -7.42,
+        "rmsDbfs": -23.01,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a7f96e249600c6aae50e981aca400f691aacdb933727f4f51eba4402deed7201",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.4e9095ed2c0815618156c598d3bfacd8": {
+      "normalizedText": "The main entrance is on the left.",
+      "phonemes": "ðə mˈeɪn ˈɛntɹəns ɪz ɔnðə lˈɛft.",
+      "audio": {
+        "durationSeconds": 1.92,
+        "peakDbfs": -5.25,
+        "rmsDbfs": -22.79,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "eecf315aa6c44fc32e1a76d7100f491d4e4f5fdecb2d012de8ca77d4ef6c9300",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.ef893f2eba9e3d47f00aa8ec65b798e9": {
+      "normalizedText": "Do you need the ramp?",
+      "phonemes": "dˈuː juː nˈiːd ðə ɹˈæmp?",
+      "audio": {
+        "durationSeconds": 1.104,
+        "peakDbfs": -7.03,
+        "rmsDbfs": -23.12,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "64709b32a25fd9b7b0a43dc1c6bd224a40deec9a3db0a3c4b669e0148a81d747",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.674ca021d6ca48810d3e436342920bc5": {
+      "normalizedText": "The forecast says it will be hot.",
+      "phonemes": "ðə fˈɔːɹkæst sˈɛz ɪt wɪl biː hˈɑːt.",
+      "audio": {
+        "durationSeconds": 1.92,
+        "peakDbfs": -8.3,
+        "rmsDbfs": -22.83,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d26a4b2ff34d3306f73a42673e53885eca04066d09a1960fb58619e35398c389",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.59d0811c7c2cc1e5a51c0f6ee1f984a8": {
+      "normalizedText": "Wait here unless you have a pass.",
+      "phonemes": "wˈeɪt hˈɪɹ ʌnlˈɛs juː hæv ɐ pˈæs.",
+      "audio": {
+        "durationSeconds": 1.896,
+        "peakDbfs": -6.3,
+        "rmsDbfs": -22.77,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "304f966a6283f1941b97f736fa0f97aa080361a6c1ba270b009145e8aff0dc19",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.8d600f28393e31aed6af942b5dbcc52a": {
+      "normalizedText": "If you don't have a pass, wait here.",
+      "phonemes": "ɪf juː dˈoʊnt hæv ɐ pˈæs, wˈeɪt hˈɪɹ.",
+      "audio": {
+        "durationSeconds": 1.824,
+        "peakDbfs": -6.95,
+        "rmsDbfs": -22.8,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "87b9e3693afa1cf916642a15f2600f3f89216b2713efabe877ed338978dfd4ea",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.f0ad21c770ebfcb3342467d1d8832327": {
+      "normalizedText": "If you have a pass, use the gate.",
+      "phonemes": "ɪf juː hæv ɐ pˈæs, jˈuːs ðə ɡˈeɪt.",
+      "audio": {
+        "durationSeconds": 1.848,
+        "peakDbfs": -7.12,
+        "rmsDbfs": -22.78,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c866e560a3097daef5e85b70942cfddff2957a2e2dea7a637e884303b5aabd79",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.60704612afac8fe6ca132845d5329c45": {
+      "normalizedText": "Do you need to use the ramp?",
+      "phonemes": "dˈuː juː nˈiːd tə jˈuːz ðə ɹˈæmp?",
+      "audio": {
+        "durationSeconds": 1.344,
+        "peakDbfs": -8.39,
+        "rmsDbfs": -22.98,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "9c7dc5b1acd0151043bc2e140bf1665957499b8a5e43c85c60659079ff1ad189",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.67ca0833114bca88a17db240d9e26d9b": {
+      "normalizedText": "Use the main entrance.",
+      "phonemes": "jˈuːs ðə mˈeɪn ˈɛntɹəns.",
+      "audio": {
+        "durationSeconds": 1.488,
+        "peakDbfs": -2.54,
+        "rmsDbfs": -23.13,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0bc810191689b22b0ecba05d075b663ae5ebf9ad10230697b2090becb3de7092",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.lesson-dialogue.421df60dbc94b8f1ad6625cf8c9d43b8": {
+      "normalizedText": "Is there an exception?",
+      "phonemes": "ɪz ðɛɹ ɐn ɛksˈɛpʃən?",
+      "audio": {
+        "durationSeconds": 1.272,
+        "peakDbfs": -6.92,
+        "rmsDbfs": -23,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a58cbd72e8daf5c3bfb32e89b5e2ee69ce49a6b945545e43c34b8b05f65de572",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.lesson-dialogue.9040a80682ad82fa07ba023ab79983ed": {
+      "normalizedText": "Yes. Ask before you decide.",
+      "phonemes": "jˈɛs. ˈæsk bᵻfˌɔːɹ juː dᵻsˈaɪd.",
+      "audio": {
+        "durationSeconds": 1.92,
+        "peakDbfs": -4.13,
+        "rmsDbfs": -22.78,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "361ebc7753eb32fbab76802a8eab345f49ff670b43713d7701944a67cb6d8fa1",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.06f51c70fe0287295bf6c3f4d1f6b0c3": {
+      "normalizedText": "Tell Sam to wait.",
+      "phonemes": "tˈɛl sˈæm tə wˈeɪt.",
+      "audio": {
+        "durationSeconds": 1.224,
+        "peakDbfs": -7.14,
+        "rmsDbfs": -23.04,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6d5b8d58095eb70b12dc384fc87a710e42ab77619f3d795504af75bb0e5bb5ae",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.8089aad8c2e7b4e38c843eb767a14114": {
+      "normalizedText": "Remind Luz to bring a pass.",
+      "phonemes": "ɹᵻmˈaɪnd luːs tə bɹˈɪŋ ɐ pˈæs.",
+      "audio": {
+        "durationSeconds": 1.632,
+        "peakDbfs": -8.35,
+        "rmsDbfs": -22.86,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "96517e2507da2eb90e9a2109d06c58f1422a976b1973cf83cd612f62bc8f0350",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.0c8d561d05eb2e40c406592de4a7d9c4": {
+      "normalizedText": "Where can we meet up?",
+      "phonemes": "wˌɛɹ kæn wiː mˈiːt ˈʌp?",
+      "audio": {
+        "durationSeconds": 1.2,
+        "peakDbfs": -9.03,
+        "rmsDbfs": -23.06,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a147f8807a0f81c12273f4244a9f390aa2148434cbdce5033f4060d804a95c9e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.cf594173f9ebb570118d9c21065da623": {
+      "normalizedText": "Read the instructions before you go.",
+      "phonemes": "ɹˈiːd ðɪ ɪnstɹˈʌkʃənz bᵻfˌɔːɹ juː ɡˈoʊ.",
+      "audio": {
+        "durationSeconds": 2.088,
+        "peakDbfs": -5.57,
+        "rmsDbfs": -22.82,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8c2e4236ddebc7c7ba1e214c7f3cd6b71b92de1ef99c99cce8cd8df84a87c043",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.4544c5327cfa3c09de0cccafa7a2b4c1": {
+      "normalizedText": "Bring along your camera.",
+      "phonemes": "bɹˈɪŋ ɐlˈɔŋ jʊɹ kˈæmɹə.",
+      "audio": {
+        "durationSeconds": 1.224,
+        "peakDbfs": -9.32,
+        "rmsDbfs": -22.94,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "858e85101567d85912cb3cb6d1d40ef29374898fc0d63e8d2970956e478025c1",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.13304087ec619c3fd9d876579f987f23": {
+      "normalizedText": "Leave the equipment here.",
+      "phonemes": "lˈiːv ðɪ ɪkwˈɪpmənt hˈɪɹ.",
+      "audio": {
+        "durationSeconds": 1.416,
+        "peakDbfs": -7.7,
+        "rmsDbfs": -22.92,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "99f4ffe0bdb0e2081901a3601ba59e4fda39dc659ad75fa9de6f41a1bc198a9e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.6d565231d4ef67706aa12767f0500da7": {
+      "normalizedText": "Bring your event pass.",
+      "phonemes": "bɹˈɪŋ jʊɹ ᵻvˈɛnt pˈæs.",
+      "audio": {
+        "durationSeconds": 1.272,
+        "peakDbfs": -9.84,
+        "rmsDbfs": -23.05,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "edbba14903810d9cf8cd5e65a3f878c0119ee66dd69c8a9efe379671a0c4b350",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.850513d053ad7d770b32ff88a32cf87f": {
+      "normalizedText": "Tell Jules to bring the event pass.",
+      "phonemes": "tˈɛl dʒˈuːlz tə bɹˈɪŋ ðɪ ᵻvˈɛnt pˈæs.",
+      "audio": {
+        "durationSeconds": 1.968,
+        "peakDbfs": -7.98,
+        "rmsDbfs": -22.75,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "61a66d4bc2a89d0322437632ce0e2a0e6fa94a452f2830724616e30e3b5fee4a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.b779aba9d363096f690a0e08ad274293": {
+      "normalizedText": "Ask the group to wait at the north gate.",
+      "phonemes": "ˈæsk ðə ɡɹˈuːp tə wˈeɪt æt ðə nˈɔːɹθ ɡˈeɪt.",
+      "audio": {
+        "durationSeconds": 2.064,
+        "peakDbfs": -5.64,
+        "rmsDbfs": -22.76,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "bd903daf9fb5d07bb70c45f5e6066ce8727fd716855206d142240d411d5c3177",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.d6f826f24768dda284f57e4881665418": {
+      "normalizedText": "Remind them to check in first.",
+      "phonemes": "ɹᵻmˈaɪnd ðˌɛm tə tʃˈɛk ɪn fˈɜːst.",
+      "audio": {
+        "durationSeconds": 1.752,
+        "peakDbfs": -8.53,
+        "rmsDbfs": -22.8,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "84d8a54836eda7edc3e5c92172cb785962be0175ed4d4118081bd898e3687144",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.48db317ac0aff4524dc6edcc56239dba": {
+      "normalizedText": "Don't enter before check-in.",
+      "phonemes": "dˈoʊnt ˈɛntɚ bᵻfˌɔːɹ tʃˈɛkˈɪn.",
+      "audio": {
+        "durationSeconds": 1.68,
+        "peakDbfs": -6.36,
+        "rmsDbfs": -22.86,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f06299c68af49a4c502e6b6a9bd8dcb109d46eafccf4149c5f70012f4f634526",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.352c63756a276627224fab83f7091fc2": {
+      "normalizedText": "Remind them not to enter before check-in.",
+      "phonemes": "ɹᵻmˈaɪnd ðˌɛm nˌɑːt tʊ ˈɛntɚ bᵻfˌɔːɹ tʃˈɛkˈɪn.",
+      "audio": {
+        "durationSeconds": 2.376,
+        "peakDbfs": -5.5,
+        "rmsDbfs": -22.67,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e62b5148dc03801c1bd2a9fb7e9810727d5407c96871bc2c697e91ee4b0bfaf3",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.b102f8cddb08541c9178c8c19a7c7d40": {
+      "normalizedText": "Tell them to check in first and then join the group.",
+      "phonemes": "tˈɛl ðˌɛm tə tʃˈɛk ɪn fˈɜːst ænd ðˈɛn dʒˈɔɪn ðə ɡɹˈuːp.",
+      "audio": {
+        "durationSeconds": 2.784,
+        "peakDbfs": -6.15,
+        "rmsDbfs": -22.66,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "52b3ccaf2b312f20fecfb7d6c51dd44f9b7496853732a67cc78fba656b411e91",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.f3ceb99d679bd31e92f5d0e1b53dca0c": {
+      "normalizedText": "Tell them to check in first and to join the group afterward.",
+      "phonemes": "tˈɛl ðˌɛm tə tʃˈɛk ɪn fˈɜːst ænd tə dʒˈɔɪn ðə ɡɹˈuːp ˈæftɚwɚd.",
+      "audio": {
+        "durationSeconds": 3.408,
+        "peakDbfs": -2.77,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "cc59dd77cf1c20a5a23e641c01f2c8eac4e6e4d45b919f5c7525faa70e5774b1",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.a24cf18f33dc3cd19caddd1545941eb6": {
+      "normalizedText": "If you need the ramp, use the main entrance.",
+      "phonemes": "ɪf juː nˈiːd ðə ɹˈæmp, jˈuːs ðə mˈeɪn ˈɛntɹəns.",
+      "audio": {
+        "durationSeconds": 2.496,
+        "peakDbfs": -4.31,
+        "rmsDbfs": -22.71,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ad6f1a2abc11f18f2c0a45409dc47fe49e41baf0a7c2a8678288ddccfeee8470",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.lesson-dialogue.a5cc3da2833bc0cb54ae25c275221079": {
+      "normalizedText": "Should I tell everyone?",
+      "phonemes": "ʃˌʊd aɪ tˈɛl ˈɛvɹɪwˌʌn?",
+      "audio": {
+        "durationSeconds": 1.32,
+        "peakDbfs": -4.98,
+        "rmsDbfs": -22.94,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3cd8c40d6e733093bd46717b386296e496d8434e8c2458b9d755f2c0d560e5a1",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.lesson-dialogue.ef0461df095c966cc1cbdf5bc0dd8d2b": {
+      "normalizedText": "Please remind Jules to check in.",
+      "phonemes": "plˈiːz ɹᵻmˈaɪnd dʒˈuːlz tə tʃˈɛk ˈɪn.",
+      "audio": {
+        "durationSeconds": 1.968,
+        "peakDbfs": -6.04,
+        "rmsDbfs": -22.76,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d0347d46efc9ab4d488fb14ce7eea03760b06e748166006281fd2f8c9767e027",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.7c7637ef3dc5feb63d6c4381b4257e09": {
+      "normalizedText": "In other words, wait here.",
+      "phonemes": "ɪn ˈʌðɚ wˈɜːdz, wˈeɪt hˈɪɹ.",
+      "audio": {
+        "durationSeconds": 1.608,
+        "peakDbfs": -7.87,
+        "rmsDbfs": -22.85,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ef58025a40dde42bc31bdfec3ac5b8b547d38988280ce7e8511ad9b586f046f5",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.2b9e94f1c236cf15f177c71c27f9a6b3": {
+      "normalizedText": "Check in at the desk.",
+      "phonemes": "tʃˈɛk ɪn æt ðə dˈɛsk.",
+      "audio": {
+        "durationSeconds": 1.224,
+        "peakDbfs": -8.24,
+        "rmsDbfs": -22.98,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c8a5b8a74d05ec82dec86baa447fdf83d35d83b2a79a7dd4ea1683d51bd08566",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.68b0bb0b6bc59e2c16c97664f1f7326d": {
+      "normalizedText": "This applies to everyone.",
+      "phonemes": "ðɪs ɐplˈaɪz tʊ ˈɛvɹɪwˌʌn.",
+      "audio": {
+        "durationSeconds": 1.464,
+        "peakDbfs": -4.43,
+        "rmsDbfs": -22.86,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1f256742ccb9f8700cf4d11345bf99228dba23cb6b0a1bc04b98ba4c8dd982d7",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.a36f315ab213ee090eb1eb648431538b": {
+      "normalizedText": "Where is the gathering point?",
+      "phonemes": "wˌɛɹ ɪz ðə ɡˈæðɚɹɪŋ pˈɔɪnt?",
+      "audio": {
+        "durationSeconds": 1.512,
+        "peakDbfs": -8.25,
+        "rmsDbfs": -22.91,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "15a81cf80c495f1028ab042d78a1289ae83fa3414515230d4c2dc31e6b4b4beb",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.bcb8b50e8b369b9fbb9b848847f02e5c": {
+      "normalizedText": "A pass is a requirement.",
+      "phonemes": "ɐ pˈæs ɪz ɐ ɹᵻkwˈaɪɚmənt.",
+      "audio": {
+        "durationSeconds": 1.608,
+        "peakDbfs": -3.83,
+        "rmsDbfs": -22.8,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7773c8de1e7fdbd6153e45c48881897a3490ecc837714688a1706efec1da8dd1",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.01cc5a8b835c9bf0b2bd4b83dfe4c24f": {
+      "normalizedText": "The meeting point has changed. The time is still two.",
+      "phonemes": "ðə mˈiːɾɪŋ pˈɔɪnt hɐz tʃˈeɪndʒd. ðə tˈaɪm ɪz stˈɪl tˈuː.",
+      "audio": {
+        "durationSeconds": 3.12,
+        "peakDbfs": -7.07,
+        "rmsDbfs": -22.65,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3b10881a88081625ca0af0c6fb6487c289c38e384f95840b11c5e2a97f480720",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.c1c8dbe82816aa7782a192a181513203": {
+      "normalizedText": "First, bring your pass. Then show it at check-in. After that, join the group.",
+      "phonemes": "fˈɜːst, bɹˈɪŋ jʊɹ pˈæs. ðˈɛn ʃˈoʊ ɪɾ æt tʃˈɛkˈɪn. ˈæftɚ ðˈæt, dʒˈɔɪn ðə ɡɹˈuːp.",
+      "audio": {
+        "durationSeconds": 4.512,
+        "peakDbfs": -4.13,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "07d501c3996c7f6e31005db1f2f4ee26394aab0ca32d00276a76883c2777ca0b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.886d522b61b057fb3d20551a5e8503a9": {
+      "normalizedText": "Show your pass before joining the group.",
+      "phonemes": "ʃˈoʊ jʊɹ pˈæs bᵻfˌɔːɹ dʒˈɔɪnɪŋ ðə ɡɹˈuːp.",
+      "audio": {
+        "durationSeconds": 2.04,
+        "peakDbfs": -8.43,
+        "rmsDbfs": -22.77,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0bcfbc3143cc96d3dd3f23583e9fab395f0d02e2f10142161cc96a6248d60405",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.8b42e313ecabdb5aeacd3681259b3d00": {
+      "normalizedText": "Join the group after showing your pass.",
+      "phonemes": "dʒˈɔɪn ðə ɡɹˈuːp ˈæftɚ ʃˈoʊɪŋ jʊɹ pˈæs.",
+      "audio": {
+        "durationSeconds": 2.256,
+        "peakDbfs": -3.56,
+        "rmsDbfs": -22.7,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ebfbd7d1748acf6f9985041dfffc1b682b041cd56d11a18e754b77dee2eab13c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.2a687b9bd9ce335695d87be6a11ccbab": {
+      "normalizedText": "Is everything clear?",
+      "phonemes": "ɪz ˈɛvɹɪθˌɪŋ klˈɪɹ?",
+      "audio": {
+        "durationSeconds": 1.272,
+        "peakDbfs": -2.71,
+        "rmsDbfs": -23.84,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8d1276038b4b6fc5f0fff44ed332bfd291d3a4ae8c9c422324b5b0cfd4dee627",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.23a72234a5c7a14ab534dda95283bede": {
+      "normalizedText": "Could you tell me which entrance you'll use?",
+      "phonemes": "kʊd juː tˈɛl mˌiː wˌɪtʃ ɛntɹˈæns juːl jˈuːz?",
+      "audio": {
+        "durationSeconds": 2.04,
+        "peakDbfs": -7.25,
+        "rmsDbfs": -22.76,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "cb33319baf3b7072fa6870d68b165070ba1a143f77ec6bc22a59d97be2a3fafc",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.98a3bbe4b6af6f50d86289838013cb85": {
+      "normalizedText": "This rule applies to visitors who need a ramp. In other words, use the ramp if you need it.",
+      "phonemes": "ðɪs ɹˈuːl ɐplˈaɪz tə vˈɪzɪɾɚz hˌuː nˈiːd ɐ ɹˈæmp. ɪn ˈʌðɚ wˈɜːdz, jˈuːs ðə ɹˈæmp ɪf juː nˈiːd ɪt.",
+      "audio": {
+        "durationSeconds": 5.424,
+        "peakDbfs": -4.96,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "13ad3c6cd02f6224f08756c7d239da050fc87551431da8cf5f1df22f184ae65b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.lesson-dialogue.125743ff57acf995b767e1b12f19a2a2": {
+      "normalizedText": "Does that apply to everyone?",
+      "phonemes": "dˈʌz ðæt ɐplˈaɪ tʊ ˈɛvɹɪwˌʌn?",
+      "audio": {
+        "durationSeconds": 1.584,
+        "peakDbfs": -6.31,
+        "rmsDbfs": -22.82,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3911157b7a26794d54c406904afe2f5da67662e15f5419613af53c00139f2c0d",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.lesson-dialogue.fc1233015ee3ec25325539502efc3ec5": {
+      "normalizedText": "Only to visitors who need the ramp.",
+      "phonemes": "ˈoʊnli tə vˈɪzɪɾɚz hˌuː nˈiːd ðə ɹˈæmp.",
+      "audio": {
+        "durationSeconds": 1.92,
+        "peakDbfs": -2.67,
+        "rmsDbfs": -22.79,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a5d9b9028e3f42f4e78a6d4b178504cb5ab5a99696cc067199ae25048204af73",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.cairo.salma.us.v1.story-dialogue.737e67e3f0796506c76e8be2a64fcd24": {
+      "normalizedText": "Welcome to Cairo, Egypt! Have you seen the bulletin?",
+      "phonemes": "wˈɛlkʌm tə kˈaɪɹoʊ, ˈiːdʒɪpt! hæv juː sˈiːn ðə bˈʊlɪtˌɪn?",
+      "audio": {
+        "durationSeconds": 3.336,
+        "peakDbfs": -3.75,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "bc0d799e265dddae8f7ab853f73acd193ec8b6de0e8d2a568367c4cf2fca8e5f",
+      "voiceProfileId": "cairo.salma.us.v1",
+      "voiceId": "af_sarah",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.story-dialogue.c13f74e0e1ca963ec4e185a3ae25816a": {
+      "normalizedText": "Can you help us find the right entrance?",
+      "phonemes": "kæn juː hˈɛlp ˌʌs fˈaɪnd ðə ɹˈaɪt ˈɛntɹəns?",
+      "audio": {
+        "durationSeconds": 1.92,
+        "peakDbfs": -7.88,
+        "rmsDbfs": -22.84,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "bc6650f4f389437f32d5e4e076213b96d6afbabd75ae5ec5c3d750581e03a381",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.story-dialogue.e53852d1d2316eb3eb362add9f2ed017": {
+      "normalizedText": "Jules missed the announcement. What should I say?",
+      "phonemes": "dʒˈuːlz mˈɪst ðɪ ɐnˈaʊnsmənt. wˌʌt ʃˌʊd aɪ sˈeɪ?",
+      "audio": {
+        "durationSeconds": 2.904,
+        "peakDbfs": -4,
+        "rmsDbfs": -22.66,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "cf6571a7b8b57f405b10e053335900a045b49530e07d41d3defe8c6801e65959",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.cairo.jules.us.v1.story-dialogue.324dc23222a0be9c0e82b41c7f187654": {
+      "normalizedText": "How would you explain this to the group?",
+      "phonemes": "hˌaʊ wʊd juː ɛksplˈeɪn ðɪs tə ðə ɡɹˈuːp?",
+      "audio": {
+        "durationSeconds": 2.112,
+        "peakDbfs": -4.24,
+        "rmsDbfs": -22.74,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "dea0e89446bada7dc30834a3a25915f1e24d7eff64e052dcd12e7104fbc2e78b",
+      "voiceProfileId": "cairo.jules.us.v1",
+      "voiceId": "am_echo",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.cairo.salma.us.v1.story-dialogue.7ae3f7f9259475725d2c61a46ec8ed5b": {
+      "normalizedText": "Please check the details one more time.",
+      "phonemes": "plˈiːz tʃˈɛk ðə diːtˈeɪlz wˈʌn mˈɔːɹ tˈaɪm.",
+      "audio": {
+        "durationSeconds": 2.016,
+        "peakDbfs": -3.68,
+        "rmsDbfs": -22.74,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "580803601677bf01a754b2c51b1886c8f223342116f7916a2e3dd6ad3e089797",
+      "voiceProfileId": "cairo.salma.us.v1",
+      "voiceId": "af_sarah",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.cairo.salma.us.v1.story-dialogue.404520d009be5fcd7223a2840bca24c9": {
+      "normalizedText": "Here's your invitation to Singapore. A friend there could use your help explaining something.",
+      "phonemes": "hˈɪɹz jʊɹ ɪnvɪtˈeɪʃən tə sˈɪŋɡɐpˌɔːɹ. ɐ fɹˈɛnd ðɛɹ kʊd jˈuːz jʊɹ hˈɛlp ɛksplˈeɪnɪŋ sˈʌmθɪŋ.",
+      "audio": {
+        "durationSeconds": 4.752,
+        "peakDbfs": -3.17,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3e31f47af1f99c11d6d791bb41d2e8986c7a43b6e4a51ca18d02fec5dbeb6110",
+      "voiceProfileId": "cairo.salma.us.v1",
+      "voiceId": "af_sarah",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.9290377f57a859f26a15ca8be3c1210e": {
+      "normalizedText": "unless",
+      "phonemes": "ʌnlˈɛs",
+      "audio": {
+        "durationSeconds": 0.744,
+        "peakDbfs": -9.93,
+        "rmsDbfs": -23.37,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5e8462be435923077a9f3b07b0b79ff5242c489cbe737cd3269a09f738cd32a4",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.45ca2c1212f6635021820b7b33c00cfe": {
+      "normalizedText": "exception",
+      "phonemes": "ɛksˈɛpʃən",
+      "audio": {
+        "durationSeconds": 0.816,
+        "peakDbfs": -6.41,
+        "rmsDbfs": -23.36,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c11a5a195f60434e6f12550ed47024832b63023583a4cf4b69c55d4832d407af",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.e385f80613c790baae5ab4ead4d641f0": {
+      "normalizedText": "gate",
+      "phonemes": "ɡˈeɪt",
+      "audio": {
+        "durationSeconds": 0.648,
+        "peakDbfs": -8.7,
+        "rmsDbfs": -23.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c1fb7247a88a490a8a1e430cdac720ff7a87728d73f0e2ab6fc9942044be4543",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.636a2ffad674ddce59728258dddee1f7": {
+      "normalizedText": "shaded",
+      "phonemes": "ʃˈeɪdᵻd",
+      "audio": {
+        "durationSeconds": 0.696,
+        "peakDbfs": -7.89,
+        "rmsDbfs": -23.34,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "cb99fa14cafb2a47866059a5da50cbde03c0975a576035ddeebec4cc9dbb83be",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.988567db5f807ea851c7e606e27c0a92": {
+      "normalizedText": "proceed",
+      "phonemes": "pɹəsˈiːd",
+      "audio": {
+        "durationSeconds": 0.792,
+        "peakDbfs": -6.35,
+        "rmsDbfs": -23.3,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "55dc0a483fb42acb946362837d77d0eb3949c3468abf1128d0039787440fb247",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.009c8ba32ced090b62e8018c96380b43": {
+      "normalizedText": "entrance",
+      "phonemes": "ˈɛntɹəns",
+      "audio": {
+        "durationSeconds": 0.792,
+        "peakDbfs": -6.8,
+        "rmsDbfs": -23.42,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "afa2e2bdab1e69f3747fff82e793a694dbde0941f3c97e74a80005465e10b353",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.0b643b8f05cf06387ff92df601591a73": {
+      "normalizedText": "ramp",
+      "phonemes": "ɹˈæmp",
+      "audio": {
+        "durationSeconds": 0.624,
+        "peakDbfs": -10.94,
+        "rmsDbfs": -23.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "44c596f1ba25a092f8a56f4a1f133eb17b84348cb63d966705ff32d045205dff",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.93bdd7b22506b719871d7b545867db29": {
+      "normalizedText": "forecast",
+      "phonemes": "fˈɔːɹkæst",
+      "audio": {
+        "durationSeconds": 0.84,
+        "peakDbfs": -8.36,
+        "rmsDbfs": -23.29,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "decab36720524c4b3628fcea0afceb99f5b404644c64f4b205fb9d94616ce328",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.cairo.salma.us.v1.lesson-dialogue.4fa86c048e9e4068e2d232e5e7328272": {
+      "normalizedText": "Keep the original notice. I have an update.",
+      "phonemes": "kˈiːp ðɪ ɚɹˈɪdʒɪnəl nˈoʊɾɪs. aɪ hæv ɐn ˈʌpdeɪt.",
+      "audio": {
+        "durationSeconds": 2.472,
+        "peakDbfs": -3.93,
+        "rmsDbfs": -22.66,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "07f387266e51405b54513a09ae9a91586083cf474a8db49124b412e9b9a73386",
+      "voiceProfileId": "cairo.salma.us.v1",
+      "voiceId": "af_sarah",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.135c7a76e5ccc48db4e10becc3fac0e8": {
+      "normalizedText": "Our photography exchange starts today.",
+      "phonemes": "ˌaʊɚ fətˈɑːɡɹəfi ɛkstʃˈeɪndʒ stˈɑːɹts tədˈeɪ.",
+      "audio": {
+        "durationSeconds": 2.136,
+        "peakDbfs": -7.2,
+        "rmsDbfs": -22.76,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "acfd069415ba4494daf86abc2411a8f8a8db3a5c79d40c96212ebf9ef9e5c3f9",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.29c74418177a0881482d1f8808ec30d0": {
+      "normalizedText": "You should bring your ticket and your equipment.",
+      "phonemes": "juː ʃˌʊd bɹˈɪŋ jʊɹ tˈɪkɪt ænd jʊɹ ɪkwˈɪpmənt.",
+      "audio": {
+        "durationSeconds": 2.304,
+        "peakDbfs": -6.6,
+        "rmsDbfs": -22.7,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "fd6d6e6aabf646d01428089ac0431a928e0959c962be1621e134c9930926a1aa",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.b21366d5b05cb754615a315750c7afe1": {
+      "normalizedText": "The original notice says to meet at the main entrance.",
+      "phonemes": "ðɪ ɚɹˈɪdʒɪnəl nˈoʊɾɪs sˈɛz tə mˈiːt æt ðə mˈeɪn ˈɛntɹəns.",
+      "audio": {
+        "durationSeconds": 3,
+        "peakDbfs": -5.5,
+        "rmsDbfs": -22.66,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "53cf978900bb08a5b4fc3aacb38e9cb5244da49eb3ef4be730ecc39e826026b9",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.edb22201eed45adadd7120f7948d3bc3": {
+      "normalizedText": "The current meeting point is the shaded gate.",
+      "phonemes": "ðə kˈɜːɹənt mˈiːɾɪŋ pˈɔɪnt ɪz ðə ʃˈeɪdᵻd ɡˈeɪt.",
+      "audio": {
+        "durationSeconds": 2.472,
+        "peakDbfs": -7.87,
+        "rmsDbfs": -22.72,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f866fa76beb3d20be521436c7b1dd7728eceb2d9b3065056d9d35177e4714dcb",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.14e5d859c4b1049ed24f44706880823f": {
+      "normalizedText": "Because of the heat, we moved inside.",
+      "phonemes": "bɪkˈʌz ʌvðə hˈiːt, wiː mˈuːvd ɪnsˈaɪd.",
+      "audio": {
+        "durationSeconds": 2.208,
+        "peakDbfs": -7.42,
+        "rmsDbfs": -22.74,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6a86188dac0aa7644b21a3b35f2076277658b26e1926e3a64c516fda68f2fddf",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.b6a0e7155281ab2304c4b4231edee4bb": {
+      "normalizedText": "The time is still two. Bring your event pass.",
+      "phonemes": "ðə tˈaɪm ɪz stˈɪl tˈuː. bɹˈɪŋ jʊɹ ᵻvˈɛnt pˈæs.",
+      "audio": {
+        "durationSeconds": 2.544,
+        "peakDbfs": -7.85,
+        "rmsDbfs": -22.66,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c14a83600d9576da6e990745643460919528b7d27d6099a18f17649f871781a3",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.54ba8acd070cca278408349118f2f481": {
+      "normalizedText": "Follow the instructions at check-in.",
+      "phonemes": "fˈɑːloʊ ðɪ ɪnstɹˈʌkʃənz æt tʃˈɛkˈɪn.",
+      "audio": {
+        "durationSeconds": 1.968,
+        "peakDbfs": -4.68,
+        "rmsDbfs": -22.76,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3b317036c9b984ffbf1a29530656943b5582bdfda9bc5d21051be60245829cb8",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.91c936fdd33d216bbade27c018c06bac": {
+      "normalizedText": "Meet at one, two, three or four.",
+      "phonemes": "mˈiːt æt wˌʌn, tˈuː, θɹˈiː ɔːɹ fˈɔːɹ.",
+      "audio": {
+        "durationSeconds": 1.968,
+        "peakDbfs": -8.43,
+        "rmsDbfs": -22.79,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "35e2108a98912b64669648a0430a0956e4f631d9ca51f9c4a3bfd9d978a0b5b6",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.284c07879032a8483021b1d4f8b8fc53": {
+      "normalizedText": "The time has changed. Now we meet at nine thirty.",
+      "phonemes": "ðə tˈaɪm hɐz tʃˈeɪndʒd. nˈaʊ wiː mˈiːt æt nˈaɪn θˈɜːɾi.",
+      "audio": {
+        "durationSeconds": 2.928,
+        "peakDbfs": -6.75,
+        "rmsDbfs": -22.63,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2e44a145fea038ef9207a2772fc107434b9979fc01c334db274fc64a60766e4e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.bc2789796c53f4f4a50b956a2bd3039d": {
+      "normalizedText": "We still meet at ten. The new meeting point is Room Seven.",
+      "phonemes": "wiː stˈɪl mˈiːt æt tˈɛn. ðə nˈuː mˈiːɾɪŋ pˈɔɪnt ɪz ɹˈuːm sˈɛvən.",
+      "audio": {
+        "durationSeconds": 3.384,
+        "peakDbfs": -7.79,
+        "rmsDbfs": -22.63,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "56318f4b0e00de48d54ad34213efd7955a1c8f53e3862710c000e6a3f5f09217",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.c7fdf52fab21cf1e578e63c2eed939c0": {
+      "normalizedText": "A guide will meet you inside.",
+      "phonemes": "ɐ ɡˈaɪd wɪl mˈiːt juː ɪnsˈaɪd.",
+      "audio": {
+        "durationSeconds": 1.608,
+        "peakDbfs": -5.95,
+        "rmsDbfs": -22.83,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7f983494d1e53e990bb8d1d18b3e11ec9fdd83d18766e895b9995e707b77cabf",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.3664e619fd8489b63d53ee7d892cb2f2": {
+      "normalizedText": "Meet at the north gate or wait outside the south gate.",
+      "phonemes": "mˈiːt æt ðə nˈɔːɹθ ɡˈeɪt ɔːɹ wˈeɪt aʊtsˈaɪd ðə sˈaʊθ ɡˈeɪt.",
+      "audio": {
+        "durationSeconds": 3.144,
+        "peakDbfs": -6.94,
+        "rmsDbfs": -22.69,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7d336f996902157bd670997cb387fa77b76edadad7684f6c9985bc3d95956163",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.d92eea39cc530c7272674a292a7fbd16": {
+      "normalizedText": "Visitors who need the ramp use the main entrance.",
+      "phonemes": "vˈɪzɪɾɚz hˌuː nˈiːd ðə ɹˈæmp jˈuːs ðə mˈeɪn ˈɛntɹəns.",
+      "audio": {
+        "durationSeconds": 2.904,
+        "peakDbfs": -5.96,
+        "rmsDbfs": -22.64,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "cee836a9d53cd3f9994f5e08d4d233e652c3724c03b3d6be203a8afca7c7aa53",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.ed0fc172d2bc25969959c2677f0d9b76": {
+      "normalizedText": "Is the meeting still at two?",
+      "phonemes": "ɪz ðə mˈiːɾɪŋ stˈɪl æt tˈuː?",
+      "audio": {
+        "durationSeconds": 1.584,
+        "peakDbfs": -7.51,
+        "rmsDbfs": -22.88,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1a8c650ac098817cca32849f54c9154a164d316f67b44eb017b56492f843051f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.4227fdbdb38dd002b4928df30e3d30c4": {
+      "normalizedText": "Does that apply to everyone?",
+      "phonemes": "dˈʌz ðæt ɐplˈaɪ tʊ ˈɛvɹɪwˌʌn?",
+      "audio": {
+        "durationSeconds": 1.608,
+        "peakDbfs": -6.8,
+        "rmsDbfs": -22.85,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ce867d8d19739b0d3d26ebd026a119e7e1e0262ee5c76b6054776a3495267b5f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.cairo.salma.us.v1.assessment.63835baae970d7f66e19e4cd6ee8292f": {
+      "normalizedText": "Because of the heat, our meeting point has changed. Meet at the shaded north gate. The time is still two. Visitors who need the ramp should use the main entrance.",
+      "phonemes": "bɪkˈʌz ʌvðə hˈiːt, ˌaʊɚ mˈiːɾɪŋ pˈɔɪnt hɐz tʃˈeɪndʒd. mˈiːt æt ðə ʃˈeɪdᵻd nˈɔːɹθ ɡˈeɪt. ðə tˈaɪm ɪz stˈɪl tˈuː. vˈɪzɪɾɚz hˌuː nˈiːd ðə ɹˈæmp ʃˌʊd jˈuːz ðə mˈeɪn ˈɛntɹəns.",
+      "audio": {
+        "durationSeconds": 8.904,
+        "peakDbfs": -4.29,
+        "rmsDbfs": -22.47,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0ab1c8733fe1161504d001562d04eb0ee1e95eef77e305a638228a01b7363702",
+      "voiceProfileId": "cairo.salma.us.v1",
+      "voiceId": "af_sarah",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.pronunciation.946d961d26602dfafe9364c4b4ee5215": {
+      "normalizedText": "Because of the heat, we'll meet at the shaded north gate. The time is still two.",
+      "phonemes": "bɪkˈʌz ʌvðə hˈiːt, wiːl mˈiːt æt ðə ʃˈeɪdᵻd nˈɔːɹθ ɡˈeɪt. ðə tˈaɪm ɪz stˈɪl tˈuː.",
+      "audio": {
+        "durationSeconds": 4.536,
+        "peakDbfs": -6.37,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "89bd83705840b983a7253a77a63d64f2e151681c300db1ef3c33e4e0e27140fc",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.lesson-dialogue.b896dff389e380a9a2e848d21da29e66": {
+      "normalizedText": "Which entrance should we use?",
+      "phonemes": "wˌɪtʃ ɛntɹˈæns ʃˌʊd wiː jˈuːz?",
+      "audio": {
+        "durationSeconds": 1.464,
+        "peakDbfs": -7.74,
+        "rmsDbfs": -22.96,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "233c4493c4a8c7d210a19f225cfdfa9bf52b5cf9e1cbfaa8f87f560f51c073db",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.09e5518719c7f76ecff51be8d3ea682f": {
+      "normalizedText": "Use the north gate unless you need the ramp.",
+      "phonemes": "jˈuːs ðə nˈɔːɹθ ɡˈeɪt ʌnlˈɛs juː nˈiːd ðə ɹˈæmp.",
+      "audio": {
+        "durationSeconds": 2.52,
+        "peakDbfs": -6.97,
+        "rmsDbfs": -22.73,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4662419b6cad1c4d6630a5872d48f7c7c35b1775d0078358ec6c134be6667341",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.53735d9358e0fc9a25312de4c432c2c0": {
+      "normalizedText": "If you do not need the ramp, use the north gate.",
+      "phonemes": "ɪf juː duːnˌɑːt nˈiːd ðə ɹˈæmp, jˈuːs ðə nˈɔːɹθ ɡˈeɪt.",
+      "audio": {
+        "durationSeconds": 2.688,
+        "peakDbfs": -6.06,
+        "rmsDbfs": -22.75,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "faab5935bc34cba7e97d5318c4cb0ac52fe9dc54bdae379e5664fcd577a52671",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.a01b736ffa63ed6b925c1eb1ef646fa2": {
+      "normalizedText": "Sam, do you need the ramp?",
+      "phonemes": "sˈæm, dˈuː juː nˈiːd ðə ɹˈæmp?",
+      "audio": {
+        "durationSeconds": 1.488,
+        "peakDbfs": -8.18,
+        "rmsDbfs": -22.92,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "75e6354108e391ccb24cd2ac5a01eb9d35e22cbf85f34ca57433570e367ed24b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.716b0c07682f1ce343c6ac77a3707c36": {
+      "normalizedText": "Should I use the main entrance?",
+      "phonemes": "ʃˌʊd aɪ jˈuːz ðə mˈeɪn ˈɛntɹəns?",
+      "audio": {
+        "durationSeconds": 1.656,
+        "peakDbfs": -6.05,
+        "rmsDbfs": -22.77,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a588376c5d7f769e628f9dbc821f00d373e69c65dfe4592b50c27f9ab28c4d61",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.65bdbc96246f4b725964758bebccf1d9": {
+      "normalizedText": "Where will the guide meet us?",
+      "phonemes": "wˌɛɹ wɪl ðə ɡˈaɪd mˈiːt ˌʌs?",
+      "audio": {
+        "durationSeconds": 1.488,
+        "peakDbfs": -8.19,
+        "rmsDbfs": -22.92,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "100276bb780dfc1a22c7b956a6663e40f844e93d327a9f20e8eef2b5480f754e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.9c93023aee776524f2500a1e6e29b099": {
+      "normalizedText": "People who do not need the ramp should use the north gate.",
+      "phonemes": "pˈiːpəl hˌuː duːnˌɑːt nˈiːd ðə ɹˈæmp ʃˌʊd jˈuːz ðə nˈɔːɹθ ɡˈeɪt.",
+      "audio": {
+        "durationSeconds": 2.784,
+        "peakDbfs": -6.6,
+        "rmsDbfs": -22.69,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4739c231244c179a57c9f4604afe77578321ef4150c34e398ad4ff956b183b72",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.ba4cb1f47373b02a438a9439bcd8d5c5": {
+      "normalizedText": "Ana needs the ramp. Ben has a ticket.",
+      "phonemes": "ˈɑːnə nˈiːdz ðə ɹˈæmp. bˈɛn hɐz ɐ tˈɪkɪt.",
+      "audio": {
+        "durationSeconds": 2.472,
+        "peakDbfs": -5.45,
+        "rmsDbfs": -22.69,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8ceb78136182e7c58a1be5a225eb029143d6511d97cffa1e045ec8dc59e0f926",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.728fb0f7ec64ba8a521a78818b0fa649": {
+      "normalizedText": "Please wait here with the group. Then proceed to the shaded gate.",
+      "phonemes": "plˈiːz wˈeɪt hˈɪɹ wɪððə ɡɹˈuːp. ðˈɛn pɹəsˈiːd tə ðə ʃˈeɪdᵻd ɡˈeɪt.",
+      "audio": {
+        "durationSeconds": 3.672,
+        "peakDbfs": -3.56,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b51168f9a446c1d4c361a35628d0ecdaabb8c31c35b47c232c821b693c452958",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.449770de1f9b2d79cba334ac0976724c": {
+      "normalizedText": "Sam registered online. Luz did not. Wait for Luz.",
+      "phonemes": "sˈæm ɹˈɛdʒɪstɚd ˈɑːnlaɪn. luːs dɪdnˈɑːt. wˈeɪt fɔːɹ luːs.",
+      "audio": {
+        "durationSeconds": 3.648,
+        "peakDbfs": -5,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8271b44272975571ecd2377f4859ba21ae778586a6401ec0aa1e4b8d79f3c412",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.64eea319ab718b48e625a13adcf523ba": {
+      "normalizedText": "Use the desk unless you have a digital pass.",
+      "phonemes": "jˈuːs ðə dˈɛsk ʌnlˈɛs juː hæv ɐ dˈɪdʒɪɾəl pˈæs.",
+      "audio": {
+        "durationSeconds": 2.736,
+        "peakDbfs": -7.23,
+        "rmsDbfs": -22.67,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f9255e69f2379f8aeeacb4c860748558931e4b8a40a3a93beec90c558eb60599",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.00e5c51905a4b038b60eaee72daf06e7": {
+      "normalizedText": "If you have a digital pass, go inside.",
+      "phonemes": "ɪf juː hæv ɐ dˈɪdʒɪɾəl pˈæs, ɡˌoʊ ɪnsˈaɪd.",
+      "audio": {
+        "durationSeconds": 2.304,
+        "peakDbfs": -6.17,
+        "rmsDbfs": -22.71,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5c7d4f0ccd1a38f5349ed7adff933c8ed19eb0a81eff0999d44ed6979fef7fd0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.1a97b860a948ccedb9702056ac87f769": {
+      "normalizedText": "Wait outside if you do not have a ticket.",
+      "phonemes": "wˈeɪt aʊtsˈaɪd ɪf juː duːnˌɑːt hæv ɐ tˈɪkɪt.",
+      "audio": {
+        "durationSeconds": 2.472,
+        "peakDbfs": -7.09,
+        "rmsDbfs": -22.69,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8ee17afe678213a3986513be89621d5e004f65856285ec682185ad782586d1ed",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.4d877e6c3b01d5ab1c751aff588b018f": {
+      "normalizedText": "Use Room Four unless you registered online.",
+      "phonemes": "jˈuːs ɹˈuːm fˈɔːɹ ʌnlˈɛs juː ɹˈɛdʒɪstɚd ˈɑːnlaɪn.",
+      "audio": {
+        "durationSeconds": 2.928,
+        "peakDbfs": -4.54,
+        "rmsDbfs": -22.67,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ff3e6afbfd2edce1e26e7fcb2b0fa7131c9cf44c79b985647395b6fd16b8d159",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.f86fd33d50ae6fa27365b8e21c692196": {
+      "normalizedText": "If you registered online, join us remotely.",
+      "phonemes": "ɪf juː ɹˈɛdʒɪstɚd ˈɑːnlaɪn, dʒˈɔɪn ˌʌs ɹᵻmˈoʊtli.",
+      "audio": {
+        "durationSeconds": 2.88,
+        "peakDbfs": -6.84,
+        "rmsDbfs": -22.67,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "83be02a7b3994a0fbe7941f2c544ee6e0db23d793b455e979c410932ef8a3fa1",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.3168bf400b7053bc47ce9b80cd5fd921": {
+      "normalizedText": "Do you have a ticket? I need a pass. I don't need a ramp.",
+      "phonemes": "dˈuː juː hæv ɐ tˈɪkɪt? aɪ nˈiːd ɐ pˈæs. aɪ dˈoʊnt nˈiːd ɐ ɹˈæmp.",
+      "audio": {
+        "durationSeconds": 3.168,
+        "peakDbfs": -4.96,
+        "rmsDbfs": -22.64,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "66b37f8d2681086fed7a98f762879b68be2819458bc2ede6b73b0443101235e7",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.cairo.salma.us.v1.assessment.7326547bb7f35ca297af00fdf7ffcbe7": {
+      "normalizedText": "Use the north gate unless you need the ramp. For the ramp, use the main entrance. Ana needs the ramp. Ben does not.",
+      "phonemes": "jˈuːs ðə nˈɔːɹθ ɡˈeɪt ʌnlˈɛs juː nˈiːd ðə ɹˈæmp. fɚðə ɹˈæmp, jˈuːs ðə mˈeɪn ˈɛntɹəns. ˈɑːnə nˈiːdz ðə ɹˈæmp. bˈɛn dʌznˈɑːt.",
+      "audio": {
+        "durationSeconds": 6.792,
+        "peakDbfs": -4.11,
+        "rmsDbfs": -22.5,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "65f70d8cc60a865505b7a524cd8e56f2dd69a1c194fefa041998f2f71f2d1c03",
+      "voiceProfileId": "cairo.salma.us.v1",
+      "voiceId": "af_sarah",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.pronunciation.9ad180b9ac81d10abc6e43b02061816c": {
+      "normalizedText": "Do you need the ramp?",
+      "phonemes": "dˈuː juː nˈiːd ðə ɹˈæmp?",
+      "audio": {
+        "durationSeconds": 1.104,
+        "peakDbfs": -7.03,
+        "rmsDbfs": -23.12,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "64709b32a25fd9b7b0a43dc1c6bd224a40deec9a3db0a3c4b669e0148a81d747",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.npc-reply.ec2ec86f1bf4db6d2e1d604f20ecd980": {
+      "normalizedText": "I don't need the ramp.",
+      "phonemes": "aɪ dˈoʊnt nˈiːd ðə ɹˈæmp.",
+      "audio": {
+        "durationSeconds": 1.2,
+        "peakDbfs": -4.93,
+        "rmsDbfs": -23,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "83c199964d419f807b90c285a68fc09af021708cfb3f28ea4872e5ada4c46308",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.npc-reply.f6701749067880d6dd8aaa7bd9e994eb": {
+      "normalizedText": "I need the ramp.",
+      "phonemes": "aɪ nˈiːd ðə ɹˈæmp.",
+      "audio": {
+        "durationSeconds": 0.912,
+        "peakDbfs": -4.04,
+        "rmsDbfs": -23.24,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6a6b4c9ec7296bb9c71c87bfde027e6f8377ef570c512118a712be7398ee6fcb",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.cairo.salma.us.v1.npc-reply.d6e17b517d302d604d2c0f2dd5e56299": {
+      "normalizedText": "A guide will meet you inside.",
+      "phonemes": "ɐ ɡˈaɪd wɪl mˈiːt juː ɪnsˈaɪd.",
+      "audio": {
+        "durationSeconds": 1.584,
+        "peakDbfs": -3.24,
+        "rmsDbfs": -22.82,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c4e3623c4dc5a8ee6c729faddcd5b2c787ab601d1b5e1a26d2a239f221be91e0",
+      "voiceProfileId": "cairo.salma.us.v1",
+      "voiceId": "af_sarah",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.npc-reply.f51bfa0da3e35932be105161a69197d7": {
+      "normalizedText": "Thanks! I'll use the north gate.",
+      "phonemes": "θˈæŋks! aɪl jˈuːz ðə nˈɔːɹθ ɡˈeɪt.",
+      "audio": {
+        "durationSeconds": 1.776,
+        "peakDbfs": -3.14,
+        "rmsDbfs": -22.85,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "916434522f8698447831f65dd479d1b5972febefd5e7cc65b1bda727516312f6",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.npc-reply.09e316279c241277091138a58ec4da97": {
+      "normalizedText": "Thanks! I'll use the main entrance.",
+      "phonemes": "θˈæŋks! aɪl jˈuːz ðə mˈeɪn ˈɛntɹəns.",
+      "audio": {
+        "durationSeconds": 1.968,
+        "peakDbfs": -6.36,
+        "rmsDbfs": -22.78,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ff17eb43cc87d699a735df0fc99b972273145d0ac5774d69db8c4275158a0a23",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.pronunciation.4822459ad0ab35f490eaeb46ead82d17": {
+      "normalizedText": "Use the north gate unless you need the ramp. Luz needs the ramp, so she'll use the main entrance.",
+      "phonemes": "jˈuːs ðə nˈɔːɹθ ɡˈeɪt ʌnlˈɛs juː nˈiːd ðə ɹˈæmp. luːs nˈiːdz ðə ɹˈæmp, sˌoʊ ʃiːl jˈuːz ðə mˈeɪn ˈɛntɹəns.",
+      "audio": {
+        "durationSeconds": 5.712,
+        "peakDbfs": -6.43,
+        "rmsDbfs": -22.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "05a9030da5c6d31888d8f74b26cd3e81bcb9bebf3eb4c4cbc407511cf14ea7ed",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.db0325d563e0f67554096ea666651939": {
+      "normalizedText": "tell",
+      "phonemes": "tˈɛl",
+      "audio": {
+        "durationSeconds": 0.576,
+        "peakDbfs": -10.7,
+        "rmsDbfs": -23.65,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2c2371622e3e7b0fc5620494e979486b394a96bddf3983fcb6e4181073efecb8",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.43baa9fb7c365c015893a54ed71e602e": {
+      "normalizedText": "remind",
+      "phonemes": "ɹᵻmˈaɪnd",
+      "audio": {
+        "durationSeconds": 0.744,
+        "peakDbfs": -8.48,
+        "rmsDbfs": -23.31,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c3bd7692780a4d64769c8d0ca7f4eca870679dd4caf6e515b6b15e8a9b97c35b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.083364c3cd8e2700337fd3d691426ac0": {
+      "normalizedText": "meet up",
+      "phonemes": "mˈiːt ˈʌp",
+      "audio": {
+        "durationSeconds": 0.792,
+        "peakDbfs": -8.56,
+        "rmsDbfs": -23.39,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "940be7522fb32a50b394a71bf5b7ebc4d7f8d3c079b32ef44fdf73b50f8cb1b8",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.ea5ad499264c9feb57d8297a9efcc75a": {
+      "normalizedText": "instructions",
+      "phonemes": "ɪnstɹˈʌkʃənz",
+      "audio": {
+        "durationSeconds": 0.96,
+        "peakDbfs": -7.51,
+        "rmsDbfs": -23.08,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "003799e6a778cc21caadac828f0ebba3d381e6975e71014bfb81cfa9d8772d7e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.7cebf91da80f7588c76d167d025e606e": {
+      "normalizedText": "bring along",
+      "phonemes": "bɹˈɪŋ ɐlˈɔŋ",
+      "audio": {
+        "durationSeconds": 0.888,
+        "peakDbfs": -9.85,
+        "rmsDbfs": -23.2,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "268f9772dbdaae697493f872b81cd50a2a59b630105c42be3e53a7cdb539d0d4",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.cb65ed3229095d169f3f438647ee94e2": {
+      "normalizedText": "equipment",
+      "phonemes": "ɪkwˈɪpmənt",
+      "audio": {
+        "durationSeconds": 0.816,
+        "peakDbfs": -8.26,
+        "rmsDbfs": -23.3,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5cb2bc36074e8d6b4b636607b1e5d8446f82e4c71c4b960bb68791a3537076f2",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.lesson-dialogue.72d0ea37b0a05cf1394d97c8314558cf": {
+      "normalizedText": "I can give Jules your message.",
+      "phonemes": "aɪ kæn ɡˈɪv dʒˈuːlz jʊɹ mˈɛsɪdʒ.",
+      "audio": {
+        "durationSeconds": 1.872,
+        "peakDbfs": -2.47,
+        "rmsDbfs": -23.83,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "65c5b1d95f34945976f7c49f1c0f9d7145976ed223366c23e0481f55f1cbd9fc",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.e3b74fc98703725e3daf76d6d550cc98": {
+      "normalizedText": "Please show your event pass at check-in.",
+      "phonemes": "plˈiːz ʃˈoʊ jʊɹ ᵻvˈɛnt pˈæs æt tʃˈɛkˈɪn.",
+      "audio": {
+        "durationSeconds": 1.968,
+        "peakDbfs": -7.52,
+        "rmsDbfs": -22.74,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "42829109e514e013dde61f6f271bc8d7bbb0c087a2c22d30358ef0b925a0dd05",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.870834512c50ab3b21decfd517c07509": {
+      "normalizedText": "Once you check in, join the group. Join the group after checking in.",
+      "phonemes": "wˈʌns juː tʃˈɛk ˈɪn, dʒˈɔɪn ðə ɡɹˈuːp. dʒˈɔɪn ðə ɡɹˈuːp ˈæftɚ tʃˈɛkɪŋ ˈɪn.",
+      "audio": {
+        "durationSeconds": 4.128,
+        "peakDbfs": -3.62,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d976ea734db0419a1de9300d49b37629575f335c121c5708d811e6b54689ca6c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.67392268ab7d9f3eeaa2d75144c8a7b5": {
+      "normalizedText": "Do not enter the exhibition area before check-in.",
+      "phonemes": "duːnˌɑːt ˈɛntɚ ðɪ ɛksɪbˈɪʃən ˈɛɹiə bᵻfˌɔːɹ tʃˈɛkˈɪn.",
+      "audio": {
+        "durationSeconds": 2.88,
+        "peakDbfs": -7.73,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "da5b331efe01b0380c535944281c68a55daf8eaa41046b91f5e72b11d45d271c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.4ddf0c174bdf2cba8043ea2dcd330894": {
+      "normalizedText": "First, bring your ticket. Next, show it. Then go inside.",
+      "phonemes": "fˈɜːst, bɹˈɪŋ jʊɹ tˈɪkɪt. nˈɛkst, ʃˈoʊ ɪt. ðˈɛn ɡˌoʊ ɪnsˈaɪd.",
+      "audio": {
+        "durationSeconds": 3.48,
+        "peakDbfs": -6,
+        "rmsDbfs": -22.63,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "96a2ad0b7e6d3337aac3ee79db1a525aca7dd4021ec33220ef2daeabcdc3bba3",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.6216535e5bf134e2cd45998279da60ee": {
+      "normalizedText": "Wait for the guide. Check in before entering.",
+      "phonemes": "wˈeɪt fɚðə ɡˈaɪd. tʃˈɛk ɪn bᵻfˌɔːɹ ˈɛntɚɹɪŋ.",
+      "audio": {
+        "durationSeconds": 2.664,
+        "peakDbfs": -6.43,
+        "rmsDbfs": -22.69,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "60a64ffc6aac2b4d8bb285a2994c7ba7fe49094f9c2053bc8e9fd3f6f44184c4",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.a41bc5737dd4d62b5fdde5139882bdf6": {
+      "normalizedText": "No, not everyone. The exception applies to visitors who need the ramp.",
+      "phonemes": "nˈoʊ, nˌɑːt ˈɛvɹɪwˌʌn. ðɪ ɛksˈɛpʃən ɐplˈaɪz tə vˈɪzɪɾɚz hˌuː nˈiːd ðə ɹˈæmp.",
+      "audio": {
+        "durationSeconds": 4.248,
+        "peakDbfs": -2.76,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "87d91e5df315b59fc907f34fd2da805172b1235fe21b8fb38beff68ab411c6d9",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.b197b48ce17647df084871f8a91e2d32": {
+      "normalizedText": "So everyone should use the north gate, right?",
+      "phonemes": "sˌoʊ ˈɛvɹɪwˌʌn ʃˌʊd jˈuːz ðə nˈɔːɹθ ɡˈeɪt, ɹˈaɪt?",
+      "audio": {
+        "durationSeconds": 2.208,
+        "peakDbfs": -2.5,
+        "rmsDbfs": -23.47,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5bb4b6dc8d3c8f0ca0174c9e656c2f2cef993712d2bd6decdebb31639f1fd389",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.29ace8329b91c60185017c22eb875a18": {
+      "normalizedText": "Can we enter before check-in?",
+      "phonemes": "kæn wiː ˈɛntɚ bᵻfˌɔːɹ tʃˈɛkˈɪn?",
+      "audio": {
+        "durationSeconds": 1.704,
+        "peakDbfs": -4.32,
+        "rmsDbfs": -22.81,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d948e4d2fc14c7653ed39a197e07044dff95860bac7a28006a5b2ecbb01c0156",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.88365bd1d42c7a073135aa109ebebcc1": {
+      "normalizedText": "Please tell Sam to bring the ticket. Ask Luz to wait inside.",
+      "phonemes": "plˈiːz tˈɛl sˈæm tə bɹˈɪŋ ðə tˈɪkɪt. ˈæsk luːs tə wˈeɪt ɪnsˈaɪd.",
+      "audio": {
+        "durationSeconds": 3.624,
+        "peakDbfs": -2.47,
+        "rmsDbfs": -24.23,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e0a47468249170cb5c7b23c757bf08b8958822356b78a1257e9cfb81e183c4b0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.6d424d8c8f53e94efbd220bf1787b21f": {
+      "normalizedText": "Remind the group not to start before the signal.",
+      "phonemes": "ɹᵻmˈaɪnd ðə ɡɹˈuːp nˌɑːt tə stˈɑːɹt bᵻfˌɔːɹ ðə sˈɪɡnəl.",
+      "audio": {
+        "durationSeconds": 2.664,
+        "peakDbfs": -7.36,
+        "rmsDbfs": -22.69,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4d9f927fb9362519ac228f8731dfdb47d52ab2b0fdd33f92ff2e7536fe81b8c5",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.6014664e647cbdc212310ded8b0bc15f": {
+      "normalizedText": "Please check the note. See the instructions below.",
+      "phonemes": "plˈiːz tʃˈɛk ðə nˈoʊt. sˈiː ðɪ ɪnstɹˈʌkʃənz bᵻlˈoʊ.",
+      "audio": {
+        "durationSeconds": 2.904,
+        "peakDbfs": -4.92,
+        "rmsDbfs": -22.69,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "410259f4e3911b068fa89a21b4b4880db1461a9a04cd7155dcaf7a59a82a5140",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.0ad0faa446ec556d01d531edf7c5ca9a": {
+      "normalizedText": "Leave the equipment here with Sam.",
+      "phonemes": "lˈiːv ðɪ ɪkwˈɪpmənt hˈɪɹ wɪð sˈæm.",
+      "audio": {
+        "durationSeconds": 1.752,
+        "peakDbfs": -7.22,
+        "rmsDbfs": -22.79,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "aafcf358042ed14b4767d71980861b78b2c901263f188dd729554caec001a6ad",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.3fc85cadf075f6e4d8782e06a9b7982a": {
+      "normalizedText": "After checking in, wait at the south gate.",
+      "phonemes": "ˈæftɚ tʃˈɛkɪŋ ˈɪn, wˈeɪt æt ðə sˈaʊθ ɡˈeɪt.",
+      "audio": {
+        "durationSeconds": 2.472,
+        "peakDbfs": -3.08,
+        "rmsDbfs": -24.19,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c29d7d825dd51cb539b98fe9e3568e73cae62213c462edb0ca06669e357e283f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.019d7559c07b80e99bd2b28ce2b329e3": {
+      "normalizedText": "What should I say?",
+      "phonemes": "wˌʌt ʃˌʊd aɪ sˈeɪ?",
+      "audio": {
+        "durationSeconds": 1.032,
+        "peakDbfs": -6.46,
+        "rmsDbfs": -23.09,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "86e4aae4ec211be549741525b215191187b80edb208b4e777f2c15f7ebc9a930",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.cairo.salma.us.v1.assessment.b51c9c4b2e914e76d58e6c3279f18d36": {
+      "normalizedText": "Tell Jules to bring the event pass and show it at check-in. Remind Jules not to enter the exhibition area before check-in.",
+      "phonemes": "tˈɛl dʒˈuːlz tə bɹˈɪŋ ðɪ ᵻvˈɛnt pˈæs ænd ʃˈoʊ ɪɾ æt tʃˈɛkˈɪn. ɹᵻmˈaɪnd dʒˈuːlz nˌɑːt tʊ ˈɛntɚ ðɪ ɛksɪbˈɪʃən ˈɛɹiə bᵻfˌɔːɹ tʃˈɛkˈɪn.",
+      "audio": {
+        "durationSeconds": 7.152,
+        "peakDbfs": -4.35,
+        "rmsDbfs": -22.53,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f04334925208f60e33744780b13998b70d8b118a181e6c82c947a6e2ec8d4f45",
+      "voiceProfileId": "cairo.salma.us.v1",
+      "voiceId": "af_sarah",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.npc-reply.904d9f8407d7263d460581f04e844641": {
+      "normalizedText": "I'll pass that on to Jules.",
+      "phonemes": "aɪl pˈæs ðæt ˌɔn tə dʒˈuːlz.",
+      "audio": {
+        "durationSeconds": 1.752,
+        "peakDbfs": -3.33,
+        "rmsDbfs": -22.84,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d8882b726a459db251750193219e725a9fd998c8e9c807bd970da218cb988592",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.npc-reply.2e1cbe258726ea8258b7368ea0d7bc62": {
+      "normalizedText": "I'll tell them what to do first.",
+      "phonemes": "aɪl tˈɛl ðˌɛm wʌt tə dˈuː fˈɜːst.",
+      "audio": {
+        "durationSeconds": 1.776,
+        "peakDbfs": -4.89,
+        "rmsDbfs": -22.77,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "852d25c1f17abfdf2ec25dd9acee4065c04c342badc8cb8920189b0361e89ffd",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.cairo.jules.us.v1.npc-reply.2ee7bc3d06bb47fdd3c4cb32615fad1c": {
+      "normalizedText": "I'll bring my pass and check in first. I won't enter the exhibition area until then.",
+      "phonemes": "aɪl bɹˈɪŋ maɪ pˈæs ænd tʃˈɛk ɪn fˈɜːst. aɪ woʊnt ˈɛntɚ ðɪ ɛksɪbˈɪʃən ˈɛɹiə ʌntˈɪl ðˈɛn.",
+      "audio": {
+        "durationSeconds": 4.752,
+        "peakDbfs": -5.71,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "dbfa0d559a4f721ab609c1201b9f79d8f9f9adf69830c24e2a49bd7e877199d2",
+      "voiceProfileId": "cairo.jules.us.v1",
+      "voiceId": "am_echo",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.cairo.jules.us.v1.assessment.6af263ec890db713300afcac55dcc57e": {
+      "normalizedText": "So everyone should use the north gate, right?",
+      "phonemes": "sˌoʊ ˈɛvɹɪwˌʌn ʃˌʊd jˈuːz ðə nˈɔːɹθ ɡˈeɪt, ɹˈaɪt?",
+      "audio": {
+        "durationSeconds": 2.592,
+        "peakDbfs": -2.85,
+        "rmsDbfs": -22.68,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "487cc814f68344578d72d3e4886c26b77fcff6adb667e12dcc2ee7d7fd9813a1",
+      "voiceProfileId": "cairo.jules.us.v1",
+      "voiceId": "am_echo",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.cairo.jules.us.v1.npc-reply.66d4b52d6f71c96f3a91f5963af3beb6": {
+      "normalizedText": "Got it. The main entrance is for visitors who need the ramp.",
+      "phonemes": "ɡˈɑːt ɪt. ðə mˈeɪn ˈɛntɹəns ɪz fɔːɹ vˈɪzɪɾɚz hˌuː nˈiːd ðə ɹˈæmp.",
+      "audio": {
+        "durationSeconds": 3.48,
+        "peakDbfs": -4.46,
+        "rmsDbfs": -22.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d19ee55c6247f37fa8a45a809834a1a86eecc60ff82f3a6c6eef787e41df6e95",
+      "voiceProfileId": "cairo.jules.us.v1",
+      "voiceId": "am_echo",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.pronunciation.bafdb273d28d40d6c2466829190b1bb6": {
+      "normalizedText": "Bring your pass and show it at check-in. Don't enter the exhibition area before check-in. Meet at the north gate unless you need the ramp. If you do, use the main entrance.",
+      "phonemes": "bɹˈɪŋ jʊɹ pˈæs ænd ʃˈoʊ ɪɾ æt tʃˈɛkˈɪn. dˈoʊnt ˈɛntɚ ðɪ ɛksɪbˈɪʃən ˈɛɹiə bᵻfˌɔːɹ tʃˈɛkˈɪn. mˈiːt æt ðə nˈɔːɹθ ɡˈeɪt ʌnlˈɛs juː nˈiːd ðə ɹˈæmp. ɪf juː dˈuː, jˈuːs ðə mˈeɪn ˈɛntɹəns.",
+      "audio": {
+        "durationSeconds": 10.464,
+        "peakDbfs": -6.25,
+        "rmsDbfs": -22.49,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0ef1df2ca46d1073ec7a2c2cfb3098771428e68f7c5e6873a0e13744077713ca",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.809d219ab413a9e218274d5013eb5e61": {
+      "normalizedText": "in other words",
+      "phonemes": "ɪn ˈʌðɚ wˈɜːdz",
+      "audio": {
+        "durationSeconds": 0.984,
+        "peakDbfs": -9.69,
+        "rmsDbfs": -23.1,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c7815f923dc22817ecb59f4028b995214baa3b7f0c677c63a9532aaac800c252",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.d8dabc7162bce8a4c0c422bab22f07dc": {
+      "normalizedText": "check in",
+      "phonemes": "tʃˈɛk ˈɪn",
+      "audio": {
+        "durationSeconds": 0.72,
+        "peakDbfs": -7.2,
+        "rmsDbfs": -23.39,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0365d3fb7dcf1f6c7e8b62eead481a1aca5fccdfd693693cb478a2849076637f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.f5518ee9d1a8f0c632ab37bb61af69b4": {
+      "normalizedText": "applies to",
+      "phonemes": "ɐplˈaɪz tuː",
+      "audio": {
+        "durationSeconds": 0.96,
+        "peakDbfs": -6.83,
+        "rmsDbfs": -23.19,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4fa69a032e14e75941d5d60bf4e859dea9b8036624a1b652ae81ca1a351f3240",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.af300396bc7c6dd3c019ffc5e8a7b230": {
+      "normalizedText": "gathering point",
+      "phonemes": "ɡˈæðɚɹɪŋ pˈɔɪnt",
+      "audio": {
+        "durationSeconds": 1.056,
+        "peakDbfs": -7.08,
+        "rmsDbfs": -23.04,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e8febdeb19a24091c3a7abed02f891d897abe0377aa1e035ee15377fbaade78d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.668ceb27aeeb1dfc01531a8cbfdc7b87": {
+      "normalizedText": "requirement",
+      "phonemes": "ɹᵻkwˈaɪɚmənt",
+      "audio": {
+        "durationSeconds": 0.864,
+        "peakDbfs": -7.95,
+        "rmsDbfs": -23.17,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "47219bb71bcbbf25b2b3ecab100f7c10ee2405cecb01219d41fec3311137c2bf",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.cairo.jules.us.v1.lesson-dialogue.3713eed090e60a3b3ff9dd9271c10680": {
+      "normalizedText": "Can you make the instructions easier to follow?",
+      "phonemes": "kæn juː mˌeɪk ðɪ ɪnstɹˈʌkʃənz ˈiːziɚ tə fˈɑːloʊ?",
+      "audio": {
+        "durationSeconds": 2.808,
+        "peakDbfs": -6.09,
+        "rmsDbfs": -22.63,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "11a6121b21d8b446c59356a520759819df3cc228d2f99984c11de973e0729d19",
+      "voiceProfileId": "cairo.jules.us.v1",
+      "voiceId": "am_echo",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.f8aabee9bb2a7cdcb11ef40a2e901124": {
+      "normalizedText": "We'll wait until they check in. Does that make sense?",
+      "phonemes": "wiːl wˈeɪt ʌntˈɪl ðeɪ tʃˈɛk ˈɪn. dˈʌz ðæt mˌeɪk sˈɛns?",
+      "audio": {
+        "durationSeconds": 2.832,
+        "peakDbfs": -4.54,
+        "rmsDbfs": -22.66,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6622f632385052c52dceae22c7c49ef4dfab327fe843451adaa039b6978e2130",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.ad9cca4a46abf6d149539af2ccf89496": {
+      "normalizedText": "The gathering point has changed from the south gate to the main entrance because of the heat.",
+      "phonemes": "ðə ɡˈæðɚɹɪŋ pˈɔɪnt hɐz tʃˈeɪndʒd fɹʌmðə sˈaʊθ ɡˈeɪt tə ðə mˈeɪn ˈɛntɹəns bɪkˈʌz ʌvðə hˈiːt.",
+      "audio": {
+        "durationSeconds": 4.92,
+        "peakDbfs": -6.43,
+        "rmsDbfs": -22.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7b3e490a8110df8b943f4dd55046d09f3bddd635eafbd377ac254714751b73b6",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.da48c20e95f34d656c9d97ce2992583e": {
+      "normalizedText": "Does the same rule apply to you and your group?",
+      "phonemes": "dˈʌz ðə sˈeɪm ɹˈuːl ɐplˈaɪ tə juː ænd jʊɹ ɡɹˈuːp?",
+      "audio": {
+        "durationSeconds": 2.568,
+        "peakDbfs": -5.65,
+        "rmsDbfs": -22.68,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5286d36a8985977ff14f1b7f54bb69c47088e2d342abc3c1cb7a1c361be34faa",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.npc-reply.bcc1f1d729282064a3d16d591556d5c3": {
+      "normalizedText": "I'll help the group find the right entrance.",
+      "phonemes": "aɪl hˈɛlp ðə ɡɹˈuːp fˈaɪnd ðə ɹˈaɪt ˈɛntɹəns.",
+      "audio": {
+        "durationSeconds": 2.136,
+        "peakDbfs": -5.02,
+        "rmsDbfs": -22.76,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "24de46b36a4d4307162452008afce613eb2f8aa7aa658f0f03288738c9a3ec2b",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.cairo.salma.us.v1.npc-reply.7df1a73a2a6f7eb05e940f91f4e50c93": {
+      "normalizedText": "I have both routes and the check-in instructions.",
+      "phonemes": "aɪ hæv bˈoʊθ ɹˈaʊts ænd ðə tʃˈɛkɪn ɪnstɹˈʌkʃənz.",
+      "audio": {
+        "durationSeconds": 2.664,
+        "peakDbfs": -3.86,
+        "rmsDbfs": -22.68,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "515725239acd0e88caadd5cfcc819d8fddf597964a27a26db410fb6e0026f4af",
+      "voiceProfileId": "cairo.salma.us.v1",
+      "voiceId": "af_sarah",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.assessment.7e76210f26038cdd60b57820a26f6846": {
+      "normalizedText": "Can we enter the exhibition area before check-in?",
+      "phonemes": "kæn wiː ˈɛntɚ ðɪ ɛksɪbˈɪʃən ˈɛɹiə bᵻfˌɔːɹ tʃˈɛkˈɪn?",
+      "audio": {
+        "durationSeconds": 2.976,
+        "peakDbfs": -4.63,
+        "rmsDbfs": -22.66,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6e3fa98314e47496adf930bae4de4f71dbba9fd1665945dfc8bb4f1d3de28ec5",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.npc-reply.5d5f57f228777494a54d7e6fce5c8648": {
+      "normalizedText": "Yes. We'll check in first.",
+      "phonemes": "jˈɛs. wiːl tʃˈɛk ɪn fˈɜːst.",
+      "audio": {
+        "durationSeconds": 1.512,
+        "peakDbfs": -5.32,
+        "rmsDbfs": -22.92,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ef2aba9d1a98f63c8a37d3e48b5837823aec702bb37c3eb20afdbf68010c590d",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.pronunciation.3c75f7d948e6bf906de3f38fcb1e27a8": {
+      "normalizedText": "Meet at two at the north gate. If you need the ramp, use the main entrance. Salma, the time is still two. We'll show our passes before joining the group. Is everything clear?",
+      "phonemes": "mˈiːt æt tˈuː æt ðə nˈɔːɹθ ɡˈeɪt. ɪf juː nˈiːd ðə ɹˈæmp, jˈuːs ðə mˈeɪn ˈɛntɹəns. sˈælmə, ðə tˈaɪm ɪz stˈɪl tˈuː. wiːl ʃˈoʊ ˌaʊɚ pˈæsᵻz bᵻfˌɔːɹ dʒˈɔɪnɪŋ ðə ɡɹˈuːp. ɪz ˈɛvɹɪθˌɪŋ klˈɪɹ?",
+      "audio": {
+        "durationSeconds": 10.824,
+        "peakDbfs": -5.42,
+        "rmsDbfs": -22.47,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e9f1f03a08e39ddd9f8c5b53885e73c0a7a8aaf7967cb352e0a43796dc550d97",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.cairo.salma.us.v1.lesson-dialogue.9aec9ca668d3826a0900fffd3dbe4312": {
+      "normalizedText": "Is everyone ready for the exchange?",
+      "phonemes": "ɪz ˈɛvɹɪwˌʌn ɹˈɛdi fɚðɪ ɛkstʃˈeɪndʒ?",
+      "audio": {
+        "durationSeconds": 1.824,
+        "peakDbfs": -3.63,
+        "rmsDbfs": -22.77,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8fbfe17aebc16b92f1d53933052e384cb42744a2063c5525b4ad031224c55160",
+      "voiceProfileId": "cairo.salma.us.v1",
+      "voiceId": "af_sarah",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.708871132e92779159d130d7a0e20167": {
+      "normalizedText": "The community workshop starts at nine thirty.",
+      "phonemes": "ðə kəmjˈuːnᵻɾi wˈɜːkʃɑːp stˈɑːɹts æt nˈaɪn θˈɜːɾi.",
+      "audio": {
+        "durationSeconds": 2.376,
+        "peakDbfs": -6.68,
+        "rmsDbfs": -22.69,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f22a0b040a125775a080523eb46e056ec259802e6c9eff8913073ac2ea2245e4",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.d7391703a4227951074a7ef1ccfec54e": {
+      "normalizedText": "Bring your registration confirmation. Show it to the coordinator.",
+      "phonemes": "bɹˈɪŋ jʊɹ ɹˌɛdʒɪstɹˈeɪʃən kɑːnfɚmˈeɪʃən. ʃˈoʊ ɪt tə ðə koʊˈɔːɹdᵻnˌeɪɾɚ.",
+      "audio": {
+        "durationSeconds": 3.96,
+        "peakDbfs": -5.91,
+        "rmsDbfs": -22.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8ec5ef1feaf2cc17d3b31dacc83635f041a295a78b273474e10733999a7e9c3a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.a404ec88e51fbd3f85b0a5d1cabd939d": {
+      "normalizedText": "Tell Ana to send her confirmation. Then open the link.",
+      "phonemes": "tˈɛl ˈɑːnə tə sˈɛnd hɜː kɑːnfɚmˈeɪʃən. ðˈɛn ˈoʊpən ðə lˈɪŋk.",
+      "audio": {
+        "durationSeconds": 3.384,
+        "peakDbfs": -6.78,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "40c24622330c401d1cde980181aea1e43bfc70874c2bb0a5b62f65e47d824b46",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.37fa624d37c19ae24c030d30462b543c": {
+      "normalizedText": "Join the call and wait for permission.",
+      "phonemes": "dʒˈɔɪn ðə kˈɔːl ænd wˈeɪt fɔːɹ pɚmˈɪʃən.",
+      "audio": {
+        "durationSeconds": 2.184,
+        "peakDbfs": -7.95,
+        "rmsDbfs": -22.71,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7a2ecf8891c098e7c749d4ecb633a3230557a164b819d451a9da33f61f336fda",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.055a9f818c2c9b07de5db47c9df683e8": {
+      "normalizedText": "Do not start before the coordinator gives permission.",
+      "phonemes": "duːnˌɑːt stˈɑːɹt bᵻfˌɔːɹ ðə koʊˈɔːɹdᵻnˌeɪɾɚ ɡˈɪvz pɚmˈɪʃən.",
+      "audio": {
+        "durationSeconds": 2.808,
+        "peakDbfs": -6.65,
+        "rmsDbfs": -22.64,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "11ea42d10c628016c40c34b4a0d4ea9e686dfb2805890b45dd654ed4b0f5c1af",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.92a4338d8ffd9f13679d38a66ee4d610": {
+      "normalizedText": "The room has changed from Room Four to Room Seven.",
+      "phonemes": "ðə ɹˈuːm hɐz tʃˈeɪndʒd fɹʌm ɹˈuːm fˈɔːɹ tə ɹˈuːm sˈɛvən.",
+      "audio": {
+        "durationSeconds": 2.88,
+        "peakDbfs": -7.79,
+        "rmsDbfs": -22.67,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "986524d559efa7d2a2757876c490f8c5e8f9b735df46f34a62dd75de78cad540",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.3e2418260b9b630aaad017ffb5c91844": {
+      "normalizedText": "In other words, join us online. Is that clear?",
+      "phonemes": "ɪn ˈʌðɚ wˈɜːdz, dʒˈɔɪn ˌʌs ˈɑːnlaɪn. ɪz ðæt klˈɪɹ?",
+      "audio": {
+        "durationSeconds": 2.856,
+        "peakDbfs": -7.31,
+        "rmsDbfs": -22.69,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0434dc38b5ac7c632500e7512079b5e8d76d66ac8f93edc782b19b0b54b56680",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.cairo.salma.us.v1.assessment.08ea44fc76a0fa851c5c3d59c112b2e0": {
+      "normalizedText": "We still meet at two. Use the shaded north gate unless you need the ramp. For the ramp, use the main entrance. Show your event pass at check-in before joining the group. Do not enter the exhibition area before check-in.",
+      "phonemes": "wiː stˈɪl mˈiːt æt tˈuː. jˈuːs ðə ʃˈeɪdᵻd nˈɔːɹθ ɡˈeɪt ʌnlˈɛs juː nˈiːd ðə ɹˈæmp. fɚðə ɹˈæmp, jˈuːs ðə mˈeɪn ˈɛntɹəns. ʃˈoʊ jʊɹ ᵻvˈɛnt pˈæs æt tʃˈɛkɪn bᵻfˌɔːɹ dʒˈɔɪnɪŋ ðə ɡɹˈuːp. duːnˌɑːt ˈɛntɚ ðɪ ɛksɪbˈɪʃən ˈɛɹiə bᵻfˌɔːɹ tʃˈɛkˈɪn.",
+      "audio": {
+        "durationSeconds": 12.432,
+        "peakDbfs": -4.39,
+        "rmsDbfs": -22.47,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e8284e4818b87ab84508c2e4962fa4ce2a9e15a550f5d4c3f6b1a67d70790851",
+      "voiceProfileId": "cairo.salma.us.v1",
+      "voiceId": "af_sarah",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.cairo.salma.us.v1.npc-reply.983cfb228323dccb1447bbc310a3a408": {
+      "normalizedText": "Thank you. The group has your final message.",
+      "phonemes": "θˈæŋk juː. ðə ɡɹˈuːp hɐz jʊɹ fˈaɪnəl mˈɛsɪdʒ.",
+      "audio": {
+        "durationSeconds": 2.304,
+        "peakDbfs": -5.03,
+        "rmsDbfs": -22.72,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "423c969097e2b5cf1883344bef53582c43ddb4282c90e884b76d38e24a9b6650",
+      "voiceProfileId": "cairo.salma.us.v1",
+      "voiceId": "af_sarah",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.lesson-dialogue.8a905e828334913de543bfe62ebfd843": {
+      "normalizedText": "Ana registered online. Can you help her?",
+      "phonemes": "ˈɑːnɚ ɹˈɛdʒɪstɚd ˈɑːnlaɪn. kæn juː hˈɛlp hɜː?",
+      "audio": {
+        "durationSeconds": 2.424,
+        "peakDbfs": -5.24,
+        "rmsDbfs": -22.73,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6ce3e318359790fd77502613c235baa8529a3b4cf07d5a6e9a8832c879c0462f",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.4af940a8cfe10f8385b2e6f92fa2a247": {
+      "normalizedText": "Community workshop. The room has changed from Room Four to Room Seven. The workshop starts at nine thirty. If you registered online, join us remotely. Send your registration confirmation. Then open the link and wait for permission. Do not start before the coordinator gives permission.",
+      "phonemes": "kəmjˈuːnᵻɾi wˈɜːkʃɑːp. ðə ɹˈuːm hɐz tʃˈeɪndʒd fɹʌm ɹˈuːm fˈɔːɹ tə ɹˈuːm sˈɛvən. ðə wˈɜːkʃɑːp stˈɑːɹts æt nˈaɪn θˈɜːɾi. ɪf juː ɹˈɛdʒɪstɚd ˈɑːnlaɪn, dʒˈɔɪn ˌʌs ɹᵻmˈoʊtli. sˈɛnd jʊɹ ɹˌɛdʒɪstɹˈeɪʃən kɑːnfɚmˈeɪʃən. ðˈɛn ˈoʊpən ðə lˈɪŋk ænd wˈeɪt fɔːɹ pɚmˈɪʃən. duːnˌɑːt stˈɑːɹt bᵻfˌɔːɹ ðə koʊˈɔːɹdᵻnˌeɪɾɚ ɡˈɪvz pɚmˈɪʃən.",
+      "audio": {
+        "durationSeconds": 18.912,
+        "peakDbfs": -5.12,
+        "rmsDbfs": -22.46,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "43b8cfd89f19e00ac5d10f37d9b07a46d8694f5e7cd97f5820df4343e4438249",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.pronunciation.ff5da2a4c43cf803225ef44bad9f7cf4": {
+      "normalizedText": "Ana, send your registration confirmation and open the link. Don't start before the coordinator gives permission. Is everything clear?",
+      "phonemes": "ˈɑːnə, sˈɛnd jʊɹ ɹˌɛdʒɪstɹˈeɪʃən kɑːnfɚmˈeɪʃən ænd ˈoʊpən ðə lˈɪŋk. dˈoʊnt stˈɑːɹt bᵻfˌɔːɹ ðə koʊˈɔːɹdᵻnˌeɪɾɚ ɡˈɪvz pɚmˈɪʃən. ɪz ˈɛvɹɪθˌɪŋ klˈɪɹ?",
+      "audio": {
+        "durationSeconds": 8.4,
+        "peakDbfs": -2.6,
+        "rmsDbfs": -22.51,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7776bfcd6513d1596f82ee0ee93946c743dd888306f834948d818012d0d1e442",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.67ec1fb5e982f02dd7aeee57b4da7103": {
+      "normalizedText": "Because of the heat, meet inside. The time is still four.",
+      "phonemes": "bɪkˈʌz ʌvðə hˈiːt, mˈiːt ɪnsˈaɪd. ðə tˈaɪm ɪz stˈɪl fˈɔːɹ.",
+      "audio": {
+        "durationSeconds": 3.408,
+        "peakDbfs": -8.01,
+        "rmsDbfs": -22.64,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f333d03587e5cdc027a9e92295554128669954140e02508879ba56c834cd69d7",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.d70de1c4058eb3007303116dbea65db3": {
+      "normalizedText": "Because of the forecast, meet at the south gate. The time is still one.",
+      "phonemes": "bɪkˈʌz ʌvðə fˈɔːɹkæst, mˈiːt æt ðə sˈaʊθ ɡˈeɪt. ðə tˈaɪm ɪz stˈɪl wˌʌn.",
+      "audio": {
+        "durationSeconds": 4.008,
+        "peakDbfs": -6.45,
+        "rmsDbfs": -22.59,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "dba6d837c3a737e3cd9c887ac510dd44cacdb29cbc1f1c1cc17759ccad97b017",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.b50deff257980ecbb333436eabd99a76": {
+      "normalizedText": "The time has changed because of the heat. Meet at three. The meeting point is still the main entrance.",
+      "phonemes": "ðə tˈaɪm hɐz tʃˈeɪndʒd bɪkˈʌz ʌvðə hˈiːt. mˈiːt æt θɹˈiː. ðə mˈiːɾɪŋ pˈɔɪnt ɪz stˈɪl ðə mˈeɪn ˈɛntɹəns.",
+      "audio": {
+        "durationSeconds": 5.832,
+        "peakDbfs": -5.88,
+        "rmsDbfs": -22.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a3796510a559a8e4865271aa0cca3d80c37e535b9c0083143f79b78c3bbb2972",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.b72b74ad0567daea4083e3fd34491360": {
+      "normalizedText": "Use the desk unless you have a ticket. Go inside with a ticket. Luz has a ticket. Sam does not.",
+      "phonemes": "jˈuːs ðə dˈɛsk ʌnlˈɛs juː hæv ɐ tˈɪkɪt. ɡˌoʊ ɪnsˈaɪd wɪð ɐ tˈɪkɪt. luːs hɐz ɐ tˈɪkɪt. sˈæm dʌznˈɑːt.",
+      "audio": {
+        "durationSeconds": 6.12,
+        "peakDbfs": -5.53,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2ae80cf01d87c32f91f2af54ec93e5860451ffc331cbde68434b5932505bb687",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.d223b8a08f1b049b1b39bb51cfd232f8": {
+      "normalizedText": "Use the south gate unless you need the ramp. For the ramp, use the north gate. Ben needs the ramp. Luz does not.",
+      "phonemes": "jˈuːs ðə sˈaʊθ ɡˈeɪt ʌnlˈɛs juː nˈiːd ðə ɹˈæmp. fɚðə ɹˈæmp, jˈuːs ðə nˈɔːɹθ ɡˈeɪt. bˈɛn nˈiːdz ðə ɹˈæmp. luːs dʌznˈɑːt.",
+      "audio": {
+        "durationSeconds": 7.008,
+        "peakDbfs": -6.18,
+        "rmsDbfs": -22.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "573768ee3d84fe245c3b4a5ac66dd4ad592c76d1598dd6851fc71092b40d263f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.849a3e28da509c6593ef5650e78897ec": {
+      "normalizedText": "Use Room Four unless you registered online. Join remotely if you registered online. Sam registered online. Ana did not.",
+      "phonemes": "jˈuːs ɹˈuːm fˈɔːɹ ʌnlˈɛs juː ɹˈɛdʒɪstɚd ˈɑːnlaɪn. dʒˈɔɪn ɹᵻmˈoʊtli ɪf juː ɹˈɛdʒɪstɚd ˈɑːnlaɪn. sˈæm ɹˈɛdʒɪstɚd ˈɑːnlaɪn. ˈɑːnə dɪdnˈɑːt.",
+      "audio": {
+        "durationSeconds": 8.832,
+        "peakDbfs": -5.31,
+        "rmsDbfs": -22.5,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4383b0b942f9e812ed1dce950e1d951db26e20ebc29119c8d8d9a176b6ca0ec8",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.ddf6ac38641796c96921ee6c9607ed24": {
+      "normalizedText": "Tell Sam to wait outside. Remind Sam not to enter before the signal.",
+      "phonemes": "tˈɛl sˈæm tə wˈeɪt aʊtsˈaɪd. ɹᵻmˈaɪnd sˈæm nˌɑːt tʊ ˈɛntɚ bᵻfˌɔːɹ ðə sˈɪɡnəl.",
+      "audio": {
+        "durationSeconds": 4.248,
+        "peakDbfs": -5.82,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8ac1e629b5cf9d4213e1d65523d71341af18787693619fd5d211f483f239a9b6",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.ae5fa3df4743c44fef829781a3690b26": {
+      "normalizedText": "Ask Luz to bring the equipment. Tell Luz not to start before the signal.",
+      "phonemes": "ˈæsk luːs tə bɹˈɪŋ ðɪ ɪkwˈɪpmənt. tˈɛl luːs nˌɑːt tə stˈɑːɹt bᵻfˌɔːɹ ðə sˈɪɡnəl.",
+      "audio": {
+        "durationSeconds": 4.2,
+        "peakDbfs": -3.68,
+        "rmsDbfs": -22.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8bb29fa673cd014bf2b4822354e12590e851e2f8456165475110674e0e21a3f5",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.7f38b55b5a54836f689ad230672f7daf": {
+      "normalizedText": "Tell Ana to show the ticket. Remind Ana not to enter before check-in.",
+      "phonemes": "tˈɛl ˈɑːnə tə ʃˈoʊ ðə tˈɪkɪt. ɹᵻmˈaɪnd ˈɑːnə nˌɑːt tʊ ˈɛntɚ bᵻfˌɔːɹ tʃˈɛkˈɪn.",
+      "audio": {
+        "durationSeconds": 4.392,
+        "peakDbfs": -6.52,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2416c88f5babdb8cf997a5ec0828d6c9234c574141b0a2c89d6790a99b3a071e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.3db6f6b692af5b5533d5ba128bd47b0c": {
+      "normalizedText": "So everyone should wait inside, right?",
+      "phonemes": "sˌoʊ ˈɛvɹɪwˌʌn ʃˌʊd wˈeɪt ɪnsˈaɪd, ɹˈaɪt?",
+      "audio": {
+        "durationSeconds": 2.016,
+        "peakDbfs": -2.32,
+        "rmsDbfs": -24.69,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4feb6e2afa67cffcfd996509581ce196457c2127cf1b47b56492af364334f3f6",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.6a373a838f8323d79cd013474eff713e": {
+      "normalizedText": "So everyone should bring a ticket, right?",
+      "phonemes": "sˌoʊ ˈɛvɹɪwˌʌn ʃˌʊd bɹˈɪŋ ɐ tˈɪkɪt, ɹˈaɪt?",
+      "audio": {
+        "durationSeconds": 1.968,
+        "peakDbfs": -2.76,
+        "rmsDbfs": -23.34,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c6059b35a8b96eb901cfa1ab7d4a9b3b89a6e52e66dbcd14daf45b7880e476e7",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.8cc833c2bcc8545932ef42c056800dc0": {
+      "normalizedText": "So everyone should leave the equipment at the desk, right?",
+      "phonemes": "sˌoʊ ˈɛvɹɪwˌʌn ʃˌʊd lˈiːv ðɪ ɪkwˈɪpmənt æt ðə dˈɛsk, ɹˈaɪt?",
+      "audio": {
+        "durationSeconds": 3,
+        "peakDbfs": -2.38,
+        "rmsDbfs": -23.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "da36a1285e95f7327f5ce13e69665d41b7642574d77fc8e1f31a42ce0c026a7a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.580b2ddf11aa091b60679fb46cee0317": {
+      "normalizedText": "Should I use the main entrance?",
+      "phonemes": "ʃˌʊd aɪ jˈuːz ðə mˈeɪn ˈɛntɹəns?",
+      "audio": {
+        "durationSeconds": 1.656,
+        "peakDbfs": -6.05,
+        "rmsDbfs": -22.77,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a588376c5d7f769e628f9dbc821f00d373e69c65dfe4592b50c27f9ab28c4d61",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.78ee194a46c5d8f81e3486a14fc1c094": {
+      "normalizedText": "Is the meeting still at two?",
+      "phonemes": "ɪz ðə mˈiːɾɪŋ stˈɪl æt tˈuː?",
+      "audio": {
+        "durationSeconds": 1.584,
+        "peakDbfs": -7.51,
+        "rmsDbfs": -22.88,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1a8c650ac098817cca32849f54c9154a164d316f67b44eb017b56492f843051f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.96484cb5755940288e88562289d8783f": {
+      "normalizedText": "Does that apply to everyone?",
+      "phonemes": "dˈʌz ðæt ɐplˈaɪ tʊ ˈɛvɹɪwˌʌn?",
+      "audio": {
+        "durationSeconds": 1.608,
+        "peakDbfs": -6.8,
+        "rmsDbfs": -22.85,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ce867d8d19739b0d3d26ebd026a119e7e1e0262ee5c76b6054776a3495267b5f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.c94341d10137b12f7f13064b9badb7c3": {
+      "normalizedText": "Meet at one at the south gate. Use the main entrance if you need the ramp. Show your ticket first.",
+      "phonemes": "mˈiːt æt wˈʌn æt ðə sˈaʊθ ɡˈeɪt. jˈuːs ðə mˈeɪn ˈɛntɹəns ɪf juː nˈiːd ðə ɹˈæmp. ʃˈoʊ jʊɹ tˈɪkɪt fˈɜːst.",
+      "audio": {
+        "durationSeconds": 5.64,
+        "peakDbfs": -4.58,
+        "rmsDbfs": -22.54,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "423268444633f48a904bbe3efaa0c4f744535242fa26b3bf957e83539c6fc5fd",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.df6cc734c289485be6e9365ee0d740f6": {
+      "normalizedText": "Meet at three at the main entrance. For the ramp, use the south gate. Show your pass first.",
+      "phonemes": "mˈiːt æt θɹˈiː æt ðə mˈeɪn ˈɛntɹəns. fɚðə ɹˈæmp, jˈuːs ðə sˈaʊθ ɡˈeɪt. ʃˈoʊ jʊɹ pˈæs fˈɜːst.",
+      "audio": {
+        "durationSeconds": 5.112,
+        "peakDbfs": -6.25,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "72786c8dde507b53a290276d21c59948fa94951624d2f415dd95ced75db5991e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.ff6816f0d51b53330eb87d714709a2cb": {
+      "normalizedText": "Meet at ten at the desk. If you registered online, join remotely. Show your registration confirmation first.",
+      "phonemes": "mˈiːt æt tˈɛn æt ðə dˈɛsk. ɪf juː ɹˈɛdʒɪstɚd ˈɑːnlaɪn, dʒˈɔɪn ɹᵻmˈoʊtli. ʃˈoʊ jʊɹ ɹˌɛdʒɪstɹˈeɪʃən kɑːnfɚmˈeɪʃən fˈɜːst.",
+      "audio": {
+        "durationSeconds": 7.44,
+        "peakDbfs": -6.36,
+        "rmsDbfs": -22.52,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4d3aa565973e06666db527073d958396cc9ae1078f0ba401e8fa477b8dab1088",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.2a2ecb70763414321665665b3ba1bc79": {
+      "normalizedText": "The workshop starts at ten in Room Four. Join remotely if you registered online.",
+      "phonemes": "ðə wˈɜːkʃɑːp stˈɑːɹts æt tˈɛn ɪn ɹˈuːm fˈɔːɹ. dʒˈɔɪn ɹᵻmˈoʊtli ɪf juː ɹˈɛdʒɪstɚd ˈɑːnlaɪn.",
+      "audio": {
+        "durationSeconds": 5.136,
+        "peakDbfs": -6.16,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6fb8a5139ebee540430c67bb1b14b1528993330190bcae9e6d2b9f0b8043c207",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.3da32af0cd384e0ecce51b4195d38b0a": {
+      "normalizedText": "The workshop starts at one in Room Seven. If you registered online, open the link at one.",
+      "phonemes": "ðə wˈɜːkʃɑːp stˈɑːɹts æt wˈʌn ɪn ɹˈuːm sˈɛvən. ɪf juː ɹˈɛdʒɪstɚd ˈɑːnlaɪn, ˈoʊpən ðə lˈɪŋk æt wˌʌn.",
+      "audio": {
+        "durationSeconds": 5.448,
+        "peakDbfs": -6.57,
+        "rmsDbfs": -22.54,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b140596bb9043bf9225908149dc5940ebb39ed9bbe653a569feb0f02d6ba1db9",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.fb2fa6ca3d0f95f8dab835c75e401048": {
+      "normalizedText": "The workshop starts at three at the desk. If you registered online, send your confirmation and join the call.",
+      "phonemes": "ðə wˈɜːkʃɑːp stˈɑːɹts æt θɹˈiː æt ðə dˈɛsk. ɪf juː ɹˈɛdʒɪstɚd ˈɑːnlaɪn, sˈɛnd jʊɹ kɑːnfɚmˈeɪʃən ænd dʒˈɔɪn ðə kˈɔːl.",
+      "audio": {
+        "durationSeconds": 6.576,
+        "peakDbfs": -6.79,
+        "rmsDbfs": -22.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "9677bff7fe73db70c667073249072168d9401860e336acda602391f660a47b0a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    }
+  },
+  "exceptions": [],
+  "reuse": {
+    "coreRevision": 7,
+    "voiceRevision": 3,
+    "compatibleCores": [
+      6,
+      7
+    ],
+    "priorManifestSha256": "375dbfa8247df536921ba18b25b4841526d88fe5a55aba7514217a6bc0cd3af0",
+    "manifestSha256": "aea22fdd5eea67c4ff8a6a695cadfa9e819446fddd7f3505d8947d2145ea9c96",
+    "retainedIdentities": 9,
+    "retainedFiles": 9,
+    "retainedChunks": 1,
+    "distinctFiles": 184,
+    "reusedFiles": 17,
+    "newRecordings": 167,
+    "newIdentities": 181,
+    "retainedQualityRecords": 0,
+    "verifiedQualityRecords": 178,
+    "reusedFromOtherChapters": 8,
+    "playbackRequests": 348,
+    "formalListening": 28,
+    "assetBytes": 3143088
+  }
+}

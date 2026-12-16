@@ -1,3 +1,5 @@
+import { briefingDefinitionSchema, briefingTurnSchema } from './briefing.ts';
+export * from './briefing.ts';
 import { lodgingDefinitionSchema, lodgingTurnSchema, lodgingBranchSchema } from './lodging.ts';
 export * from './lodging.ts';
 import { z } from 'zod';
@@ -131,6 +133,7 @@ const alternateAnswerMetadata = {
     .max(24)
     .optional(),
   clockMinutes: z.array(z.number().int().min(0).max(1439)).min(1).max(24).optional(),
+  briefingEnglish: z.literal(true).optional(),
   lodgingEnglish: z.literal(true).optional(),
   lodgingFollowUp: z.literal(true).optional(),
   museumEnglish: z.literal(true).optional(),
@@ -496,6 +499,7 @@ const storyStepSchema = z
     requiredReply: z.literal(true).optional(),
     skipWhenMastered: z.literal(true).optional(),
     storyReplies: travelStoryRepliesSchema.optional(),
+    briefingTurn: briefingTurnSchema.optional(),
     lodgingTurn: lodgingTurnSchema.optional(),
     lodgingBranch: lodgingBranchSchema.optional(),
     visitTurn: visitTurnSchema.optional(),
@@ -552,6 +556,7 @@ export const chapterPackSchema = z
             message: text,
             collectible: text,
             exitForms: exitFormsSchema.optional(),
+            briefing: briefingDefinitionSchema.optional(),
             lodging: lodgingDefinitionSchema.optional(),
             museum: museumDefinitionSchema.optional(),
             transport: transportDefinitionSchema.optional(),

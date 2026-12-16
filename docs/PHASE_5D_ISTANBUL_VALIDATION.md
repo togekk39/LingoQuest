@@ -2,7 +2,7 @@
 
 [Español (Latinoamérica)](PHASE_5D_ISTANBUL_VALIDATION.es-419.md) · [Item ledger](PHASE_5D_ISTANBUL_VALIDATION.items.tsv) · [Build and test results](https://github.com/togekk39/LingoQuest/pull/46)
 
-Stop 12, Istanbul, Türkiye (Estambul), is the third B1 candidate. The starting point is [Paris #45](https://github.com/togekk39/LingoQuest/pull/45), accepted and merged at `828a4d4ff88438028a516bf1a10017cd9675f81e`. Eleven chapters have passed independent acceptance. This draft retains the single chapter and pack ID `rome`. Cairo has its existing card and an invitation only.
+Istanbul, Türkiye, is stop 12 and the third accepted B1 adventure. [PR #46](https://github.com/togekk39/LingoQuest/pull/46) merged at `453c48ea226dfe2a11b198e24dd7cb38fc842cf8` after [Paris #45](https://github.com/togekk39/LingoQuest/pull/45). The stable chapter and pack ID remains `rome`. Twelve chapters have passed independent review. [Cairo](PHASE_5D_CAIRO_VALIDATION.md) is candidate 13.
 
 ## Teaching and evidence
 

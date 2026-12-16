@@ -91,7 +91,10 @@ export function reviewCandidate(
     })),
     guided: !!exercise.learning?.guided || exercise.type === 'reorder',
     errors:
-      (exercise.transportForms || exercise.museumEnglish || exercise.lodgingEnglish) &&
+      (exercise.briefingEnglish ||
+        exercise.transportForms ||
+        exercise.museumEnglish ||
+        exercise.lodgingEnglish) &&
       exercise.learning?.remediates
         ? exercise.learning.remediates
         : exerciseCheckedErrors(exercise),

@@ -321,3 +321,29 @@ npm run voices:verify-integrity
 npm run voices:verify
 node scripts/istanbul-validation.mjs --verify
 ```
+
+### El Cairo RPG · Catálogo v35
+
+Solo cambia `cairo`. El núcleo 7 conserva la ficha original, las lecciones adicionales, las imágenes, el progreso y `referenceRevision: 6`. Voz 3 admite los núcleos 6 y 7. Se conserva el par verificado 6/2 hasta validar el nuevo. Las pruebas interrumpen el manifiesto y dañan el núcleo, abren la ficha anterior y reproducen su grabación antes de reintentar. La respuesta anterior sigue siendo guiada. Consulta [El Cairo](PHASE_5D_CAIRO_VALIDATION.es-419.md).
+
+| File / Archivo | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [catalog-v35.json](../apps/mobile/public/chapter-packs/catalog-v35.json) | 7734 | `11aa5919eebd7e0981af8c9f601259263c0b47d9425e35375bf0078b67f10b3c` |
+| [7/cairo.json](../apps/mobile/public/chapter-packs/7/cairo.json) | 1006372 | `60c5bc764e81bed63fcb08d9a9d3a496f06ace06285062777181ea45d1e10f45` |
+| [voice/cairo/3.json](../apps/mobile/public/chapter-packs/voice/cairo/3.json) | 140796 | `aea22fdd5eea67c4ff8a6a695cadfa9e819446fddd7f3505d8947d2145ea9c96` |
+
+Para reproducir la propuesta, usa los recursos de v34 y las fuentes actuales en una copia separada. Conserva intactas las revisiones publicadas.
+
+```sh
+CHAPTER_PACK_REVISION=7 npm run packs:chapters -- --chapter=cairo --core-only
+npm run --silent voices:audit -- --requirements --staged-cairo=apps/mobile/public/chapter-packs/7/cairo.json > work/cairo-inventory.json
+node -e 'console.log(JSON.stringify(require("./work/cairo-inventory.json").filter(r => !r.previousAssetSha256)))' > work/cairo-requests.json
+python3 -B scripts/render-voice.py --models-dir work/models --requirements work/cairo-requests.json --output work/cairo-voices
+npx tsx scripts/publish-cairo-voice.ts work/cairo-inventory.json work/cairo-voices
+npm run voices:audit
+node scripts/cairo-validation.mjs
+npm run packs:chapters -- --verify
+npm run voices:verify-integrity
+npm run voices:verify
+node scripts/cairo-validation.mjs --verify
+```
