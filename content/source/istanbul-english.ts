@@ -1,6 +1,6 @@
 import { spokenClock, type LearningError } from '@lingoquest/contracts';
 import type { LodgingBranch } from '@lingoquest/course-pack';
-import { exchange, framed, make, writing, type Writing } from './istanbul-activities';
+import { exchange, contrast, framed, make, writing, type Writing } from './istanbul-activities';
 import { lodging } from './istanbul-case';
 
 const incidentErrors: LearningError[] = [
@@ -24,16 +24,28 @@ const relation = (background: string, event: string) => [
 const leak = ['a leak', 'the leak'].flatMap((noun) =>
   relation('I was unpacking', 'I noticed ' + noun),
 );
+function shared(action: string, event: string, plural = false) {
+  const subject = plural ? 'We' : 'I';
+  const clause = subject + ' ' + event;
+  return [
+    'While ' + action + ', ' + embedded(clause) + '.',
+    clause + ' while ' + action + '.',
+    subject + (plural ? ' were ' : ' was ') + action + ' and ' + event + '.',
+  ];
+}
+const shorterLeak = ['a leak', 'the leak'].flatMap((noun) =>
+  shared('unpacking', 'noticed ' + noun),
+);
 const reconstruct: Writing[] = [
   [
     'Yo leía cuando oí un ruido. Combina las acciones con when o while.',
     [relation('I was reading', 'I heard a noise')],
-    ['I read and heard a noise.'],
+    ['I read and heard a noise.', ...shared('reading', 'heard a noise')],
   ],
   [
     'Yo revisaba mi equipaje cuando vi el agua. Usa el pasado continuo y el simple.',
     [relation('I was checking my luggage', 'I saw the water')],
-    ['I checked my luggage and saw the water.'],
+    ['I checked my luggage and saw the water.', ...shared('checking my luggage', 'saw the water')],
   ],
   [
     'Yo esperaba cuando sonó el teléfono. Muestra el fondo y el hecho.',
@@ -54,7 +66,7 @@ export const background = writing(
     [
       'I unpacked my luggage and noticed a leak.',
       'I unpacked and noticed the leak.',
-      'I noticed a leak while unpacking.',
+      ...shorterLeak,
     ],
   ),
   reconstruct,
@@ -69,7 +81,7 @@ export const plural = writing(
   framed(
     'Ensayo de viaje. Cruzábamos el puente cuando vimos un barco. Usa we y ambos pasados.',
     [[relation('We were crossing the bridge', 'we saw a boat')]],
-    ['We crossed the bridge and saw a boat.'],
+    ['We crossed the bridge and saw a boat.', ...shared('crossing the bridge', 'saw a boat', true)],
   ),
   [
     [
@@ -83,62 +95,75 @@ export const plural = writing(
     [
       'Estábamos cruzando el Bósforo cuando recibimos un mensaje. Usa we.',
       [relation('We were crossing the Bosphorus', 'we received a message')],
+      shared('crossing the Bosphorus', 'received a message', true),
     ],
   ],
 );
+function report(
+  prompt: string,
+  start: string[],
+  time: string,
+  full: string[],
+  result: string[],
+  partial: string[] = [],
+) {
+  const timeline = (texts: string[]) => [
+    start,
+    [
+      ...texts.map((s) => 'At ' + time + ', ' + embedded(s)),
+      ...texts.filter((_, i) => i % 6 < 4).map((s) => s.slice(0, -1) + ' at ' + time + '.'),
+    ],
+    result,
+  ];
+  return partial.length
+    ? contrast(prompt, [timeline(full)], [timeline(partial)])
+    : framed(prompt, [timeline(full)]);
+}
 export const account = exchange(
   writing(
     'incident',
     'background',
-    'account',
+    'sequence',
     'account',
     [...incidentErrors, 'incident_time'],
-    'Empieza con We arrived at… Luego combina fondo y hecho con when o while y termina con I reported… Incluye las tres horas.',
-    framed(
-      'Escribe a recepción en tres frases. Llegamos a las 15:00. A las 15:10 estabas desempacando cuando notaste la gotera. La reportaste a las 15:15. Usa we y luego I.',
+    'Empieza con We arrived at… Luego combina fondo y hecho con when o while y termina con la acción posterior. Incluye las tres horas.',
+    report(
+      'Escribe a recepción en tres frases. Llegamos a las 15:00. A las 15:10 estabas desempacando cuando notaste la gotera. La reportaste a las 15:15. Usa we y luego I, con pasado continuo y simple unidos por when o while.',
+      ['We arrived at three.', 'We arrived at the hotel at three.'],
+      'three ten',
+      leak,
       [
-        [
-          ['We arrived at three.', 'We arrived at the hotel at three.'],
-          [
-            ...leak.map((s) => 'At three ten, ' + embedded(s)),
-            ...leak.filter((_, i) => i % 6 < 4).map((s) => s.slice(0, -1) + ' at three ten.'),
-          ],
-          [
-            'I reported it at three fifteen.',
-            'I reported the leak at three fifteen.',
-            'I reported the problem to reception at three fifteen.',
-            'I reported it to reception at three fifteen.',
-          ],
-        ],
+        'I reported it at three fifteen.',
+        'I reported the leak at three fifteen.',
+        'I reported the problem to reception at three fifteen.',
+        'I reported it to reception at three fifteen.',
       ],
+      shorterLeak,
     ),
     [
-      [
-        'Llegamos a las 15:10. A las 15:15 leía cuando oí un ruido. Llamé a las 15:20.',
-        [
-          ['We arrived at three ten.'],
-          relation('I was reading', 'I heard a noise').map(
-            (s) => 'At three fifteen, ' + embedded(s),
-          ),
-          ['I called at three twenty.'],
-        ],
-      ],
-      [
-        'Llegamos a las 15:15. A las 15:20 yo esperaba cuando vi agua. Lo reporté a las 15:30.',
-        [
-          ['We arrived at three fifteen.'],
-          relation('I was waiting', 'I saw water').map((s) => 'At three twenty, ' + embedded(s)),
-          ['I reported it at three thirty.'],
-        ],
-      ],
-      [
-        'Llegamos a las 15:30. A las 15:40 yo leía cuando sonó el teléfono. Llamé a Maya a las 15:50.',
-        [
-          ['We arrived at three thirty.'],
-          relation('I was reading', 'the phone rang').map((s) => 'At three forty, ' + embedded(s)),
-          ['I called Maya at three fifty.'],
-        ],
-      ],
+      report(
+        'Llegamos a las 15:10. A las 15:15 leía cuando oí un ruido. Llamé a las 15:20. Usa when o while y ambos pasados.',
+        ['We arrived at three ten.'],
+        'three fifteen',
+        relation('I was reading', 'I heard a noise'),
+        ['I called at three twenty.'],
+        shared('reading', 'heard a noise'),
+      ),
+      report(
+        'Llegamos a las 15:15. A las 15:20 yo esperaba cuando vi agua. Lo reporté a las 15:30. Usa when o while y ambos pasados.',
+        ['We arrived at three fifteen.'],
+        'three twenty',
+        relation('I was waiting', 'I saw water'),
+        ['I reported it at three thirty.'],
+        shared('waiting', 'saw water'),
+      ),
+      report(
+        'Llegamos a las 15:30. A las 15:40 yo leía cuando sonó el teléfono. Llamé a Maya a las 15:50. Usa when o while y ambos pasados.',
+        ['We arrived at three thirty.'],
+        'three forty',
+        relation('I was reading', 'the phone rang'),
+        ['I called Maya at three fifty.'],
+      ),
     ],
   ),
   'account',
@@ -148,7 +173,7 @@ export const ask = exchange(
   writing(
     'booking',
     'negotiate',
-    'ask',
+    'inquiry',
     'ask',
     ['room_type', 'room_nights', 'room_fee', 'room_offer'],
     'Para preguntar usa Can you repair…?, Is another… available?, Can the hotel nearby offer…? o Is there…? Una pregunta por turno.',
@@ -268,38 +293,60 @@ export const request = writing(
     ],
   ],
 );
+function reason(prompt: string, verb: string, objects: string[], cause: string) {
+  const withReason = (prefix: string) =>
+    objects.flatMap((object) => {
+      const clause = prefix + ' ' + verb + ' ' + object;
+      return [
+        capital(clause) + ' because ' + cause + '?',
+        'Because ' + cause + ', ' + clause + '?',
+      ];
+    });
+  return contrast(
+    prompt,
+    [[withReason('could you')]],
+    [
+      [
+        [
+          ...withReason('would it be possible to'),
+          ...objects.map((object) => 'Could you ' + verb + ' ' + object + '?'),
+        ],
+      ],
+    ],
+  );
+}
 export const could = writing(
   'solution',
   'negotiate',
   'could',
   'reason',
   ['could_request', 'room_type', 'room_nights'],
-  'Usa Could you arrange… because we booked…',
-  {
-    prompt:
-      'Pide con Could you que consigan una habitación de reemplazo porque reservamos dos noches.',
-    answers: [
-      'Could you arrange a replacement room because we booked two nights?',
-      'Could you arrange another room because we booked two nights?',
-      'Because we booked two nights, could you arrange a replacement room?',
-    ],
-    alternatives: [
-      'Would it be possible to arrange a replacement room because we booked two nights?',
-    ],
-  },
+  'Usa Could you y un verbo base. Expresa la razón completa con because al principio o al final.',
+  reason(
+    'Pide con Could you que consigan una habitación de reemplazo porque reservamos dos noches. Usa because.',
+    'arrange',
+    ['a replacement room', 'another room'],
+    'we booked two nights',
+  ),
   [
-    [
-      'Pide con Could you otra habitación porque necesitamos dos camas. Usa arrange.',
-      'Could you arrange another room because we need two beds?',
-    ],
-    [
-      'Pide con Could you una habitación seca porque no podemos usar esta. Usa arrange.',
-      'Could you arrange a dry room because we cannot use this room?',
-    ],
-    [
-      'Pide con Could you otra llave porque no podemos entrar. Usa send.',
-      'Could you send another key because we cannot get in?',
-    ],
+    reason(
+      'Pide con Could you otra habitación porque necesitamos dos camas. Usa arrange y because.',
+      'arrange',
+      ['another room', 'a replacement room'],
+      'we need two beds',
+    ),
+    reason(
+      'Pide con Could you una habitación seca porque no podemos usar esta. Usa arrange y because.',
+      'arrange',
+      ['a dry room', 'another dry room'],
+      'we cannot use this room',
+    ),
+    reason(
+      'Pide con Could you otra llave porque no podemos entrar. Usa send y because.',
+      'send',
+      ['another key', 'a replacement key'],
+      'we cannot get in',
+    ),
   ],
 );
 const problem = [
@@ -418,53 +465,88 @@ export const select = exchange(
   ],
 );
 const place = (b: LodgingBranch) => (b === 'here' ? 'aquí' : 'cerca');
+const askWhere = (...actions: string[]) =>
+  ['confirm', 'tell us'].flatMap((verb) =>
+    actions.map((action) => 'Could you ' + verb + ' where we can ' + action + '?'),
+  );
+const bags = ['bags', 'luggage'];
 export function details(b: LodgingBranch) {
   const here = b === 'here';
   return exchange(
     writing(
       'agreement',
       'negotiate',
-      'ask',
+      here ? 'where' : 'modal',
       'details-' + b,
-      ['could_request', 'room_offer', 'room_promise'],
       here
-        ? 'Usa Could you confirm where we can wait and leave…?'
+        ? ['could_request', 'indirect_order', 'room_offer', 'room_promise']
+        : ['could_request', 'room_offer', 'room_promise'],
+      here
+        ? 'Usa Could you confirm where we can…? Después de where conserva el orden we can.'
         : 'Usa Could you send us…? Pide los dos datos.',
       {
         prompt: here
           ? 'Pregunta con Could you dónde podemos esperar y dejar las maletas.'
           : 'Pide con Could you que nos envíen la dirección y las indicaciones.',
         answers: here
-          ? [
-              'Could you confirm where we can wait and leave our bags?',
-              'Could you tell us where we can wait and leave our bags?',
-              'Could you confirm where we can wait and leave our luggage?',
-              'Could you confirm where we can wait and where we can leave our bags?',
-            ]
-          : [
-              'Could you send us the address and directions?',
-              'Could you send the address and directions?',
-              'Could you send us directions and the address?',
-              'Could you send us the address and walking directions?',
-            ],
+          ? askWhere(
+              ...bags.flatMap((item) => [
+                'wait and leave our ' + item,
+                'wait and where we can leave our ' + item,
+              ]),
+            )
+          : ['send us', 'send'].flatMap((verb) =>
+              [
+                'the address and directions',
+                'directions and the address',
+                'the address and walking directions',
+              ].map((data) => 'Could you ' + verb + ' ' + data + '?'),
+            ),
         alternatives: here
-          ? ['Where can we wait and leave our bags?']
-          : ['Can you send us the address and directions?'],
+          ? bags.flatMap((item) => [
+              'Where can we wait and leave our ' + item + '?',
+              'Can you tell us where we can wait and leave our ' + item + '?',
+            ])
+          : [
+              'Can you send us the address and directions?',
+              'Can you send the address and directions?',
+            ],
       },
-      [
-        [
-          'Pide que confirmen dónde podemos esperar. Usa Could you.',
-          'Could you confirm where we can wait?',
-        ],
-        [
-          'Pide que confirmen dónde podemos dejar el equipaje. Usa Could you.',
-          'Could you confirm where we can leave our luggage?',
-        ],
-        [
-          'Pide que envíen la llave a la habitación. Usa Could you.',
-          'Could you send the key to the room?',
-        ],
-      ],
+      here
+        ? [
+            [
+              'Pide que confirmen dónde podemos esperar. Usa Could you.',
+              [askWhere('wait')],
+              ['Where can we wait?'],
+            ],
+            [
+              'Pide que confirmen dónde podemos dejar el equipaje. Usa Could you.',
+              [askWhere('leave our luggage', 'leave our bags')],
+              ['Where can we leave our luggage?', 'Where can we leave our bags?'],
+            ],
+            [
+              'Pide que confirmen dónde podemos recibir la llave. Usa Could you.',
+              [askWhere('get the key')],
+              ['Where can we get the key?'],
+            ],
+          ]
+        : [
+            [
+              'Pide que nos envíen la dirección. Usa Could you.',
+              'Could you send us the address?',
+              ['Can you send us the address?'],
+            ],
+            [
+              'Pide que nos envíen las indicaciones. Usa Could you.',
+              'Could you send us the directions?',
+              ['Can you send us the directions?'],
+            ],
+            [
+              'Pide que envíen la llave a la habitación. Usa Could you.',
+              'Could you send the key to the room?',
+              ['Can you send the key to the room?'],
+            ],
+          ],
     ),
     'details',
     [
@@ -651,6 +733,42 @@ const followErrors: LearningError[] = [
   'promise_deadline',
   'promise_status',
 ];
+const questions = [
+  'Could you confirm when we will get the receipt?',
+  'Could you confirm when we will receive the receipt?',
+  'Could you let us know when we will receive the receipt?',
+  'Could you let us know when we will get the receipt?',
+  'Could you send us the receipt?',
+  'Could you send the receipt to us?',
+  'When will we receive the receipt?',
+  'When will we get the receipt?',
+  'Could you send it to us?',
+];
+function confirmation(
+  prompt: string,
+  issues: string[],
+  agreement: string[],
+  time: string,
+  promise: string[],
+) {
+  const intro = issues.flatMap((s) => [s, 'I am writing to confirm our agreement. ' + s]);
+  const order = [
+    [intro, agreement, ready(time), promise, pending],
+    [
+      intro,
+      agreement,
+      promise,
+      ['The room will be ready at ' + time + '.', 'The room will be available at ' + time + '.'],
+      pending,
+    ],
+  ];
+  return contrast(
+    prompt +
+      ' Menciona que el recibo sigue pendiente. Pregunta cuándo llegará o pide que lo envíen. Termina agradeciendo.',
+    order.map((slots) => [...slots, questions, closing]),
+    order.map((slots) => [...slots, closing]),
+  );
+}
 export function write(b: LodgingBranch) {
   const time = spokenClock(lodging.offers[b].available);
   const c = lodging.counters[b].commitment;
@@ -667,20 +785,6 @@ export function write(b: LodgingBranch) {
       (prefix) => prefix + a + ' by ' + spokenClock(c.by) + '.',
     ),
   );
-  const intro = ["I'm writing to confirm our agreement.", 'I am writing to confirm our agreement.'];
-  const facts = [
-    [
-      'We reported a leak.',
-      'We reported a leak in the room.',
-      'There was a leak in the room.',
-      'I reported a leak.',
-    ],
-    terms(b, 'We agreed on'),
-    ready(time),
-    promise,
-    pending,
-    closing,
-  ];
   return exchange(
     writing(
       'followup',
@@ -688,45 +792,41 @@ export function write(b: LodgingBranch) {
       'followup',
       'write-' + b,
       followErrors,
-      'Sigue este orden. We reported… We agreed on… It will be ready at… You agreed to… by… The receipt is… I appreciate…',
-      framed(
-        'Escribe a Deniz. Resume la gotera reportada y el acuerdo con We agreed on (tipo, lugar, noches y tarifa). Indica cuándo estará lista la habitación. Nombra quién se comprometió a qué y para cuándo. Menciona lo pendiente y agradece. Puedes abrir con una frase de confirmación.',
-        [facts, [intro, ...facts]],
+      'Escribe el problema y el acuerdo con We agreed on… Distingue at para la habitación y by para la promesa. Tras The receipt is still pending, pregunta con When will…? o Could you send…? y agradece.',
+      confirmation(
+        'Escribe a Deniz. Resume la gotera reportada y el acuerdo con We agreed on (tipo, lugar, noches y tarifa). Indica cuándo estará lista la habitación. Nombra quién se comprometió a qué y para cuándo. Puedes abrir con una frase de confirmación.',
+        [
+          'We reported a leak.',
+          'We reported a leak in the room.',
+          'There was a leak in the room.',
+          'I reported a leak.',
+        ],
+        terms(b, 'We agreed on'),
+        time,
+        promise,
       ),
       [
-        [
-          'Reportamos una gotera. Acordamos la doble aquí por dos noches al precio original. Estará lista a las 16:00. Prometiste enviar la llave a las 15:50 como máximo. Falta el recibo. Agradece.',
-          [
-            ['We reported a leak.'],
-            terms('here', 'We agreed on'),
-            ready('four'),
-            ['You agreed to send the key by three fifty.'],
-            pending,
-            closing,
-          ],
-        ],
-        [
-          'Reportamos una gotera. Doble cercana, dos noches al precio original. Lista a las 15:50. Maya acordó enviar la dirección a más tardar a las 15:40. Falta el recibo. Agradece.',
-          [
-            ['We reported a leak.'],
-            terms('nearby', 'We agreed on'),
-            ready('three fifty'),
-            ['Maya agreed to send the address by three forty.'],
-            pending,
-            closing,
-          ],
-        ],
-        [
-          'Falta la llave. Acordamos una individual aquí por una noche al precio original. Lista a las 15:30. Sam acordó enviar la dirección a más tardar a las 15:20. Falta el recibo. Agradece.',
-          [
-            ['The key is missing.'],
-            ['We agreed on a single room here for one night at the original price.'],
-            ready('three thirty'),
-            ['Sam agreed to send the address by three twenty.'],
-            pending,
-            closing,
-          ],
-        ],
+        confirmation(
+          'Reportamos una gotera. Acordamos la doble aquí por dos noches al precio original. Estará lista a las 16:00. Prometiste enviar la llave a las 15:50 como máximo.',
+          ['We reported a leak.'],
+          terms('here', 'We agreed on'),
+          'four',
+          ['You agreed to send the key by three fifty.'],
+        ),
+        confirmation(
+          'Reportamos una gotera. Acordamos la doble cercana, dos noches al precio original. Lista a las 15:50. Maya acordó enviar la dirección a más tardar a las 15:40.',
+          ['We reported a leak.'],
+          terms('nearby', 'We agreed on'),
+          'three fifty',
+          ['Maya agreed to send the address by three forty.'],
+        ),
+        confirmation(
+          'Falta la llave. Acordamos una individual aquí por una noche al precio original. Lista a las 15:30. Sam acordó enviar la dirección a más tardar a las 15:20.',
+          ['The key is missing.'],
+          ['We agreed on a single room here for one night at the original price.'],
+          'three thirty',
+          ['Sam agreed to send the address by three twenty.'],
+        ),
       ],
     ),
     'write',

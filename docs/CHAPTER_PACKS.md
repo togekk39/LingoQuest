@@ -294,11 +294,21 @@ Only `rome` changes. Core 20 keeps the Istanbul card from Core 19, its answers, 
 | [20/rome.json](../apps/mobile/public/chapter-packs/20/rome.json) | 1109567 | `be1dcf12986f58133c7992dfd39f0e8e9474ba05ce47d452a063662eea6de0d4` |
 | [voice/rome/3.json](../apps/mobile/public/chapter-packs/voice/rome/3.json) | 142615 | `cf77cbf9099f55133a88ffff4ab3417a35edfd1a21c15ed6f911c9c1d8ac72b9` |
 
-To reproduce, use the Istanbul sources in a clean staging tree with v32 as the last catalog and the [pinned environment and models](THIRD_PARTY_VOICE_RESOURCES.md) under `work/models`. Render only requests without previous audio. Publication reuses identical files. Run only verification steps in the published tree.
+### Istanbul assessment correction · Catalog v34
+
+Only `rome` advances. Core 21 retains the Core 19 card, Core 20 mission IDs, saved agreements and rewards. Voice 3 lacks the new lessons and lists only Cores 19 and 20. Voice 4 adds Core 21, ten new recordings and one chunk. It preserves the 186 previous files, hashes, identities, aliases and five chunks. Both upgrade paths keep the installed pair until the new pair verifies. [Istanbul validation](PHASE_5D_ISTANBUL_VALIDATION.md)
+
+| File / Archivo | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [catalog-v34.json](../apps/mobile/public/chapter-packs/catalog-v34.json) | 7730 | `731f9af1405261d9af694a2951f367e2dbe127dfcd947760a02ca148941a84ae` |
+| [21/rome.json](../apps/mobile/public/chapter-packs/21/rome.json) | 1211508 | `4bab64a5a51c80083baa90dd841e8920ccf4ca185b9d6a481df49b7109ae881e` |
+| [voice/rome/4.json](../apps/mobile/public/chapter-packs/voice/rome/4.json) | 150698 | `0101b5ee0c734c1029029faf103d8d1deedfc4acbd0b360ba2738ced32a454b4` |
+
+For v33 use the publisher at [5589259](https://github.com/togekk39/LingoQuest/commit/5589259627dac9ed55cd245f4f06f03f3c652e97). To reproduce v34, start with v33 as the last catalog in a clean staging copy. Use its original `PHASE_5D_ISTANBUL_VOICE_QUALITY.json` and the corrected sources and scripts. Keep the [pinned models](THIRD_PARTY_VOICE_RESOURCES.md) in `work/models`. Render only missing recordings. Publication carries forward matching quality records. Run only verification commands in the published tree.
 
 ```sh
-CHAPTER_PACK_REVISION=20 npm run packs:chapters -- --chapter=rome --core-only
-npm run --silent voices:audit -- --requirements --staged-istanbul=apps/mobile/public/chapter-packs/20/rome.json > work/istanbul-inventory.json
+CHAPTER_PACK_REVISION=21 npm run packs:chapters -- --chapter=rome --core-only
+npm run --silent voices:audit -- --requirements --staged-istanbul=apps/mobile/public/chapter-packs/21/rome.json > work/istanbul-inventory.json
 node -e 'console.log(JSON.stringify(require("./work/istanbul-inventory.json").filter(r => !r.previousAssetSha256)))' > work/istanbul-requests.json
 python3 -B scripts/render-voice.py --models-dir work/models --requirements work/istanbul-requests.json --output work/istanbul-voices
 npx tsx scripts/publish-istanbul-voice.ts work/istanbul-inventory.json work/istanbul-voices

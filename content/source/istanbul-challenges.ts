@@ -53,7 +53,7 @@ const prompts: [Topic, string, string, string, string[], string][] = [
   ],
   [
     'negotiate',
-    'could',
+    'modal',
     'Pide ayuda con arrange.',
     'Could you ___ a double room?',
     ['arrange'],

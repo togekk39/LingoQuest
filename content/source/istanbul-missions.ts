@@ -84,7 +84,7 @@ const rehearsal = make(
 );
 export const istanbulChapter: TravelChapter = {
   id: 'rome',
-  revision: 20,
+  revision: 21,
   studySnapshots: true,
   lodging,
   title: 'Un cambio de habitación',

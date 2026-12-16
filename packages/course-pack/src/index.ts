@@ -132,6 +132,7 @@ const alternateAnswerMetadata = {
     .optional(),
   clockMinutes: z.array(z.number().int().min(0).max(1439)).min(1).max(24).optional(),
   lodgingEnglish: z.literal(true).optional(),
+  lodgingFollowUp: z.literal(true).optional(),
   museumEnglish: z.literal(true).optional(),
   transportEnglish: z.literal(true).optional(),
   transportForms: z

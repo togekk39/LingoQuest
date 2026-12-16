@@ -51,7 +51,7 @@ Londres abre B1. El grupo compara un aviso con un horario y un correo, pregunta 
 
 París amplía B1 con descripciones, recomendaciones individuales, dos acuerdos de grupo y una tarea con pódcast. [París](PHASE_5D_PARIS_VALIDATION.es-419.md) Aceptado en [#45](https://github.com/togekk39/LingoQuest/pull/45) · [828a4d4](https://github.com/togekk39/LingoQuest/commit/828a4d4ff88438028a516bf1a10017cd9675f81e) · [CI push](https://github.com/togekk39/LingoQuest/actions/runs/49319137116) · [CI PR](https://github.com/togekk39/LingoQuest/actions/runs/49319150496) · [APK](https://github.com/togekk39/LingoQuest/actions/runs/49319137252/artifacts/16772001098)
 
-Se aceptaron once de los veinte capítulos RPG. [Estambul](PHASE_5D_ISTANBUL_VALIDATION.es-419.md) es el duodécimo candidato. Se reporta una gotera, se solicitan datos faltantes y se confirma uno de dos acuerdos. El Cairo solo recibe la invitación.
+Se aceptaron once de los veinte capítulos RPG. [Estambul](PHASE_5D_ISTANBUL_VALIDATION.es-419.md) es el duodécimo candidato. Se reporta una gotera, se solicitan datos faltantes y se confirma uno de dos acuerdos y se pregunta por el recibo pendiente. El Cairo solo recibe la invitación.
 
 ## Reutilización de las lecciones publicadas del curso
 
@@ -126,7 +126,8 @@ La aventura y Aprender abren el mismo material revisado de bases. Los ID de lecc
 | 5D-3D · A2 · Toronto | Catálogo v28. Core 8 y Voz 4 conservan la ficha e incluyen seis pruebas. Aceptado en #43. |
 | 5D-4A · B1 · Londres | Catálogo v30. Core 8 y Voz 4 aceptados en #44. |
 | 5D-4B · B1 · París | Catálogo v32. Core 8 y Voz 4 aceptados en #45. |
-| 5D-4C · B1 · Estambul | Catálogo v33. Core 20 y Voz 3 en revisión independiente. |
+| 5D-4C · B1 · Estambul | Catálogo v33 · Core 20 y Voz 3 sirvieron de base para la revisión. |
+| 5D-4C.1 · B1 · Estambul | Catálogo v34 · Core 21 y Voz 4 separan la evidencia de informes, solicitudes y preguntas sobre el recibo. Falta la aceptación independiente. |
 | 5D-4 · B1 | De El Cairo a Tokio queda pendiente. La evaluación final de B1 corresponde a Tokio. |
 | 5D-5 · B2                                  | Desarrollar Sídney, Wellington, Nairobi, Ciudad del Cabo y la Antártida. Revisar el uso de fuentes, los matices, la negociación y el informe final autónomo.                                                                                                                                                                                                                                                                                                                                                                 |
 | 5D-6 · Verificación final                  | Conciliar la matriz con la implementación y la evidencia de los 83 objetivos. Verificar la continuidad de la ruta, la compatibilidad de los paquetes y las afirmaciones de cada nivel del MCER de acuerdo con los descriptores de capacidad evaluados.                                                                                                                                                                                                                                                                       |

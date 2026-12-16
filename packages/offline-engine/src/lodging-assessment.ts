@@ -31,6 +31,7 @@ const fixes: Partial<Record<LearningError, Change>> = {
     s
       .replace(/\b(?:when while|while when) (i|we) (was|were)/g, 'while $1 $2')
       .replace(/\b(?:when while|while when) (i|we) (noticed|heard|saw)/g, 'when $1 $2'),
+  indirect_order: (s) => s.replace(/\bwhere can we\b/g, 'where we can'),
   possible_request: (s) =>
     s.replace(
       /\bwould it be possible (?:to )?(moving|move[ds]?|arranging|arrange[ds]?|sending|send[s]?|sent|getting|get)\b/g,
@@ -46,7 +47,7 @@ const fixes: Partial<Record<LearningError, Change>> = {
     ),
   could_request: (s) =>
     s.replace(
-      /\bcould (we|you) (?:to )?(arrange[ds]?|arranging|move[ds]?|moving|send[s]?|sent|sending|confirm(?:s|ed|ing)?|check(?:s|ed|ing)?)\b/g,
+      /\bcould (we|you) (?:to )?(arrange[ds]?|arranging|move[ds]?|moving|send[s]?|sent|sending|confirm(?:s|ed|ing)?|tell(?:s|ing)?|told|check(?:s|ed|ing)?)\b/g,
       (_, subject: string, v: string) =>
         'could ' +
         subject +
@@ -57,9 +58,11 @@ const fixes: Partial<Record<LearningError, Change>> = {
             ? 'move'
             : v.startsWith('sen')
               ? 'send'
-              : v.startsWith('check')
-                ? 'check'
-                : 'confirm'),
+              : v.startsWith('t')
+                ? 'tell'
+                : v.startsWith('check')
+                  ? 'check'
+                  : 'confirm'),
     ),
   room_condition: (s) =>
     s
@@ -103,7 +106,7 @@ const facts: Partial<Record<LearningError, Change>> = {
   promise_status: (s) =>
     s
       .replace(
-        /\b(is still pending|is pending|has been sent|is ready|has been resolved|is resolved|is complete|is completed|was sent|has arrived)\b/g,
+        /\b(is still pending|is pending|has (?:already )?been (?:sent|received)|has been resolved|is resolved|is complete|is completed|was sent|has (?:already )?arrived|already arrived|arrived)\b/g,
         '<status>',
       )
       .replace(/\b(will be ready|is ready|was ready)\b/g, '<ready>'),
@@ -114,13 +117,25 @@ function diagnose(step: TravelExerciseStep, text: string): LearningError | undef
   const normalize = (s: string) => exerciseAnswerKey({ ...ex, messageFrames: undefined }, s);
   const key = normalize(text);
   if (!key || /[<>]/.test(key)) return;
-  const frames = (
-    ex.messageFrames ?? [[[...ex.acceptedAnswers, ...(ex.communicationOnly?.answers ?? [])]]]
-  ).map((frame) => frame.map((slot) => slot.map(normalize)));
+  const frames = [
+    ...(ex.messageFrames ?? [[ex.acceptedAnswers]]),
+    ...(ex.communicationOnly ? [[ex.communicationOnly.answers]] : []),
+  ].map((frame) => frame.map((slot) => slot.map(normalize)));
   const checks = (e: LearningError) => !!step.errorTargets?.[e]?.length;
   const matches = (s: string, compare: Change = (value) => value) =>
     !!matchMessageFrame(compare(s), frames, compare);
   const fact = (s: string) => {
+    if (checks('promise_deadline')) {
+      const at = s.match(/\bat (\d\d:\d\d)\b/),
+        by = s.match(/\bby (\d\d:\d\d)\b/);
+      if (
+        at &&
+        by &&
+        at[1] !== by[1] &&
+        matches(s.replace(at[0], 'at ' + by[1]).replace(by[0], 'by ' + at[1]))
+      )
+        return 'promise_deadline';
+    }
     for (const [name, compare] of Object.entries(facts)) {
       const error = name as LearningError;
       if (checks(error) && compare(s) !== s && matches(s, compare)) return error;
@@ -141,43 +156,42 @@ function diagnose(step: TravelExerciseStep, text: string): LearningError | undef
     )
   )
     return 'incident_order';
-  if (
-    checks('promise_status') &&
-    /\b(?:already (?:sent|stored|received)|has been (?:sent|repaired)|repair is (?:done|complete)|receipt (?:arrived|is ready)|room is ready now)\b/.test(
-      key,
-    )
-  )
-    return 'promise_status';
-  if (
-    checks('room_offer') &&
-    /^(?:we (?:accept|prefer|agree)|if the price stays the same|could you (?:send|confirm)|we reported a leak|i am writing to confirm)/.test(
-      key,
-    )
-  ) {
+  if (checks('promise_status')) {
     if (
-      checks('room_type') &&
-      step.lodgingTurn &&
-      /\b(?:single room|two rooms|twin room)\b/.test(key)
+      ex.lodgingFollowUp &&
+      /^(?:the receipt has (?:already )?arrived|we have (?:already )?received the receipt)$/.test(
+        key,
+      )
     )
-      return 'room_type';
-    if (
-      checks('room_nights') &&
-      step.lodgingTurn &&
-      /\b(?:one night|two days|three nights)\b/.test(key)
-    )
-      return 'room_nights';
-    if (
-      checks('room_fee') &&
-      step.lodgingTurn &&
-      /\b(?:for free|refund|an extra fee|additional charge|free accommodation)\b/.test(key)
-    )
-      return 'room_fee';
-    if (
-      step.lodgingBranch === 'here'
-        ? /\b(?:nearby|address and directions|walk there)\b/.test(key)
-        : step.lodgingBranch === 'nearby' &&
-          /\b(?:room here|store our bags|wait in the lobby)\b/.test(key)
-    )
+      return 'promise_status';
+    const pending = key
+      .replace(
+        /\b(?:(?:the receipt is (?:still )?pending )?the receipt (?:has (?:already )?arrived|has (?:already )?been (?:sent|received)|already arrived|is ready)|we (?:have )?already received the receipt)\b/g,
+        'the receipt is still pending',
+      )
+      .replace(
+        /\b(deniz|you|maya|sam) (?:(?:has|have) )?(?:already )?(sent|stored)\b/g,
+        (_, owner: string, verb: string) =>
+          owner + ' agreed to ' + (verb === 'sent' ? 'send' : 'store'),
+      );
+    if (pending !== key && matches(pending)) return 'promise_status';
+    const completed = key
+      .replace(
+        /\b(?:the receipt has (?:already )?arrived|we (?:have )?already received the receipt)$/,
+        '',
+      )
+      .trim();
+    if (ex.lodgingFollowUp && completed !== key && matches(completed)) return 'promise_status';
+  }
+  if (checks('room_offer') && step.lodgingBranch) {
+    const other = step.lodgingBranch === 'here';
+    const corrected = key
+      .replace(other ? /\bnearby\b/g : /\bhere\b/g, step.lodgingBranch)
+      .replace(
+        other ? /\bsend (?:us )?the address and directions\b/g : /\bstore our (?:bags|luggage)\b/g,
+        other ? 'store our bags' : 'send us the address and directions',
+      );
+    if (corrected !== key && matches(corrected, (s) => s.replace(clock, '<time>')))
       return 'room_offer';
   }
   if (checks('room_promise')) {

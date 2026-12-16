@@ -2789,29 +2789,191 @@
       "voiceId": "af_heart",
       "status": "automated-verified",
       "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.e12f12af69741041ab65e058938f54e7": {
+      "normalizedText": "We arrived at three. At three ten, I was unpacking my bags when I saw water. I called Maya at three fifteen.",
+      "phonemes": "wiː ɚɹˈaɪvd æt θɹˈiː. æt θɹˈiː tˈɛn, aɪ wʌz ʌnpˈækɪŋ maɪ bˈæɡz wɛn aɪ sˈɔː wˈɔːɾɚ. aɪ kˈɔːld mˈaɪəɹ æt θɹˈiː fˈɪftiːn.",
+      "audio": {
+        "durationSeconds": 7.536,
+        "peakDbfs": -5.1,
+        "rmsDbfs": -22.52,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6a6ae9ea3bed2066a173ffac8c6110c82a4e5a53c36461a9bec13500b9ba2687",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.e623132c52add8e0a4e88ec8cc4e5b6d": {
+      "normalizedText": "While unpacking, I noticed a leak. I noticed a leak while unpacking.",
+      "phonemes": "wˌaɪl ʌnpˈækɪŋ, aɪ nˈoʊɾɪst ɐ lˈiːk. aɪ nˈoʊɾɪst ɐ lˈiːk wˌaɪl ʌnpˈækɪŋ.",
+      "audio": {
+        "durationSeconds": 4.104,
+        "peakDbfs": -5.82,
+        "rmsDbfs": -22.59,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "262843d1ce86f40e415d66839b43d61cc6f2975de4659373b4632c97f709b9cd",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.5b84a82b8f2200730aae88be6f046d9d": {
+      "normalizedText": "Could you send us the address and directions?",
+      "phonemes": "kʊd juː sˈɛnd ˌʌs ðɪ ɐdɹˈɛs ænd dᵻɹˈɛkʃənz?",
+      "audio": {
+        "durationSeconds": 2.232,
+        "peakDbfs": -7.52,
+        "rmsDbfs": -22.76,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b58ba67e9243435647030fa203b65b198da632e0cd448a7067f67bbf637e6542",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.21fd5e13c84f45d01229948b0067eb79": {
+      "normalizedText": "Could you confirm where we can wait? Could you tell us where we can get the key?",
+      "phonemes": "kʊd juː kənfˈɜːm wˌɛɹ wiː kæn wˈeɪt? kʊd juː tˈɛl ˌʌs wˌɛɹ wiː kæn ɡɛt ðə kˈiː?",
+      "audio": {
+        "durationSeconds": 3.864,
+        "peakDbfs": -4.66,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b2256a2c3a9cb1789ab8d26e93c37ac5173e618ecea03bbdfdf44cde0e162cce",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.c3296df2fe704d95c9f3246b3b609b3d": {
+      "normalizedText": "Because we booked two nights, could you arrange another room?",
+      "phonemes": "bɪkˈʌz wiː bˈʊkt tˈuː nˈaɪts, kʊd juː ɚɹˈeɪndʒ ɐnˈʌðɚ ɹˈuːm?",
+      "audio": {
+        "durationSeconds": 2.928,
+        "peakDbfs": -7.02,
+        "rmsDbfs": -22.65,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4f99968ce331f272edea2268e71ca009543b855d772c524a981a6c494cd0dd12",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.6dc0fa2c47300de76f20b5a6e5809eb9": {
+      "normalizedText": "The receipt is still pending. Could you confirm when we will get the receipt?",
+      "phonemes": "ðə ɹᵻsˈiːt ɪz stˈɪl pˈɛndɪŋ. kʊd juː kənfˈɜːm wɛn wiː wɪl ɡɛt ðə ɹᵻsˈiːt?",
+      "audio": {
+        "durationSeconds": 4.08,
+        "peakDbfs": -4.45,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7e6f836ab1fe8dad8a43fa9469c0df9513802b6505e743b84d5e41ced034057f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.86424f8ae3566c3cdf366d9ba924ece2": {
+      "normalizedText": "Could you let us know when we will receive the receipt?",
+      "phonemes": "kʊd juː lˈɛt ˌʌs nˈoʊ wɛn wiː wɪl ɹᵻsˈiːv ðə ɹᵻsˈiːt?",
+      "audio": {
+        "durationSeconds": 2.712,
+        "peakDbfs": -5.75,
+        "rmsDbfs": -22.71,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "9751b95931f205171cb7966d6acfd94b95bd3d8da81f995fe51a22c99b704d73",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.e7d89f1c2d8d6c3600ca28216da756ca": {
+      "normalizedText": "The receipt is pending. Could you send it to us?",
+      "phonemes": "ðə ɹᵻsˈiːt ɪz pˈɛndɪŋ. kʊd juː sˈɛnd ɪt tʊ ˌʌs?",
+      "audio": {
+        "durationSeconds": 2.664,
+        "peakDbfs": -6.42,
+        "rmsDbfs": -22.69,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "95f26104a424858c45df364aa07dd06ebd2ac11331f69d418d15468eacc82e3a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.f7da743b65e2eeff96773834550a4858": {
+      "normalizedText": "When will we receive the receipt? Could you send us the receipt?",
+      "phonemes": "wˌɛn wɪl wiː ɹᵻsˈiːv ðə ɹᵻsˈiːt? kʊd juː sˈɛnd ˌʌs ðə ɹᵻsˈiːt?",
+      "audio": {
+        "durationSeconds": 3.312,
+        "peakDbfs": -3.54,
+        "rmsDbfs": -22.63,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a286a32868ea41b0de185d59b6f6227f090d18fdb045145ba9339dc6df179031",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.28cc314a79cdaece978febc5d3c9b2bf": {
+      "normalizedText": "We reported a leak. We agreed on a single room nearby for one night at the original price. It will be ready at four. You agreed to send the address by three. The receipt is pending. When will we receive the receipt? Thank you.",
+      "phonemes": "wiː ɹᵻpˈɔːɹɾᵻd ɐ lˈiːk. wiː ɐɡɹˈiːd ˌɔn ɐ sˈɪŋɡəl ɹˈuːm nˈɪɹbaɪ fɔːɹ wˈʌn nˈaɪt æt ðɪ ɚɹˈɪdʒɪnəl pɹˈaɪs. ɪt wɪl biː ɹˈɛdi æt fˈɔːɹ. juː ɐɡɹˈiːd tə sˈɛnd ðɪ ɐdɹˈɛs baɪ θɹˈiː. ðə ɹᵻsˈiːt ɪz pˈɛndɪŋ. wˌɛn wɪl wiː ɹᵻsˈiːv ðə ɹᵻsˈiːt? θˈæŋk juː.",
+      "audio": {
+        "durationSeconds": 13.656,
+        "peakDbfs": -4.55,
+        "rmsDbfs": -22.48,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e19c0df99220834a73ee0dd2f16b3b0696eaf9890e673fb962ea47ed056cef91",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
     }
   },
   "exceptions": [],
   "reuse": {
-    "coreRevision": 20,
-    "voiceRevision": 3,
+    "coreRevision": 21,
+    "voiceRevision": 4,
     "compatibleCores": [
       19,
-      20
+      20,
+      21
     ],
-    "priorManifestSha256": "455392b192c9476899f73f2f6b4036e7ea4efd6c23a5860d217a612a6280e77c",
-    "manifestSha256": "cf77cbf9099f55133a88ffff4ab3417a35edfd1a21c15ed6f911c9c1d8ac72b9",
-    "retainedIdentities": 10,
-    "retainedFiles": 10,
-    "retainedChunks": 1,
-    "distinctFiles": 186,
-    "reusedFiles": 18,
-    "newRecordings": 168,
-    "newIdentities": 176,
+    "priorManifestSha256": "cf77cbf9099f55133a88ffff4ab3417a35edfd1a21c15ed6f911c9c1d8ac72b9",
+    "manifestSha256": "0101b5ee0c734c1029029faf103d8d1deedfc4acbd0b360ba2738ced32a454b4",
+    "retainedIdentities": 186,
+    "retainedFiles": 186,
+    "retainedChunks": 5,
+    "distinctFiles": 196,
+    "reusedFiles": 186,
+    "newRecordings": 10,
+    "newIdentities": 10,
     "retainedQualityRecords": 173,
-    "reusedFromOtherChapters": 8,
-    "playbackRequests": 287,
+    "verifiedQualityRecords": 183,
+    "reusedFromOtherChapters": 0,
+    "playbackRequests": 319,
     "formalListening": 24,
-    "assetBytes": 3590496
+    "assetBytes": 3873024
   }
 }

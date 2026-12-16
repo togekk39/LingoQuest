@@ -43,76 +43,81 @@ type Exercise = Extract<TravelStep, { type: 'exercise' }>;
 
 test.use({ viewport: { width: 390, height: 844 } });
 
-const [core, voice, version] = [19, 2, 32];
-test('Istanbul keeps Core 19 and Voice 2 on a failed transfer, then switches to verified 20/3', async ({
-  page,
-  request,
-  context,
-}) => {
-  test.setTimeout(240_000);
-  const old = await chapterRelease(id, request, '/chapter-packs/catalog-v' + version + '.json');
-  const current = await chapterRelease(id, request);
-  const heard = await traceVoiceMedia(page);
-  const system = await traceUnexpectedSystemVoice(page);
-  const catalog = '**/chapter-packs/' + CHAPTER_CATALOG_FILE;
-  const manifest = '/chapter-packs/' + voiceManifestPath(current.entry.voicePack!);
-  const installation = () => installedChapter(page, id);
-  await context.route(catalog, (r) => r.fulfill({ json: old.catalog }));
-  await explore(page);
-  await chapter(page);
-  const card = page.getByTestId('chapter-lesson-rome');
-  expect(await installation()).toEqual({ core, voice });
-  const q = old.pack.lesson.question;
-  await card.getByRole('radio', exact(q.options[q.answerIndex])).click();
-  await card.getByRole('button', exact('Comprobar respuesta')).click();
-  await expect(card.getByText(/^¡Muy bien!/)).toBeVisible();
-  const receipt = (await state(page)).unifiedLearning.evidence.find(
-    (e) => e.exerciseId === 'published.rome.card-1.question' && e.activity === 'answer',
-  );
-  expect(receipt).toMatchObject({
-    materialVersion: 'rome:19',
-    contextId: 'published.rome.card-1.route-19',
-    independent: false,
-    outcome: 'target',
-  });
-  await context.unroute(catalog);
+for (const [core, voice, version] of [
+  [19, 2, 32],
+  [20, 3, 33],
+])
+  test(
+    'Istanbul retains ' + core + '/' + voice + ' on interruption, then verifies 21/4 offline',
+    async ({ page, request, context }) => {
+      test.setTimeout(240_000);
+      const old = await chapterRelease(id, request, '/chapter-packs/catalog-v' + version + '.json');
+      const current = await chapterRelease(id, request);
+      const heard = await traceVoiceMedia(page);
+      const system = await traceUnexpectedSystemVoice(page);
+      const catalog = '**/chapter-packs/' + CHAPTER_CATALOG_FILE;
+      const manifest = '/chapter-packs/' + voiceManifestPath(current.entry.voicePack!);
+      const installation = () => installedChapter(page, id);
+      await context.route(catalog, (r) => r.fulfill({ json: old.catalog }));
+      await explore(page);
+      await chapter(page);
+      const card = page.getByTestId('chapter-lesson-rome');
+      expect(await installation()).toEqual({ core, voice });
+      const q = old.pack.lesson.question;
+      await card.getByRole('radio', exact(q.options[q.answerIndex])).click();
+      await card.getByRole('button', exact('Comprobar respuesta')).click();
+      await expect(card.getByText(/^¡Muy bien!/)).toBeVisible();
+      const receipt = (await state(page)).unifiedLearning.evidence.find(
+        (e) => e.exerciseId === 'published.rome.card-1.question' && e.activity === 'answer',
+      );
+      expect(receipt).toMatchObject({
+        materialVersion: 'rome:19',
+        contextId: 'published.rome.card-1.route-19',
+        independent: false,
+        outcome: 'target',
+      });
+      await context.unroute(catalog);
 
-  await context.route('**' + manifest, (r) => r.abort('failed'));
-  const failed = page.waitForEvent('requestfailed', (r) => new URL(r.url()).pathname === manifest);
-  await page.reload();
-  await failed;
-  await readyOfflineShell(page, context);
-  await chapter(page);
-  expect(await installation()).toEqual({ core, voice });
-  await expect(page.getByRole('button', exact(adventure))).toHaveCount(0);
-  const { speaker, en } = old.pack.lesson.dialogue[0];
-  const media = findVoiceAsset(old.voices, id, {
-    phrase: en,
-    characterId: getVoiceCharacterId(id, speaker),
-    purpose: 'lesson-dialogue',
-    context: 'card-1:dialogue:1',
-  })!;
-  const play = async () => {
-    const before = (await heard()).length;
-    await card.getByRole('button', exact('Escuchar ' + en)).click();
-    await expect.poll(async () => (await heard()).slice(before)).toContain(media.asset.sha256);
-    expect(await system()).toBe(0);
-  };
-  await play();
-  await context.unroute('**' + manifest);
-  await context.setOffline(false);
-  await page.reload();
-  await expect
-    .poll(installation, { timeout: initialChapterTimeout })
-    .toEqual({ core: 20, voice: 3 });
-  await readyOfflineShell(page, context);
-  await page.reload();
-  await chapter(page);
-  await expect(page.getByRole('button', exact(adventure))).toBeVisible();
-  await play();
-  expect((await state(page)).unifiedLearning.evidence).toContainEqual(receipt);
-  expect((await progress(page))?.travel.stamps.rome).toBeUndefined();
-});
+      await context.route('**' + manifest, (r) => r.abort('failed'));
+      const failed = page.waitForEvent(
+        'requestfailed',
+        (r) => new URL(r.url()).pathname === manifest,
+      );
+      await page.reload();
+      await failed;
+      await readyOfflineShell(page, context);
+      await chapter(page);
+      expect(await installation()).toEqual({ core, voice });
+      await expect(page.getByRole('button', exact(adventure))).toHaveCount(core === 19 ? 0 : 1);
+      const { speaker, en } = old.pack.lesson.dialogue[0];
+      const media = findVoiceAsset(old.voices, id, {
+        phrase: en,
+        characterId: getVoiceCharacterId(id, speaker),
+        purpose: 'lesson-dialogue',
+        context: 'card-1:dialogue:1',
+      })!;
+      const play = async () => {
+        const before = (await heard()).length;
+        await card.getByRole('button', exact('Escuchar ' + en)).click();
+        await expect.poll(async () => (await heard()).slice(before)).toContain(media.asset.sha256);
+        expect(await system()).toBe(0);
+      };
+      await play();
+      await context.unroute('**' + manifest);
+      await context.setOffline(false);
+      await page.reload();
+      await expect
+        .poll(installation, { timeout: initialChapterTimeout })
+        .toEqual({ core: 21, voice: 4 });
+      await readyOfflineShell(page, context);
+      await page.reload();
+      await chapter(page);
+      await expect(page.getByRole('button', exact(adventure))).toBeVisible();
+      await play();
+      expect((await state(page)).unifiedLearning.evidence).toContainEqual(receipt);
+      expect((await progress(page))?.travel.stamps.rome).toBeUndefined();
+    },
+  );
 
 test('Istanbul direct Study repairs agreement in the past continuous and confirms independently offline', async ({
   page,
@@ -198,6 +203,24 @@ test('Istanbul direct Study repairs agreement in the past continuous and confirm
         { targetId: target, dimension: 'grammar_production' },
       ],
     });
+  await click(page, 'Volver al viaje');
+  await page.clock.setFixedTime(events[1].timestamp + 8 * 86400000);
+  await page.reload();
+  await page.getByRole('tab', exact('Aprender')).click();
+  await click(page, 'Mis habilidades');
+  await page
+    .getByTestId('learning-review-grammar_production:' + target)
+    .getByRole('button', { name: /^Abrir repaso rápido:/ })
+    .click();
+  await field(page, base + 'later').fill('While I was waiting, the phone rang.');
+  await click(page, 'Comprobar respuesta');
+  await expect(page.getByTestId('answer-feedback')).toBeVisible();
+  const transfer = (await state(page)).unifiedLearning.evidence.filter(
+    (e) => e.exerciseId === base + 'later' && e.activity === 'answer',
+  );
+  expect(transfer).toHaveLength(1);
+  expect(transfer[0]).toMatchObject({ independent: true, outcome: 'target', transfer: true });
+  expect(await mastery()).toMatchObject({ pendingErrors: [], independentSuccesses: 2 });
 });
 
 async function answer(
@@ -233,7 +256,7 @@ async function answer(
         assetId: asset.assetId,
         digest: asset.asset.sha256,
         mode: 'independent',
-        revision: 3,
+        revision: 4,
       });
     }
   }
@@ -316,8 +339,8 @@ for (const branch of ['here', 'nearby'] as const)
     const notes = page.getByTestId('lodging-notes');
     const here = branch === 'here';
     const final = here
-      ? 'We reported a leak. We agreed on the double room here at the original price for two nights. It will be ready at 15:50. Deniz agreed to store our bags by a quarter to four. The receipt is pending. Thank you.'
-      : 'We reported a leak. We agreed on the double room nearby for two nights at the original price. It will be ready at 15:40. You agreed to send us the address and directions by half past three. The receipt is still pending. I appreciate your help.';
+      ? 'We reported a leak. We agreed on the double room here at the original price for two nights. It will be ready at 15:50. Deniz agreed to store our bags by a quarter to four. The receipt is pending. Could you confirm when we will get the receipt? Thank you.'
+      : 'We reported a leak. We agreed on the double room nearby for two nights at the original price. It will be ready at 15:40. You agreed to send us the address and directions by half past three. The receipt is still pending. Could you send it to us? I appreciate your help.';
     for (const mission of missions) {
       await hotspot(page, mission.id + '-object');
       await choice(page, 'close');
@@ -354,6 +377,18 @@ for (const branch of ['here', 'nearby'] as const)
           await expect(notes).toContainText('15:10');
           await expect(notes).toContainText('15:15');
           await click(page, 'Cerrar · Cronología');
+          const token = (await progress(page))!.travel.active!.token;
+          await field(page, step.id).fill('While unpacking my bags, I noticed a leak.');
+          await click(page, 'Comprobar respuesta');
+          await expect(page.getByTestId('answer-feedback')).toBeVisible();
+          expect(
+            (await state(page)).unifiedLearning.evidence.find((e) => e.id === token),
+          ).toMatchObject({
+            outcome: 'communication_only',
+            targets: [{ targetId: step.exercise.skillId, dimension: 'writing' }],
+          });
+          await click(page, 'Intentar otra vez');
+          retry = true;
         }
         if (
           step.id === 'istanbul-request' ||
@@ -401,6 +436,36 @@ for (const branch of ['here', 'nearby'] as const)
           await expect(page.getByRole('button', exact('Seguir la historia'))).toHaveCount(0);
           await click(page, 'Intentar otra vez');
           retry = true;
+          if (sending) {
+            for (const [message, outcome] of [
+              [final.replace(/Could you [^?]+\? /, ''), 'communication_only'],
+              [
+                final.replace(/The receipt is (still )?pending/, 'The receipt has already arrived'),
+                'context_mismatch',
+              ],
+              [final.replace(/Could you [^?]+\?/, 'Could you cancel both nights?'), 'ungradable'],
+            ]) {
+              const retryToken = (await progress(page))!.travel.active!.token;
+              await field(page, step.id).fill(message);
+              await click(page, 'Comprobar respuesta');
+              await expect(page.getByTestId('answer-feedback')).toBeVisible();
+              const attempts = (await state(page)).unifiedLearning.evidence.filter(
+                (e) => e.id === retryToken,
+              );
+              expect(attempts).toHaveLength(1);
+              expect(attempts[0]).toMatchObject({
+                outcome,
+                independent: false,
+                targets:
+                  outcome === 'ungradable' ? [] : [{ targetId: target, dimension: 'writing' }],
+              });
+              expect(attempts[0].error).toBe(
+                outcome === 'context_mismatch' ? 'promise_status' : undefined,
+              );
+              expect(await lodging()).toEqual(previous);
+              await click(page, 'Intentar otra vez');
+            }
+          }
         }
         const text =
           step.lodgingTurn === 'select'
@@ -408,8 +473,12 @@ for (const branch of ['here', 'nearby'] as const)
             : step.lodgingTurn === 'write'
               ? final
               : step.id === 'istanbul-background'
-                ? 'When I noticed the leak, I was unpacking.'
-                : undefined;
+                ? 'When I noticed the leak, I was unpacking my luggage.'
+                : step.id === 'istanbul-account'
+                  ? 'We arrived at 15:00. At 15:10, I was unpacking my luggage when I noticed a leak. I reported it at 15:15.'
+                  : step.id === 'istanbul-reason'
+                    ? 'Because we booked two nights, could you arrange another room?'
+                    : undefined;
         await answer(page, step, 'story', voices, text, false, retry);
         if (step.lodgingTurn === 'condition') {
           expect((await lodging())?.proposal).toBe(branch);
@@ -445,12 +514,45 @@ for (const branch of ['here', 'nearby'] as const)
     });
     expect(Object.keys(saved.travel.completed)).toEqual(missions.map((m) => m.id));
     const events = (await state(page)).unifiedLearning.evidence.filter(
-      (e) => e.materialVersion === 'rome:20' && e.activity === 'answer',
+      (e) => e.materialVersion === 'rome:21' && e.activity === 'answer',
     );
     expect(events.filter((e) => e.listening && e.independent)).toHaveLength(4);
     expect(
       events.filter((e) => e.exerciseId === 'istanbul-write-' + branch && e.outcome === 'target'),
     ).toHaveLength(1);
+    for (const [name, skill] of [
+      ['account', 'sequence'],
+      ['details-' + branch, here ? 'where' : 'modal'],
+      ['reason', 'could'],
+    ]) {
+      const targetId = 'pattern.istanbul.' + skill;
+      expect(events.find((e) => e.exerciseId === 'istanbul-' + name)).toMatchObject({
+        outcome: 'target',
+        independent: true,
+        targets: [
+          { targetId, dimension: 'writing' },
+          { targetId, dimension: 'grammar_production' },
+        ],
+      });
+    }
+    expect(
+      events
+        .flatMap((e) => e.targets)
+        .some(
+          (t) =>
+            t.dimension === 'grammar_production' &&
+            ['pattern.istanbul.account', 'pattern.istanbul.ask'].includes(t.targetId),
+        ),
+    ).toBe(false);
+    const received = events.filter((e) =>
+      e.targets.some((t) => t.targetId === 'pattern.istanbul.receipt'),
+    );
+    expect(received).toHaveLength(1);
+    expect(received[0]).toMatchObject({ outcome: 'target', independent: false, retry: true });
+    expect(
+      getUnifiedMastery((await state(page)).unifiedLearning, 'pattern.istanbul.receipt', 'writing')
+        .independentSuccesses,
+    ).toBe(0);
     const xp = (await state(page)).xp;
     await hotspot(page, 'istanbul-cairo-open');
     await expect(page.getByTestId('story-choice-istanbul-cairo-save')).toHaveCount(0);

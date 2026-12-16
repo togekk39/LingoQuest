@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import {
   assessmentRecordingKey,
@@ -46,6 +46,7 @@ type AdventureVoiceRelease = {
   catalogVersion: number;
   qualityFile: string;
   priorQualityFiles?: string[];
+  extendQualityReport?: boolean;
   retainPreviousCore?: boolean;
 };
 
@@ -57,6 +58,7 @@ export async function publishAdventureVoice(
     catalogVersion,
     qualityFile,
     priorQualityFiles = [],
+    extendQualityReport = false,
     retainPreviousCore = false,
   }: AdventureVoiceRelease,
   inventoryFile: string,
@@ -101,6 +103,16 @@ export async function publishAdventureVoice(
       quality: Record<string, VerifiedVoiceQuality>;
     };
     Object.assign(priorQuality, report.quality);
+  }
+  const reportUrl = new URL(`../docs/${qualityFile}`, import.meta.url);
+  const retained: Record<string, VerifiedVoiceQuality> = {};
+  if (extendQualityReport) {
+    assert.ok(retainPreviousCore);
+    const report = (await readJson(reportUrl)) as { quality: Record<string, VerifiedVoiceQuality> };
+    for (const [id, item] of Object.entries(report.quality)) {
+      assert.equal(previous.assets[id].sha256, item.sha256, id);
+      retained[id] = priorQuality[id] = item;
+    }
   }
   const optionalAliases = new Map<string, Set<string>>();
   const inventory = (await readJson(inventoryFile)) as VoiceRequest[];
@@ -284,14 +296,15 @@ export async function publishAdventureVoice(
     for (const [key, id] of Object.entries(previous.aliases[chapterId]))
       assert.equal(manifest.aliases[chapterId][key], id, key);
   }
-  await writeImmutable(
-    new URL(`../docs/${qualityFile}`, import.meta.url),
+  const saveReport = extendQualityReport ? writeFile : writeImmutable;
+  await saveReport(
+    reportUrl,
     json({
       schemaVersion: 1,
       profileVersion: PRODUCTION_VOICE_PROFILE_VERSION,
       rendererVersion: 'v1',
       model: registry.models['kokoro-v1.0-int8'],
-      quality,
+      quality: { ...retained, ...quality },
       exceptions: [],
     }),
   );

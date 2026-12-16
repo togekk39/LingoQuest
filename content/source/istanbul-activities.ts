@@ -21,11 +21,25 @@ export const forms: LearningError[] = [
   'ongoing_form',
   'interruption_form',
   'time_clause',
+  'indirect_order',
   'possible_request',
   'could_request',
   'room_condition',
   'cohesive_reference',
 ];
+const assessedForms = new Set([
+  'background',
+  'plural',
+  'sequence',
+  'negotiate',
+  'could',
+  'complaint',
+  'where',
+  'modal',
+  'condition',
+  'reference',
+  'delivery',
+]);
 export const practice: TravelExerciseStep[] = [];
 type Item = {
   prompt: string;
@@ -62,9 +76,15 @@ export function make(
   const mixed = skill === 'writing' && stage !== 'free';
   const task = { targetId, dimension: skill } as const,
     form = { targetId, dimension: 'grammar_production' } as const;
-  const targets = mixed && errors.some((e) => forms.includes(e)) ? [task, form] : [task];
+  const assessForm = mixed && assessedForms.has(key) && !name.endsWith('-facts');
+  const receipt = name.startsWith('write-') ? unit('followup').forms.receipt : undefined;
+  const targets = assessForm
+    ? [task, form]
+    : receipt
+      ? [task, { ...task, targetId: receipt.id }]
+      : [task];
   const separateCould = errors.includes('possible_request') && errors.includes('could_request');
-  const could = unit('negotiate').forms.could;
+  const could = unit('negotiate').forms.modal;
   const couldTarget = { ...form, targetId: could.id };
   const options = other?.slice();
   const position = (id.length + ['main', 'guided', 'confirm', 'later'].indexOf(stage)) % 3;
@@ -78,6 +98,7 @@ export function make(
     hint: feedback,
     requires: [
       ...(separateCould ? [could] : []),
+      ...(receipt ? [receipt] : []),
       ...requirements(scene, topic, key, [
         audio ?? '',
         passage ?? '',
@@ -110,6 +131,7 @@ export function make(
       feedbackEs: feedback,
       ...(mixed && {
         lodgingEnglish: true as const,
+        ...(receipt && { lodgingFollowUp: true as const }),
         clockMinutes: [900, 910, 915, 920, 930, 940, 945, 950, 960],
         ...(!answers.some((a) => a.includes('?')) &&
           !alternatives?.some((a) => a.includes('?')) && { answerIntent: 'statement' as const }),
@@ -121,7 +143,9 @@ export function make(
         communicationOnly: {
           answers: alternatives,
           writingOnly: true as const,
-          feedbackEs: 'Comunicaste la idea. Prueba ahora la forma indicada. ' + feedback,
+          feedbackEs: receipt
+            ? 'Comunicaste el acuerdo y lo pendiente. Antes de agradecer, pregunta cuándo llegará el recibo o pide que te lo envíen.'
+            : 'Comunicaste la idea. Prueba ahora la forma indicada. ' + feedback,
         },
       }),
       ...(stage === 'free' && {
@@ -141,9 +165,7 @@ export function make(
         ...(guided && { guided: true as const }),
         ...(review && {
           remediates: errors.filter(
-            (e) =>
-              (!separateCould || e !== 'could_request') &&
-              (targets.length === 1 || forms.includes(e)),
+            (e) => (!separateCould || e !== 'could_request') && (!assessForm || forms.includes(e)),
           ),
         }),
         ...(options && {
@@ -162,6 +184,14 @@ export const framed = (prompt: string, frames: string[][][], alternatives?: stri
   answers: frames.map(frameText),
   alternatives,
 });
+export function contrast(prompt: string, full: string[][][], partial: string[][][]): Item {
+  return {
+    prompt,
+    frames: [...full, ...partial],
+    answers: full.map(frameText),
+    alternatives: partial.map(frameText),
+  };
+}
 export function series(link: Link, initial: Item, variants: Item[]) {
   if (variants.length !== 3) throw Error(link.name);
   for (const [i, stage] of (['guided', 'confirm', 'later'] as const).entries())
@@ -176,10 +206,14 @@ export function writing(
   errors: LearningError[],
   feedback: string,
   initial: Item,
-  variants: Writing[],
+  variants: (Writing | Item)[],
 ) {
   const facts = errors.filter((e) => !forms.includes(e));
-  if (facts.length && facts.length < errors.length && !name.endsWith('-nearby')) {
+  if (
+    facts.length &&
+    facts.length < errors.length &&
+    !practice.some((t) => t.id === 'istanbul-' + key + '-facts-guided')
+  ) {
     for (const [i, stage] of (['guided', 'confirm', 'later'] as const).entries()) {
       const [prompt, answer] = factPrompts[key][i];
       practice.push(
@@ -202,11 +236,13 @@ export function writing(
   return series(
     { scene, topic, key, name, errors, feedback },
     initial,
-    variants.map(([prompt, answer, alternatives]) =>
-      typeof answer === 'string'
+    variants.map((row) => {
+      if (!Array.isArray(row)) return row;
+      const [prompt, answer, alternatives] = row;
+      return typeof answer === 'string'
         ? { prompt, answers: [answer], alternatives }
-        : framed(prompt, [answer], alternatives),
-    ),
+        : framed(prompt, [answer], alternatives);
+    }),
   );
 }
 export type Source = [string, string, string, string];

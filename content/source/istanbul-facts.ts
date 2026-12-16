@@ -47,7 +47,7 @@ export const factPrompts: Record<string, Fact[]> = {
     ],
     ['Llegamos. Luego llamamos a Maya. Escribe dos frases con we.', 'We arrived. We called Maya.'],
   ],
-  account: [
+  sequence: [
     [
       'Llegamos a las 15:10. Llamé a las 15:15. Escribe dos frases.',
       'We arrived at three ten. I called at three fifteen.',
@@ -77,7 +77,12 @@ export const factPrompts: Record<string, Fact[]> = {
       'A double room for two nights at the original price.',
     ],
   ],
-  ask: location,
+  where: location,
+  modal: [
+    ['Anota qué se debe enviar. La dirección y las indicaciones.', 'The address and directions.'],
+    ['Anota qué necesitas para entrar. La llave.', 'The key.'],
+    ['Anota dónde se deben dejar las maletas. En el vestíbulo.', 'In the lobby.'],
+  ],
   condition: [
     [
       'Anota la condición para quedarse. Una doble aquí al precio original.',

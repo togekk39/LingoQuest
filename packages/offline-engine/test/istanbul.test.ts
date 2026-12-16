@@ -29,7 +29,7 @@ const root = new URL('../../../apps/mobile/public/chapter-packs/', import.meta.u
 const read = (path: string) => readFileSync(new URL(path, root), 'utf8');
 const bundle = JSON.parse(read('../../src/content/bundled-course.json'));
 const content = { ...bundle.payload, courseVersion: bundle.manifest.version } as CourseData;
-const pack = parseChapterPack(read('20/rome.json'), 'rome');
+const pack = parseChapterPack(read('21/rome.json'), 'rome');
 const story = pack.story!;
 const missions = story.chapter.missions as unknown as TravelMission[];
 const core = missions.flatMap((m) =>
@@ -233,7 +233,7 @@ async function atTask(name: string, initial = pack) {
     d,
     missions.find((m) => m.steps.includes(item))!,
     'study',
-    0,
+    name.endsWith('-nearby') ? 1 : 0,
     false,
     item.id,
   );
@@ -269,7 +269,7 @@ test('The booking and historical card identities survive both upgrades and resto
   const old = parseChapterPack(read('6/rome.json'), 'rome');
   const card = parseChapterPack(read('19/rome.json'), 'rome');
   assert.equal(chapterReferenceRevision(pack), 19);
-  for (const p of [old, card, pack]) {
+  for (const p of [old, card, parseChapterPack(read('20/rome.json'), 'rome'), pack]) {
     const id = 'evidence-' + p.revision;
     assert.equal(
       recordChapterCardEvent(
@@ -298,6 +298,7 @@ test('The booking and historical card identities survive both upgrades and resto
       .map((e) => [e.materialVersion, e.contextId]),
     [
       ['rome:6', 'published.rome.card-1'],
+      ['rome:19', 'published.rome.card-1.route-19'],
       ['rome:19', 'published.rome.card-1.route-19'],
       ['rome:19', 'published.rome.card-1.route-19'],
     ],
@@ -489,7 +490,7 @@ test('Independent positive and negative English matrix consumes the entire respo
   }
 });
 const final =
-  'We reported a leak. We agreed on the double room nearby at the original price for two nights. It will be ready at 15:40. Deniz agreed to send us the address and directions by half past three. The receipt is still pending. Thank you.';
+  'We reported a leak. We agreed on the double room nearby at the original price for two nights. It will be ready at 15:40. Deniz agreed to send us the address and directions by half past three. The receipt is still pending. Could you confirm when we will get the receipt? Thank you.';
 test('Saved agreement controls the closing turn, including work that has not occurred', async () => {
   const { d } = await atTask('write-nearby');
   const v = (await d.study()).lodging!;
@@ -635,4 +636,233 @@ test('Istanbul curriculum and voice ledger matches the immutable release', () =>
     fileURLToPath(new URL('../../../scripts/istanbul-validation.mjs', import.meta.url)),
     '--verify',
   ]);
+});
+
+test('Only the demonstrated pattern survives duplicate submission and offline restore', async () => {
+  for (const [name, input, pattern] of [
+    [
+      'account',
+      'We arrived at 15:00. At 15:10, I was unpacking my luggage when I noticed a leak. I reported it at 15:15.',
+      'sequence',
+    ],
+    ['details-here', 'Could you confirm where we can wait and leave our bags?', 'where'],
+    ['details-nearby', 'Could you send us the address and directions?', 'modal'],
+    ['reason', 'Because we booked two nights, could you arrange another room?', 'could'],
+  ]) {
+    const { attempt, d, mastery, token } = await atTask(name);
+    const result = await attempt(input);
+    const targetId = 'pattern.istanbul.' + pattern;
+    assert.deepEqual(result.targets, [
+      { targetId, dimension: writing },
+      { targetId, dimension: grammar },
+    ]);
+    assert.equal(result.independent, true);
+    assert.equal(mastery(writing).independentSuccesses, 1);
+    assert.equal(mastery(grammar).independentSuccesses, 1);
+    const backup = await d.engine.request('/v1/me/export');
+    await d.engine.request('/v1/me/import', { backup });
+    d.restart();
+    await d.study({ action: 'answer', token, answer: { text: input } });
+    const state = d.state().unifiedLearning;
+    assert.deepEqual(
+      state.evidence.filter((e) => e.id === token),
+      [result],
+    );
+    for (const absent of ['account', 'ask', ...(pattern === 'could' ? [] : ['could'])]) {
+      const successes = state.evidence.filter(
+        (e) =>
+          e.exerciseId === result.exerciseId &&
+          e.targets.some(
+            (t) => t.dimension === grammar && t.targetId === 'pattern.istanbul.' + absent,
+          ),
+      );
+      assert.deepEqual(successes, []);
+    }
+  }
+});
+test('A pending receipt without a question or a request without a reason preserves communication only', async () => {
+  for (const [name, text, missing, dimension] of [
+    ['reason', 'Could you arrange another room?', 'pattern.istanbul.could', grammar],
+    [
+      'write-nearby',
+      final.replace('Could you confirm when we will get the receipt? ', ''),
+      'pattern.istanbul.receipt',
+      writing,
+    ],
+  ] as const) {
+    const { d, attempt, mastery } = await atTask(name);
+    const missingRecord = () => getUnifiedMastery(d.state().unifiedLearning, missing, dimension);
+    const before = missingRecord();
+    const previous = (await d.study()).lodging;
+    const communication = await attempt(text);
+    assert.equal(communication.outcome, 'communication_only');
+    assert.deepEqual(dimensions(communication.targets), [writing]);
+    assert.equal(communication.error, undefined);
+    assert.equal(mastery(writing).communicationSuccesses, 1);
+    assert.deepEqual(missingRecord(), before);
+    assert.deepEqual((await d.study()).lodging, previous);
+    const token = (await d.study({ action: 'retry', token: communication.id })).active!.token;
+    const answer = {
+      text:
+        name === 'reason' ? 'Because we booked two nights, could you arrange another room?' : final,
+    };
+    await d.study({ action: 'answer', token, answer });
+    const retry = evidence(d, token);
+    assert.equal(retry.outcome, 'target');
+    assert.ok(retry.targets.some((t) => t.targetId === missing && t.dimension === dimension));
+    assert.equal(retry.independent, false);
+    assert.equal(missingRecord().independentSuccesses, 0);
+    assert.equal(missingRecord().assistedSuccesses, 1);
+    if (name === 'write-nearby') {
+      const agreement = (await d.study()).lodging!;
+      assert.equal(agreement.written, final);
+      assert.equal(agreement.agreement?.pending, 'receipt');
+      assert.equal(agreement.agreement?.service, 'pending');
+    }
+  }
+});
+test('Core 20 history keeps writing, valid forms, pending service and rewards across repeated imports', async () => {
+  const reviewed = parseChapterPack(read('20/rome.json'), 'rome');
+  const d = device(reviewed);
+  for (const m of reviewed.story!.chapter.missions as unknown as TravelMission[])
+    await play(d, m, 'story', 1);
+  const projected = d.state();
+  const legacy = d.state();
+  const previous = legacy.chapterProgress!.rome;
+  assert.ok(previous.travel.stamps.rome);
+  const history = legacy.unifiedLearning.evidence;
+  const affected = history.filter((e) => e.previousIdentity);
+  assert.deepEqual(
+    affected.map((e) => e.exerciseId),
+    ['istanbul-account', 'istanbul-details-nearby'],
+  );
+  for (const event of affected) {
+    assert.deepEqual(dimensions(event.targets), [writing]);
+    event.targets = event.previousIdentity!.targets;
+    delete event.previousIdentity;
+    assert.deepEqual(dimensions(event.targets), [writing, grammar]);
+    assert.equal(
+      getUnifiedMastery(legacy.unifiedLearning, event.targets[0].targetId, grammar)
+        .independentSuccesses,
+      1,
+    );
+  }
+  d.restart(pack, legacy);
+  await d.story();
+  const check = () => {
+    const current = d.state();
+    const learning = current.unifiedLearning;
+    assert.deepEqual(
+      learning.evidence.filter((e) => e.activity === 'answer'),
+      projected.unifiedLearning.evidence.filter((e) => e.activity === 'answer'),
+    );
+    for (const key of ['account', 'ask', 'where', 'modal', 'sequence']) {
+      assert.equal(
+        getUnifiedMastery(learning, 'pattern.istanbul.' + key, grammar).independentSuccesses,
+        0,
+      );
+    }
+    for (const target of ['account', 'ask'])
+      assert.ok(
+        getUnifiedMastery(learning, 'pattern.istanbul.' + target, writing).independentSuccesses > 0,
+      );
+    assert.equal(
+      getUnifiedMastery(learning, 'pattern.istanbul.could', grammar).independentSuccesses,
+      1,
+    );
+    assert.equal(
+      getUnifiedMastery(learning, 'pattern.istanbul.receipt', writing).independentSuccesses,
+      0,
+    );
+    assert.deepEqual(current.chapterProgress!.rome.travel.completed, previous.travel.completed);
+    assert.deepEqual(current.chapterProgress!.rome.travel.stamps, previous.travel.stamps);
+    assert.deepEqual(current.chapterProgress!.rome.travel.lodging, previous.travel.lodging);
+    assert.equal(current.xp, legacy.xp);
+  };
+  check();
+  const backup = await d.engine.request('/v1/me/export');
+  for (let i = 0; i < 2; i++) {
+    await d.engine.request('/v1/me/import', { backup });
+    d.restart();
+    await d.story();
+    check();
+  }
+});
+
+test('Targeted reviews require a new answer after guided support in each corrected construction', async () => {
+  for (const [name, text, issue, key, guided, confirm, later] of [
+    [
+      'account',
+      'We arrived at three. At three ten, I were unpacking my luggage when I noticed the leak. I reported it at three fifteen.',
+      'past_be',
+      'sequence',
+      'We arrived at 15:10. At 15:15, while I was reading, I heard a noise. I called at 15:20.',
+      'We arrived at 15:15. At 15:20, when I saw water, I was waiting. I reported it at 15:30.',
+      'We arrived at 15:30. At 15:40, the phone rang while I was reading. I called Maya at 15:50.',
+    ],
+    [
+      'details-here',
+      'Could you tell us where can we wait and leave our bags?',
+      'indirect_order',
+      'where',
+      'Could you tell us where we can wait?',
+      'Could you confirm where we can leave our bags?',
+      'Could you tell us where we can get the key?',
+    ],
+    [
+      'details-nearby',
+      'Could you sent us the address and directions?',
+      'could_request',
+      'modal',
+      'Could you please send us the address?',
+      'Could you send us the directions?',
+      'Could you send the key to the room?',
+    ],
+    [
+      'reason',
+      'Because we booked two nights, could you arranged another room?',
+      'could_request',
+      'could',
+      'Because we need two beds, could you arrange a replacement room?',
+      "Because we can't use this room, could you arrange another dry room?",
+      "Because we can't get in, could you send a replacement key?",
+    ],
+  ] as const) {
+    const { attempt, d, review, mastery } = await atTask(name);
+    const wrong = await attempt(text);
+    const targetId = 'pattern.istanbul.' + key;
+    assert.deepEqual(wrong.targets, [{ targetId, dimension: grammar }]);
+    assert.equal(wrong.error, issue);
+    const contexts = new Set([wrong.contextId]);
+    for (const [stage, answer] of [
+      ['guided', guided],
+      ['confirm', confirm],
+      ['later', later],
+    ]) {
+      if (stage === 'later') d.tick();
+      const plan = await review(grammar);
+      assert.equal(plan.exerciseId, 'istanbul-' + name + '-' + stage);
+      const response = await review(grammar, {
+        action: 'answer',
+        token: plan.token,
+        answer: { text: answer },
+      });
+      assert.equal(response.result?.outcome, 'target', name + ' ' + stage);
+      const event = evidence(d, plan.token);
+      assert.equal(event.independent, stage !== 'guided');
+      assert.deepEqual(event.targets, [
+        { targetId, dimension: writing },
+        { targetId, dimension: grammar },
+      ]);
+      assert.ok(!contexts.has(event.contextId));
+      contexts.add(event.contextId);
+      assert.deepEqual(mastery(grammar).pendingErrors, stage === 'guided' ? [issue] : []);
+      assert.equal(
+        mastery(grammar).independentSuccesses,
+        stage === 'guided' ? 0 : stage === 'confirm' ? 1 : 2,
+      );
+      await review(grammar, { action: 'dismiss', token: plan.token });
+    }
+    assert.equal(mastery(grammar).transfer, 'verified');
+  }
 });

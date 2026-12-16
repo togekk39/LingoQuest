@@ -66,7 +66,7 @@ export const modules: Record<Topic, Lesson> = {
       ['yesterday', 'ayer', 'We arrived yesterday.', 'Llegamos ayer.'],
     ],
     explanation:
-      'El pasado continuo describe una acción en curso. Usa was con I, he, she o it y were con you, we o they, más el verbo en -ing. El pasado simple sitúa el hecho puntual o la acción terminada. While suele presentar el marco de tiempo. When puede señalar el instante de la interrupción o introducir el marco. Puedes mover la cláusula completa sin cambiar quién hizo qué. After y before sí cambian la secuencia.',
+      'El pasado continuo describe una acción en curso. Usa was con I, he, she o it y were con you, we o they, más el verbo en -ing. El pasado simple sitúa el hecho puntual o la acción terminada. While suele presentar el marco de tiempo. When puede señalar el instante de la interrupción o introducir el marco. Puedes mover la cláusula completa sin cambiar quién hizo qué. After y before sí cambian la secuencia. Para un informe en tres frases, sitúa la llegada, combina la acción en curso con el hecho y termina con la acción posterior. Puedes decir unpacking, unpacking my bags o unpacking my luggage. While unpacking expresa el fondo sin mostrar was o were. Para practicar la forma completa, escribe el sujeto y el auxiliar.',
     examples: [
       [
         'While I was unpacking, I noticed a leak.',
@@ -84,8 +84,21 @@ export const modules: Record<Topic, Lesson> = {
         'I noticed a leak while I was reading. I was reading when I noticed it.',
         'Noté una gotera mientras leía. Estaba leyendo cuando la noté.',
       ],
+      [
+        'We arrived at three. At three ten, I was unpacking my bags when I saw water. I called Maya at three fifteen.',
+        'Llegamos a las tres. A las tres y diez, estaba desempacando cuando vi agua. Llamé a Maya a las tres y cuarto.',
+      ],
+      [
+        'While unpacking, I noticed a leak. I noticed a leak while unpacking.',
+        'Al desempacar, noté una gotera. Noté una gotera al desempacar.',
+      ],
     ],
     forms: {
+      sequence: [
+        'arrival + was + verb-ing with when or while + simple past event + result',
+        'Informe con tres horas, fondo y resultado',
+        4,
+      ],
       background: ['was + verb-ing / when / while + simple past', 'Fondo e interrupción', 0],
       plural: ['we were + verb-ing', 'Concordancia en plural', 1],
       account: ['after + simple past', 'Relato con resultado', 2],
@@ -130,7 +143,7 @@ export const modules: Record<Topic, Lesson> = {
       ],
     ],
     explanation:
-      'Could you + verbo base pide una acción. Would it be possible to + verbo base pregunta si es posible. Explica el efecto y suaviza el pedido con because. Una oferta aún se puede negociar. Reconoce la condición, usa if + presente para poner un límite y could + verbo base para proponer. Solo al aceptar las condiciones hay acuerdo.',
+      'Could you + verbo base pide una acción. Would it be possible to + verbo base pregunta si es posible. Explica el efecto y suaviza el pedido con because. Una oferta aún se puede negociar. Reconoce la condición, usa if + presente para poner un límite y could + verbo base para proponer. Solo al aceptar las condiciones hay acuerdo. Could you send pide una acción. Could you confirm where we can wait pregunta por un lugar sin invertir we can. Check whether introduce una pregunta indirecta de sí o no. Para justificar un pedido añade because y una razón completa, al principio o al final.',
     examples: [
       [
         'Would it be possible to move to a quiet room?',
@@ -160,8 +173,27 @@ export const modules: Record<Topic, Lesson> = {
         'We accept your offer. Please confirm the time.',
         'Aceptamos tu oferta. Confirma la hora, por favor.',
       ],
+      [
+        'Could you send us the address and directions?',
+        '¿Podrías enviarnos la dirección y las indicaciones?',
+      ],
+      [
+        'Could you confirm where we can wait? Could you tell us where we can get the key?',
+        '¿Podrías confirmar dónde podemos esperar? ¿Podrías decirnos dónde podemos conseguir la llave?',
+      ],
+      [
+        'Because we booked two nights, could you arrange another room?',
+        'Como reservamos dos noches, ¿podrías conseguir otra habitación?',
+      ],
     ],
     forms: {
+      modal: ['Could you + base verb + practical detail', 'Pedir una acción concreta', 7],
+      where: [
+        'Could you + confirm or tell us + where + subject + verb',
+        'Consultar un lugar con una pregunta indirecta',
+        8,
+      ],
+      inquiry: ['question about one booking condition', 'Averiguar un dato de la reserva', 3],
       negotiate: ['Would it be possible to + verb', 'Consultar una posibilidad', 0],
       could: ['Could you + verb + because', 'Pedir y justificar', 1],
       condition: ['If + present, we could + verb', 'Responder a una contrapropuesta', 2],
@@ -206,7 +238,7 @@ export const modules: Record<Topic, Lesson> = {
       ['fee', 'cargo', 'There is no extra fee.', 'No hay cargo extra.'],
     ],
     explanation:
-      'Escribe para dejar constancia. Indica el problema, la solución aceptada, quién hará qué y el plazo con by (a más tardar). At indica una hora concreta. Agreed o promised indica un compromiso. Sent indica un envío realizado y still pending señala lo que falta. This puede retomar todo el acuerdo y it un único documento ya mencionado. Si hay dos posibles referentes, repite el nombre.',
+      'Escribe para dejar constancia. Indica el problema, la solución aceptada, quién hará qué y el plazo con by (a más tardar). At indica una hora concreta. Agreed o promised indica un compromiso. Sent indica un envío realizado y still pending señala lo que falta. This puede retomar todo el acuerdo y it un único documento ya mencionado. Si hay dos posibles referentes, repite el nombre. Después de indicar qué sigue pendiente, pregunta por la fecha con Could you confirm when we will get…? o When will we receive…? Para pedir el documento en sí usa Could you send us…? Usa it solo si acabas de mencionar el recibo. Termina agradeciendo.',
     examples: [
       [
         "I'm writing to confirm our agreement. You agreed to send the receipt by half past three.",
@@ -224,8 +256,29 @@ export const modules: Record<Topic, Lesson> = {
         'The package is missing. Could you resend it?',
         'Falta el paquete. ¿Podrías volver a enviarlo?',
       ],
+      [
+        'The receipt is still pending. Could you confirm when we will get the receipt?',
+        'El recibo todavía está pendiente. ¿Podrías confirmar cuándo lo recibiremos?',
+      ],
+      [
+        'Could you let us know when we will receive the receipt?',
+        '¿Podrías avisarnos cuándo recibiremos el recibo?',
+      ],
+      [
+        'The receipt is pending. Could you send it to us?',
+        'El recibo está pendiente. ¿Podrías enviárnoslo?',
+      ],
+      [
+        'When will we receive the receipt? Could you send us the receipt?',
+        '¿Cuándo recibiremos el recibo? ¿Podrías enviarnos el recibo?',
+      ],
     ],
     forms: {
+      receipt: [
+        'pending receipt + question about timing or delivery',
+        'Preguntar por la fecha o solicitar el recibo',
+        4,
+      ],
       followup: ['agreement + owner + by + deadline + pending item', 'Hacer seguimiento', 0],
       reference: ['this / it', 'Identificar el referente', 1],
       delivery: ['problem + request + if + commitment', 'Resolver una entrega', 3],
@@ -565,7 +618,7 @@ const pages: Record<Scene, Page[]> = {
     logistics,
     [
       'Del buzón al correo',
-      'Anota responsable, acción y plazo. Corrige un borrador incompleto como The address is pending añadiendo quién lo enviará y cuándo. Distingue un acuerdo confirmado de un servicio pendiente.',
+      'Anota responsable, acción y plazo. Corrige un borrador incompleto como The address is pending añadiendo quién lo enviará y cuándo. Distingue un acuerdo confirmado de un servicio pendiente. En el último ejemplo, de otro viaje, identifica la promesa y la pregunta sobre el recibo antes del agradecimiento.',
       [
         [
           'These bags are wet. Please check them.',
@@ -594,6 +647,10 @@ const pages: Record<Scene, Page[]> = {
         [
           'I received the key. Please check it. Could you confirm this?',
           'Recibí la llave. Revísala, por favor. ¿Podrías confirmar esto?',
+        ],
+        [
+          'We reported a leak. We agreed on a single room nearby for one night at the original price. It will be ready at four. You agreed to send the address by three. The receipt is pending. When will we receive the receipt? Thank you.',
+          'Reportamos una gotera. Acordamos una habitación individual cerca por una noche al precio original. Estará lista a las cuatro. Acordaste enviar la dirección a más tardar a las tres. Falta el recibo. ¿Cuándo lo recibiremos? Gracias.',
         ],
       ],
     ],

@@ -16,6 +16,7 @@ export interface AnswerKey {
   clockHours?: number[];
   clockMinutes?: number[];
   lodgingEnglish?: true;
+  lodgingFollowUp?: true;
   museumEnglish?: true;
   transportEnglish?: true;
   transportForms?: { bus?: 'replacement' | 'scheduled'; train?: true };
@@ -226,6 +227,7 @@ type Equivalence = Pick<
   | 'clockHours'
   | 'clockMinutes'
   | 'lodgingEnglish'
+  | 'lodgingFollowUp'
   | 'museumEnglish'
   | 'museumReasons'
   | 'transportEnglish'
@@ -331,10 +333,18 @@ function phraseKey(exercise: Equivalence, text: string) {
     : exercise.clockHours
       ? normalizeClockTimes(text, exercise.clockHours)
       : text;
-  const key = timed ? expanded(normalizeAnswerText(timed)) : '';
+  // A question mark may end only the reviewed question slot of a mixed message.
+  // El signo de interrogación solo puede cerrar la pregunta revisada del mensaje mixto.
+  const normalize = (part: string) => expanded(normalizeAnswerText(part));
+  const key = !timed
+    ? ''
+    : exercise.lodgingEnglish && exercise.lodgingFollowUp
+      ? timed.normalize('NFKC').split('?').map(normalize).join(' ? ').trim()
+      : normalize(timed);
   if (exercise.lodgingEnglish)
     return key
-      .replace(/[.!?,]+(?= |$)/g, '')
+      .replace(exercise.lodgingFollowUp ? /[.!,]+(?= |$)/g : /[.!?,]+(?= |$)/g, '')
+      .replace(/\bunpacking my (?:bags|luggage)\b/g, 'unpacking')
       .replace(/\b(could (?:you|we)|would it be possible to) please /g, '$1 ')
       .replace(/\b2 (nights|guests|people)\b/g, 'two $1')
       .replace(/\bat the same price\b/g, 'at the original price')
@@ -342,7 +352,14 @@ function phraseKey(exercise: Equivalence, text: string) {
         /\bfor two nights (?:with no extra fee|at no extra cost|without an extra fee)\b/g,
         'for two nights at the original price',
       )
-      .replace(/\bat the original price for two nights\b/g, 'for two nights at the original price')
+      .replace(
+        /\b(at the original price|with no extra fee|at no extra cost|without an extra fee) for (two|both) nights\b/g,
+        'for two nights at the original price',
+      )
+      .replace(
+        /\bfor both nights (with no extra fee|at no extra cost|without an extra fee|at the original price)\b/g,
+        'for two nights at the original price',
+      )
       .replace(/\b(a|the) (?:ceiling )?leak\b/g, '$1 leak')
       .replace(/\s+/g, ' ');
   if (exercise.museumEnglish)

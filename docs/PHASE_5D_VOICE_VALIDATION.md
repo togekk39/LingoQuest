@@ -271,3 +271,11 @@ Kokoro keeps American English for Nina (`af_nova`), Alex (`am_echo`), Sam (`am_m
 [Voice 3](PHASE_5D_ISTANBUL_VOICE_QUALITY.json) covers all 287 `rome` requests in the [inventory](PHASE_5D_VOICE_COVERAGE.tsv). All 24 formal listening prompts and 15 character replies play independently of system speech. Separate contexts distinguish bag storage from sending directions. Maya, Deniz, Sam, Luz and narration retain their profiles. The 186 MP3s include ten from Voice 2, eight reused from other chapters and 168 new files. Five chunks total 3,590,496 bytes.
 
 During [Istanbul review](PHASE_5D_ISTANBUL_VALIDATION.md), check stress, pauses, times and the words *Istanbul*, *Bosphorus*, *Deniz*, *accommodation*, *inconvenience* and *alternative arrangement* at normal and reduced speed. Lexicon and signal checks are automated. Human listening and Android device checks remain open.
+
+## Istanbul · Catalog v34
+
+Only `rome` advances. Core 21 retains the Core 19 card, Core 20 mission IDs, saved agreements and rewards. Voice 3 lacks the new lessons and lists only Cores 19 and 20. Voice 4 adds Core 21, ten new recordings and one chunk. It preserves the 186 previous files, hashes, identities, aliases and five chunks. Both upgrade paths keep the installed pair until the new pair verifies.
+
+[Voice 4](PHASE_5D_ISTANBUL_VOICE_QUALITY.json) covers all 319 [requests](PHASE_5D_VOICE_COVERAGE.tsv) including 24 formal listening prompts and 15 NPC replies. The 196 files total 3,873,024 bytes. The sixth chunk adds 282,528 bytes of `kokoro-production-v1` examples, including a complete follow-up from another trip. The quality report retains 173 measured identities and adds ten. The complete current catalog provides packaged playback for 6,673 of 6,673 requirements and 399 of 399 formal listening prompts.
+
+Listen for a clear difference between asking when the receipt will arrive and requesting that it be sent. Review of timing, intonation and naturalness remains pending. [Istanbul validation](PHASE_5D_ISTANBUL_VALIDATION.md)

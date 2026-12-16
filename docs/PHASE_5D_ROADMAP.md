@@ -51,7 +51,7 @@ London opens B1. Learners reconcile a notice with a timetable and an email, ask 
 
 Paris extends B1 with descriptions, individual recommendations, two group agreements and a podcast transfer. [Paris](PHASE_5D_PARIS_VALIDATION.md) Accepted in [#45](https://github.com/togekk39/LingoQuest/pull/45) · [828a4d4](https://github.com/togekk39/LingoQuest/commit/828a4d4ff88438028a516bf1a10017cd9675f81e) · [CI push](https://github.com/togekk39/LingoQuest/actions/runs/49319137116) · [CI PR](https://github.com/togekk39/LingoQuest/actions/runs/49319150496) · [APK](https://github.com/togekk39/LingoQuest/actions/runs/49319137252/artifacts/16772001098)
 
-Eleven of twenty RPG chapters have been accepted. [Istanbul](PHASE_5D_ISTANBUL_VALIDATION.md) is the twelfth candidate. The learner reports a leak, requests missing information and confirms one of two agreements. Cairo receives only an invitation.
+Eleven of twenty RPG chapters have been accepted. [Istanbul](PHASE_5D_ISTANBUL_VALIDATION.md) is the twelfth candidate. The learner reports a leak, requests missing information and confirms one of two agreements, then asks about the pending receipt. Cairo receives only an invitation.
 
 ## Reuse of published Study lessons
 
@@ -126,7 +126,8 @@ The goals are unchanged. Story and Study open the same reviewed foundation mater
 | 5D-3D · A2 · Toronto | Catalog v28. Core 8 and Voice 4 preserve the reference card and support six forms. Accepted in #43. |
 | 5D-4A · B1 · London | Catalog v30. Core 8 and Voice 4 accepted in #44. |
 | 5D-4B · B1 · Paris | Catalog v32. Core 8 and Voice 4 accepted in #45. |
-| 5D-4C · B1 · Istanbul | Catalog v33. Core 20 and Voice 3 await independent acceptance. |
+| 5D-4C · B1 · Istanbul | Catalog v33 · Core 20 and Voice 3 supplied the review baseline. |
+| 5D-4C.1 · B1 · Istanbul | Catalog v34 · Core 21 and Voice 4 separate evidence for reports, requests and receipt questions. Independent acceptance is pending. |
 | 5D-4 · B1 | Cairo through Tokyo remain pending. Use Tokyo for the B1 exit. |
 | 5D-5 · B2                         | Develop Sydney, Wellington, Nairobi, Cape Town and Antarctica. Check source use, qualification, negotiation and the independent final report.                                                                                                                                                                                                                                                                                   |
 | 5D-6 · Final verification         | Reconcile the matrix against implementation and evidence for all 83 goals. Check route continuity, pack compatibility and each CEFR band's claims against its assessed Can-do descriptors.                                                                                                                                                                                                                                      |

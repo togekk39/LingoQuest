@@ -294,11 +294,21 @@ Solo cambia `rome`. Core 20 conserva la ficha de Estambul del Core 19, sus respu
 | [20/rome.json](../apps/mobile/public/chapter-packs/20/rome.json) | 1109567 | `be1dcf12986f58133c7992dfd39f0e8e9474ba05ce47d452a063662eea6de0d4` |
 | [voice/rome/3.json](../apps/mobile/public/chapter-packs/voice/rome/3.json) | 142615 | `cf77cbf9099f55133a88ffff4ab3417a35edfd1a21c15ed6f911c9c1d8ac72b9` |
 
-Para reproducir el paquete, usa las fuentes de Estambul en un árbol temporal limpio con v32 como último catálogo y los [modelos y versiones fijados](THIRD_PARTY_VOICE_RESOURCES.es-419.md) en `work/models`. Genera únicamente las solicitudes sin audio anterior. El publicador reutiliza los archivos idénticos. En el árbol publicado ejecuta solo las verificaciones.
+### Corrección de la evaluación de Estambul · Catálogo v34
+
+Solo avanza `rome`. El núcleo 21 conserva la ficha del núcleo 19, los identificadores de misiones del núcleo 20, los acuerdos guardados y los premios. Voz 3 carece de los ejemplos nuevos y solo admite los núcleos 19 y 20. Voz 4 agrega el núcleo 21, diez grabaciones y un bloque. Conserva los 186 archivos anteriores, hashes, identidades, alias y cinco bloques. Ambas rutas conservan el par instalado hasta verificar el nuevo. [Validación de Estambul](PHASE_5D_ISTANBUL_VALIDATION.es-419.md)
+
+| File / Archivo | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [catalog-v34.json](../apps/mobile/public/chapter-packs/catalog-v34.json) | 7730 | `731f9af1405261d9af694a2951f367e2dbe127dfcd947760a02ca148941a84ae` |
+| [21/rome.json](../apps/mobile/public/chapter-packs/21/rome.json) | 1211508 | `4bab64a5a51c80083baa90dd841e8920ccf4ca185b9d6a481df49b7109ae881e` |
+| [voice/rome/4.json](../apps/mobile/public/chapter-packs/voice/rome/4.json) | 150698 | `0101b5ee0c734c1029029faf103d8d1deedfc4acbd0b360ba2738ced32a454b4` |
+
+Para v33 usa el publicador de [5589259](https://github.com/togekk39/LingoQuest/commit/5589259627dac9ed55cd245f4f06f03f3c652e97). Para reproducir v34, parte de una copia temporal limpia cuyo último catálogo sea v33. Usa su `PHASE_5D_ISTANBUL_VOICE_QUALITY.json` original y las fuentes y los scripts corregidos. Coloca los [modelos fijados](THIRD_PARTY_VOICE_RESOURCES.es-419.md) en `work/models`. Genera solo los audios faltantes. La publicación conserva los registros de calidad que coinciden. En el árbol publicado ejecuta solo las verificaciones.
 
 ```sh
-CHAPTER_PACK_REVISION=20 npm run packs:chapters -- --chapter=rome --core-only
-npm run --silent voices:audit -- --requirements --staged-istanbul=apps/mobile/public/chapter-packs/20/rome.json > work/istanbul-inventory.json
+CHAPTER_PACK_REVISION=21 npm run packs:chapters -- --chapter=rome --core-only
+npm run --silent voices:audit -- --requirements --staged-istanbul=apps/mobile/public/chapter-packs/21/rome.json > work/istanbul-inventory.json
 node -e 'console.log(JSON.stringify(require("./work/istanbul-inventory.json").filter(r => !r.previousAssetSha256)))' > work/istanbul-requests.json
 python3 -B scripts/render-voice.py --models-dir work/models --requirements work/istanbul-requests.json --output work/istanbul-voices
 npx tsx scripts/publish-istanbul-voice.ts work/istanbul-inventory.json work/istanbul-voices

@@ -9,10 +9,11 @@ assert.ok(
 void publishAdventureVoice(
   {
     chapterId: 'rome',
-    coreRevision: 20,
-    voiceRevision: 3,
-    catalogVersion: 33,
+    coreRevision: 21,
+    voiceRevision: 4,
+    catalogVersion: 34,
     qualityFile: 'PHASE_5D_ISTANBUL_VOICE_QUALITY.json',
+    extendQualityReport: true,
     priorQualityFiles: [
       'PHASE_5D_PARIS_VOICE_QUALITY.json',
       'PHASE_5D_LONDON_VOICE_QUALITY.json',

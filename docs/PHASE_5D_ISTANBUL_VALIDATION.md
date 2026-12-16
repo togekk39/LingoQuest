@@ -1,4 +1,4 @@
-# Phase 5D-4C · Istanbul B1 RPG
+# Phase 5D-4C.1 · Istanbul B1 RPG
 
 [Español (Latinoamérica)](PHASE_5D_ISTANBUL_VALIDATION.es-419.md) · [Item ledger](PHASE_5D_ISTANBUL_VALIDATION.items.tsv) · [Build and test results](https://github.com/togekk39/LingoQuest/pull/46)
 
@@ -22,7 +22,7 @@ Each row below uses the `istanbul-` prefix. The [source](../content/source/istan
 | Check the Booking · `booking` | background, negotiate | `booking-teach-1…4` covers the booking, fault, policy and inquiries. Read across three sources, ask four separate questions in any order and rehearse asking reception. |
 | Ask for a Solution · `solution` | negotiate | `solution-teach-1…4` contrasts possibility with a reasoned request. Write the booking, fault, impact and polite request. Practice the complaint aloud, listen for two remedies and a limit, then compare room terms. |
 | Negotiate the Agreement · `agreement` | negotiate | `agreement-teach-1…5` covers proposals, conditions and acceptance. Select a room, hear its counteroffer, request details, respond with *if*, rehearse aloud and explicitly accept location, room type, nights, price and availability. |
-| Confirm It in Writing · `followup` | background, negotiate, followup | `followup-teach-1…8` covers reference, commitments, deadlines and status. Use *it* for the key and *this* for the agreement, listen to the selected voicemail, compare the claim and reply, summarize aloud and write to Deniz. |
+| Confirm It in Writing · `followup` | background, negotiate, followup | `followup-teach-1…8` covers reference, commitments, deadlines and status. Use *it* for the key and *this* for the agreement, listen to the selected voicemail, compare the claim and reply, summarize aloud and write to Deniz with a practical receipt question. |
 
 The transfer case concerns a missing order despite a delivery notice. The controlled `delivery` task combines the waiting background, notice, missing item, inquiry, conditional replacement and provider's resend deadline. The open `parcel-free` task asks the learner to check those points, the receipt question and a courteous ending. A person can assess the full text. Recording, comparison with a model and optional offline recognition support speaking. Recognition cannot establish pronunciation, fluency or spontaneous ability and never blocks the route.
 
@@ -37,7 +37,7 @@ Version 1 retains [booking BQ-27 and the timeline](../content/source/istanbul-ca
 | `here` | Wait in the lobby. Ask where to wait and leave bags. | Double here for two nights, original price, ready at 15:50. | Deniz promises bag storage by 15:45. Receipt pending. |
 | `nearby` | Walk ten minutes. Request the address and directions. | Double nearby for two nights, original price, ready at 15:40. | Deniz promises the address and directions by 15:30. Receipt pending. |
 
-A proposal stays open through the counteroffer, details and conditional response. Explicit acceptance creates the agreement. Only the matching voicemail, written reply and stored terms can support the final message. It must describe the problem, agreed terms, future availability, person, action, deadline and pending receipt, then close politely. Sending leaves the service pending. Story and Study share valid learning while keeping separate inquiries, proposals, drafts and commitments. A labeled Study brief can supply an example agreement with an empty inquiry history. The single stamp and `rome` → `cairo` invitation use `istanbul-cairo-invitation` and `istanbul-cairo-invitation-read`. Retry, resume and restore preserve the reward.
+A proposal stays open through the counteroffer, details and conditional response. Explicit acceptance creates the agreement. Only the matching voicemail, written reply and stored terms can support the final message. It must describe the problem, agreed terms, future availability, person, action, deadline and pending receipt, then ask when the receipt will arrive or request it and close politely. Sending leaves the service pending. Story and Study share valid learning while keeping separate inquiries, proposals, drafts and commitments. A labeled Study brief can supply an example agreement with an empty inquiry history. The single stamp and `rome` → `cairo` invitation use `istanbul-cairo-invitation` and `istanbul-cairo-invitation-read`. Retry, resume and restore preserve the reward.
 
 ## Bounded English grading
 
@@ -54,11 +54,47 @@ A proposal stays open through the counteroffer, details and conditional response
 
 The reservation and fault may trade places before impact and request. *For two nights at the original price* and *at the original price for two nights* have equal value. For this afternoon only, 15:30, *three thirty p.m.* and *half past three* agree. *A quarter to four* belongs to bag storage. *By* sets a deadline. *At* marks availability. Neither branch implies a repair or refund.
 
-Each of 29 main graded activities has guided repair, independent confirmation and delayed transfer. Thirty extra short items isolate facts in mixed tasks. The engine tests check pending errors, guidance, communication and independent successes, then advance eight days. A natural alternative leaves a real grammar error pending. Optional pools include 12 grammar, 12 cloze and five reading items under the existing 13-rank policy. A cloze records only its tested fragment.
+Each of 29 main graded activities has guided repair, independent confirmation and delayed transfer. Thirty-three extra short items isolate facts in mixed tasks. The engine tests check pending errors, guidance, communication and independent successes, then advance eight days. A natural alternative leaves a real grammar error pending. Optional pools include 12 grammar, 12 cloze and five reading items under the existing 13-rank policy. A cloze records only its tested fragment.
+
+## Assessment correction · 5D-4C.1
+
+The reviewed head and PR #46 both pointed to [5589259](https://github.com/togekk39/LingoQuest/commit/5589259627dac9ed55cd245f4f06f03f3c652e97). The [independent examples](../packages/offline-engine/test/istanbul-alignment.test.ts) failed in 20 groups before the fix, ten against the source and ten against installed Core 20. The [engine checks](../packages/offline-engine/test/istanbul.test.ts) inspect the persisted attempt and recalculate mastery after reopening. The ledger additionally checks the form and target of each accepted model, frame option, communication alternative and negative control.
+
+### Before and after
+
+Each row describes a first independent attempt on a fresh device. W and G mean one independent success in `writing` and `grammar_production` respectively. C means one writing communication success with no independent success. The suffixes name `pattern.istanbul.*` targets except for `background` and `followup`, which name `lq-rome-problems.*`. Only the two error outcomes carry a category. An `ungradable` answer has no error, target or mastery change. Each listed error adds one incorrect attempt and a pending error on its stated dimension.
+
+| Probe | Core 20 result and persisted effect | Core 21 result and persisted effect |
+| --- | --- | --- |
+| Three-sentence report with *I was unpacking when I noticed a leak* and no *after* | `target` W+G account | `target` W+G sequence |
+| *Could you confirm where we can wait and leave our bags?* | `target` W+G ask | `target` W+G where |
+| *Could you send us the address and directions?* | `target` W+G ask | `target` W+G modal |
+| *Could you arranged another room?* in the possibility task | `incorrect` · `could_request` on G could | `incorrect` · `could_request` on G modal |
+| *I was unpacking when I noticed the leak.* | `target` W+G background | `target` W+G background |
+| Add *my bags* or *my luggage* with *when* or *while* in either reviewed order | `ungradable` | `target` W+G background |
+| Report with *my luggage* and either spelled or digital times | `ungradable` | `target` W+G sequence |
+| *I noticed a leak while unpacking.* | `communication_only` C background | `communication_only` C background |
+| *While unpacking, I noticed a leak.* or *I was unpacking and noticed a leak.* | `ungradable` | `communication_only` C background |
+| *Because we booked two nights, could you arrange another room?* | `ungradable` | `target` W+G could |
+| Fronted reason with *a replacement room* or final reason with either noun phrase | `target` W+G could | `target` W+G could |
+| *Could you arrange another room?* when a reason is requested | `ungradable` | `communication_only` C could |
+| Full saved *here* or *nearby* message with *Could you confirm when we will get the receipt?* | `ungradable` | `target` W followup + W receipt |
+| Same facts and closing without a question | `target` W followup | `communication_only` C followup, no receipt credit or booking transition |
+| *The receipt has already arrived.* in the otherwise complete statement | `ungradable` | `context_mismatch` · `promise_status` on W followup |
+| Availability and deadline exchanged in the same statement | `context_mismatch` · `room_offer` on W followup | `context_mismatch` · `promise_deadline` on W followup |
+
+The three-time report requires a full ongoing action, a simple past event joined by *when* or *while*, and a later result. The original *after* and *whether* definitions keep their examples and identifiers. The four booking inquiries earn writing under `inquiry`. Requesting information with *where* requires subject before verb. Inversion triggers `indirect_order`. The optional *arrange* cloze uses the modal prerequisite and keeps its fragment identity. The reason exercise pairs complete clauses in either order, including guided repair, new confirmation and delayed transfer.
+
+The final frames bind the pending receipt to the next question. *When will we receive the receipt?* asks for timing. *Could you send it to us?* requests the document. Only the marked follow-up task preserves the question boundary inside the message. The promise can precede availability if the room is named again. A question on the agreed terms, a different commitment or trailing cancellation cannot produce a transaction. Unknown additions receive clarification. Clear conflicts affect writing alone. Guided answers, shown models and retries cannot establish independent grammar or clear a pending error.
+
+### Core 20 history
+
+`rome:20` receipts retain their exercise, version, source, outcome and original targets in the event and its `previousIdentity`. The projection removes the unreliable grammar dimension for `account`, `details-here`, `details-nearby` and their three practice stages. For `request` and `complaint` it removes only the misplaced `could` diagnosis. Models for the old exercises did not reliably require those forms. The engine applies the same rule on load, import and new attempts with an installed old pack. No history is reassigned to a new pattern. Writing, listening, reading, genuine reasons, completed messages, pending commitments, stamps and XP survive. Repeated imports and duplicate submissions preserve the same receipts. Fresh independent work establishes the new skills.
+
 
 ## Distribution and compatibility
 
-Catalog v33 changes one of 20 entries. Core 20 preserves the complete Core 19 card *Resolver un problema durante el viaje*, answers, images, lesson, additional lessons and unit. With `referenceRevision: 19`, the card retains the `.route-19` context. Historical Rome Core 6 keeps its original context. The engine exports and restores both histories. The browser interrupts a 19/2 upgrade and retries the verified pair before offline use.
+Catalog v33 changes one of 20 entries. Core 20 preserves the complete Core 19 card *Resolver un problema durante el viaje*, answers, images, lesson, additional lessons and unit. With `referenceRevision: 19`, the card retains the `.route-19` context. Historical Rome Core 6 keeps its original context. The engine exports and restores both histories. The browser tests interrupt upgrades from 19/2 and 20/3, retry, then reboot offline with 21/4.
 
 | File / Archivo | Bytes | SHA-256 |
 | --- | ---: | --- |
@@ -70,12 +106,23 @@ Catalog v33 changes one of 20 entries. Core 20 preserves the complete Core 19 ca
 | 3 | 1038960 | `ec1872878271fcf16692451d8924655e4b074bb1b344bb1204f89121f4d8995d` |
 | 4 | 1041120 | `77fc504b9b5b5963472b3a86867ed19b234c3a944964b9982f84d671a22c5ae2` |
 | 5 | 242352 | `9e5520444e9cc6af2d87dc9304f6e0cd80b219b89d50f1175ab68b6d701f5717` |
+| 6 | 282528 | `c937cf06850df1505253567fcd50fc67459ee95c533f025f92a0886a79b7e1ae` |
 
-[Voice 3](PHASE_5D_ISTANBUL_VOICE_QUALITY.json) supports Cores 19 and 20. All ten previous identities, MP3s, hashes, aliases and the first chunk remain. The 176 added identities include eight files shared with other chapters and 168 new MP3s. There are 186 distinct files, 3,590,496 bytes in five chunks and 173 newly measured quality records. The [inventory](PHASE_5D_VOICE_COVERAGE.tsv) covers 287/287 requests, including 24 designated listening recordings and 15 NPC replies without system speech. The [reproduction steps](CHAPTER_PACKS.md) use `kokoro-production-v1`.
+### Corrected publication · Catalog v34
+
+Only `rome` advances. Core 21 retains the Core 19 card, Core 20 mission IDs, saved agreements and rewards. Voice 3 lacks the new lessons and lists only Cores 19 and 20. Voice 4 adds Core 21, ten new recordings and one chunk. It preserves the 186 previous files, hashes, identities, aliases and five chunks. Both upgrade paths keep the installed pair until the new pair verifies.
+
+| File / Archivo | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [catalog-v34.json](../apps/mobile/public/chapter-packs/catalog-v34.json) | 7730 | `731f9af1405261d9af694a2951f367e2dbe127dfcd947760a02ca148941a84ae` |
+| [21/rome.json](../apps/mobile/public/chapter-packs/21/rome.json) | 1211508 | `4bab64a5a51c80083baa90dd841e8920ccf4ca185b9d6a481df49b7109ae881e` |
+| [voice/rome/4.json](../apps/mobile/public/chapter-packs/voice/rome/4.json) | 150698 | `0101b5ee0c734c1029029faf103d8d1deedfc4acbd0b360ba2738ced32a454b4` |
+
+[Voice 4](PHASE_5D_ISTANBUL_VOICE_QUALITY.json) covers all 319 [requests](PHASE_5D_VOICE_COVERAGE.tsv) including 24 formal listening prompts and 15 NPC replies. The 196 files total 3,873,024 bytes. The sixth chunk adds 282,528 bytes of `kokoro-production-v1` examples, including a complete follow-up from another trip. The quality report retains 173 measured identities and adds ten. The complete current catalog provides packaged playback for 6,673 of 6,673 requirements and 399 of 399 formal listening prompts. [Reproduce the release](CHAPTER_PACKS.md).
 
 ## Reproducible results
 
-Curriculum verification checks 24 teaching steps, 148 assessment records and 29 challenges for Istanbul. The ledger checks 265 rows and 940 grading probes. The [mobile suite](../tests/e2e/istanbul.spec.ts) exercises both offline routes at 390 × 844, direct Study, an interrupted upgrade, playback, saved evidence, restart and backup. The Paris suite tests the incoming handoff.
+Curriculum verification checks 24 teaching steps, 151 assessment records and 29 challenges for Istanbul. The ledger checks 268 rows and 1,652 grading probes. The [mobile suite](../tests/e2e/istanbul.spec.ts) exercises both offline routes at 390 × 844, direct Study, both interrupted upgrades, playback, saved evidence, restart and backup. The Paris suite tests the incoming handoff.
 
 ```sh
 git rev-parse HEAD

@@ -11,36 +11,64 @@ const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
 const packs = 'apps/mobile/public/chapter-packs/';
 const catalog = (v) => JSON.parse(read(packs + 'catalog-v' + v + '.json')).chapters;
-const before = catalog(32),
-  after = catalog(33);
+const { assessLodging } = await tsImport(
+  '../packages/offline-engine/src/lodging-assessment.ts',
+  import.meta.url,
+);
+const baseline = catalog(32),
+  before = catalog(33),
+  after = catalog(34);
 const entry = after.rome,
   prior = before.rome;
 assert.equal(Object.keys(after).length, 20);
 for (const id of Object.keys(before))
-  if (id !== 'rome') assert.deepEqual(after[id], before[id], id);
+  if (id !== 'rome') {
+    assert.deepEqual(before[id], baseline[id], id);
+    assert.deepEqual(after[id], before[id], id);
+  }
 function verified(path, metadata) {
   const bytes = read(packs + path);
   assert.equal(sha256Hex(bytes), metadata.sha256);
   assert.equal(Buffer.byteLength(bytes), metadata.sizeBytes);
   return bytes;
 }
-const original = parseChapterPack(verified('19/rome.json', prior), 'rome');
-const core = parseChapterPack(verified('20/rome.json', entry), 'rome');
+const original = parseChapterPack(verified('19/rome.json', baseline.rome), 'rome');
+const reviewed = parseChapterPack(verified('20/rome.json', prior), 'rome');
+const core = parseChapterPack(verified('21/rome.json', entry), 'rome');
+assert.equal(reviewed.referenceRevision, 19);
+assert.deepEqual(reviewed.images, core.images);
+assert.deepEqual(reviewed.story.chapter.lodging, core.story.chapter.lodging);
+assert.deepEqual(
+  reviewed.story.chapter.missions.map((m) => m.id),
+  core.story.chapter.missions.map((m) => m.id),
+);
+for (const key of ['lesson', 'additionalLessons', 'unit'])
+  assert.deepEqual(reviewed[key], core[key]);
 const old = parseChapterPack(verified('6/rome.json', catalog(13).rome), 'rome');
 assert.notDeepEqual(old.lesson, original.lesson);
 assert.equal(core.referenceRevision, 19);
 for (const key of ['lesson', 'additionalLessons', 'unit'])
   assert.deepEqual(original[key], core[key]);
 for (const [id, image] of Object.entries(original.images)) assert.deepEqual(core.images[id], image);
+const cardVoices = parseVoicePackManifest(
+  verified('voice/rome/2.json', baseline.rome.voicePack),
+  baseline.rome.voicePack,
+);
 const previousVoices = parseVoicePackManifest(
-  verified('voice/rome/2.json', prior.voicePack),
+  verified('voice/rome/3.json', prior.voicePack),
   prior.voicePack,
 );
 const voices = parseVoicePackManifest(
-  verified('voice/rome/3.json', entry.voicePack),
+  verified('voice/rome/4.json', entry.voicePack),
   entry.voicePack,
 );
-assert.deepEqual(voices.compatibleChapters.rome, [19, 20]);
+assert.deepEqual(previousVoices.compatibleChapters.rome, [19, 20]);
+assert.deepEqual(voices.compatibleChapters.rome, [19, 20, 21]);
+for (const [id, asset] of Object.entries(cardVoices.assets))
+  assert.deepEqual(previousVoices.assets[id], asset);
+for (const [key, id] of Object.entries(cardVoices.aliases.rome))
+  assert.equal(previousVoices.aliases.rome[key], id);
+assert.deepEqual(previousVoices.chunks.slice(0, cardVoices.chunks.length), cardVoices.chunks);
 for (const [id, asset] of Object.entries(previousVoices.assets))
   assert.deepEqual(voices.assets[id], asset);
 for (const [key, id] of Object.entries(previousVoices.aliases.rome))
@@ -72,17 +100,23 @@ const reuse = {
   reusedFiles: files.filter((hash) => existingFiles.has(hash)).length,
   newRecordings: files.filter((hash) => !existingFiles.has(hash)).length,
   newIdentities: Object.keys(voices.assets).length - assets.length,
-  retainedQualityRecords: Object.keys(report.quality).length,
+  retainedQualityRecords: Object.keys(report.quality).filter((id) => previousVoices.assets[id])
+    .length,
+  verifiedQualityRecords: Object.keys(report.quality).length,
   reusedFromOtherChapters: files.filter((hash) => existingFiles.has(hash)).length - assets.length,
-  playbackRequests: 287,
+  playbackRequests: 319,
   formalListening: 24,
   assetBytes: entry.voicePack.totalAssetBytes,
 };
-assert.equal(reuse.retainedIdentities, 10);
-assert.equal(reuse.retainedChunks, 1);
-assert.equal(reuse.distinctFiles, 186);
-assert.equal(reuse.newIdentities, 176);
-assert.equal(reuse.newRecordings, 168);
+assert.equal(reuse.retainedIdentities, 186);
+assert.equal(reuse.retainedChunks, 5);
+assert.equal(reuse.distinctFiles, 196);
+assert.equal(reuse.newIdentities, 10);
+assert.equal(reuse.newRecordings, 10);
+assert.equal(reuse.retainedQualityRecords, 173);
+assert.equal(reuse.verifiedQualityRecords, 183);
+assert.equal(reuse.reusedFiles, 186);
+assert.equal(voices.chunks.length, 6);
 if (process.argv.includes('--verify')) assert.deepEqual(report.reuse, reuse);
 else writeFileSync(new URL(reportPath, root), JSON.stringify({ ...report, reuse }, null, 2) + '\n');
 const { chapter, practice, audit, supportingLessons: lessons, challenges, adventure } = core.story;
@@ -91,6 +125,7 @@ const formErrors = new Set([
   'ongoing_form',
   'interruption_form',
   'time_clause',
+  'indirect_order',
   'possible_request',
   'could_request',
   'room_condition',
@@ -121,7 +156,7 @@ for (const step of [...mixed, ...practice.filter((step) => step.exercise.lodging
     const dimension = formErrors.has(error) ? 'grammar_production' : 'writing';
     const targetId =
       error === 'could_request' && e.learning.errors.includes('possible_request')
-        ? 'pattern.istanbul.could'
+        ? 'pattern.istanbul.modal'
         : e.skillId;
     assert.deepEqual(targets, [{ dimension, targetId }], step.id + ' ' + error);
     for (const stage of ['guided', 'confirm', 'later']) {
@@ -129,7 +164,8 @@ for (const step of [...mixed, ...practice.filter((step) => step.exercise.lodging
         practice.some(
           (candidate) =>
             candidate.id.endsWith('-' + stage) &&
-            (dimension !== 'writing' || candidate.targets.length === 1) &&
+            (dimension !== 'writing' ||
+              candidate.targets.every((t) => t.dimension === 'writing')) &&
             candidate.exercise.learning.remediates?.includes(error) &&
             candidate.errorTargets?.[error]?.some(
               (t) => t.targetId === targetId && t.dimension === dimension,
@@ -153,7 +189,7 @@ const voice = lines
     const row = line.split('\t');
     return Object.fromEntries(fields.map((key, i) => [key, row[i]]));
   });
-assert.equal(voice.length, 287);
+assert.equal(voice.length, 319);
 assert.equal(voice.filter((r) => r.formal_assessment === 'true').length, 24);
 const clips = new Set();
 for (const row of voice) {
@@ -181,7 +217,7 @@ const rows = [
     'error_repair_error_refuerzo',
     'help_ayuda',
     'npc_replies_respuestas',
-    'voice_3_asset_ids_audios',
+    'voice_4_asset_ids_audios',
     'accepted_evidence_evidencia_aceptada',
     'turn_turno',
     'error_targets_objetivos_por_error',
@@ -191,8 +227,62 @@ const rows = [
 ];
 const list = (xs) => (xs ?? []).filter(Boolean).join(' | ');
 let checks = 0;
+const written = new Map(
+  [...mixed, ...practice.filter((s) => s.exercise.lodgingEnglish)].map((s) => [s.id, s]),
+);
+const structures = {
+  'lq-rome-problems.background': /\bi was \w+ing\b/i,
+  'pattern.istanbul.plural': /\bwe were \w+ing\b/i,
+  'pattern.istanbul.sequence': /^We arrived at .+\b(?:when|while)\b.+/i,
+  'lq-rome-problems.negotiate': /^Would it be possible to (?:arrange|send|move|get) /i,
+  'pattern.istanbul.could': /^(?=.*\bbecause we \w+)(?=.*\bcould you (?:arrange|send) )/i,
+  'pattern.istanbul.complaint':
+    /^.+\bwe cannot .+\bwould it be possible to (?:arrange|send|move|get) /i,
+  'pattern.istanbul.where': /^could you (confirm|tell us) where we can /i,
+  'pattern.istanbul.modal': /^could you send /i,
+  'pattern.istanbul.condition': /^(?=.*\bif )(?=.*\bwe could )/i,
+  'pattern.istanbul.reference': /\b(send it|check it|confirm this in writing)\?/i,
+  'pattern.istanbul.delivery':
+    /^(?=.*\bi was waiting\b)(?=.*\bcould you check\b)(?=.*\bif )(?=.*\bwe could )(?=.*\byou agreed to resend .+ by )/i,
+};
 function grading(ex, answer, outcome) {
   assert.equal(judgeAnswer(ex, answer), outcome, ex.id + ' ' + JSON.stringify(answer));
+  const step = written.get(ex.id);
+  if (step) {
+    const result = assessLodging(step, answer);
+    const context = ex.id + ' ' + answer.text;
+    if (outcome === 'incorrect') {
+      assert.ok(['context_mismatch', 'ungradable', 'incorrect'].includes(result.outcome), context);
+      assert.deepEqual(
+        result.targets,
+        result.error ? step.errorTargets[result.error] : [],
+        context,
+      );
+      assert.ok(
+        result.targets.every(
+          (t) =>
+            t.dimension === (result.outcome === 'incorrect' ? 'grammar_production' : 'writing'),
+        ),
+        context,
+      );
+    } else {
+      assert.equal(result.outcome, outcome, context);
+      const targets = [{ targetId: ex.skillId, dimension: 'writing' }];
+      if (outcome === 'target' && !ex.id.includes('-facts-') && structures[ex.skillId]) {
+        assert.match(answer.text, structures[ex.skillId], context);
+        if (ex.skillId === 'pattern.istanbul.sequence') {
+          assert.match(answer.text, /\bi was \w+ing\b/i);
+          assert.match(answer.text, /\bI (called|reported) .*at /i);
+        }
+        targets.push({ targetId: ex.skillId, dimension: 'grammar_production' });
+      }
+      if (ex.id.startsWith('istanbul-write-') && outcome === 'target') {
+        assert.match(answer.text, /\breceipt[^?]*\. (?:Could you|When will we) [^?]+\? /i);
+        targets.push({ targetId: 'pattern.istanbul.receipt', dimension: 'writing' });
+      }
+      assert.deepEqual(result.targets, targets, context);
+    }
+  }
   checks++;
 }
 function record(
@@ -215,7 +305,7 @@ function record(
     for (const text of ex.acceptedAnswers) grading(ex, { text }, 'target');
     for (const text of ex.communicationOnly?.answers ?? [])
       grading(ex, { text }, 'communication_only');
-    for (const [branch, frame] of (ex.messageFrames ?? []).entries()) {
+    for (const frame of ex.messageFrames ?? []) {
       for (const [index, alternatives] of frame.entries()) {
         for (const alternative of alternatives) {
           const text = frame
@@ -224,7 +314,9 @@ function record(
           grading(
             ex,
             { text },
-            ex.id === 'istanbul-complaint' && branch === 1 ? 'communication_only' : 'target',
+            ex.communicationOnly?.answers.includes(frame.map((slot) => slot[0]).join(' '))
+              ? 'communication_only'
+              : 'target',
           );
         }
       }
@@ -357,6 +449,11 @@ for (const m of chapter.missions) {
 for (const s of practice) stepRow(s.reviewMissionId, s, s.lessonId);
 for (const [mode, items] of Object.entries(challenges))
   for (const ex of items) {
+    if (!ex.passage) assert.match(ex.learning.conceptId, /^pattern\.istanbul\.fragment\.\d+$/);
+    assert.equal(
+      ex.dimension,
+      ex.type === 'cloze' ? 'grammar_production' : 'grammar_understanding',
+    );
     const ref = audit.challenges[ex.id].requires.find((r) => r.id.startsWith('grammar.istanbul.'));
     stepRow(
       mode,

@@ -88,7 +88,7 @@ test('the atlas and offline cards use the rebalanced route without promoting his
       name: 'Estambul',
       previous: 'Roma',
       position: [28.9784, 41.0082],
-      storyRevision: 20,
+      storyRevision: 21,
     },
     {
       number: 16,
@@ -169,8 +169,13 @@ test('the atlas and offline cards use the rebalanced route without promoting his
     expect(revised.unit?.id).toBe(unit);
     expect(revised.story?.chapter.revision).toBe(storyRevision);
     if (id === 'rome') {
-      expect(chapterMaterialRevision(revised)).toBe(20);
+      expect(chapterMaterialRevision(revised)).toBe(21);
       expect(chapterReferenceRevision(revised)).toBe(19);
+      const previousPack: ChapterPack = await (
+        await request.get('/chapter-packs/20/rome.json')
+      ).json();
+      expect(chapterMaterialRevision(previousPack)).toBe(20);
+      expect(previousPack.lesson).toEqual(revised.lesson);
     }
     if (id === 'new-york') {
       expect(chapterMaterialRevision(revised)).toBe(23);
