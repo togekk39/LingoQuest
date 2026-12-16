@@ -25,7 +25,7 @@ function matchingGroups(
 
 export function exactRpgAnswerEvidence(step: TravelExerciseStep) {
   const groups = step.answerEvidence;
-  if (!groups) return true;
+  if (!groups) return !step.exercise.lodgingEnglish;
   const exercise = step.exercise;
   if (
     !groups.length ||
@@ -70,20 +70,28 @@ export function rpgAnswerTargets(
   outcome: AnswerOutcome,
   error?: LearningError,
 ): UnifiedEvidenceTarget[] {
-  if ((step.exercise.transportForms || step.exercise.museumEnglish) && outcome === 'ungradable')
+  if (
+    (step.exercise.transportForms || step.exercise.museumEnglish || step.exercise.lodgingEnglish) &&
+    outcome === 'ungradable'
+  )
     return [];
   if (outcome === 'communication_only' && step.exercise.communicationOnly?.writingOnly)
-    return (step.targets ?? []).filter((t) => t.dimension === 'writing');
+    return (step.targets ?? []).filter(
+      (t) =>
+        t.dimension === 'writing' &&
+        (!step.exercise.lodgingFollowUp || t.targetId === step.exercise.skillId),
+    );
   if (step.errorTargets && (outcome === 'incorrect' || outcome === 'context_mismatch'))
     return [...(error ? (step.errorTargets[error] ?? []) : [])];
   const groups = step.answerEvidence;
-  if (!groups) return [...(step.targets ?? [])];
+  if (!groups) return step.exercise.lodgingEnglish ? [] : [...(step.targets ?? [])];
   if (outcome === 'target') {
     const text = answer.text ?? answer.tokens?.join(' ');
     const matched = text ? matchingGroups(step, groups, text) : [];
     return matched.length === 1 ? [...matched[0].targets] : [];
   }
-  if (outcome === 'ungradable' || outcome === 'communication_only') return [];
+  if (step.exercise.lodgingEnglish || outcome === 'ungradable' || outcome === 'communication_only')
+    return [];
   return (groups[0]?.targets ?? []).filter((target) =>
     groups.every(({ targets }) =>
       targets.some((entry) => unifiedMasteryKey(entry) === unifiedMasteryKey(target)),

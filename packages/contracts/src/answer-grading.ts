@@ -15,6 +15,8 @@ export interface AnswerKey {
   acceptedAnswers: string[];
   clockHours?: number[];
   clockMinutes?: number[];
+  lodgingEnglish?: true;
+  lodgingFollowUp?: true;
   museumEnglish?: true;
   transportEnglish?: true;
   transportForms?: { bus?: 'replacement' | 'scheduled'; train?: true };
@@ -224,12 +226,25 @@ type Equivalence = Pick<
   AnswerKey,
   | 'clockHours'
   | 'clockMinutes'
+  | 'lodgingEnglish'
+  | 'lodgingFollowUp'
   | 'museumEnglish'
   | 'museumReasons'
   | 'transportEnglish'
   | 'transportForms'
   | 'messageFrames'
->;
+> &
+  Partial<Pick<AnswerKey, 'acceptedAnswers' | 'communicationOnly'>>;
+
+// Only the authored models define question positions, never the learner's text.
+// Solo los modelos del curso definen dónde van las preguntas, nunca el texto del estudiante.
+export function hasMixedLodgingIntent(exercise: Equivalence) {
+  return !!(
+    exercise.lodgingEnglish &&
+    (exercise.lodgingFollowUp ||
+      exercise.acceptedAnswers?.some((s) => s.includes('?') && s.includes('.')))
+  );
+}
 
 // Opt in per notice. Keep vehicle, tense and agreement distinct.
 // Cada aviso habilita sus variantes. Se conservan vehículo, tiempo y concordancia.
@@ -323,13 +338,64 @@ function museumReasons(key: string, pairs?: MuseumReasonPair[]) {
   return key;
 }
 
-function phraseKey(exercise: Equivalence, text: string) {
+export function exercisePhraseKey(exercise: Equivalence, text: string) {
   const timed = exercise.clockMinutes
     ? normalizeMinuteClocks(text, exercise.clockMinutes)
     : exercise.clockHours
       ? normalizeClockTimes(text, exercise.clockHours)
       : text;
-  const key = timed ? expanded(normalizeAnswerText(timed)) : '';
+  // A question mark may end only the reviewed question slot of a mixed message.
+  // El signo de interrogación solo puede cerrar la pregunta revisada del mensaje mixto.
+  const normalize = (part: string) => expanded(normalizeAnswerText(part));
+  const mixed = hasMixedLodgingIntent(exercise);
+  let key = !timed
+    ? ''
+    : mixed
+      ? timed
+          .normalize('NFKC')
+          .replace(/¿\s*(?=(?:could|would|is there|when will)\b)/gi, '')
+          .split(/\?+/)
+          .map(normalize)
+          .join(' ? ')
+          .trim()
+      : normalize(timed);
+  if (exercise.lodgingFollowUp)
+    key = key
+      .replace(
+        /\b(?:we(?: have|'ve) not received the receipt|the receipt has not arrived)(?: yet)?\b/g,
+        'the receipt is still pending',
+      )
+      .replace(/\bwe are still waiting for the receipt\b/g, 'the receipt is still pending')
+      .replace(/\bthe receipt is pending\b/g, 'the receipt is still pending')
+      .replace(
+        /\bfor one night (?:with no extra fee|at no extra cost)\b/g,
+        'for one night at the original price',
+      )
+      .replace(
+        /\b(?:at the original price|at the same price|with no extra fee|at no extra cost) for one night\b/g,
+        'for one night at the original price',
+      );
+  if (exercise.lodgingEnglish)
+    return key
+      .replace(mixed ? /[.!,]+(?= |$)/g : /[.!?,]+(?= |$)/g, '')
+      .replace(/\bunpacking my (?:bags|luggage)\b/g, 'unpacking')
+      .replace(/\b(could (?:you|we)|would it be possible to) please /g, '$1 ')
+      .replace(/\b2 (nights|guests|people)\b/g, 'two $1')
+      .replace(/\bat the same price\b/g, 'at the original price')
+      .replace(
+        /\bfor two nights (?:with no extra fee|at no extra cost|without an extra fee)\b/g,
+        'for two nights at the original price',
+      )
+      .replace(
+        /\b(at the original price|with no extra fee|at no extra cost|without an extra fee) for (two|both) nights\b/g,
+        'for two nights at the original price',
+      )
+      .replace(
+        /\bfor both nights (with no extra fee|at no extra cost|without an extra fee|at the original price)\b/g,
+        'for two nights at the original price',
+      )
+      .replace(/\b(a|the) (?:ceiling )?leak\b/g, '$1 leak')
+      .replace(/\s+/g, ' ');
   if (exercise.museumEnglish)
     return museumReasons(museumPhrase(key.replace(/,(?=[a-z])/g, ', ')), exercise.museumReasons);
   if (!exercise.transportEnglish) return key;
@@ -360,11 +426,19 @@ function phraseKey(exercise: Equivalence, text: string) {
 // Match a complete sequence of clauses in one frame. Alternatives cannot cross branches.
 // Compara una secuencia completa de cláusulas. Las alternativas no se mezclan entre rutas.
 export function exerciseAnswerKey(exercise: Equivalence, text: string) {
-  const key = phraseKey(exercise, text);
-  if (!key || !exercise.messageFrames) return key;
+  const key = exercisePhraseKey(exercise, text);
+  const mixed = hasMixedLodgingIntent(exercise);
+  const frames =
+    exercise.messageFrames ??
+    (mixed
+      ? [...(exercise.acceptedAnswers ?? []), ...(exercise.communicationOnly?.answers ?? [])].map(
+          (s) => [[s]],
+        )
+      : undefined);
+  if (!key || !frames) return key;
   return (
-    matchMessageFrame(key, exercise.messageFrames, (phrase) => phraseKey(exercise, phrase)) ||
-    (exercise.museumEnglish ? key : '')
+    matchMessageFrame(key, frames, (phrase) => exercisePhraseKey(exercise, phrase), mixed) ||
+    (exercise.lodgingEnglish ? 'text:' + key : exercise.museumEnglish ? key : '')
   );
 }
 
@@ -372,6 +446,7 @@ export function matchMessageFrame(
   key: string,
   frames: string[][][],
   normalize: (phrase: string) => string,
+  optionalQuestions = false,
 ) {
   for (const [index, frame] of frames.entries()) {
     let remaining = new Set([key]);
@@ -380,7 +455,18 @@ export function matchMessageFrame(
       for (const phrase of alternatives) {
         const part = normalize(phrase);
         for (const rest of remaining) {
-          if (rest === part) next.add('');
+          if (optionalQuestions && part.includes(' ?')) {
+            // Consume an explicit mark only at a model question boundary.
+            // Admite el signo explícito solo donde termina una pregunta del modelo.
+            const words = rest.split(' ');
+            let at = 0;
+            const matched = part.split(' ').every((word) => {
+              if (words[at] !== word) return word === '?';
+              at++;
+              return true;
+            });
+            if (matched) next.add(words.slice(at).join(' '));
+          } else if (rest === part) next.add('');
           else if (rest.startsWith(part + ' ')) next.add(rest.slice(part.length + 1));
         }
       }
@@ -510,14 +596,23 @@ export function judgeAnswer(
   if (!response) return 'incorrect';
   if (exercise.answerIntent === 'statement' && /[?¿]/.test(response.normalize('NFKC')))
     return 'ungradable';
-  if (exercise.acceptedAnswers.some((model) => equivalentExerciseAnswer(exercise, response, model)))
-    return 'target';
+  const mixed = hasMixedLodgingIntent(exercise);
+  const normalized = mixed ? response.normalize('NFKC') : response;
+  if (mixed && /¿(?!\s*(?:could|would|is there|when will)\b)/i.test(normalized))
+    return 'ungradable';
+  const submitted = exerciseAnswerKey(exercise, response);
+  const matches = (model: string) =>
+    !!submitted && submitted === exerciseAnswerKey(exercise, model);
+  if (exercise.acceptedAnswers.some(matches)) return 'target';
+  if (exercise.communicationOnly?.answers.some(matches)) return 'communication_only';
+  // A misplaced mark can explain a mismatch, but removing it cannot earn credit.
+  // Un signo fuera de lugar puede explicar una diferencia, pero quitarlo no otorga crédito.
   if (
-    exercise.communicationOnly?.answers.some((model) =>
-      equivalentExerciseAnswer(exercise, response, model),
-    )
+    mixed &&
+    normalized.includes('?') &&
+    exerciseAnswerKey(exercise, normalized.replaceAll('?', ' ')).startsWith('frame:')
   )
-    return 'communication_only';
+    return 'ungradable';
   if (exercise.museumEnglish && exercise.communicationOnly) {
     // A modal alternative can communicate a recommendation without demonstrating the target.
     // Un modal puede comunicar una recomendación sin demostrar la estructura solicitada.

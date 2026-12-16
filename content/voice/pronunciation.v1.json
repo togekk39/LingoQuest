@@ -102,6 +102,8 @@
     "MTR": { "phonemes": "ˌɛm tˌiː ˈɑɹ", "en-GB": "ˌɛm tˌiː ˈɑː" },
     "Star Ferry": { "phonemes": "stˈɑɹ fˈɛɹi", "en-GB": "stˈɑː fˈɛɹi" },
     "Paris": { "phonemes": "pˈæɹɪs" },
+    "Bosphorus": { "phonemes": "bˈɑːsfɚəs" },
+    "Deniz": { "phonemes": "dɛnˈiːz" },
     "Istanbul": { "phonemes": "ˌɪstænbˈuːl" },
     "Nina": { "phonemes": "nˈiːnə" },
     "Alex": { "phonemes": "ˈælɪks" },

@@ -283,3 +283,41 @@ npm run voices:verify-integrity
 npm run voices:verify
 node scripts/paris-validation.mjs --verify
 ```
+
+### RPG de Estambul · Catálogo v33
+
+Solo cambia `rome`. Core 20 conserva la ficha de Estambul del Core 19, sus respuestas, imágenes e identidad mediante `referenceRevision: 19`. El Core 6 sigue siendo Roma. Voz 3 sirve para 19 y 20 y conserva los diez archivos, alias y el primer bloque de Voz 2. [Validación y bloques](PHASE_5D_ISTANBUL_VALIDATION.es-419.md)
+
+| File / Archivo | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [catalog-v33.json](../apps/mobile/public/chapter-packs/catalog-v33.json) | 7730 | `e8d387628da79224ed5a93de4fcf4064407e0a53a4c509fffb0edea170f6b39e` |
+| [20/rome.json](../apps/mobile/public/chapter-packs/20/rome.json) | 1109567 | `be1dcf12986f58133c7992dfd39f0e8e9474ba05ce47d452a063662eea6de0d4` |
+| [voice/rome/3.json](../apps/mobile/public/chapter-packs/voice/rome/3.json) | 142615 | `cf77cbf9099f55133a88ffff4ab3417a35edfd1a21c15ed6f911c9c1d8ac72b9` |
+
+### Corrección de la evaluación de Estambul · Catálogo v34
+
+La fase 5D-4C.2 actualiza el evaluador local y la revisión de evidencia de las plantillas existentes. El [registro de validación](PHASE_5D_ISTANBUL_VALIDATION.es-419.md) agrega las funciones de las cláusulas y pruebas de contraste. Los resúmenes de cada actividad, los datos del núcleo 21, los audios de Voz 4 y los metadatos de compatibilidad siguen idénticos a los de `42fd3f6`. Usa el catálogo v34 para esta corrección.
+
+Solo avanza `rome`. El núcleo 21 conserva la ficha del núcleo 19, los identificadores de misiones del núcleo 20, los acuerdos guardados y los premios. Voz 3 carece de los ejemplos nuevos y solo admite los núcleos 19 y 20. Voz 4 agrega el núcleo 21, diez grabaciones y un bloque. Conserva los 186 archivos anteriores, hashes, identidades, alias y cinco bloques. Ambas rutas conservan el par instalado hasta verificar el nuevo. [Validación de Estambul](PHASE_5D_ISTANBUL_VALIDATION.es-419.md)
+
+| File / Archivo | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [catalog-v34.json](../apps/mobile/public/chapter-packs/catalog-v34.json) | 7730 | `731f9af1405261d9af694a2951f367e2dbe127dfcd947760a02ca148941a84ae` |
+| [21/rome.json](../apps/mobile/public/chapter-packs/21/rome.json) | 1211508 | `4bab64a5a51c80083baa90dd841e8920ccf4ca185b9d6a481df49b7109ae881e` |
+| [voice/rome/4.json](../apps/mobile/public/chapter-packs/voice/rome/4.json) | 150698 | `0101b5ee0c734c1029029faf103d8d1deedfc4acbd0b360ba2738ced32a454b4` |
+
+Para v33 usa el publicador de [5589259](https://github.com/togekk39/LingoQuest/commit/5589259627dac9ed55cd245f4f06f03f3c652e97). Para reproducir v34, parte de una copia temporal limpia cuyo último catálogo sea v33. Usa su `PHASE_5D_ISTANBUL_VOICE_QUALITY.json` original y las fuentes y los scripts corregidos. Coloca los [modelos fijados](THIRD_PARTY_VOICE_RESOURCES.es-419.md) en `work/models`. Genera solo los audios faltantes. La publicación conserva los registros de calidad que coinciden. En el árbol publicado ejecuta solo las verificaciones.
+
+```sh
+CHAPTER_PACK_REVISION=21 npm run packs:chapters -- --chapter=rome --core-only
+npm run --silent voices:audit -- --requirements --staged-istanbul=apps/mobile/public/chapter-packs/21/rome.json > work/istanbul-inventory.json
+node -e 'console.log(JSON.stringify(require("./work/istanbul-inventory.json").filter(r => !r.previousAssetSha256)))' > work/istanbul-requests.json
+python3 -B scripts/render-voice.py --models-dir work/models --requirements work/istanbul-requests.json --output work/istanbul-voices
+npx tsx scripts/publish-istanbul-voice.ts work/istanbul-inventory.json work/istanbul-voices
+npm run voices:audit
+node scripts/istanbul-validation.mjs
+npm run packs:chapters -- --verify
+npm run voices:verify-integrity
+npm run voices:verify
+node scripts/istanbul-validation.mjs --verify
+```

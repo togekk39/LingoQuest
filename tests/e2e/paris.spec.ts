@@ -511,7 +511,11 @@ for (const branch of [0, 1])
       expect((await state(page)).xp).toBe(xp);
       await page.getByTestId('story-handoff-rome').click();
       await expect(page.getByTestId('chapter-lesson-rome')).toBeVisible();
-      await expect(page.getByRole('button', exact(adventure))).toHaveCount(0);
+      await click(page, adventure);
+      await hotspot(page, 'istanbul-incoming');
+      await expect(page.getByTestId('story-hotspot-istanbul-walk-in')).toHaveCount(0);
+      await choice(page, 'close');
+      expect((await state(page)).chapterProgress?.rome.story?.inventory[invitation]).toBeTruthy();
       await close(page);
       expect((await heard()).length).toBeGreaterThan(0);
       expect(await system()).toBe(0);

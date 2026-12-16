@@ -34,6 +34,8 @@ export interface TravelExerciseStep {
   situation: string;
   response?: 'personal-introduction' | 'personal-spelling';
   requiredReply?: true;
+  lodgingBranch?: import('@lingoquest/course-pack').LodgingBranch;
+  lodgingTurn?: import('@lingoquest/course-pack').LodgingTurn;
   visitTurn?: import('@lingoquest/course-pack').VisitTurn;
   journeyTurn?: import('@lingoquest/course-pack').JourneyTurn;
   agreements?: { answers: readonly string[]; record: import('./travel').ServiceAgreement }[];
@@ -90,6 +92,7 @@ export type TravelStep =
   | {
       id: string;
       type: 'speak';
+      lodgingBranch?: import('@lingoquest/course-pack').LodgingBranch;
       text: string;
       phrase: string;
       acceptedPhrases?: string[];
@@ -129,6 +132,7 @@ export interface TravelChapter {
   missions: TravelMission[];
   reviewedHomeCore?: true;
   studySnapshots?: true;
+  lodging?: import('@lingoquest/course-pack').LodgingDefinition;
   museum?: import('@lingoquest/course-pack').MuseumDefinition;
   transport?: import('@lingoquest/course-pack').TransportDefinition;
   exitForms?: import('@lingoquest/course-pack').ExitForm[];

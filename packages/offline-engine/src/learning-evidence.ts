@@ -322,9 +322,36 @@ export function hasRecentGradableAnswer(
   );
 }
 
+// Core 20 cannot prove after, whether or a reason in these tasks. Keep the original receipt.
+// Estas tareas del núcleo 20 no prueban after, whether ni una razón. Se conserva el registro original.
+export function projectIstanbulEvidence(event: LearningEvidence): LearningEvidence {
+  if (event.materialVersion !== 'rome:20' || event.activity !== 'answer' || event.previousIdentity)
+    return event;
+  const task = event.exerciseId.replace(/-(guided|confirm|later)$/, '');
+  const invalid =
+    task === 'istanbul-account'
+      ? 'account'
+      : task === 'istanbul-details-here' || task === 'istanbul-details-nearby'
+        ? 'ask'
+        : task === 'istanbul-request' || task === 'istanbul-complaint'
+          ? 'could'
+          : undefined;
+  if (!invalid) return event;
+  const targets = event.targets.filter(
+    (t) => t.dimension !== 'grammar_production' || t.targetId !== 'pattern.istanbul.' + invalid,
+  );
+  if (targets.length === event.targets.length) return event;
+  const { error, errors, languageOutcome, teaches } = event;
+  return {
+    ...event,
+    previousIdentity: { targets: event.targets, error, errors, languageOutcome, teaches },
+    targets,
+  };
+}
+
 export function recordUnifiedEvidence(state: UnifiedLearningState, input: LearningEvidence) {
   if (state.evidence.some(({ id }) => id === input.id)) return false;
-  const event = learningEvidenceSchema.parse(input);
+  const event = projectIstanbulEvidence(learningEvidenceSchema.parse(input));
   const targets = [
     ...new Map(event.targets.map((target) => [unifiedMasteryKey(target), target])).values(),
   ].map(({ targetId, dimension }) => ({ targetId: canonicalLearningId(targetId), dimension }));

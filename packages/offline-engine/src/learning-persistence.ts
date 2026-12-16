@@ -21,6 +21,7 @@ import { core22Traveler, supersededHongKongReview } from './hong-kong-review-rev
 import { lisbonRevision20Words } from '../../../content/source/prerequisites/lisbon-identities';
 import {
   emptyUnifiedLearning,
+  projectIstanbulEvidence,
   learningEvidenceOutcome,
   type LearningEvidence,
   type LegacyLearningSchedule,
@@ -257,7 +258,9 @@ export function migrateUnifiedLearning(state: LegacyState): OfflineState['unifie
       evidence: migrateHongKongRecommendationEvidence(
         state.unifiedLearning.evidence.map((event) =>
           migrateTorontoEvidence(
-            migrateHongKongReviewEvidence(migrateLisbonWordEvidence(event)),
+            migrateHongKongReviewEvidence(
+              migrateLisbonWordEvidence(projectIstanbulEvidence(event)),
+            ),
             state.attempts,
           ),
         ),
