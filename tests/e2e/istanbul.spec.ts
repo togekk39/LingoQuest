@@ -119,109 +119,124 @@ for (const [core, voice, version] of [
     },
   );
 
-test('Istanbul direct Study repairs agreement in the past continuous and confirms independently offline', async ({
-  page,
-  request,
-  context,
-}) => {
-  test.setTimeout(240_000);
-  const { pack } = await chapterRelease(id, request);
-  const mission = pack.story!.chapter.missions[0] as unknown as TravelMission;
-  await explore(page);
-  await page.getByRole('tab', exact('Aprender')).click();
-  await click(page, 'Cursos A1–A2');
-  await click(page, 'Practicar las misiones de Estambul');
-  await expect(page.getByTestId('chapter-lesson-rome')).toBeVisible({
-    timeout: initialChapterTimeout,
-  });
-  await readyOfflineShell(page, context);
-  await click(page, 'Practicar las misiones');
-  await click(page, mission.title);
-  for (const step of mission.steps) {
-    if (step.id === 'istanbul-background') break;
-    if (step.type === 'teach' && step.vocabularyTerms?.includes('unpack')) {
-      await expect(
-        page
-          .getByTestId('illustrated-vocabulary')
-          .getByText('deshacer el equipaje', { exact: true }),
-      ).toHaveCount(1);
-    }
-    if (await teach(page, mission, step)) continue;
-    if (step.type !== 'exercise') throw Error(step.id);
-    await answer(page, step, 'study');
-  }
-  const target = 'lq-rome-problems.background';
-  const mastery = async () =>
-    getUnifiedMastery((await state(page)).unifiedLearning, target, 'grammar_production');
-  const input = field(page, 'istanbul-background');
-  await input.fill('I were unpacking when I noticed the leak.');
-  await input.press('Enter');
-  await expect(page.getByTestId('answer-feedback')).toBeVisible();
-  const saved = await progress(page);
-  expect(saved?.study?.active?.result).toMatchObject({
-    correct: false,
-    errorType: 'past_be',
-  });
-  expect(saved?.travel.active).toBeUndefined();
-  expect(saved?.story).toBeUndefined();
-  const pending = { pendingErrors: ['past_be'], independentSuccesses: 0 };
-  expect(await mastery()).toMatchObject(pending);
-  await close(page);
-  await page.reload();
-  await page.getByRole('tab', exact('Aprender')).click();
-  await click(page, 'Mis habilidades');
-  await page
-    .getByTestId('learning-review-grammar_production:' + target)
-    .getByRole('button', { name: /^Abrir repaso rápido:/ })
-    .click();
-  await expect(page.getByText('Revisa esta idea', { exact: true })).toBeVisible();
-  const base = 'istanbul-background-';
-  for (const [stage, text] of [
-    ['guided', 'While I was reading, I heard a noise.'],
-    ['confirm', 'When I saw the water, I was checking my luggage.'],
-  ]) {
-    await field(page, base + stage).fill(text);
-    await click(page, 'Comprobar respuesta');
-    await expect(page.getByText('¡Muy bien!', { exact: true })).toBeVisible();
-    if (stage === 'guided') {
+for (const [error, response, explanation] of [
+  ['past_be', 'I were unpacking when I noticed the leak.', 'Usa was con I'],
+  [
+    'ongoing_form',
+    'I was unpack my luggage when I noticed the leak.',
+    'Después de was o were, forma la acción en curso con el verbo en -ing.',
+  ],
+] as const)
+  test(
+    'Istanbul direct Study repairs the past continuous and confirms independently offline · ' +
+      error,
+    async ({ page, request, context }) => {
+      test.setTimeout(240_000);
+      const { pack } = await chapterRelease(id, request);
+      const mission = pack.story!.chapter.missions[0] as unknown as TravelMission;
+      await explore(page);
+      await page.getByRole('tab', exact('Aprender')).click();
+      await click(page, 'Cursos A1–A2');
+      await click(page, 'Practicar las misiones de Estambul');
+      await expect(page.getByTestId('chapter-lesson-rome')).toBeVisible({
+        timeout: initialChapterTimeout,
+      });
+      await readyOfflineShell(page, context);
+      await click(page, 'Practicar las misiones');
+      await click(page, mission.title);
+      for (const step of mission.steps) {
+        if (step.id === 'istanbul-background') break;
+        if (step.type === 'teach' && step.vocabularyTerms?.includes('unpack')) {
+          await expect(
+            page
+              .getByTestId('illustrated-vocabulary')
+              .getByText('deshacer el equipaje', { exact: true }),
+          ).toHaveCount(1);
+        }
+        if (await teach(page, mission, step)) continue;
+        if (step.type !== 'exercise') throw Error(step.id);
+        await answer(page, step, 'study');
+      }
+      const target = 'lq-rome-problems.background';
+      const mastery = async () =>
+        getUnifiedMastery((await state(page)).unifiedLearning, target, 'grammar_production');
+      const input = field(page, 'istanbul-background');
+      const token = (await progress(page))!.study!.active!.token;
+      await input.fill(response);
+      await input.press('Enter');
+      await expect
+        .poll(
+          async () =>
+            (await state(page)).unifiedLearning.evidence.find((e) => e.id === token)?.error,
+        )
+        .toBe(error);
+      await expect(page.getByTestId('answer-feedback')).toContainText(explanation);
+      const saved = await progress(page);
+      expect(saved?.study?.active?.result).toMatchObject({
+        correct: false,
+        errorType: error,
+      });
+      expect(saved?.travel.active).toBeUndefined();
+      expect(saved?.story).toBeUndefined();
+      const pending = { pendingErrors: [error], independentSuccesses: 0 };
       expect(await mastery()).toMatchObject(pending);
-      await click(page, 'Probar otra escena');
-    }
-  }
-  expect(await mastery()).toMatchObject({ pendingErrors: [], independentSuccesses: 1 });
-  const events = (await state(page)).unifiedLearning.evidence.filter(
-    (e) => e.exerciseId.startsWith(base) && e.activity === 'answer',
+      await close(page);
+      await page.reload();
+      await page.getByRole('tab', exact('Aprender')).click();
+      await click(page, 'Mis habilidades');
+      await page
+        .getByTestId('learning-review-grammar_production:' + target)
+        .getByRole('button', { name: /^Abrir repaso rápido:/ })
+        .click();
+      await expect(page.getByText('Revisa esta idea', { exact: true })).toBeVisible();
+      const base = 'istanbul-background-';
+      for (const [stage, text] of [
+        ['guided', 'While I was reading, I heard a noise.'],
+        ['confirm', 'When I saw the water, I was checking my luggage.'],
+      ]) {
+        await field(page, base + stage).fill(text);
+        await click(page, 'Comprobar respuesta');
+        await expect(page.getByText('¡Muy bien!', { exact: true })).toBeVisible();
+        if (stage === 'guided') {
+          expect(await mastery()).toMatchObject(pending);
+          await click(page, 'Probar otra escena');
+        }
+      }
+      expect(await mastery()).toMatchObject({ pendingErrors: [], independentSuccesses: 1 });
+      const events = (await state(page)).unifiedLearning.evidence.filter(
+        (e) => e.exerciseId.startsWith(base) && e.activity === 'answer',
+      );
+      expect(events).toHaveLength(2);
+      for (const [i, event] of events.entries())
+        expect(event).toMatchObject({
+          source: 'remediation',
+          outcome: 'target',
+          independent: i === 1,
+          targets: [
+            { targetId: target, dimension: 'writing' },
+            { targetId: target, dimension: 'grammar_production' },
+          ],
+        });
+      await click(page, 'Volver al viaje');
+      await page.clock.setFixedTime(events[1].timestamp + 8 * 86400000);
+      await page.reload();
+      await page.getByRole('tab', exact('Aprender')).click();
+      await click(page, 'Mis habilidades');
+      await page
+        .getByTestId('learning-review-grammar_production:' + target)
+        .getByRole('button', { name: /^Abrir repaso rápido:/ })
+        .click();
+      await field(page, base + 'later').fill('While I was waiting, the phone rang.');
+      await click(page, 'Comprobar respuesta');
+      await expect(page.getByTestId('answer-feedback')).toBeVisible();
+      const transfer = (await state(page)).unifiedLearning.evidence.filter(
+        (e) => e.exerciseId === base + 'later' && e.activity === 'answer',
+      );
+      expect(transfer).toHaveLength(1);
+      expect(transfer[0]).toMatchObject({ independent: true, outcome: 'target', transfer: true });
+      expect(await mastery()).toMatchObject({ pendingErrors: [], independentSuccesses: 2 });
+    },
   );
-  expect(events).toHaveLength(2);
-  for (const [i, event] of events.entries())
-    expect(event).toMatchObject({
-      source: 'remediation',
-      outcome: 'target',
-      independent: i === 1,
-      targets: [
-        { targetId: target, dimension: 'writing' },
-        { targetId: target, dimension: 'grammar_production' },
-      ],
-    });
-  await click(page, 'Volver al viaje');
-  await page.clock.setFixedTime(events[1].timestamp + 8 * 86400000);
-  await page.reload();
-  await page.getByRole('tab', exact('Aprender')).click();
-  await click(page, 'Mis habilidades');
-  await page
-    .getByTestId('learning-review-grammar_production:' + target)
-    .getByRole('button', { name: /^Abrir repaso rápido:/ })
-    .click();
-  await field(page, base + 'later').fill('While I was waiting, the phone rang.');
-  await click(page, 'Comprobar respuesta');
-  await expect(page.getByTestId('answer-feedback')).toBeVisible();
-  const transfer = (await state(page)).unifiedLearning.evidence.filter(
-    (e) => e.exerciseId === base + 'later' && e.activity === 'answer',
-  );
-  expect(transfer).toHaveLength(1);
-  expect(transfer[0]).toMatchObject({ independent: true, outcome: 'target', transfer: true });
-  expect(await mastery()).toMatchObject({ pendingErrors: [], independentSuccesses: 2 });
-});
 
 async function answer(
   page: Page,
@@ -392,6 +407,52 @@ for (const branch of ['here', 'nearby'] as const)
           continue;
         }
         let retry = false;
+        const confirmed =
+          step.id === 'istanbul-complaint'
+            ? 'We booked a double room for two nights. There is a leak. We cannot use the room. Would it be possible to arrange another room?'
+            : step.id === 'istanbul-delivery'
+              ? 'I was waiting when I received a delivery message. The order was missing. Could you check the order? If there is no extra fee, we could accept a replacement. You agreed to resend the order by four.'
+              : undefined;
+        if (confirmed) {
+          const uncertain = confirmed.replace(
+            step.id === 'istanbul-complaint' ? 'nights.' : 'four.',
+            step.id === 'istanbul-complaint' ? 'nights?' : 'four?',
+          );
+          const token = (await progress(page))!.travel.active!.token;
+          const previous = await lodging();
+          const mastery = async () => {
+            const learning = (await state(page)).unifiedLearning;
+            return (['writing', 'grammar_production'] as const).map((dimension) =>
+              getUnifiedMastery(learning, step.exercise.skillId, dimension),
+            );
+          };
+          const before = await mastery();
+          await field(page, step.id).fill(uncertain);
+          await click(page, 'Comprobar respuesta');
+          const events = async () =>
+            (await state(page)).unifiedLearning.evidence.filter((e) => e.id === token);
+          await expect.poll(events).toMatchObject([{ outcome: 'ungradable', targets: [] }]);
+          const receipt = await events();
+          expect(receipt[0].error).toBeUndefined();
+          await expect(page.getByTestId('answer-feedback')).toContainText(
+            'Escribe los hechos y acuerdos como afirmaciones.',
+          );
+          await expect(page.getByRole('button', exact('Seguir la historia'))).toHaveCount(0);
+          expect(await lodging()).toEqual(previous);
+          expect(await mastery()).toEqual(before);
+          if (step.id === 'istanbul-complaint') {
+            await page.reload();
+            await chapter(page);
+            await click(page, adventure);
+            await expect(page.getByTestId('answer-feedback')).toContainText(
+              'Escribe los hechos y acuerdos como afirmaciones.',
+            );
+            expect((await progress(page))?.travel.active?.token).toBe(token);
+          }
+          await retryStory(page, step.id, token);
+          expect(await events()).toEqual(receipt);
+          retry = true;
+        }
         if (step.id === 'istanbul-background') {
           await click(page, 'Cronología');
           await expect(notes).toContainText('15:10');
@@ -500,7 +561,7 @@ for (const branch of ['here', 'nearby'] as const)
                   : step.id === 'istanbul-reason'
                     ? 'Because we booked two nights, could you arrange another room?'
                     : undefined;
-        await answer(page, step, 'story', voices, text, false, retry);
+        await answer(page, step, 'story', voices, confirmed ?? text, false, retry);
         if (step.lodgingTurn === 'condition') {
           expect((await lodging())?.proposal).toBe(branch);
           expect((await lodging())?.agreement).toBeUndefined();

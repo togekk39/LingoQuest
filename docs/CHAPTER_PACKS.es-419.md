@@ -296,6 +296,8 @@ Solo cambia `rome`. Core 20 conserva la ficha de Estambul del Core 19, sus respu
 
 ### Corrección de la evaluación de Estambul · Catálogo v34
 
+La fase 5D-4C.2 actualiza el evaluador local y la revisión de evidencia de las plantillas existentes. El [registro de validación](PHASE_5D_ISTANBUL_VALIDATION.es-419.md) agrega las funciones de las cláusulas y pruebas de contraste. Los resúmenes de cada actividad, los datos del núcleo 21, los audios de Voz 4 y los metadatos de compatibilidad siguen idénticos a los de `42fd3f6`. Usa el catálogo v34 para esta corrección.
+
 Solo avanza `rome`. El núcleo 21 conserva la ficha del núcleo 19, los identificadores de misiones del núcleo 20, los acuerdos guardados y los premios. Voz 3 carece de los ejemplos nuevos y solo admite los núcleos 19 y 20. Voz 4 agrega el núcleo 21, diez grabaciones y un bloque. Conserva los 186 archivos anteriores, hashes, identidades, alias y cinco bloques. Ambas rutas conservan el par instalado hasta verificar el nuevo. [Validación de Estambul](PHASE_5D_ISTANBUL_VALIDATION.es-419.md)
 
 | File / Archivo | Bytes | SHA-256 |

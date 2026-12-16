@@ -24,6 +24,7 @@ import {
 } from '../src';
 import type { TravelExerciseStep } from '../src/travel-content';
 import { formalTeachingKeys, teachingReferenceKey } from '../src/learning-prerequisites';
+import { istanbulProbes } from './istanbul-probes';
 import { listeningFixture } from './listening-fixture';
 const root = new URL('../../../apps/mobile/public/chapter-packs/', import.meta.url);
 const read = (path: string) => readFileSync(new URL(path, root), 'utf8');
@@ -229,6 +230,7 @@ const dimensions = (targets?: ReadonlyArray<{ dimension: string }>) =>
 async function atTask(name: string, initial = pack) {
   const d = device(initial);
   const item = task(name);
+  if (name === 'write-here') await play(d, missions[3], 'study', 0);
   await play(
     d,
     missions.find((m) => m.steps.includes(item))!,
@@ -554,6 +556,7 @@ test('OfflineEngine distinguishes communication, uncertain input and real errors
 test('OfflineEngine separates facts from grammar through repair, fresh confirmation and eight-day transfer', async () => {
   for (const [name, text, dimension, error] of [
     ['background', 'I were unpacking when I noticed a leak.', grammar, 'past_be'],
+    ['background', 'I was unpack my luggage when I noticed a leak.', grammar, 'ongoing_form'],
     ['request', 'Would it be possible to move to another single room?', writing, 'room_type'],
     [
       'request',
@@ -566,6 +569,12 @@ test('OfflineEngine separates facts from grammar through repair, fresh confirmat
     const other = dimension === writing ? grammar : writing;
     const before = mastery(other);
     const wrong = await attempt(text);
+    if (error === 'ongoing_form') {
+      const backup = d.state();
+      d.restart(pack, backup);
+      assert.deepEqual(await attempt(text), wrong);
+      assert.equal(JSON.parse(d.state().attempts[wrong.id].fingerprint).answer.text, text);
+    }
     assert.deepEqual(
       [wrong.outcome, wrong.error, dimensions(wrong.targets)],
       [dimension === writing ? 'context_mismatch' : 'incorrect', error, [dimension]],
@@ -574,14 +583,19 @@ test('OfflineEngine separates facts from grammar through repair, fresh confirmat
     assert.deepEqual(mastery(other), before);
     assert.deepEqual(mastery(dimension).pendingErrors, [error]);
     assert.equal(mastery(dimension).independentSuccesses, 0);
-    if (error === 'past_be') {
+    if (error === 'past_be' || error === 'ongoing_form') {
       const retry = await d.study({ action: 'retry', token: wrong.id });
       const token = retry.active!.token;
       const pending = mastery(grammar);
       const view = await d.study({
         action: 'answer',
         token,
-        answer: { text: 'I unpacked my luggage and noticed a leak.' },
+        answer: {
+          text:
+            error === 'ongoing_form'
+              ? 'While unpacking my bags, I noticed a leak.'
+              : 'I unpacked my luggage and noticed a leak.',
+        },
       });
       assert.equal(evidence(d, token).outcome, 'communication_only');
       assert.deepEqual(dimensions(evidence(d, token).targets), [writing]);
@@ -612,7 +626,7 @@ test('OfflineEngine separates facts from grammar through repair, fresh confirmat
       );
       if (dimension === writing) assert.deepEqual(mastery(grammar), before);
       assert.equal(receipt.error, undefined);
-      if (error === 'past_be') {
+      if (error === 'past_be' || error === 'ongoing_form') {
         assert.equal(mastery(writing).communicationSuccesses, 1);
         assert.equal(mastery(grammar).incorrectAttempts, 1);
       }
@@ -864,5 +878,187 @@ test('Targeted reviews require a new answer after guided support in each correct
       await review(grammar, { action: 'dismiss', token: plan.token });
     }
     assert.equal(mastery(grammar).transfer, 'verified');
+  }
+});
+
+test('OfflineEngine stores uncertain mixed facts without completion or a grammar burden', async () => {
+  for (const [name, text] of [
+    [
+      'complaint',
+      'We booked a double room for two nights? There is a leak. We cannot use the room. Would it be possible to arrange another room?',
+    ],
+    [
+      'reference',
+      'We need the key. Could you send it? We agreed on a replacement? Could you confirm this in writing?',
+    ],
+    [
+      'delivery',
+      'I was waiting when I received a delivery message. The order was missing. Could you check the order? If there is no extra fee, we could accept a replacement. You agreed to resend the order by four?',
+    ],
+    ['write-nearby', final.replace('pending.', 'pending?')],
+  ]) {
+    const { d, attempt, mastery } = await atTask(name);
+    const lodging = (await d.study()).lodging;
+    const before = [mastery(writing), mastery(grammar)];
+    const event = await attempt(text);
+    assert.deepEqual(
+      [event.outcome, event.error, event.targets],
+      ['ungradable', undefined, []],
+      text,
+    );
+    d.restart(pack, d.state());
+    assert.deepEqual(await attempt(text), event);
+    const view = await d.study();
+    assert.equal(view.active?.result?.correct, false);
+    assert.match(view.active!.result!.feedbackEs!, /afirmaci/);
+    assert.deepEqual(view.lodging, lodging);
+    assert.deepEqual([mastery(writing), mastery(grammar)], before);
+    assert.equal(JSON.parse(d.state().attempts[event.id].fingerprint).answer.text, text);
+  }
+});
+
+test('Core 21 replays only matching questioned facts and keeps genuine independent credit', async () => {
+  for (const [name, phrase] of [
+    ['complaint', 'two nights.'],
+    ['reference', 'the key.'],
+    ['delivery', 'by four.'],
+  ]) {
+    const { d, token, attempt, mastery } = await atTask(name);
+    const model = task(name).exercise.acceptedAnswers[0];
+    const original = await attempt(model);
+    const backup = await d.engine.request<{ state: OfflineState }>('/v1/me/export');
+    const { state } = backup;
+    const receipt = state.attempts[token];
+    const uncertain = model.replace(phrase, phrase.slice(0, -1) + '?');
+    assert.notEqual(uncertain, model);
+    const clone = (id: string) => {
+      const event = { ...original, id };
+      state.unifiedLearning.evidence.push(event);
+      const fingerprint = receipt.fingerprint.replace(token, id).replace(model, uncertain);
+      state.attempts[id] = { ...receipt, fingerprint };
+      return event;
+    };
+    const disputed = clone('questioned');
+    const missing = clone('missing');
+    delete state.attempts[missing.id];
+    const mismatch = clone('mismatch');
+    state.attempts[mismatch.id].fingerprint = receipt.fingerprint;
+    const protectedEvent = clone('protected');
+    protectedEvent.previousIdentity = { targets: original.targets };
+    const prior = clone('prior');
+    prior.materialVersion = 'rome:20';
+    const before = state.xp;
+    for (const b of [backup, backup]) {
+      await d.engine.request('/v1/me/import', { backup: b });
+      d.restart();
+      await d.engine.initialize();
+      const replay = evidence(d, disputed.id);
+      assert.deepEqual(replay, {
+        ...disputed,
+        targets: [],
+        languageOutcome: 'ungradable',
+        previousIdentity: { targets: original.targets, errors: original.errors },
+      });
+      assert.deepEqual(d.state().attempts[disputed.id], state.attempts[disputed.id]);
+      for (const kept of [original, missing, mismatch, prior, protectedEvent])
+        assert.deepEqual(evidence(d, kept.id), kept);
+      assert.equal(d.state().xp, before);
+      for (const dim of [grammar, writing] as const)
+        assert.equal(mastery(dim).independentSuccesses, 5);
+    }
+    const restored = await d.engine.request('/v1/me/export');
+    const events = d.state().unifiedLearning.evidence;
+    await d.engine.request('/v1/me/import', { backup: restored });
+    d.restart();
+    await d.study();
+    assert.deepEqual(d.state().unifiedLearning.evidence, events);
+  }
+});
+
+test('OfflineEngine saves only diagnosed evidence and keeps both promised services pending', async () => {
+  for (const branch of ['here', 'nearby']) {
+    const { attempt, d, mastery } = await atTask('write-' + branch);
+    const base = task('write-' + branch).exercise.acceptedAnswers[0];
+    const before = d.state();
+    const lodging = (await d.study()).lodging!;
+    for (const [part, replacement, error] of [
+      ['at the original price', 'at the higher price', 'room_fee'],
+      ['The receipt is still pending.', 'We have already received the receipt.', 'promise_status'],
+      ['The receipt is still pending.', 'The receipt is already received.', 'promise_status'],
+      ['The receipt is still pending.', 'The receipt has not arrived yet.', undefined],
+      ['The receipt is still pending.', 'We have not received the receipt.', undefined],
+    ] as const) {
+      d.restart(pack, before);
+      const text = base.replace(part, replacement);
+      const event = await attempt(text);
+      assert.deepEqual(
+        [event.outcome, event.error],
+        [error ? 'context_mismatch' : 'target', error],
+        text,
+      );
+      assert.deepEqual(dimensions(event.targets), error ? [writing] : [writing, writing]);
+      const backup = await d.engine.request('/v1/me/export');
+      await d.engine.request('/v1/me/import', { backup });
+      d.restart();
+      assert.deepEqual(await attempt(text), event);
+      assert.deepEqual(mastery(writing).pendingErrors, error ? [error] : []);
+      assert.equal(mastery(writing).independentSuccesses, error ? 0 : 1);
+      assert.equal(mastery(grammar).incorrectAttempts, 0);
+      const after = (await d.study()).lodging!;
+      assert.deepEqual(after.agreement, lodging.agreement);
+      assert.equal(after.agreement?.service, 'pending');
+      assert.equal(after.written, error ? undefined : text);
+    }
+  }
+});
+
+test('Every independent contrast has the expected persisted mastery and transaction effect', async () => {
+  const probes = istanbulProbes();
+  for (const name of new Set(probes.map((p) => p.name))) {
+    const { d, token, mastery } = await atTask(name);
+    const lodging = (await d.study()).lodging;
+    const snapshot = d.state();
+    const skill = task(name).exercise.skillId;
+    const targets = [skill, 'pattern.istanbul.modal', 'pattern.istanbul.receipt'];
+    for (const { text, outcome, error } of probes.filter((p) => p.name === name)) {
+      d.restart(pack, snapshot);
+      const view = await d.study({ action: 'answer', token, answer: { text } });
+      const state = d.state();
+      const event = evidence(d, token);
+      assert.deepEqual([event.outcome, event.error], [outcome, error], text);
+      assert.equal(view.active?.result?.correct, outcome === 'target', text);
+      assert.equal(JSON.parse(state.attempts[token].fingerprint).answer.text, text);
+      const expected = assessLodging(task(name), { text }).targets;
+      assert.deepEqual(event.targets, expected, text);
+      for (const target of targets)
+        for (const dim of [writing, grammar] as const) {
+          const old = getUnifiedMastery(snapshot.unifiedLearning, target, dim);
+          const after =
+            target === skill ? mastery(dim) : getUnifiedMastery(state.unifiedLearning, target, dim);
+          if (!event.targets.some((t) => t.targetId === target && t.dimension === dim)) {
+            assert.deepEqual(after, old, text);
+            continue;
+          }
+          assert.equal(
+            after.independentSuccesses - old.independentSuccesses,
+            Number(outcome === 'target'),
+            text,
+          );
+          assert.equal(
+            after.communicationSuccesses - old.communicationSuccesses,
+            Number(outcome === 'communication_only'),
+            text,
+          );
+          assert.equal(after.incorrectAttempts - old.incorrectAttempts, Number(!!error), text);
+          assert.deepEqual(after.pendingErrors, error ? [error] : old.pendingErrors, text);
+        }
+      const field =
+        name === 'complaint' ? 'complaint' : name.startsWith('write-') ? 'written' : undefined;
+      assert.deepEqual(
+        view.lodging,
+        outcome === 'target' && field ? { ...lodging, [field]: text } : lodging,
+        text,
+      );
+    }
   }
 });

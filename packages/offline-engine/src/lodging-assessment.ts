@@ -1,5 +1,6 @@
 import {
-  exerciseAnswerKey,
+  exercisePhraseKey,
+  hasMixedLodgingIntent,
   judgeAnswer,
   matchMessageFrame,
   type Answer,
@@ -30,7 +31,10 @@ const fixes: Partial<Record<LearningError, Change>> = {
   time_clause: (s) =>
     s
       .replace(/\b(?:when while|while when) (i|we) (was|were)/g, 'while $1 $2')
-      .replace(/\b(?:when while|while when) (i|we) (noticed|heard|saw)/g, 'when $1 $2'),
+      .replace(
+        /\b(?:when while|while when) ((?:i|we) (?:noticed|heard|saw|received)|the phone rang|maya arrived)\b/g,
+        'when $1',
+      ),
   indirect_order: (s) => s.replace(/\bwhere can we\b/g, 'where we can'),
   possible_request: (s) =>
     s.replace(
@@ -85,10 +89,13 @@ const person = (s: string) =>
     .replace(/\b(i|we|you|they|maya|deniz|sam|luz|she|he|reception)\b/g, '<person>')
     .replace(/\b(was|were)\b/g, '<be>');
 const fees = (s: string) =>
-  s.replace(
-    /\b(at the original price|at a higher price|for free|for a refund|with (?:an? |no )?(?:extra |additional )?(?:fee|charge|refund)|there is (?:an?|no) extra fee|the price (?:stays the same|changes|increases))\b/g,
-    '<fee>',
-  );
+  s
+    .replace(
+      /\b(at the original price|at (?:a|the) higher price|for free|for a refund|with (?:an? |no )?(?:extra |additional )?(?:fee|charge|refund)|there is (?:an?|no) extra fee|the price (?:stays the same|changes|increases))\b/g,
+      '<fee>',
+    )
+    .replace(/<fee> for (one night|two nights|both nights)\b/g, 'for $1 <fee>')
+    .replace(/\bfor both nights <fee>/g, 'for two nights <fee>');
 const facts: Partial<Record<LearningError, Change>> = {
   incident_time: (s) => s.replace(clock, '<time>'),
   incident_person: person,
@@ -114,7 +121,8 @@ const facts: Partial<Record<LearningError, Change>> = {
 
 function diagnose(step: TravelExerciseStep, text: string): LearningError | undefined {
   const ex = step.exercise;
-  const normalize = (s: string) => exerciseAnswerKey({ ...ex, messageFrames: undefined }, s);
+  const mixed = hasMixedLodgingIntent(ex);
+  const normalize = (s: string) => exercisePhraseKey(ex, s);
   const key = normalize(text);
   if (!key || /[<>]/.test(key)) return;
   const frames = [
@@ -123,7 +131,7 @@ function diagnose(step: TravelExerciseStep, text: string): LearningError | undef
   ].map((frame) => frame.map((slot) => slot.map(normalize)));
   const checks = (e: LearningError) => !!step.errorTargets?.[e]?.length;
   const matches = (s: string, compare: Change = (value) => value) =>
-    !!matchMessageFrame(compare(s), frames, compare);
+    !!matchMessageFrame(compare(s), frames, compare, mixed);
   const fact = (s: string) => {
     if (checks('promise_deadline')) {
       const at = s.match(/\bat (\d\d:\d\d)\b/),
@@ -144,8 +152,12 @@ function diagnose(step: TravelExerciseStep, text: string): LearningError | undef
   for (const [name, fix] of Object.entries(fixes)) {
     const error = name as LearningError;
     if (!checks(error)) continue;
-    const fixed = fix(key);
-    if (fixed !== key && (matches(fixed) || fact(fixed))) return error;
+    const candidate = fix(key);
+    if (candidate === key) continue;
+    // One repair can expose a reviewed equivalent. Never use it for credit.
+    // Una corrección puede revelar una equivalencia revisada. No otorga crédito.
+    const fixed = normalize(candidate);
+    if (matches(fixed) || fact(fixed)) return error;
   }
   const error = fact(key);
   if (error) return error;
@@ -164,24 +176,27 @@ function diagnose(step: TravelExerciseStep, text: string): LearningError | undef
       )
     )
       return 'promise_status';
-    const pending = key
-      .replace(
-        /\b(?:(?:the receipt is (?:still )?pending )?the receipt (?:has (?:already )?arrived|has (?:already )?been (?:sent|received)|already arrived|is ready)|we (?:have )?already received the receipt)\b/g,
-        'the receipt is still pending',
-      )
-      .replace(
-        /\b(deniz|you|maya|sam) (?:(?:has|have) )?(?:already )?(sent|stored)\b/g,
-        (_, owner: string, verb: string) =>
-          owner + ' agreed to ' + (verb === 'sent' ? 'send' : 'store'),
-      );
+    if (ex.lodgingFollowUp) {
+      const completion =
+        /\b(?:the receipt (?:has (?:already )?(?:arrived|been (?:sent|received))|already arrived|is already received|is ready)|we (?:have (?:already )?|already )received the receipt)\b/;
+      const hit = completion.exec(key);
+      if (hit) {
+        const rest = key.slice(hit.index + hit[0].length);
+        const before = key.slice(0, hit.index).trimEnd();
+        const appended = !rest || before.endsWith(' the receipt is still pending');
+        if (
+          (appended && matches(before + rest)) ||
+          matches(before + ' the receipt is still pending' + rest)
+        )
+          return 'promise_status';
+      }
+    }
+    const pending = key.replace(
+      /\b(deniz|you|maya|sam) (?:(?:has|have) )?(?:already )?(sent|stored)\b/g,
+      (_, owner: string, verb: string) =>
+        owner + ' agreed to ' + (verb === 'sent' ? 'send' : 'store'),
+    );
     if (pending !== key && matches(pending)) return 'promise_status';
-    const completed = key
-      .replace(
-        /\b(?:the receipt has (?:already )?arrived|we (?:have )?already received the receipt)$/,
-        '',
-      )
-      .trim();
-    if (ex.lodgingFollowUp && completed !== key && matches(completed)) return 'promise_status';
   }
   if (checks('room_offer') && step.lodgingBranch) {
     const other = step.lodgingBranch === 'here';
@@ -197,7 +212,7 @@ function diagnose(step: TravelExerciseStep, text: string): LearningError | undef
   if (checks('room_promise')) {
     for (const frame of frames)
       for (let i = 0; i < frame.length; i++) {
-        if (matchMessageFrame(key, [frame.filter((_, j) => j !== i)], (s) => s))
+        if (matchMessageFrame(key, [frame.filter((_, j) => j !== i)], (s) => s, mixed))
           return 'room_promise';
       }
   }
@@ -206,6 +221,7 @@ function diagnose(step: TravelExerciseStep, text: string): LearningError | undef
 export function assessLodging(step: TravelExerciseStep, answer: Answer): ScenarioVerdict {
   const ex = step.exercise;
   let outcome = judgeAnswer(ex, answer);
+  const uncertain = outcome === 'ungradable' && hasMixedLodgingIntent(ex);
   let error: LearningError | undefined;
   if (outcome === 'incorrect' || outcome === 'context_mismatch') {
     error = ex.options
@@ -217,7 +233,9 @@ export function assessLodging(step: TravelExerciseStep, answer: Answer): Scenari
   const feedbackEs = error
     ? learningErrorFeedback[error] + ' ' + ex.feedbackEs
     : outcome === 'ungradable'
-      ? 'No pude verificar la respuesta completa. ' +
+      ? (uncertain
+          ? 'Escribe los hechos y acuerdos como afirmaciones. Usa la pregunta solo para pedir algo o solicitar una confirmación. '
+          : 'No pude verificar la respuesta completa. ') +
         ex.feedbackEs +
         ' Modelo para practicar · ' +
         ex.acceptedAnswers[0]

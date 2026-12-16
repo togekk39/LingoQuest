@@ -1,3 +1,4 @@
+import { hasIstanbulCorrections, migrateIstanbulEvidence } from './istanbul-core21';
 import { assessLodging } from './lodging-assessment';
 import { assessMuseum } from './museum-assessment';
 import { hasParisCorrections, migrateParisEvidence } from './paris-core7';
@@ -1423,6 +1424,12 @@ export class OfflineEngine {
             hasParisCorrections(state)
           )
             ids.add('paris');
+          if (
+            (route === '/v1/me/progress' || route === '/v1/me/export') &&
+            verb === 'GET' &&
+            hasIstanbulCorrections(state)
+          )
+            ids.add('rome');
           const adventures = new Map<string, InstalledAdventure>();
           const home =
             !requested &&
@@ -1448,6 +1455,8 @@ export class OfflineEngine {
             (!isReview || !archivedChapterReviews(state).has(requested))
           )
             throw new LocalError('Descarga el capítulo para practicar.', 404);
+          const istanbul = adventures.get('rome');
+          if (istanbul?.version === 'rome:21') migrateIstanbulEvidence(state, istanbul.exercises);
           const london = adventures.get('london');
           if (london?.version === 'london:8') migrateLondonEvidence(state, london.exercises);
           const paris = adventures.get('paris');
@@ -3344,6 +3353,10 @@ export class OfflineEngine {
       ) {
         const london = installedAdventure((await this.options.getChapterCards?.('london')) ?? null);
         if (london?.version === 'london:8') migrateLondonEvidence(next, london.exercises);
+      }
+      if (hasIstanbulCorrections(next)) {
+        const istanbul = installedAdventure((await this.options.getChapterCards?.('rome')) ?? null);
+        if (istanbul?.version === 'rome:21') migrateIstanbulEvidence(next, istanbul.exercises);
       }
       if (hasParisCorrections(next)) {
         const paris = installedAdventure((await this.options.getChapterCards?.('paris')) ?? null);

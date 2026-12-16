@@ -1,4 +1,4 @@
-# Phase 5D-4C.1 · Istanbul B1 RPG
+# Phase 5D-4C.2 · Istanbul B1 RPG
 
 [Español (Latinoamérica)](PHASE_5D_ISTANBUL_VALIDATION.es-419.md) · [Item ledger](PHASE_5D_ISTANBUL_VALIDATION.items.tsv) · [Build and test results](https://github.com/togekk39/LingoQuest/pull/46)
 
@@ -85,12 +85,38 @@ Each row describes a first independent attempt on a fresh device. W and G mean o
 
 The three-time report requires a full ongoing action, a simple past event joined by *when* or *while*, and a later result. The original *after* and *whether* definitions keep their examples and identifiers. The four booking inquiries earn writing under `inquiry`. Requesting information with *where* requires subject before verb. Inversion triggers `indirect_order`. The optional *arrange* cloze uses the modal prerequisite and keeps its fragment identity. The reason exercise pairs complete clauses in either order, including guided repair, new confirmation and delayed transfer.
 
-The final frames bind the pending receipt to the next question. *When will we receive the receipt?* asks for timing. *Could you send it to us?* requests the document. Only the marked follow-up task preserves the question boundary inside the message. The promise can precede availability if the room is named again. A question on the agreed terms, a different commitment or trailing cancellation cannot produce a transaction. Unknown additions receive clarification. Clear conflicts affect writing alone. Guided answers, shown models and retries cannot establish independent grammar or clear a pending error.
+The final frames bind the pending receipt to the next question. *When will we receive the receipt?* asks for timing. *Could you send it to us?* requests the document. The mixed-message rule below now protects all reviewed question boundaries. The promise can precede availability if the room is named again. A question on the agreed terms, a different commitment or trailing cancellation cannot produce a transaction. Unknown additions receive clarification. Clear conflicts affect writing alone. Guided answers, shown models and retries cannot establish independent grammar or clear a pending error.
 
 ### Core 20 history
 
 `rome:20` receipts retain their exercise, version, source, outcome and original targets in the event and its `previousIdentity`. The projection removes the unreliable grammar dimension for `account`, `details-here`, `details-nearby` and their three practice stages. For `request` and `complaint` it removes only the misplaced `could` diagnosis. Models for the old exercises did not reliably require those forms. The engine applies the same rule on load, import and new attempts with an installed old pack. No history is reassigned to a new pattern. Writing, listening, reading, genuine reasons, completed messages, pending commitments, stamps and XP survive. Repeated imports and duplicate submissions preserve the same receipts. Fresh independent work establishes the new skills.
 
+## Mixed messages and diagnosis · 5D-4C.2
+
+Four test groups failed on the [reviewed commit](https://github.com/togekk39/LingoQuest/commit/42fd3f6b9f35de33c24b6b919f3f11e5e5a5028e) before the fix. The source and installed data both credited questioned facts. OfflineEngine persisted the two unsupported targets and failed to open a grammar review for *I was unpack my luggage when I noticed a leak.*
+
+The [210 independent contrasts](PHASE_5D_ISTANBUL_VALIDATION.contrasts.tsv) record the full learner text, expected and observed result, diagnostic category, targets, mastery change and booking effect. [OfflineEngine tests](../packages/offline-engine/test/istanbul.test.ts) submit every row from the same pre-answer snapshot per task, then read the saved answer, evidence, mastery and lodging state. The tests also check duplicate submissions, export, import and restart. The [form matrix](../packages/offline-engine/test/istanbul-probes.ts) checks 109 additional single-error cases across nine diagnoses in main, guided, independent and delayed tasks where the form is taught. Both sets run on source activities and Core 21.
+
+| Change in a complete response | At `42fd3f6` | Expected and observed now | Persisted effect |
+| --- | --- | --- | --- |
+| Question the booking, leak or impact, either reference premise, delivery background, missing item, condition or commitment (12 contrasts including order and punctuation) | `target` | `ungradable` | No targets, pending errors or mastery changes. No complaint saved or transfer completed. |
+| State the facts and ask the reviewed question, including an omitted final mark on a clear request | Valid plain requests accepted | `target` | Writing and grammar on the relevant complaint, reference or delivery target. Only a complete complaint is saved. |
+| *I was unpack my bags when I noticed the leak.* and the other object, noun, order and clock combinations (48) | `ungradable` | `incorrect` · `ongoing_form` | Grammar error only on `background` or `sequence`. No account saved. |
+| *We were waiting when while Maya arrived.* and four related interruptions | `ungradable` | `incorrect` · `time_clause` | Only the assigned grammar target needs repair. |
+| *While unpacking my bags, I noticed a leak.* | `communication_only` | `communication_only` | Writing communication only. The auxiliary remains unproven. |
+| Replace the agreed price with *at the higher price* in either position on either route (4) | `ungradable` | `context_mismatch` · `room_fee` | Writing error on `followup`. No message sent. |
+| Assert receipt or append a completed receipt to a valid confirmation (18 newly recognized conflicts) | `ungradable` | `context_mismatch` · `promise_status` | Writing error on `followup`. The promise stays pending. |
+| *We have not received the receipt.* or *The receipt has not arrived yet.* with a request and closing | `ungradable` | `target` | Writing on `followup` and `receipt`. Save the original message with service pending. |
+| Omit the whole receipt question | `communication_only` | `communication_only` | Writing communication on `followup` only. No send. |
+
+### Review procedure
+
+- The [ledger](PHASE_5D_ISTANBUL_VALIDATION.items.tsv) records the roles of the reviewed clauses in order. The grader keeps explicit question boundaries through normalization. A reviewed request or follow-up may omit its mark. An explicit question on a required statement, acceptance, commitment or pending status blocks credit. The same rule covers complete models, ordered frames and communication alternatives. The 4,695 boundary checks change one mark per example. Pure statement tasks retain their existing rule.
+- Compare a single reviewed repair with the same clock, contraction and noun equivalences as the original task. Recheck the entire frame. Only the diagnostic candidate changes. A correct progressive with *my luggage* or *my bags* gives the same evidence as the reviewed shorter form. Guided repair and a reduced clause leave the error open. A new independent answer clears it. Another prompt checks transfer eight days later.
+- Only complete, reviewed status expressions count. *The receipt is already received* is awkward but asserts completion in this slot. *We are still waiting for the receipt* is pending. A qualified guess, a question about completion or an unknown suffix earns no target. The same price or no extra fee preserves the agreed rate. Free accommodation, a refund and a higher price conflict with it. The checks preserve the number of nights, the promised deadline and room availability on both branches.
+- [Replay](../packages/offline-engine/src/istanbul-core21.ts) requires the installed, audited `rome:21` task for complaint, reference or delivery, including its practice stages. It checks the original fingerprint, identifiers, context, version, result and targets. Only a prior success that now fails on an explicit question boundary and reproduces its original outcome without the mark loses those targets. The raw attempt, original outcome, progress and rewards remain. The projection keeps the old targets in `previousIdentity` and sets `languageOutcome` to `ungradable`. Missing or conflicting data and existing provenance stay untouched. Earlier ungraded work gains no retroactive error or success.
+
+This pass changes the offline runtime. Core 21 already supplies the clause order, punctuation, references and branch facts. The 268 item digests and all published bytes remain identical. Catalog v34, reference 19 and Voice 4 retain all 196 MP3s, aliases and six chunks. No recordings were generated. Formal listening still requires packaged audio.
 
 ## Distribution and compatibility
 

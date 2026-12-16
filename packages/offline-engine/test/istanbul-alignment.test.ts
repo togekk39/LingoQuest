@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { judgeAnswer } from '@lingoquest/contracts';
 import { CHAPTER_CATALOG_FILE, parseChapterPack } from '@lingoquest/course-pack';
 import { istanbulChapter, istanbulPractice } from '../../../content/source/istanbul-missions';
+import { formProbes, istanbulProbes } from './istanbul-probes';
 import { assessLodging } from '../src/lodging-assessment';
 import type { TravelChapter, TravelExerciseStep } from '../src/travel-content';
 
@@ -84,6 +85,37 @@ for (const [source, steps] of [
       );
     return targets.filter((t) => t.dimension === 'grammar_production').map((t) => t.targetId);
   };
+  test(source + ' · independent mixed messages, single repairs and saved agreements', () => {
+    for (const { name, text, outcome, error } of istanbulProbes()) {
+      const targets = check(name, text, outcome, error);
+      if (error === 'ongoing_form')
+        assert.deepEqual(targets, [
+          name === 'account' ? 'pattern.istanbul.sequence' : 'lq-rome-problems.background',
+        ]);
+    }
+  });
+  test(
+    source + ' · all nine diagnoses across the applicable independent and supported tasks',
+    () => {
+      const exercised = new Set();
+      for (const step of steps.filter((s) => s.exercise.lodgingEnglish)) {
+        for (const { name, text, outcome, error } of formProbes(step)) {
+          const targets = check(name, text, outcome, error);
+          assert.deepEqual(
+            targets,
+            [
+              error === 'could_request' && step.errorTargets?.possible_request
+                ? 'pattern.istanbul.modal'
+                : step.exercise.skillId,
+            ],
+            name + ' ' + text,
+          );
+          exercised.add(error);
+        }
+      }
+      assert.equal(exercised.size, 9);
+    },
+  );
   test(source + ' · a chronological report demonstrates its own construction without after', () => {
     assert.deepEqual(check('account', report, 'target'), ['pattern.istanbul.sequence']);
   });
@@ -344,6 +376,40 @@ for (const [source, steps] of [
           const message =
             agreement + ' The receipt is pending. Could you send it to us? Thanks for your help.';
           check(id, message, 'target');
+          const price = /at the (?:same|original) price|with no extra fee/;
+          for (const phrase of [
+            'at the original price',
+            'at the same price',
+            'at no extra cost',
+            'with no extra fee',
+          ])
+            check(id, message.replace(price, phrase), 'target');
+          for (const phrase of [
+            'at a higher price',
+            'at the higher price',
+            'for free',
+            'for a refund',
+          ])
+            check(id, message.replace(price, phrase), 'context_mismatch', 'room_fee');
+          for (const status of [
+            'The receipt has already arrived.',
+            'We have already received the receipt.',
+            'The receipt has already been received.',
+            'The receipt has been sent.',
+            'The receipt is already received.',
+          ])
+            check(
+              id,
+              message.replace('The receipt is pending.', status),
+              'context_mismatch',
+              'promise_status',
+            );
+          for (const status of [
+            'We have not received the receipt.',
+            'The receipt has not arrived yet.',
+            'We are still waiting for the receipt.',
+          ])
+            check(id, message.replace('The receipt is pending.', status), 'target');
           check(id, message.replace('Could you send it to us? ', ''), 'communication_only');
           check(id, message.replace(slot, '15:10'), 'context_mismatch', 'promise_deadline');
           check(

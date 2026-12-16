@@ -8,6 +8,8 @@ export {
   equivalentAnswerText,
   equivalentExerciseAnswer,
   exerciseAnswerKey,
+  exercisePhraseKey,
+  hasMixedLodgingIntent,
   matchMessageFrame,
   judgeAnswer,
   spellingModel,

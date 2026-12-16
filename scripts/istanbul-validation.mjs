@@ -222,6 +222,9 @@ const rows = [
     'turn_turno',
     'error_targets_objetivos_por_error',
     'remediates_refuerza',
+    'roles_funciones',
+    'boundary_probes_pruebas_de_límites',
+    'contrast_probes_pruebas_de_contraste',
     'sha256',
   ],
 ];
@@ -230,6 +233,117 @@ let checks = 0;
 const written = new Map(
   [...mixed, ...practice.filter((s) => s.exercise.lodgingEnglish)].map((s) => [s.id, s]),
 );
+const { formProbes, istanbulProbes } = await tsImport(
+  '../packages/offline-engine/test/istanbul-probes.ts',
+  import.meta.url,
+);
+const independent = istanbulProbes();
+const contrasts = [
+  [
+    'exercise_actividad',
+    'response_respuesta',
+    'expected_esperado',
+    'actual_observado',
+    'error',
+    'targets_objetivos',
+    'mastery_dominio',
+    'lodging_alojamiento',
+  ],
+];
+const diagnostics = new Map();
+for (const probe of independent) {
+  const { name, text, outcome, error } = probe;
+  const step = written.get('istanbul-' + name);
+  const result = assessLodging(step, { text });
+  assert.deepEqual([result.outcome, result.error], [outcome, error], text);
+  const effect = error
+    ? 'pending / pendiente'
+    : outcome === 'target'
+      ? 'independent +1 / independiente +1'
+      : outcome === 'communication_only'
+        ? 'communication +1 / comunicación +1'
+        : 'unchanged / sin cambios';
+  const scenario =
+    outcome === 'target' && name === 'complaint'
+      ? 'complaint saved / reclamo guardado'
+      : outcome === 'target' && name.startsWith('write-')
+        ? 'written, receipt pending / escrito, recibo pendiente'
+        : 'unchanged / sin cambios';
+  contrasts.push([
+    step.id,
+    text,
+    outcome,
+    result.outcome,
+    result.error ?? '',
+    list(result.targets.map((t) => t.targetId + '[' + t.dimension + ']')),
+    effect,
+    scenario,
+  ]);
+  diagnostics.set(step.id, 1 + (diagnostics.get(step.id) ?? 0));
+}
+let forms = 0;
+for (const step of written.values()) {
+  for (const { text, error } of formProbes(step)) {
+    const result = assessLodging(step, { text });
+    assert.deepEqual(
+      [result.outcome, result.error, result.targets],
+      ['incorrect', error, step.errorTargets[error]],
+      step.id + ' ' + text,
+    );
+    diagnostics.set(step.id, 1 + (diagnostics.get(step.id) ?? 0));
+    forms++;
+  }
+}
+const boundaries = new Map();
+const roles = new Map();
+const checked = new Set();
+// Label reviewed clauses for the audit only. Learner input must match the full frame.
+// Clasifica las cláusulas revisadas solo para la auditoría. La respuesta debe coincidir con la plantilla completa.
+function role(clause, followUp) {
+  if (clause.endsWith('?')) return followUp ? 'follow_up_question' : 'polite_request';
+  if (/^We booked /i.test(clause)) return 'confirmed_booking';
+  if (/^We cannot /i.test(clause)) return 'impact';
+  if (/\b(?:was|were) (?:reading|waiting|checking|crossing|unpacking)\b/i.test(clause))
+    return 'background';
+  if (/\bif\b/i.test(clause)) return 'conditional_proposal';
+  if (/^We (?:accept|agreed on) /i.test(clause)) return 'explicit_acceptance';
+  if (/\b(?:promised to|agreed to|will (?:store|send))\b/i.test(clause))
+    return 'confirmed_commitment';
+  if (/\b(?:pending|still waiting for the receipt)\b/i.test(clause)) return 'pending_status';
+  if (/^(?:I appreciate|Thank)/i.test(clause)) return 'closing';
+  if (/\b(?:leak|wet|missing)\b/i.test(clause)) return 'problem';
+  return 'statement';
+}
+function checkBoundaries(step, text, expected) {
+  const ex = step.exercise;
+  if (!ex.answerIntent && !ex.acceptedAnswers.some((s) => s.includes('.') && s.includes('?')))
+    return;
+  const key = step.id + ' ' + text;
+  if (checked.has(key)) return;
+  checked.add(key);
+  const clauses = text.split(/(?<=[.?])\s+/);
+  if (!roles.has(step.id)) roles.set(step.id, new Set());
+  roles.get(step.id).add(clauses.map((s) => role(s, ex.lodgingFollowUp)).join(' → '));
+  for (const [i, clause] of clauses.entries()) {
+    if (!/[.?]$/.test(clause)) continue;
+    const question = clause.endsWith('?');
+    const answer = {
+      text: clauses
+        .map((part, j) => (i === j ? part.slice(0, -1) + (question ? '' : '?') : part))
+        .join(' '),
+    };
+    const result = assessLodging(step, answer);
+    const outcome = question ? expected.outcome : 'ungradable';
+    assert.equal(judgeAnswer(ex, answer), outcome, step.id + ' ' + answer.text);
+    assert.deepEqual(
+      [result.outcome, result.error, result.targets],
+      [outcome, undefined, question ? expected.targets : []],
+      step.id + ' ' + answer.text,
+    );
+    boundaries.set(step.id, 1 + (boundaries.get(step.id) ?? 0));
+  }
+}
+
 const structures = {
   'lq-rome-problems.background': /\bi was \w+ing\b/i,
   'pattern.istanbul.plural': /\bwe were \w+ing\b/i,
@@ -281,6 +395,7 @@ function grading(ex, answer, outcome) {
         targets.push({ targetId: 'pattern.istanbul.receipt', dimension: 'writing' });
       }
       assert.deepEqual(result.targets, targets, context);
+      checkBoundaries(step, answer.text, result);
     }
   }
   checks++;
@@ -366,6 +481,9 @@ function record(
     list([source.lodgingTurn, source.lodgingBranch]),
     source.errorTargets ? JSON.stringify(source.errorTargets) : '',
     list(ex?.learning?.remediates),
+    list([...(roles.get(id) ?? [])]),
+    boundaries.get(id),
+    diagnostics.get(id),
     digest ?? sha256Hex(canonicalStringify(source)),
   ]);
 }
@@ -476,6 +594,24 @@ assert.deepEqual(
 );
 assert.equal(new Set(rows.slice(1).map((r) => r[1])).size, rows.length - 1);
 const output = 'docs/PHASE_5D_ISTANBUL_VALIDATION.items.tsv';
+assert.equal(checks, 1652);
+assert.equal(forms, 109);
+assert.equal(independent.length, 210);
+const regressionFile = 'docs/PHASE_5D_ISTANBUL_VALIDATION.contrasts.tsv';
+const regressionData = contrasts.map((row) => row.join('\t')).join('\n') + '\n';
+if (process.argv.includes('--verify'))
+  assert.equal(read(regressionFile) === regressionData, true, regressionFile);
+else writeFileSync(new URL(regressionFile, root), regressionData);
+const intentChecks = [...boundaries.values()].reduce((a, b) => a + b, 0);
+assert.equal(intentChecks, 4695);
+console.log(
+  intentChecks,
+  'boundary probes / pruebas de límites,',
+  independent.length,
+  'contrasts / contrastes,',
+  forms,
+  'diagnoses / diagnósticos',
+);
 const tsv =
   rows
     .map((row) =>

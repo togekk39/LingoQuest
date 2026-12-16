@@ -296,6 +296,8 @@ Only `rome` changes. Core 20 keeps the Istanbul card from Core 19, its answers, 
 
 ### Istanbul assessment correction · Catalog v34
 
+Phase 5D-4C.2 updates the offline grader and evidence replay for the existing reviewed frames. The [validation ledger](PHASE_5D_ISTANBUL_VALIDATION.md) adds clause roles and contrast checks. All item digests, Core 21 data, Voice 4 assets and compatibility metadata remain identical to `42fd3f6`. Use catalog v34 for this correction.
+
 Only `rome` advances. Core 21 retains the Core 19 card, Core 20 mission IDs, saved agreements and rewards. Voice 3 lacks the new lessons and lists only Cores 19 and 20. Voice 4 adds Core 21, ten new recordings and one chunk. It preserves the 186 previous files, hashes, identities, aliases and five chunks. Both upgrade paths keep the installed pair until the new pair verifies. [Istanbul validation](PHASE_5D_ISTANBUL_VALIDATION.md)
 
 | File / Archivo | Bytes | SHA-256 |
