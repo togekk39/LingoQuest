@@ -298,6 +298,26 @@ async function answer(
   await click(page, more ? 'Hacer otra pregunta' : 'Seguir la historia');
 }
 
+async function retryStory(page: Page, stepId: string, previousToken: string) {
+  await click(page, 'Intentar otra vez');
+  await expect
+    .poll(
+      async () => {
+        const active = (await progress(page))?.travel.active;
+        return (
+          active?.stepId === stepId &&
+          active.token !== previousToken &&
+          active.retry === true &&
+          !active.result
+        );
+      },
+      { message: 'Wait for the next stored attempt on ' + stepId },
+    )
+    .toBe(true);
+  await expect(page.getByTestId('answer-feedback')).toBeHidden();
+  await expect(field(page, stepId)).toBeEditable();
+}
+
 async function backupRoundTrip(page: Page) {
   await page.getByRole('tab', exact('Perfil')).click();
   const downloaded = page.waitForEvent('download');
@@ -387,7 +407,7 @@ for (const branch of ['here', 'nearby'] as const)
             outcome: 'communication_only',
             targets: [{ targetId: step.exercise.skillId, dimension: 'writing' }],
           });
-          await click(page, 'Intentar otra vez');
+          await retryStory(page, step.id, token);
           retry = true;
         }
         if (
@@ -434,7 +454,7 @@ for (const branch of ['here', 'nearby'] as const)
           expect(await grammar()).toEqual(before);
           expect(await lodging()).toEqual(previous);
           await expect(page.getByRole('button', exact('Seguir la historia'))).toHaveCount(0);
-          await click(page, 'Intentar otra vez');
+          await retryStory(page, step.id, token);
           retry = true;
           if (sending) {
             for (const [message, outcome] of [
@@ -456,6 +476,7 @@ for (const branch of ['here', 'nearby'] as const)
               expect(attempts[0]).toMatchObject({
                 outcome,
                 independent: false,
+                retry: true,
                 targets:
                   outcome === 'ungradable' ? [] : [{ targetId: target, dimension: 'writing' }],
               });
@@ -463,7 +484,7 @@ for (const branch of ['here', 'nearby'] as const)
                 outcome === 'context_mismatch' ? 'promise_status' : undefined,
               );
               expect(await lodging()).toEqual(previous);
-              await click(page, 'Intentar otra vez');
+              await retryStory(page, step.id, retryToken);
             }
           }
         }
