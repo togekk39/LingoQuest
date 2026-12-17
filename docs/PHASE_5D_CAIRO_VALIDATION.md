@@ -1,6 +1,6 @@
-# Phase 5D-4D · Cairo B1 RPG
+# Phase 5D-4D.1 · Cairo B1 RPG
 
-[Español (Latinoamérica)](PHASE_5D_CAIRO_VALIDATION.es-419.md) · [Item ledger](PHASE_5D_CAIRO_VALIDATION.items.tsv) · [Independent contrasts](PHASE_5D_CAIRO_VALIDATION.contrasts.tsv) · [Audio quality](PHASE_5D_CAIRO_VOICE_QUALITY.json)
+[Español (Latinoamérica)](PHASE_5D_CAIRO_VALIDATION.es-419.md) · [Item ledger](PHASE_5D_CAIRO_VALIDATION.items.tsv) · [Independent contrasts](PHASE_5D_CAIRO_VALIDATION.contrasts.tsv) · [Audio quality](PHASE_5D_CAIRO_VOICE_QUALITY.json) · [Before and after](PHASE_5D_CAIRO_VALIDATION.corrections.tsv)
 
 Twelve of twenty adventures have passed independent review. Cairo is **candidate 13**. [Istanbul #46](https://github.com/togekk39/LingoQuest/pull/46) was accepted at `25db1fd62099478123fcc7e2c3ce67b19946817c` and merged at `453c48ea226dfe2a11b198e24dd7cb38fc842cf8`. The route still has 24 units and 83 lessons. Singapore keeps its existing reference card. The B1 exit belongs to Tokyo.
 
@@ -51,12 +51,61 @@ The [final message](../content/source/cairo-english.ts) requires the time, both 
 - “Use the north gate if you need the ramp” reverses the condition. It affects writing. “Unless you needs” in an otherwise recognizable rule affects agreement. `tell`, `ask` and `remind` distinguish functions. Both shared and repeated infinitives work in the reviewed sequence. A split infinitive can communicate the prohibition. A missing `to` can trigger a form repair with either `pass` or `event pass`.
 - A questioned assertion, contradiction or unverifiable response earns no unsupported success. The saved answer retains the learner's wording. The [engine tests](../packages/offline-engine/test/cairo.test.ts) inspect persisted evidence, retries, supported audio, pending errors and recovery. Guided success leaves independent work pending. A fresh confirmation and a different transfer eight simulated days later use the existing review clock.
 - Of 132 audited assessment records, 33 are in missions (27 independent activities, five rehearsals, one journal) and 99 are for practice and review. The optional track uses 12 grammar items, 12 cloze items and five readings. Existing teaching and independent evidence gates apply. Cloze evidence covers only the requested fragment. The shared 13-rank system and normal travel rules are unchanged.
-- The [validator](../scripts/cairo-validation.mjs) reproduces 258 ledger rows, 942 distinct grading checks and 206 additional question-boundary checks. The 160 independently written contrasts cover 40 targets, 22 communication-only responses, 42 contextual mismatches, 20 form errors and 36 ungradable responses. Tests apply them to source and installed content. The curriculum verifier checks all 34 teaching digests, 132 assessment digests, 29 challenges and 616 grading cases.
+- The [validator](../scripts/cairo-validation.mjs) checks 258 ledger rows, 1,448 grading cases and 206 further question boundaries. Curriculum verification checks 34 teaching digests, 132 assessments, 29 challenges and 686 grading cases. A compatibility check compares the outcome and target dimensions for 709 Core 7 models and clause variations. These checks overlap and should be reported separately.
+
+## Corrections against Core 7
+
+The [19-row comparison](PHASE_5D_CAIRO_VALIDATION.corrections.tsv) preserves submissions observed at `c030960b7f042cfb2aae561ffcad5776fc0f5982`. Each row gives the exact activity, stage, text, old and current outcome, errors, dimensions, effect on mastery and regression test. Replaying a correction for diagnosis never replaces a learner's text or score.
+
+| Finding | Core 7 | Core 8 |
+| --- | --- | --- |
+| P2-1 · `both` | Correct reversed blocks in confirmation and transfer went ungraded. | Each consequence stays with its condition in either order. Two *if* clauses earn writing and form credit. *Otherwise* earns communication credit. The delayed gate is south. Reversing the rule affects writing through `route_condition`. |
+| P2-1 · `sequence` | Confirmation rejected a repeated *to* and *wait outside after checking in*. | Shared and repeated *to*, *afterward* and chronological paraphrases work in every stage. Reversed chronology triggers `relay_order`. |
+| P2-2 · `pattern.cairo.sequence` | *Join the group after checking in* received credit under a definition specific to *and then*. | Option A credits a single skill, reporting ordered actions. No extra connector-specific success is inferred. |
+| P3-1 · `ban` | Adding *the exhibition area* could invalidate *to not*. A positive instruction could wrongly implicate Jules as the recipient. | *Remind … not to* earns the form. Direct speech, other reviewed verbs and *to not* communicate. A missing restriction triggers `briefing_detail`, reversed timing `relay_order`, reversed permission `relay_prohibition`, wrong recipient `relay_recipient` and a malformed negative report `reported_negative`. |
+
+[Shared frames](../content/source/instruction-frames.ts) store clause choices and one representative per frame. [Local facts](../content/source/cairo-instructions.ts) vary across Story, Study and both review paths. A complete response must match a single frame. The workshop accepts *start the workshop* with the coordinator's permission and gives writing credit only. Exhibition language cannot substitute for the workshop.
+
+### Why one ordered-instruction target
+
+The curriculum asks the learner to relay a sequence to someone else. The definition, Spanish explanation, examples, task and hint teach *tell + person + to*, with coordinated actions (including repeated *to*), *before + -ing* or *after + -ing*. The first action remains first in time, even when it comes second in the sentence. Direct instructions communicate without showing the report. A missing infinitive marker in a recognizable report can trigger `reported_form`. A correct report earns one writing and one grammar target. The same definition is required by practice, confirmation, changed transfer and the two applicable challenge prerequisites. Optional fragment scores stay separate.
+
+**No evidence migration.** All reviewed Core 7 sequence successes already demonstrate this broader skill. Retain their original material version, response, context and assistance. Do not infer which connective was used, retroactively reward an ungraded answer or create another success. Any future narrower skill will need new independent evidence. A completed Core 7 Story using *after checking in* is reopened under Core 8 and imported twice. Evidence, listening and reading history, mastery, completion, XP and stamps remain identical. Reference answers from cores 6, 7 and 8 remain guided under `cairo:6`.
+
+### Audit of the 15 targets
+
+The first three IDs have prefix `lq-cairo-instructions.`, the rest `pattern.cairo.`. Activities omit `cairo-`. W means independent writing, G grammar production, R reading and L listening with verified playback. P marks guided reading practice. Independent scores require a fresh unassisted attempt. Every scored main activity also has guided, fresh confirmation and delayed versions. The six W+G families have additional `-facts-` reviews for writing alone. The [item ledger](PHASE_5D_CAIRO_VALIDATION.items.tsv) gives the exact stage, source, prerequisites, answer and error targets for each version.
+
+| Target | Activities and dimensions | Fact or performance checked |
+| --- | --- | --- |
+| `unless` | time, sort, profiles (P), policy-read (R), unless (W+G) | Default and excluded case with *unless*. |
+| `relay` | transform (P), reference-read (R), relay-listen, jules-listen (L), relay (W+G) | *Tell* a named person to perform an action. |
+| `adapt` | simple (P), compare-read (R), final-listen (L), write (W) | Deliver the current briefing and check understanding. |
+| `negative` | both (W+G) | Pair both routes with affirmative and negative *if*. |
+| `ask` | ask (W) | Ask each visitor and the guide separately. |
+| `route` | profiles-listen (L), route-sam, route-luz (W) | Route each visitor using the confirmed need. |
+| `change` | original-read (R), notice-listen (L) | Identify which meeting details changed. |
+| `request` | request (W+G) | *Ask* the correct recipient to act. |
+| `ban` | ban (W+G) | *Remind* the recipient *not to* act before the stated limit. |
+| `sequence` | sequence (W+G) | Report both actions to the group in chronological order. |
+| `correction` | correction (W) | Correct Jules's assumption about the entrance. |
+| `check` | clarification-listen (L), clarify (W) | Answer the question and check understanding. |
+| `audience` | order, people (W) | Preserve sequence and explain the visitor routes. |
+| `coordinator` | coordinator (W) | Report the change and operational details to staff. |
+| `transfer` | workshop-listen (L), online (W), journal-free (self-check) | Adapt to remote attendance and explicit permission. |
+
+The other 14 definitions retain their scope. A taught pattern used as a reference for comprehension or writing does not confer a grammar receipt. Communication-only credit leaves the requested form open and does not complete a required NPC turn.
+
+## Reproducing the evidence
+
+The [independent fixtures](../packages/offline-engine/test/cairo-stage-probes.ts) cover 12 relationships. A swaps complete rules, B moves the result, C expands a contraction, D repeats *to*, E changes *before* to equivalent *after*, F contrasts direct and reported bans, G adds the object, H keeps a form error visible, I reverses the condition, J reverses chronology, K changes the recipient and L questions a required fact. Cases include omissions, contradictory routes, stale gates and wrong objects.
+
+There are **492 unique activity and response pairs**. The 160 inherited cases and 337 stage cases overlap in five pairs. Two inherited diagnoses now distinguish permission and missing timing. Stage cases cover 58 main, 92 guided, 92 confirmation and 95 delayed submissions. The combined set contains 153 targets, 93 communication-only responses, 135 contextual mismatches, 41 form errors and 70 ungradable responses. Expected results are authored separately from the grader. Source and installed assessments use the same fixtures. Engine tests restore a common attempt before each variant and inspect the persisted original text, dimensions, counters and pending errors. Repeated tokens leave receipts, character state and rewards unchanged.
 
 ## Offline delivery and review
 
-[Catalog v35](CHAPTER_PACKS.md) changes only Cairo. Core 7 retains `referenceRevision: 6`. Voice 3 supports Cores 6 and 7. The nine original identities, files, aliases and chunk survive unchanged. Eight additional files are shared and 167 recordings are new. All 348 playback requests resolve to packaged resources, including 28 formal listening prompts and 13 replies. The 184 distinct MP3s total 3,143,088 bytes. [Audio checks](PHASE_5D_VOICE_VALIDATION.md) include complete decoding, speaker and digest checks. Only completed playback for the current item and attempt can supply listening evidence. Transcript help remains supported practice.
+[Catalog v36](CHAPTER_PACKS.md) changes Cairo alone. Core 7 to 8 grows from 1,006,372 to 1,068,216 bytes. The canonical UTF-8 array of 132 exercise objects grows from 141,901 to 175,868 bytes. Including the surrounding steps it grows from 350,653 to 397,215 bytes. Voice 4 retains the 190 identities, 184 files, aliases and four chunks of Voice 3. Eight additional teaching recordings cover 14 new requests. All 362 requests resolve, including 28 formal listening prompts and 13 NPC replies. See [voice verification](PHASE_5D_VOICE_VALIDATION.md).
 
-The [390 × 844 browser tests](../tests/e2e/cairo.spec.ts) cover interrupted and corrupt downloads, retry, offline restart, both audience orders, evidence after assistance, export, restoration and the Singapore invitation. The [Istanbul flow](../tests/e2e/istanbul.spec.ts) enters through Maya's invitation. Repeated import preserves the chapter record. The Core 6 reference answer remains guided. Local checks passed all 413 Node tests, 11 Python voice tests and the earlier Toronto, London, Paris and Istanbul validators. Focused browser checks confirmed both orders, upgrade recovery and Study remediation. Review final CI and Android results on the draft PR for the specific commit.
+The [390 × 844 browser scenarios](../tests/e2e/cairo.spec.ts) cover a fresh installation, both 6/2 and 7/3 through interrupted and corrupt updates, retry, offline restart, both inquiry and audience orders, Spanish feedback tied to the attempt, direct Study, review, export and restoration. [Istanbul](../tests/e2e/istanbul.spec.ts) supplies the incoming invitation. Check the [draft PR](https://github.com/togekk39/LingoQuest/pull/47) for results and the development APK for the tested commit.
 
-Run `node scripts/cairo-validation.mjs --verify` after `npm run voices:audit`. Regenerate the ledgers with the same script without `--verify` only when reviewing changes. [Pack reproduction](CHAPTER_PACKS.md) includes the render and publication commands. Independent acceptance, listening for naturalness, physical Android checks and human assessment of spontaneous language remain open.
+Run `npm run voices:audit` followed by `node scripts/cairo-validation.mjs --verify`. Omit `--verify` only to regenerate the reviewed ledgers. Independent acceptance, physical Android testing, human listening, spontaneous language assessment and long-term retention remain open.

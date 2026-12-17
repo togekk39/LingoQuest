@@ -44,9 +44,12 @@ type Exercise = Extract<TravelStep, { type: 'exercise' }>;
 
 test.use({ viewport: { width: 390, height: 844 } });
 
-for (const [core, voice, version] of [[6, 2, 34]])
+for (const [core, voice, version] of [
+  [6, 2, 34],
+  [7, 3, 35],
+])
   test(
-    'Cairo retains ' + core + '/' + voice + ' on interruption, then verifies 7/3 offline',
+    'Cairo retains ' + core + '/' + voice + ' on interruption, then verifies 8/4 offline',
     async ({ page, request, context }) => {
       test.setTimeout(240_000);
       const old = await chapterRelease(id, request, '/chapter-packs/catalog-v' + version + '.json');
@@ -86,7 +89,7 @@ for (const [core, voice, version] of [[6, 2, 34]])
       await readyOfflineShell(page, context);
       await chapter(page);
       expect(await installation()).toEqual({ core, voice });
-      await expect(page.getByRole('button', exact(adventure))).toHaveCount(0);
+      await expect(page.getByRole('button', exact(adventure))).toHaveCount(core === 7 ? 1 : 0);
       const { speaker, en } = old.pack.lesson.dialogue[0];
       const media = findVoiceAsset(old.voices, id, {
         phrase: en,
@@ -103,7 +106,7 @@ for (const [core, voice, version] of [[6, 2, 34]])
       await play();
       await context.unroute('**' + manifest);
       await context.setOffline(false);
-      const corePath = '**/chapter-packs/7/cairo.json';
+      const corePath = '**/chapter-packs/8/cairo.json';
       await context.route(corePath, (r) =>
         r.fulfill({
           body: JSON.stringify({ ...current.pack, revision: 17 }),
@@ -111,19 +114,19 @@ for (const [core, voice, version] of [[6, 2, 34]])
         }),
       );
       const corrupt = page.waitForResponse(
-        (r) => new URL(r.url()).pathname === '/chapter-packs/7/cairo.json',
+        (r) => new URL(r.url()).pathname === '/chapter-packs/8/cairo.json',
       );
       await page.reload();
       await corrupt;
       await chapter(page);
-      await expect(page.getByRole('button', exact(adventure))).toHaveCount(0);
+      await expect(page.getByRole('button', exact(adventure))).toHaveCount(core === 7 ? 1 : 0);
       expect(await installation()).toEqual({ core, voice });
       await play();
       await context.unroute(corePath);
       await page.reload();
       await expect
         .poll(installation, { timeout: initialChapterTimeout })
-        .toEqual({ core: 7, voice: 3 });
+        .toEqual({ core: 8, voice: 4 });
       await readyOfflineShell(page, context);
       await page.reload();
       await chapter(page);
@@ -134,16 +137,31 @@ for (const [core, voice, version] of [[6, 2, 34]])
     },
   );
 
-for (const [error, response, explanation] of [
+for (const [name, target, error, response, explanation, guided, confirm, later] of [
   [
+    'relay',
+    'lq-cairo-instructions.relay',
     'reported_form',
     'Tell Jules bring the event pass.',
     'Coloca a la persona justo después de tell',
+    'Tell Luz to bring the equipment.',
+    'Tell Sam to show the ticket.',
+    'Tell Ana to wait inside.',
+  ],
+  [
+    'sequence',
+    'pattern.cairo.sequence',
+    'reported_form',
+    'Tell them check in first and then to join the group.',
+    'Coloca a la persona justo después de tell',
+    'Tell them to go inside after showing the ticket.',
+    'Tell them to check in first and then to wait outside.',
+    'Tell them to leave the equipment before joining the group.',
   ],
 ] as const)
   test(
     'Cairo direct Study repairs a reported instruction and confirms independently offline · ' +
-      error,
+      name,
     async ({ page, request, context }) => {
       test.setTimeout(240_000);
       const { pack } = await chapterRelease(id, request);
@@ -159,15 +177,14 @@ for (const [error, response, explanation] of [
       await click(page, 'Practicar las misiones');
       await click(page, mission.title);
       for (const step of mission.steps) {
-        if (step.id === 'cairo-relay') break;
+        if (step.id === 'cairo-' + name) break;
         if (await teach(page, mission, step)) continue;
         if (step.type !== 'exercise') throw Error(step.id);
         await answer(page, step, 'study');
       }
-      const target = 'lq-cairo-instructions.relay';
       const mastery = async () =>
         getUnifiedMastery((await state(page)).unifiedLearning, target, 'grammar_production');
-      const input = field(page, 'cairo-relay');
+      const input = field(page, 'cairo-' + name);
       const token = (await progress(page))!.study!.active!.token;
       await input.fill(response);
       await input.press('Enter');
@@ -202,13 +219,20 @@ for (const [error, response, explanation] of [
         .getByRole('button', { name: /^Abrir repaso rápido:/ })
         .click();
       await expect(page.getByText('Revisa esta idea', { exact: true })).toBeVisible();
-      const base = 'cairo-relay-';
+      const base = 'cairo-' + name + '-';
       for (const [stage, text] of [
-        ['guided', 'Tell Luz to bring the equipment.'],
-        ['confirm', 'Tell Sam to show the ticket.'],
+        ['guided', guided],
+        ['confirm', confirm],
       ]) {
         await field(page, base + stage).fill(text);
         await click(page, 'Comprobar respuesta');
+        await expect
+          .poll(async () =>
+            (await state(page)).unifiedLearning.evidence
+              .filter((e) => e.exerciseId === base + stage && e.activity === 'answer')
+              .map((e) => e.outcome),
+          )
+          .toEqual(['target']);
         await expect(page.getByText('¡Muy bien!', { exact: true })).toBeVisible();
         if (stage === 'guided') {
           expect(await mastery()).toMatchObject(pending);
@@ -240,7 +264,7 @@ for (const [error, response, explanation] of [
         .getByTestId('learning-review-grammar_production:' + target)
         .getByRole('button', { name: /^Abrir repaso rápido:/ })
         .click();
-      await field(page, base + 'later').fill('Tell Ana to wait inside.');
+      await field(page, base + 'later').fill(later);
       await click(page, 'Comprobar respuesta');
       await expect(page.getByTestId('answer-feedback')).toBeVisible();
       const transfer = (await state(page)).unifiedLearning.evidence.filter(
@@ -285,7 +309,7 @@ async function answer(
         assetId: asset.assetId,
         digest: asset.asset.sha256,
         mode: 'independent',
-        revision: 3,
+        revision: 4,
       });
     }
   }
@@ -303,6 +327,8 @@ async function answer(
     source,
     outcome: step.exercise.ungradable ? 'ungradable' : 'target',
   });
+  if (['cairo-both', 'cairo-sequence', 'cairo-ban'].includes(step.id))
+    expect(evidence?.targets.map((t) => t.dimension)).toEqual(['writing', 'grammar_production']);
   if (!step.exercise.ungradable)
     expect(evidence?.independent, step.id).toBe(!step.exercise.learning?.guided && !retry);
   if (voices && (step.storyReplies || step.storyReply)) {
@@ -388,7 +414,14 @@ for (const reverse of [false, true]) {
       await expect(page.getByTestId('story-hotspot-cairo-incoming')).toHaveCount(0);
       await choice(page, 'close');
       const briefing = async () => (await progress(page))!.travel.briefing!;
-      async function wrong(step: Exercise, text: string, outcome: string, dimension?: string) {
+      async function wrong(
+        step: Exercise,
+        text: string,
+        outcome: string,
+        dimension?: string,
+        error?: string,
+        explanation?: string,
+      ) {
         const before = await briefing(),
           token = (await progress(page))!.travel.active!.token;
         await field(page, step.id).fill(text);
@@ -398,6 +431,11 @@ for (const reverse of [false, true]) {
         await expect
           .poll(receipt)
           .toMatchObject({ outcome, targets: dimension ? [{ dimension }] : [] });
+        const feedback = page.getByTestId('answer-feedback');
+        await expect(feedback).toBeVisible();
+        if (explanation) await expect(feedback).toContainText(explanation);
+        if (error) expect((await receipt())?.error).toBe(error);
+        expect((await progress(page))!.travel.active!.token).toBe(token);
         expect(await briefing()).toEqual(before);
         await expect(page.getByRole('button', exact('Seguir la historia'))).toHaveCount(0);
         await retryStory(page, step.id, token);
@@ -489,12 +527,89 @@ for (const reverse of [false, true]) {
             );
             retry = true;
           }
+          if (step.id === 'cairo-both' && reverse) {
+            await wrong(
+              step,
+              "If you need the ramp, use the north gate. If you don't need the ramp, use the main entrance.",
+              'context_mismatch',
+              'writing',
+              'route_condition',
+              'Comprueba si la condición',
+            );
+            await wrong(
+              step,
+              'Use the main entrance if you need the ramp.',
+              'context_mismatch',
+              'writing',
+              'route_condition',
+              'Comprueba si la condición',
+            );
+            retry = true;
+          }
+          if (step.id === 'cairo-sequence' && reverse) {
+            await wrong(
+              step,
+              'Tell them to join the group before checking in.',
+              'context_mismatch',
+              'writing',
+              'relay_order',
+              'El orden cambió',
+            );
+            retry = true;
+          }
+          if (step.id === 'cairo-ban' && reverse) {
+            await wrong(
+              step,
+              'Remind Sam not to enter the exhibition area before check-in.',
+              'context_mismatch',
+              'writing',
+              'relay_recipient',
+              'Verifica a quién',
+            );
+            await wrong(
+              step,
+              'Remind Jules to enter the exhibition area before check-in.',
+              'context_mismatch',
+              'writing',
+              'relay_prohibition',
+              'acción prohibida',
+            );
+            await wrong(
+              step,
+              "Tell Jules don't enter the exhibition area before check-in.",
+              'incorrect',
+              'grammar_production',
+              'reported_negative',
+              'Para transmitir una prohibición',
+            );
+            await wrong(
+              step,
+              'Remind Jules to not enter the exhibition area before check-in.',
+              'communication_only',
+              'writing',
+              undefined,
+              'La idea se entiende',
+            );
+            const learning = (await state(page)).unifiedLearning;
+            expect(
+              getUnifiedMastery(learning, 'pattern.cairo.ban', 'grammar_production').pendingErrors,
+            ).toEqual(['reported_negative']);
+            retry = true;
+          }
+          const variants: Record<string, string> = {
+            'cairo-both':
+              'Use the main entrance if you need the ramp. If you do not need the ramp, use the north gate.',
+            'cairo-sequence': reverse
+              ? 'Tell them to join the group after checking in.'
+              : 'Tell them to check in first and then to join the group.',
+            'cairo-ban': 'Please remind Jules not to enter the exhibition area before check-in.',
+          };
           const text =
             step.briefingTurn === 'write'
               ? finalMessage
               : step.exercise.ungradable
                 ? 'The workshop is in Room Seven at nine thirty. Ana, join online. Send your confirmation. Open the link. Wait for permission before you start. Is that clear?'
-                : undefined;
+                : variants[step.id];
           await answer(page, step, 'story', voices, text, false, retry);
         }
         const finish = page.getByTestId('story-encounter-finish');

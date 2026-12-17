@@ -1,3 +1,5 @@
+import { factInstructions } from './cairo-instructions';
+import type { Frame } from './instruction-frames';
 import type { LearningError } from '@lingoquest/contracts';
 import type { BriefingTurn } from '@lingoquest/course-pack';
 import type {
@@ -15,7 +17,6 @@ import {
 } from './cairo-lessons';
 
 export const practice: TravelExerciseStep[] = [];
-type Frame = string[][];
 type Item = {
   prompt: string;
   answers: string[];
@@ -48,7 +49,13 @@ export function make(link: Link, data: Item, stage: Stage): TravelExerciseStep {
   const task = { targetId, dimension: skill } as const,
     grammar = { targetId, dimension: 'grammar_production' } as const;
   const targets = form ? [task, grammar] : [task];
-  const errors: LearningError[] = form ? [form, fact] : [fact];
+  const facts: LearningError[] =
+    key === 'ban'
+      ? [fact, 'relay_prohibition', 'relay_order', 'briefing_detail']
+      : key === 'sequence'
+        ? [fact, 'relay_recipient', 'briefing_detail']
+        : [fact];
+  const errors: LearningError[] = form ? [form, ...facts] : facts;
   const options = other?.slice();
   const position = [...id].reduce((n, c) => n + c.charCodeAt(0), 0) % 3;
   options?.splice(position, 0, answers[0]);
@@ -67,7 +74,10 @@ export function make(link: Link, data: Item, stage: Stage): TravelExerciseStep {
     targets,
     ...(written && {
       answerEvidence: [{ answers, targets }],
-      errorTargets: { [fact]: [task], ...(form && { [form]: [grammar] }) },
+      errorTargets: {
+        ...Object.fromEntries(facts.map((error) => [error, [task]])),
+        ...(form && { [form]: [grammar] }),
+      },
     }),
     ...(stage === 'main' && { requiredReply: true as const }),
     ...(audio && { audio, transcript: audio, listeningButton: 'Escuchar el mensaje' }),
@@ -117,7 +127,7 @@ export function make(link: Link, data: Item, stage: Stage): TravelExerciseStep {
               : 'production',
         errors,
         ...(guided && { guided: true as const }),
-        ...(review && { remediates: [form ?? fact] }),
+        ...(review && { remediates: form ? [form] : facts }),
         ...(options && {
           optionErrors: Object.fromEntries(
             options.flatMap((_, i) => (i === position ? [] : [[String(i), fact]])),
@@ -127,7 +137,7 @@ export function make(link: Link, data: Item, stage: Stage): TravelExerciseStep {
     },
   };
 }
-const factPractice: Record<string, [string, string][]> = {
+const basicFacts: Record<string, [string, string][]> = {
   unless: [
     [
       'Condición nueva. Esperar aquí a menos que se tenga pase digital.',
@@ -142,20 +152,6 @@ const factPractice: Record<string, [string, string][]> = {
       'Use the main entrance unless you have a digital pass.',
     ],
   ],
-  both: [
-    [
-      'Con pase, entrar. Sin pase, esperar aquí.',
-      'If you have a pass, go inside. If you do not have a pass, wait here.',
-    ],
-    [
-      'Sin boleto, esperar aquí. Con boleto, usar el acceso sur.',
-      'If you do not have a ticket, wait here. If you have a ticket, use the south gate.',
-    ],
-    [
-      'Con pase digital, usar la entrada principal. Sin pase digital, esperar afuera.',
-      'If you have a digital pass, use the main entrance. If you do not have a digital pass, wait outside.',
-    ],
-  ],
   relay: [
     ['Dile a Sam que espere adentro.', 'Tell Sam to wait inside.'],
     ['Dile a Ben que traiga el equipo.', 'Tell Ben to bring the equipment.'],
@@ -166,41 +162,22 @@ const factPractice: Record<string, [string, string][]> = {
     ['Pídele a Jules que espere adentro.', 'Ask Jules to wait inside.'],
     ['Pídele a Ana que muestre el pase.', 'Ask Ana to show the pass.'],
   ],
-  sequence: [
-    [
-      'Diles que primero se registren y luego esperen adentro.',
-      'Tell them to check in first and then wait inside.',
-    ],
-    [
-      'Diles que primero muestren el pase y luego entren.',
-      'Tell them to show the pass first and then go inside.',
-    ],
-    [
-      'Diles que primero dejen el equipo y luego se registren.',
-      'Tell them to leave the equipment first and then check in.',
-    ],
-  ],
-  ban: [
-    [
-      'Recuérdale a Ana que no entre antes de la señal.',
-      'Remind Ana not to enter before the signal.',
-    ],
-    [
-      'Recuérdale a Ben que no empiece antes de la señal.',
-      'Remind Ben not to start before the signal.',
-    ],
-    [
-      'Recuérdale a Sam que no entre antes del registro.',
-      'Remind Sam not to enter before check-in.',
-    ],
-  ],
+};
+const factPractice: Record<string, Item[]> = {
+  ...Object.fromEntries(
+    Object.entries(basicFacts).map(([name, rows]) => [
+      name,
+      rows.map(([prompt, text]) => ({ prompt, answers: [text] })),
+    ]),
+  ),
+  ...factInstructions,
 };
 export function series(link: Link, items: Item[]) {
   if (items.length !== 4) throw Error(link.name);
   const stages = ['guided', 'confirm', 'later'] as const;
   if (link.form) {
     for (const [i, stage] of stages.entries()) {
-      const [prompt, text] = factPractice[link.name][i];
+      const item = factPractice[link.name][i];
       practice.push(
         make(
           {
@@ -209,7 +186,7 @@ export function series(link: Link, items: Item[]) {
             name: link.name + '-facts',
             feedback: 'Comprueba las personas, las condiciones y el orden del mensaje.',
           },
-          { prompt, answers: [text] },
+          item,
           stage,
         ),
       );
@@ -239,21 +216,6 @@ export function meaning(
       ...(mode === 'read' ? { passage: source } : { audio: source }),
     })),
   );
-}
-export function message(
-  prompt: string,
-  frames: Frame[],
-  mismatch?: string[],
-  partial?: Frame[],
-): Item {
-  const model = (f: Frame) => f.map((s) => s[0]).join(' ');
-  return {
-    prompt,
-    frames: [...frames, ...(partial ?? [])],
-    answers: frames.map(model),
-    mismatch,
-    ...(partial && { alternatives: partial.map(model) }),
-  };
 }
 export const sentence = (
   prompt: string,

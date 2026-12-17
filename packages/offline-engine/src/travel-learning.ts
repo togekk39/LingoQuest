@@ -90,7 +90,9 @@ const stageRank: Record<LearningStage, number> = {
 export const learningErrorFeedback: Record<LearningError, string> = {
   briefing_detail: 'Compara cada dato con el aviso vigente y comprueba qué falta.',
   route_condition: 'Comprueba si la condición se cumple. Unless excluye ese caso, if lo incluye.',
-  relay_order: 'Identifica qué ocurre primero y qué acción debe esperar.',
+  relay_order: 'El orden cambió. Comprueba qué sucede antes y qué debe esperar.',
+  relay_prohibition:
+    'El mensaje da permiso para una acción prohibida. Conserva la negación y el límite de tiempo.',
   relay_recipient: 'Verifica a quién se dirige la indicación y qué debe hacer.',
   condition_agreement: 'Después de you usa need o have. No agregues una s.',
   reported_form:

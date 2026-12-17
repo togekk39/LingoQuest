@@ -32,13 +32,21 @@ const { cairoProbes } = await tsImport(
   '../packages/offline-engine/test/cairo-probes.ts',
   import.meta.url,
 );
-const before = catalog(34),
-  after = catalog(35);
+const reference = catalog(34),
+  before = catalog(35),
+  after = catalog(36);
+assert.equal(
+  sha256Hex(read(packs + 'catalog-v35.json')),
+  '11aa5919eebd7e0981af8c9f601259263c0b47d9425e35375bf0078b67f10b3c',
+);
 const entry = after.cairo,
   prior = before.cairo;
 assert.equal(Object.keys(after).length, 20);
 for (const id of Object.keys(before))
-  if (id !== 'cairo') assert.deepEqual(after[id], before[id], id);
+  if (id !== 'cairo') {
+    assert.deepEqual(after[id], before[id], id);
+    assert.deepEqual(before[id], reference[id], id);
+  }
 function verified(path, metadata) {
   const bytes = read(packs + path);
   assert.equal(sha256Hex(bytes), metadata.sha256);
@@ -46,26 +54,38 @@ function verified(path, metadata) {
   return bytes;
 }
 
-const original = parseChapterPack(verified('6/cairo.json', prior), 'cairo');
-const core = parseChapterPack(verified('7/cairo.json', entry), 'cairo');
-assert.equal(core.referenceRevision, 6);
-for (const key of ['lesson', 'additionalLessons', 'unit'])
-  assert.deepEqual(original[key], core[key]);
-for (const [id, image] of Object.entries(original.images)) assert.deepEqual(core.images[id], image);
-const previousVoices = parseVoicePackManifest(
-  verified('voice/cairo/2.json', prior.voicePack),
-  prior.voicePack,
-);
-const voices = parseVoicePackManifest(
-  verified('voice/cairo/3.json', entry.voicePack),
-  entry.voicePack,
-);
-assert.deepEqual(voices.compatibleChapters.cairo, [6, 7]);
-for (const [id, asset] of Object.entries(previousVoices.assets))
-  assert.deepEqual(voices.assets[id], asset);
-for (const [key, id] of Object.entries(previousVoices.aliases.cairo))
-  assert.equal(voices.aliases.cairo[key], id);
-assert.deepEqual(voices.chunks.slice(0, previousVoices.chunks.length), previousVoices.chunks);
+const original = parseChapterPack(verified('6/cairo.json', reference.cairo), 'cairo');
+const previous = parseChapterPack(verified('7/cairo.json', prior), 'cairo');
+const core = parseChapterPack(verified('8/cairo.json', entry), 'cairo');
+for (const current of [previous, core]) {
+  assert.equal(current.referenceRevision, 6);
+  for (const key of ['lesson', 'additionalLessons', 'unit'])
+    assert.deepEqual(original[key], current[key]);
+  for (const [id, image] of Object.entries(original.images))
+    assert.deepEqual(current.images[id], image);
+}
+assert.deepEqual(previous.story.chapter.briefing, core.story.chapter.briefing);
+const manifest = (meta) =>
+  parseVoicePackManifest(
+    verified('voice/cairo/' + meta.voicePack.revision + '.json', meta.voicePack),
+    meta.voicePack,
+  );
+const previousVoices = manifest(prior),
+  voices = manifest(entry);
+assert.deepEqual(previousVoices.compatibleChapters.cairo, [6, 7]);
+assert.deepEqual(voices.compatibleChapters.cairo, [6, 7, 8]);
+const historical = manifest(reference.cairo);
+assert.equal(Object.keys(historical.assets).length, 9);
+assert.equal(historical.chunks.length, 1);
+for (const [from, to] of [
+  [historical, previousVoices],
+  [previousVoices, voices],
+]) {
+  for (const [id, asset] of Object.entries(from.assets)) assert.deepEqual(to.assets[id], asset);
+  for (const [key, id] of Object.entries(from.aliases.cairo))
+    assert.equal(to.aliases.cairo[key], id);
+  assert.deepEqual(to.chunks.slice(0, from.chunks.length), from.chunks);
+}
 const reportPath = 'docs/PHASE_5D_CAIRO_VOICE_QUALITY.json';
 const report = JSON.parse(read(reportPath));
 for (const [id, review] of Object.entries(report.quality))
@@ -95,17 +115,22 @@ const reuse = {
   retainedQualityRecords: Object.keys(report.quality).filter((id) => previousVoices.assets[id])
     .length,
   verifiedQualityRecords: Object.keys(report.quality).length,
-  reusedFromOtherChapters: files.filter((hash) => existingFiles.has(hash)).length - assets.length,
-  playbackRequests: 348,
+  reusedFromOtherChapters:
+    files.filter((hash) => existingFiles.has(hash)).length -
+    new Set(assets.map((a) => a.sha256)).size,
+  playbackRequests: 362,
   formalListening: 28,
   assetBytes: entry.voicePack.totalAssetBytes,
 };
 
-assert.equal(reuse.retainedIdentities, 9);
-assert.equal(reuse.retainedChunks, 1);
-assert.equal(reuse.distinctFiles, 184);
-assert.equal(reuse.verifiedQualityRecords, 178);
-assert.equal(voices.chunks.length, 4);
+assert.equal(reuse.retainedIdentities, 190);
+assert.equal(reuse.retainedFiles, 184);
+assert.equal(reuse.retainedQualityRecords, 178);
+assert.equal(reuse.newRecordings, 8);
+assert.equal(reuse.retainedChunks, 4);
+assert.equal(reuse.distinctFiles, 192);
+assert.equal(reuse.verifiedQualityRecords, 186);
+assert.equal(voices.chunks.length, 5);
 for (const [id, review] of Object.entries(report.quality)) {
   assert.equal(review.status, 'automated-verified');
   assert.equal(review.voiceProfileId, voices.assets[id].profileId);
@@ -124,6 +149,39 @@ if (process.argv.includes('--verify')) assert.deepEqual(report.reuse, reuse);
 else writeFileSync(new URL(reportPath, root), JSON.stringify({ ...report, reuse }, null, 2) + '\n');
 const { chapter, practice, audit, supportingLessons: lessons, challenges, adventure } = core.story;
 
+const sequenceId = 'pattern.cairo.sequence';
+const sequence = audit.definitions.find((d) => d.id === sequenceId);
+const oldSequence = previous.story.audit.definitions.find((d) => d.id === sequenceId);
+assert.deepEqual(oldSequence.forms, ['tell + person + to + verb + and then + verb']);
+assert.deepEqual(sequence.forms, [
+  'tell + person + to + ordered actions (and then (to) / and (to) ... afterward / before + -ing / after + -ing)',
+]);
+for (const marker of ['and then', 'and to', 'before joining', 'after checking'])
+  assert.ok(
+    sequence.examples.some((e) => e.en.includes(marker)),
+    marker,
+  );
+const exerciseSteps = (story) =>
+  [...story.chapter.missions.flatMap((m) => m.steps), ...story.practice].filter((s) => s.exercise);
+for (const source of [previous, core]) {
+  const items = exerciseSteps(source.story);
+  assert.equal(items.length, 132);
+  console.log(
+    'Core',
+    source.revision,
+    'bytes',
+    source === previous ? prior.sizeBytes : entry.sizeBytes,
+    'exercises / ejercicios',
+    Buffer.byteLength(canonicalStringify(items.map((s) => s.exercise))),
+    'steps / pasos',
+    Buffer.byteLength(canonicalStringify(items)),
+  );
+}
+const uses = [...exerciseSteps(core.story), ...Object.values(audit.challenges)].flatMap((s) =>
+  s.requires.filter((r) => r.id === sequenceId),
+);
+assert.ok(uses.length > 7);
+for (const ref of uses) assert.equal(ref.form, sequence.forms[0]);
 const formErrors = new Set(['reported_form', 'reported_negative', 'condition_agreement']);
 const { briefing } = chapter;
 assert.equal(briefing.original.minute, 840);
@@ -298,7 +356,7 @@ const rows = [
     'error_repair_error_refuerzo',
     'help_ayuda',
     'npc_replies_respuestas',
-    'voice_3_asset_ids_audios',
+    'voice_4_asset_ids_audios',
     'accepted_evidence_evidencia_aceptada',
     'turn_turno',
     'error_targets_objetivos_por_error',
@@ -315,6 +373,33 @@ const written = new Map(
   [...mixed, ...practice.filter((s) => s.exercise.briefingEnglish)].map((s) => [s.id, s]),
 );
 
+// Keep historical phrasing and evidence scope separate from the independent contrast bank.
+// Separa las expresiones y dimensiones históricas del banco de contrastes independiente.
+let retained = 0;
+for (const old of exerciseSteps(previous.story).filter((s) => s.exercise.briefingEnglish)) {
+  const ex = old.exercise;
+  const current = written.get(old.id);
+  const samples = new Set([
+    ...ex.acceptedAnswers,
+    ...(ex.communicationOnly?.answers ?? []),
+    ...(ex.contextMismatch?.answers ?? []),
+  ]);
+  for (const frame of ex.messageFrames ?? [])
+    for (const [i, slot] of frame.entries())
+      for (const value of slot)
+        samples.add(frame.map((phrases, j) => (i === j ? value : phrases[0])).join(' '));
+  for (const text of samples) {
+    const expected = assessBriefing(old, { text });
+    const actual = assessBriefing(current, { text });
+    assert.deepEqual(
+      [actual.outcome, actual.targets],
+      [expected.outcome, expected.targets],
+      old.id + ' ' + text,
+    );
+    retained++;
+  }
+}
+console.log(retained, 'Core 7 samples / muestras del núcleo 7');
 const independent = cairoProbes();
 const contrasts = [
   [
@@ -326,12 +411,52 @@ const contrasts = [
     'targets_objetivos',
     'turn_turno',
     'effect_efecto',
+    'stage_etapa',
+    'relationship_relación',
   ],
 ];
 const diagnostics = new Map(),
   boundaries = new Map(),
   roles = new Map();
-for (const { name, text, outcome, error } of independent) {
+const stageOf = (id) => id.match(/-(guided|confirm|later)$/)?.[1] ?? 'main';
+const effectOf = (outcome, id, error) =>
+  error
+    ? 'pending / pendiente'
+    : outcome === 'communication_only'
+      ? 'communication / comunicación'
+      : outcome !== 'target'
+        ? 'unchanged / sin cambios'
+        : stageOf(id) === 'guided'
+          ? 'assisted / con ayuda'
+          : stageOf(id) === 'later'
+            ? 'transfer / transferencia'
+            : 'independent / independiente';
+const crossStage = independent.filter((p) => p.relation);
+assert.deepEqual([...new Set(crossStage.map((p) => p.relation))].sort(), [...'ABCDEFGHIJKL']);
+for (const family of ['both', 'sequence', 'ban'])
+  for (const suffix of [
+    '',
+    '-guided',
+    '-confirm',
+    '-later',
+    '-facts-guided',
+    '-facts-confirm',
+    '-facts-later',
+  ]) {
+    const cases = crossStage.filter((p) => p.name === family + suffix);
+    for (const result of ['target', 'communication_only', 'context_mismatch', 'ungradable'])
+      assert.ok(
+        cases.some((p) => p.outcome === result),
+        family + suffix + ' ' + result,
+      );
+    if (!suffix.startsWith('-facts'))
+      assert.ok(
+        cases.some((p) => p.outcome === 'incorrect'),
+        family + suffix,
+      );
+  }
+console.log(crossStage.length, 'cross-stage cases / casos entre etapas, A–L');
+for (const { name, text, outcome, error, relation } of independent) {
   const step = written.get('cairo-' + name);
   const result = assessBriefing(step, { text });
   assert.deepEqual([result.outcome, result.error], [outcome, error], name + ' ' + text);
@@ -351,21 +476,151 @@ for (const { name, text, outcome, error } of independent) {
     error ?? '',
     list(targets.map((t) => t.targetId + '[' + t.dimension + ']')),
     step.briefingTurn ?? '',
-    error
-      ? 'pending / pendiente'
-      : outcome === 'target'
-        ? 'independent / independiente'
-        : outcome === 'communication_only'
-          ? 'communication / comunicación'
-          : 'unchanged / sin cambios',
+    effectOf(outcome, step.id, error),
+    stageOf(step.id),
+    relation ?? 'original',
   ]);
   diagnostics.set(step.id, (diagnostics.get(step.id) ?? 0) + 1);
 }
+// Frozen observations from c030960, before changing either content or diagnostics.
+// Resultados de c030960 antes de modificar el contenido y los diagnósticos.
+const originalResults = [
+  [
+    'both-guided',
+    "Go inside if you have a ticket. Wait outside if you don't have a ticket.",
+    'ungradable',
+    '-',
+    '',
+  ],
+  [
+    'both-confirm',
+    'If you have a digital pass, go inside. If you do not have a digital pass, use the desk.',
+    'ungradable',
+    '-',
+    '',
+  ],
+  [
+    'both-later',
+    'If you need the ramp, use the main entrance. If you do not need the ramp, use the south gate.',
+    'ungradable',
+    '-',
+    '',
+  ],
+  [
+    'both-confirm',
+    'If you have a digital pass, go inside. Otherwise, use the desk.',
+    'ungradable',
+    '-',
+    '',
+  ],
+  [
+    'both-confirm',
+    "If you have a digital pass, use the desk. If you don't have a digital pass, go inside.",
+    'ungradable',
+    '-',
+    '',
+  ],
+  [
+    'sequence',
+    'Tell them to join the group after checking in.',
+    'target',
+    '-',
+    'writing,grammar_production',
+  ],
+  ['sequence-guided', 'Tell them to show the ticket before going inside.', 'ungradable', '-', ''],
+  [
+    'sequence-confirm',
+    'Tell them to check in first and then to wait outside.',
+    'ungradable',
+    '-',
+    '',
+  ],
+  ['sequence-confirm', 'Tell them to wait outside after checking in.', 'ungradable', '-', ''],
+  ['sequence-confirm', 'Tell them to wait outside before checking in.', 'ungradable', '-', ''],
+  [
+    'sequence-later',
+    'Tell them to join the group after leaving the equipment.',
+    'ungradable',
+    '-',
+    '',
+  ],
+  ['ban', 'Remind Jules to not enter the exhibition area before check-in.', 'ungradable', '-', ''],
+  ['ban', "Tell Jules don't enter the exhibition area before check-in.", 'ungradable', '-', ''],
+  [
+    'ban',
+    'Remind Jules to enter before check-in.',
+    'context_mismatch',
+    'relay_recipient',
+    'writing',
+  ],
+  [
+    'ban',
+    'Remind Jules not to enter the exhibition area after check-in.',
+    'context_mismatch',
+    'relay_recipient',
+    'writing',
+  ],
+  ['ban', 'Remind Jules to enter the exhibition area.', 'ungradable', '-', ''],
+  ['ban-guided', 'Tell Sam not to start before the signal.', 'ungradable', '-', ''],
+  ['ban-confirm', "Luz, don't enter before the signal.", 'ungradable', '-', ''],
+  ['ban-later', 'Ask the group to not start before check-in.', 'ungradable', '-', ''],
+];
+const corrections = [
+  [
+    'finding_hallazgo',
+    'item_id',
+    'stage_etapa',
+    'response_respuesta',
+    'core_7',
+    'error_7',
+    'dimensions_7',
+    'core_8',
+    'error_8',
+    'dimensions_8',
+    'mastery_dominio',
+    'test_prueba',
+  ],
+];
+for (const [name, response, beforeOutcome, beforeError, dimensions] of originalResults) {
+  const id = 'cairo-' + name;
+  const match = contrasts.find((c) => c[0] === id && c[1] === response);
+  assert.ok(match, id + ' ' + response);
+  const result = assessBriefing(written.get(id), { text: response });
+  const finding = name === 'sequence' ? 'P2-2' : name.startsWith('ban') ? 'P3-1' : 'P2-1';
+  const path = name.startsWith('sequence')
+    ? 'reported_form'
+    : name.startsWith('ban')
+      ? 'reported_negative'
+      : 'condition_agreement';
+  corrections.push([
+    finding,
+    id,
+    stageOf(id),
+    response,
+    beforeOutcome,
+    beforeError,
+    dimensions || '-',
+    result.outcome,
+    result.error ?? '-',
+    result.targets.map((t) => t.dimension).join(',') || '-',
+    match[7],
+    stageOf(id) === 'main'
+      ? 'cairo.test.ts · Persisted evidence for independent submissions'
+      : 'cairo.test.ts · Stored cross-stage review · ' + path,
+  ]);
+}
+const correctionFile = 'docs/PHASE_5D_CAIRO_VALIDATION.corrections.tsv';
+const correctionData = corrections.map((r) => r.join('\t')).join('\n') + '\n';
+if (process.argv.includes('--verify'))
+  assert.ok(read(correctionFile) === correctionData, correctionFile);
+else writeFileSync(new URL(correctionFile, root), correctionData);
+
 const formal = {
   'lq-cairo-instructions.unless': /\bunless you (?:need|have)\b/i,
   'pattern.cairo.negative': /^(?=.*\bif you (?:don't|do not)\b)(?=.*\bif you (?:need|have)\b)/i,
   'lq-cairo-instructions.relay': /^tell (?:Jules|Sam|Luz|Ana) to (?:bring|show|wait)\b/i,
-  'pattern.cairo.sequence': /^tell them to (?:check|join|show|leave)\b/i,
+  'pattern.cairo.sequence':
+    /^tell them to (?:first )?(?:check|join|show|leave|wait|go)\b.* (?:and then |then |and .+ afterward|(?:before|after) \w+ing\b)/i,
   'pattern.cairo.request': /^ask (?:the group|Jules|Luz|Ben) to (?:wait|bring|show)\b/i,
   'pattern.cairo.ban': /^remind (?:Jules|Sam|Luz|the group) not to (?:enter|start)\b/i,
 };
@@ -411,6 +666,11 @@ function grading(ex, answer, outcome) {
   }
   checks++;
 }
+function frameOutcome(ex, frame) {
+  const first = frame.map((slot) => slot[0]).join(' ');
+  if (ex.contextMismatch?.answers.includes(first)) return 'context_mismatch';
+  return ex.communicationOnly?.answers.includes(first) ? 'communication_only' : 'target';
+}
 function record(
   path,
   id,
@@ -437,13 +697,7 @@ function record(
           const text = frame
             .map((phrases, i) => (index === i ? alternative : phrases[0]))
             .join(' ');
-          grading(
-            ex,
-            { text },
-            ex.communicationOnly?.answers.includes(frame.map((slot) => slot[0]).join(' '))
-              ? 'communication_only'
-              : 'target',
-          );
+          grading(ex, { text }, frameOutcome(ex, frame));
         }
       }
     }
@@ -455,13 +709,7 @@ function record(
       negative.push(contradiction);
       for (const frame of ex.messageFrames ?? []) {
         const last = frame.map((part) => part.at(-1)).join(' ');
-        grading(
-          ex,
-          { text: last },
-          ex.communicationOnly?.answers.includes(frame.map((part) => part[0]).join(' '))
-            ? 'communication_only'
-            : 'target',
-        );
+        grading(ex, { text: last }, frameOutcome(ex, frame));
       }
     }
     for (const text of ex.contextMismatch?.answers ?? []) grading(ex, { text }, 'context_mismatch');

@@ -31,7 +31,8 @@ const root = new URL('../../../apps/mobile/public/chapter-packs/', import.meta.u
 const read = (path: string) => readFileSync(new URL(path, root), 'utf8');
 const bundle = JSON.parse(read('../../src/content/bundled-course.json'));
 const content = { ...bundle.payload, courseVersion: bundle.manifest.version } as CourseData;
-const pack = parseChapterPack(read('7/cairo.json'), 'cairo');
+const prior = parseChapterPack(read('7/cairo.json'), 'cairo');
+const pack = parseChapterPack(read('8/cairo.json'), 'cairo');
 const story = pack.story!;
 const missions = story.chapter.missions as unknown as TravelMission[];
 const core = missions.flatMap((m) =>
@@ -92,6 +93,7 @@ async function play(
   branch: number,
   help = false,
   stopAt?: string,
+  responses: Record<string, string> = {},
 ) {
   const path = d[source];
   let view = await path({ action: 'start', missionId: mission.id });
@@ -146,7 +148,7 @@ async function play(
         token = view.active!.token;
         const answer: Answer = e.correctOptionId
           ? { optionId: e.correctOptionId }
-          : { text: e.acceptedAnswers[n] };
+          : { text: responses[s.id] ?? e.acceptedAnswers[n] };
         if (s.briefingTurn === 'write') {
           await path({ action: 'draft', token, answer });
           const backup = await d.engine.request('/v1/me/export');
@@ -187,8 +189,10 @@ async function play(
             s.id,
           );
         if (s.audio) assert.equal(event.listening?.mode, help ? 'supported' : 'independent');
+        const saved = totals(d);
         await path({ action: 'answer', token, answer });
         assert.deepEqual(events(), [event]);
+        assert.deepEqual(totals(d), saved);
         if (s.storyReplies)
           assert.equal(travelStoryReply(s, view.active!)?.line.en, s.storyReplies[n].line.en);
         if (s.briefingTurn === 'ask') {
@@ -259,7 +263,9 @@ async function atTask(name: string, initial = pack) {
     const receipt = evidence(d, token);
     assert.equal(receipt.outcome, view.active?.result?.outcome);
     assert.equal(receipt.error, view.active?.result?.errorType);
+    const saved = totals(d);
     await d.study({ action: 'answer', token, answer: { text } });
+    assert.deepEqual(totals(d), saved);
     assert.deepEqual(
       d.state().unifiedLearning.evidence.filter((e) => e.id === token),
       [receipt],
@@ -445,7 +451,7 @@ test('Previous reference remains guided / La ficha anterior conserva su alcance'
   await d.study();
   const state = d.state();
   const old = parseChapterPack(read('6/cairo.json'), 'cairo');
-  for (const p of [old, pack]) {
+  for (const p of [old, prior, pack]) {
     assert.equal(chapterReferenceRevision(p), 6);
     assert.ok(
       recordChapterCardEvent(
@@ -474,6 +480,7 @@ test('Previous reference remains guided / La ficha anterior conserva su alcance'
     [
       ['cairo:6', false],
       ['cairo:6', false],
+      ['cairo:6', false],
     ],
   );
   assert.deepEqual((await d.story()).completed, {});
@@ -495,6 +502,12 @@ for (const [label, steps] of [
       const s = steps.find((step) => step.id === 'cairo-' + name)!;
       const v = assessBriefing(s, { text });
       assert.deepEqual([v.outcome, v.error], [outcome, error], name + ' · ' + text);
+      if (outcome === 'target' && /^(both|sequence|ban)(-|$)/.test(name))
+        assert.deepEqual(
+          dimensions(v.targets),
+          name.includes('-facts-') ? [writing] : [writing, grammar],
+          name + ' · ' + text,
+        );
       if (outcome === 'ungradable') assert.deepEqual(v.targets, []);
       if (outcome === 'context_mismatch' || outcome === 'communication_only')
         assert.deepEqual(dimensions(v.targets), [writing]);
@@ -558,3 +571,252 @@ test('Persisted evidence for independent submissions / Evidencia guardada por re
     }
   }
 });
+
+function totals(d: Device) {
+  const state = d.state();
+  const chapter = state.chapterProgress?.cairo;
+  return {
+    xp: state.xp,
+    stamps: chapter?.travel.stamps,
+    completed: chapter?.travel.completed,
+    briefing: chapter?.travel.briefing,
+    study: chapter?.study?.briefing,
+    inventory: chapter?.story?.inventory,
+    events: chapter?.story?.events,
+    receipts: state.unifiedLearning.evidence.length,
+  };
+}
+
+test('Core 7 completed Story survives two imports into Core 8 / La historia de la versión 7 se conserva al importar dos veces', async () => {
+  const d = device(prior);
+  const previous = prior.story!.chapter.missions as unknown as TravelMission[];
+  for (const mission of previous)
+    await play(d, mission, 'story', 0, false, undefined, {
+      'cairo-sequence': 'Tell them to join the group after checking in.',
+    });
+  const old = d.state().unifiedLearning;
+  const history = old.evidence.filter((e) => e.activity === 'answer');
+  const sequence = history.find((e) => e.exerciseId === 'cairo-sequence')!;
+  assert.deepEqual(dimensions(sequence.targets), [writing, grammar]);
+  assert.ok(sequence.independent);
+  assert.equal(
+    JSON.parse(d.state().attempts[sequence.id].fingerprint).answer.text,
+    'Tell them to join the group after checking in.',
+  );
+  assert.ok(history.some((e) => e.listening?.mode === 'independent'));
+  assert.ok(history.some((e) => e.targets.some((t) => t.dimension === 'reading')));
+  const saved = totals(d);
+  assert.ok(saved.stamps?.cairo);
+  assert.equal(Object.keys(saved.completed!).length, 5);
+  const backup = await d.engine.request('/v1/me/export');
+  d.restart(pack);
+  for (let i = 0; i < 3; i++) {
+    if (i) await d.engine.request('/v1/me/import', { backup });
+    d.restart();
+    assert.deepEqual((await d.story()).completed, saved.completed);
+    assert.deepEqual(totals(d), saved);
+    const now = d.state().unifiedLearning;
+    assert.deepEqual(now.evidence, old.evidence);
+    assert.deepEqual(
+      getUnifiedMastery(now, 'pattern.cairo.sequence', grammar),
+      getUnifiedMastery(old, 'pattern.cairo.sequence', grammar),
+    );
+  }
+});
+
+const paths = [
+  [
+    'both',
+    writing,
+    'route_condition',
+    "If you need the ramp, use the north gate. If you don't need the ramp, use the main entrance.",
+    'Wait here if you do not have a pass. Go inside if you have a pass.',
+    "If you have a ticket, use the south gate. If you don't have a ticket, wait here.",
+    "Use the main entrance if you have a digital pass. Wait outside if you don't have a digital pass.",
+  ],
+  [
+    'both',
+    grammar,
+    'condition_agreement',
+    "Use the main entrance if you needs the ramp. If you don't need the ramp, use the north gate.",
+    "Go inside if you have a ticket. Wait outside if you don't have a ticket.",
+    'If you have a digital pass, go inside. If you do not have a digital pass, use the desk.',
+    'Use the main entrance if you need to use the ramp. Use the south gate if you do not need the ramp.',
+  ],
+  [
+    'sequence',
+    writing,
+    'relay_order',
+    'Tell them to join the group before checking in.',
+    'Tell them to wait inside after checking in.',
+    'Tell them to show the pass first and then to go inside.',
+    'Tell them to leave the equipment before checking in.',
+  ],
+  [
+    'sequence',
+    grammar,
+    'reported_form',
+    'Tell them check in first and then to join the group.',
+    'Tell them to show the ticket before going inside.',
+    'Tell them to check in first and then to wait outside.',
+    'Tell them to join the group after leaving the equipment.',
+  ],
+  [
+    'ban',
+    grammar,
+    'reported_negative',
+    "Tell Jules don't enter the exhibition area before check-in.",
+    'Remind Sam not to start the workshop before the signal.',
+    'Remind Luz not to enter the room before the signal.',
+    'Remind the group not to start the workshop before check-in.',
+  ],
+  [
+    'ban',
+    writing,
+    'relay_prohibition',
+    'Remind Jules to enter the exhibition area before check-in.',
+    'Remind Ana not to enter the room before the signal.',
+    'Remind Ben not to start the workshop before the signal.',
+    'Remind Sam not to enter the room before check-in.',
+  ],
+] as const;
+for (const [name, dimension, error, initial, guided, confirm, later] of paths)
+  test('Stored cross-stage review / Repaso guardado por etapa · ' + error, async () => {
+    const { d, review, attempt, mastery } = await atTask(name);
+    const other = dimension === writing ? grammar : writing;
+    const baseline = mastery(other);
+    const wrong = await attempt(initial);
+    assert.deepEqual(
+      [wrong.error, wrong.outcome, dimensions(wrong.targets)],
+      [error, dimension === writing ? 'context_mismatch' : 'incorrect', [dimension]],
+    );
+    assert.deepEqual(mastery(other), baseline);
+    assert.deepEqual(mastery(dimension).pendingErrors, [error]);
+    assert.equal(JSON.parse(d.state().attempts[wrong.id].fingerprint).answer.text, initial);
+    if (error === 'reported_negative') {
+      const view = await d.study({ action: 'retry', token: wrong.id });
+      const token = view.active!.token;
+      const text = 'Remind Jules to not enter the exhibition area before check-in.';
+      const op = { action: 'answer', token, answer: { text } } as const;
+      const first = await d.study(op);
+      assert.equal(first.active!.result?.outcome, 'communication_only');
+      assert.deepEqual(first.briefing, view.briefing);
+      assert.deepEqual(dimensions(evidence(d, token).targets), [writing]);
+      const saved = totals(d);
+      await d.study(op);
+      assert.deepEqual(totals(d), saved);
+      assert.equal(mastery(writing).communicationSuccesses, 1);
+      assert.deepEqual(mastery(grammar).pendingErrors, [error]);
+      const backup = await d.engine.request('/v1/me/export');
+      for (let i = 0; i < 2; i++) {
+        await d.engine.request('/v1/me/import', { backup });
+        d.restart();
+        assert.deepEqual(mastery(grammar).pendingErrors, [error]);
+        assert.equal(mastery(writing).communicationSuccesses, 1);
+        assert.deepEqual(totals(d), saved);
+      }
+    }
+    for (const [i, text] of [guided, confirm, later].entries()) {
+      d.restart();
+      if (i === 2) d.tick();
+      const view = await review(dimension);
+      const id =
+        'cairo-' +
+        name +
+        (dimension === writing ? '-facts' : '') +
+        '-' +
+        ['guided', 'confirm', 'later'][i];
+      assert.equal(view.exerciseId, id);
+      const token = view.token;
+      const submit = (text: string) =>
+        review(dimension, { action: 'answer', token, answer: { text } });
+      const savedReview = d.state();
+      for (const probe of cairoProbes().filter((p) => 'cairo-' + p.name === id)) {
+        d.restart(pack, savedReview);
+        const before = { writing: mastery(writing), grammar_production: mastery(grammar) };
+        const response = await submit(probe.text);
+        const receipt = evidence(d, token);
+        assert.equal(response.result?.outcome, probe.outcome, probe.text);
+        assert.deepEqual(
+          [receipt.outcome, receipt.error],
+          [probe.outcome, probe.error],
+          probe.text,
+        );
+        assert.equal(JSON.parse(d.state().attempts[token].fingerprint).answer.text, probe.text);
+        const expected =
+          probe.outcome === 'ungradable'
+            ? []
+            : probe.outcome === 'incorrect'
+              ? [grammar]
+              : probe.outcome === 'target' && dimension === grammar
+                ? [writing, grammar]
+                : [writing];
+        assert.deepEqual(dimensions(receipt.targets), expected, probe.text);
+        for (const key of [writing, grammar] as const) {
+          const current = mastery(key),
+            previous = before[key];
+          if (!expected.includes(key)) {
+            assert.deepEqual(current, previous, probe.text);
+            continue;
+          }
+          assert.equal(
+            current.communicationSuccesses - previous.communicationSuccesses,
+            Number(probe.outcome === 'communication_only'),
+            probe.text,
+          );
+          assert.equal(
+            current.incorrectAttempts - previous.incorrectAttempts,
+            Number(!!probe.error),
+            probe.text,
+          );
+          assert.equal(
+            current.assistedSuccesses - previous.assistedSuccesses,
+            Number(i === 0 && probe.outcome === 'target'),
+            probe.text,
+          );
+          assert.equal(
+            current.independentSuccesses - previous.independentSuccesses,
+            Number(i !== 0 && probe.outcome === 'target'),
+            probe.text,
+          );
+          if (probe.error) assert.ok(current.pendingErrors.includes(probe.error), probe.text);
+        }
+      }
+      d.restart(pack, savedReview);
+      if (i === 2 && name === 'sequence') {
+        const snapshot = d.state();
+        const reversed =
+          dimension === grammar
+            ? 'Tell them to join the group before leaving the equipment.'
+            : 'Tell them to check in before leaving the equipment.';
+        const result = await submit(reversed);
+        assert.equal(result.result?.outcome, 'context_mismatch');
+        assert.equal(evidence(d, token).error, 'relay_order');
+        assert.deepEqual(dimensions(evidence(d, token).targets), [writing]);
+        assert.deepEqual(mastery(writing).pendingErrors, ['relay_order']);
+        assert.deepEqual(mastery(grammar).pendingErrors, []);
+        d.restart(pack, snapshot);
+      }
+      assert.equal((await submit(text)).result?.outcome, 'target', text);
+      const event = evidence(d, token);
+      assert.deepEqual(
+        dimensions(event.targets),
+        dimension === writing ? [writing] : [writing, grammar],
+      );
+      assert.equal(event.independent, i > 0);
+      if (i === 2) assert.ok(event.transfer);
+      assert.deepEqual(mastery(dimension).pendingErrors, i === 0 ? [error] : []);
+      assert.equal(mastery(dimension).independentSuccesses, i);
+      if (dimension === writing) assert.deepEqual(mastery(grammar), baseline);
+      const saved = totals(d);
+      await submit(text);
+      assert.deepEqual(totals(d), saved);
+      assert.equal(mastery(dimension).independentSuccesses, i);
+      await review(dimension, { action: 'dismiss', token });
+    }
+    const backup = await d.engine.request('/v1/me/export');
+    const final = mastery(dimension);
+    await d.engine.request('/v1/me/import', { backup });
+    d.restart();
+    assert.deepEqual(mastery(dimension), final);
+  });

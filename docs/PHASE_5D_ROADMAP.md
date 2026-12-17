@@ -129,7 +129,8 @@ The goals are unchanged. Story and Study open the same reviewed foundation mater
 | 5D-4C · B1 · Istanbul | Catalog v33 · Core 20 and Voice 3 supplied the review baseline. |
 | 5D-4C.1 · B1 · Istanbul | Catalog v34 · Core 21 and Voice 4 separate evidence for reports, requests and receipt questions. |
 | 5D-4C.2 · B1 · Istanbul | Accepted in #46. Core 21 preserves statement intent in mixed requests and diagnoses reviewed repairs. |
-| 5D-4D · B1 · Cairo | Catalog v35 · Core 7 and Voice 3. Independent review pending. |
+| 5D-4D · B1 · Cairo | Catalog v35 · Core 7 and Voice 3. Baseline for the assessment corrections. |
+| 5D-4D.1 · B1 · Cairo | Catalog v36 · Core 8 and Voice 4. Cross-stage grading and ordered instructions corrected. Independent review pending. |
 | 5D-4 · B1 | Singapore and Tokyo remain pending. Tokyo owns the B1 exit. |
 | 5D-5 · B2                         | Develop Sydney, Wellington, Nairobi, Cape Town and Antarctica. Check source use, qualification, negotiation and the independent final report.                                                                                                                                                                                                                                                                                   |
 | 5D-6 · Final verification         | Reconcile the matrix against implementation and evidence for all 83 goals. Check route continuity, pack compatibility and each CEFR band's claims against its assessed Can-do descriptors.                                                                                                                                                                                                                                      |

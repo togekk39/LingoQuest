@@ -2869,30 +2869,159 @@
       "voiceId": "af_heart",
       "status": "automated-verified",
       "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.f2335c6d6d1bf9f412be2458dc4da7ce": {
+      "normalizedText": "Go inside if you have a ticket. Wait outside if you don't have a ticket.",
+      "phonemes": "ɡˌoʊ ɪnsˈaɪd ɪf juː hæv ɐ tˈɪkɪt. wˈeɪt aʊtsˈaɪd ɪf juː dˈoʊnt hæv ɐ tˈɪkɪt.",
+      "audio": {
+        "durationSeconds": 4.128,
+        "peakDbfs": -6.41,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ce956af5aa374c8ad7a758673ed168427353c1c1b381d8c467129daada56aae1",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.4a3a079cc6215afe16e2a88753eeb344": {
+      "normalizedText": "If you have a ticket, go inside. Otherwise, wait outside.",
+      "phonemes": "ɪf juː hæv ɐ tˈɪkɪt, ɡˌoʊ ɪnsˈaɪd. ˈʌðɚwˌaɪz, wˈeɪt aʊtsˈaɪd.",
+      "audio": {
+        "durationSeconds": 3.696,
+        "peakDbfs": -6.32,
+        "rmsDbfs": -22.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1ab8dbd033ca045a06f9635966ce0d7b1a3f094045505674453f802eb855ab01",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.746ea7084703432ad566920772ed879c": {
+      "normalizedText": "Tell them to check in before joining the group. Tell them to join the group after checking in.",
+      "phonemes": "tˈɛl ðˌɛm tə tʃˈɛk ɪn bᵻfˌɔːɹ dʒˈɔɪnɪŋ ðə ɡɹˈuːp. tˈɛl ðˌɛm tə dʒˈɔɪn ðə ɡɹˈuːp ˈæftɚ tʃˈɛkɪŋ ˈɪn.",
+      "audio": {
+        "durationSeconds": 5.184,
+        "peakDbfs": -4.34,
+        "rmsDbfs": -22.53,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7fad61a6b59720c8f4c1151381cc9095c4cf69c0d6d99e3665d7e2c62424630b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.68af14f1db4fb09657282ae49ac086b9": {
+      "normalizedText": "Tell them to show the pass first and then to go inside.",
+      "phonemes": "tˈɛl ðˌɛm tə ʃˈoʊ ðə pˈæs fˈɜːst ænd ðˈɛn tə ɡˌoʊ ɪnsˈaɪd.",
+      "audio": {
+        "durationSeconds": 3.24,
+        "peakDbfs": -6.7,
+        "rmsDbfs": -22.66,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b367d9825ac435b3357754e341cd21ac98f7f0a4f9d12b3d1f2346a18b1ed50f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.3cbf7383749590889c4b0d25f2195813": {
+      "normalizedText": "Tell them to show the pass before going inside.",
+      "phonemes": "tˈɛl ðˌɛm tə ʃˈoʊ ðə pˈæs bᵻfˌɔːɹ ɡˌoʊɪŋ ɪnsˈaɪd.",
+      "audio": {
+        "durationSeconds": 2.64,
+        "peakDbfs": -6.7,
+        "rmsDbfs": -22.68,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "9e2a1de7a6947354291912d43926d031bd1ab1fa60c95002b6b766cc89c31aca",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.0489099a93ece9dc43faeb797890e82d": {
+      "normalizedText": "Tell them to go inside after showing the pass.",
+      "phonemes": "tˈɛl ðˌɛm tə ɡˌoʊ ɪnsˈaɪd ˈæftɚ ʃˈoʊɪŋ ðə pˈæs.",
+      "audio": {
+        "durationSeconds": 2.568,
+        "peakDbfs": -4.67,
+        "rmsDbfs": -22.7,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f8a6957fe0b1663746c35db905efa30c0b61e70a4022717e5a46f8e5d0d607e3",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.7dbae2c792f41d10ca655953b666d315": {
+      "normalizedText": "Check in before waiting outside. Join the group after leaving the equipment.",
+      "phonemes": "tʃˈɛk ɪn bᵻfˌɔːɹ wˈeɪɾɪŋ aʊtsˈaɪd. dʒˈɔɪn ðə ɡɹˈuːp ˈæftɚ lˈiːvɪŋ ðɪ ɪkwˈɪpmənt.",
+      "audio": {
+        "durationSeconds": 4.344,
+        "peakDbfs": -3.77,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "fc4f35758c1d035f2e6f51a2de35be7d8ff5ec8cbb95cb0f4d507b78f3195927",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.d9a9f5803a98464c8952e7dc14270854": {
+      "normalizedText": "Wait for the signal before you enter the room or start the workshop.",
+      "phonemes": "wˈeɪt fɚðə sˈɪɡnəl bᵻfˌɔːɹ juː ˈɛntɚ ðə ɹˈuːm ɔːɹ stˈɑːɹt ðə wˈɜːkʃɑːp.",
+      "audio": {
+        "durationSeconds": 3.696,
+        "peakDbfs": -6.04,
+        "rmsDbfs": -22.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "12352e4c67b3e7d8444bc809e43555a29c2dad5b775e7ab0f4e05ab06eec695d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
     }
   },
   "exceptions": [],
   "reuse": {
-    "coreRevision": 7,
-    "voiceRevision": 3,
+    "coreRevision": 8,
+    "voiceRevision": 4,
     "compatibleCores": [
       6,
-      7
+      7,
+      8
     ],
-    "priorManifestSha256": "375dbfa8247df536921ba18b25b4841526d88fe5a55aba7514217a6bc0cd3af0",
-    "manifestSha256": "aea22fdd5eea67c4ff8a6a695cadfa9e819446fddd7f3505d8947d2145ea9c96",
-    "retainedIdentities": 9,
-    "retainedFiles": 9,
-    "retainedChunks": 1,
-    "distinctFiles": 184,
-    "reusedFiles": 17,
-    "newRecordings": 167,
-    "newIdentities": 181,
-    "retainedQualityRecords": 0,
-    "verifiedQualityRecords": 178,
-    "reusedFromOtherChapters": 8,
-    "playbackRequests": 348,
+    "priorManifestSha256": "aea22fdd5eea67c4ff8a6a695cadfa9e819446fddd7f3505d8947d2145ea9c96",
+    "manifestSha256": "647085ef96d57663e333efd3df8e42988738660551a2f9b1b0fcb0169607afe1",
+    "retainedIdentities": 190,
+    "retainedFiles": 184,
+    "retainedChunks": 4,
+    "distinctFiles": 192,
+    "reusedFiles": 184,
+    "newRecordings": 8,
+    "newIdentities": 8,
+    "retainedQualityRecords": 178,
+    "verifiedQualityRecords": 186,
+    "reusedFromOtherChapters": 0,
+    "playbackRequests": 362,
     "formalListening": 28,
-    "assetBytes": 3143088
+    "assetBytes": 3320064
   }
 }

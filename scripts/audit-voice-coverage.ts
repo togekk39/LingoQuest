@@ -390,7 +390,7 @@ async function main() {
   const isBaseline = process.argv.includes('--baseline');
   const requirementsOnly = process.argv.includes('--requirements');
   const stagingOptions = [
-    { option: '--staged-cairo=', chapterId: 'cairo', priorCatalog: 'catalog-v34.json' },
+    { option: '--staged-cairo=', chapterId: 'cairo', priorCatalog: 'catalog-v35.json' },
     { option: '--staged-istanbul=', chapterId: 'rome', priorCatalog: 'catalog-v33.json' },
     { option: '--staged-paris=', chapterId: 'paris', priorCatalog: 'catalog-v30.json' },
     { option: '--staged-london=', chapterId: 'london', priorCatalog: 'catalog-v28.json' },

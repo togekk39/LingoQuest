@@ -223,6 +223,7 @@ export const learningErrorSchema = z.enum([
   'briefing_detail',
   'route_condition',
   'relay_order',
+  'relay_prohibition',
   'relay_recipient',
   'condition_agreement',
   'reported_form',

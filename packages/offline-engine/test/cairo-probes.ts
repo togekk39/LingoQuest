@@ -1,7 +1,8 @@
+import { stageProbes, type Contrast } from './cairo-stage-probes';
 import type { AnswerOutcome, LearningError } from '@lingoquest/contracts';
 export const finalMessage =
   "Please meet up at the shaded north gate at 2 p.m. unless you need to use the ramp. If you need the ramp, use the main entrance. A guide will meet you inside. First, bring your pass. Then show it at check-in. After that, join the group. Please don't enter the exhibition area before check-in. Is that clear?";
-export function cairoProbes() {
+function originalProbes() {
   const probes: { name: string; text: string; outcome: AnswerOutcome; error?: LearningError }[] =
     [];
   function add(
@@ -109,7 +110,7 @@ export function cairoProbes() {
   add('ban', 'Remind Jules to not enter before check-in.', 'communication_only');
   add('ban', 'Tell Jules to not enter before check-in.', 'communication_only');
   add('ban', "Tell Jules don't enter before check-in.", 'incorrect', 'reported_negative');
-  add('ban', 'Remind Jules to enter before check-in.', 'context_mismatch', 'relay_recipient');
+  add('ban', 'Remind Jules to enter before check-in.', 'context_mismatch', 'relay_prohibition');
   add('ban', 'Ask Jules not to enter before check-in.', 'communication_only');
   add('sequence', 'Tell them to check in first and then join the group.');
   add('sequence', 'Tell them to check in first and to join the group afterward.');
@@ -189,7 +190,7 @@ export function cairoProbes() {
     'briefing_detail',
   );
   add('ban', "Tell Jules don't enter.", 'incorrect', 'reported_negative');
-  add('ban', 'Tell Jules to not enter.', 'context_mismatch', 'relay_recipient');
+  add('ban', 'Tell Jules to not enter.', 'context_mismatch', 'briefing_detail');
   add('request', 'Please ask the group to wait at the shaded north gate.');
   add('request', 'Tell the group to wait at the north gate.', 'communication_only');
   add('request', 'Ask the group wait at the north gate.', 'incorrect', 'reported_form');
@@ -231,4 +232,15 @@ export function cairoProbes() {
     'briefing_detail',
   );
   return probes;
+}
+
+export function cairoProbes(): Contrast[] {
+  const cases = new Map<string, Contrast>();
+  for (const probe of [...originalProbes(), ...stageProbes()]) {
+    const key = probe.name + '\n' + probe.text;
+    const old = cases.get(key);
+    if (old && (old.outcome !== probe.outcome || old.error !== probe.error)) throw Error(key);
+    cases.set(key, probe);
+  }
+  return [...cases.values()];
 }

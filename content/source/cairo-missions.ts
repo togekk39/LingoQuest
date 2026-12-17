@@ -41,7 +41,7 @@ function mission(
 }
 export const cairoChapter: TravelChapter = {
   id: 'cairo',
-  revision: 7,
+  revision: 8,
   studySnapshots: true,
   briefing,
   title: 'Dos entradas, un encuentro',

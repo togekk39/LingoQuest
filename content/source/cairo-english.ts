@@ -1,4 +1,6 @@
-import { exchange, make, message, series, sentence } from './cairo-activities';
+import { pairs, sequences, prohibitions } from './cairo-instructions';
+import { message, negativeReport } from './instruction-frames';
+import { exchange, make, series, sentence } from './cairo-activities';
 import { briefing } from './cairo-case';
 import { workshopNotice } from './cairo-sources';
 import type { Scene, Topic } from './cairo-lessons';
@@ -142,33 +144,7 @@ export const both = series(
     'Explica las dos rutas con if. Para la general usa do not y el verbo base.',
     'condition_agreement',
   ),
-  [
-    message(
-      'Redacta las dos instrucciones con if, una negativa y otra afirmativa. Incluye ambas entradas.',
-      [
-        [other.slice(0, 2), [...alternate.slice(0, 2), alternate[3]]],
-        [[...alternate.slice(0, 2), alternate[3]], other.slice(0, 2)],
-      ],
-      reversed,
-      [
-        [normal, alternate],
-        [alternate, normal],
-        [other.slice(2), alternate],
-        [alternate, other.slice(2)],
-        [other.slice(0, 2), alternate.slice(2, 3)],
-        [alternate.slice(2, 3), other.slice(0, 2)],
-      ],
-    ),
-    sentence('Usa if en los dos casos. Sin boleto, esperar afuera. Con boleto, entrar.', [
-      "If you don't have a ticket, wait outside. If you have a ticket, go inside.",
-    ]),
-    sentence('Usa if. Sin pase digital, usar el mostrador. Con pase digital, entrar.', [
-      "If you don't have a digital pass, use the desk. If you have a digital pass, go inside.",
-    ]),
-    sentence('Usa if. Sin rampa, usar el acceso sur. Con rampa, usar la entrada principal.', [
-      "If you don't need the ramp, use the south gate. If you need the ramp, use the main entrance.",
-    ]),
-  ],
+  pairs,
 );
 export function route(person: 'Sam' | 'Luz') {
   const key = person === 'Sam' ? 'sam' : 'luz',
@@ -303,84 +279,23 @@ export const sequence = exchange(
   series(
     report(
       'sequence',
-      'Usa tell them to y conserva el orden. Puedes repetir to con la segunda acción.',
+      'Usa tell them to y conserva el orden. Con and then puedes repetir to. Con before o after usa el verbo en -ing y comprueba qué ocurre primero.',
       'reported_form',
     ),
-    [
-      message(
-        'Jules y su grupo esperan indicaciones. Usa tell them to. Primero registrarse y después unirse al grupo.',
-        [
-          [
-            [
-              'Tell them to check in first and then join the group.',
-              'Tell them to check in first and to join the group afterward.',
-              'Tell them to check in first and then to join the group.',
-              'Tell them to check in before joining the group.',
-              'Tell them to join the group after checking in.',
-              'Tell them to check in and then join the group.',
-            ],
-          ],
-        ],
-        [
-          'Tell them to join the group first and then check in.',
-          'Tell them to join the group before checking in.',
-        ],
-        [[['Check in first and then join the group.']]],
-      ),
-      sentence('Tell them to. Primero mostrar el boleto, luego entrar.', [
-        'Tell them to show the ticket first and then go inside.',
-        'Tell them to show the ticket and then go inside.',
-      ]),
-      sentence('Tell them to. Primero registrarse, luego esperar afuera.', [
-        'Tell them to check in first and then wait outside.',
-        'Tell them to check in and then wait outside.',
-      ]),
-      sentence('Tell them to. Primero dejar el equipo, luego unirse al grupo.', [
-        'Tell them to leave the equipment first and then join the group.',
-        'Tell them to leave the equipment and then join the group.',
-      ]),
-    ],
+    sequences,
   ),
   'sequence',
   ['Sam', 'I’ll tell them what to do first.', 'Les diré qué hacer primero.'],
 );
 export const prohibition = exchange(
-  series(report('ban', 'Usa remind con la persona y not to antes de enter.', 'reported_negative'), [
-    sentence(
-      'Recuérdale a Jules que no entre a la exposición antes del registro. Usa remind y not to. Aquí enter se refiere a la exposición.',
-      [
-        'Remind Jules not to enter before check-in.',
-        'Remind Jules not to enter the exhibition area before check-in.',
-      ],
-      ['Remind Jules to enter before check-in.', 'Remind Sam not to enter before check-in.'],
-      [
-        'Remind Jules to not enter before check-in.',
-        'Tell Jules not to enter before check-in.',
-        'Tell Jules to not enter before check-in.',
-        'Ask Jules not to enter before check-in.',
-        "Jules, don't enter before check-in.",
-        "Don't enter before check-in.",
-      ],
+  series(
+    report(
+      'ban',
+      'Para recordar una prohibición usa remind, la persona y not to con el verbo base. Incluye el límite de tiempo.',
+      'reported_negative',
     ),
-    sentence(
-      'Recuerda a Sam que no empiece antes de la señal. Usa remind y not to.',
-      ['Remind Sam not to start before the signal.'],
-      ['Remind Sam to start before the signal.'],
-      ['Remind Sam to not start before the signal.'],
-    ),
-    sentence(
-      'Recuerda a Luz que no entre antes de la señal. Usa remind y not to.',
-      ['Remind Luz not to enter before the signal.'],
-      ['Remind Luz to enter before the signal.'],
-      ['Remind Luz to not enter before the signal.'],
-    ),
-    sentence(
-      'Recuerda al grupo que no empiece antes del registro. Usa remind y not to.',
-      ['Remind the group not to start before check-in.'],
-      ['Remind the group to start before check-in.'],
-      ['Remind the group to not start before check-in.'],
-    ),
-  ]),
+    prohibitions,
+  ),
   'ban',
   [
     'Jules',
@@ -702,10 +617,11 @@ export const online = exchange(
     adapt(
       'transfer',
       'online',
-      'Explica la regla con unless o if. Pasa la instrucción con tell y la prohibición con not to. Aclara en palabras simples qué hacer con el enlace.',
+      'Explica la regla con unless o if. Pasa la instrucción con tell y transmite la prohibición sin perder quién autoriza el inicio. Aclara en palabras simples qué hacer con el enlace.',
       'briefing',
     ),
     transfer.map(([room, n, h, hour, person], i) => {
+      const { conventional, alternatives } = negativeReport(person);
       const item = message(
         'Escribe para quien ayuda a ' +
           person +
@@ -736,10 +652,9 @@ export const online = exchange(
               'In other words, open the link and wait for permission.',
               'Then open the link and wait.',
             ],
-            [
-              'Remind ' + person + ' not to start before the coordinator gives permission.',
-              'Tell ' + person + ' not to start before the coordinator gives permission.',
-            ],
+            [conventional, ...alternatives],
+            ['start', 'start the workshop'],
+            ['before the coordinator gives permission.'],
           ],
         ],
       );

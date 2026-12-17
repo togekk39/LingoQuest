@@ -20,7 +20,7 @@ type Lesson = {
   review: Word[];
   explanation: string;
   examples: Pair[];
-  forms: Record<string, [string, string, number]>;
+  forms: Record<string, [string, string, number | number[]]>;
   conversation: [Pair, Pair];
 };
 const gate: Word = ['gate', 'portón o acceso', 'The gate is open.', 'El portón está abierto.'];
@@ -73,13 +73,21 @@ export const modules: Record<Topic, Lesson> = {
       ],
     ],
     explanation:
-      'Empieza la instrucción con el verbo. Después de unless va la excepción en presente. Wait here unless you have a pass equivale a If you don’t have a pass, wait here. Con if afirmativo cambias quién espera. Aún falta decir qué hacer con pase.',
+      'Empieza la instrucción con el verbo. Después de unless va la excepción en presente. Wait here unless you have a pass equivale a If you don’t have a pass, wait here. Con if afirmativo cambias quién espera. Aún falta decir qué hacer con pase. Puedes cambiar el orden de las dos frases o poner if al final de cada indicación. Conserva cada acción con su condición. Otherwise significa «de lo contrario». Si se piden dos frases con if, usa if en ambas.',
     examples: [
       ['Wait here unless you have a pass.', 'Espera aquí a menos que tengas un pase.'],
       ["If you don't have a pass, wait here.", 'Si no tienes pase, espera aquí.'],
       ['If you have a pass, use the gate.', 'Si tienes pase, usa el portón.'],
       ['Do you need to use the ramp?', '¿Necesitas usar la rampa?'],
       ['Use the main entrance.', 'Usa la entrada principal.'],
+      [
+        "Go inside if you have a ticket. Wait outside if you don't have a ticket.",
+        'Entra si tienes boleto. Espera afuera si no tienes boleto.',
+      ],
+      [
+        'If you have a ticket, go inside. Otherwise, wait outside.',
+        'Si tienes boleto, entra. De lo contrario, espera afuera.',
+      ],
     ],
     forms: {
       unless: ['imperative + unless + present', 'Instrucción con una excepción', 0],
@@ -114,7 +122,7 @@ export const modules: Record<Topic, Lesson> = {
       ['equipment', 'equipo', 'Leave the equipment here.', 'Deja el equipo aquí.'],
     ],
     explanation:
-      'Tell transmite una instrucción, ask hace un pedido y remind recuerda algo conocido. Coloca a la persona justo después del verbo, luego to y el verbo base. No agregues una s. Para prohibir directamente usa don’t. Al transmitir la prohibición coloca not antes de to. También se oye to not, aquí practicamos not to.',
+      'Tell transmite una instrucción, ask hace un pedido y remind recuerda algo conocido. Coloca a la persona justo después del verbo, luego to y el verbo base. No agregues una s. Para prohibir directamente usa don’t. Al transmitir la prohibición coloca not antes de to. También se oye to not, aquí practicamos not to. Para ordenar dos acciones usa and then con o sin repetir to, o usa before o after con -ing. Con after menciona primero la acción que ocurre después.',
     examples: [
       ['Bring your event pass.', 'Trae tu pase del evento.'],
       ['Tell Jules to bring the event pass.', 'Dile a Jules que traiga el pase del evento.'],
@@ -140,14 +148,18 @@ export const modules: Record<Topic, Lesson> = {
         'If you need the ramp, use the main entrance.',
         'Si necesitas la rampa, usa la entrada principal.',
       ],
+      [
+        'Tell them to check in before joining the group. Tell them to join the group after checking in.',
+        'Ambas expresan el mismo orden. Diles que se registren antes de unirse al grupo. Diles que se unan al grupo después de registrarse.',
+      ],
     ],
     forms: {
       relay: ['tell + person + to + verb', 'Transmitir una instrucción', 1],
       ban: ['remind + person + not to + verb', 'Transmitir una prohibición', 5],
       sequence: [
-        'tell + person + to + verb + and then + verb',
-        'Transmitir dos acciones en orden',
-        6,
+        'tell + person + to + ordered actions (and then (to) / and (to) ... afterward / before + -ing / after + -ing)',
+        'Transmitir dos acciones en orden con tell',
+        [6, 7, 9],
       ],
       correction: ['if + present + imperative', 'Corregir una excepción', 8],
       request: ['ask + person + to + verb', 'Hacer una petición', 2],
@@ -239,7 +251,13 @@ function prepare(topic: Topic, index: number) {
   const forms = Object.fromEntries(
     Object.entries(m.forms).map(([key, [form, label, n]]) => [
       key,
-      define(key === topic ? id : 'pattern.cairo.' + key, 'pattern', label, [examples[n]], form),
+      define(
+        key === topic ? id : 'pattern.cairo.' + key,
+        'pattern',
+        label,
+        (Array.isArray(n) ? n : [n]).map((i) => examples[i]),
+        form,
+      ),
     ]),
   );
   const vocabulary: TravelVocabulary[] = [...m.words, ...m.review].map(
@@ -538,7 +556,7 @@ const profiles: Page = [
   ],
 ];
 const sequence: Page = [
-  'Dos formas de ordenar',
+  'Dos acciones, un mismo orden',
   'Before y after pueden ir con una acción terminada en -ing. Leave aquí significa dejar algo. Say introduce las palabras que dices y tell indica a quién se las transmites.',
   [
     ['Leave the equipment here with Sam.', 'Deja el equipo aquí con Sam.'],
@@ -547,6 +565,26 @@ const sequence: Page = [
       'Después de registrarte, espera en el acceso sur.',
     ],
     ['What should I say?', '¿Qué debo decir?'],
+    [
+      'Tell them to show the pass first and then to go inside.',
+      'Diles que primero muestren el pase y después entren. Puedes repetir to.',
+    ],
+    [
+      'Tell them to show the pass before going inside.',
+      'Diles que muestren el pase antes de entrar.',
+    ],
+    [
+      'Tell them to go inside after showing the pass.',
+      'Diles que entren después de mostrar el pase.',
+    ],
+    [
+      'Check in before waiting outside. Join the group after leaving the equipment.',
+      'Regístrate antes de esperar afuera. Únete al grupo después de dejar el equipo.',
+    ],
+    [
+      'Wait for the signal before you enter the room or start the workshop.',
+      'Espera la señal antes de entrar al salón o empezar el taller.',
+    ],
   ],
 ];
 const check: Page = [

@@ -23,7 +23,7 @@ const repairs: [LearningError, RegExp, string][] = [
   ],
   [
     'reported_form',
-    /\b(tell|ask|remind) (jules|sam|luz|ana|ben|them|the group) (bring|show|wait|check|leave)\b/,
+    /\b(tell|ask|remind) (jules|sam|luz|ana|ben|them|the group) (bring|show|wait|check|leave|join|go)\b/,
     '$1 $2 to $3',
   ],
   ['reported_form', /\bto (bring|show|wait|check|leave|join)s\b/, 'to $1'],
@@ -32,7 +32,7 @@ const repairs: [LearningError, RegExp, string][] = [
     /\b(tell|ask|remind) (jules|sam|luz|ana|ben|them|the group) do not (enter|start)\b/,
     '$1 $2 not to $3',
   ],
-  ['reported_negative', /\bnot to (enter|start)s\b/, 'not to $1'],
+  ['reported_negative', /\b(not to|to not) (enter|start)s\b/, '$1 $2'],
   ['reported_negative', /\bnot (enter|start)\b/, 'not to $1'],
 ];
 const facts: [RegExp, string][] = [
@@ -85,6 +85,7 @@ function diagnose(
     step.errorTargets?.[e]?.some((t) => t.dimension === 'writing'),
   );
   if (knownMismatch) return fact;
+  const normalize = (v: string) => exercisePhraseKey(ex, v);
   const recognizable = (s: string) =>
     ['target', 'communication_only'].includes(judgeAnswer(ex, { text: s }));
   for (const [error, pattern, replacement] of repairs) {
@@ -97,14 +98,83 @@ function diagnose(
   if (step.briefingTurn === 'ban' && /^(tell|remind|ask) jules do not enter$/.test(key))
     return 'reported_negative';
   if (!fact) return;
-  if (step.briefingTurn === 'ban' && /^(tell|remind|ask) jules (not to|to not) enter$/.test(key))
-    return fact;
+  // Test one change against the complete reviewed message, including the current scenario.
+  // Prueba un solo cambio contra el mensaje completo del caso actual.
+  if (ex.skillId === 'pattern.cairo.negative') {
+    const polarity = /\bif you (do not )?(need|have)\b/g;
+    const flip = (_: string, neg: string, verb: string) =>
+      'if you ' + (neg ? '' : 'do not ') + verb;
+    const clauses = [...key.matchAll(polarity)];
+    if (clauses.length > 2) return;
+    const flipped = key.replace(polarity, flip);
+    if (
+      flipped !== key &&
+      (recognizable(flipped) ||
+        ex.messageFrames?.some((frame) =>
+          frame.some((slot) => slot.some((clause) => normalize(clause) === flipped)),
+        ))
+    )
+      return 'route_condition';
+    for (const clause of clauses) {
+      const candidate =
+        key.slice(0, clause.index) +
+        flip(clause[0], clause[1], clause[2]) +
+        key.slice(clause.index + clause[0].length);
+      if (recognizable(candidate)) return 'route_condition';
+    }
+    if (recognizable(key.replace('the north gate', 'the south gate'))) return 'route_condition';
+  }
+  if (step.errorTargets?.relay_recipient && step.errorTargets.relay_order) {
+    const recipient = normalize(ex.acceptedAnswers[0]).match(
+      /^(?:remind|tell) (.+?) (?:not )?to /,
+    )?.[1];
+    if (
+      recipient &&
+      recognizable(
+        key.replace(
+          /^(?:(tell|remind|ask) )?(?:jules|sam|ana|luz|ben|them|the group)\b/,
+          (_, verb: string) => (verb ? verb + ' ' : '') + recipient,
+        ),
+      )
+    )
+      return 'relay_recipient';
+    if (step.errorTargets?.relay_prohibition) {
+      const negative = key
+        .replace(/^(tell|ask|remind) (.+?) to (enter|start)\b/, '$1 $2 not to $3')
+        .replace(
+          /^(?:(jules|sam|luz|ben|ana) )?(enter|start)\b/,
+          (_, who: string, verb: string) => (who ? who + ' ' : '') + 'do not ' + verb,
+        );
+      if (negative !== key && recognizable(negative)) return 'relay_prohibition';
+      if (
+        recognizable(key.replace(/\bafter\b/, 'before')) ||
+        recognizable(key.replace('check in before entering', 'enter before check in'))
+      )
+        return 'relay_order';
+      if (
+        ex.messageFrames?.some((frame) =>
+          matchMessageFrame(negative, [frame.slice(0, -1)], normalize),
+        )
+      )
+        return 'briefing_detail';
+    }
+    if (
+      ex.messageFrames?.some(
+        (frame) =>
+          frame.length > 1 &&
+          frame.some((_, i) =>
+            matchMessageFrame(key, [frame.filter((_, j) => i !== j)], normalize),
+          ),
+      )
+    )
+      return 'briefing_detail';
+    return;
+  }
   for (const [pattern, replacement] of facts) {
     const candidate = key.replace(pattern, replacement);
     if (candidate !== key && recognizable(candidate)) return fact;
   }
   if (ex.messageFrames) {
-    const normalize = (v: string) => exercisePhraseKey(ex, v);
     for (const frame of ex.messageFrames) {
       if (frame.length < 2) continue;
       for (let i = 0; i < frame.length; i++) {

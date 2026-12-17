@@ -9,9 +9,10 @@ assert.ok(
 void publishAdventureVoice(
   {
     chapterId: 'cairo',
-    coreRevision: 7,
-    voiceRevision: 3,
-    catalogVersion: 35,
+    coreRevision: 8,
+    voiceRevision: 4,
+    catalogVersion: 36,
+    extendQualityReport: true,
     qualityFile: 'PHASE_5D_CAIRO_VOICE_QUALITY.json',
     priorQualityFiles: [
       'PHASE_5D_ISTANBUL_VOICE_QUALITY.json',

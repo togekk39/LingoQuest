@@ -282,8 +282,14 @@ Escucha si se distingue con claridad la pregunta sobre cuándo llegará el recib
 
 ### RPG de El Cairo · Catálogo v35
 
-[Núcleo 7](PHASE_5D_CAIRO_VALIDATION.es-419.md) · [Voz 3](PHASE_5D_CAIRO_VOICE_QUALITY.json)
+[Núcleo 7](PHASE_5D_CAIRO_VALIDATION.es-419.md) · [Voz 3](../apps/mobile/public/chapter-packs/voice/cairo/3.json)
 
 Las 348 solicitudes de reproducción incluyen 28 evaluaciones de escucha y 13 respuestas de personajes. Las 190 identidades usan 184 archivos MP3 (3 143 088 bytes) en cuatro bloques. Se conservan los nueve archivos originales y sus alias. Se comparten otros ocho archivos y se agregan 167 nuevos. FFmpeg decodificó cada archivo a 24 kHz en mono. Las duraciones van de 0,576 a 18,912 segundos. El nivel RMS va de −24,70 a −22,46 dBFS. El validador comprueba texto, perfil asignado, SHA-256 y tamaño con los recursos publicados.
 
 Falta la escucha humana. Revisa a Salma, Jules, Sam, Luz y la narración a velocidad normal y reducida. Comprueba Cairo, Egypt, unless, exception, shaded, gathering point, check in, entrance, equipment y las horas donde se pronuncien. Verifica que las pausas aclaren la excepción y la prohibición.
+
+### El Cairo · Catálogo v36
+
+[Voz 4](PHASE_5D_CAIRO_VOICE_QUALITY.json) conserva las 190 identidades, los 184 archivos, los alias, los perfiles de voz y los cuatro bloques de Voz 3. Esto incluye las nueve identidades de la ficha. Los ejemplos hablados sobre condiciones, orden y objetos generan 14 solicitudes más. Ocho grabaciones de `kokoro-production-v1` agregan un bloque de 176 976 bytes. El informe conserva 178 mediciones e incorpora ocho. Las alternativas que solo se califican no requieren audio.
+
+El [inventario](PHASE_5D_VOICE_COVERAGE.tsv) cubre 362 de 362 solicitudes en El Cairo, incluidas 28 escuchas formales y 13 respuestas de personajes. Hay 198 identidades y 192 MP3 distintos que suman 3 320 064 bytes. FFmpeg decodificó todos en mono a 24 kHz, con duraciones de 0.576 a 18.912 s y niveles RMS de −24.70 a −22.46 dBFS. En la revisión humana pendiente, comprueba a distintas velocidades las pausas de *otherwise* y el orden indicado por *before* y *after*. Se conservan los requisitos de escucha independiente y las ayudas.
