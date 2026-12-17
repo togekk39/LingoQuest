@@ -377,15 +377,16 @@ const stages: Record<string, CurriculumStageContent> = {
   singapore: {
     objectives: {
       vocabulary: 'Describir síntomas, duración y frecuencia con expresiones cotidianas.',
-      grammar: 'Usar for y since; formar preguntas para confirmar instrucciones.',
+      grammar:
+        'Distinguir estados, actividades en curso y hechos pasados. Usar since y for y pedir confirmación.',
       listening: 'Distinguir inicio, duración y pasos de seguimiento en un diálogo.',
-      reading: 'Identificar acciones y horarios en instrucciones clínicas simuladas.',
+      reading: 'Identificar acciones y horarios en avisos de recepción.',
       writing: 'Preparar una nota breve con síntomas y preguntas pendientes.',
       speaking: 'Explicar qué ocurre y verificar la indicación con una paráfrasis corta.',
     },
     introduces: ['ongoing-symptoms', 'confirm-understanding'],
     revisits: ['form-confirmation', 'life-experiences', 'instruction-relay'],
-    transferEs: 'Ayudar a otra persona a confirmar indicaciones en una consulta simulada.',
+    transferEs: 'Explicar una falla de la cámara y confirmar la entrega de una muestra.',
   },
   tokyo: {
     objectives: {

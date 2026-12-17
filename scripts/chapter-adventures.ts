@@ -1,3 +1,10 @@
+import { singaporeChapter, singaporePractice } from '../content/source/singapore-missions';
+import { singaporeAdventure } from '../content/source/singapore-story';
+import { singaporeDefinitions, units as singaporeUnits } from '../content/source/singapore-lessons';
+import {
+  challenges as singaporeChallenges,
+  dependencies as singaporeDependencies,
+} from '../content/source/singapore-challenges';
 import { cairoChapter, cairoPractice } from '../content/source/cairo-missions';
 import { cairoAdventure } from '../content/source/cairo-story';
 import { cairoDefinitions, units as cairoUnits } from '../content/source/cairo-lessons';
@@ -5,6 +12,7 @@ import {
   challenges as cairoChallenges,
   dependencies as cairoDependencies,
 } from '../content/source/cairo-challenges';
+import singaporeReview from '../content/source/singapore-rpg-review.json';
 import cairoReview from '../content/source/cairo-rpg-review.json';
 import { istanbulChapter, istanbulPractice } from '../content/source/istanbul-missions';
 import { istanbulAdventure } from '../content/source/istanbul-story';
@@ -526,6 +534,25 @@ export const londonStory = {
   },
 };
 
+export const singaporeStory = {
+  chapter: singaporeChapter,
+  adventure: singaporeAdventure,
+  practice: singaporePractice,
+  supportingLessons: singaporeUnits.map(({ lesson }) => lesson),
+  challenges: singaporeChallenges,
+  audit: {
+    teaching: singaporeReview.teaching,
+    assessments: singaporeReview.assessments,
+    definitions: singaporeDefinitions,
+    challenges: Object.fromEntries(
+      Object.entries(singaporeReview.challenges).map(([id, digest]) => [
+        id,
+        { digest, requires: singaporeDependencies[id] },
+      ]),
+    ),
+  },
+};
+
 export const cairoStory = {
   chapter: cairoChapter,
   adventure: cairoAdventure,
@@ -584,6 +611,7 @@ export const parisStory = {
 };
 
 type AuthoredAdventure =
+  | typeof singaporeStory
   | typeof cairoStory
   | typeof istanbulStory
   | typeof parisStory
@@ -763,6 +791,16 @@ export const chapterAdventures = new Map<
       identityDeclarations: torontoDefinitions,
       properNames: ['Toronto', 'Canada', 'T', 'A', 'B', 'C', 'D'],
       phrases: adventurePhrases(torontoStory),
+    },
+  ],
+  [
+    singaporeChapter.id,
+    {
+      story: singaporeStory,
+      productionVoice: true,
+      identityDeclarations: singaporeDefinitions,
+      properNames: ['Singapore', 'Tokyo', 'Ana', 'Ben'],
+      phrases: adventurePhrases(singaporeStory),
     },
   ],
   [

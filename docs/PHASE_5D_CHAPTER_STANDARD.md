@@ -138,3 +138,13 @@ Apply both rules to every subsequent B1 and B2 chapter, across Story, Study, rev
 2. Pair each condition with its consequence. Allow independent blocks to move while keeping chronological order, negation, recipient, time, object and question boundaries. Compose contractions, reviewed optional objects and reporting verbs in bounded slots. Test combinations beyond the examples.
 3. For every answer that earns grammar production, identify the structure it demonstrates. Use one shared target only if all credited forms demonstrate that skill. Make any narrower requirement visible. Check writing, formal credit and character state separately.
 4. [Record expectations independently](../packages/offline-engine/test/cairo-stage-probes.ts). Count relationships separately from unique responses. Inspect original text, feedback, stored evidence, supported attempts, new independent work and backup restoration. Compare serialized sizes and review all new audible examples before publishing.
+
+## Check meaning and guidance in the current scene
+
+1. Bind a material to its role, speaker and owner. Accept a more specific taught name for the same object before diagnosing a material error. Test both the full and short names alongside a different object and a wrong possessive.
+2. Let the learner add established facts when the prompt permits them. Check every clause, including optional details. A correct opening cannot excuse a contradiction or supply a missing required form.
+3. Audit each hint, example, correction and communication-only response against the current prompt and model. Include the speaker, subject, person, number and verb agreement in guided, independent and delayed examples. Test what would happen if the learner followed the hint.
+4. Derive relative day equivalents from the authored reference date and the event being described. Preserve the distinction between a starting point, elapsed time and a time of day. A device clock cannot establish these facts.
+5. Keep the place to check in separate from the place to contact about a problem. Test both roles after a notice changes one of them. Check the actual reply and saved state before letting the next turn proceed.
+
+See the [Singapore correction ledger](PHASE_5D_SINGAPORE_VALIDATION.corrections.tsv) for before-and-after examples.

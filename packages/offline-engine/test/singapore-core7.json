@@ -1,0 +1,426 @@
+[
+  {
+    "event": {
+      "id": "singapore-device-12",
+      "source": "study",
+      "materialId": "lq-singapore-followup.checkback",
+      "exerciseId": "singapore-condition",
+      "materialVersion": "singapore:7",
+      "timestamp": 1797153000000,
+      "contextId": "singapore-condition",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "context_mismatch",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.singapore.condition",
+          "dimension": "writing"
+        }
+      ],
+      "error": "followup_material",
+      "errors": [
+        "checkback_order",
+        "timeline_subject",
+        "timeline_time",
+        "followup_material",
+        "followup_place",
+        "followup_update",
+        "followup_condition",
+        "briefing_detail"
+      ],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"singapore-device-12\",\"lessonId\":\"lq-singapore-followup.checkback\",\"exerciseId\":\"singapore-condition\",\"answer\":{\"text\":\"Should I call the front desk if the symptom notes are missing?\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "context_mismatch",
+        "feedbackEs": "Revisa qué material pide el mensaje y si hay que llevarlo. Incluye if con la condición completa y pregunta con should I por la llamada.",
+        "acceptedAnswer": "Should I call the front desk if the notes are missing?",
+        "errorType": "followup_material",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "singapore-device-13",
+      "source": "study",
+      "materialId": "lq-singapore-followup.checkback",
+      "exerciseId": "singapore-inform",
+      "materialVersion": "singapore:7",
+      "timestamp": 1797153000000,
+      "contextId": "singapore-inform",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "context_mismatch",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.singapore.inform",
+          "dimension": "writing"
+        }
+      ],
+      "error": "followup_material",
+      "errors": [
+        "timeline_subject",
+        "timeline_time",
+        "followup_material",
+        "followup_place",
+        "followup_update",
+        "followup_condition",
+        "briefing_detail"
+      ],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"singapore-device-13\",\"lessonId\":\"lq-singapore-followup.checkback\",\"exerciseId\":\"singapore-inform\",\"answer\":{\"text\":\"Call the front desk if the symptom notes are missing.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "context_mismatch",
+        "feedbackEs": "Revisa qué material pide el mensaje y si hay que llevarlo. Mantén la condición que confirmó recepción. Afirma la acción, sin volver a preguntar.",
+        "acceptedAnswer": "Call the front desk if the notes are missing.",
+        "errorType": "followup_material",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "singapore-device-14",
+      "source": "study",
+      "materialId": "lq-singapore-followup.checkback",
+      "exerciseId": "singapore-message",
+      "materialVersion": "singapore:7",
+      "timestamp": 1797153000000,
+      "contextId": "singapore-message",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "context_mismatch",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.singapore.message",
+          "dimension": "writing"
+        }
+      ],
+      "error": "followup_material",
+      "errors": [
+        "timeline_subject",
+        "timeline_time",
+        "followup_material",
+        "followup_place",
+        "followup_update",
+        "followup_condition",
+        "briefing_detail"
+      ],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"singapore-device-14\",\"lessonId\":\"lq-singapore-followup.checkback\",\"exerciseId\":\"singapore-message\",\"answer\":{\"text\":\"Bring your symptom notes on Friday morning. Should I call the front desk if the symptom notes are missing?\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "context_mismatch",
+        "feedbackEs": "Revisa qué material pide el mensaje y si hay que llevarlo. Combina una indicación afirmativa y una pregunta sobre qué hacer si falta el material.",
+        "acceptedAnswer": "Bring the notes on Friday morning. Should I call the front desk if the notes are missing?",
+        "errorType": "followup_material",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "singapore-device-16",
+      "source": "study",
+      "materialId": "lq-singapore-followup.checkback",
+      "exerciseId": "singapore-sample",
+      "materialVersion": "singapore:7",
+      "timestamp": 1797153000000,
+      "contextId": "singapore-sample",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "context_mismatch",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.singapore.condition",
+          "dimension": "writing"
+        }
+      ],
+      "error": "followup_material",
+      "errors": [
+        "checkback_order",
+        "timeline_subject",
+        "timeline_time",
+        "followup_material",
+        "followup_place",
+        "followup_update",
+        "followup_condition",
+        "briefing_detail"
+      ],
+      "transfer": true
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"singapore-device-16\",\"lessonId\":\"lq-singapore-followup.checkback\",\"exerciseId\":\"singapore-sample\",\"answer\":{\"text\":\"Should I upload the recording sample if the file is too large?\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "context_mismatch",
+        "feedbackEs": "Revisa qué material pide el mensaje y si hay que llevarlo. Incluye la condición y pregunta por la acción con should I.",
+        "acceptedAnswer": "Should I upload the sample if the file is too large?",
+        "errorType": "followup_material",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "singapore-device-17",
+      "source": "study",
+      "materialId": "lq-singapore-followup.checkback",
+      "exerciseId": "singapore-ticket",
+      "materialVersion": "singapore:7",
+      "timestamp": 1797153000000,
+      "contextId": "singapore-ticket",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "context_mismatch",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.singapore.ticket",
+          "dimension": "writing"
+        }
+      ],
+      "error": "followup_material",
+      "errors": [
+        "timeline_subject",
+        "timeline_time",
+        "followup_material",
+        "followup_place",
+        "followup_update",
+        "followup_condition",
+        "briefing_detail"
+      ],
+      "transfer": true
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"singapore-device-17\",\"lessonId\":\"lq-singapore-followup.checkback\",\"exerciseId\":\"singapore-ticket\",\"answer\":{\"text\":\"I'll bring a recording sample to the studio on Saturday afternoon. Should I upload the recording sample if the file is too large?\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "context_mismatch",
+        "feedbackEs": "Revisa qué material pide el mensaje y si hay que llevarlo. Confirma con una afirmación el material, el lugar vigente y el horario. Añade la pregunta con su condición.",
+        "acceptedAnswer": "I will bring a recording sample to the studio on Saturday afternoon. Should I upload the sample if the file is too large?",
+        "errorType": "followup_material",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "singapore-device-14",
+      "source": "study",
+      "materialId": "lq-singapore-followup.ongoing",
+      "exerciseId": "singapore-report",
+      "materialVersion": "singapore:7",
+      "timestamp": 1797153000000,
+      "contextId": "singapore-report",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "ungradable",
+      "aids": [],
+      "retry": false,
+      "independent": false,
+      "targets": [],
+      "errors": [
+        "since_for",
+        "perfect_auxiliary",
+        "perfect_agreement",
+        "progressive_been",
+        "progressive_ing",
+        "perfect_finished_time",
+        "timeline_subject",
+        "timeline_time",
+        "timeline_status",
+        "timeline_frequency",
+        "briefing_detail"
+      ],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"singapore-device-14\",\"lessonId\":\"lq-singapore-followup.ongoing\",\"exerciseId\":\"singapore-report\",\"answer\":{\"text\":\"Noah has been coughing at night for two days. He coughed last night.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "ungradable",
+        "feedbackEs": "No pude verificar la respuesta completa. Revisa quién habla, los datos y dónde termina cada pregunta. Cuenta lo de otra persona. Distingue la actividad repetida del hecho pasado.",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "singapore-device-11",
+      "source": "study",
+      "materialId": "lq-singapore-followup.checkback",
+      "exerciseId": "singapore-check",
+      "materialVersion": "singapore:7",
+      "timestamp": 1797153000000,
+      "contextId": "singapore-check",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "ungradable",
+      "aids": [],
+      "retry": false,
+      "independent": false,
+      "targets": [],
+      "errors": [
+        "checkback_order",
+        "timeline_subject",
+        "timeline_time",
+        "followup_material",
+        "followup_place",
+        "followup_update",
+        "followup_condition",
+        "briefing_detail"
+      ],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"singapore-device-11\",\"lessonId\":\"lq-singapore-followup.checkback\",\"exerciseId\":\"singapore-check\",\"answer\":{\"text\":\"Should I bring my notes to the east desk on Friday morning?\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "ungradable",
+        "feedbackEs": "No pude verificar la respuesta completa. Revisa quién habla, los datos y dónde termina cada pregunta. Con should, coloca el sujeto antes del verbo base. Respeta quién habla.",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "singapore-device-11",
+      "source": "study",
+      "materialId": "lq-singapore-followup.checkback",
+      "exerciseId": "singapore-check",
+      "materialVersion": "singapore:7",
+      "timestamp": 1797153000000,
+      "contextId": "singapore-check",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "ungradable",
+      "aids": [],
+      "retry": false,
+      "independent": false,
+      "targets": [],
+      "errors": [
+        "checkback_order",
+        "timeline_subject",
+        "timeline_time",
+        "followup_material",
+        "followup_place",
+        "followup_update",
+        "followup_condition",
+        "briefing_detail"
+      ],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"singapore-device-11\",\"lessonId\":\"lq-singapore-followup.checkback\",\"exerciseId\":\"singapore-check\",\"answer\":{\"text\":\"Should I bring my symptom notes to the east desk?\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "ungradable",
+        "feedbackEs": "No pude verificar la respuesta completa. Revisa quién habla, los datos y dónde termina cada pregunta. Con should, coloca el sujeto antes del verbo base. Respeta quién habla.",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "singapore-device-13",
+      "source": "study",
+      "materialId": "lq-singapore-followup.duration",
+      "exerciseId": "singapore-entry",
+      "materialVersion": "singapore:7",
+      "timestamp": 1797153000000,
+      "contextId": "singapore-entry",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "ungradable",
+      "aids": [],
+      "retry": false,
+      "independent": false,
+      "targets": [],
+      "errors": [
+        "timeline_subject",
+        "timeline_time",
+        "timeline_status",
+        "timeline_frequency",
+        "briefing_detail"
+      ],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"singapore-device-13\",\"lessonId\":\"lq-singapore-followup.duration\",\"exerciseId\":\"singapore-entry\",\"answer\":{\"text\":\"It started yesterday. He's had a headache for one day.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "ungradable",
+        "feedbackEs": "No pude verificar la respuesta completa. Revisa quién habla, los datos y dónde termina cada pregunta. Anota el inicio, el tiempo transcurrido y que el estado sigue. Usa he para hablar de Noah.",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "singapore-device-13",
+      "source": "study",
+      "materialId": "lq-singapore-followup.duration",
+      "exerciseId": "singapore-entry",
+      "materialVersion": "singapore:7",
+      "timestamp": 1797153000000,
+      "contextId": "singapore-entry",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "ungradable",
+      "aids": [],
+      "retry": false,
+      "independent": false,
+      "targets": [],
+      "errors": [
+        "timeline_subject",
+        "timeline_time",
+        "timeline_status",
+        "timeline_frequency",
+        "briefing_detail"
+      ],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"singapore-device-13\",\"lessonId\":\"lq-singapore-followup.duration\",\"exerciseId\":\"singapore-entry\",\"answer\":{\"text\":\"It started on Wednesday. He's had a headache for a day.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "ungradable",
+        "feedbackEs": "No pude verificar la respuesta completa. Revisa quién habla, los datos y dónde termina cada pregunta. Anota el inicio, el tiempo transcurrido y que el estado sigue. Usa he para hablar de Noah.",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  }
+]

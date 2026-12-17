@@ -16,6 +16,7 @@ import {
   View,
   type ImageSourcePropType,
 } from 'react-native';
+import { FollowupNotes } from './FollowupNotes';
 import { BriefingNotes } from './BriefingNotes';
 import { LodgingNotes } from './LodgingNotes';
 import { clockLabel } from '@lingoquest/contracts';
@@ -396,7 +397,9 @@ export function TravelFlow({
     (embedded ||
       step.storyReplies ||
       scenarioTurn ||
-      (['new-york', 'toronto', 'london', 'paris', 'rome', 'cairo'].includes(chapter.id) &&
+      (['new-york', 'toronto', 'london', 'paris', 'rome', 'cairo', 'singapore'].includes(
+        chapter.id,
+      ) &&
         step.storyReply))
       ? travelStoryReply(step, current)
       : undefined;
@@ -707,6 +710,7 @@ export function TravelFlow({
               !(
                 step.type === 'exercise' &&
                 (step.exercise.museumEnglish ||
+                  step.exercise.timelineEnglish ||
                   step.exercise.briefingEnglish ||
                   step.exercise.lodgingEnglish)
               ) &&
@@ -798,6 +802,20 @@ export function TravelFlow({
             : current.answer
         }
       />
+      {chapter.id === 'singapore' && (step.exercise.passage || step.exercise.timelineEnglish) && (
+        <Action
+          journal
+          secondary
+          onPress={() =>
+            void play(step.exercise.passage ?? step.exercise.acceptedAnswers[0], {
+              purpose: 'grammar-example',
+              characterId: 'narrator',
+            })
+          }
+        >
+          {step.exercise.passage ? 'Escuchar la lectura' : 'Escuchar un modelo'}
+        </Action>
+      )}
       {storyReply && (
         <View testID="travel-story-reply" style={s.dialogue}>
           <StorySpeaker name={storyReply.speaker} portrait={portraits?.[storyReply.speaker]} />
@@ -864,6 +882,26 @@ export function TravelFlow({
           <Label style={{ flex: 1 }}>Retomamos donde lo dejaste. {mission.objective}</Label>
         </JournalLeaf>
       )}
+      {current.followup &&
+        !current.finished &&
+        !prerequisiteBlocked &&
+        step.type === 'exercise' &&
+        step.followupTurn && (
+          <FollowupNotes
+            state={current.followup}
+            turn={step.followupTurn}
+            onSwitch={
+              !busy &&
+              !current.result &&
+              !current.hint &&
+              !current.retry &&
+              !current.prerequisitePrepared
+                ? (personId) =>
+                    void act({ action: 'scenarioSpeaker', token: current.token, personId })
+                : undefined
+            }
+          />
+        )}
       {current.briefing &&
         !current.finished &&
         !prerequisiteBlocked &&
@@ -1406,11 +1444,13 @@ export function TravelFlow({
       </View>
       {inline && feedback}
       {(inline || inlineAdvance) && footer}
-      {speechMessage && (
+      {speechMessage ? (
         <Text accessibilityRole="alert" style={f.quiet}>
           {speechMessage}
         </Text>
-      )}
+      ) : inline && word && chapter.followup ? (
+        <View accessible={false} style={{ height: f.quiet.lineHeight }} />
+      ) : null}
     </>
   );
 

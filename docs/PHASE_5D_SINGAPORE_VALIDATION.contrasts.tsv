@@ -1,0 +1,895 @@
+exercise_actividad	path_ruta	contrast_contraste	response_respuesta	expected_esperado	error	observed_observado	dimensions_dimensiones
+singapore-quote	story	contract	I've had a sore throat since Tuesday.	target		target	writing,grammar_production
+singapore-quote	study	contract	I've had a sore throat since Tuesday.	target		target	writing,grammar_production
+singapore-quote	story	front	For two days, I've had a sore throat.	target		target	writing,grammar_production
+singapore-quote	study	front	For two days, I've had a sore throat.	target		target	writing,grammar_production
+singapore-quote	story	since	I've had a sore throat since two days.	incorrect	since_for	incorrect	grammar_production
+singapore-quote	study	since	I've had a sore throat since two days.	incorrect	since_for	incorrect	grammar_production
+singapore-quote	story	for	I've had a sore throat for Tuesday.	incorrect	since_for	incorrect	grammar_production
+singapore-quote	study	for	I've had a sore throat for Tuesday.	incorrect	since_for	incorrect	grammar_production
+singapore-quote	story	day	Since Sunday, I've had a sore throat.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-quote	study	day	Since Sunday, I've had a sore throat.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-activity	story	contract	I've been coughing for two days.	target		target	writing,grammar_production
+singapore-activity	study	contract	I've been coughing for two days.	target		target	writing,grammar_production
+singapore-activity	story	front	Since Tuesday, I've been coughing.	target		target	writing,grammar_production
+singapore-activity	study	front	Since Tuesday, I've been coughing.	target		target	writing,grammar_production
+singapore-activity	story	since	I've been coughing since two days.	incorrect	since_for	incorrect	grammar_production
+singapore-activity	study	since	I've been coughing since two days.	incorrect	since_for	incorrect	grammar_production
+singapore-activity	story	time	I've been coughing for five days.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-activity	study	time	I've been coughing for five days.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-activity	story	auxiliary	I've coughing since Tuesday.	incorrect	progressive_been	incorrect	grammar_production
+singapore-activity	study	auxiliary	I've coughing since Tuesday.	incorrect	progressive_been	incorrect	grammar_production
+singapore-quote	story	contract	I have had a sore throat since Tuesday.	target		target	writing,grammar_production
+singapore-quote	study	contract	I have had a sore throat since Tuesday.	target		target	writing,grammar_production
+singapore-quote	story	front	For two days, I have had a sore throat.	target		target	writing,grammar_production
+singapore-quote	study	front	For two days, I have had a sore throat.	target		target	writing,grammar_production
+singapore-quote	story	since	I have had a sore throat since two days.	incorrect	since_for	incorrect	grammar_production
+singapore-quote	study	since	I have had a sore throat since two days.	incorrect	since_for	incorrect	grammar_production
+singapore-quote	story	for	I have had a sore throat for Tuesday.	incorrect	since_for	incorrect	grammar_production
+singapore-quote	study	for	I have had a sore throat for Tuesday.	incorrect	since_for	incorrect	grammar_production
+singapore-quote	story	day	Since Sunday, I have had a sore throat.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-quote	study	day	Since Sunday, I have had a sore throat.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-activity	story	contract	I have been coughing for two days.	target		target	writing,grammar_production
+singapore-activity	study	contract	I have been coughing for two days.	target		target	writing,grammar_production
+singapore-activity	story	front	Since Tuesday, I have been coughing.	target		target	writing,grammar_production
+singapore-activity	study	front	Since Tuesday, I have been coughing.	target		target	writing,grammar_production
+singapore-activity	story	since	I have been coughing since two days.	incorrect	since_for	incorrect	grammar_production
+singapore-activity	study	since	I have been coughing since two days.	incorrect	since_for	incorrect	grammar_production
+singapore-activity	story	time	I have been coughing for five days.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-activity	study	time	I have been coughing for five days.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-activity	story	auxiliary	I have coughing since Tuesday.	incorrect	progressive_been	incorrect	grammar_production
+singapore-activity	study	auxiliary	I have coughing since Tuesday.	incorrect	progressive_been	incorrect	grammar_production
+singapore-quote	story	contract	I’ve had a sore throat since Tuesday.	target		target	writing,grammar_production
+singapore-quote	study	contract	I’ve had a sore throat since Tuesday.	target		target	writing,grammar_production
+singapore-quote	story	front	For two days, I’ve had a sore throat.	target		target	writing,grammar_production
+singapore-quote	study	front	For two days, I’ve had a sore throat.	target		target	writing,grammar_production
+singapore-quote	story	since	I’ve had a sore throat since two days.	incorrect	since_for	incorrect	grammar_production
+singapore-quote	study	since	I’ve had a sore throat since two days.	incorrect	since_for	incorrect	grammar_production
+singapore-quote	story	for	I’ve had a sore throat for Tuesday.	incorrect	since_for	incorrect	grammar_production
+singapore-quote	study	for	I’ve had a sore throat for Tuesday.	incorrect	since_for	incorrect	grammar_production
+singapore-quote	story	day	Since Sunday, I’ve had a sore throat.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-quote	study	day	Since Sunday, I’ve had a sore throat.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-activity	story	contract	I’ve been coughing for two days.	target		target	writing,grammar_production
+singapore-activity	study	contract	I’ve been coughing for two days.	target		target	writing,grammar_production
+singapore-activity	story	front	Since Tuesday, I’ve been coughing.	target		target	writing,grammar_production
+singapore-activity	study	front	Since Tuesday, I’ve been coughing.	target		target	writing,grammar_production
+singapore-activity	story	since	I’ve been coughing since two days.	incorrect	since_for	incorrect	grammar_production
+singapore-activity	study	since	I’ve been coughing since two days.	incorrect	since_for	incorrect	grammar_production
+singapore-activity	story	time	I’ve been coughing for five days.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-activity	study	time	I’ve been coughing for five days.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-activity	story	auxiliary	I’ve coughing since Tuesday.	incorrect	progressive_been	incorrect	grammar_production
+singapore-activity	study	auxiliary	I’ve coughing since Tuesday.	incorrect	progressive_been	incorrect	grammar_production
+singapore-quote	story	alternative	I still have a sore throat. It started on Tuesday.	communication_only		communication_only	writing
+singapore-quote	study	alternative	I still have a sore throat. It started on Tuesday.	communication_only		communication_only	writing
+singapore-quote	story	state	I have a sore throat since Tuesday.	incorrect	continuing_state	incorrect	grammar_production
+singapore-quote	study	state	I have a sore throat since Tuesday.	incorrect	continuing_state	incorrect	grammar_production
+singapore-quote	story	participle	I've have a sore throat since Tuesday.	incorrect	perfect_participle	incorrect	grammar_production
+singapore-quote	study	participle	I've have a sore throat since Tuesday.	incorrect	perfect_participle	incorrect	grammar_production
+singapore-quote	story	agreement	I has had a sore throat since Tuesday.	incorrect	perfect_agreement	incorrect	grammar_production
+singapore-quote	study	agreement	I has had a sore throat since Tuesday.	incorrect	perfect_agreement	incorrect	grammar_production
+singapore-quote	story	polarity	I have not had a sore throat since Tuesday.	context_mismatch	timeline_status	context_mismatch	writing
+singapore-quote	study	polarity	I have not had a sore throat since Tuesday.	context_mismatch	timeline_status	context_mismatch	writing
+singapore-quote	story	question	I've had a sore throat since Tuesday?	ungradable		ungradable	—
+singapore-quote	study	question	I've had a sore throat since Tuesday?	ungradable		ungradable	—
+singapore-quote	story	unknown	My calendar is at home.	ungradable		ungradable	—
+singapore-quote	study	unknown	My calendar is at home.	ungradable		ungradable	—
+singapore-activity	story	agreement	I has been coughing for two days.	incorrect	perfect_agreement	incorrect	grammar_production
+singapore-activity	study	agreement	I has been coughing for two days.	incorrect	perfect_agreement	incorrect	grammar_production
+singapore-activity	story	ing	I have been coughed for two days.	incorrect	progressive_ing	incorrect	grammar_production
+singapore-activity	study	ing	I have been coughed for two days.	incorrect	progressive_ing	incorrect	grammar_production
+singapore-activity	story	person	Noah has been coughing for two days.	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-activity	study	person	Noah has been coughing for two days.	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-activity	story	person	You have been coughing for two days.	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-activity	study	person	You have been coughing for two days.	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-activity	story	past	I have been coughing yesterday.	incorrect	perfect_finished_time	incorrect	grammar_production
+singapore-activity	study	past	I have been coughing yesterday.	incorrect	perfect_finished_time	incorrect	grammar_production
+singapore-activity	story	closed	I have been coughing on Tuesday.	ungradable		ungradable	—
+singapore-activity	study	closed	I have been coughing on Tuesday.	ungradable		ungradable	—
+singapore-howLong	story	length	How long have you had a sore throat?	target		target	writing,grammar_production
+singapore-howLong	study	length	How long have you had a sore throat?	target		target	writing,grammar_production
+singapore-howLong	story	length	How long you have had a sore throat?	incorrect	how_long	incorrect	grammar_production
+singapore-howLong	study	length	How long you have had a sore throat?	incorrect	how_long	incorrect	grammar_production
+singapore-onset	story	span	How long have you been coughing?	target		target	writing,grammar_production
+singapore-onset	study	span	How long have you been coughing?	target		target	writing,grammar_production
+singapore-onset	story	span	How long you have been coughing?	incorrect	how_long	incorrect	grammar_production
+singapore-onset	study	span	How long you have been coughing?	incorrect	how_long	incorrect	grammar_production
+singapore-check	story	check	Should I bring my notes on Friday morning?	target		target	writing,grammar_production
+singapore-check	study	check	Should I bring my notes on Friday morning?	target		target	writing,grammar_production
+singapore-check	story	check	Should I to bring my notes?	incorrect	checkback_order	incorrect	grammar_production
+singapore-check	study	check	Should I to bring my notes?	incorrect	checkback_order	incorrect	grammar_production
+singapore-check	story	schedule	Should I bring my notes on Sunday?	context_mismatch	timeline_time	context_mismatch	writing
+singapore-check	study	schedule	Should I bring my notes on Sunday?	context_mismatch	timeline_time	context_mismatch	writing
+singapore-check	story	indirect	Could you please confirm whether I need to bring my notes?	communication_only		communication_only	writing
+singapore-check	study	indirect	Could you please confirm whether I need to bring my notes?	communication_only		communication_only	writing
+singapore-check	story	check	Just to check, Should I bring my notes on Friday morning?	target		target	writing,grammar_production
+singapore-check	study	check	Just to check, Should I bring my notes on Friday morning?	target		target	writing,grammar_production
+singapore-check	story	check	Just to check, Should I to bring my notes?	incorrect	checkback_order	incorrect	grammar_production
+singapore-check	study	check	Just to check, Should I to bring my notes?	incorrect	checkback_order	incorrect	grammar_production
+singapore-check	story	schedule	Just to check, Should I bring my notes on Sunday?	context_mismatch	timeline_time	context_mismatch	writing
+singapore-check	study	schedule	Just to check, Should I bring my notes on Sunday?	context_mismatch	timeline_time	context_mismatch	writing
+singapore-check	story	indirect	Just to check, Could you please confirm whether I need to bring my notes?	communication_only		communication_only	writing
+singapore-check	study	indirect	Just to check, Could you please confirm whether I need to bring my notes?	communication_only		communication_only	writing
+singapore-check	story	check	Just to make sure, Should I bring my notes on Friday morning?	target		target	writing,grammar_production
+singapore-check	study	check	Just to make sure, Should I bring my notes on Friday morning?	target		target	writing,grammar_production
+singapore-check	story	check	Just to make sure, Should I to bring my notes?	incorrect	checkback_order	incorrect	grammar_production
+singapore-check	study	check	Just to make sure, Should I to bring my notes?	incorrect	checkback_order	incorrect	grammar_production
+singapore-check	story	schedule	Just to make sure, Should I bring my notes on Sunday?	context_mismatch	timeline_time	context_mismatch	writing
+singapore-check	study	schedule	Just to make sure, Should I bring my notes on Sunday?	context_mismatch	timeline_time	context_mismatch	writing
+singapore-check	story	indirect	Just to make sure, Could you please confirm whether I need to bring my notes?	communication_only		communication_only	writing
+singapore-check	study	indirect	Just to make sure, Could you please confirm whether I need to bring my notes?	communication_only		communication_only	writing
+singapore-check	story	updated-place	Just to check, should I take the notes to the east desk?	target		target	writing,grammar_production
+singapore-check	study	updated-place	Just to check, should I take the notes to the east desk?	target		target	writing,grammar_production
+singapore-check	story	statement	I should bring my notes on Friday morning.	ungradable		ungradable	—
+singapore-check	study	statement	I should bring my notes on Friday morning.	ungradable		ungradable	—
+singapore-check	story	polarity	Should I not bring my notes?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-check	study	polarity	Should I not bring my notes?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-condition	story	condition	Just to check, should I call the front desk if the notes are missing?	target		target	writing,grammar_production
+singapore-condition	study	condition	Just to check, should I call the front desk if the notes are missing?	target		target	writing,grammar_production
+singapore-condition	story	condition	if the notes are missing, should I call the front desk?	target		target	writing,grammar_production
+singapore-condition	study	condition	if the notes are missing, should I call the front desk?	target		target	writing,grammar_production
+singapore-condition	story	conditional-indirect	Could you confirm whether I should call the front desk if the notes are missing?	communication_only		communication_only	writing
+singapore-condition	study	conditional-indirect	Could you confirm whether I should call the front desk if the notes are missing?	communication_only		communication_only	writing
+singapore-condition	story	vague	Is that right?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-condition	study	vague	Is that right?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-condition	story	wrong-polarity	Should I call the front desk if the notes are not missing?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-condition	study	wrong-polarity	Should I call the front desk if the notes are not missing?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-condition	story	statement	I should call the front desk if the notes are missing.	ungradable		ungradable	—
+singapore-condition	study	statement	I should call the front desk if the notes are missing.	ungradable		ungradable	—
+singapore-relay	story	relay	She asked you to check in at the east desk and to bring your notes.	target		target	writing,grammar_production
+singapore-relay	study	relay	She asked you to check in at the east desk and to bring your notes.	target		target	writing,grammar_production
+singapore-relay	story	relay	She asked you to bring your notes and check in at the east desk.	target		target	writing,grammar_production
+singapore-relay	study	relay	She asked you to bring your notes and check in at the east desk.	target		target	writing,grammar_production
+singapore-relay	story	negative	She asked you to check in at the east desk and not to bring your notes.	context_mismatch	followup_polarity	context_mismatch	writing
+singapore-relay	study	negative	She asked you to check in at the east desk and not to bring your notes.	context_mismatch	followup_polarity	context_mismatch	writing
+singapore-relay	story	relay	Aisha told you to check in at the east desk and to bring your notes.	target		target	writing,grammar_production
+singapore-relay	study	relay	Aisha told you to check in at the east desk and to bring your notes.	target		target	writing,grammar_production
+singapore-relay	story	relay	Aisha told you to bring your notes and check in at the east desk.	target		target	writing,grammar_production
+singapore-relay	study	relay	Aisha told you to bring your notes and check in at the east desk.	target		target	writing,grammar_production
+singapore-relay	story	negative	Aisha told you to check in at the east desk and not to bring your notes.	context_mismatch	followup_polarity	context_mismatch	writing
+singapore-relay	study	negative	Aisha told you to check in at the east desk and not to bring your notes.	context_mismatch	followup_polarity	context_mismatch	writing
+singapore-relay	story	form	Aisha told you bring your notes and check in at the east desk.	incorrect	reported_form	incorrect	grammar_production
+singapore-relay	study	form	Aisha told you bring your notes and check in at the east desk.	incorrect	reported_form	incorrect	grammar_production
+singapore-relay	story	direct	check in at the east desk. bring your notes.	communication_only		communication_only	writing
+singapore-relay	study	direct	check in at the east desk. bring your notes.	communication_only		communication_only	writing
+singapore-message	story	order	Bring the notes on Friday morning. Should I call the front desk if the notes are missing?	target		target	writing
+singapore-message	study	order	Bring the notes on Friday morning. Should I call the front desk if the notes are missing?	target		target	writing
+singapore-message	story	order	Should I call the front desk if the notes are missing? Bring the notes on Friday morning.	target		target	writing
+singapore-message	study	order	Should I call the front desk if the notes are missing? Bring the notes on Friday morning.	target		target	writing
+singapore-message	story	question-boundary	Bring the notes on Friday morning? Should I call the front desk if the notes are missing?	ungradable		ungradable	—
+singapore-message	study	question-boundary	Bring the notes on Friday morning? Should I call the front desk if the notes are missing?	ungradable		ungradable	—
+singapore-message	story	late-detail	Bring the notes on Friday morning. Should I call the front desk if the notes are not missing?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-message	study	late-detail	Bring the notes on Friday morning. Should I call the front desk if the notes are not missing?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-message	story	contradiction	Bring the notes on Friday morning. Do not bring the notes on friday morning. Should I call the front desk if the notes are missing?	ungradable		ungradable	—
+singapore-message	study	contradiction	Bring the notes on Friday morning. Do not bring the notes on friday morning. Should I call the front desk if the notes are missing?	ungradable		ungradable	—
+singapore-message	story	unsupported	Bring the notes on Friday morning. Should I call the front desk if the notes are missing? Next year.	ungradable		ungradable	—
+singapore-message	study	unsupported	Bring the notes on Friday morning. Should I call the front desk if the notes are missing? Next year.	ungradable		ungradable	—
+singapore-fault	story	plural	The camera has had a problem since Monday.	target		target	writing,grammar_production
+singapore-fault	study	plural	The camera has had a problem since Monday.	target		target	writing,grammar_production
+singapore-fault	story	front	Since Monday, the camera has had a problem.	target		target	writing,grammar_production
+singapore-fault	study	front	Since Monday, the camera has had a problem.	target		target	writing,grammar_production
+singapore-fault	story	agreement	The camera have had a problem since Monday.	incorrect	perfect_agreement	incorrect	grammar_production
+singapore-fault	study	agreement	The camera have had a problem since Monday.	incorrect	perfect_agreement	incorrect	grammar_production
+singapore-shutdown	story	event	The camera stopped recording yesterday. It has been shutting down on and off for three days.	target		target	writing,grammar_production
+singapore-shutdown	study	event	The camera stopped recording yesterday. It has been shutting down on and off for three days.	target		target	writing,grammar_production
+singapore-shutdown	story	event	It has been shutting down on and off for three days. The camera stopped recording yesterday.	target		target	writing,grammar_production
+singapore-shutdown	study	event	It has been shutting down on and off for three days. The camera stopped recording yesterday.	target		target	writing,grammar_production
+singapore-shutdown	story	frequency	The camera stopped recording yesterday. It has been shutting down all the time for three days.	context_mismatch	timeline_frequency	context_mismatch	writing
+singapore-shutdown	study	frequency	The camera stopped recording yesterday. It has been shutting down all the time for three days.	context_mismatch	timeline_frequency	context_mismatch	writing
+singapore-shutdown	story	agreement	The camera stopped recording yesterday. It have been shutting down on and off for three days.	incorrect	perfect_agreement	incorrect	grammar_production
+singapore-shutdown	study	agreement	The camera stopped recording yesterday. It have been shutting down on and off for three days.	incorrect	perfect_agreement	incorrect	grammar_production
+singapore-ticket	story	transfer	I'll bring the sample to the studio on Saturday afternoon. Should I upload the sample if the file is too large?	target		target	writing
+singapore-ticket	study	transfer	I'll bring the sample to the studio on Saturday afternoon. Should I upload the sample if the file is too large?	target		target	writing
+singapore-ticket	story	transfer	Should I upload the sample if the file is too large? I'll bring the sample to the studio on Saturday afternoon.	target		target	writing
+singapore-ticket	study	transfer	Should I upload the sample if the file is too large? I'll bring the sample to the studio on Saturday afternoon.	target		target	writing
+singapore-ticket	story	late-detail	I'll bring the sample to the studio on Saturday afternoon. Should I upload the sample if the file is too small?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-ticket	study	late-detail	I'll bring the sample to the studio on Saturday afternoon. Should I upload the sample if the file is too small?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-ticket	story	wrong-location	Should I upload the sample if the file is too large? I'll bring the sample to the south desk on Saturday afternoon.	context_mismatch	followup_place	context_mismatch	writing
+singapore-ticket	study	wrong-location	Should I upload the sample if the file is too large? I'll bring the sample to the south desk on Saturday afternoon.	context_mismatch	followup_place	context_mismatch	writing
+singapore-ticket	story	question-boundary	I'll bring the sample to the studio on Saturday afternoon? Should I upload the sample if the file is too large?	ungradable		ungradable	—
+singapore-ticket	study	question-boundary	I'll bring the sample to the studio on Saturday afternoon? Should I upload the sample if the file is too large?	ungradable		ungradable	—
+singapore-sample	story	sample	Should I upload the sample if the file is too large?	target		target	writing,grammar_production
+singapore-sample	study	sample	Should I upload the sample if the file is too large?	target		target	writing,grammar_production
+singapore-sample	story	indirect	Could you confirm whether I should upload the sample if the file is too large?	communication_only		communication_only	writing
+singapore-sample	study	indirect	Could you confirm whether I should upload the sample if the file is too large?	communication_only		communication_only	writing
+singapore-quote-guided	guided	contract	I've had a headache since Monday.	target		target	writing,grammar_production
+singapore-quote-guided	guided	front	For one day, I've had a headache.	target		target	writing,grammar_production
+singapore-quote-guided	guided	since	I've had a headache since one day.	incorrect	since_for	incorrect	grammar_production
+singapore-quote-guided	guided	for	I've had a headache for Monday.	incorrect	since_for	incorrect	grammar_production
+singapore-quote-guided	guided	day	Since Sunday, I've had a headache.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-activity-guided	guided	contract	I've been sleeping poorly for one day.	target		target	writing,grammar_production
+singapore-activity-guided	guided	front	Since Monday, I've been sleeping poorly.	target		target	writing,grammar_production
+singapore-activity-guided	guided	since	I've been sleeping poorly since one day.	incorrect	since_for	incorrect	grammar_production
+singapore-activity-guided	guided	time	I've been sleeping poorly for five days.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-activity-guided	guided	auxiliary	I've sleeping poorly since Monday.	incorrect	progressive_been	incorrect	grammar_production
+singapore-quote-guided	guided	contract	I have had a headache since Monday.	target		target	writing,grammar_production
+singapore-quote-guided	guided	front	For one day, I have had a headache.	target		target	writing,grammar_production
+singapore-quote-guided	guided	since	I have had a headache since one day.	incorrect	since_for	incorrect	grammar_production
+singapore-quote-guided	guided	for	I have had a headache for Monday.	incorrect	since_for	incorrect	grammar_production
+singapore-quote-guided	guided	day	Since Sunday, I have had a headache.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-activity-guided	guided	contract	I have been sleeping poorly for one day.	target		target	writing,grammar_production
+singapore-activity-guided	guided	front	Since Monday, I have been sleeping poorly.	target		target	writing,grammar_production
+singapore-activity-guided	guided	since	I have been sleeping poorly since one day.	incorrect	since_for	incorrect	grammar_production
+singapore-activity-guided	guided	time	I have been sleeping poorly for five days.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-activity-guided	guided	auxiliary	I have sleeping poorly since Monday.	incorrect	progressive_been	incorrect	grammar_production
+singapore-quote-guided	guided	contract	I’ve had a headache since Monday.	target		target	writing,grammar_production
+singapore-quote-guided	guided	front	For one day, I’ve had a headache.	target		target	writing,grammar_production
+singapore-quote-guided	guided	since	I’ve had a headache since one day.	incorrect	since_for	incorrect	grammar_production
+singapore-quote-guided	guided	for	I’ve had a headache for Monday.	incorrect	since_for	incorrect	grammar_production
+singapore-quote-guided	guided	day	Since Sunday, I’ve had a headache.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-activity-guided	guided	contract	I’ve been sleeping poorly for one day.	target		target	writing,grammar_production
+singapore-activity-guided	guided	front	Since Monday, I’ve been sleeping poorly.	target		target	writing,grammar_production
+singapore-activity-guided	guided	since	I’ve been sleeping poorly since one day.	incorrect	since_for	incorrect	grammar_production
+singapore-activity-guided	guided	time	I’ve been sleeping poorly for five days.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-activity-guided	guided	auxiliary	I’ve sleeping poorly since Monday.	incorrect	progressive_been	incorrect	grammar_production
+singapore-quote-guided	guided	alternative	I still have a headache. It started on Monday.	communication_only		communication_only	writing
+singapore-quote-guided	guided	state	I have a headache since Monday.	incorrect	continuing_state	incorrect	grammar_production
+singapore-quote-guided	guided	participle	I've have a headache since Monday.	incorrect	perfect_participle	incorrect	grammar_production
+singapore-quote-guided	guided	agreement	I has had a headache since Monday.	incorrect	perfect_agreement	incorrect	grammar_production
+singapore-quote-guided	guided	polarity	I have not had a headache since Monday.	context_mismatch	timeline_status	context_mismatch	writing
+singapore-quote-guided	guided	question	I've had a headache since Monday?	ungradable		ungradable	—
+singapore-quote-guided	guided	unknown	My calendar is at home.	ungradable		ungradable	—
+singapore-activity-guided	guided	agreement	I has been sleeping poorly for one day.	incorrect	perfect_agreement	incorrect	grammar_production
+singapore-activity-guided	guided	ing	I have been slept poorly for one day.	incorrect	progressive_ing	incorrect	grammar_production
+singapore-activity-guided	guided	person	Noah has been sleeping poorly for one day.	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-activity-guided	guided	person	You have been sleeping poorly for one day.	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-activity-guided	guided	past	I have been sleeping poorly yesterday.	incorrect	perfect_finished_time	incorrect	grammar_production
+singapore-activity-guided	guided	closed	I have been sleeping poorly on Monday.	ungradable		ungradable	—
+singapore-howLong-guided	guided	length	How long have you had a headache?	target		target	writing,grammar_production
+singapore-howLong-guided	guided	length	How long you have had a headache?	incorrect	how_long	incorrect	grammar_production
+singapore-onset-guided	guided	span	How long have you been sleeping poorly?	target		target	writing,grammar_production
+singapore-onset-guided	guided	span	How long you have been sleeping poorly?	incorrect	how_long	incorrect	grammar_production
+singapore-check-guided	guided	check	Should I bring my pass on Tuesday morning?	target		target	writing,grammar_production
+singapore-check-guided	guided	check	Should I to bring my pass?	incorrect	checkback_order	incorrect	grammar_production
+singapore-check-guided	guided	schedule	Should I bring my pass on Sunday?	context_mismatch	timeline_time	context_mismatch	writing
+singapore-check-guided	guided	indirect	Could you please confirm whether I need to bring my pass?	communication_only		communication_only	writing
+singapore-check-guided	guided	check	Just to check, Should I bring my pass on Tuesday morning?	target		target	writing,grammar_production
+singapore-check-guided	guided	check	Just to check, Should I to bring my pass?	incorrect	checkback_order	incorrect	grammar_production
+singapore-check-guided	guided	schedule	Just to check, Should I bring my pass on Sunday?	context_mismatch	timeline_time	context_mismatch	writing
+singapore-check-guided	guided	indirect	Just to check, Could you please confirm whether I need to bring my pass?	communication_only		communication_only	writing
+singapore-check-guided	guided	check	Just to make sure, Should I bring my pass on Tuesday morning?	target		target	writing,grammar_production
+singapore-check-guided	guided	check	Just to make sure, Should I to bring my pass?	incorrect	checkback_order	incorrect	grammar_production
+singapore-check-guided	guided	schedule	Just to make sure, Should I bring my pass on Sunday?	context_mismatch	timeline_time	context_mismatch	writing
+singapore-check-guided	guided	indirect	Just to make sure, Could you please confirm whether I need to bring my pass?	communication_only		communication_only	writing
+singapore-check-guided	guided	updated-place	Just to check, should I take the pass to the front desk?	target		target	writing,grammar_production
+singapore-check-guided	guided	statement	I should bring my pass on Tuesday morning.	ungradable		ungradable	—
+singapore-check-guided	guided	polarity	Should I not bring my pass?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-condition-guided	guided	condition	Just to check, should I call the front desk if the pass is missing?	target		target	writing,grammar_production
+singapore-condition-guided	guided	condition	if the pass is missing, should I call the front desk?	target		target	writing,grammar_production
+singapore-condition-guided	guided	conditional-indirect	Could you confirm whether I should call the front desk if the pass is missing?	communication_only		communication_only	writing
+singapore-condition-guided	guided	vague	Is that right?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-condition-guided	guided	wrong-polarity	Should I call the front desk if the pass is not missing?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-condition-guided	guided	statement	I should call the front desk if the pass is missing.	ungradable		ungradable	—
+singapore-relay-guided	guided	relay	She asked you to check in at the front desk and to bring your pass.	target		target	writing,grammar_production
+singapore-relay-guided	guided	relay	She asked you to bring your pass and check in at the front desk.	target		target	writing,grammar_production
+singapore-relay-guided	guided	negative	She asked you to check in at the front desk and not to bring your pass.	context_mismatch	followup_polarity	context_mismatch	writing
+singapore-relay-guided	guided	relay	Aisha told you to check in at the front desk and to bring your pass.	target		target	writing,grammar_production
+singapore-relay-guided	guided	relay	Aisha told you to bring your pass and check in at the front desk.	target		target	writing,grammar_production
+singapore-relay-guided	guided	negative	Aisha told you to check in at the front desk and not to bring your pass.	context_mismatch	followup_polarity	context_mismatch	writing
+singapore-relay-guided	guided	form	Aisha told you bring your pass and check in at the front desk.	incorrect	reported_form	incorrect	grammar_production
+singapore-relay-guided	guided	direct	check in at the front desk. bring your pass.	communication_only		communication_only	writing
+singapore-message-guided	guided	order	Bring the pass on Tuesday morning. Should I call the front desk if the pass is missing?	target		target	writing
+singapore-message-guided	guided	order	Should I call the front desk if the pass is missing? Bring the pass on Tuesday morning.	target		target	writing
+singapore-message-guided	guided	question-boundary	Bring the pass on Tuesday morning? Should I call the front desk if the pass is missing?	ungradable		ungradable	—
+singapore-message-guided	guided	late-detail	Bring the pass on Tuesday morning. Should I call the front desk if the pass is not missing?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-message-guided	guided	contradiction	Bring the pass on Tuesday morning. Do not bring the pass on tuesday morning. Should I call the front desk if the pass is missing?	ungradable		ungradable	—
+singapore-message-guided	guided	unsupported	Bring the pass on Tuesday morning. Should I call the front desk if the pass is missing? Next year.	ungradable		ungradable	—
+singapore-fault-guided	guided	plural	The camera has had a problem since Thursday.	target		target	writing,grammar_production
+singapore-fault-guided	guided	front	Since Thursday, the camera has had a problem.	target		target	writing,grammar_production
+singapore-fault-guided	guided	agreement	The camera have had a problem since Thursday.	incorrect	perfect_agreement	incorrect	grammar_production
+singapore-shutdown-guided	guided	event	The camera stopped recording last night. It has been shutting down on and off for two days.	target		target	writing,grammar_production
+singapore-shutdown-guided	guided	event	It has been shutting down on and off for two days. The camera stopped recording last night.	target		target	writing,grammar_production
+singapore-shutdown-guided	guided	frequency	The camera stopped recording last night. It has been shutting down all the time for two days.	context_mismatch	timeline_frequency	context_mismatch	writing
+singapore-shutdown-guided	guided	agreement	The camera stopped recording last night. It have been shutting down on and off for two days.	incorrect	perfect_agreement	incorrect	grammar_production
+singapore-ticket-guided	guided	transfer	I'll bring the sample to the support desk on Friday afternoon. Should I upload the file if the recording is too large?	target		target	writing
+singapore-ticket-guided	guided	transfer	Should I upload the file if the recording is too large? I'll bring the sample to the support desk on Friday afternoon.	target		target	writing
+singapore-ticket-guided	guided	late-detail	I'll bring the sample to the support desk on Friday afternoon. Should I upload the file if the recording is too small?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-ticket-guided	guided	wrong-location	Should I upload the file if the recording is too large? I'll bring the sample to the south desk on Friday afternoon.	context_mismatch	followup_place	context_mismatch	writing
+singapore-ticket-guided	guided	question-boundary	I'll bring the sample to the support desk on Friday afternoon? Should I upload the file if the recording is too large?	ungradable		ungradable	—
+singapore-sample-guided	guided	sample	Should I upload the file if the recording is too large?	target		target	writing,grammar_production
+singapore-sample-guided	guided	indirect	Could you confirm whether I should upload the file if the recording is too large?	communication_only		communication_only	writing
+singapore-quote-confirm	confirm	contract	I've had this problem since Friday.	target		target	writing,grammar_production
+singapore-quote-confirm	confirm	front	For three days, I've had this problem.	target		target	writing,grammar_production
+singapore-quote-confirm	confirm	since	I've had this problem since three days.	incorrect	since_for	incorrect	grammar_production
+singapore-quote-confirm	confirm	for	I've had this problem for Friday.	incorrect	since_for	incorrect	grammar_production
+singapore-quote-confirm	confirm	day	Since Sunday, I've had this problem.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-activity-confirm	confirm	contract	I've been coughing for three days.	target		target	writing,grammar_production
+singapore-activity-confirm	confirm	front	Since Friday, I've been coughing.	target		target	writing,grammar_production
+singapore-activity-confirm	confirm	since	I've been coughing since three days.	incorrect	since_for	incorrect	grammar_production
+singapore-activity-confirm	confirm	time	I've been coughing for five days.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-activity-confirm	confirm	auxiliary	I've coughing since Friday.	incorrect	progressive_been	incorrect	grammar_production
+singapore-quote-confirm	confirm	contract	I have had this problem since Friday.	target		target	writing,grammar_production
+singapore-quote-confirm	confirm	front	For three days, I have had this problem.	target		target	writing,grammar_production
+singapore-quote-confirm	confirm	since	I have had this problem since three days.	incorrect	since_for	incorrect	grammar_production
+singapore-quote-confirm	confirm	for	I have had this problem for Friday.	incorrect	since_for	incorrect	grammar_production
+singapore-quote-confirm	confirm	day	Since Sunday, I have had this problem.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-activity-confirm	confirm	contract	I have been coughing for three days.	target		target	writing,grammar_production
+singapore-activity-confirm	confirm	front	Since Friday, I have been coughing.	target		target	writing,grammar_production
+singapore-activity-confirm	confirm	since	I have been coughing since three days.	incorrect	since_for	incorrect	grammar_production
+singapore-activity-confirm	confirm	time	I have been coughing for five days.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-activity-confirm	confirm	auxiliary	I have coughing since Friday.	incorrect	progressive_been	incorrect	grammar_production
+singapore-quote-confirm	confirm	contract	I’ve had this problem since Friday.	target		target	writing,grammar_production
+singapore-quote-confirm	confirm	front	For three days, I’ve had this problem.	target		target	writing,grammar_production
+singapore-quote-confirm	confirm	since	I’ve had this problem since three days.	incorrect	since_for	incorrect	grammar_production
+singapore-quote-confirm	confirm	for	I’ve had this problem for Friday.	incorrect	since_for	incorrect	grammar_production
+singapore-quote-confirm	confirm	day	Since Sunday, I’ve had this problem.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-activity-confirm	confirm	contract	I’ve been coughing for three days.	target		target	writing,grammar_production
+singapore-activity-confirm	confirm	front	Since Friday, I’ve been coughing.	target		target	writing,grammar_production
+singapore-activity-confirm	confirm	since	I’ve been coughing since three days.	incorrect	since_for	incorrect	grammar_production
+singapore-activity-confirm	confirm	time	I’ve been coughing for five days.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-activity-confirm	confirm	auxiliary	I’ve coughing since Friday.	incorrect	progressive_been	incorrect	grammar_production
+singapore-quote-confirm	confirm	alternative	I still have this problem. It started on Friday.	communication_only		communication_only	writing
+singapore-quote-confirm	confirm	state	I have this problem since Friday.	incorrect	continuing_state	incorrect	grammar_production
+singapore-quote-confirm	confirm	participle	I've have this problem since Friday.	incorrect	perfect_participle	incorrect	grammar_production
+singapore-quote-confirm	confirm	agreement	I has had this problem since Friday.	incorrect	perfect_agreement	incorrect	grammar_production
+singapore-quote-confirm	confirm	polarity	I have not had this problem since Friday.	context_mismatch	timeline_status	context_mismatch	writing
+singapore-quote-confirm	confirm	question	I've had this problem since Friday?	ungradable		ungradable	—
+singapore-quote-confirm	confirm	unknown	My calendar is at home.	ungradable		ungradable	—
+singapore-activity-confirm	confirm	agreement	I has been coughing for three days.	incorrect	perfect_agreement	incorrect	grammar_production
+singapore-activity-confirm	confirm	ing	I have been coughed for three days.	incorrect	progressive_ing	incorrect	grammar_production
+singapore-activity-confirm	confirm	person	Noah has been coughing for three days.	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-activity-confirm	confirm	person	You have been coughing for three days.	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-activity-confirm	confirm	past	I have been coughing yesterday.	incorrect	perfect_finished_time	incorrect	grammar_production
+singapore-activity-confirm	confirm	closed	I have been coughing on Friday.	ungradable		ungradable	—
+singapore-howLong-confirm	confirm	length	How long have you had this problem?	target		target	writing,grammar_production
+singapore-howLong-confirm	confirm	length	How long you have had this problem?	incorrect	how_long	incorrect	grammar_production
+singapore-onset-confirm	confirm	span	How long have you been feeling better?	target		target	writing,grammar_production
+singapore-onset-confirm	confirm	span	How long you have been feeling better?	incorrect	how_long	incorrect	grammar_production
+singapore-check-confirm	confirm	check	Should Noah bring his ticket on Wednesday morning?	target		target	writing,grammar_production
+singapore-check-confirm	confirm	check	Should Noah to bring his ticket?	incorrect	checkback_order	incorrect	grammar_production
+singapore-check-confirm	confirm	schedule	Should Noah bring his ticket on Sunday?	context_mismatch	timeline_time	context_mismatch	writing
+singapore-check-confirm	confirm	indirect	Could you please confirm whether Noah needs to bring his ticket?	communication_only		communication_only	writing
+singapore-check-confirm	confirm	check	Just to check, Should Noah bring his ticket on Wednesday morning?	target		target	writing,grammar_production
+singapore-check-confirm	confirm	check	Just to check, Should Noah to bring his ticket?	incorrect	checkback_order	incorrect	grammar_production
+singapore-check-confirm	confirm	schedule	Just to check, Should Noah bring his ticket on Sunday?	context_mismatch	timeline_time	context_mismatch	writing
+singapore-check-confirm	confirm	indirect	Just to check, Could you please confirm whether Noah needs to bring his ticket?	communication_only		communication_only	writing
+singapore-check-confirm	confirm	check	Just to make sure, Should Noah bring his ticket on Wednesday morning?	target		target	writing,grammar_production
+singapore-check-confirm	confirm	check	Just to make sure, Should Noah to bring his ticket?	incorrect	checkback_order	incorrect	grammar_production
+singapore-check-confirm	confirm	schedule	Just to make sure, Should Noah bring his ticket on Sunday?	context_mismatch	timeline_time	context_mismatch	writing
+singapore-check-confirm	confirm	indirect	Just to make sure, Could you please confirm whether Noah needs to bring his ticket?	communication_only		communication_only	writing
+singapore-check-confirm	confirm	updated-place	Just to check, should Noah take the ticket to the west desk?	target		target	writing,grammar_production
+singapore-check-confirm	confirm	statement	Noah should bring his ticket on Wednesday morning.	ungradable		ungradable	—
+singapore-check-confirm	confirm	polarity	Should Noah not bring his ticket?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-condition-confirm	confirm	condition	Just to check, should I call the front desk if the ticket is missing?	target		target	writing,grammar_production
+singapore-condition-confirm	confirm	condition	if the ticket is missing, should I call the front desk?	target		target	writing,grammar_production
+singapore-condition-confirm	confirm	conditional-indirect	Could you confirm whether I should call the front desk if the ticket is missing?	communication_only		communication_only	writing
+singapore-condition-confirm	confirm	vague	Is that right?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-condition-confirm	confirm	wrong-polarity	Should I call the front desk if the ticket is not missing?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-condition-confirm	confirm	statement	I should call the front desk if the ticket is missing.	ungradable		ungradable	—
+singapore-relay-confirm	confirm	relay	She asked you to check in at the west desk and to bring your ticket.	target		target	writing,grammar_production
+singapore-relay-confirm	confirm	relay	She asked you to bring your ticket and check in at the west desk.	target		target	writing,grammar_production
+singapore-relay-confirm	confirm	negative	She asked you to check in at the west desk and not to bring your ticket.	context_mismatch	followup_polarity	context_mismatch	writing
+singapore-relay-confirm	confirm	relay	Aisha told you to check in at the west desk and to bring your ticket.	target		target	writing,grammar_production
+singapore-relay-confirm	confirm	relay	Aisha told you to bring your ticket and check in at the west desk.	target		target	writing,grammar_production
+singapore-relay-confirm	confirm	negative	Aisha told you to check in at the west desk and not to bring your ticket.	context_mismatch	followup_polarity	context_mismatch	writing
+singapore-relay-confirm	confirm	form	Aisha told you bring your ticket and check in at the west desk.	incorrect	reported_form	incorrect	grammar_production
+singapore-relay-confirm	confirm	direct	check in at the west desk. bring your ticket.	communication_only		communication_only	writing
+singapore-message-confirm	confirm	order	Bring the ticket on Wednesday morning. Should I call the front desk if the ticket is missing?	target		target	writing
+singapore-message-confirm	confirm	order	Should I call the front desk if the ticket is missing? Bring the ticket on Wednesday morning.	target		target	writing
+singapore-message-confirm	confirm	question-boundary	Bring the ticket on Wednesday morning? Should I call the front desk if the ticket is missing?	ungradable		ungradable	—
+singapore-message-confirm	confirm	late-detail	Bring the ticket on Wednesday morning. Should I call the front desk if the ticket is not missing?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-message-confirm	confirm	contradiction	Bring the ticket on Wednesday morning. Do not bring the ticket on wednesday morning. Should I call the front desk if the ticket is missing?	ungradable		ungradable	—
+singapore-message-confirm	confirm	unsupported	Bring the ticket on Wednesday morning. Should I call the front desk if the ticket is missing? Next year.	ungradable		ungradable	—
+singapore-fault-confirm	confirm	plural	The camera has had a problem since Sunday.	target		target	writing,grammar_production
+singapore-fault-confirm	confirm	front	Since Sunday, the camera has had a problem.	target		target	writing,grammar_production
+singapore-fault-confirm	confirm	agreement	The camera have had a problem since Sunday.	incorrect	perfect_agreement	incorrect	grammar_production
+singapore-shutdown-confirm	confirm	event	The cameras stopped recording yesterday. They have been shutting down on and off for four days.	target		target	writing,grammar_production
+singapore-shutdown-confirm	confirm	event	They have been shutting down on and off for four days. The cameras stopped recording yesterday.	target		target	writing,grammar_production
+singapore-shutdown-confirm	confirm	frequency	The cameras stopped recording yesterday. They have been shutting down all the time for four days.	context_mismatch	timeline_frequency	context_mismatch	writing
+singapore-shutdown-confirm	confirm	agreement	The cameras stopped recording yesterday. They has been shutting down on and off for four days.	incorrect	perfect_agreement	incorrect	grammar_production
+singapore-ticket-confirm	confirm	transfer	I'll bring the sample to the east desk on Tuesday afternoon. Should I upload the sample if the file is too large?	target		target	writing
+singapore-ticket-confirm	confirm	transfer	Should I upload the sample if the file is too large? I'll bring the sample to the east desk on Tuesday afternoon.	target		target	writing
+singapore-ticket-confirm	confirm	late-detail	I'll bring the sample to the east desk on Tuesday afternoon. Should I upload the sample if the file is too small?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-ticket-confirm	confirm	wrong-location	Should I upload the sample if the file is too large? I'll bring the sample to the south desk on Tuesday afternoon.	context_mismatch	followup_place	context_mismatch	writing
+singapore-ticket-confirm	confirm	question-boundary	I'll bring the sample to the east desk on Tuesday afternoon? Should I upload the sample if the file is too large?	ungradable		ungradable	—
+singapore-sample-confirm	confirm	sample	Should I upload the sample if the file is too large?	target		target	writing,grammar_production
+singapore-sample-confirm	confirm	indirect	Could you confirm whether I should upload the sample if the file is too large?	communication_only		communication_only	writing
+singapore-quote-later	later	contract	I've had this camera since Wednesday.	target		target	writing,grammar_production
+singapore-quote-later	later	front	For four days, I've had this camera.	target		target	writing,grammar_production
+singapore-quote-later	later	since	I've had this camera since four days.	incorrect	since_for	incorrect	grammar_production
+singapore-quote-later	later	for	I've had this camera for Wednesday.	incorrect	since_for	incorrect	grammar_production
+singapore-quote-later	later	day	Since Sunday, I've had this camera.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-activity-later	later	contract	I've been sleeping poorly for four days.	target		target	writing,grammar_production
+singapore-activity-later	later	front	Since Wednesday, I've been sleeping poorly.	target		target	writing,grammar_production
+singapore-activity-later	later	since	I've been sleeping poorly since four days.	incorrect	since_for	incorrect	grammar_production
+singapore-activity-later	later	time	I've been sleeping poorly for five days.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-activity-later	later	auxiliary	I've sleeping poorly since Wednesday.	incorrect	progressive_been	incorrect	grammar_production
+singapore-quote-later	later	contract	I have had this camera since Wednesday.	target		target	writing,grammar_production
+singapore-quote-later	later	front	For four days, I have had this camera.	target		target	writing,grammar_production
+singapore-quote-later	later	since	I have had this camera since four days.	incorrect	since_for	incorrect	grammar_production
+singapore-quote-later	later	for	I have had this camera for Wednesday.	incorrect	since_for	incorrect	grammar_production
+singapore-quote-later	later	day	Since Sunday, I have had this camera.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-activity-later	later	contract	I have been sleeping poorly for four days.	target		target	writing,grammar_production
+singapore-activity-later	later	front	Since Wednesday, I have been sleeping poorly.	target		target	writing,grammar_production
+singapore-activity-later	later	since	I have been sleeping poorly since four days.	incorrect	since_for	incorrect	grammar_production
+singapore-activity-later	later	time	I have been sleeping poorly for five days.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-activity-later	later	auxiliary	I have sleeping poorly since Wednesday.	incorrect	progressive_been	incorrect	grammar_production
+singapore-quote-later	later	contract	I’ve had this camera since Wednesday.	target		target	writing,grammar_production
+singapore-quote-later	later	front	For four days, I’ve had this camera.	target		target	writing,grammar_production
+singapore-quote-later	later	since	I’ve had this camera since four days.	incorrect	since_for	incorrect	grammar_production
+singapore-quote-later	later	for	I’ve had this camera for Wednesday.	incorrect	since_for	incorrect	grammar_production
+singapore-quote-later	later	day	Since Sunday, I’ve had this camera.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-activity-later	later	contract	I’ve been sleeping poorly for four days.	target		target	writing,grammar_production
+singapore-activity-later	later	front	Since Wednesday, I’ve been sleeping poorly.	target		target	writing,grammar_production
+singapore-activity-later	later	since	I’ve been sleeping poorly since four days.	incorrect	since_for	incorrect	grammar_production
+singapore-activity-later	later	time	I’ve been sleeping poorly for five days.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-activity-later	later	auxiliary	I’ve sleeping poorly since Wednesday.	incorrect	progressive_been	incorrect	grammar_production
+singapore-quote-later	later	alternative	I still have this camera. It started on Wednesday.	communication_only		communication_only	writing
+singapore-quote-later	later	state	I have this camera since Wednesday.	incorrect	continuing_state	incorrect	grammar_production
+singapore-quote-later	later	participle	I've have this camera since Wednesday.	incorrect	perfect_participle	incorrect	grammar_production
+singapore-quote-later	later	agreement	I has had this camera since Wednesday.	incorrect	perfect_agreement	incorrect	grammar_production
+singapore-quote-later	later	polarity	I have not had this camera since Wednesday.	context_mismatch	timeline_status	context_mismatch	writing
+singapore-quote-later	later	question	I've had this camera since Wednesday?	ungradable		ungradable	—
+singapore-quote-later	later	unknown	My calendar is at home.	ungradable		ungradable	—
+singapore-activity-later	later	agreement	I has been sleeping poorly for four days.	incorrect	perfect_agreement	incorrect	grammar_production
+singapore-activity-later	later	ing	I have been slept poorly for four days.	incorrect	progressive_ing	incorrect	grammar_production
+singapore-activity-later	later	person	Noah has been sleeping poorly for four days.	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-activity-later	later	person	You have been sleeping poorly for four days.	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-activity-later	later	past	I have been sleeping poorly yesterday.	incorrect	perfect_finished_time	incorrect	grammar_production
+singapore-activity-later	later	closed	I have been sleeping poorly on Wednesday.	ungradable		ungradable	—
+singapore-howLong-later	later	length	How long have you had the camera?	target		target	writing,grammar_production
+singapore-howLong-later	later	length	How long you have had the camera?	incorrect	how_long	incorrect	grammar_production
+singapore-onset-later	later	span	How long have you been sleeping better?	target		target	writing,grammar_production
+singapore-onset-later	later	span	How long you have been sleeping better?	incorrect	how_long	incorrect	grammar_production
+singapore-check-later	later	check	Should I bring my notes on Saturday morning?	target		target	writing,grammar_production
+singapore-check-later	later	check	Should I to bring my notes?	incorrect	checkback_order	incorrect	grammar_production
+singapore-check-later	later	schedule	Should I bring my notes on Sunday?	context_mismatch	timeline_time	context_mismatch	writing
+singapore-check-later	later	indirect	Could you please confirm whether I need to bring my notes?	communication_only		communication_only	writing
+singapore-check-later	later	check	Just to check, Should I bring my notes on Saturday morning?	target		target	writing,grammar_production
+singapore-check-later	later	check	Just to check, Should I to bring my notes?	incorrect	checkback_order	incorrect	grammar_production
+singapore-check-later	later	schedule	Just to check, Should I bring my notes on Sunday?	context_mismatch	timeline_time	context_mismatch	writing
+singapore-check-later	later	indirect	Just to check, Could you please confirm whether I need to bring my notes?	communication_only		communication_only	writing
+singapore-check-later	later	check	Just to make sure, Should I bring my notes on Saturday morning?	target		target	writing,grammar_production
+singapore-check-later	later	check	Just to make sure, Should I to bring my notes?	incorrect	checkback_order	incorrect	grammar_production
+singapore-check-later	later	schedule	Just to make sure, Should I bring my notes on Sunday?	context_mismatch	timeline_time	context_mismatch	writing
+singapore-check-later	later	indirect	Just to make sure, Could you please confirm whether I need to bring my notes?	communication_only		communication_only	writing
+singapore-check-later	later	updated-place	Just to check, should I take the notes to the support desk?	target		target	writing,grammar_production
+singapore-check-later	later	statement	I should bring my notes on Saturday morning.	ungradable		ungradable	—
+singapore-check-later	later	polarity	Should I not bring my notes?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-condition-later	later	condition	Just to check, should I call the west desk if the notes are missing?	target		target	writing,grammar_production
+singapore-condition-later	later	condition	if the notes are missing, should I call the west desk?	target		target	writing,grammar_production
+singapore-condition-later	later	conditional-indirect	Could you confirm whether I should call the west desk if the notes are missing?	communication_only		communication_only	writing
+singapore-condition-later	later	vague	Is that right?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-condition-later	later	wrong-polarity	Should I call the west desk if the notes are not missing?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-condition-later	later	statement	I should call the west desk if the notes are missing.	ungradable		ungradable	—
+singapore-relay-later	later	relay	She asked you to check in at the support desk and to bring your notes.	target		target	writing,grammar_production
+singapore-relay-later	later	relay	She asked you to bring your notes and check in at the support desk.	target		target	writing,grammar_production
+singapore-relay-later	later	negative	She asked you to check in at the support desk and not to bring your notes.	context_mismatch	followup_polarity	context_mismatch	writing
+singapore-relay-later	later	relay	Aisha told you to check in at the support desk and to bring your notes.	target		target	writing,grammar_production
+singapore-relay-later	later	relay	Aisha told you to bring your notes and check in at the support desk.	target		target	writing,grammar_production
+singapore-relay-later	later	negative	Aisha told you to check in at the support desk and not to bring your notes.	context_mismatch	followup_polarity	context_mismatch	writing
+singapore-relay-later	later	form	Aisha told you bring your notes and check in at the support desk.	incorrect	reported_form	incorrect	grammar_production
+singapore-relay-later	later	direct	check in at the support desk. bring your notes.	communication_only		communication_only	writing
+singapore-message-later	later	order	Bring the notes on Saturday morning. Should I call the west desk if the notes are missing?	target		target	writing
+singapore-message-later	later	order	Should I call the west desk if the notes are missing? Bring the notes on Saturday morning.	target		target	writing
+singapore-message-later	later	question-boundary	Bring the notes on Saturday morning? Should I call the west desk if the notes are missing?	ungradable		ungradable	—
+singapore-message-later	later	late-detail	Bring the notes on Saturday morning. Should I call the west desk if the notes are not missing?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-message-later	later	contradiction	Bring the notes on Saturday morning. Do not bring the notes on saturday morning. Should I call the west desk if the notes are missing?	ungradable		ungradable	—
+singapore-message-later	later	unsupported	Bring the notes on Saturday morning. Should I call the west desk if the notes are missing? Next year.	ungradable		ungradable	—
+singapore-fault-later	later	plural	The cameras have had a problem since Tuesday.	target		target	writing,grammar_production
+singapore-fault-later	later	front	Since Tuesday, the cameras have had a problem.	target		target	writing,grammar_production
+singapore-fault-later	later	agreement	The cameras has had a problem since Tuesday.	incorrect	perfect_agreement	incorrect	grammar_production
+singapore-shutdown-later	later	event	The camera stopped recording last night. It has been shutting down on and off for one day.	target		target	writing,grammar_production
+singapore-shutdown-later	later	event	It has been shutting down on and off for one day. The camera stopped recording last night.	target		target	writing,grammar_production
+singapore-shutdown-later	later	frequency	The camera stopped recording last night. It has been shutting down all the time for one day.	context_mismatch	timeline_frequency	context_mismatch	writing
+singapore-shutdown-later	later	agreement	The camera stopped recording last night. It have been shutting down on and off for one day.	incorrect	perfect_agreement	incorrect	grammar_production
+singapore-ticket-later	later	transfer	I'll bring the sample to the west desk on Monday afternoon. Should I upload the file if the recording is too large?	target		target	writing
+singapore-ticket-later	later	transfer	Should I upload the file if the recording is too large? I'll bring the sample to the west desk on Monday afternoon.	target		target	writing
+singapore-ticket-later	later	late-detail	I'll bring the sample to the west desk on Monday afternoon. Should I upload the file if the recording is too small?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-ticket-later	later	wrong-location	Should I upload the file if the recording is too large? I'll bring the sample to the south desk on Monday afternoon.	context_mismatch	followup_place	context_mismatch	writing
+singapore-ticket-later	later	question-boundary	I'll bring the sample to the west desk on Monday afternoon? Should I upload the file if the recording is too large?	ungradable		ungradable	—
+singapore-sample-later	later	sample	Should I upload the file if the recording is too large?	target		target	writing,grammar_production
+singapore-sample-later	later	indirect	Could you confirm whether I should upload the file if the recording is too large?	communication_only		communication_only	writing
+singapore-quote-later	later	possession	I've been having this camera since Wednesday.	incorrect	continuing_state	incorrect	grammar_production
+singapore-activity	story	night	For two days, I've been coughing at night.	target		target	writing,grammar_production
+singapore-activity	study	night	For two days, I've been coughing at night.	target		target	writing,grammar_production
+singapore-activity	story	repeated	I've been coughing on and off since Tuesday.	target		target	writing,grammar_production
+singapore-activity	study	repeated	I've been coughing on and off since Tuesday.	target		target	writing,grammar_production
+singapore-activity	story	count	I've coughed several times recently.	communication_only		communication_only	writing
+singapore-activity	study	count	I've coughed several times recently.	communication_only		communication_only	writing
+singapore-activity	story	isolated	I coughed last night.	context_mismatch	timeline_status	context_mismatch	writing
+singapore-activity	study	isolated	I coughed last night.	context_mismatch	timeline_status	context_mismatch	writing
+singapore-activity	story	auxiliary	I am coughing since Tuesday.	incorrect	perfect_auxiliary	incorrect	grammar_production
+singapore-activity	study	auxiliary	I am coughing since Tuesday.	incorrect	perfect_auxiliary	incorrect	grammar_production
+singapore-activity	story	ing	I have been cough for two days.	incorrect	progressive_ing	incorrect	grammar_production
+singapore-activity	study	ing	I have been cough for two days.	incorrect	progressive_ing	incorrect	grammar_production
+singapore-activity	story	frequency	I have been coughing all the time for two days.	context_mismatch	timeline_frequency	context_mismatch	writing
+singapore-activity	study	frequency	I have been coughing all the time for two days.	context_mismatch	timeline_frequency	context_mismatch	writing
+singapore-activity	story	unsupported	I coughed two days ago.	ungradable		ungradable	—
+singapore-activity	study	unsupported	I coughed two days ago.	ungradable		ungradable	—
+singapore-activity	story	unknown	I no longer cough.	ungradable		ungradable	—
+singapore-activity	study	unknown	I no longer cough.	ungradable		ungradable	—
+singapore-correct	story	update	Check in at the front desk.	context_mismatch	followup_update	context_mismatch	writing
+singapore-correct	study	update	Check in at the front desk.	context_mismatch	followup_update	context_mismatch	writing
+singapore-correct	story	place	Check in at the west desk.	context_mismatch	followup_place	context_mismatch	writing
+singapore-correct	study	place	Check in at the west desk.	context_mismatch	followup_place	context_mismatch	writing
+singapore-check	story	material	Should I bring the pass on Friday morning?	context_mismatch	followup_material	context_mismatch	writing
+singapore-check	study	material	Should I bring the pass on Friday morning?	context_mismatch	followup_material	context_mismatch	writing
+singapore-check	story	person	Should Noah bring his notes on Friday morning?	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-check	study	person	Should Noah bring his notes on Friday morning?	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-check	story	conditional-indirect	Could you confirm whether I need to bring the notes?	communication_only		communication_only	writing
+singapore-check	study	conditional-indirect	Could you confirm whether I need to bring the notes?	communication_only		communication_only	writing
+singapore-check	story	question	Just to make sure, should I bring the notes on Friday?	target		target	writing,grammar_production
+singapore-check	study	question	Just to make sure, should I bring the notes on Friday?	target		target	writing,grammar_production
+singapore-check	story	contradiction	Bring the notes on Friday. Don't bring the notes on Friday.	ungradable		ungradable	—
+singapore-check	study	contradiction	Bring the notes on Friday. Don't bring the notes on Friday.	ungradable		ungradable	—
+singapore-report	story	report	Noah coughed last night. He's been coughing at night.	target		target	writing,grammar_production
+singapore-report	study	report	Noah coughed last night. He's been coughing at night.	target		target	writing,grammar_production
+singapore-report	story	report	He's been coughing on and off at night. Last night, Noah coughed.	target		target	writing,grammar_production
+singapore-report	study	report	He's been coughing on and off at night. Last night, Noah coughed.	target		target	writing,grammar_production
+singapore-report-later	later	plural	They've been coughing at night. They coughed yesterday.	target		target	writing,grammar_production
+singapore-report	story	report	He has been coughing at night. I coughed last night.	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-report	study	report	He has been coughing at night. I coughed last night.	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-frequency	story	question	How often do you cough?	target		target	writing,grammar_production
+singapore-frequency	study	question	How often do you cough?	target		target	writing,grammar_production
+singapore-frequency	story	order	How often you cough?	incorrect	question_order	incorrect	grammar_production
+singapore-frequency	study	order	How often you cough?	incorrect	question_order	incorrect	grammar_production
+singapore-clarify	story	past	Did you coughed all day?	incorrect	did_base	incorrect	grammar_production
+singapore-clarify	study	past	Did you coughed all day?	incorrect	did_base	incorrect	grammar_production
+singapore-inform	story	question	Call the front desk if the notes are missing?	ungradable		ungradable	—
+singapore-inform	study	question	Call the front desk if the notes are missing?	ungradable		ungradable	—
+singapore-condition	story	review-1	Should I call the front desk if the symptom notes are missing?	target		target	writing,grammar_production
+singapore-condition	study	review-1	Should I call the front desk if the symptom notes are missing?	target		target	writing,grammar_production
+singapore-inform	story	review-2	Call the front desk if the symptom notes are missing.	target		target	writing
+singapore-inform	study	review-2	Call the front desk if the symptom notes are missing.	target		target	writing
+singapore-message	story	review-3	Bring your symptom notes on Friday morning. Should I call the front desk if the symptom notes are missing?	target		target	writing
+singapore-message	study	review-3	Bring your symptom notes on Friday morning. Should I call the front desk if the symptom notes are missing?	target		target	writing
+singapore-sample	story	review-4	Should I upload the recording sample if the file is too large?	target		target	writing,grammar_production
+singapore-sample	study	review-4	Should I upload the recording sample if the file is too large?	target		target	writing,grammar_production
+singapore-ticket	story	review-5	I'll bring a recording sample to the studio on Saturday afternoon. Should I upload the recording sample if the file is too large?	target		target	writing
+singapore-ticket	study	review-5	I'll bring a recording sample to the studio on Saturday afternoon. Should I upload the recording sample if the file is too large?	target		target	writing
+singapore-report	story	review-6	Noah has been coughing at night for two days. He coughed last night.	target		target	writing,grammar_production
+singapore-report	study	review-6	Noah has been coughing at night for two days. He coughed last night.	target		target	writing,grammar_production
+singapore-check	story	review-7	Should I bring my notes to the east desk on Friday morning?	target		target	writing,grammar_production
+singapore-check	study	review-7	Should I bring my notes to the east desk on Friday morning?	target		target	writing,grammar_production
+singapore-check	story	review-8	Should I bring my symptom notes to the east desk?	target		target	writing,grammar_production
+singapore-check	study	review-8	Should I bring my symptom notes to the east desk?	target		target	writing,grammar_production
+singapore-entry	story	review-9	It started yesterday. He's had a headache for one day.	target		target	writing
+singapore-entry	study	review-9	It started yesterday. He's had a headache for one day.	target		target	writing
+singapore-entry	story	review-10	It started on Wednesday. He's had a headache for a day.	target		target	writing
+singapore-entry	study	review-10	It started on Wednesday. He's had a headache for a day.	target		target	writing
+singapore-entry-later	later	guidance	Ben has had a sore throat for four days. It started on Monday.	target		target	writing
+singapore-entry-later	later	old-guidance	Noah has had a sore throat for four days. It started on Monday.	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-fault-later	later	guidance	They have had a problem since Tuesday.	target		target	writing,grammar_production
+singapore-fault-later	later	old-guidance	They has had a problem since Tuesday.	incorrect	perfect_agreement	incorrect	grammar_production
+singapore-report	story	known-time	He has been coughing at night since Tuesday. He coughed last night.	target		target	writing,grammar_production
+singapore-report	study	known-time	He has been coughing at night since Tuesday. He coughed last night.	target		target	writing,grammar_production
+singapore-report	story	known-time	Noah's been coughing on and off at night for two days. He coughed last night.	target		target	writing,grammar_production
+singapore-report	study	known-time	Noah's been coughing on and off at night for two days. He coughed last night.	target		target	writing,grammar_production
+singapore-report	story	known-time	Last night, Noah coughed. He has been coughing at night for two days.	target		target	writing,grammar_production
+singapore-report	study	known-time	Last night, Noah coughed. He has been coughing at night for two days.	target		target	writing,grammar_production
+singapore-report	story	known-time	For two days, he’s been coughing at night. Noah coughed last night.	target		target	writing,grammar_production
+singapore-report	study	known-time	For two days, he’s been coughing at night. Noah coughed last night.	target		target	writing,grammar_production
+singapore-report	story	known-time	He coughed last night. Since Tuesday, Noah's been coughing on and off at night.	target		target	writing,grammar_production
+singapore-report	study	known-time	He coughed last night. Since Tuesday, Noah's been coughing on and off at night.	target		target	writing,grammar_production
+singapore-report	story	wrong-pattern	Noah has been coughing at night for three days. He coughed last night.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-report	study	wrong-pattern	Noah has been coughing at night for three days. He coughed last night.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-report	story	wrong-pattern	Noah has been coughing at night since Monday. He coughed last night.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-report	study	wrong-pattern	Noah has been coughing at night since Monday. He coughed last night.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-report	story	wrong-pattern	I have been coughing at night for two days. He coughed last night.	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-report	study	wrong-pattern	I have been coughing at night for two days. He coughed last night.	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-report	story	wrong-pattern	He has been coughing all day since Tuesday. He coughed last night.	context_mismatch	timeline_frequency	context_mismatch	writing
+singapore-report	study	wrong-pattern	He has been coughing all day since Tuesday. He coughed last night.	context_mismatch	timeline_frequency	context_mismatch	writing
+singapore-report	story	wrong-pattern	He has been coughing every night for two days. He coughed last night.	context_mismatch	timeline_frequency	context_mismatch	writing
+singapore-report	study	wrong-pattern	He has been coughing every night for two days. He coughed last night.	context_mismatch	timeline_frequency	context_mismatch	writing
+singapore-report	story	wrong-pattern	He has not been coughing at night for two days. He coughed last night.	context_mismatch	timeline_status	context_mismatch	writing
+singapore-report	study	wrong-pattern	He has not been coughing at night for two days. He coughed last night.	context_mismatch	timeline_status	context_mismatch	writing
+singapore-report	story	past-time	He has been coughing at night for two days. He coughed yesterday.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-report	study	past-time	He has been coughing at night for two days. He coughed yesterday.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-report	story	no-pattern	Noah coughed last night.	context_mismatch	briefing_detail	context_mismatch	writing
+singapore-report	study	no-pattern	Noah coughed last night.	context_mismatch	briefing_detail	context_mismatch	writing
+singapore-report	story	ongoing-required	Noah coughed at night for two days. He coughed last night.	ungradable		ungradable	—
+singapore-report	study	ongoing-required	Noah coughed at night for two days. He coughed last night.	ungradable		ungradable	—
+singapore-report	story	contradiction	Noah has been coughing at night for two days. He coughed last night. He didn't cough last night.	ungradable		ungradable	—
+singapore-report	study	contradiction	Noah has been coughing at night for two days. He coughed last night. He didn't cough last night.	ungradable		ungradable	—
+singapore-report	story	missing-been	He has coughing at night since Tuesday. Noah coughed last night.	incorrect	progressive_been	incorrect	grammar_production
+singapore-report	study	missing-been	He has coughing at night since Tuesday. Noah coughed last night.	incorrect	progressive_been	incorrect	grammar_production
+singapore-report	story	since-duration	He has been coughing at night since two days. He coughed last night.	incorrect	since_for	incorrect	grammar_production
+singapore-report	study	since-duration	He has been coughing at night since two days. He coughed last night.	incorrect	since_for	incorrect	grammar_production
+singapore-entry	story	calendar	Yesterday, Noah's headache started. For a day, he's had it.	target		target	writing
+singapore-entry	study	calendar	Yesterday, Noah's headache started. For a day, he's had it.	target		target	writing
+singapore-entry	story	calendar	Noah's had a headache for a day. On Wednesday, it started.	target		target	writing
+singapore-entry	study	calendar	Noah's had a headache for a day. On Wednesday, it started.	target		target	writing
+singapore-entry	story	missing-start	He's had a headache for one day.	context_mismatch	briefing_detail	context_mismatch	writing
+singapore-entry	study	missing-start	He's had a headache for one day.	context_mismatch	briefing_detail	context_mismatch	writing
+singapore-entry	story	missing-span	The headache started yesterday.	context_mismatch	briefing_detail	context_mismatch	writing
+singapore-entry	study	missing-span	The headache started yesterday.	context_mismatch	briefing_detail	context_mismatch	writing
+singapore-entry	story	wrong-start	It started on Tuesday. He's had a headache for a day.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-entry	study	wrong-start	It started on Tuesday. He's had a headache for a day.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-entry	story	wrong-span	It started yesterday. He's had a headache for two days.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-entry	study	wrong-span	It started yesterday. He's had a headache for two days.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-entry	story	wrong-time	It started last night. He's had a headache for a day.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-entry	study	wrong-time	It started last night. He's had a headache for a day.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-entry	story	uncertain	It started recently. He has had a headache for about a day.	ungradable		ungradable	—
+singapore-entry	study	uncertain	It started recently. He has had a headache for about a day.	ungradable		ungradable	—
+singapore-fault	story	start-required	The camera has had a problem for three days.	communication_only		communication_only	writing
+singapore-fault	study	start-required	The camera has had a problem for three days.	communication_only		communication_only	writing
+singapore-shutdown	story	duration-required	The camera has been shutting down on and off since Monday. It stopped recording yesterday.	communication_only		communication_only	writing
+singapore-shutdown	study	duration-required	The camera has been shutting down on and off since Monday. It stopped recording yesterday.	communication_only		communication_only	writing
+singapore-shutdown	story	calendar	The camera's been shutting down on and off for three days. On Wednesday, it stopped recording.	target		target	writing,grammar_production
+singapore-shutdown	study	calendar	The camera's been shutting down on and off for three days. On Wednesday, it stopped recording.	target		target	writing,grammar_production
+singapore-shutdown-later	later	article	Last night, it stopped recording. For a day, the camera's been shutting down on and off.	target		target	writing,grammar_production
+singapore-quote-guided	guided	article	For a day, I've had a headache.	target		target	writing,grammar_production
+singapore-activity-guided	guided	article	I've been sleeping poorly for a day.	target		target	writing,grammar_production
+singapore-activity-guided	guided	article	I've been sleeping poorly since a day.	incorrect	since_for	incorrect	grammar_production
+singapore-activity-guided	guided	article-count	I've slept poorly for a day.	communication_only		communication_only	writing
+singapore-if-guide-practice	story	order	Should I call reception if the ticket is missing?	target		target	writing
+singapore-if-guide-practice	study	order	Should I call reception if the ticket is missing?	target		target	writing
+singapore-if-guide-practice	story	wrong-object	Should I call reception if the sample is missing?	ungradable		ungradable	—
+singapore-if-guide-practice	study	wrong-object	Should I call reception if the sample is missing?	ungradable		ungradable	—
+singapore-check	story	old-place	Should I bring my notes to the front desk on Friday morning?	context_mismatch	followup_place	context_mismatch	writing
+singapore-check	study	old-place	Should I bring my notes to the front desk on Friday morning?	context_mismatch	followup_place	context_mismatch	writing
+singapore-check	story	wrong-time	Should I bring my notes to the east desk on Saturday morning?	context_mismatch	timeline_time	context_mismatch	writing
+singapore-check	study	wrong-time	Should I bring my notes to the east desk on Saturday morning?	context_mismatch	timeline_time	context_mismatch	writing
+singapore-check	story	wrong-object	Should I bring my recording sample to the east desk on Friday morning?	context_mismatch	followup_material	context_mismatch	writing
+singapore-check	study	wrong-object	Should I bring my recording sample to the east desk on Friday morning?	context_mismatch	followup_material	context_mismatch	writing
+singapore-check	story	wrong-owner	Should I bring your symptom notes to the east desk on Friday morning?	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-check	study	wrong-owner	Should I bring your symptom notes to the east desk on Friday morning?	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-check	story	inverted-role	Should I call the east desk if the symptom notes are missing?	ungradable		ungradable	—
+singapore-check	study	inverted-role	Should I call the east desk if the symptom notes are missing?	ungradable		ungradable	—
+singapore-check	story	merged-facts	Just to make sure, should I bring my symptom notes to the east desk on Friday morning?	target		target	writing,grammar_production
+singapore-check	study	merged-facts	Just to make sure, should I bring my symptom notes to the east desk on Friday morning?	target		target	writing,grammar_production
+singapore-check	story	merged-facts	Should I take my symptom notes to the east desk on Friday morning?	target		target	writing,grammar_production
+singapore-check	study	merged-facts	Should I take my symptom notes to the east desk on Friday morning?	target		target	writing,grammar_production
+singapore-check	story	wrong-article	Should I bring a symptom notes to the east desk?	ungradable		ungradable	—
+singapore-check	study	wrong-article	Should I bring a symptom notes to the east desk?	ungradable		ungradable	—
+singapore-check-confirm	confirm	third-person	Should he take his ticket to the west desk on Wednesday morning?	target		target	writing,grammar_production
+singapore-check-confirm	confirm	wrong-owner	Should Noah bring my ticket to the west desk?	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-condition	story	wrong-desk	Should I call the east desk if the symptom notes are missing?	context_mismatch	followup_place	context_mismatch	writing
+singapore-condition	study	wrong-desk	Should I call the east desk if the symptom notes are missing?	context_mismatch	followup_place	context_mismatch	writing
+singapore-condition	story	wrong-owner	Should I call the front desk if my symptom notes are missing?	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-condition	study	wrong-owner	Should I call the front desk if my symptom notes are missing?	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-condition	story	wrong-object	Should I call the front desk if the ticket is missing?	context_mismatch	followup_material	context_mismatch	writing
+singapore-condition	study	wrong-object	Should I call the front desk if the ticket is missing?	context_mismatch	followup_material	context_mismatch	writing
+singapore-inform	story	wrong-condition	Call the front desk if the notes are not missing.	context_mismatch	followup_condition	context_mismatch	writing
+singapore-inform	study	wrong-condition	Call the front desk if the notes are not missing.	context_mismatch	followup_condition	context_mismatch	writing
+singapore-message	story	incomplete	Bring the recording sample on Friday morning.	ungradable		ungradable	—
+singapore-message	study	incomplete	Bring the recording sample on Friday morning.	ungradable		ungradable	—
+singapore-message	story	negated	Don't bring your symptom notes on Friday morning. Should I call the front desk if your symptom notes are missing?	context_mismatch	followup_polarity	context_mismatch	writing
+singapore-message	study	negated	Don't bring your symptom notes on Friday morning. Should I call the front desk if your symptom notes are missing?	context_mismatch	followup_polarity	context_mismatch	writing
+singapore-message	story	negated-incomplete	Don't bring your symptom notes on Friday morning.	ungradable		ungradable	—
+singapore-message	study	negated-incomplete	Don't bring your symptom notes on Friday morning.	ungradable		ungradable	—
+singapore-message	story	unverified	Bring your symptom notes to the studio on Saturday afternoon.	ungradable		ungradable	—
+singapore-message	study	unverified	Bring your symptom notes to the studio on Saturday afternoon.	ungradable		ungradable	—
+singapore-sample	story	wrong-object	Should I upload the ticket if the file is too large?	context_mismatch	followup_material	context_mismatch	writing
+singapore-sample	study	wrong-object	Should I upload the ticket if the file is too large?	context_mismatch	followup_material	context_mismatch	writing
+singapore-sample	story	wrong-condition	Should I upload the sample if the file is too small?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-sample	study	wrong-condition	Should I upload the sample if the file is too small?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-sample	story	wrong-condition	Should I upload the recording sample if the file is not too large?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-sample	study	wrong-condition	Should I upload the recording sample if the file is not too large?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-sample	story	uncertain	Should I upload the recording sample?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-sample	study	uncertain	Should I upload the recording sample?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-ticket	story	unverified	I'll bring your symptom notes to the studio on Saturday afternoon. Should I upload the recording sample if the file is too large?	ungradable		ungradable	—
+singapore-ticket	study	unverified	I'll bring your symptom notes to the studio on Saturday afternoon. Should I upload the recording sample if the file is too large?	ungradable		ungradable	—
+singapore-ticket	story	contradiction	I'll bring a recording sample to the studio on Saturday afternoon. Should I upload the recording sample if the file is too large? I won't bring the sample.	ungradable		ungradable	—
+singapore-ticket	study	contradiction	I'll bring a recording sample to the studio on Saturday afternoon. Should I upload the recording sample if the file is too large? I won't bring the sample.	ungradable		ungradable	—
+singapore-check	story	place-only	Just to make sure, Should I bring my notes to the east desk?	target		target	writing,grammar_production
+singapore-check	study	place-only	Just to make sure, Should I bring my notes to the east desk?	target		target	writing,grammar_production
+singapore-check	story	time-only	Should I take my notes on Friday morning?	target		target	writing,grammar_production
+singapore-check	study	time-only	Should I take my notes on Friday morning?	target		target	writing,grammar_production
+singapore-check	story	front-time	Just to check, on Friday morning, should I take the notes to the east desk?	target		target	writing,grammar_production
+singapore-check	study	front-time	Just to check, on Friday morning, should I take the notes to the east desk?	target		target	writing,grammar_production
+singapore-check	story	indirect-facts	Could you please confirm whether I need to bring my notes to the east desk on Friday morning?	communication_only		communication_only	writing
+singapore-check	study	indirect-facts	Could you please confirm whether I need to bring my notes to the east desk on Friday morning?	communication_only		communication_only	writing
+singapore-check	story	wrong-period	Should I bring my notes to the east desk on Friday afternoon?	context_mismatch	timeline_time	context_mismatch	writing
+singapore-check	study	wrong-period	Should I bring my notes to the east desk on Friday afternoon?	context_mismatch	timeline_time	context_mismatch	writing
+singapore-check	story	wrong-location	Should I bring my notes to the south desk on Friday morning?	context_mismatch	followup_place	context_mismatch	writing
+singapore-check	study	wrong-location	Should I bring my notes to the south desk on Friday morning?	context_mismatch	followup_place	context_mismatch	writing
+singapore-condition	story	condition-front	If the notes are missing, should I call the front desk?	target		target	writing,grammar_production
+singapore-condition	study	condition-front	If the notes are missing, should I call the front desk?	target		target	writing,grammar_production
+singapore-condition	story	condition-owner	Should I call the front desk if his notes are missing?	target		target	writing,grammar_production
+singapore-condition	study	condition-owner	Should I call the front desk if his notes are missing?	target		target	writing,grammar_production
+singapore-condition	story	indirect-full	If the notes are missing, could you confirm whether I should call the front desk?	communication_only		communication_only	writing
+singapore-condition	study	indirect-full	If the notes are missing, could you confirm whether I should call the front desk?	communication_only		communication_only	writing
+singapore-condition	story	wrong-destination	Should I call the south desk if the notes are missing?	context_mismatch	followup_place	context_mismatch	writing
+singapore-condition	study	wrong-destination	Should I call the south desk if the notes are missing?	context_mismatch	followup_place	context_mismatch	writing
+singapore-inform	story	owner-front	If your notes are missing, you should call the front desk.	target		target	writing
+singapore-inform	study	owner-front	If your notes are missing, you should call the front desk.	target		target	writing
+singapore-inform	story	wrong-owner	You should call the front desk if my notes are missing.	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-inform	study	wrong-owner	You should call the front desk if my notes are missing.	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-relay	story	report-full	She asked you to bring the notes and to check in at the east desk.	target		target	writing,grammar_production
+singapore-relay	study	report-full	She asked you to bring the notes and to check in at the east desk.	target		target	writing,grammar_production
+singapore-relay	story	report-owner	Aisha told you to check in at the east desk and bring your notes.	target		target	writing,grammar_production
+singapore-relay	study	report-owner	Aisha told you to check in at the east desk and bring your notes.	target		target	writing,grammar_production
+singapore-relay	story	wrong-owner	She asked you to bring my notes and to check in at the east desk.	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-relay	study	wrong-owner	She asked you to bring my notes and to check in at the east desk.	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-relay	story	direct-full	Bring the notes. Check in at the east desk.	communication_only		communication_only	writing
+singapore-relay	study	direct-full	Bring the notes. Check in at the east desk.	communication_only		communication_only	writing
+singapore-message	story	fronted	On Friday morning, bring your notes. If your notes are missing, should I call the front desk?	target		target	writing
+singapore-message	study	fronted	On Friday morning, bring your notes. If your notes are missing, should I call the front desk?	target		target	writing
+singapore-message	story	swapped	If your notes are missing, should I call the front desk? On Friday morning, bring your notes.	target		target	writing
+singapore-message	study	swapped	If your notes are missing, should I call the front desk? On Friday morning, bring your notes.	target		target	writing
+singapore-message	story	wrong-condition	On Friday morning, bring your notes. If your notes are not missing, should I call the front desk?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-message	study	wrong-condition	On Friday morning, bring your notes. If your notes are not missing, should I call the front desk?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-message	story	wrong-intent	On Friday morning, bring your notes? If your notes are missing, should I call the front desk?	ungradable		ungradable	—
+singapore-message	study	wrong-intent	On Friday morning, bring your notes? If your notes are missing, should I call the front desk?	ungradable		ungradable	—
+singapore-check	story	place-only	Just to make sure, Should I bring my symptom notes to the east desk?	target		target	writing,grammar_production
+singapore-check	study	place-only	Just to make sure, Should I bring my symptom notes to the east desk?	target		target	writing,grammar_production
+singapore-check	story	time-only	Should I take my symptom notes on Friday morning?	target		target	writing,grammar_production
+singapore-check	study	time-only	Should I take my symptom notes on Friday morning?	target		target	writing,grammar_production
+singapore-check	story	front-time	Just to check, on Friday morning, should I take the symptom notes to the east desk?	target		target	writing,grammar_production
+singapore-check	study	front-time	Just to check, on Friday morning, should I take the symptom notes to the east desk?	target		target	writing,grammar_production
+singapore-check	story	indirect-facts	Could you please confirm whether I need to bring my symptom notes to the east desk on Friday morning?	communication_only		communication_only	writing
+singapore-check	study	indirect-facts	Could you please confirm whether I need to bring my symptom notes to the east desk on Friday morning?	communication_only		communication_only	writing
+singapore-check	story	wrong-period	Should I bring my symptom notes to the east desk on Friday afternoon?	context_mismatch	timeline_time	context_mismatch	writing
+singapore-check	study	wrong-period	Should I bring my symptom notes to the east desk on Friday afternoon?	context_mismatch	timeline_time	context_mismatch	writing
+singapore-check	story	wrong-item	Should I bring the camera to the east desk on Friday morning?	context_mismatch	followup_material	context_mismatch	writing
+singapore-check	study	wrong-item	Should I bring the camera to the east desk on Friday morning?	context_mismatch	followup_material	context_mismatch	writing
+singapore-check	story	wrong-location	Should I bring my symptom notes to the south desk on Friday morning?	context_mismatch	followup_place	context_mismatch	writing
+singapore-check	study	wrong-location	Should I bring my symptom notes to the south desk on Friday morning?	context_mismatch	followup_place	context_mismatch	writing
+singapore-condition	story	condition-front	If the symptom notes are missing, should I call the front desk?	target		target	writing,grammar_production
+singapore-condition	study	condition-front	If the symptom notes are missing, should I call the front desk?	target		target	writing,grammar_production
+singapore-condition	story	condition-owner	Should I call the front desk if his symptom notes are missing?	target		target	writing,grammar_production
+singapore-condition	study	condition-owner	Should I call the front desk if his symptom notes are missing?	target		target	writing,grammar_production
+singapore-condition	story	indirect-full	If the symptom notes are missing, could you confirm whether I should call the front desk?	communication_only		communication_only	writing
+singapore-condition	study	indirect-full	If the symptom notes are missing, could you confirm whether I should call the front desk?	communication_only		communication_only	writing
+singapore-condition	story	wrong-destination	Should I call the south desk if the symptom notes are missing?	context_mismatch	followup_place	context_mismatch	writing
+singapore-condition	study	wrong-destination	Should I call the south desk if the symptom notes are missing?	context_mismatch	followup_place	context_mismatch	writing
+singapore-inform	story	owner-front	If your symptom notes are missing, you should call the front desk.	target		target	writing
+singapore-inform	study	owner-front	If your symptom notes are missing, you should call the front desk.	target		target	writing
+singapore-inform	story	wrong-owner	You should call the front desk if my symptom notes are missing.	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-inform	study	wrong-owner	You should call the front desk if my symptom notes are missing.	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-relay	story	report-full	She asked you to bring the symptom notes and to check in at the east desk.	target		target	writing,grammar_production
+singapore-relay	study	report-full	She asked you to bring the symptom notes and to check in at the east desk.	target		target	writing,grammar_production
+singapore-relay	story	report-owner	Aisha told you to check in at the east desk and bring your symptom notes.	target		target	writing,grammar_production
+singapore-relay	study	report-owner	Aisha told you to check in at the east desk and bring your symptom notes.	target		target	writing,grammar_production
+singapore-relay	story	wrong-owner	She asked you to bring my symptom notes and to check in at the east desk.	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-relay	study	wrong-owner	She asked you to bring my symptom notes and to check in at the east desk.	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-relay	story	direct-full	Bring the symptom notes. Check in at the east desk.	communication_only		communication_only	writing
+singapore-relay	study	direct-full	Bring the symptom notes. Check in at the east desk.	communication_only		communication_only	writing
+singapore-message	story	fronted	On Friday morning, bring your symptom notes. If your symptom notes are missing, should I call the front desk?	target		target	writing
+singapore-message	study	fronted	On Friday morning, bring your symptom notes. If your symptom notes are missing, should I call the front desk?	target		target	writing
+singapore-message	story	swapped	If your symptom notes are missing, should I call the front desk? On Friday morning, bring your symptom notes.	target		target	writing
+singapore-message	study	swapped	If your symptom notes are missing, should I call the front desk? On Friday morning, bring your symptom notes.	target		target	writing
+singapore-message	story	wrong-condition	On Friday morning, bring your symptom notes. If your symptom notes are not missing, should I call the front desk?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-message	study	wrong-condition	On Friday morning, bring your symptom notes. If your symptom notes are not missing, should I call the front desk?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-message	story	wrong-intent	On Friday morning, bring your symptom notes? If your symptom notes are missing, should I call the front desk?	ungradable		ungradable	—
+singapore-message	study	wrong-intent	On Friday morning, bring your symptom notes? If your symptom notes are missing, should I call the front desk?	ungradable		ungradable	—
+singapore-sample	story	fronted	If the file is too large, should I upload the recording sample?	target		target	writing,grammar_production
+singapore-sample	study	fronted	If the file is too large, should I upload the recording sample?	target		target	writing,grammar_production
+singapore-sample	story	size-indirect	If the file is too large, could you confirm whether I should upload the recording sample?	communication_only		communication_only	writing
+singapore-sample	study	size-indirect	If the file is too large, could you confirm whether I should upload the recording sample?	communication_only		communication_only	writing
+singapore-sample	story	wrong-upload	If the file is too large, should I upload the ticket?	context_mismatch	followup_material	context_mismatch	writing
+singapore-sample	study	wrong-upload	If the file is too large, should I upload the ticket?	context_mismatch	followup_material	context_mismatch	writing
+singapore-sample	story	wrong-file	If the file is too small, should I upload the recording sample?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-sample	study	wrong-file	If the file is too small, should I upload the recording sample?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-ticket	story	size-first	If the file is too large, should I upload the recording sample? On Saturday afternoon, I’ll bring the recording sample to the studio.	target		target	writing
+singapore-ticket	study	size-first	If the file is too large, should I upload the recording sample? On Saturday afternoon, I’ll bring the recording sample to the studio.	target		target	writing
+singapore-ticket	story	wrong-size	On Saturday afternoon, I’ll bring the recording sample to the studio. If the file is too small, should I upload the recording sample?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-ticket	study	wrong-size	On Saturday afternoon, I’ll bring the recording sample to the studio. If the file is too small, should I upload the recording sample?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-ticket	story	wrong-time	On Sunday afternoon, I’ll bring the recording sample to the studio. If the file is too large, should I upload the recording sample?	context_mismatch	timeline_time	context_mismatch	writing
+singapore-ticket	study	wrong-time	On Sunday afternoon, I’ll bring the recording sample to the studio. If the file is too large, should I upload the recording sample?	context_mismatch	timeline_time	context_mismatch	writing
+singapore-ticket	story	wrong-place	On Saturday afternoon, I’ll bring the recording sample to the north desk. If the file is too large, should I upload the recording sample?	context_mismatch	followup_place	context_mismatch	writing
+singapore-ticket	study	wrong-place	On Saturday afternoon, I’ll bring the recording sample to the north desk. If the file is too large, should I upload the recording sample?	context_mismatch	followup_place	context_mismatch	writing
+singapore-ticket	story	wrong-object	On Saturday afternoon, I’ll bring the ticket to the studio. If the file is too large, should I upload the recording sample?	context_mismatch	followup_material	context_mismatch	writing
+singapore-ticket	study	wrong-object	On Saturday afternoon, I’ll bring the ticket to the studio. If the file is too large, should I upload the recording sample?	context_mismatch	followup_material	context_mismatch	writing
+singapore-ticket	story	extra	If the file is too large, should I upload the recording sample? On Saturday afternoon, I’ll bring the recording sample to the studio. Do not upload it.	ungradable		ungradable	—
+singapore-ticket	study	extra	If the file is too large, should I upload the recording sample? On Saturday afternoon, I’ll bring the recording sample to the studio. Do not upload it.	ungradable		ungradable	—
+singapore-check-guided	guided	place-only	Just to make sure, Should I bring my pass to the front desk?	target		target	writing,grammar_production
+singapore-check-guided	guided	time-only	Should I take my pass on Tuesday morning?	target		target	writing,grammar_production
+singapore-check-guided	guided	front-time	Just to check, on Tuesday morning, should I take the pass to the front desk?	target		target	writing,grammar_production
+singapore-check-guided	guided	indirect-facts	Could you please confirm whether I need to bring my pass to the front desk on Tuesday morning?	communication_only		communication_only	writing
+singapore-check-guided	guided	wrong-period	Should I bring my pass to the front desk on Tuesday afternoon?	context_mismatch	timeline_time	context_mismatch	writing
+singapore-check-guided	guided	wrong-item	Should I bring the camera to the front desk on Tuesday morning?	context_mismatch	followup_material	context_mismatch	writing
+singapore-check-guided	guided	wrong-location	Should I bring my pass to the south desk on Tuesday morning?	context_mismatch	followup_place	context_mismatch	writing
+singapore-condition-guided	guided	condition-front	If the pass is missing, should I call the front desk?	target		target	writing,grammar_production
+singapore-condition-guided	guided	condition-owner	Should I call the front desk if his pass is missing?	target		target	writing,grammar_production
+singapore-condition-guided	guided	indirect-full	If the pass is missing, could you confirm whether I should call the front desk?	communication_only		communication_only	writing
+singapore-condition-guided	guided	wrong-destination	Should I call the south desk if the pass is missing?	context_mismatch	followup_place	context_mismatch	writing
+singapore-inform-guided	guided	owner-front	If your pass is missing, you should call the front desk.	target		target	writing
+singapore-inform-guided	guided	wrong-owner	You should call the front desk if my pass is missing.	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-relay-guided	guided	report-full	She asked you to bring the pass and to check in at the front desk.	target		target	writing,grammar_production
+singapore-relay-guided	guided	report-owner	Aisha told you to check in at the front desk and bring your pass.	target		target	writing,grammar_production
+singapore-relay-guided	guided	wrong-owner	She asked you to bring my pass and to check in at the front desk.	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-relay-guided	guided	direct-full	Bring the pass. Check in at the front desk.	communication_only		communication_only	writing
+singapore-message-guided	guided	fronted	On Tuesday morning, bring your pass. If your pass is missing, should I call the front desk?	target		target	writing
+singapore-message-guided	guided	swapped	If your pass is missing, should I call the front desk? On Tuesday morning, bring your pass.	target		target	writing
+singapore-message-guided	guided	wrong-condition	On Tuesday morning, bring your pass. If your pass is not missing, should I call the front desk?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-message-guided	guided	wrong-intent	On Tuesday morning, bring your pass? If your pass is missing, should I call the front desk?	ungradable		ungradable	—
+singapore-sample-guided	guided	fronted	If the recording is too large, should I upload the file?	target		target	writing,grammar_production
+singapore-sample-guided	guided	size-indirect	If the recording is too large, could you confirm whether I should upload the file?	communication_only		communication_only	writing
+singapore-sample-guided	guided	wrong-upload	If the recording is too large, should I upload the ticket?	context_mismatch	followup_material	context_mismatch	writing
+singapore-sample-guided	guided	wrong-file	If the recording is too small, should I upload the file?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-ticket-guided	guided	size-first	If the recording is too large, should I upload the file? On Friday afternoon, I’ll bring the recording sample to the support desk.	target		target	writing
+singapore-ticket-guided	guided	wrong-size	On Friday afternoon, I’ll bring the recording sample to the support desk. If the recording is too small, should I upload the file?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-ticket-guided	guided	wrong-time	On Sunday afternoon, I’ll bring the recording sample to the support desk. If the recording is too large, should I upload the file?	context_mismatch	timeline_time	context_mismatch	writing
+singapore-ticket-guided	guided	wrong-place	On Friday afternoon, I’ll bring the recording sample to the north desk. If the recording is too large, should I upload the file?	context_mismatch	followup_place	context_mismatch	writing
+singapore-ticket-guided	guided	wrong-object	On Friday afternoon, I’ll bring the ticket to the support desk. If the recording is too large, should I upload the file?	context_mismatch	followup_material	context_mismatch	writing
+singapore-ticket-guided	guided	extra	If the recording is too large, should I upload the file? On Friday afternoon, I’ll bring the recording sample to the support desk. Do not upload it.	ungradable		ungradable	—
+singapore-check-confirm	confirm	place-only	Just to make sure, Should Noah bring his ticket to the west desk?	target		target	writing,grammar_production
+singapore-check-confirm	confirm	time-only	Should Noah take his ticket on Wednesday morning?	target		target	writing,grammar_production
+singapore-check-confirm	confirm	front-time	Just to check, on Wednesday morning, should Noah take the ticket to the west desk?	target		target	writing,grammar_production
+singapore-check-confirm	confirm	indirect-facts	Could you please confirm whether Noah needs to bring his ticket to the west desk on Wednesday morning?	communication_only		communication_only	writing
+singapore-check-confirm	confirm	wrong-period	Should Noah bring his ticket to the west desk on Wednesday afternoon?	context_mismatch	timeline_time	context_mismatch	writing
+singapore-check-confirm	confirm	wrong-item	Should Noah bring the camera to the west desk on Wednesday morning?	context_mismatch	followup_material	context_mismatch	writing
+singapore-check-confirm	confirm	wrong-location	Should Noah bring his ticket to the south desk on Wednesday morning?	context_mismatch	followup_place	context_mismatch	writing
+singapore-condition-confirm	confirm	condition-front	If the ticket is missing, should I call the front desk?	target		target	writing,grammar_production
+singapore-condition-confirm	confirm	condition-owner	Should I call the front desk if his ticket is missing?	target		target	writing,grammar_production
+singapore-condition-confirm	confirm	indirect-full	If the ticket is missing, could you confirm whether I should call the front desk?	communication_only		communication_only	writing
+singapore-condition-confirm	confirm	wrong-destination	Should I call the south desk if the ticket is missing?	context_mismatch	followup_place	context_mismatch	writing
+singapore-inform-confirm	confirm	owner-front	If your ticket is missing, you should call the front desk.	target		target	writing
+singapore-inform-confirm	confirm	wrong-owner	You should call the front desk if my ticket is missing.	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-relay-confirm	confirm	report-full	She asked you to bring the ticket and to check in at the west desk.	target		target	writing,grammar_production
+singapore-relay-confirm	confirm	report-owner	Aisha told you to check in at the west desk and bring your ticket.	target		target	writing,grammar_production
+singapore-relay-confirm	confirm	wrong-owner	She asked you to bring my ticket and to check in at the west desk.	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-relay-confirm	confirm	direct-full	Bring the ticket. Check in at the west desk.	communication_only		communication_only	writing
+singapore-message-confirm	confirm	fronted	On Wednesday morning, bring your ticket. If your ticket is missing, should I call the front desk?	target		target	writing
+singapore-message-confirm	confirm	swapped	If your ticket is missing, should I call the front desk? On Wednesday morning, bring your ticket.	target		target	writing
+singapore-message-confirm	confirm	wrong-condition	On Wednesday morning, bring your ticket. If your ticket is not missing, should I call the front desk?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-message-confirm	confirm	wrong-intent	On Wednesday morning, bring your ticket? If your ticket is missing, should I call the front desk?	ungradable		ungradable	—
+singapore-sample-confirm	confirm	fronted	If the file is too large, should I upload the recording sample?	target		target	writing,grammar_production
+singapore-sample-confirm	confirm	size-indirect	If the file is too large, could you confirm whether I should upload the recording sample?	communication_only		communication_only	writing
+singapore-sample-confirm	confirm	wrong-upload	If the file is too large, should I upload the ticket?	context_mismatch	followup_material	context_mismatch	writing
+singapore-sample-confirm	confirm	wrong-file	If the file is too small, should I upload the recording sample?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-ticket-confirm	confirm	size-first	If the file is too large, should I upload the recording sample? On Tuesday afternoon, I’ll bring the recording sample to the east desk.	target		target	writing
+singapore-ticket-confirm	confirm	wrong-size	On Tuesday afternoon, I’ll bring the recording sample to the east desk. If the file is too small, should I upload the recording sample?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-ticket-confirm	confirm	wrong-time	On Sunday afternoon, I’ll bring the recording sample to the east desk. If the file is too large, should I upload the recording sample?	context_mismatch	timeline_time	context_mismatch	writing
+singapore-ticket-confirm	confirm	wrong-place	On Tuesday afternoon, I’ll bring the recording sample to the north desk. If the file is too large, should I upload the recording sample?	context_mismatch	followup_place	context_mismatch	writing
+singapore-ticket-confirm	confirm	wrong-object	On Tuesday afternoon, I’ll bring the ticket to the east desk. If the file is too large, should I upload the recording sample?	context_mismatch	followup_material	context_mismatch	writing
+singapore-ticket-confirm	confirm	extra	If the file is too large, should I upload the recording sample? On Tuesday afternoon, I’ll bring the recording sample to the east desk. Do not upload it.	ungradable		ungradable	—
+singapore-check-later	later	place-only	Just to make sure, Should I bring my notes to the support desk?	target		target	writing,grammar_production
+singapore-check-later	later	time-only	Should I take my notes on Saturday morning?	target		target	writing,grammar_production
+singapore-check-later	later	front-time	Just to check, on Saturday morning, should I take the notes to the support desk?	target		target	writing,grammar_production
+singapore-check-later	later	indirect-facts	Could you please confirm whether I need to bring my notes to the support desk on Saturday morning?	communication_only		communication_only	writing
+singapore-check-later	later	wrong-period	Should I bring my notes to the support desk on Saturday afternoon?	context_mismatch	timeline_time	context_mismatch	writing
+singapore-check-later	later	wrong-location	Should I bring my notes to the south desk on Saturday morning?	context_mismatch	followup_place	context_mismatch	writing
+singapore-condition-later	later	condition-front	If the notes are missing, should I call the west desk?	target		target	writing,grammar_production
+singapore-condition-later	later	condition-owner	Should I call the west desk if his notes are missing?	target		target	writing,grammar_production
+singapore-condition-later	later	indirect-full	If the notes are missing, could you confirm whether I should call the west desk?	communication_only		communication_only	writing
+singapore-condition-later	later	wrong-destination	Should I call the south desk if the notes are missing?	context_mismatch	followup_place	context_mismatch	writing
+singapore-inform-later	later	owner-front	If your notes are missing, you should call the west desk.	target		target	writing
+singapore-inform-later	later	wrong-owner	You should call the west desk if my notes are missing.	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-relay-later	later	report-full	She asked you to bring the notes and to check in at the support desk.	target		target	writing,grammar_production
+singapore-relay-later	later	report-owner	Aisha told you to check in at the support desk and bring your notes.	target		target	writing,grammar_production
+singapore-relay-later	later	wrong-owner	She asked you to bring my notes and to check in at the support desk.	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-relay-later	later	direct-full	Bring the notes. Check in at the support desk.	communication_only		communication_only	writing
+singapore-message-later	later	fronted	On Saturday morning, bring your notes. If your notes are missing, should I call the west desk?	target		target	writing
+singapore-message-later	later	swapped	If your notes are missing, should I call the west desk? On Saturday morning, bring your notes.	target		target	writing
+singapore-message-later	later	wrong-condition	On Saturday morning, bring your notes. If your notes are not missing, should I call the west desk?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-message-later	later	wrong-intent	On Saturday morning, bring your notes? If your notes are missing, should I call the west desk?	ungradable		ungradable	—
+singapore-check-later	later	place-only	Just to make sure, Should I bring my symptom notes to the support desk?	target		target	writing,grammar_production
+singapore-check-later	later	time-only	Should I take my symptom notes on Saturday morning?	target		target	writing,grammar_production
+singapore-check-later	later	front-time	Just to check, on Saturday morning, should I take the symptom notes to the support desk?	target		target	writing,grammar_production
+singapore-check-later	later	indirect-facts	Could you please confirm whether I need to bring my symptom notes to the support desk on Saturday morning?	communication_only		communication_only	writing
+singapore-check-later	later	wrong-period	Should I bring my symptom notes to the support desk on Saturday afternoon?	context_mismatch	timeline_time	context_mismatch	writing
+singapore-check-later	later	wrong-item	Should I bring the camera to the support desk on Saturday morning?	context_mismatch	followup_material	context_mismatch	writing
+singapore-check-later	later	wrong-location	Should I bring my symptom notes to the south desk on Saturday morning?	context_mismatch	followup_place	context_mismatch	writing
+singapore-condition-later	later	condition-front	If the symptom notes are missing, should I call the west desk?	target		target	writing,grammar_production
+singapore-condition-later	later	condition-owner	Should I call the west desk if his symptom notes are missing?	target		target	writing,grammar_production
+singapore-condition-later	later	indirect-full	If the symptom notes are missing, could you confirm whether I should call the west desk?	communication_only		communication_only	writing
+singapore-condition-later	later	wrong-destination	Should I call the south desk if the symptom notes are missing?	context_mismatch	followup_place	context_mismatch	writing
+singapore-inform-later	later	owner-front	If your symptom notes are missing, you should call the west desk.	target		target	writing
+singapore-inform-later	later	wrong-owner	You should call the west desk if my symptom notes are missing.	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-relay-later	later	report-full	She asked you to bring the symptom notes and to check in at the support desk.	target		target	writing,grammar_production
+singapore-relay-later	later	report-owner	Aisha told you to check in at the support desk and bring your symptom notes.	target		target	writing,grammar_production
+singapore-relay-later	later	wrong-owner	She asked you to bring my symptom notes and to check in at the support desk.	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-relay-later	later	direct-full	Bring the symptom notes. Check in at the support desk.	communication_only		communication_only	writing
+singapore-message-later	later	fronted	On Saturday morning, bring your symptom notes. If your symptom notes are missing, should I call the west desk?	target		target	writing
+singapore-message-later	later	swapped	If your symptom notes are missing, should I call the west desk? On Saturday morning, bring your symptom notes.	target		target	writing
+singapore-message-later	later	wrong-condition	On Saturday morning, bring your symptom notes. If your symptom notes are not missing, should I call the west desk?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-message-later	later	wrong-intent	On Saturday morning, bring your symptom notes? If your symptom notes are missing, should I call the west desk?	ungradable		ungradable	—
+singapore-sample-later	later	fronted	If the recording is too large, should I upload the file?	target		target	writing,grammar_production
+singapore-sample-later	later	size-indirect	If the recording is too large, could you confirm whether I should upload the file?	communication_only		communication_only	writing
+singapore-sample-later	later	wrong-upload	If the recording is too large, should I upload the ticket?	context_mismatch	followup_material	context_mismatch	writing
+singapore-sample-later	later	wrong-file	If the recording is too small, should I upload the file?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-ticket-later	later	size-first	If the recording is too large, should I upload the file? On Monday afternoon, I’ll bring the recording sample to the west desk.	target		target	writing
+singapore-ticket-later	later	wrong-size	On Monday afternoon, I’ll bring the recording sample to the west desk. If the recording is too small, should I upload the file?	context_mismatch	followup_condition	context_mismatch	writing
+singapore-ticket-later	later	wrong-time	On Sunday afternoon, I’ll bring the recording sample to the west desk. If the recording is too large, should I upload the file?	context_mismatch	timeline_time	context_mismatch	writing
+singapore-ticket-later	later	wrong-place	On Monday afternoon, I’ll bring the recording sample to the north desk. If the recording is too large, should I upload the file?	context_mismatch	followup_place	context_mismatch	writing
+singapore-ticket-later	later	wrong-object	On Monday afternoon, I’ll bring the ticket to the west desk. If the recording is too large, should I upload the file?	context_mismatch	followup_material	context_mismatch	writing
+singapore-ticket-later	later	extra	If the recording is too large, should I upload the file? On Monday afternoon, I’ll bring the recording sample to the west desk. Do not upload it.	ungradable		ungradable	—
+singapore-entry-guided	guided	named	Ben's sore throat started on Tuesday. For two days, he has had it.	target		target	writing
+singapore-entry-guided	guided	wrong-person	Noah's sore throat started on Tuesday. For two days, he has had it.	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-entry-guided	guided	wrong-date	Ben's sore throat started yesterday. For two days, he has had it.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-entry-confirm	confirm	named	Ben's headache started on Friday. For three days, he has had it.	target		target	writing
+singapore-entry-confirm	confirm	wrong-person	Noah's headache started on Friday. For three days, he has had it.	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-entry-confirm	confirm	wrong-date	Ben's headache started yesterday. For three days, he has had it.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-entry-later	later	named	Ben's sore throat started on Monday. For four days, he has had it.	target		target	writing
+singapore-entry-later	later	wrong-person	Noah's sore throat started on Monday. For four days, he has had it.	context_mismatch	timeline_subject	context_mismatch	writing
+singapore-entry-later	later	wrong-date	Ben's sore throat started yesterday. For four days, he has had it.	context_mismatch	timeline_time	context_mismatch	writing
+singapore-report-guided	guided	female	Yesterday, Ana slept poorly. She's been sleeping poorly.	target		target	writing,grammar_production
+singapore-report-confirm	confirm	named	Ben’s been coughing on and off. Last night, he coughed.	target		target	writing,grammar_production
+singapore-report-later	later	plural	Yesterday, they coughed. They've been coughing at night.	target		target	writing,grammar_production
+singapore-report-later	later	agreement	They has been coughing at night. They coughed yesterday.	incorrect	perfect_agreement	incorrect	grammar_production
+singapore-report-later	later	unestablished	They have been coughing at night since Tuesday. They coughed yesterday.	ungradable		ungradable	—
+singapore-fault-later	later	fronted	Since Tuesday, they've had a problem.	target		target	writing,grammar_production
+singapore-fault-later	later	alternative	The problem started on Tuesday.	communication_only		communication_only	writing

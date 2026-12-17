@@ -26,8 +26,8 @@ In the objectives column, combine each unit ID with its listed suffixes. **Needs
 | 10 · London (`london`)          | `lq-london-disruptions`: `notices`, `conditions`, `confirm-info`                                                                             | Five missions and three B1 objectives accepted in #44. | 5D-4A |
 | 11 · Paris (`paris`)            | `lq-paris-recommendations`: `define`, `recommend`, `agree-view`                                                                              | Five missions and three B1 objectives accepted in [#45](https://github.com/togekk39/LingoQuest/pull/45). | 5D-4B |
 | 12 · Istanbul (`rome`)          | `lq-rome-problems`: `background`, `negotiate`, `followup`                                                                                    | Five missions and three B1 objectives accepted in #46. | 5D-4C |
-| 13 · Cairo (`cairo`)            | `lq-cairo-instructions`: `unless`, `relay`, `adapt`                                                                                          | Five missions and three B1 objectives awaiting independent review. | 5D-4D |
-| 14 · Singapore (`singapore`)    | `lq-singapore-followup`: `duration`, `ongoing`, `checkback`                                                                                  | Card only. Core instruction and RPG pending.                                                                           | 5D-4      |
+| 13 · Cairo (`cairo`)            | `lq-cairo-instructions`: `unless`, `relay`, `adapt`                                                                                          | Five missions and three B1 objectives accepted in #47. | 5D-4D.1 |
+| 14 · Singapore (`singapore`)    | `lq-singapore-followup`: `duration`, `ongoing`, `checkback`                                                                                  | Five missions and three B1 objectives pending independent review. | 5D-4E.1 |
 | 15 · Tokyo (`tokyo`)            | `lq-tokyo-permission`: `permission`, `preference`. `lq-tokyo-collaboration`: `summarize-project`, `handover`, `b1-check`                     | Card only. Core instruction and RPG pending.                                                                           | 5D-4      |
 | 16 · Sydney (`australia`)       | `lq-hobart-risk`: `certainty`, `concede`, `recommend-risk`                                                                                   | Card only. Core instruction and RPG pending.                                                                           | 5D-5      |
 | 17 · Wellington (`new-zealand`) | `lq-wellington-reporting`: `prior-past`, `attribute`, `long-input`, `proposal`                                                               | Card only. Core instruction and RPG pending.                                                                           | 5D-5      |
@@ -51,7 +51,7 @@ London opens B1. Learners reconcile a notice with a timetable and an email, ask 
 
 Paris extends B1 with descriptions, individual recommendations, two group agreements and a podcast transfer. [Paris](PHASE_5D_PARIS_VALIDATION.md) Accepted in [#45](https://github.com/togekk39/LingoQuest/pull/45) · [828a4d4](https://github.com/togekk39/LingoQuest/commit/828a4d4ff88438028a516bf1a10017cd9675f81e) · [CI push](https://github.com/togekk39/LingoQuest/actions/runs/49319137116) · [CI PR](https://github.com/togekk39/LingoQuest/actions/runs/49319150496) · [APK](https://github.com/togekk39/LingoQuest/actions/runs/49319137252/artifacts/16772001098)
 
-Twelve of twenty RPG chapters have been accepted through [Istanbul](PHASE_5D_ISTANBUL_VALIDATION.md). [Cairo](PHASE_5D_CAIRO_VALIDATION.md) is candidate 13. Learners check a change of plan, ask who needs the ramp and brief two audiences. The invitation leads to the existing Singapore card.
+13 of 20 RPG chapters have passed independent review through [Cairo](PHASE_5D_CAIRO_VALIDATION.md). [Singapore](PHASE_5D_SINGAPORE_VALIDATION.md) is candidate 14. The traveler reconstructs Noah’s timeline, checks a reception change and contacts camera support. Tokyo owns the B1 exit. B2 remains pending.
 
 ## Reuse of published Study lessons
 
@@ -130,8 +130,9 @@ The goals are unchanged. Story and Study open the same reviewed foundation mater
 | 5D-4C.1 · B1 · Istanbul | Catalog v34 · Core 21 and Voice 4 separate evidence for reports, requests and receipt questions. |
 | 5D-4C.2 · B1 · Istanbul | Accepted in #46. Core 21 preserves statement intent in mixed requests and diagnoses reviewed repairs. |
 | 5D-4D · B1 · Cairo | Catalog v35 · Core 7 and Voice 3. Baseline for the assessment corrections. |
-| 5D-4D.1 · B1 · Cairo | Catalog v36 · Core 8 and Voice 4. Cross-stage grading and ordered instructions corrected. Independent review pending. |
-| 5D-4 · B1 | Singapore and Tokyo remain pending. Tokyo owns the B1 exit. |
+| 5D-4D.1 · B1 · Cairo | Catalog v36 · Core 8 and Voice 4. Cross-stage grading and ordered instructions corrected. Accepted in #47. |
+| 5D-4E.1 · B1 · Singapore | Catalog v38 · Core 8 and Voice 4. Candidate 14 awaits independent review. |
+| 5D-4 · B1 | Tokyo and its B1 exit remain pending. |
 | 5D-5 · B2                         | Develop Sydney, Wellington, Nairobi, Cape Town and Antarctica. Check source use, qualification, negotiation and the independent final report.                                                                                                                                                                                                                                                                                   |
 | 5D-6 · Final verification         | Reconcile the matrix against implementation and evidence for all 83 goals. Check route continuity, pack compatibility and each CEFR band's claims against its assessed Can-do descriptors.                                                                                                                                                                                                                                      |
 

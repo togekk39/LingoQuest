@@ -99,6 +99,12 @@ export const torontoLondonHandoff = {
   readEvent: 'toronto-london-invitation-read',
 };
 
+export const singaporeTokyoHandoff = {
+  sourceId: 'singapore',
+  destinationId: 'tokyo',
+  postcardId: 'singapore-tokyo-invitation',
+  readEvent: 'singapore-tokyo-invitation-read',
+} as const;
 export const cairoSingaporeHandoff = {
   sourceId: 'cairo',
   destinationId: 'singapore',
@@ -306,10 +312,12 @@ export const route: Destination[] = [
     name: 'Singapur',
     location: 'Singapur',
     continent: 'Asia',
-    description: 'Acompaña a un amigo a una consulta y ayuda a explicar los síntomas.',
+    description:
+      'Ayuda a Noah a ordenar sus notas para una cita simulada y resuelve una falla del equipo de fotografía.',
     goals: ['Describir síntomas', 'Confirmar indicaciones'],
     band: 'B1',
     position: [104, 1],
+    storyPublished: true,
   },
   {
     id: 'tokyo',

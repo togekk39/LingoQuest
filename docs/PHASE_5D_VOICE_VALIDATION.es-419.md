@@ -293,3 +293,13 @@ Falta la escucha humana. Revisa a Salma, Jules, Sam, Luz y la narración a veloc
 [Voz 4](PHASE_5D_CAIRO_VOICE_QUALITY.json) conserva las 190 identidades, los 184 archivos, los alias, los perfiles de voz y los cuatro bloques de Voz 3. Esto incluye las nueve identidades de la ficha. Los ejemplos hablados sobre condiciones, orden y objetos generan 14 solicitudes más. Ocho grabaciones de `kokoro-production-v1` agregan un bloque de 176 976 bytes. El informe conserva 178 mediciones e incorpora ocho. Las alternativas que solo se califican no requieren audio.
 
 El [inventario](PHASE_5D_VOICE_COVERAGE.tsv) cubre 362 de 362 solicitudes en El Cairo, incluidas 28 escuchas formales y 13 respuestas de personajes. Hay 198 identidades y 192 MP3 distintos que suman 3 320 064 bytes. FFmpeg decodificó todos en mono a 24 kHz, con duraciones de 0.576 a 18.912 s y niveles RMS de −24.70 a −22.46 dBFS. En la revisión humana pendiente, comprueba a distintas velocidades las pausas de *otherwise* y el orden indicado por *before* y *after*. Se conservan los requisitos de escucha independiente y las ayudas.
+
+### Singapur · Catálogo v37
+
+La [Voz 3](PHASE_5D_SINGAPORE_VOICE_QUALITY.json) conserva las nueve identidades de la ficha, sus alias y el bloque original. La [cobertura](PHASE_5D_VOICE_COVERAGE.tsv) incluye las 432 solicitudes de Singapur, con 24 consignas de escucha formal, 14 respuestas y cinco lecturas de desafíos. Las 289 grabaciones distintas se distribuyen en seis bloques. Nueve provienen de la Voz 2 de Singapur, ocho de otros capítulos y 272 son nuevas en el catálogo. El informe de calidad registra 276 identidades recién verificadas. Cuatro corresponden a archivos que también aparecen en otros capítulos.
+
+Usa el [inventario para escuchar](PHASE_5D_SINGAPORE_VALIDATION.voice.tsv) para comprobar los perfiles existentes de Noah, Aisha, Sam, Luz y la narración. La [validación de Singapur](PHASE_5D_SINGAPORE_VALIDATION.es-419.md) enumera los sonidos y las contracciones de interés. La comprobación de fonemas y archivos es automática. Sigue pendiente la revisión humana de voces, pausas, entonación y velocidad de reproducción.
+
+### Singapur · Catálogo v38
+
+La Voz 4 añade compatibilidad con el Núcleo 8. El [validador](../scripts/singapore-validation.ts) compara el manifiesto completo con el de la Voz 3 y solo admite diferencias de revisión y compatibilidad. Las 289 grabaciones, los alias, los perfiles y los seis bloques se mantienen iguales. Hay cobertura para las 432 solicitudes, incluidas 24 consignas de escucha formal. Sigue pendiente la revisión humana del [inventario de escucha](PHASE_5D_SINGAPORE_VALIDATION.voice.tsv).

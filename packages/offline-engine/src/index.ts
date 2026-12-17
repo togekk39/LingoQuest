@@ -1,3 +1,5 @@
+import { hasSingaporeCorrections, migrateSingaporeEvidence } from './singapore-core7';
+import { assessTimeline } from './timeline-assessment';
 import { assessBriefing } from './briefing-assessment';
 import { hasIstanbulCorrections, migrateIstanbulEvidence } from './istanbul-core21';
 import { assessLodging } from './lodging-assessment';
@@ -75,6 +77,7 @@ import {
   londonParisHandoff,
   parisIstanbulHandoff,
   istanbulCairoHandoff,
+  cairoSingaporeHandoff,
   salvadorLisbonHandoff,
 } from './travel-route';
 import {
@@ -203,6 +206,7 @@ import {
   LONDON_TRAVEL_TRACK,
   PARIS_TRAVEL_TRACK,
   CAIRO_TRAVEL_TRACK,
+  SINGAPORE_TRAVEL_TRACK,
   HONG_KONG_TRAVEL_TRACK,
   MIAMI_TRAVEL_TRACK,
   travelChallengeItems,
@@ -262,6 +266,7 @@ export {
   parisIstanbulHandoff,
   istanbulCairoHandoff,
   cairoSingaporeHandoff,
+  singaporeTokyoHandoff,
   type Destination,
   type HomeCountry,
 } from './travel-route';
@@ -1434,6 +1439,12 @@ export class OfflineEngine {
             hasIstanbulCorrections(state)
           )
             ids.add('rome');
+          if (
+            (route === '/v1/me' || route === '/v1/me/progress' || route === '/v1/me/export') &&
+            verb === 'GET' &&
+            hasSingaporeCorrections(state)
+          )
+            ids.add('singapore');
           const adventures = new Map<string, InstalledAdventure>();
           const home =
             !requested &&
@@ -1459,6 +1470,9 @@ export class OfflineEngine {
             (!isReview || !archivedChapterReviews(state).has(requested))
           )
             throw new LocalError('Descarga el capítulo para practicar.', 404);
+          const singapore = adventures.get('singapore');
+          if (singapore?.version === 'singapore:8' && hasSingaporeCorrections(state))
+            migrateSingaporeEvidence(state, singapore.exercises);
           const istanbul = adventures.get('rome');
           if (istanbul?.version === 'rome:21') migrateIstanbulEvidence(state, istanbul.exercises);
           const london = adventures.get('london');
@@ -1536,6 +1550,7 @@ export class OfflineEngine {
     const scenarioVerdict: ScenarioVerdict | undefined =
       context.scenarioVerdict ??
       (context.authored?.step.scenarioTurn ||
+      context.authored?.step.followupTurn ||
       context.authored?.step.briefingTurn ||
       context.authored?.step.lodgingTurn ||
       context.authored?.step.visitTurn ||
@@ -1544,15 +1559,17 @@ export class OfflineEngine {
             outcome: 'ungradable' as const,
             feedbackEs: 'Abre el encuentro para continuar esta conversación.',
           }
-        : context.authored && exercise.briefingEnglish
-          ? assessBriefing(context.authored.step, parsed.answer)
-          : context.authored && exercise.lodgingEnglish
-            ? assessLodging(context.authored.step, parsed.answer)
-            : context.authored && exercise.museumEnglish
-              ? assessMuseum(context.authored.step, parsed.answer)
-              : context.authored && exercise.transportForms
-                ? assessTransport(context.authored.step, parsed.answer)
-                : undefined);
+        : context.authored && exercise.timelineEnglish
+          ? assessTimeline(context.authored.step, parsed.answer)
+          : context.authored && exercise.briefingEnglish
+            ? assessBriefing(context.authored.step, parsed.answer)
+            : context.authored && exercise.lodgingEnglish
+              ? assessLodging(context.authored.step, parsed.answer)
+              : context.authored && exercise.museumEnglish
+                ? assessMuseum(context.authored.step, parsed.answer)
+                : context.authored && exercise.transportForms
+                  ? assessTransport(context.authored.step, parsed.answer)
+                  : undefined);
     const outcome = scenarioVerdict?.outcome ?? judgeAnswer(exercise, parsed.answer, playerName);
     const needsStatement =
       !scenarioVerdict &&
@@ -1660,6 +1677,7 @@ export class OfflineEngine {
             : exerciseEvidenceTargets(exercise, lesson.id, parsed.answer);
     const actualAlternative =
       !exercise.transportForms &&
+      !exercise.timelineEnglish &&
       !exercise.briefingEnglish &&
       !exercise.lodgingEnglish &&
       !exercise.museumEnglish &&
@@ -1703,15 +1721,16 @@ export class OfflineEngine {
       }),
     });
     const identityFeedback = `Usa tu propio nombre para presentarte: ${playerName}.`;
-    const model = scenarioVerdict
-      ? undefined
-      : exercise.introduction && playerName
-        ? exercise.introduction.model.replace('[tu nombre]', () => playerName)
-        : exercise.spelling
-          ? playerName
-            ? spellingModel(playerName)
-            : exercise.spelling.model
-          : displayedAnswer(exercise);
+    const model =
+      scenarioVerdict && !exercise.timelineEnglish
+        ? undefined
+        : exercise.introduction && playerName
+          ? exercise.introduction.model.replace('[tu nombre]', () => playerName)
+          : exercise.spelling
+            ? playerName
+              ? spellingModel(playerName)
+              : exercise.spelling.model
+            : displayedAnswer(exercise);
     let visited = own(state.visitedExercises, lesson.id);
     if (!visited) {
       visited = [];
@@ -2010,6 +2029,8 @@ export class OfflineEngine {
         );
       });
     const travelView = (travel: TravelState): TravelState => {
+      if (travel.active && travel.followup)
+        travel = { ...travel, active: { ...travel.active, followup: travel.followup } };
       if (travel.active && travel.briefing)
         travel = { ...travel, active: { ...travel.active, briefing: travel.briefing } };
       if (travel.active && travel.lodging)
@@ -2362,6 +2383,7 @@ export class OfflineEngine {
         londonParisHandoff,
         parisIstanbulHandoff,
         istanbulCairoHandoff,
+        cairoSingaporeHandoff,
       ].find(
         ({ destinationId }) =>
           destinationId === activeChapter.id &&
@@ -3164,11 +3186,13 @@ export class OfflineEngine {
                     (previous.remediation.phase === 'support' ||
                       step?.exercise.transportForms ||
                       step?.exercise.museumEnglish ||
+                      step?.exercise.timelineEnglish ||
                       step?.exercise.briefingEnglish ||
                       step?.exercise.lodgingEnglish) && {
                       remediates: [previous.remediation.error],
                       ...((step?.exercise.transportForms ||
                         step?.exercise.museumEnglish ||
+                        step?.exercise.timelineEnglish ||
                         step?.exercise.briefingEnglish ||
                         step?.exercise.lodgingEnglish) && {
                         errors: [previous.remediation.error],
@@ -3366,6 +3390,13 @@ export class OfflineEngine {
       ) {
         const london = installedAdventure((await this.options.getChapterCards?.('london')) ?? null);
         if (london?.version === 'london:8') migrateLondonEvidence(next, london.exercises);
+      }
+      if (hasSingaporeCorrections(next)) {
+        const singapore = installedAdventure(
+          (await this.options.getChapterCards?.('singapore')) ?? null,
+        );
+        if (singapore?.version === 'singapore:8')
+          migrateSingaporeEvidence(next, singapore.exercises);
       }
       if (hasIstanbulCorrections(next)) {
         const istanbul = installedAdventure((await this.options.getChapterCards?.('rome')) ?? null);
@@ -3824,7 +3855,8 @@ export class OfflineEngine {
                 id === TORONTO_TRAVEL_TRACK ||
                 id === LONDON_TRAVEL_TRACK ||
                 id === PARIS_TRAVEL_TRACK ||
-                id === CAIRO_TRAVEL_TRACK;
+                id === CAIRO_TRAVEL_TRACK ||
+                id === SINGAPORE_TRAVEL_TRACK;
               return [
                 {
                   id,
@@ -3929,6 +3961,7 @@ export class OfflineEngine {
               LONDON_TRAVEL_TRACK,
               PARIS_TRAVEL_TRACK,
               CAIRO_TRAVEL_TRACK,
+              SINGAPORE_TRAVEL_TRACK,
             ]),
           ),
         })

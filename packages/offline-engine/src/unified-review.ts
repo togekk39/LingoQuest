@@ -91,7 +91,8 @@ export function reviewCandidate(
     })),
     guided: !!exercise.learning?.guided || exercise.type === 'reorder',
     errors:
-      (exercise.briefingEnglish ||
+      (exercise.timelineEnglish ||
+        exercise.briefingEnglish ||
         exercise.transportForms ||
         exercise.museumEnglish ||
         exercise.lodgingEnglish) &&
