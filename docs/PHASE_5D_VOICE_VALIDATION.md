@@ -279,3 +279,17 @@ Only `rome` advances. Core 21 retains the Core 19 card, Core 20 mission IDs, sav
 [Voice 4](PHASE_5D_ISTANBUL_VOICE_QUALITY.json) covers all 319 [requests](PHASE_5D_VOICE_COVERAGE.tsv) including 24 formal listening prompts and 15 NPC replies. The 196 files total 3,873,024 bytes. The sixth chunk adds 282,528 bytes of `kokoro-production-v1` examples, including a complete follow-up from another trip. The quality report retains 173 measured identities and adds ten. The complete current catalog provides packaged playback for 6,673 of 6,673 requirements and 399 of 399 formal listening prompts.
 
 Listen for a clear difference between asking when the receipt will arrive and requesting that it be sent. Review of timing, intonation and naturalness remains pending. [Istanbul validation](PHASE_5D_ISTANBUL_VALIDATION.md)
+
+### Cairo RPG · Catalog v35
+
+[Core 7](PHASE_5D_CAIRO_VALIDATION.md) · [Voice 3](../apps/mobile/public/chapter-packs/voice/cairo/3.json)
+
+The 348 playback requests include 28 listening assessments and 13 NPC replies. The 190 asset identities use 184 MP3 files (3,143,088 bytes) in four chunks. Nine original files and their aliases survive verbatim. Eight additional files are shared, and 167 files are new. FFmpeg decoded every file at 24 kHz mono. Durations ranged from 0.576 to 18.912 seconds. RMS ranged from −24.70 to −22.46 dBFS. The validator checks the text, assigned profile, SHA-256 and size against the shipped assets.
+
+Human listening remains pending. Check Salma, Jules, Sam, Luz and the narrator at normal and reduced speeds. Review Cairo, Egypt, unless, exception, shaded, gathering point, check in, entrance, equipment and meeting times wherever spoken. Check that pauses keep the exception and the prohibition clear.
+
+### Cairo · Catalog v36
+
+[Voice 4](PHASE_5D_CAIRO_VOICE_QUALITY.json) keeps all 190 identities, 184 files, aliases, speaker profiles and four chunks from Voice 3. This includes all nine card identities. Spoken examples for conditions, order and objects add 14 requests. Eight `kokoro-production-v1` recordings add a 176,976-byte chunk. The report retains 178 measured identities and adds eight. Grading alternatives alone need no recordings.
+
+The [inventory](PHASE_5D_VOICE_COVERAGE.tsv) covers 362 of 362 Cairo requests, including 28 formal listening prompts and 13 NPC replies. The 198 identities use 192 distinct MP3s totaling 3,320,064 bytes. FFmpeg decoded them all in mono at 24 kHz. Duration ranges from 0.576 to 18.912 s and RMS from −24.70 to −22.46 dBFS. Human review remains open. Check the pause around *otherwise* and the order conveyed by *before* and *after* at different speeds. Independent listening and support requirements are unchanged.

@@ -321,3 +321,55 @@ npm run voices:verify-integrity
 npm run voices:verify
 node scripts/istanbul-validation.mjs --verify
 ```
+
+### Cairo RPG · Catalog v35
+
+Only `cairo` changes. Core 7 keeps the original card, additional lessons, images, progress and `referenceRevision: 6`. Voice 3 supports Core 6 and 7. Keep the verified 6/2 pair until the new pair passes verification. The interrupted manifest and corrupt core tests reopen the old card and play its recording before retrying. The old answer stays guided. See [Cairo](PHASE_5D_CAIRO_VALIDATION.md).
+
+| File / Archivo | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [catalog-v35.json](../apps/mobile/public/chapter-packs/catalog-v35.json) | 7734 | `11aa5919eebd7e0981af8c9f601259263c0b47d9425e35375bf0078b67f10b3c` |
+| [7/cairo.json](../apps/mobile/public/chapter-packs/7/cairo.json) | 1006372 | `60c5bc764e81bed63fcb08d9a9d3a496f06ace06285062777181ea45d1e10f45` |
+| [voice/cairo/3.json](../apps/mobile/public/chapter-packs/voice/cairo/3.json) | 140796 | `aea22fdd5eea67c4ff8a6a695cadfa9e819446fddd7f3505d8947d2145ea9c96` |
+
+Use the v34 assets and the source at `c030960` to reproduce v35 in a separate checkout.
+
+```sh
+CHAPTER_PACK_REVISION=7 npm run packs:chapters -- --chapter=cairo --core-only
+npm run --silent voices:audit -- --requirements --staged-cairo=apps/mobile/public/chapter-packs/7/cairo.json > work/cairo-inventory.json
+node -e 'console.log(JSON.stringify(require("./work/cairo-inventory.json").filter(r => !r.previousAssetSha256)))' > work/cairo-requests.json
+python3 -B scripts/render-voice.py --models-dir work/models --requirements work/cairo-requests.json --output work/cairo-voices
+npx tsx scripts/publish-cairo-voice.ts work/cairo-inventory.json work/cairo-voices
+npm run voices:audit
+node scripts/cairo-validation.mjs
+npm run packs:chapters -- --verify
+npm run voices:verify-integrity
+npm run voices:verify
+node scripts/cairo-validation.mjs --verify
+```
+
+### Cairo · Catalog v36
+
+Only `cairo` changes. Core 8 keeps the revision 6 reference and Core 7 mission IDs. Teaching, the sequence definition, assessment frames and associated digests change. The 132 serialized exercises grow from 141,901 to 175,868 bytes. Voice 3 lacks the additional teaching examples and support for Core 8. Voice 4 supports Cores 6, 7 and 8. Keep the verified 6/2 or 7/3 installation available until 8/4 verifies. See the [correction matrix](PHASE_5D_CAIRO_VALIDATION.corrections.tsv).
+
+| File / Archivo | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [catalog-v36.json](../apps/mobile/public/chapter-packs/catalog-v36.json) | 7734 | `23bcd7d55faf082b9a988b1f1fa8339199de47bc2923baa99e5a07624f41ddb4` |
+| [8/cairo.json](../apps/mobile/public/chapter-packs/8/cairo.json) | 1068216 | `1663222e961930cdc015704cf8c3a29b231ca6b14dcd75d92203879c48710d7e` |
+| [voice/cairo/4.json](../apps/mobile/public/chapter-packs/voice/cairo/4.json) | 146992 | `647085ef96d57663e333efd3df8e42988738660551a2f9b1b0fcb0169607afe1` |
+
+Reproduce v36 in a separate staging checkout with the v35 packages and quality report and the 5D-4D.1 sources. Place the pinned models in `work/models`. Only 14 requests lack a previous digest and they share eight new recordings. Keep distributed revisions immutable.
+
+```sh
+CHAPTER_PACK_REVISION=8 npm run packs:chapters -- --chapter=cairo --core-only
+npm run --silent voices:audit -- --requirements --staged-cairo=apps/mobile/public/chapter-packs/8/cairo.json > work/cairo-inventory.json
+node -e 'console.log(JSON.stringify(require("./work/cairo-inventory.json").filter(r => !r.previousAssetSha256)))' > work/cairo-requests.json
+python3 -B scripts/render-voice.py --models-dir work/models --requirements work/cairo-requests.json --output work/cairo-voices
+npx tsx scripts/publish-cairo-voice.ts work/cairo-inventory.json work/cairo-voices
+npm run voices:audit
+node scripts/cairo-validation.mjs
+npm run packs:chapters -- --verify
+npm run voices:verify-integrity
+npm run voices:verify
+node scripts/cairo-validation.mjs --verify
+```

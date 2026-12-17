@@ -77,6 +77,22 @@ const hongKongListeningSpeakers: Readonly<Record<string, string>> = Object.fromE
 );
 
 export function travelListeningVoice(chapterId: string, activityId: string) {
+  if (
+    chapterId === 'cairo' &&
+    /^cairo-(notice|profiles|relay|jules|clarification|final|workshop)-listen(?:-guided|-confirm|-later)?$/.test(
+      activityId,
+    )
+  ) {
+    const characterId =
+      !activityId.endsWith('-listen') || activityId === 'cairo-workshop-listen'
+        ? 'narrator'
+        : activityId === 'cairo-jules-listen'
+          ? 'cairo.jules'
+          : activityId === 'cairo-clarification-listen'
+            ? 'sam'
+            : 'cairo.salma';
+    return { characterId, context: chapterId + '/' + activityId + '@voice-1' };
+  }
   if (chapterId === 'rome' && /^istanbul-.*-listen(?:-guided|-confirm|-later)?$/.test(activityId)) {
     const characterId = !activityId.endsWith('-listen')
       ? 'narrator'

@@ -16,6 +16,7 @@ import {
   View,
   type ImageSourcePropType,
 } from 'react-native';
+import { BriefingNotes } from './BriefingNotes';
 import { LodgingNotes } from './LodgingNotes';
 import { clockLabel } from '@lingoquest/contracts';
 import { Check, Compass, RotateCcw, Stamp, Volume2 } from 'lucide-react-native';
@@ -374,6 +375,9 @@ export function TravelFlow({
   const interview = mission.id === 'paris-visitors';
   const planning = mission.id === 'paris-decision' || mission.id === 'paris-share';
   const moreQuestions =
+    (step.type === 'exercise' &&
+      step.briefingTurn === 'ask' &&
+      current.briefing?.asked.length !== 3) ||
     (step.type === 'exercise' && step.lodgingTurn === 'ask' && !!current.lodging?.unknown.length) ||
     (visitTurn === 'ask' && visit?.asked.length !== 4) ||
     (journeyTurn === 'ask' && (!journey?.exit || !journey.lift)) ||
@@ -392,7 +396,8 @@ export function TravelFlow({
     (embedded ||
       step.storyReplies ||
       scenarioTurn ||
-      (['new-york', 'toronto', 'london', 'paris', 'rome'].includes(chapter.id) && step.storyReply))
+      (['new-york', 'toronto', 'london', 'paris', 'rome', 'cairo'].includes(chapter.id) &&
+        step.storyReply))
       ? travelStoryReply(step, current)
       : undefined;
   const replyPhrase = storyReply?.line.en;
@@ -701,7 +706,9 @@ export function TravelFlow({
             (!journeyTurn &&
               !(
                 step.type === 'exercise' &&
-                (step.exercise.museumEnglish || step.exercise.lodgingEnglish)
+                (step.exercise.museumEnglish ||
+                  step.exercise.briefingEnglish ||
+                  step.exercise.lodgingEnglish)
               ) &&
               current.result.communicationOnly)) && (
             <Action journal busy={busy} onPress={advance} style={inline && s.storyAction}>
@@ -857,6 +864,29 @@ export function TravelFlow({
           <Label style={{ flex: 1 }}>Retomamos donde lo dejaste. {mission.objective}</Label>
         </JournalLeaf>
       )}
+      {current.briefing &&
+        !current.finished &&
+        !prerequisiteBlocked &&
+        step.type === 'exercise' &&
+        !step.audio &&
+        !step.exercise.ungradable &&
+        !step.exercise.learning?.guided &&
+        !current.briefing.workshop && (
+          <BriefingNotes
+            state={current.briefing}
+            turn={step.briefingTurn}
+            onSwitch={
+              !busy &&
+              !current.result &&
+              !current.hint &&
+              !current.retry &&
+              !current.prerequisitePrepared
+                ? (personId) =>
+                    void act({ action: 'scenarioSpeaker', token: current.token, personId })
+                : undefined
+            }
+          />
+        )}
       {current.lodging &&
         !current.finished &&
         !prerequisiteBlocked &&

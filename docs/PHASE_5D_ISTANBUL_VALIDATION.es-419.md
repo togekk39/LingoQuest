@@ -2,7 +2,7 @@
 
 [English](PHASE_5D_ISTANBUL_VALIDATION.md) · [Registro por actividad](PHASE_5D_ISTANBUL_VALIDATION.items.tsv) · [Compilación y resultados](https://github.com/togekk39/LingoQuest/pull/46)
 
-La parada 12, Estambul, Türkiye (Istanbul), es la tercera propuesta B1. Parte de [París #45](https://github.com/togekk39/LingoQuest/pull/45), aceptado e integrado en `828a4d4ff88438028a516bf1a10017cd9675f81e`. Once capítulos ya pasaron la aceptación independiente. Este borrador conserva `rome` como identificador único de capítulo y paquete. El Cairo solo tiene su ficha existente y la invitación.
+Estambul, Turquía, es la parada 12 y la tercera aventura B1 aceptada. La [PR #46](https://github.com/togekk39/LingoQuest/pull/46) se integró en `453c48ea226dfe2a11b198e24dd7cb38fc842cf8` después de [París #45](https://github.com/togekk39/LingoQuest/pull/45). El identificador estable del capítulo y del paquete sigue siendo `rome`. Doce capítulos pasaron la revisión independiente. [El Cairo](PHASE_5D_CAIRO_VALIDATION.es-419.md) es la propuesta 13.
 
 ## Enseñanza y evidencia
 

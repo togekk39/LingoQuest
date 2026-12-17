@@ -321,3 +321,55 @@ npm run voices:verify-integrity
 npm run voices:verify
 node scripts/istanbul-validation.mjs --verify
 ```
+
+### El Cairo RPG · Catálogo v35
+
+Solo cambia `cairo`. El núcleo 7 conserva la ficha original, las lecciones adicionales, las imágenes, el progreso y `referenceRevision: 6`. Voz 3 admite los núcleos 6 y 7. Se conserva el par verificado 6/2 hasta validar el nuevo. Las pruebas interrumpen el manifiesto y dañan el núcleo, abren la ficha anterior y reproducen su grabación antes de reintentar. La respuesta anterior sigue siendo guiada. Consulta [El Cairo](PHASE_5D_CAIRO_VALIDATION.es-419.md).
+
+| File / Archivo | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [catalog-v35.json](../apps/mobile/public/chapter-packs/catalog-v35.json) | 7734 | `11aa5919eebd7e0981af8c9f601259263c0b47d9425e35375bf0078b67f10b3c` |
+| [7/cairo.json](../apps/mobile/public/chapter-packs/7/cairo.json) | 1006372 | `60c5bc764e81bed63fcb08d9a9d3a496f06ace06285062777181ea45d1e10f45` |
+| [voice/cairo/3.json](../apps/mobile/public/chapter-packs/voice/cairo/3.json) | 140796 | `aea22fdd5eea67c4ff8a6a695cadfa9e819446fddd7f3505d8947d2145ea9c96` |
+
+Para reproducir v35 en una copia separada, usa los recursos de v34 y el código de `c030960`.
+
+```sh
+CHAPTER_PACK_REVISION=7 npm run packs:chapters -- --chapter=cairo --core-only
+npm run --silent voices:audit -- --requirements --staged-cairo=apps/mobile/public/chapter-packs/7/cairo.json > work/cairo-inventory.json
+node -e 'console.log(JSON.stringify(require("./work/cairo-inventory.json").filter(r => !r.previousAssetSha256)))' > work/cairo-requests.json
+python3 -B scripts/render-voice.py --models-dir work/models --requirements work/cairo-requests.json --output work/cairo-voices
+npx tsx scripts/publish-cairo-voice.ts work/cairo-inventory.json work/cairo-voices
+npm run voices:audit
+node scripts/cairo-validation.mjs
+npm run packs:chapters -- --verify
+npm run voices:verify-integrity
+npm run voices:verify
+node scripts/cairo-validation.mjs --verify
+```
+
+### El Cairo · Catálogo v36
+
+Solo cambia `cairo`. El núcleo 8 conserva la ficha de la revisión 6 y los identificadores de las misiones del núcleo 7. Cambian la enseñanza, la definición de secuencia, los marcos de evaluación y las huellas asociadas. Los 132 ejercicios serializados pasan de 141 901 a 175 868 bytes. Voz 3 no incluye los ejemplos nuevos ni admite el núcleo 8. Voz 4 admite los núcleos 6, 7 y 8. Mantén disponible la instalación verificada 6/2 o 7/3 hasta validar el par 8/4. Consulta la [matriz de cambios](PHASE_5D_CAIRO_VALIDATION.corrections.tsv).
+
+| File / Archivo | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [catalog-v36.json](../apps/mobile/public/chapter-packs/catalog-v36.json) | 7734 | `23bcd7d55faf082b9a988b1f1fa8339199de47bc2923baa99e5a07624f41ddb4` |
+| [8/cairo.json](../apps/mobile/public/chapter-packs/8/cairo.json) | 1068216 | `1663222e961930cdc015704cf8c3a29b231ca6b14dcd75d92203879c48710d7e` |
+| [voice/cairo/4.json](../apps/mobile/public/chapter-packs/voice/cairo/4.json) | 146992 | `647085ef96d57663e333efd3df8e42988738660551a2f9b1b0fcb0169607afe1` |
+
+Para reproducir v36 en una copia de trabajo separada, parte de los paquetes y el informe de calidad de v35 con el código de 5D-4D.1. Guarda los modelos fijados en `work/models`. Solo 14 solicitudes carecen de una huella anterior y comparten ocho audios nuevos. Conserva las revisiones distribuidas sin cambios.
+
+```sh
+CHAPTER_PACK_REVISION=8 npm run packs:chapters -- --chapter=cairo --core-only
+npm run --silent voices:audit -- --requirements --staged-cairo=apps/mobile/public/chapter-packs/8/cairo.json > work/cairo-inventory.json
+node -e 'console.log(JSON.stringify(require("./work/cairo-inventory.json").filter(r => !r.previousAssetSha256)))' > work/cairo-requests.json
+python3 -B scripts/render-voice.py --models-dir work/models --requirements work/cairo-requests.json --output work/cairo-voices
+npx tsx scripts/publish-cairo-voice.ts work/cairo-inventory.json work/cairo-voices
+npm run voices:audit
+node scripts/cairo-validation.mjs
+npm run packs:chapters -- --verify
+npm run voices:verify-integrity
+npm run voices:verify
+node scripts/cairo-validation.mjs --verify
+```

@@ -5,6 +5,7 @@ export { travelChallengePools } from './home-content';
 
 export const HOME_TRAVEL_TRACK = 'home_journey';
 export const MIAMI_TRAVEL_TRACK = 'miami_journey';
+export const CAIRO_TRAVEL_TRACK = 'cairo_journey';
 export const ISTANBUL_TRAVEL_TRACK = 'istanbul_journey';
 export const PARIS_TRAVEL_TRACK = 'paris_journey';
 export const LONDON_TRAVEL_TRACK = 'london_journey';
@@ -82,6 +83,14 @@ export const adventureChallengeTracks = [
     titleEs: 'Desafíos de Toronto',
     descriptionEs: 'Revisa las reglas, las citas y los mensajes.',
     course: adventureChallengeCourse('Un sábado en Toronto'),
+  },
+  {
+    id: CAIRO_TRAVEL_TRACK,
+    chapterId: 'cairo',
+    unitId: 'lq-cairo-instructions',
+    titleEs: 'Desafíos de El Cairo',
+    descriptionEs: 'Distingue reglas, transmite instrucciones y aclara excepciones.',
+    course: adventureChallengeCourse('Dos entradas, un encuentro'),
   },
   {
     id: ISTANBUL_TRAVEL_TRACK,

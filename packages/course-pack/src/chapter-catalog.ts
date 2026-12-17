@@ -1,1 +1,1 @@
-export const CHAPTER_CATALOG_FILE = 'catalog-v34.json';
+export const CHAPTER_CATALOG_FILE = 'catalog-v36.json';

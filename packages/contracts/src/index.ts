@@ -220,6 +220,15 @@ export const learningErrorSchema = z.enum([
   'room_promise',
   'promise_owner',
   'promise_deadline',
+  'briefing_detail',
+  'route_condition',
+  'relay_order',
+  'relay_prohibition',
+  'relay_recipient',
+  'condition_agreement',
+  'reported_form',
+  'reported_negative',
+
   'promise_status',
   'cohesive_reference',
 ]);

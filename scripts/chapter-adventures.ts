@@ -1,3 +1,11 @@
+import { cairoChapter, cairoPractice } from '../content/source/cairo-missions';
+import { cairoAdventure } from '../content/source/cairo-story';
+import { cairoDefinitions, units as cairoUnits } from '../content/source/cairo-lessons';
+import {
+  challenges as cairoChallenges,
+  dependencies as cairoDependencies,
+} from '../content/source/cairo-challenges';
+import cairoReview from '../content/source/cairo-rpg-review.json';
 import { istanbulChapter, istanbulPractice } from '../content/source/istanbul-missions';
 import { istanbulAdventure } from '../content/source/istanbul-story';
 import { istanbulDefinitions, units as istanbulUnits } from '../content/source/istanbul-lessons';
@@ -518,6 +526,25 @@ export const londonStory = {
   },
 };
 
+export const cairoStory = {
+  chapter: cairoChapter,
+  adventure: cairoAdventure,
+  practice: cairoPractice,
+  supportingLessons: cairoUnits.map(({ lesson }) => lesson),
+  challenges: cairoChallenges,
+  audit: {
+    teaching: cairoReview.teaching,
+    assessments: cairoReview.assessments,
+    definitions: cairoDefinitions,
+    challenges: Object.fromEntries(
+      Object.entries(cairoReview.challenges).map(([id, digest]) => [
+        id,
+        { digest, requires: cairoDependencies[id] },
+      ]),
+    ),
+  },
+};
+
 export const istanbulStory = {
   chapter: istanbulChapter,
   adventure: istanbulAdventure,
@@ -557,6 +584,7 @@ export const parisStory = {
 };
 
 type AuthoredAdventure =
+  | typeof cairoStory
   | typeof istanbulStory
   | typeof parisStory
   | typeof londonStory
@@ -735,6 +763,16 @@ export const chapterAdventures = new Map<
       identityDeclarations: torontoDefinitions,
       properNames: ['Toronto', 'Canada', 'T', 'A', 'B', 'C', 'D'],
       phrases: adventurePhrases(torontoStory),
+    },
+  ],
+  [
+    cairoChapter.id,
+    {
+      story: cairoStory,
+      productionVoice: true,
+      identityDeclarations: cairoDefinitions,
+      properNames: ['Cairo', 'Egypt', 'Singapore', 'Ana', 'Ben'],
+      phrases: adventurePhrases(cairoStory),
     },
   ],
   [

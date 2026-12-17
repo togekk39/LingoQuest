@@ -49,6 +49,7 @@ const coreRpg = [
   'london',
   'paris',
   'rome',
+  'cairo',
 ];
 const hash = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
 const neural = new Set(['piper', 'piper-tts', 'kokoro', 'kokoro-onnx']);
@@ -225,7 +226,7 @@ function materialRevision(pack: ChapterPack, requirement: VoiceRequirement) {
   )
     return String(pack.story.chapter.revision);
   if (
-    ['toronto', 'london', 'paris', 'rome'].includes(pack.chapterId) &&
+    ['toronto', 'london', 'paris', 'rome', 'cairo'].includes(pack.chapterId) &&
     pack.story &&
     requirement.entry === 'LessonReference'
   )
@@ -389,6 +390,7 @@ async function main() {
   const isBaseline = process.argv.includes('--baseline');
   const requirementsOnly = process.argv.includes('--requirements');
   const stagingOptions = [
+    { option: '--staged-cairo=', chapterId: 'cairo', priorCatalog: 'catalog-v35.json' },
     { option: '--staged-istanbul=', chapterId: 'rome', priorCatalog: 'catalog-v33.json' },
     { option: '--staged-paris=', chapterId: 'paris', priorCatalog: 'catalog-v30.json' },
     { option: '--staged-london=', chapterId: 'london', priorCatalog: 'catalog-v28.json' },
@@ -460,6 +462,7 @@ async function main() {
       london: 'LONDON',
       paris: 'PARIS',
       rome: 'ISTANBUL',
+      cairo: 'CAIRO',
     };
     for (const [id, reportName] of [
       ...Object.entries(chapterQualityReports),
@@ -471,7 +474,7 @@ async function main() {
         !current.packs[id].story ||
         !(
           current.manifests[id]?.revision >=
-          (['toronto', 'london', 'paris', 'rome'].includes(id) ? 3 : 4)
+          (['toronto', 'london', 'paris', 'rome', 'cairo'].includes(id) ? 3 : 4)
         )
       )
         continue;

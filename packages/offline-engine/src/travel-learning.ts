@@ -88,6 +88,18 @@ const stageRank: Record<LearningStage, number> = {
 };
 
 export const learningErrorFeedback: Record<LearningError, string> = {
+  briefing_detail: 'Compara cada dato con el aviso vigente y comprueba qué falta.',
+  route_condition: 'Comprueba si la condición se cumple. Unless excluye ese caso, if lo incluye.',
+  relay_order: 'El orden cambió. Comprueba qué sucede antes y qué debe esperar.',
+  relay_prohibition:
+    'El mensaje da permiso para una acción prohibida. Conserva la negación y el límite de tiempo.',
+  relay_recipient: 'Verifica a quién se dirige la indicación y qué debe hacer.',
+  condition_agreement: 'Después de you usa need o have. No agregues una s.',
+  reported_form:
+    'Coloca a la persona justo después de tell, ask o remind y añade to con el verbo base.',
+  reported_negative:
+    'Para transmitir una prohibición usa persona + not to + verbo base. Usa don’t al hablar directamente.',
+
   subject_omission: 'En esta frase en inglés hace falta decir quién: por ejemplo, I o it.',
   be_omission: 'Falta una forma de be. Am, is o are unen el sujeto con lo que dices de él.',
   be_agreement: 'Elige la forma de be que va con el sujeto: I am, you are, it is.',

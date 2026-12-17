@@ -202,6 +202,12 @@ export function TextbookFlow({
               Practicar las misiones de Estambul
             </Button>
           </JournalLeaf>
+          <JournalLeaf style={{ gap: 8 }}>
+            <Label>B1 · Instrucciones, excepciones y mensajes para el grupo</Label>
+            <Button variant="secondary" icon={BookOpen} onPress={() => onPracticeChapter('cairo')}>
+              Practicar las misiones de El Cairo
+            </Button>
+          </JournalLeaf>
           {catalog.placementAvailable && (
             <Button variant="ghost" onPress={() => setPlacement(true)}>
               Encuentra tu punto de partida
