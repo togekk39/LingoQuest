@@ -376,7 +376,13 @@ export function ChapterPackView({
               {!!studyError && <ErrorCard message={studyError} />}
             </JournalLeaf>
           )}
-          {travelChapter?.exitForms && <BandExit forms={travelChapter.exitForms} />}
+          {travelChapter?.exitForms && (
+            <BandExit
+              key={travelChapter.id}
+              chapterId={travelChapter.id}
+              forms={travelChapter.exitForms}
+            />
+          )}
           {renderSections(lesson)}
           {pack.unit && (
             <ChapterUnit

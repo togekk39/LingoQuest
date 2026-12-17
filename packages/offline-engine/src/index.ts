@@ -1942,8 +1942,12 @@ export class OfflineEngine {
       return entry;
     };
     if (route === '/v1/band-exit') {
-      if (!adventure?.audit || activeChapter.id !== 'toronto' || !activeChapter.exitForms)
-        throw new LocalError('Descarga la aventura de Toronto.', 404);
+      if (
+        !adventure?.audit ||
+        !['toronto', 'tokyo'].includes(activeChapter.id) ||
+        !activeChapter.exitForms
+      )
+        throw new LocalError('Descarga la aventura con la evaluación de salida.', 404);
       const progress = journey() as ChapterProgress;
       const receipts = state.unifiedLearning.evidence.filter(
         (e) =>

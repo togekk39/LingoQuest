@@ -15,6 +15,7 @@ const rating = z
     fulfillment: points,
     comprehensibility: points,
     control: points,
+    vocabulary: points.optional(),
     organization: points,
     conditions: z.array(z.boolean()).min(2).max(6),
   })
@@ -26,6 +27,8 @@ const ratings = z
     interaction: rating.optional(),
     explanation: rating.optional(),
     writing: rating.optional(),
+    mediation: rating.optional(),
+    liveExchange: z.literal(true).optional(),
   })
   .strict();
 const grid = z.array(z.number().int().min(-1).max(2)).length(4);
@@ -34,11 +37,13 @@ const response = z
   .strict();
 const stage = z.enum(['initial', 'delayed']);
 const skills = ['listening', 'reading', 'interaction', 'explanation', 'writing'] as const;
-const skill = z.enum(skills);
+const b1Skills = [...skills, 'mediation'] as const;
+const skill = z.enum(b1Skills);
 type Skill = z.infer<typeof skill>;
 const draft = response.extend({
   token: identifier,
   stage: stage.optional(),
+  transcriptUsed: z.literal(true).optional(),
   playbackBinding: z.string().length(64).optional(),
   version: identifier,
   formId: identifier,
@@ -51,8 +56,8 @@ const draft = response.extend({
 const outcome = z.enum(['passed', 'missed', 'unobserved']);
 const result = draft.extend({
   disposition: z.enum(['completed', 'abandoned', 'retired']).optional(),
-  needs: z.array(skill).max(5).optional(),
-  repaired: z.array(skill).max(5).optional(),
+  needs: z.array(skill).max(6).optional(),
+  repaired: z.array(skill).max(6).optional(),
   finishedAt: z.number().int().nonnegative(),
   ratings: ratings.optional(),
   listeningScore: outcome,
@@ -60,6 +65,7 @@ const result = draft.extend({
   interactionScore: outcome,
   explanationScore: outcome,
   writingScore: outcome,
+  mediationScore: outcome.optional(),
   passed: z.boolean(),
 });
 export const bandExitSchema = z
@@ -85,6 +91,7 @@ export interface ExitView extends State {
   remediation?: { token: string; skills: Skill[] };
 }
 const command = z.discriminatedUnion('action', [
+  z.object({ action: z.literal('transcript'), token: identifier }).strict(),
   z.object({ action: z.literal('start') }).strict(),
   z.object({ action: z.literal('abandon'), token: identifier }).strict(),
   z.object({ action: z.literal('remediate'), token: identifier, skill }).strict(),
@@ -133,6 +140,7 @@ function binding({ token, version, digest, playback }: Draft) {
 }
 function evaluate(current: Draft, form: ExitForm, scores?: Ratings) {
   const listeningScore =
+    !current.transcriptUsed &&
     current.playback?.mode === 'independent' &&
     current.playbackBinding === binding(current) &&
     current.playback.phrase === form.audio &&
@@ -140,19 +148,34 @@ function evaluate(current: Draft, form: ExitForm, scores?: Ratings) {
       ? assessGrid(form.listening, current.listening)
       : 'unobserved';
   const readingScore = assessGrid(form.information, current.information);
-  const interactionScore = assessPerformance(form.interaction, scores?.interaction);
-  const explanationScore = assessPerformance(form.explanation, scores?.explanation);
+  const performance = (task: ExitForm['interaction'], score?: Rating) => {
+    if (form.mediation && score?.vocabulary === undefined) return 'unobserved';
+    const outcome = assessPerformance(task, score);
+    return outcome === 'passed' && form.mediation && score?.vocabulary === 0 ? 'missed' : outcome;
+  };
+  const interactionScore =
+    form.mediation && !scores?.liveExchange
+      ? 'unobserved'
+      : performance(form.interaction, scores?.interaction);
+  const explanationScore = performance(form.explanation, scores?.explanation);
   const writingScore = current.writing.trim()
-    ? assessPerformance(form.writing, scores?.writing)
+    ? performance(form.writing, scores?.writing)
     : 'unobserved';
+  const mediationScore =
+    form.mediation && current.writing.trim()
+      ? performance(form.mediation, scores?.mediation)
+      : 'unobserved';
   const results = {
+    ...(form.mediation && { mediationScore }),
     listeningScore,
     readingScore,
     interactionScore,
     explanationScore,
     writingScore,
   } as const;
-  const needs = skills.filter((key) => results[`${key}Score`] !== 'passed');
+  const needs = (form.mediation ? b1Skills : skills).filter(
+    (key) => results[`${key}Score`] !== 'passed',
+  );
   return { ...results, needs, passed: current.sealed && current.prepared && needs.length === 0 };
 }
 function close(current: Draft, now: number, disposition: 'abandoned' | 'retired'): ExitAttempt {
@@ -186,7 +209,11 @@ export function mergeExitHistory(local: State, restored: State | undefined, now:
     if (!a || entries.has(key(a))) continue;
     if (!active) active = a;
     else if (key(active) !== key(a)) entries.set(key(a), close(a, now, 'retired'));
-    else if (a.sealed && !active.sealed) active = a;
+    else {
+      const assisted = a.transcriptUsed || active.transcriptUsed;
+      if (a.sealed && !active.sealed) active = a;
+      if (assisted) active.transcriptUsed = true;
+    }
   }
   if (
     active &&
@@ -279,7 +306,9 @@ export async function bandExit(
         attempt.passed &&
         attempt.finishedAt >= attempt.startedAt &&
         attempt.finishedAt <= now &&
-        skills.every((s) => attempt[`${s}Score`] === 'passed') &&
+        (entry.form.mediation ? b1Skills : skills).every(
+          (s) => attempt[`${s}Score`] === 'passed',
+        ) &&
         hasProof &&
         scores.passed
       ) {
@@ -287,7 +316,7 @@ export async function bandExit(
         due ??= reviewDate(attempt.finishedAt, 2);
         remediation = undefined;
       } else if (!attempt.passed) {
-        attempt.needs ??= scores.needs;
+        attempt.needs = scores.needs;
         const remaining = attempt.needs.filter((s) => !attempt.repaired?.includes(s));
         if (remaining.length) remediation = { token: attempt.token, skills: remaining };
       }
@@ -357,6 +386,8 @@ export async function bandExit(
     }
   } else if (current && current.token === op.token) {
     const form = matches(current)!.form;
+    if (op.action === 'transcript' && form.mediation && !current.sealed)
+      current.transcriptUsed = true;
     if (op.action === 'abandon') {
       state.attempts.push(close(current, now, 'abandoned'));
       delete state.active;

@@ -19,20 +19,29 @@ import { ErrorCard } from '../features/FeatureUI';
 const layout = { gap: 14 };
 const title = { fontSize: 21 };
 const labels = { passed: 'Logrado', missed: 'Por reforzar', unobserved: 'Sin observar' };
-const tasks = ['interaction', 'explanation', 'writing'] as const;
+const tasks = ['interaction', 'explanation', 'writing', 'mediation'] as const;
 const headings = {
   interaction: 'Conversación',
   explanation: 'Explicación oral',
   writing: 'Mensaje escrito',
+  mediation: 'Mediación escrita',
 };
-const dimensions = ['fulfillment', 'comprehensibility', 'control', 'organization'] as const;
+const dimensions = [
+  'fulfillment',
+  'comprehensibility',
+  'control',
+  'organization',
+  'vocabulary',
+] as const;
 const criteria = [
   'Cumplimiento de la tarea',
   'Claridad',
   'Control del lenguaje',
   'Organización o interacción',
+  'Vocabulario adecuado',
 ];
 const repairs = {
+  mediation: ['Mediación', 'Practica transmitir las condiciones.'],
   listening: [
     'Escucha',
     'Vuelve al aviso de la reserva en Estudio. Escucha sin leer y anota la hora anterior, la nueva y el cargo. Luego compara con la transcripción.',
@@ -54,7 +63,32 @@ const repairs = {
     'Escribe una nota para cambiar una cita. Incluye qué cambió, día, hora y acción. Compárala con «Hi Sam, the shop is closed. Let’s meet on Monday at ten. Please bring the receipt.»',
   ],
 };
-const path = '/v1/band-exit?chapter=toronto';
+const b1Repairs = {
+  listening: [
+    'Escucha',
+    'En Estudio, escucha el informe del equipo en Preparamos la exposición. Anota el tema, dos fechas y un obstáculo. Vuelve a escuchar y comprueba con el texto.',
+  ],
+  reading: [
+    'Lectura',
+    'Compara el correo y el aviso de Cambio de planes. Marca quién puede cambiar la instrucción y qué pregunta sigue sin respuesta.',
+  ],
+  interaction: [
+    'Conversación',
+    'Ensaya con otra persona. Pide permiso para usar una sala, recibe una negativa y negocia un lugar distinto. Confirmen juntos la decisión.',
+  ],
+  explanation: [
+    'Explicación oral',
+    'Habla un minuto sobre un cambio en un taller. Conecta la situación anterior, el problema y la solución. Grábate o explícaselo a otra persona.',
+  ],
+  writing: [
+    'Mensaje escrito',
+    'Redacta dos párrafos para un equipo que prepara un mural. Resume el trabajo de ayer y explica quién hará qué si llueve. Revisa los conectores.',
+  ],
+  mediation: [
+    'Mediación escrita',
+    'Tu grupo puede mostrar el mural en clase, pero la publicación sigue sin autorización. Explícaselo en inglés a alguien que no estuvo. Revisa que no hayas convertido la espera en una negativa.',
+  ],
+};
 
 function Observer({
   form,
@@ -65,6 +99,7 @@ function Observer({
   submit: (ratings: Ratings) => void;
   busy: boolean;
 }) {
+  const [live, setLive] = useState(false);
   const [observer, setObserver] = useState('');
   const [scores, setScores] = useState<Partial<Record<(typeof tasks)[number], Rating>>>({});
   const { colors } = useTheme();
@@ -95,9 +130,22 @@ function Observer({
           borderRadius: 10,
         }}
       />
+      {form.mediation && (
+        <>
+          <Label>
+            Para B1, evalúa también el vocabulario. En conversación observa cómo responde al cambio.
+            En mediación compara el mensaje con las dos fuentes. No basta copiar. Registra una
+            conversación solo si respondiste en vivo y escuchaste la negociación completa.
+          </Label>
+          <Button variant={live ? 'secondary' : 'ghost'} onPress={() => setLive(!live)}>
+            {(live ? '✓ ' : '') + 'Observé el intercambio en vivo'}
+          </Button>
+        </>
+      )}
       {tasks.map((key) => {
         const task = form[key],
           rating = scores[key];
+        if (!task) return null;
         const change = (value?: Rating) => setScores({ ...scores, [key]: value });
         return (
           <View key={key} style={{ ...layout, paddingVertical: 8 }}>
@@ -108,6 +156,7 @@ function Observer({
                   rating
                     ? undefined
                     : {
+                        ...(form.mediation && { vocabulary: 0 }),
                         fulfillment: 0,
                         comprehensibility: 0,
                         control: 0,
@@ -135,50 +184,64 @@ function Observer({
                     {(rating.conditions[i] ? '✓ ' : '○ ') + condition}
                   </Button>
                 ))}
-                {dimensions.map((dimension, i) => (
-                  <View key={dimension} style={{ gap: 5 }}>
-                    <Label>{criteria[i]}</Label>
-                    <View style={{ flexDirection: 'row', gap: 8 }}>
-                      {[0, 1, 2].map((value) => (
-                        <Pressable
-                          key={value}
-                          accessibilityRole="radio"
-                          accessibilityLabel={headings[key] + ' · ' + criteria[i] + ' · ' + value}
-                          accessibilityState={{ checked: rating[dimension] === value }}
-                          onPress={() => change({ ...rating, [dimension]: value })}
-                          style={{
-                            flex: 1,
-                            borderRadius: 10,
-                            padding: 12,
-                            backgroundColor:
-                              rating[dimension] === value ? colors.teal : colors.mint,
-                          }}
-                        >
-                          <Text
-                            style={{
-                              textAlign: 'center',
-                              color: rating[dimension] === value ? colors.paper : colors.ink,
-                              fontWeight: '700',
-                              fontSize: 17,
-                            }}
-                          >
-                            {value}
-                          </Text>
-                        </Pressable>
-                      ))}
-                    </View>
-                  </View>
-                ))}
+                {dimensions.map(
+                  (dimension, i) =>
+                    (dimension !== 'vocabulary' || form.mediation) && (
+                      <View key={dimension} style={{ gap: 5 }}>
+                        <Label>{criteria[i]}</Label>
+                        <View style={{ flexDirection: 'row', gap: 8 }}>
+                          {[0, 1, 2].map((value) => (
+                            <Pressable
+                              key={value}
+                              accessibilityRole="radio"
+                              accessibilityLabel={
+                                headings[key] + ' · ' + criteria[i] + ' · ' + value
+                              }
+                              accessibilityState={{ checked: rating[dimension] === value }}
+                              onPress={() => change({ ...rating, [dimension]: value })}
+                              style={{
+                                flex: 1,
+                                borderRadius: 10,
+                                padding: 12,
+                                backgroundColor:
+                                  rating[dimension] === value ? colors.teal : colors.mint,
+                              }}
+                            >
+                              <Text
+                                style={{
+                                  textAlign: 'center',
+                                  color: rating[dimension] === value ? colors.paper : colors.ink,
+                                  fontWeight: '700',
+                                  fontSize: 17,
+                                }}
+                              >
+                                {value}
+                              </Text>
+                            </Pressable>
+                          ))}
+                        </View>
+                      </View>
+                    ),
+                )}
               </>
             )}
           </View>
         );
       })}
       <Button
-        disabled={!observer.trim() || !tasks.some((t) => !!scores[t])}
+        disabled={
+          !observer.trim() ||
+          !!(form.mediation && scores.interaction && !live) ||
+          !tasks.some((t) => !!scores[t])
+        }
         loading={busy}
         onPress={() =>
-          submit({ ...scores, observer: observer.trim(), observedIndependently: true })
+          submit({
+            ...scores,
+            ...(live && { liveExchange: true as const }),
+            observer: observer.trim(),
+            observedIndependently: true,
+          })
         }
       >
         Confirmo que observé las tareas sin ayuda
@@ -187,7 +250,10 @@ function Observer({
   );
 }
 
-export function BandExit({ forms }: { forms: ExitForm[] }) {
+export function BandExit({ forms, chapterId }: { forms: ExitForm[]; chapterId: string }) {
+  const b1 = chapterId === 'tokyo';
+  const level = b1 ? 'B1' : 'A2';
+  const path = '/v1/band-exit?chapter=' + chapterId;
   const [view, setView] = useState<ExitView>();
   const [draft, setDraft] = useState<ExitResponse>();
   const [busy, setBusy] = useState(false);
@@ -198,7 +264,7 @@ export function BandExit({ forms }: { forms: ExitForm[] }) {
   const { colors } = useTheme();
   const active = view?.active,
     latest = view?.attempts.at(-1);
-  const { playAssessment, speechMessage, stop } = useChapterAudio('toronto', active?.token);
+  const { playAssessment, speechMessage, stop } = useChapterAudio(chapterId, active?.token);
   const form = forms.find((item) => item.id === active?.formId);
   async function refresh(op?: ExitCommand) {
     setBusy(true);
@@ -233,15 +299,23 @@ export function BandExit({ forms }: { forms: ExitForm[] }) {
   }
   return (
     <JournalLeaf kind="notebook" style={layout}>
-      <Heading style={title}>Reto de salida A2</Heading>
+      <Heading style={title}>Reto de salida {level}</Heading>
       <Label>
         Dos situaciones nuevas, con al menos siete días entre el primer logro y la segunda prueba.
         Es una meta de aprendizaje. No otorga certificación ni condiciona tu viaje.
       </Label>
+      {b1 && (
+        <Label>
+          Escucha un informe, compara dos textos y escribe para alguien que no recibió toda la
+          información. Luego conversa y explica tu decisión. Puedes practicar sin compañía. Solo una
+          persona capacitada puede evaluar las tareas abiertas. Su registro se guarda en la copia de
+          seguridad y no verifica sus credenciales.
+        </Label>
+      )}
       {!!error && <ErrorCard message={error} />}
       {!view ? (
         <Button variant="secondary" loading={busy} onPress={() => void refresh()}>
-          Ver mi evaluación A2
+          {'Ver mi evaluación ' + level}
         </Button>
       ) : (
         <>
@@ -257,7 +331,9 @@ export function BandExit({ forms }: { forms: ExitForm[] }) {
                         : latest.passed && !view.credited.includes(latest.token)
                           ? 'Resultado histórico sin verificar. Necesitas otra situación.'
                           : latest.passed
-                            ? 'Prueba superada'
+                            ? b1
+                              ? 'Perfil completado con observación declarada'
+                              : 'Prueba superada'
                             : latest.prepared
                               ? 'Resultado de la prueba'
                               : 'Práctica inicial'}
@@ -268,6 +344,8 @@ export function BandExit({ forms }: { forms: ExitForm[] }) {
                     {'\n'}Conversación · {labels[latest.interactionScore]}
                     {'\n'}Explicación · {labels[latest.explanationScore]}
                     {'\n'}Mensaje · {labels[latest.writingScore]}
+                    {b1 && '\nMediación · ' + labels[latest.mediationScore ?? 'unobserved']}
+                    {latest.transcriptUsed && '\nEscucha con texto de apoyo · solo práctica'}
                   </Label>
                 </View>
               )}
@@ -286,7 +364,7 @@ export function BandExit({ forms }: { forms: ExitForm[] }) {
                   </Label>
                   {view.remediation.skills.map((skill) => (
                     <View key={skill} style={layout}>
-                      <Label>{repairs[skill][1]}</Label>
+                      <Label>{(b1 ? b1Repairs : repairs)[skill][1]}</Label>
                       <Button
                         variant="secondary"
                         loading={busy}
@@ -298,25 +376,39 @@ export function BandExit({ forms }: { forms: ExitForm[] }) {
                           })
                         }
                       >
-                        {'Practiqué · ' + repairs[skill][0]}
+                        {'Practiqué · ' + (b1 ? b1Repairs : repairs)[skill][0]}
                       </Button>
                     </View>
                   ))}
                 </View>
               )}
               {view.milestone ? (
-                <Heading style={title}>Meta de aprendizaje A2 lograda</Heading>
+                <Heading style={title}>
+                  {b1
+                    ? 'Retención demostrada con observación declarada · sin certificación'
+                    : 'Meta de aprendizaje A2 lograda'}
+                </Heading>
               ) : view.next ? (
                 <>
                   {!view.prepared ? (
                     <Label>
-                      Antes de abrir la primera prueba, revisa la enseñanza de las cinco misiones en
-                      Historia o Estudio. Puedes seguir viajando cuando quieras.
+                      Antes de abrir la primera prueba, revisa la enseñanza de las{' '}
+                      {b1 ? 'siete' : 'cinco'} misiones en Historia o Estudio. Puedes seguir
+                      viajando cuando quieras.
                     </Label>
                   ) : (
-                    <Button loading={busy} onPress={() => void refresh({ action: 'start' })}>
-                      Iniciar prueba independiente
-                    </Button>
+                    <>
+                      {b1 && (
+                        <Label>
+                          {view.stage === 'delayed' ? 'Evaluación diferida disponible. ' : ''}Al
+                          comenzar se registra la situación. Puedes pausarla y continuarla. Si la
+                          abandonas, no podrás volver a usarla para obtener evidencia independiente.
+                        </Label>
+                      )}
+                      <Button loading={busy} onPress={() => void refresh({ action: 'start' })}>
+                        Iniciar prueba independiente
+                      </Button>
+                    </>
                   )}
                 </>
               ) : (
@@ -348,7 +440,7 @@ export function BandExit({ forms }: { forms: ExitForm[] }) {
                     disabled={busy}
                     onPress={async () => {
                       const playback = await playAssessment({
-                        ...travelListeningItem('toronto', form.id, form.audio),
+                        ...travelListeningItem(chapterId, form.id, form.audio),
                         attemptScope: active.token,
                       });
                       if (playback)
@@ -357,6 +449,21 @@ export function BandExit({ forms }: { forms: ExitForm[] }) {
                   >
                     {active.playback ? 'Volver a escuchar el aviso' : 'Escuchar el aviso'}
                   </Button>
+                  {b1 &&
+                    (active.transcriptUsed ? (
+                      <>
+                        <Label>Escucha con apoyo · solo práctica</Label>
+                        <Label>{form.audio}</Label>
+                      </>
+                    ) : (
+                      <Button
+                        variant="ghost"
+                        disabled={busy}
+                        onPress={() => void refresh({ action: 'transcript', token: active.token })}
+                      >
+                        Ver transcripción y pasar la escucha a práctica
+                      </Button>
+                    ))}
                   {!!speechMessage && <Label>{speechMessage}</Label>}
                   {(['listening', 'information'] as const).map((mode) => (
                     <View style={layout} key={mode}>
@@ -378,7 +485,9 @@ export function BandExit({ forms }: { forms: ExitForm[] }) {
                           {q.options.map((answer, j) => (
                             <Button
                               key={answer}
-                              disabled={mode === 'listening' && !active.playback}
+                              disabled={
+                                mode === 'listening' && !active.playback && !active.transcriptUsed
+                              }
                               variant={draft[mode][i] === j ? 'primary' : 'ghost'}
                               onPress={() =>
                                 save({
@@ -396,6 +505,12 @@ export function BandExit({ forms }: { forms: ExitForm[] }) {
                   ))}
                   <Heading style={title}>Mensaje escrito</Heading>
                   <Label>{form.writing.prompt}</Label>
+                  {form.mediation && (
+                    <Label>
+                      {form.mediation.prompt} Escribe en inglés. Puedes editar hasta entregar.
+                      Después se conservará el texto sin cambios.
+                    </Label>
+                  )}
                   <TextInput
                     accessibilityLabel="Mensaje independiente"
                     multiline
@@ -441,6 +556,12 @@ export function BandExit({ forms }: { forms: ExitForm[] }) {
                   {partner && <Label>{form.partner}</Label>}
                   <Heading style={title}>Explicación oral</Heading>
                   <Label>{form.explanation.prompt}</Label>
+                  {form.mediation && (
+                    <Label>
+                      La mediación se evalúa por separado en el mismo mensaje. Guarda una copia
+                      desde Perfil para conservar las respuestas y las observaciones.
+                    </Label>
+                  )}
                   <Label>Mensaje entregado · {active.writing || 'Sin respuesta'}</Label>
                   <Button variant="secondary" onPress={() => setRating(!rating)}>
                     Tengo un evaluador capacitado
