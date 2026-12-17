@@ -373,3 +373,21 @@ npm run voices:verify-integrity
 npm run voices:verify
 node scripts/cairo-validation.mjs --verify
 ```
+
+### Singapore · Catalog v37
+
+Only `singapore` changes. Core 7 preserves reference 6. Voice 3 supports both cores and keeps the Voice 2 chunk. The device can continue using 6/2 until it has verified and installed 7/3. The upgrade needs 5,960,378 bytes with Voice 2 cached, excluding the catalog. See the [validation record](PHASE_5D_SINGAPORE_VALIDATION.md).
+
+To reproduce publication, use a separate staging checkout with the v36 catalog, the 5D-4E sources and the pinned models under `work/models`. Keep published revisions immutable.
+
+```sh
+CHAPTER_PACK_REVISION=7 npm run packs:chapters -- --chapter=singapore --core-only
+npm run --silent voices:audit -- --requirements --staged-singapore=apps/mobile/public/chapter-packs/7/singapore.json > work/singapore-inventory.json
+node -e 'console.log(JSON.stringify(require("./work/singapore-inventory.json").filter(r => !r.previousAssetSha256)))' > work/singapore-requests.json
+python3 -B scripts/render-voice.py --models-dir work/models --requirements work/singapore-requests.json --output work/singapore-voices
+npx tsx scripts/publish-singapore-voice.ts work/singapore-inventory.json work/singapore-voices
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npx tsx scripts/singapore-validation.ts --verify
+```

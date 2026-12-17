@@ -2,7 +2,7 @@
 
 [English](PHASE_5D_CAIRO_VALIDATION.md) · [Registro por actividad](PHASE_5D_CAIRO_VALIDATION.items.tsv) · [Contrastes independientes](PHASE_5D_CAIRO_VALIDATION.contrasts.tsv) · [Calidad del audio](PHASE_5D_CAIRO_VOICE_QUALITY.json) · [Antes y después](PHASE_5D_CAIRO_VALIDATION.corrections.tsv)
 
-Doce de las veinte aventuras pasaron la revisión independiente. El Cairo es la **propuesta 13**. [Estambul #46](https://github.com/togekk39/LingoQuest/pull/46) se aceptó en `25db1fd62099478123fcc7e2c3ce67b19946817c` y se integró en `453c48ea226dfe2a11b198e24dd7cb38fc842cf8`. La ruta conserva 24 unidades y 83 lecciones. Singapur mantiene su ficha de referencia. La evaluación final de B1 corresponde a Tokio.
+Trece de las veinte aventuras pasaron la revisión independiente hasta [El Cairo #47](https://github.com/togekk39/LingoQuest/pull/47). El commit `3899a8e649d0f7299e602829c15942c94aae16c9` se integró en `b67cee6595863922d89e695ba78943025f156ff9`. [Estambul #46](https://github.com/togekk39/LingoQuest/pull/46) se aceptó en `25db1fd62099478123fcc7e2c3ce67b19946817c` y se integró en `453c48ea226dfe2a11b198e24dd7cb38fc842cf8`. La ruta conserva 24 unidades y 83 lecciones. Singapur mantiene su ficha de referencia. La evaluación final de B1 corresponde a Tokio.
 
 ## El intercambio de fotografía
 

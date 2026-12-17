@@ -88,6 +88,31 @@ const stageRank: Record<LearningStage, number> = {
 };
 
 export const learningErrorFeedback: Record<LearningError, string> = {
+  since_for:
+    'Usa since con el inicio, como since Tuesday, y for con la duración, como for two days.',
+  continuing_state:
+    'El estado empezó antes y continúa. En vez de «I have this problem since Tuesday», di «I’ve had this problem since Tuesday». Para posesión usa have had.',
+  progressive_been:
+    'Entre have o has y el verbo en -ing falta been. Por ejemplo, I’ve been coughing.',
+  progressive_ing:
+    'Después de have been o has been usa la actividad en -ing. Por ejemplo, coughing.',
+  how_long: 'Coloca How long al inicio y luego have o has antes del sujeto.',
+  question_order: 'Usa el auxiliar antes de you y el verbo en su forma base.',
+  checkback_order:
+    'Para confirmar, pregunta con Should + sujeto + verbo base. Por ejemplo, Should I call?',
+  timeline_subject:
+    'Revisa quién habla y de quién se habla. En una cita conserva la primera persona. Al informar sobre Noah usa Noah o he.',
+  timeline_time:
+    'Verifica el día de inicio y el tiempo transcurrido. Una fecha equivocada cambia la información.',
+  timeline_status: 'Revisa si la situación continúa o si solo mencionaste un hecho que terminó.',
+  timeline_frequency:
+    'Compara la frecuencia. Un episodio, una actividad intermitente y una actividad constante son distintos.',
+  followup_material: 'Revisa qué material pide el mensaje y si hay que llevarlo.',
+  followup_place:
+    'Comprueba el lugar de la acción. Registrarse y consultar pueden tener lugares distintos.',
+  followup_update:
+    'Ese dato corresponde a otra versión del aviso. Usa el cambio más reciente y conserva los demás datos.',
+  followup_condition: 'Vincula la acción con su condición precisa. Una pregunta general no basta.',
   briefing_detail: 'Compara cada dato con el aviso vigente y comprueba qué falta.',
   route_condition: 'Comprueba si la condición se cumple. Unless excluye ese caso, if lo incluye.',
   relay_order: 'El orden cambió. Comprueba qué sucede antes y qué debe esperar.',

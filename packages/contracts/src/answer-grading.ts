@@ -15,6 +15,7 @@ export interface AnswerKey {
   acceptedAnswers: string[];
   clockHours?: number[];
   clockMinutes?: number[];
+  timelineEnglish?: true;
   briefingEnglish?: true;
   lodgingEnglish?: true;
   lodgingFollowUp?: true;
@@ -227,6 +228,7 @@ type Equivalence = Pick<
   AnswerKey,
   | 'clockHours'
   | 'clockMinutes'
+  | 'timelineEnglish'
   | 'briefingEnglish'
   | 'lodgingEnglish'
   | 'lodgingFollowUp'
@@ -343,6 +345,7 @@ function museumReasons(key: string, pairs?: MuseumReasonPair[]) {
 const briefingMinutes = [570, 600, 780, 840, 900, 960];
 function mixedIntent(exercise: Equivalence) {
   return (
+    !!exercise.timelineEnglish ||
     hasMixedLodgingIntent(exercise) ||
     !!(exercise.briefingEnglish && exercise.acceptedAnswers?.some((s) => s.includes('?')))
   );
@@ -396,6 +399,19 @@ export function exercisePhraseKey(exercise: Equivalence, text: string) {
           .join(' ? ')
           .trim()
       : normalize(timed);
+  if (exercise.timelineEnglish)
+    return key
+      .replace(/[.,!;]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .replace(/\b(noah|ana|ben|the camera)'s (?=been |had )/g, '$1 has ')
+      .replace(/\bjust to (?:make sure(?: i understood)?|check) (?=should |could |if )/g, '')
+      .replace(/\bcould you please confirm\b/g, 'could you confirm')
+      .replace(/\bplease (?=bring |check in |call )/g, '')
+      .replace(
+        /\b([1-4]) (?=days?\b)/g,
+        (_, n: string) => ['', 'one', 'two', 'three', 'four'][Number(n)] + ' ',
+      );
   if (exercise.briefingEnglish) return briefingPhrase(key);
   if (exercise.lodgingFollowUp)
     key = key
@@ -476,7 +492,7 @@ export function exerciseAnswerKey(exercise: Equivalence, text: string) {
   if (!key || !frames) return key;
   return (
     matchMessageFrame(key, frames, (phrase) => exercisePhraseKey(exercise, phrase), mixed) ||
-    (exercise.lodgingEnglish || exercise.briefingEnglish
+    (exercise.timelineEnglish || exercise.lodgingEnglish || exercise.briefingEnglish
       ? 'text:' + key
       : exercise.museumEnglish
         ? key

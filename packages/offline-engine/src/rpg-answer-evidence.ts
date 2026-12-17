@@ -25,7 +25,12 @@ function matchingGroups(
 
 export function exactRpgAnswerEvidence(step: TravelExerciseStep) {
   const groups = step.answerEvidence;
-  if (!groups) return !step.exercise.lodgingEnglish && !step.exercise.briefingEnglish;
+  if (!groups)
+    return (
+      !step.exercise.lodgingEnglish &&
+      !step.exercise.timelineEnglish &&
+      !step.exercise.briefingEnglish
+    );
   const exercise = step.exercise;
   if (
     !groups.length ||
@@ -71,7 +76,8 @@ export function rpgAnswerTargets(
   error?: LearningError,
 ): UnifiedEvidenceTarget[] {
   if (
-    (step.exercise.briefingEnglish ||
+    (step.exercise.timelineEnglish ||
+      step.exercise.briefingEnglish ||
       step.exercise.transportForms ||
       step.exercise.museumEnglish ||
       step.exercise.lodgingEnglish) &&
@@ -97,6 +103,7 @@ export function rpgAnswerTargets(
     return matched.length === 1 ? [...matched[0].targets] : [];
   }
   if (
+    step.exercise.timelineEnglish ||
     step.exercise.briefingEnglish ||
     step.exercise.lodgingEnglish ||
     outcome === 'ungradable' ||

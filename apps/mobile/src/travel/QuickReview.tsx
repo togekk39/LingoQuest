@@ -39,7 +39,7 @@ export function QuickReview({
   const waiting = response?.waitingForConfirmation;
   const voiceChapterId =
     review?.listeningItem?.chapterId ?? review?.chapterId ?? chapterId ?? 'home';
-  const { playAssessment, stop, speechMessage, speed } = useChapterAudio(
+  const { play, playAssessment, stop, speechMessage, speed } = useChapterAudio(
     voiceChapterId,
     review?.token,
   );
@@ -202,7 +202,24 @@ export function QuickReview({
       }
       feedback={
         !waiting && review?.result && exercise ? (
-          <AnswerFeedback result={review.result} exercise={exercise} answer={answer} />
+          <>
+            <AnswerFeedback result={review.result} exercise={exercise} answer={answer} />
+            {voiceChapterId === 'singapore' &&
+              (exercise.passage || (!exercise.options && review.result.acceptedAnswer)) && (
+                <Action
+                  journal
+                  secondary
+                  onPress={() =>
+                    void play(exercise.passage ?? review.result!.acceptedAnswer!, {
+                      purpose: 'grammar-example',
+                      characterId: 'narrator',
+                    })
+                  }
+                >
+                  {exercise.passage ? 'Escuchar la lectura' : 'Escuchar un modelo'}
+                </Action>
+              )}
+          </>
         ) : undefined
       }
       footer={

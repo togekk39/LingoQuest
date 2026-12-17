@@ -24,6 +24,7 @@ export type VoicePurpose =
 type VoiceEntry =
   | 'BandExit'
   | 'ChapterPackView'
+  | 'ChallengesScreen'
   | 'LearningFlow'
   | 'LessonReference'
   | 'MissionsFlow'
@@ -123,7 +124,7 @@ export function matchProductionVoice(
   });
   const exactContext =
     recordingContext ??
-    (['new-york', 'toronto', 'london', 'paris', 'rome', 'cairo'].includes(chapterId) &&
+    (['new-york', 'toronto', 'london', 'paris', 'rome', 'cairo', 'singapore'].includes(chapterId) &&
     requirement.category === 'npc-reply'
       ? context
       : undefined);
@@ -318,6 +319,30 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
         recordingContext: voice.context,
       });
     }
+    if (chapterId === 'singapore') {
+      for (const step of [
+        ...story.chapter.missions.flatMap((m) => m.steps.filter((s) => s.type === 'exercise')),
+        ...story.practice,
+      ]) {
+        const { exercise } = step;
+        const phrase =
+          exercise.passage ?? (exercise.timelineEnglish ? exercise.acceptedAnswers[0] : undefined);
+        if (phrase)
+          add(
+            step.id + '/example',
+            phrase,
+            'teaching',
+            step.reviewMissionId ? 'QuickReview' : 'TravelFlow',
+            'authored-only',
+            { category: 'grammar-example' },
+          );
+      }
+      for (const ex of story.challenges.reading_quest)
+        if (ex.passage)
+          add(ex.id, ex.passage, 'teaching', 'ChallengesScreen', 'authored-only', {
+            category: 'challenge',
+          });
+    }
     const adventure: StoryDefinition = story.adventure;
     for (const dialogue of adventure.dialogues) {
       if (!dialogue.line) continue;
@@ -369,7 +394,11 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
         if (step.type !== 'exercise') continue;
         if (step.audio) {
           const recording = travelListeningVoice(chapterId, step.id);
-          if (['new-york', 'toronto', 'london', 'paris', 'rome', 'cairo'].includes(chapterId))
+          if (
+            ['new-york', 'toronto', 'london', 'paris', 'rome', 'cairo', 'singapore'].includes(
+              chapterId,
+            )
+          )
             assert.ok(recording, `Missing designated recording: ${chapterId}/${step.id}`);
           add(step.id, step.audio, 'assessment', 'TravelFlow', policy, {
             characterIdHint: recording?.characterId,
@@ -380,7 +409,9 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
           add(step.id, step.storyReply.line.en, 'dialogue', 'TravelFlow', 'npc-fixed', {
             speaker: step.storyReply.speaker,
             category: 'npc-reply',
-            ...(['new-york', 'toronto', 'london', 'paris', 'rome', 'cairo'].includes(chapterId) && {
+            ...(['new-york', 'toronto', 'london', 'paris', 'rome', 'cairo', 'singapore'].includes(
+              chapterId,
+            ) && {
               context: step.id,
             }),
           });
@@ -388,7 +419,9 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
           add(`${step.id}/reply/${index}`, line.en, 'dialogue', 'TravelFlow', 'npc-fixed', {
             speaker,
             category: 'npc-reply',
-            ...(['new-york', 'toronto', 'london', 'paris', 'rome', 'cairo'].includes(chapterId) && {
+            ...(['new-york', 'toronto', 'london', 'paris', 'rome', 'cairo', 'singapore'].includes(
+              chapterId,
+            ) && {
               context: step.id,
             }),
           });
@@ -409,7 +442,11 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
     for (const { id, audio, reviewMissionId } of story.practice)
       if (audio) {
         const recording = travelListeningVoice(chapterId, id);
-        if (['new-york', 'toronto', 'london', 'paris', 'rome', 'cairo'].includes(chapterId))
+        if (
+          ['new-york', 'toronto', 'london', 'paris', 'rome', 'cairo', 'singapore'].includes(
+            chapterId,
+          )
+        )
           assert.ok(recording, `Missing designated recording: ${chapterId}/${id}`);
         add(id, audio, 'assessment', 'QuickReview', 'authored-only', {
           category: 'review-listening',

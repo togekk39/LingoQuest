@@ -204,6 +204,12 @@ const torontoPack = JSON.parse(
     'utf8',
   ),
 );
+const singaporePack = JSON.parse(
+  await readFile(
+    join(chapterPacks, String(catalog.chapters.singapore.revision), 'singapore.json'),
+    'utf8',
+  ),
+);
 const cairoPack = JSON.parse(
   await readFile(join(chapterPacks, String(catalog.chapters.cairo.revision), 'cairo.json'), 'utf8'),
 );
@@ -253,6 +259,9 @@ const payloadMarkers = [
     .find(({ id }) => id === 'miami-transfer')
     ?.steps.find(({ id }) => id === 'miami-picnic-confirm')?.exercise.promptEs,
   torontoPack.story.chapter.exitForms[0].reading,
+  singaporePack.story.chapter.missions
+    .find((m) => m.id === 'singapore-camera')
+    .steps.find((s) => s.id === 'singapore-ticket').exercise.promptEs,
   cairoPack.story.chapter.missions
     .find((m) => m.id === 'cairo-briefing')
     .steps.find((s) => s.id === 'cairo-write').exercise.promptEs,

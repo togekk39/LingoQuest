@@ -642,7 +642,13 @@ for (const reverse of [false, true]) {
       await choice(page, 'close');
       await page.getByTestId('story-handoff-singapore').click();
       await expect(page.getByTestId('chapter-lesson-singapore')).toBeVisible();
-      await expect(page.getByRole('button', exact(adventure))).toHaveCount(0);
+      await click(page, adventure);
+      await hotspot(page, 'singapore-incoming');
+      await expect(page.getByTestId('story-hotspot-singapore-walk-in')).toHaveCount(0);
+      await choice(page, 'close');
+      expect(
+        (await state(page)).chapterProgress?.singapore.story?.inventory[invitation],
+      ).toBeTruthy();
       await close(page);
       expect((await heard()).length).toBeGreaterThan(0);
       expect(await system()).toBe(0);

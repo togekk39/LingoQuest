@@ -2,7 +2,7 @@
 
 [Español (Latinoamérica)](PHASE_5D_CAIRO_VALIDATION.es-419.md) · [Item ledger](PHASE_5D_CAIRO_VALIDATION.items.tsv) · [Independent contrasts](PHASE_5D_CAIRO_VALIDATION.contrasts.tsv) · [Audio quality](PHASE_5D_CAIRO_VOICE_QUALITY.json) · [Before and after](PHASE_5D_CAIRO_VALIDATION.corrections.tsv)
 
-Twelve of twenty adventures have passed independent review. Cairo is **candidate 13**. [Istanbul #46](https://github.com/togekk39/LingoQuest/pull/46) was accepted at `25db1fd62099478123fcc7e2c3ce67b19946817c` and merged at `453c48ea226dfe2a11b198e24dd7cb38fc842cf8`. The route still has 24 units and 83 lessons. Singapore keeps its existing reference card. The B1 exit belongs to Tokyo.
+Thirteen of twenty adventures have passed independent review through [Cairo #47](https://github.com/togekk39/LingoQuest/pull/47). Head `3899a8e649d0f7299e602829c15942c94aae16c9` merged at `b67cee6595863922d89e695ba78943025f156ff9`. [Istanbul #46](https://github.com/togekk39/LingoQuest/pull/46) was accepted at `25db1fd62099478123fcc7e2c3ce67b19946817c` and merged at `453c48ea226dfe2a11b198e24dd7cb38fc842cf8`. The route still has 24 units and 83 lessons. Singapore keeps its existing reference card. The B1 exit belongs to Tokyo.
 
 ## The photography exchange
 

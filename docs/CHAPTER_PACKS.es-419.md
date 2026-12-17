@@ -373,3 +373,21 @@ npm run voices:verify-integrity
 npm run voices:verify
 node scripts/cairo-validation.mjs --verify
 ```
+
+### Singapur · Catálogo v37
+
+Solo cambia `singapore`. El Núcleo 7 conserva la ficha de referencia 6. La Voz 3 funciona con ambos núcleos y conserva el bloque original de la Voz 2. El dispositivo puede seguir usando 6/2 hasta verificar e instalar 7/3. La actualización requiere 5 960 378 bytes si ya se dispone de la Voz 2, sin contar el catálogo. Consulta el [registro de validación](PHASE_5D_SINGAPORE_VALIDATION.es-419.md).
+
+Para reproducir la publicación, usa una copia de trabajo separada con el catálogo v36, las fuentes de 5D-4E y los modelos fijados en `work/models`. Conserva las revisiones publicadas.
+
+```sh
+CHAPTER_PACK_REVISION=7 npm run packs:chapters -- --chapter=singapore --core-only
+npm run --silent voices:audit -- --requirements --staged-singapore=apps/mobile/public/chapter-packs/7/singapore.json > work/singapore-inventory.json
+node -e 'console.log(JSON.stringify(require("./work/singapore-inventory.json").filter(r => !r.previousAssetSha256)))' > work/singapore-requests.json
+python3 -B scripts/render-voice.py --models-dir work/models --requirements work/singapore-requests.json --output work/singapore-voices
+npx tsx scripts/publish-singapore-voice.ts work/singapore-inventory.json work/singapore-voices
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npx tsx scripts/singapore-validation.ts --verify
+```

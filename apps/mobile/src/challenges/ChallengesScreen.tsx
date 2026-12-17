@@ -31,6 +31,41 @@ import type { Answer, RunView } from '@lingoquest/contracts';
 import { route } from '@lingoquest/offline-engine';
 import { api } from '../lib/api';
 
+import { useChapterAudio } from '../travel/useChapterAudio';
+import { PlaybackSpeedControl } from '../features/PlaybackSpeedControl';
+
+function ChallengeReading({
+  phrase,
+  listenFirst,
+  passageStyle,
+}: {
+  phrase: string;
+  listenFirst: boolean;
+  passageStyle: React.ComponentProps<typeof Text>['style'];
+}) {
+  const [showText, setShowText] = useState(!listenFirst);
+  const { play, speechMessage, speed } = useChapterAudio('singapore', phrase);
+  return (
+    <>
+      <Action
+        secondary
+        label="Escuchar la lectura"
+        onPress={() => void play(phrase, { purpose: 'challenge', characterId: 'narrator' })}
+      />
+      <PlaybackSpeedControl speed={speed} />
+      {listenFirst && (
+        <Action
+          secondary
+          label={showText ? 'Ocultar el aviso' : 'Leer el aviso'}
+          onPress={() => setShowText(!showText)}
+        />
+      )}
+      {showText && <Text style={passageStyle}>{phrase}</Text>}
+      {speechMessage && <Text>{speechMessage}</Text>}
+    </>
+  );
+}
+
 type GameType = 'grammar_rush' | 'cloze_battle' | 'reading_quest';
 type Track = {
   id: string;
@@ -827,8 +862,21 @@ export function ChallengesScreen({
             {run.question.passage && (
               <JournalLeaf compact kind="postcard" style={s.passage}>
                 <JournalArt source={illustrations.writing} aspectRatio={4.8} />
-                <SmallLabel>LEE CON ATENCIÓN</SmallLabel>
-                <Text style={s.passageText}>{run.question.passage}</Text>
+                <SmallLabel>
+                  {run.question.id === 'singapore-reading-2'
+                    ? 'ESCUCHA O LEE EL AVISO'
+                    : 'LEE CON ATENCIÓN'}
+                </SmallLabel>
+                {run.question.id.startsWith('singapore-reading-') ? (
+                  <ChallengeReading
+                    key={run.question.id}
+                    phrase={run.question.passage}
+                    listenFirst={run.question.id === 'singapore-reading-2'}
+                    passageStyle={s.passageText}
+                  />
+                ) : (
+                  <Text style={s.passageText}>{run.question.passage}</Text>
+                )}
               </JournalLeaf>
             )}
             <Text style={s.questionPrompt}>{run.question.promptEs}</Text>
