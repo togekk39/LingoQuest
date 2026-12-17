@@ -202,8 +202,12 @@ for (const [name, target, error, response, explanation, guided, confirm, later] 
       }
       const mastery = async () =>
         getUnifiedMastery((await state(page)).unifiedLearning, target, 'grammar_production');
-      const input = field(page, 'singapore-' + name);
-      const token = (await progress(page))!.study!.active!.token;
+      const stepId = 'singapore-' + name;
+      const input = field(page, stepId);
+      await expect(input).toBeEditable();
+      const active = (await progress(page))!.study!.active!;
+      expect(active.stepId).toBe(stepId);
+      const token = active.token;
       await input.fill(response);
       await input.press('Enter');
       await expect

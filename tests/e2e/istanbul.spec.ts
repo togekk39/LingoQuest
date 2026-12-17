@@ -160,8 +160,12 @@ for (const [error, response, explanation] of [
       const target = 'lq-rome-problems.background';
       const mastery = async () =>
         getUnifiedMastery((await state(page)).unifiedLearning, target, 'grammar_production');
-      const input = field(page, 'istanbul-background');
-      const token = (await progress(page))!.study!.active!.token;
+      const stepId = 'istanbul-background';
+      const input = field(page, stepId);
+      await expect(input).toBeEditable();
+      const active = (await progress(page))!.study!.active!;
+      expect(active.stepId).toBe(stepId);
+      const token = active.token;
       await input.fill(response);
       await input.press('Enter');
       await expect
