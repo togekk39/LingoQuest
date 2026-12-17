@@ -15,6 +15,7 @@ import {
   type TravelStep,
 } from '@lingoquest/offline-engine';
 import type { Page } from '@playwright/test';
+import { corrections } from '../../packages/offline-engine/test/singapore-corrections';
 import { getVoiceCharacterId } from '../../content/voice/registry';
 import {
   test,
@@ -45,9 +46,12 @@ type Exercise = Extract<TravelStep, { type: 'exercise' }>;
 
 test.use({ viewport: { width: 390, height: 844 } });
 
-for (const [core, voice, version] of [[6, 2, 36]])
+for (const [core, voice, version] of [
+  [6, 2, 36],
+  [7, 3, 37],
+])
   test(
-    'Singapore retains ' + core + '/' + voice + ' on interruption, then verifies 7/3 offline',
+    'Singapore retains ' + core + '/' + voice + ' on interruption, then verifies 8/4 offline',
     async ({ page, request, context }) => {
       test.setTimeout(240_000);
       const old = await chapterRelease(id, request, '/chapter-packs/catalog-v' + version + '.json');
@@ -75,6 +79,12 @@ for (const [core, voice, version] of [[6, 2, 36]])
         independent: false,
         outcome: 'target',
       });
+      const fetchedChunks: string[] = [];
+      const paths = current.voices.chunks!.map((c) => '/chapter-packs/' + voiceChunkPath(c));
+      page.on('request', (r) => {
+        const path = new URL(r.url()).pathname;
+        if (paths.includes(path)) fetchedChunks.push(path);
+      });
       await context.unroute(catalog);
 
       await context.route('**' + manifest, (r) => r.abort('failed'));
@@ -87,7 +97,7 @@ for (const [core, voice, version] of [[6, 2, 36]])
       await readyOfflineShell(page, context);
       await chapter(page);
       expect(await installation()).toEqual({ core, voice });
-      await expect(page.getByRole('button', exact(adventure))).toHaveCount(0);
+      await expect(page.getByRole('button', exact(adventure))).toHaveCount(core === 7 ? 1 : 0);
       const { speaker, en } = old.pack.lesson.dialogue[0];
       const media = findVoiceAsset(old.voices, id, {
         phrase: en,
@@ -104,7 +114,7 @@ for (const [core, voice, version] of [[6, 2, 36]])
       await play();
       await context.unroute('**' + manifest);
       await context.setOffline(false);
-      const corePath = '**/chapter-packs/7/singapore.json';
+      const corePath = '**/chapter-packs/8/singapore.json';
       await context.route(corePath, (r) =>
         r.fulfill({
           body: JSON.stringify({ ...current.pack, revision: 17 }),
@@ -112,42 +122,45 @@ for (const [core, voice, version] of [[6, 2, 36]])
         }),
       );
       const corrupt = page.waitForResponse(
-        (r) => new URL(r.url()).pathname === '/chapter-packs/7/singapore.json',
+        (r) => new URL(r.url()).pathname === '/chapter-packs/8/singapore.json',
       );
       await page.reload();
       await corrupt;
       await chapter(page);
-      await expect(page.getByRole('button', exact(adventure))).toHaveCount(0);
+      await expect(page.getByRole('button', exact(adventure))).toHaveCount(core === 7 ? 1 : 0);
       expect(await installation()).toEqual({ core, voice });
       await play();
       await context.unroute(corePath);
-      const last = '/chapter-packs/' + voiceChunkPath(current.voices.chunks!.at(-1)!);
-      const damaged = await (await request.get(last)).body();
-      damaged[damaged.length - 1] ^= 1;
-      await context.route('**' + last, (r) =>
-        r.fulfill({ body: damaged, contentType: 'application/octet-stream' }),
-      );
-      const badChunk = page.waitForResponse((r) => new URL(r.url()).pathname === last, {
-        timeout: initialChapterTimeout,
-      });
-      await page.reload();
-      await badChunk;
-      await readyOfflineShell(page, context);
-      await page.reload();
-      await chapter(page);
-      expect(await installation()).toEqual({ core, voice });
-      await expect(page.getByRole('button', exact(adventure))).toHaveCount(0);
-      await play();
-      await context.unroute('**' + last);
-      await context.setOffline(false);
+      if (core === 6) {
+        const last = '/chapter-packs/' + voiceChunkPath(current.voices.chunks!.at(-1)!);
+        const damaged = await (await request.get(last)).body();
+        damaged[damaged.length - 1] ^= 1;
+        await context.route('**' + last, (r) =>
+          r.fulfill({ body: damaged, contentType: 'application/octet-stream' }),
+        );
+        const badChunk = page.waitForResponse((r) => new URL(r.url()).pathname === last, {
+          timeout: initialChapterTimeout,
+        });
+        await page.reload();
+        await badChunk;
+        await readyOfflineShell(page, context);
+        await page.reload();
+        await chapter(page);
+        expect(await installation()).toEqual({ core, voice });
+        await expect(page.getByRole('button', exact(adventure))).toHaveCount(0);
+        await play();
+        await context.unroute('**' + last);
+        await context.setOffline(false);
+      }
       await page.reload();
       await expect
         .poll(installation, { timeout: initialChapterTimeout })
-        .toEqual({ core: 7, voice: 3 });
+        .toEqual({ core: 8, voice: 4 });
       await readyOfflineShell(page, context);
       await page.reload();
       await chapter(page);
       await expect(page.getByRole('button', exact(adventure))).toBeVisible();
+      if (core === 7) expect(fetchedChunks).toEqual([]);
       await play();
       expect((await state(page)).unifiedLearning.evidence).toContainEqual(receipt);
       expect((await progress(page))?.travel.stamps.singapore).toBeUndefined();
@@ -175,6 +188,16 @@ for (const [name, target, error, response, explanation, guided, confirm, later] 
     "For three days, I've been coughing.",
     "I've been sleeping poorly for four days.",
   ],
+  [
+    'fault',
+    'lq-singapore-followup.duration',
+    'perfect_agreement',
+    'The camera have had a problem since Monday.',
+    'Usa have con I',
+    'The camera has had a problem since Thursday.',
+    'Since Sunday, the camera has had a problem.',
+    'The cameras have had a problem since Tuesday.',
+  ],
 ] as const)
   test(
     'Singapore direct Study repairs the timeline and confirms independently offline · ' + name,
@@ -182,7 +205,7 @@ for (const [name, target, error, response, explanation, guided, confirm, later] 
       test.setTimeout(240_000);
       const { pack } = await chapterRelease(id, request);
       const mission = pack.story!.chapter.missions[
-        name === 'quote' ? 0 : 1
+        name === 'fault' ? 4 : name === 'quote' ? 0 : 1
       ] as unknown as TravelMission;
       await explore(page);
       await page.getByRole('tab', exact('Aprender')).click();
@@ -283,6 +306,17 @@ for (const [name, target, error, response, explanation, guided, confirm, later] 
         .getByTestId('learning-review-grammar_production:' + target)
         .getByRole('button', { name: /^Abrir repaso rápido:/ })
         .click();
+      const hint = name === 'fault';
+      if (hint) {
+        await click(page, 'Pedir una pista');
+        await expect(
+          page.getByText(
+            'Usa have had con the cameras o they. Indica el día de inicio con since.',
+            { exact: true },
+          ),
+        ).toBeVisible();
+        await expect(page.getByText(/Usa has had/)).toHaveCount(0);
+      }
       await field(page, base + 'later').fill(later);
       await click(page, 'Comprobar respuesta');
       await expect(page.getByTestId('answer-feedback')).toBeVisible();
@@ -290,8 +324,11 @@ for (const [name, target, error, response, explanation, guided, confirm, later] 
         (e) => e.exerciseId === base + 'later' && e.activity === 'answer',
       );
       expect(transfer).toHaveLength(1);
-      expect(transfer[0]).toMatchObject({ independent: true, outcome: 'target', transfer: true });
-      expect(await mastery()).toMatchObject({ pendingErrors: [], independentSuccesses: 2 });
+      expect(transfer[0]).toMatchObject({ independent: !hint, outcome: 'target', transfer: true });
+      expect(await mastery()).toMatchObject({
+        pendingErrors: [],
+        independentSuccesses: hint ? 1 : 2,
+      });
     },
   );
 
@@ -327,7 +364,7 @@ async function answer(
         assetId: asset.assetId,
         digest: asset.asset.sha256,
         mode: 'independent',
-        revision: 3,
+        revision: 4,
       });
     }
   }
@@ -415,6 +452,9 @@ async function backupRoundTrip(page: Page) {
   return backup.state;
 }
 
+const expanded: Record<string, string> = Object.fromEntries(
+  corrections.filter((_, i) => i !== 7 && i !== 9).map(([turn, text]) => [turn, text]),
+);
 for (const reverse of [false, true]) {
   test(
     'Singapore offline Story · ' + (reverse ? '360 × 740 · log first' : '390 × 844 · Noah first'),
@@ -445,6 +485,8 @@ for (const reverse of [false, true]) {
         error?: string,
         explanation?: string,
       ) {
+        await expect(field(page, step.id)).toBeEditable();
+        expect((await progress(page))!.travel.active!.stepId).toBe(step.id);
         const before = await followup(),
           token = (await progress(page))!.travel.active!.token;
         await field(page, step.id).fill(text);
@@ -540,9 +582,18 @@ for (const reverse of [false, true]) {
             step,
             'story',
             voices,
-            reverse ? alternatives[turn ?? ''] : undefined,
+            (reverse ? alternatives : expanded)[turn ?? ''],
             retry,
           );
+          if (!reverse && turn && expanded[turn]) {
+            const history = (await followup()).history.at(-1);
+            expect(history).toMatchObject({ turn, text: expanded[turn] });
+            if (turn === 'condition') {
+              expect((await followup()).callIfMissing).toBe('yes');
+              expect(history?.reply).toContain('Yes. Call the front desk');
+            }
+            if (turn === 'sample') expect(history?.reply).toContain('Support says yes');
+          }
         }
         const finish = page.getByTestId('story-encounter-finish');
         const next = page.getByTestId('story-choice-' + mission.id + '-continue');
@@ -636,7 +687,7 @@ for (const transcript of [false, true])
           await expect
             .poll(async () => (await checkpoint()).listening, { timeout: 55000 })
             .toMatchObject({
-              revision: 3,
+              revision: 4,
               rate: 0.75,
               mode: 'supported',
               digest: expected.asset.sha256,

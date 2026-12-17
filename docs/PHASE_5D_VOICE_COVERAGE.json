@@ -7,7 +7,7 @@
     "textOnlyChallengeItems": 124
   },
   "baselineCatalog": "catalog-v16.json",
-  "currentCatalog": "catalog-v37.json",
+  "currentCatalog": "catalog-v38.json",
   "scope": {
     "inventoryBasis": "playback occurrences by material, entry point, speaker, and text",
     "measuresAreStatic": true,
@@ -4720,20 +4720,20 @@
         }
       },
       "singapore": {
-        "coreRevision": 7,
-        "materialRevision": 7,
-        "coreBytes": 1040629,
+        "coreRevision": 8,
+        "materialRevision": 8,
+        "coreBytes": 1080585,
         "embeddedClips": 0,
         "voiceAssets": 284,
         "voiceAssetIdentities": 289,
         "uniqueVoiceFiles": 289,
         "deliveryChunks": 6,
-        "totalDownloadBytes": 6128138,
+        "totalDownloadBytes": 6168103,
         "voicePack": {
           "id": "singapore",
-          "revision": 3,
-          "sizeBytes": 214405,
-          "sha256": "b018dcd89b8d12699549cf921b9bf22154698cc1564f91ca8d6bc613cf2e6250",
+          "revision": 4,
+          "sizeBytes": 214414,
+          "sha256": "42bcedc30b5ef69b64ab49c8bed7ed8eb4a5251d714accc7c1c41b0023c37be8",
           "totalAssetBytes": 4873104
         }
       },

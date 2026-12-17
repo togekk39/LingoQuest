@@ -232,6 +232,7 @@ export const learningErrorSchema = z.enum([
   'timeline_status',
   'timeline_frequency',
   'followup_material',
+  'followup_polarity',
   'followup_place',
   'followup_update',
   'followup_condition',

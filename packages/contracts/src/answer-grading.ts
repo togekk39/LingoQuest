@@ -405,7 +405,10 @@ export function exercisePhraseKey(exercise: Equivalence, text: string) {
       .replace(/\s+/g, ' ')
       .trim()
       .replace(/\b(noah|ana|ben|the camera)'s (?=been |had )/g, '$1 has ')
-      .replace(/\bjust to (?:make sure(?: i understood)?|check) (?=should |could |if )/g, '')
+      .replace(
+        /\bjust to (?:make sure(?: i understood)?|check) (?=should |could |if |on (?:mon|tues|wednes|thurs|fri|satur|sun)day (?:morning )?(?:should|could) )/g,
+        '',
+      )
       .replace(/\bcould you please confirm\b/g, 'could you confirm')
       .replace(/\bplease (?=bring |check in |call )/g, '')
       .replace(

@@ -13,6 +13,9 @@ import {
 import { inspectAdventurePrerequisites } from './published-adventure-prerequisites';
 import { inspectAdventureChallenges } from './published-adventure-challenges';
 import { singaporeStory } from './chapter-adventures';
+import { beginFollowup, evaluateFollowup } from '../packages/offline-engine/src/followup';
+import { corrections, guidanceCases } from '../packages/offline-engine/test/singapore-corrections';
+import { checkGuidance } from '../packages/offline-engine/test/singapore-guidance';
 import { contrasts } from '../packages/offline-engine/test/singapore-probes';
 import { assessTimeline } from '../packages/offline-engine/src/timeline-assessment';
 import type {
@@ -26,11 +29,20 @@ const read = (path: string) => readFileSync(new URL(path, root), 'utf8');
 const packs = 'apps/mobile/public/chapter-packs/';
 const catalog = (n: number) => JSON.parse(read(packs + 'catalog-v' + n + '.json')).chapters;
 const { singapore: old, ...before } = catalog(36),
-  { singapore: current, ...after } = catalog(37);
+  { singapore: reviewed, ...snapshot } = catalog(37),
+  { singapore: current, ...after } = catalog(38);
+assert.deepEqual(snapshot, after);
 assert.deepEqual(before, after);
 assert.deepEqual(
-  [old.revision, old.voicePack.revision, current.revision, current.voicePack.revision],
-  [6, 2, 7, 3],
+  [
+    old.revision,
+    old.voicePack.revision,
+    reviewed.revision,
+    reviewed.voicePack.revision,
+    current.revision,
+    current.voicePack.revision,
+  ],
+  [6, 2, 7, 3, 8, 4],
 );
 function checked(path: string, metadata: { sha256: string; sizeBytes: number }) {
   const bytes = readFileSync(new URL(packs + path, root));
@@ -39,7 +51,11 @@ function checked(path: string, metadata: { sha256: string; sizeBytes: number }) 
   return bytes;
 }
 const prior = parseChapterPack(checked('6/singapore.json', old).toString(), 'singapore');
-const pack = parseChapterPack(checked('7/singapore.json', current).toString(), 'singapore');
+const previousPack = parseChapterPack(
+  checked('7/singapore.json', reviewed).toString(),
+  'singapore',
+);
+const pack = parseChapterPack(checked('8/singapore.json', current).toString(), 'singapore');
 assert.equal(pack.referenceRevision, 6);
 for (const key of ['lesson', 'unit', 'additionalLessons'] as const)
   assert.deepEqual(pack[key], prior[key]);
@@ -235,6 +251,113 @@ for (const { name, text, relation, outcome, error } of probes) {
     ]);
 }
 ledger('contrasts', rows);
+checkGuidance(all);
+const history = JSON.parse(read('packages/offline-engine/test/singapore-core7.json'));
+const fixed: unknown[][] = [
+  [
+    'case_caso',
+    'exercise_actividad',
+    'stage_etapa',
+    'original',
+    'previous_anterior',
+    'previous_error_anterior',
+    'expected_esperado',
+    'observed_observado',
+    'dimensions_dimensiones',
+    'transition_transicion',
+    'test_prueba',
+  ],
+];
+const suite = 'packages/offline-engine/test/singapore.test.ts';
+assert.equal(history.length, corrections.length);
+for (const study of [false, true]) {
+  let saved: ReturnType<typeof beginFollowup> | undefined;
+  for (const mission of chapter.missions) {
+    let state = beginFollowup(facts, mission, saved, study);
+    for (const step of mission.steps) {
+      if (step.type !== 'exercise' || !step.followupTurn) continue;
+      const e = step.exercise;
+      for (const [i, [name, text, targetId, production]] of corrections.entries()) {
+        if (step.id !== 'singapore-' + name) continue;
+        const { event, attempt } = history[i];
+        assert.equal(JSON.parse(attempt.fingerprint).answer.text, text);
+        assert.equal(event.exerciseId, step.id);
+        assert.deepEqual(
+          [event.outcome, event.error],
+          i < 5 ? ['context_mismatch', 'followup_material'] : ['ungradable', undefined],
+        );
+        const result = evaluateFollowup(facts, state, step, { text }, study);
+        const h = result.state?.history.at(-1);
+        assert.equal(h?.text, text);
+        assert.equal(h?.turn, name);
+        assert.equal(result.verdict.outcome, 'target');
+        assert.deepEqual(
+          result.verdict.targets,
+          (production ? ['writing', 'grammar_production'] : ['writing']).map((dimension) => ({
+            dimension,
+            targetId,
+          })),
+        );
+        fixed.push([
+          i + 1,
+          step.id,
+          study ? 'study' : 'story',
+          text,
+          event.outcome,
+          event.error,
+          'target',
+          result.verdict.outcome,
+          dimensionsFrom(result.verdict.targets),
+          [study ? 'snapshot' : 'story', h?.turn, h?.reply].filter(Boolean).join(' · '),
+          suite + ' · Expanded submissions',
+        ]);
+      }
+      const next = evaluateFollowup(
+        facts,
+        state,
+        step,
+        e.correctOptionId ? { optionId: e.correctOptionId } : { text: e.acceptedAnswers[0] },
+        study,
+      );
+      assert.ok(next.state, step.id);
+      state = next.state;
+    }
+    saved = state;
+  }
+}
+function dimensionsFrom(targets?: ReadonlyArray<{ dimension: string; targetId: string }>) {
+  return targets?.map((t) => t.dimension + ':' + t.targetId).join('|');
+}
+for (const [i, [name, oldHint, text, wrong, error]] of guidanceCases.entries()) {
+  const step = practice.find((s) => s.id === 'singapore-' + name)!;
+  const oldStep = (previousPack.story!.practice as TravelExerciseStep[]).find(
+    (s) => s.id === step.id,
+  )!;
+  assert.ok(oldStep.hint?.includes(oldHint) && oldStep.exercise.feedbackEs.includes(oldHint));
+  assert.equal(assessTimeline(oldStep, { text: wrong }).error, error);
+  const actual = assessTimeline(step, { text });
+  const expected =
+    i === 0
+      ? 'Usa started para indicar el inicio. Con Ben o he, usa has had y for para expresar cuánto tiempo lleva así.'
+      : 'Usa have had con the cameras o they. Indica el día de inicio con since.';
+  assert.equal(actual.outcome, 'target');
+  assert.equal(step.hint, expected);
+  fixed.push([
+    11 + i,
+    step.id,
+    'later',
+    oldStep.hint,
+    'inconsistent / incoherente',
+    error,
+    expected,
+    step.hint,
+    dimensionsFrom(actual.targets),
+    'review · ' + actual.outcome + ' · ' + text,
+    suite + ' · Guidance',
+  ]);
+}
+assert.equal(fixed.length - 1, 2 * corrections.length + guidanceCases.length);
+ledger('corrections', [fixed[0], ...fixed.slice(1).sort((a, b) => Number(a[0]) - Number(b[0]))]);
 const items: unknown[][] = [
   [
     'mission_mision',
@@ -248,12 +371,13 @@ const items: unknown[][] = [
     'model_modelo',
     'reply_respuesta',
     'feedback_apoyo',
+    'hint_pista',
+    'alternative_alternativa',
     'dependencies_requisitos',
     'sha256',
   ],
 ];
-const dimensions = (s: TravelExerciseStep) =>
-  s.targets?.map((t) => t.dimension + ':' + t.targetId).join('|');
+
 function item(mission: string, s: TravelExerciseStep) {
   const e = s.exercise;
   items.push([
@@ -262,12 +386,14 @@ function item(mission: string, s: TravelExerciseStep) {
     s.lessonId,
     s.followupTurn ? 'main' : s.reviewMissionId ? s.id.split('-').at(-1) : 'practice',
     e.learning?.skill,
-    dimensions(s),
+    dimensionsFrom(s.targets),
     s.situation,
     s.audio ?? e.passage,
     e.acceptedAnswers[0],
     s.storyReply?.line.en,
     e.feedbackEs,
+    s.hint,
+    e.communicationOnly?.feedbackEs,
     JSON.stringify(s.requires),
     audit.assessments[s.id],
   ]);
@@ -292,6 +418,8 @@ for (const m of chapter.missions) {
         s.type === 'speak' ? s.phrase : '',
         '',
         '',
+        '',
+        '',
         s.type === 'teach' ? JSON.stringify(s.instruction?.references) : '',
         audit.teaching[s.id] ?? sha256Hex(canonicalStringify(s)),
       ]);
@@ -313,6 +441,8 @@ for (const [mode, pool] of Object.entries(story.challenges!))
       ex.acceptedAnswers[0],
       '',
       ex.feedbackEs,
+      '',
+      ex.communicationOnly?.feedbackEs,
       JSON.stringify(review.requires),
       review.digest,
     ]);
@@ -321,8 +451,15 @@ ledger('items', items);
 const manifest = (entry: typeof current) =>
   parseVoicePackManifest(read(packs + voiceManifestPath(entry.voicePack)), entry.voicePack);
 const priorVoice = manifest(old),
+  reviewedVoice = manifest(reviewed),
   voice = manifest(current);
-assert.deepEqual(voice.compatibleChapters.singapore, [6, 7]);
+assert.deepEqual(reviewedVoice.compatibleChapters.singapore, [6, 7]);
+assert.deepEqual(voice, {
+  ...reviewedVoice,
+  revision: 4,
+  compatibleChapters: { singapore: [6, 7, 8] },
+});
+assert.deepEqual(voice.compatibleChapters.singapore, [6, 7, 8]);
 for (const [id, asset] of Object.entries(priorVoice.assets))
   assert.deepEqual(voice.assets[id], asset);
 for (const [key, id] of Object.entries(priorVoice.aliases.singapore))
@@ -331,7 +468,8 @@ for (const chunk of priorVoice.chunks!)
   assert.ok(voice.chunks!.some((c) => c.sha256 === chunk.sha256));
 for (const chunk of voice.chunks!) checked(voiceChunkPath(chunk), chunk);
 const files = voicePackFiles(voice);
-const previous = voicePackFiles(priorVoice);
+const previous = voicePackFiles(reviewedVoice);
+const fromReference = voicePackFiles(priorVoice);
 const existing = new Set<string>();
 for (const entry of Object.values(before) as (typeof current)[])
   if (entry.voicePack) for (const sha of voicePackFiles(manifest(entry)).keys()) existing.add(sha);
@@ -450,6 +588,13 @@ console.log(
       newRecordings: newFiles.filter((a) => !existing.has(a.sha256)).length,
       chunks: voice.chunks!.length,
       incremental,
+      referenceUpgradeBytes:
+        current.sizeBytes +
+        current.voicePack.sizeBytes +
+        [...files.values()].reduce(
+          (n, a) => n + (fromReference.has(a.sha256) ? 0 : a.sizeBytes),
+          0,
+        ),
       upgradeBytes: current.sizeBytes + current.voicePack.sizeBytes + incremental,
     },
     null,

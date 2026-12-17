@@ -42,7 +42,7 @@ function mission(
 }
 export const singaporeChapter: TravelChapter = {
   id: 'singapore',
-  revision: 7,
+  revision: 8,
   studySnapshots: true,
   followup,
   title: 'Una cita y una cámara',
@@ -216,7 +216,7 @@ export const singaporeChapter: TravelChapter = {
           'checkback',
           'relay',
           'relay-guide',
-          'Told you to introduce una indicación para ti.',
+          'Con told you not to, te pidieron que evitaras esa acción.',
           '¿Qué le pidió a la persona?',
           'Aisha told you not to wait.',
           'Que no esperara.',
@@ -230,7 +230,10 @@ export const singaporeChapter: TravelChapter = {
           'Combina la condición con should I.',
           'Ensayo. Une «If the ticket is missing» y «should I call reception?» en una pregunta.',
           '',
-          'If the ticket is missing, should I call reception?',
+          [
+            'If the ticket is missing, should I call reception?',
+            'Should I call reception if the ticket is missing?',
+          ],
         ),
         s.confusion,
         w.correct,

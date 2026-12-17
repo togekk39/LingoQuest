@@ -1,3 +1,4 @@
+import { correctionProbes } from './singapore-corrections';
 import type { AnswerOutcome, LearningError } from '@lingoquest/contracts';
 
 // Independent task facts and judgments, without importing authoring code.
@@ -168,7 +169,7 @@ export function contrasts() {
         'negative',
         intro + place + ' and not to ' + bring + '.',
         mismatch,
-        'followup_material',
+        'followup_polarity',
       );
     }
     relay('form', 'Aisha told you ' + bring + ' and ' + place + '.', wrong, 'reported_form');
@@ -302,5 +303,5 @@ export function contrasts() {
   at('frequency')('order', 'How often you cough?', wrong, 'question_order');
   at('clarify')('past', 'Did you coughed all day?', wrong, 'did_base');
   at('inform')('question', 'Call the front desk if the notes are missing?', unknown);
-  return rows;
+  return [...rows, ...correctionProbes()];
 }

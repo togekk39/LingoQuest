@@ -138,3 +138,13 @@ Ambas reglas rigen para todos los capítulos posteriores de B1 y B2, en Historia
 2. Une cada condición a su consecuencia. Permite mover bloques independientes y conserva el orden cronológico, la negación, el destinatario, la hora, el objeto y los límites de las preguntas. Combina contracciones, objetos opcionales revisados y verbos de transmisión en segmentos acotados. Prueba combinaciones distintas de los ejemplos.
 3. Identifica la estructura que demuestra cada respuesta que acredita producción gramatical. Comparte un solo objetivo únicamente si todas las formas acreditadas demuestran esa habilidad. Haz visible cualquier requisito más específico. Comprueba por separado la escritura, la forma y el estado del personaje.
 4. [Registra expectativas independientes](../packages/offline-engine/test/cairo-stage-probes.ts). Cuenta por separado las relaciones y las respuestas únicas. Comprueba el texto original, la explicación, la evidencia guardada, los intentos con ayuda, la nueva producción independiente y la restauración. Compara los tamaños serializados y revisa los ejemplos nuevos con audio antes de publicar.
+
+## Verificar el sentido y las pistas en la escena actual
+
+1. Relaciona cada material con su uso, con quien habla y con la persona a quien pertenece. Acepta el nombre más específico que se enseñó para el mismo objeto antes de señalar un error de material. Prueba el nombre completo, la forma breve, un objeto distinto y un posesivo equivocado.
+2. Permite agregar datos ya confirmados cuando la consigna lo permita. Verifica cada parte, incluidos los detalles opcionales. Una primera frase correcta no compensa una contradicción ni demuestra una estructura que falta.
+3. Compara cada pista, ejemplo, corrección y respuesta con crédito solo por comunicación con la consigna y el modelo actuales. Revisa quién habla, el sujeto, la persona, el número y la concordancia en la práctica guiada, la confirmación independiente y el repaso posterior. Prueba qué pasaría si alguien siguiera la pista.
+4. Interpreta las expresiones de tiempo relativas según la fecha de referencia y el hecho que se describe en el caso. Distingue el inicio, el tiempo transcurrido y el momento del día. El reloj del dispositivo no determina estos datos.
+5. Distingue el lugar de registro del punto de contacto para resolver un problema. Prueba ambos usos cuando un aviso cambie uno de ellos. Verifica la respuesta del personaje y el estado guardado antes de permitir el siguiente turno.
+
+El [registro de correcciones de Singapur](PHASE_5D_SINGAPORE_VALIDATION.corrections.tsv) muestra ejemplos antes y después del cambio.

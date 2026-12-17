@@ -12,7 +12,7 @@ import { learningErrorFeedback } from './travel-learning';
 
 type Repair = [LearningError, RegExp, ...string[]];
 const formRepairs: Repair[] = [
-  ['since_for', /\bsince (?=(?:one|two|three|four|a few) (?:days?|hours?|weeks?)\b)/, 'for '],
+  ['since_for', /\bsince (?=(?:one|two|three|four|a few|a) (?:days?|hours?|weeks?)\b)/, 'for '],
   [
     'since_for',
     /\bfor (?=(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|last night|yesterday)\b)/,
@@ -55,11 +55,12 @@ const formRepairs: Repair[] = [
   ['question_order', /^how often you (?:do )?/, 'how often do you '],
   ['question_order', /^you did /, 'did you '],
   ['did_base', /^did you (coughed|slept)\b/, 'did you cough', 'did you sleep'],
-  ['checkback_order', /\bshould (i|noah) to /, 'should $1 '],
+  ['checkback_order', /\bshould (i|noah|he) to /, 'should $1 '],
   [
     'checkback_order',
-    /\bshould (i|noah) (brings|bringing|calls|calling|uploads|uploading)\b/,
+    /\bshould (i|noah|he) (brings|bringing|takes|taking|calls|calling|uploads|uploading)\b/,
     'should $1 bring',
+    'should $1 take',
     'should $1 call',
     'should $1 upload',
   ],
@@ -67,19 +68,25 @@ const formRepairs: Repair[] = [
 ];
 const days = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
 const facts: Repair[] = [
-  ['timeline_subject', /\bshould noah bring his\b/, 'should i bring my'],
-  ['timeline_subject', /\bshould i bring my\b/, 'should noah bring his'],
+  ['timeline_subject', /\bshould noah (bring|take) his\b/, 'should i $1 my'],
+  ['timeline_subject', /\bshould i (bring|take) my\b/, 'should noah $1 his'],
   ['timeline_time', /\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/, ...days],
   [
     'timeline_time',
-    /\b(?:one|two|three|four|five|six|seven|\d+) (?:day|week|hour|night)s?\b/,
+    /\b(?:a|one|two|three|four|five|six|seven|\d+) (?:day|week|hour|night)s?\b/,
     'one day',
     'two days',
     'three days',
     'four days',
   ],
   ['timeline_time', /\b(?:morning|afternoon|evening)\b/, 'morning', 'afternoon'],
-  ['timeline_time', /\b(?:last night|yesterday|today)\b/, 'yesterday', 'last night'],
+  [
+    'timeline_time',
+    /\b(?:last night|yesterday|today|on (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday))\b/,
+    'yesterday',
+    'last night',
+    ...days.map((d) => 'on ' + d),
+  ],
   [
     'timeline_frequency',
     /\b(?:every night|all day|all the time|once|during the day|every day)\b/,
@@ -133,19 +140,28 @@ const facts: Repair[] = [
   ],
   [
     'followup_material',
-    /\b(?:pass|notes|ticket|camera|file|recording sample|sample|symptom notes)\b/,
+    /\b(?:ticket is|pass is|file is|(?:symptom )?notes are)(?= missing\b)/,
+    'ticket is',
+    'pass is',
+    'notes are',
+  ],
+  [
+    'followup_material',
+    /\b(?:pass|ticket|camera|file|recording sample|symptom notes|sample|notes|recording|document)\b/,
     'pass',
     'notes',
     'ticket',
     'recording sample',
     'sample',
+    'recording',
     'file',
   ],
-  ['followup_material', /\b(?:do not |not to )bring\b/, 'bring', 'to bring'],
+  ['followup_polarity', /\b(?:do not |not to )bring\b/, 'bring', 'to bring'],
+  ['followup_polarity', /\bdo not (call|check in)\b/, '$1'],
   ['followup_condition', /\b(?:is|are) not (missing|too large)\b/, 'is $1', 'are $1'],
   ['followup_condition', /\btoo small\b/, 'too large'],
   ['followup_condition', /\bunless\b/, 'if'],
-  ['followup_condition', /\bshould (i|noah) not /, 'should $1 '],
+  ['followup_condition', /\bshould (i|noah|he) not /, 'should $1 '],
 ];
 
 // Only a single change that recovers a complete frame can diagnose the original.
@@ -162,6 +178,25 @@ function diagnose(step: TravelExerciseStep, raw: string): LearningError | undefi
     if (!step.errorTargets?.[error]) continue;
     for (const m of key.matchAll(new RegExp(pattern, 'g'))) {
       for (const replacement of substitutions) {
+        // Older frames may omit the article or relative date. Neither proves a different duration.
+        // Los marcos anteriores pueden omitir el artículo o la fecha relativa sin que cambie el plazo.
+        if (
+          error === 'timeline_time' &&
+          ((m[0] === 'a day' && replacement === 'one day') ||
+            (m[0] === 'yesterday' &&
+              replacement.startsWith('on ') &&
+              /\bfor (?:a|one) day\b/.test(key)))
+        )
+          continue;
+        // A fuller name for the same material can never prove a material error.
+        // Un nombre más preciso del mismo objeto nunca demuestra un error de material.
+        if (
+          error === 'followup_material' &&
+          ((/^symptom notes(?: are)?$/.test(m[0]) &&
+            replacement === m[0].slice('symptom '.length)) ||
+            (m[0] === 'recording sample' && replacement === 'sample'))
+        )
+          continue;
         const value = replacement.replace(/\$(\d)/g, (_, n) => m[Number(n)] ?? '');
         const candidate = key.slice(0, m.index) + value + key.slice(m.index + m[0].length);
         if (candidate !== key && matches(candidate)) return error;
@@ -170,7 +205,9 @@ function diagnose(step: TravelExerciseStep, raw: string): LearningError | undefi
   }
   if (
     step.errorTargets?.followup_condition &&
-    /^(?:is that right|should i (?:call the front desk|upload the sample)) *(?:\?)?$/.test(key)
+    /^(?:is that right|should i (?:call the front desk|upload the (?:recording )?sample)) *(?:\?)?$/.test(
+      key,
+    )
   )
     return 'followup_condition';
   if (
@@ -201,7 +238,7 @@ export function assessTimeline(step: TravelExerciseStep, answer: Answer): Scenar
         : 'context_mismatch';
   }
   const feedbackEs = error
-    ? learningErrorFeedback[error] + ' ' + ex.feedbackEs
+    ? (outcome === 'context_mismatch' ? learningErrorFeedback[error] + ' ' : '') + ex.feedbackEs
     : outcome === 'communication_only'
       ? ex.communicationOnly?.feedbackEs
       : outcome === 'ungradable'

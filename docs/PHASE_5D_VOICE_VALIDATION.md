@@ -299,3 +299,7 @@ The [inventory](PHASE_5D_VOICE_COVERAGE.tsv) covers 362 of 362 Cairo requests, i
 [Voice 3](PHASE_5D_SINGAPORE_VOICE_QUALITY.json) preserves all nine reference identities, aliases and the original chunk. [Coverage](PHASE_5D_VOICE_COVERAGE.tsv) includes 432 of 432 Singapore requests, including 24 formal listening prompts, 14 replies and five challenge passages. Its 289 distinct recordings span six chunks. Nine recordings come from Singapore Voice 2, eight from other chapters and 272 are new to the catalog. The quality report records 276 newly verified identities. Four of those resolve to files that also occur in other chapters.
 
 Use the [listening inventory](PHASE_5D_SINGAPORE_VALIDATION.voice.tsv) to check the established Noah, Aisha, Sam, Luz and narrator profiles. The [Singapore validation](PHASE_5D_SINGAPORE_VALIDATION.md) lists the target sounds and contractions. Phoneme and file checks are automated. Human review of voices, pauses, intonation and playback speed remains pending.
+
+### Singapore · Catalog v38
+
+Voice 4 changes compatibility for Core 8. The [validator](../scripts/singapore-validation.ts) compares the entire manifest with Voice 3 after accounting for revision and compatibility. All 289 recordings, aliases, profiles and six chunks are unchanged. Coverage remains 432/432 with 24 formal prompts. The [listening inventory](PHASE_5D_SINGAPORE_VALIDATION.voice.tsv) still requires human review.

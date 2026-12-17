@@ -72,7 +72,7 @@ export const head = source(
   'head',
   'entry',
   'timeline_time',
-  'Identifica el inicio y la duración del segundo relato.',
+  'Identifica el inicio y la duración de este relato.',
   time,
   [
     [a.head, 'Miércoles, un día.', 'Martes, dos días.', 'Miércoles, dos días.'],
@@ -171,8 +171,8 @@ export const pattern = source(
   'pattern',
   'report',
   'timeline_frequency',
-  'Compara con el registro. ¿Qué frecuencia, duración y cambio confirma la voz?',
-  'Distingue una vez de una actividad intermitente. Comprueba qué ha mejorado.',
+  '¿Qué frecuencia, duración y cambio indica la voz?',
+  'Distingue la frecuencia de la duración. Identifica si el último cambio fue favorable o desfavorable.',
   [
     [
       a.pattern,
@@ -311,7 +311,7 @@ export const incident = source(
   'ticket',
   'timeline_status',
   'Reconstruye el problema del equipo a partir del registro.',
-  time,
+  'Ordena los hechos. Separa lo que ocurrió una vez de lo que sigue pasando.',
   [
     [
       a.incident,
@@ -345,7 +345,7 @@ export const service = source(
   'service',
   'ticket',
   'followup_material',
-  'Escucha a soporte. ¿Qué piden y en qué caso hay que subir algo?',
+  'Escucha a soporte. ¿Qué piden y qué acción depende de una condición?',
   desk,
   [
     [
@@ -379,7 +379,7 @@ export const collection = source(
   'collection',
   'ticket',
   'followup_update',
-  '¿Qué cambió para recoger el equipo?',
+  'Según el cambio, ¿dónde o cuándo se recoge el equipo?',
   update,
   [
     [

@@ -132,7 +132,7 @@ export function series(
   topic: Topic,
   key: string,
   turn: FollowupTurn,
-  feedback: string,
+  feedback: string | ((index: number) => string),
   facts: LearningError[],
   forms: LearningError[],
   rows: Task[],
@@ -140,12 +140,20 @@ export function series(
 ) {
   const suffix = rows[0].audio ? '-listen' : rows[0].other ? '-read' : '';
   const name = turn + suffix;
-  const link = { scene, topic, key, name, feedback, facts, forms };
+  const link = (index: number) => ({
+    scene,
+    topic,
+    key,
+    name,
+    feedback: typeof feedback === 'string' ? feedback : feedback(index),
+    facts,
+    forms,
+  });
   if (rows.length !== 4) throw Error(name);
   for (const [i, stage] of (['guided', 'confirm', 'later'] as const).entries()) {
-    practice.push(make(link, rows[i + 1], stage));
+    practice.push(make(link(i + 1), rows[i + 1], stage));
   }
-  const step = make(link, rows[0], 'main');
+  const step = make(link(0), rows[0], 'main');
   step.followupTurn = turn;
   if (reply) step.storyReply = { speaker: reply[0], line: line(reply[1], reply[2]) };
   return step;
@@ -158,12 +166,16 @@ export function guided(
   feedback: string,
   prompt: string,
   source: string,
-  answer: string,
+  answer: string | string[],
   wrong?: [string, string],
 ) {
   return make(
     { scene, topic, key, name, feedback, forms: [], facts: [] },
-    { prompt, answers: [answer], ...(wrong ? { other: wrong, passage: source } : {}) },
+    {
+      prompt,
+      answers: typeof answer === 'string' ? [answer] : answer,
+      ...(wrong ? { other: wrong, passage: source } : {}),
+    },
     'practice',
   );
 }

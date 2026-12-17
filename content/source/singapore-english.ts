@@ -1,5 +1,6 @@
 import type { LearningError } from '@lingoquest/contracts';
 import { message, type Frame } from './instruction-frames';
+import { followup } from './singapore-case';
 import { series, type Task } from './singapore-activities';
 
 const facts: LearningError[] = [
@@ -29,6 +30,7 @@ const admin: LearningError[] = [
   'timeline_subject',
   'timeline_time',
   'followup_material',
+  'followup_polarity',
   'followup_place',
   'followup_update',
   'followup_condition',
@@ -41,19 +43,28 @@ const both = (a: string[], b: string[]): Frame[] => [
   [b, a],
 ];
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
-const days = ['Tuesday', 'Monday', 'Friday', 'Wednesday'];
+const days = [followup.throat.onset, 'Monday', 'Friday', 'Wednesday'];
 const dates = ['martes', 'lunes', 'viernes', 'miércoles'];
 const spans = ['two days', 'one day', 'three days', 'four days'];
 const lengths = ['dos días', 'un día', 'tres días', 'cuatro días'];
 const contexts = (build: (n: number) => Task) => [0, 1, 2, 3].map(build);
-function interval(clauses: string[], day: string, length: string) {
-  return clauses.flatMap((c) =>
-    ['since ' + day, 'for ' + length].flatMap((t) => [
-      cap(c) + ' ' + t + '.',
-      cap(t) + ', ' + c + '.',
-    ]),
-  );
+// Only the story has a dated calendar. Standalone cases use the times in their prompt.
+// Solo la historia tiene calendario. Los casos independientes usan los tiempos de su consigna.
+const durations = (length: string) =>
+  /^one (day|week)$/.test(length) ? [length, 'a ' + length.slice(4)] : [length];
+const elapsed = (n: number) => ['one day', 'two days', 'three days', 'four days'][n - 1];
+const referenceDay = new Date(followup.date + 'T00:00:00Z').getUTCDay();
+const yesterday = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][
+  (referenceDay + 6) % 7
+];
+function timed(clause: string, times: string[]) {
+  return times.flatMap((time) => [cap(clause) + ' ' + time + '.', cap(time) + ', ' + clause + '.']);
 }
+function interval(clauses: string[], day: string | undefined, length: string) {
+  const times = [...(day ? ['since ' + day] : []), ...durations(length).map((s) => 'for ' + s)];
+  return clauses.flatMap((c) => timed(c, times));
+}
+const lowerPronoun = (s: string) => (['He', 'She', 'They', 'It'].includes(s) ? s.toLowerCase() : s);
 const how = ['a sore throat', 'a headache', 'this problem', 'the camera'];
 const askAbout = ['el dolor de garganta', 'el dolor de cabeza', 'este problema', 'la cámara'];
 export const howLong = series(
@@ -101,42 +112,46 @@ export const quote = series(
     );
   }),
 );
+const patient = (i: number) => (i ? 'Ben' : followup.head.subject);
 export const entry = series(
   'start',
   'duration',
   'entry',
   'entry',
-  'Anota el inicio, el tiempo transcurrido y que el estado sigue. Usa he para hablar de Noah.',
+  (i) =>
+    'Usa started para indicar el inicio. Con ' +
+    patient(i) +
+    ' o he, usa has had y for para expresar cuánto tiempo lleva así.',
   facts,
   [],
   contexts((i) => {
-    const day = ['Wednesday', 'Tuesday', 'Friday', 'Monday'][i],
-      length = ['one day', 'two days', 'three days', 'four days'][i];
+    const day = [followup.head.onset, 'Tuesday', 'Friday', 'Monday'][i],
+      length = [elapsed(followup.head.days), 'two days', 'three days', 'four days'][i];
     const noun = i % 2 ? 'sore throat' : 'headache';
     const label = i
       ? 'Ficha de ' +
         (noun === 'headache' ? 'dolor de cabeza' : 'dolor de garganta') +
-        ' de Ben. Inicio el ' +
+        ' de ' +
+        patient(i) +
+        '. Inicio el ' +
         ['miércoles', 'martes', 'viernes', 'lunes'][i] +
         ', lleva ' +
         ['un día', 'dos días', 'tres días', 'cuatro días'][i] +
         '. Sigue igual.'
       : 'Escribe la ficha del dolor de cabeza de Noah para Aisha.';
-    const subject = i ? 'Ben' : 'Noah';
+    const subject = patient(i);
+    const starts = ['on ' + day];
+    if (!i && followup.head.days === 1 && day === yesterday) starts.push('yesterday');
     return message(
       label +
         ' Indica cuándo empezó y cuánto lleva con ese dolor. Usa dos frases, con he o su nombre.',
       both(
-        [
-          'The ' + noun + ' started on ' + day + '.',
-          'It started on ' + day + '.',
-          subject + "'s " + noun + ' started on ' + day + '.',
-        ],
-        [
-          'He has had a ' + noun + ' for ' + length + '.',
-          subject + ' has had a ' + noun + ' for ' + length + '.',
-          'He has had it for ' + length + '.',
-        ],
+        ['the ' + noun, 'it', subject + "'s " + noun].flatMap((s) => timed(s + ' started', starts)),
+        ['he', subject].flatMap((s) =>
+          ['a ' + noun, 'it'].flatMap((object) =>
+            interval([s + ' has had ' + object], undefined, length),
+          ),
+        ),
       ),
     );
   }),
@@ -259,7 +274,7 @@ export const activity = series(
       prompt + ' Usa el perfecto progresivo.',
       forms,
       i % 2
-        ? ['I have slept poorly for ' + spans[i] + '.']
+        ? durations(spans[i]).map((d) => 'I have slept poorly for ' + d + '.')
         : [
             'I have coughed several times recently.',
             'I have coughed on and off for ' + spans[i] + '.',
@@ -267,30 +282,39 @@ export const activity = series(
     );
   }),
 );
-function pair(subjects: string[], activity: string, event: string, when: string) {
+function pair(
+  subjects: string[],
+  activity: string,
+  event: string,
+  when: string,
+  known?: typeof followup.cough,
+) {
   return both(
-    subjects.map((s) => s + ' ' + (s === 'They' ? 'have' : 'has') + ' been ' + activity + '.'),
-    subjects.flatMap((s) => [
-      s + ' ' + event + ' ' + when + '.',
-      cap(when) +
-        ', ' +
-        (s === 'He' || s === 'She' || s === 'They' ? s.toLowerCase() : s) +
-        ' ' +
-        event +
-        '.',
-    ]),
+    subjects.flatMap((s) => {
+      const phrase = lowerPronoun(s) + (s === 'They' ? ' have' : ' has') + ' been ' + activity;
+      return [
+        cap(phrase) + '.',
+        ...(known ? interval([phrase], known.onset, elapsed(known.days)) : []),
+      ];
+    }),
+    subjects.flatMap((s) => timed(lowerPronoun(s) + ' ' + event, [when])),
   );
 }
+const reporters = [[followup.cough.subject, 'He'], ['Ana', 'She'], ['Ben', 'He'], ['They']];
 export const report = series(
   'pattern',
   'ongoing',
   'report',
   'report',
-  'Cuenta lo de otra persona. Distingue la actividad repetida del hecho pasado.',
+  (i) =>
+    'Para el patrón usa ' +
+    lowerPronoun(reporters[i].at(-1)!) +
+    (i === 3 ? ' have been' : ' has been') +
+    ' y el verbo en -ing. Para el hecho puntual usa el pasado simple.',
   facts,
   activityErrors,
   contexts((i) => {
-    const subject = [['Noah', 'He'], ['Ana', 'She'], ['Ben', 'He'], ['They']][i];
+    const subject = reporters[i];
     const period = ['last night', 'yesterday', 'last night', 'yesterday'][i];
     const prompt = [
       'Informa a Aisha sobre Noah en tercera persona. Indica el patrón nocturno y que tosió anoche.',
@@ -303,8 +327,12 @@ export const report = series(
       ['coughing at night', 'sleeping poorly', 'coughing on and off', 'coughing at night'][i],
       i === 1 ? 'slept poorly' : 'coughed',
       period,
+      !i ? followup.cough : undefined,
     );
-    if (!i) forms.push(...pair(subject, 'coughing on and off at night', 'coughed', period));
+    if (!i)
+      forms.push(
+        ...pair(subject, 'coughing on and off at night', 'coughed', period, followup.cough),
+      );
     return message(
       prompt + ' Escribe dos frases, una en perfecto progresivo y otra en pasado simple.',
       forms,
@@ -313,37 +341,69 @@ export const report = series(
   ['Aisha', 'Thank you. I can help with the appointment.', 'Gracias. Puedo ayudar con la cita.'],
 );
 
-const schedule = ['Friday', 'Tuesday', 'Wednesday', 'Saturday'];
+// Collecting an item and calling about it have different destinations.
+// El lugar para llevar el material y el de contacto cumplen funciones distintas.
+const schedule = [followup.update.when.split(' ')[0], 'Tuesday', 'Wednesday', 'Saturday'];
 const weekdays = ['viernes', 'martes', 'miércoles', 'sábado'];
-const objects = ['notes', 'pass', 'ticket', 'notes'];
-const items = ['las notas', 'el pase', 'el boleto', 'las notas'];
-const places = ['east desk', 'front desk', 'west desk', 'support desk'];
+const objects = [followup.update.material, 'pass', 'ticket', followup.update.material];
+const items = [
+  'las notas sobre los síntomas',
+  'el pase',
+  'el boleto',
+  'las notas sobre los síntomas',
+];
+const places = [followup.update.place, 'front desk', 'west desk', 'support desk'];
 const where = [
   'mostrador este',
   'mostrador de recepción',
   'mostrador oeste',
   'mostrador de soporte',
 ];
-const material = (i: number) => 'the ' + objects[i];
 const moment = (i: number) => 'on ' + schedule[i] + ' morning';
+type Owner = 'my' | 'his' | 'your';
+// The role fixes the determiner. Keep the recorded short model first.
+// El rol determina el posesivo. Se mantiene primero el modelo breve grabado.
+function names(material: string, ...determiners: ('the' | Owner)[]) {
+  const short =
+    material === followup.update.material
+      ? 'notes'
+      : material === followup.service.material
+        ? 'sample'
+        : undefined;
+  const nouns = short ? [short, material] : [material];
+  return nouns.flatMap((noun) => determiners.map((det) => det + ' ' + noun));
+}
+function checkFrames(i: number, indirect = false): Frame[] {
+  const subjects = i === 2 ? ['Noah', 'he'] : ['I'];
+  const actions = subjects.flatMap((who) => {
+    const prefix = indirect
+      ? 'Could you confirm whether ' + who + (i === 2 ? ' needs' : ' need') + ' to '
+      : 'Should ' + who + ' ';
+    return ['bring', 'take'].flatMap((v) =>
+      names(objects[i], 'the', i === 2 ? 'his' : 'my').map((obj) => prefix + v + ' ' + obj),
+    );
+  });
+  const place = 'to the ' + places[i];
+  const times = [moment(i), 'on ' + schedule[i]];
+  return [
+    [actions, [...times, place, ...times.map((t) => place + ' ' + t)].map((end) => end + '?')],
+    [actions.map((a) => a + '?')],
+    [times.map((t) => cap(t) + ','), actions.flatMap((a) => [a + '?', a + ' ' + place + '?'])],
+  ];
+}
 export const check = series(
   'desk',
   'checkback',
   'checkback',
   'check',
-  'Con should, coloca el sujeto antes del verbo base. Respeta quién habla.',
+  (i) =>
+    i === 2
+      ? 'Usa Should Noah o Should he y el verbo base. Para referirte a su material, usa his.'
+      : 'Cita a Noah con Should I y el verbo base. Para sus propias cosas, usa my.',
   admin,
   ['checkback_order'],
   contexts((i) => {
-    const who = i === 2 ? 'Noah' : 'I',
-      det = i === 2 ? 'his' : 'my';
-    const actions = [
-      'bring ' + material(i),
-      'bring ' + det + ' ' + objects[i],
-      ...(!i ? ['bring my symptom notes', 'bring the symptom notes'] : []),
-    ];
-    const q = 'Should ' + who + ' ';
-    return one(
+    return message(
       (i === 2
         ? 'Pregunta por Noah en tercera persona.'
         : 'Cita una pregunta de Noah en primera persona.') +
@@ -351,19 +411,11 @@ export const check = series(
         items[i] +
         '. La cita es el ' +
         weekdays[i] +
-        ' por la mañana.',
-      actions
-        .flatMap((act) => [
-          q + act + ' ' + moment(i) + '?',
-          q + act + ' on ' + schedule[i] + '?',
-          q + act + '?',
-        ])
-        .concat(q + 'take ' + material(i) + ' to the ' + places[i] + '?'),
-      actions.flatMap((act) => {
-        const request =
-          'Could you confirm whether ' + who + (i === 2 ? ' needs' : ' need') + ' to ' + act;
-        return [request + '?', request + ' ' + moment(i) + '?'];
-      }),
+        ' por la mañana.' +
+        (i ? ' El registro es en el ' + where[i] + '.' : ''),
+      checkFrames(i),
+      undefined,
+      checkFrames(i, true),
     );
   }),
   [
@@ -377,7 +429,7 @@ export const correct = series(
   'checkback',
   'location',
   'correct',
-  'Dile dónde registrarse según el aviso más reciente.',
+  'Usa check in at para indicar dónde registrarse según el aviso más reciente.',
   admin,
   [],
   contexts((i) =>
@@ -408,11 +460,7 @@ export const relay = series(
   ['reported_form'],
   contexts((i) => {
     const place = 'check in at the ' + places[i],
-      bring = [
-        'bring your ' + objects[i],
-        'bring ' + material(i),
-        ...(!i ? ['bring your symptom notes'] : []),
-      ];
+      bring = names(objects[i], 'your', 'the').map((obj) => 'bring ' + obj);
     return message(
       (i ? 'Aisha indica el ' + where[i] + ' y pide ' + items[i] + '. ' : '') +
         'Transmite a Noah las dos indicaciones de Aisha sobre registro y material. Usa told o asked con you y une las acciones con and.',
@@ -431,31 +479,34 @@ export const relay = series(
   }),
   ['Noah', 'What if the notes are missing?', '¿Y si faltan las notas?'],
 );
-function condition(i: number) {
-  const missing = 'if ' + material(i) + (objects[i] === 'notes' ? ' are' : ' is') + ' missing';
-  const call = 'call the ' + (i === 3 ? 'west desk' : 'front desk');
+function condition(i: number, owner: Owner) {
+  const missing = names(objects[i], 'the', owner).map(
+    (obj) => 'if ' + obj + (objects[i] === followup.update.material ? ' are' : ' is') + ' missing',
+  );
+  const call = 'call the ' + (i === 3 ? 'west desk' : followup.original.place);
   return { missing, call };
 }
-const conditional = (question: string, condition: string) => [
-  cap(question) + ' ' + condition + '?',
-  cap(condition) + ', ' + question + '?',
-];
+const conditional = (action: string, conditions: string[], mark = '?') =>
+  conditions.flatMap((condition) => [
+    cap(action) + ' ' + condition + mark,
+    cap(condition) + ', ' + action + mark,
+  ]);
 export const checkCondition = series(
   'confirm',
   'checkback',
   'condition',
   'condition',
-  'Incluye if con la condición completa y pregunta con should I por la llamada.',
+  'Usa Should I para preguntar si debes llamar. Con if, indica qué le falta a tu amigo. Distingue el lugar de contacto del de registro.',
   admin,
   ['checkback_order'],
   contexts((i) => {
-    const { missing, call } = condition(i);
+    const { missing, call } = condition(i, 'his');
     return one(
       'Pregunta en tu propio nombre ' +
-        (i ? 'a recepción' : 'a Aisha') +
+        (i ? 'a recepción por el caso de un amigo' : 'a Aisha') +
         ' si debes llamar al ' +
         (i === 3 ? 'mostrador oeste' : 'mostrador de recepción') +
-        (objects[i] === 'notes' ? ' si faltan ' : ' si falta ') +
+        (objects[i] === followup.update.material ? ' si faltan ' : ' si falta ') +
         items[i] +
         '. Usa should I e if.',
       conditional('should I ' + call, missing),
@@ -477,21 +528,16 @@ export const inform = series(
   admin,
   [],
   contexts((i) => {
-    const { missing, call } = condition(i);
+    const { missing, call } = condition(i, 'your');
     return one(
       (i
-        ? (objects[i] === 'notes' ? 'Si faltan ' : 'Si falta ') +
+        ? (objects[i] === followup.update.material ? 'Si faltan ' : 'Si falta ') +
           items[i] +
           ', hay que llamar al ' +
           (i === 3 ? 'mostrador oeste' : 'mostrador de recepción') +
           '. '
         : '') + 'Comunícale a Noah la acción confirmada y en qué caso corresponde.',
-      [
-        cap(call) + ' ' + missing + '.',
-        cap(missing) + ', ' + call + '.',
-        'You should ' + call + ' ' + missing + '.',
-        cap(missing) + ', you should ' + call + '.',
-      ],
+      [...conditional(call, missing, '.'), ...conditional('you should ' + call, missing, '.')],
     );
   }),
   [
@@ -509,25 +555,20 @@ export const reminder = series(
   admin,
   [],
   contexts((i) => {
-    const { missing, call } = condition(i);
+    const { missing, call } = condition(i, 'your');
     return message(
       (i
-        ? 'Cita el ' +
+        ? 'La cita es el ' +
           weekdays[i] +
           ' en la mañana con ' +
           items[i] +
-          '. Si falta, pregunta por llamar al ' +
+          '. Pregunta si debes llamar al ' +
           (i === 3 ? 'mostrador oeste' : 'mostrador de recepción') +
-          '. '
+          ' si falta el material. '
         : '') +
         'Escribe a Noah. Recuérdale qué llevar y cuándo. Pregúntale si debes llamar tú si falta ese material. Dos frases.',
       both(
-        [
-          'Bring ' + material(i) + ' ' + moment(i) + '.',
-          'Bring your ' + objects[i] + ' ' + moment(i) + '.',
-          cap(moment(i)) + ', bring ' + material(i) + '.',
-          ...(!i ? ['Bring your symptom notes on Friday morning.'] : []),
-        ],
+        names(objects[i], 'the', 'your').flatMap((obj) => timed('bring ' + obj, [moment(i)])),
         [
           ...conditional('should I ' + call, missing),
           ...conditional('could you confirm whether I should ' + call, missing),
@@ -541,14 +582,16 @@ export const reminder = series(
     'Sí, por favor. ¡Gracias por ayudarme a ordenar todo!',
   ],
 );
-const faults = ['Monday', 'Thursday', 'Sunday', 'Tuesday'];
+const faults = [followup.camera.onset, 'Thursday', 'Sunday', 'Tuesday'];
 const starts = ['lunes', 'jueves', 'domingo', 'martes'];
 export const fault = series(
   'camera',
   'duration',
   'duration',
   'fault',
-  'Explica desde cuándo existe la falla. Usa has had para una sola cámara.',
+  (i) =>
+    (i === 3 ? 'Usa have had con the cameras o they.' : 'Usa has had con the camera o it.') +
+    ' Indica el día de inicio con since.',
   facts,
   stateErrors,
   contexts((i) => {
@@ -562,7 +605,14 @@ export const fault = series(
         cap(s) + ' had a problem since ' + faults[i] + '.',
         'Since ' + faults[i] + ', ' + s + ' had a problem.',
       ]),
-      ['The problem started on ' + faults[i] + '.'],
+      [
+        'The problem started on ' + faults[i] + '.',
+        ...(!i
+          ? subjects.flatMap((s) =>
+              timed(s + ' had a problem', ['for ' + elapsed(followup.camera.days)]),
+            )
+          : []),
+      ],
     );
   }),
 );
@@ -571,25 +621,25 @@ export const shutdown = series(
   'ongoing',
   'report',
   'shutdown',
-  'Distingue los apagones intermitentes de la interrupción puntual de la grabación.',
+  (i) =>
+    (i === 2 ? 'Con las cámaras usa have been.' : 'Con una cámara usa has been.') +
+    ' Añade shutting down, la frecuencia y la duración con for. Usa el pasado simple para la interrupción de la grabación.',
   facts,
   activityErrors,
   contexts((i) => {
     const who = i === 2 ? ['The cameras', 'They'] : ['The camera', 'It'];
-    const length = ['three days', 'two days', 'four days', 'one day'][i],
+    const length = [elapsed(followup.camera.days), 'two days', 'four days', 'one day'][i],
       past = i % 2 ? 'last night' : 'yesterday';
-    const repeated = interval(
-      who.map(
-        (w) => w.toLowerCase() + (i === 2 ? ' have' : ' has') + ' been shutting down on and off',
-      ),
-      faults[i],
-      length,
-    ).filter((s) => !s.toLowerCase().includes('since'));
-    const done = who.flatMap((s) => [
-      s + ' stopped recording ' + past + '.',
-      cap(past) + ', ' + s.toLowerCase() + ' stopped recording.',
-      s + ' stopped recording during the workshop ' + past + '.',
-    ]);
+    const pattern = who.map(
+      (w) => w.toLowerCase() + (i === 2 ? ' have' : ' has') + ' been shutting down on and off',
+    );
+    const repeated = interval(pattern, undefined, length);
+    const done = who.flatMap((s) =>
+      (i ? [past] : ['yesterday', 'on ' + yesterday]).flatMap((time) => [
+        ...timed(s.toLowerCase() + ' stopped recording', [time]),
+        s + ' stopped recording during the workshop ' + time + '.',
+      ]),
+    );
     return message(
       (i
         ? 'Apagones intermitentes por ' +
@@ -602,17 +652,25 @@ export const shutdown = series(
         : '') +
         'Describe el patrón intermitente con su duración y el hecho puntual con su momento. Usa el perfecto progresivo y el pasado simple en dos frases.',
       both(repeated, done),
+      undefined,
+      !i
+        ? both(
+            pattern.flatMap((clause) => timed(clause, ['since ' + followup.camera.onset])),
+            done,
+          )
+        : undefined,
     );
   }),
 );
-const serviceDays = ['Saturday', 'Friday', 'Tuesday', 'Monday'];
+const serviceDays = [followup.collection.when.split(' ')[0], 'Friday', 'Tuesday', 'Monday'];
 const serviceWhen = ['sábado', 'viernes', 'martes', 'lunes'];
-const servicePlace = ['studio', 'support desk', 'east desk', 'west desk'];
+const servicePlace = [followup.collection.place, 'support desk', 'east desk', 'west desk'];
 const serviceWhere = ['estudio', 'mostrador de soporte', 'mostrador este', 'mostrador oeste'];
-const upload = (i: number) =>
-  conditional(
-    'should I upload the ' + (i % 2 ? 'file' : 'sample'),
-    'if the ' + (i % 2 ? 'recording' : 'file') + ' is too large',
+const upload = (i: number, indirect = false) =>
+  names(i % 2 ? 'file' : followup.service.material, 'the').flatMap((obj) =>
+    conditional((indirect ? 'could you confirm whether I should' : 'should I') + ' upload ' + obj, [
+      'if the ' + (i % 2 ? 'recording' : 'file') + ' is too large',
+    ]),
   );
 const size = (i: number) =>
   i % 2
@@ -633,7 +691,7 @@ export const sample = series(
         : 'Consulta a soporte qué hacer con la muestra si el archivo es demasiado grande. ') +
         'Usa should I e if.',
       upload(i),
-      upload(i).map((s) => s.replace(/should I/i, 'could you confirm whether I should')),
+      upload(i, true),
     ),
   ),
   [
@@ -665,14 +723,14 @@ export const ticket = series(
         : '') +
         'Escribe a soporte. Confirma en primera persona que llevarás la muestra al lugar vigente, con día y momento del día. Incluye por escrito tu pregunta sobre el tamaño. Dos frases.',
       both(
-        ['a recording sample', 'the recording sample', 'the sample'].flatMap((obj) => [
+        [
+          'a ' + followup.collection.material,
+          ...names(followup.collection.material, 'the'),
+        ].flatMap((obj) => [
           'I will bring ' + obj + ' ' + place + ' ' + when + '.',
           cap(when) + ', I will bring ' + obj + ' ' + place + '.',
         ]),
-        [
-          ...upload(i),
-          ...upload(i).map((s) => s.replace(/should I/i, 'could you confirm whether I should')),
-        ],
+        [...upload(i), ...upload(i, true)],
       ),
     );
   }),

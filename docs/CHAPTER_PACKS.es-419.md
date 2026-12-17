@@ -391,3 +391,19 @@ npm run voices:verify-integrity
 npm run voices:verify
 npx tsx scripts/singapore-validation.ts --verify
 ```
+
+### Singapur · Catálogo v38
+
+El Núcleo 8 actualiza las estructuras de respuesta y las pistas. Se mantiene la ficha 6. La Voz 4 es compatible con los núcleos 6, 7 y 8. Reutiliza todas las grabaciones de la Voz 3. Las otras 19 entradas coinciden con la v37. Conserva las versiones anteriores. La descarga requiere 1 294 999 bytes desde 7/3 o 6 000 343 desde 6/2, sin contar el catálogo ni el transporte. Consulta las [sumas de verificación y la migración](PHASE_5D_SINGAPORE_VALIDATION.es-419.md).
+
+Para reproducir esta publicación a partir del código revisado, conserva los archivos históricos y usa el publicador de voces compatibles. Este verifica cada solicitud antes de escribir un manifiesto inmutable.
+
+```sh
+CHAPTER_PACK_REVISION=8 npm run packs:chapters -- --chapter=singapore --core-only
+npx tsx scripts/publish-compatible-voice.ts singapore 8 4
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+npx tsx scripts/singapore-validation.ts --verify
+```

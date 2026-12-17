@@ -391,3 +391,19 @@ npm run voices:verify-integrity
 npm run voices:verify
 npx tsx scripts/singapore-validation.ts --verify
 ```
+
+### Singapore · Catalog v38
+
+Core 8 updates the answer frames and guidance while keeping reference 6. Voice 4 extends compatibility to Cores 6, 7 and 8. It reuses the entire Voice 3 recording set. The other 19 entries match v37. Keep all prior versions available. The download is 1,294,999 bytes from 7/3 or 6,000,343 from 6/2, excluding the catalog and transport overhead. See [checksums and migration behavior](PHASE_5D_SINGAPORE_VALIDATION.md).
+
+To reproduce this publication from the reviewed source, keep the historical files and use the compatible voice publisher. It checks every requirement before writing an immutable manifest.
+
+```sh
+CHAPTER_PACK_REVISION=8 npm run packs:chapters -- --chapter=singapore --core-only
+npx tsx scripts/publish-compatible-voice.ts singapore 8 4
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+npx tsx scripts/singapore-validation.ts --verify
+```

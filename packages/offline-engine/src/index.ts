@@ -1,3 +1,4 @@
+import { hasSingaporeCorrections, migrateSingaporeEvidence } from './singapore-core7';
 import { assessTimeline } from './timeline-assessment';
 import { assessBriefing } from './briefing-assessment';
 import { hasIstanbulCorrections, migrateIstanbulEvidence } from './istanbul-core21';
@@ -1438,6 +1439,12 @@ export class OfflineEngine {
             hasIstanbulCorrections(state)
           )
             ids.add('rome');
+          if (
+            (route === '/v1/me' || route === '/v1/me/progress' || route === '/v1/me/export') &&
+            verb === 'GET' &&
+            hasSingaporeCorrections(state)
+          )
+            ids.add('singapore');
           const adventures = new Map<string, InstalledAdventure>();
           const home =
             !requested &&
@@ -1463,6 +1470,9 @@ export class OfflineEngine {
             (!isReview || !archivedChapterReviews(state).has(requested))
           )
             throw new LocalError('Descarga el capítulo para practicar.', 404);
+          const singapore = adventures.get('singapore');
+          if (singapore?.version === 'singapore:8' && hasSingaporeCorrections(state))
+            migrateSingaporeEvidence(state, singapore.exercises);
           const istanbul = adventures.get('rome');
           if (istanbul?.version === 'rome:21') migrateIstanbulEvidence(state, istanbul.exercises);
           const london = adventures.get('london');
@@ -3380,6 +3390,13 @@ export class OfflineEngine {
       ) {
         const london = installedAdventure((await this.options.getChapterCards?.('london')) ?? null);
         if (london?.version === 'london:8') migrateLondonEvidence(next, london.exercises);
+      }
+      if (hasSingaporeCorrections(next)) {
+        const singapore = installedAdventure(
+          (await this.options.getChapterCards?.('singapore')) ?? null,
+        );
+        if (singapore?.version === 'singapore:8')
+          migrateSingaporeEvidence(next, singapore.exercises);
       }
       if (hasIstanbulCorrections(next)) {
         const istanbul = installedAdventure((await this.options.getChapterCards?.('rome')) ?? null);
