@@ -326,6 +326,16 @@ export function sydneyProbes() {
   add('first', "If the ferry will be suspended, we'll wait.", 'risk_first');
   add('first', "If the ferry is suspended, we'll cancel the outing.", 'risk_reverse');
   add('follow', 'Can you confirm whether is the exposed section still closed?', 'question_order');
+  add('although', 'Although the route is closed, but we can use it.', 'risk_double');
+  add('revise', 'I recommend to take the ferry.', 'risk_recommend');
+  add('revise', 'I suggest to postpone the outing.', 'risk_recommend');
+  add('revise', 'I recommend taking the ferry.', 'risk_evidence');
+  add(
+    'revise',
+    'Now I recommend taking the sheltered trail because it has seats.',
+    'risk_superseded',
+  );
+  add('amend', 'We could book the hall for two sessions.', 'risk_superseded');
   add('propose', 'We could take the harbour ferry if it is operating.');
   add('propose', 'We could use the sheltered route because it has step-free access.');
   add('propose', 'We could put off the outing because the group is tired.');

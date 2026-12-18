@@ -176,6 +176,8 @@ async function play(
       }
       if (s.riskTurn) {
         assert.equal(view.risk?.history.at(-1)?.turn, s.riskTurn);
+        if (s.storyReplies || ['defend', 'notify', 'objection', 'announce'].includes(s.riskTurn))
+          assert.equal(view.active?.result?.acceptedAnswer, e.acceptedAnswers[index]);
         assert.deepEqual(event.targets, s.targets);
         assert.equal(
           evaluateRisk(view.risk, sources, s, answer, source === 'study').state,

@@ -1249,6 +1249,18 @@ sydney-first	default	"If the ferry is suspended, we'll cancel the outing."	conte
 sydney-first	study	"If the ferry is suspended, we'll cancel the outing."	context_mismatch	risk_reverse	writing:pattern.sydney.first	blocked
 sydney-follow	default	"Can you confirm whether is the exposed section still closed?"	incorrect	question_order	grammar_production:pattern.sydney.follow	blocked
 sydney-follow	study	"Can you confirm whether is the exposed section still closed?"	incorrect	question_order	grammar_production:pattern.sydney.follow	blocked
+sydney-although	default	"Although the route is closed, but we can use it."	incorrect	risk_double	grammar_production:lq-hobart-risk.concede	blocked
+sydney-although	study	"Although the route is closed, but we can use it."	incorrect	risk_double	grammar_production:lq-hobart-risk.concede	blocked
+sydney-revise	default	"I recommend to take the ferry."	incorrect	risk_recommend	grammar_production:pattern.sydney.revise	blocked
+sydney-revise	study	"I recommend to take the ferry."	incorrect	risk_recommend	grammar_production:pattern.sydney.revise	blocked
+sydney-revise	default	"I suggest to postpone the outing."	incorrect	risk_recommend	grammar_production:pattern.sydney.revise	blocked
+sydney-revise	study	"I suggest to postpone the outing."	incorrect	risk_recommend	grammar_production:pattern.sydney.revise	blocked
+sydney-revise	default	"I recommend taking the ferry."	context_mismatch	risk_evidence	writing:pattern.sydney.revise	blocked
+sydney-revise	study	"I recommend taking the ferry."	context_mismatch	risk_evidence	writing:pattern.sydney.revise	blocked
+sydney-revise	default	"Now I recommend taking the sheltered trail because it has seats."	context_mismatch	risk_superseded	writing:pattern.sydney.revise	blocked
+sydney-revise	study	"Now I recommend taking the sheltered trail because it has seats."	context_mismatch	risk_superseded	writing:pattern.sydney.revise	blocked
+sydney-amend	default	"We could book the hall for two sessions."	context_mismatch	risk_superseded	writing:pattern.sydney.amend	blocked
+sydney-amend	study	"We could book the hall for two sessions."	context_mismatch	risk_superseded	writing:pattern.sydney.amend	blocked
 sydney-propose	default	"We could take the harbour ferry if it is operating."	target		writing:pattern.sydney.propose	propose
 sydney-propose	study	"We could take the harbour ferry if it is operating."	target		writing:pattern.sydney.propose	propose
 sydney-propose	default	"We could use the sheltered route because it has step-free access."	target		writing:pattern.sydney.propose	propose

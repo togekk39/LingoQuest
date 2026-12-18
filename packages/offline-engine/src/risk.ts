@@ -211,5 +211,6 @@ export function evaluateRisk(
       state.invitation = !study;
       break;
   }
-  return { state, verdict };
+  const branched = step.storyReplies || ['defend', 'notify', 'objection', 'announce'].includes(t);
+  return { state, verdict: branched ? { ...verdict, model: ex.acceptedAnswers[index] } : verdict };
 }

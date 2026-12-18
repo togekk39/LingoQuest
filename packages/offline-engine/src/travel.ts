@@ -1052,7 +1052,8 @@ export function updateTravel(
               ...risk.verdict,
               model:
                 travel.risk && !step.exercise.options
-                  ? step.exercise.acceptedAnswers[riskModelIndex(travel.risk, step.riskTurn)]
+                  ? (risk.verdict.model ??
+                    step.exercise.acceptedAnswers[riskModelIndex(travel.risk, step.riskTurn)])
                   : undefined,
             },
           }),

@@ -10,8 +10,8 @@ import type { ScenarioVerdict } from './scenario';
 import { rpgAnswerTargets } from './rpg-answer-evidence';
 import { learningErrorFeedback } from './travel-learning';
 
-// Diagnose a local change only when the entire repaired answer fits the prompt.
-// Solo diagnostica un cambio local si la respuesta corregida satisface toda la consigna.
+// Repair one local error within a reviewed construction. Never advance on a repair.
+// Corrige un solo error en una estructura revisada. La corrección nunca permite avanzar.
 type Repair = [LearningError, RegExp, ...string[]];
 const repairs: Repair[] = [
   ['risk_source', /\b(?:sam|luz|mia|the guide)\b/, 'leo'],
@@ -143,7 +143,10 @@ export function riskFailure(
   return {
     outcome,
     error,
-    feedbackEs: learningErrorFeedback[error] + ' ' + step.exercise.feedbackEs,
+    feedbackEs:
+      outcome === 'context_mismatch'
+        ? learningErrorFeedback[error] + ' ' + step.exercise.feedbackEs
+        : step.exercise.feedbackEs,
     targets: rpgAnswerTargets(step, answer, outcome, error),
   };
 }
@@ -158,9 +161,47 @@ function diagnose(step: TravelExerciseStep, key: string): LearningError | undefi
   const tests = (e: LearningError) => !!step.errorTargets?.[e];
   if (
     tests('risk_first') &&
-    /\bif the (?:harbou?r )?(?:ferry|train|bus|lift) will be suspended we will wait$/.test(key)
+    /^if the (?:harbou?r )?(?:ferry|train|bus|lift) will be suspended we will wait$/.test(key)
   )
     return 'risk_first';
+  if (
+    tests('risk_double') &&
+    /^although the (?:exposed |sheltered |coastal )?(?:route|section|trail|path|bridge|park|garden|library|studio) is (?:open|closed) but we can (?:use|take) it$/.test(
+      key,
+    )
+  )
+    return 'risk_double';
+  const proposals = frames.filter((f) => f.length === 4 && tests('risk_recommend'));
+  const compact = (text: string) =>
+    proposals.some((f) => matchMessageFrame(text, [f.slice(1, 3)], (x) => x, true));
+  if (compact(key)) return 'risk_evidence';
+  if (
+    step.id === 'sydney-revise' &&
+    proposals.some((f) =>
+      matchMessageFrame(
+        key,
+        [
+          [
+            f[0],
+            f[1],
+            ['taking', 'using'],
+            ['the sheltered trail', 'the sheltered route', 'the sheltered path'],
+            ['because it has seats', 'because it has step free access'],
+          ],
+        ],
+        (x) => x,
+        true,
+      ),
+    )
+  )
+    return 'risk_superseded';
+  if (
+    step.id === 'sydney-amend' &&
+    /^(?:i (?:would )?suggest booking|we could (?:book|use)) the hall for (?:two|both) sessions$/.test(
+      key,
+    )
+  )
+    return 'risk_superseded';
   const located = key.match(/ (?:at|in|near) (?:sydney|wellington|tokyo|circular quay)$/);
   if (tests('risk_location') && located && matches(key.slice(0, located.index)))
     return 'risk_location';
@@ -175,8 +216,8 @@ function diagnose(step: TravelExerciseStep, key: string): LearningError | undefi
     for (const m of key.matchAll(new RegExp(pattern, 'g'))) {
       for (const fix of fixes) {
         const replacement = fix.replace(/\$(\d)/g, (_, n) => m[Number(n)] ?? '');
-        if (matches(key.slice(0, m.index) + replacement + key.slice(m.index + m[0].length)))
-          return error;
+        const repaired = key.slice(0, m.index) + replacement + key.slice(m.index + m[0].length);
+        if (matches(repaired) || (error === 'risk_recommend' && compact(repaired))) return error;
       }
     }
   }

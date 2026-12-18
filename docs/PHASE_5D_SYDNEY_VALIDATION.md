@@ -53,17 +53,17 @@ Seven connected recordings contain 39, 40, 37, 39, 34, 80 and 78 space-delimited
 
 Open journals cover a risk update, a comparison, a three-paragraph memo and a letter to families. The memo calls for sources and uncertainty, action and counterargument, then an alternative, contingency and reconsideration trigger. The multiline editor allows revision before submission and preserves drafts up to the existing 2,000-character input limit. Open work remains `ungradable` with a self-review rubric. The engine verifies specific facts and grouping only in bounded tasks. Unrecognized free formulations can remain unverified. A successful chapter does not measure overall B2 proficiency or confer CEFR certification.
 
-[Independent cases](../packages/offline-engine/test/sydney-probes.ts) use separate assertions for grammar, facts, communicative alternatives and blocked transitions. No production frame generator supplies their expected results. The 888 distinct original texts have 906 task and route relationships. These comprise 404 default cases, five suspended and five unconfirmed cases and 164 per review stage. Running the 404 default cases in Study produces 1,310 checks. This includes 818 Story or Study transitions and 492 review checks.
+[Independent cases](../packages/offline-engine/test/sydney-probes.ts) use separate assertions for grammar, facts, communicative alternatives and blocked transitions. No production frame generator supplies their expected results. The 894 distinct original texts have 912 task and route relationships. These comprise 410 default cases, five suspended and five unconfirmed cases and 164 per review stage. Running the 410 default cases in Study produces 1,322 checks. This includes 830 Story or Study transitions and 492 review checks.
 
 | Expected outcome   | Before Study replay | Including Study |
 | ------------------ | ------------------: | --------------: |
 | Target             |                 515 |             742 |
 | Communication only |                  24 |              33 |
-| Context mismatch   |                 298 |             433 |
-| Incorrect form     |                  67 |              98 |
+| Context mismatch   |                 301 |             439 |
+| Incorrect form     |                  70 |             104 |
 | Unverified         |                   2 |               4 |
 
-The 531 expanded factual and form controls include wrong sources, times, places, certainty, conditions, consequences, current status and contradictory endings. Four unverified controls also block advancement. Read each TSV line by splitting on literal tabs, then JSON-decode `original_json` exactly once. The validator compares the raw string, replays the assessment and checks the outcome, error, target IDs, dimensions and state. There are 44 multi-paragraph cases across 28 distinct texts, including CRLF, tabs and Unicode. All comparisons must have zero mismatches.
+The 543 expanded factual and form controls include wrong sources, times, places, certainty, conditions, consequences, current status and contradictory endings. Four unverified controls also block advancement. Read each TSV line by splitting on literal tabs, then JSON-decode `original_json` exactly once. The validator compares the raw string, replays the assessment and checks the outcome, error, target IDs, dimensions and state. There are 44 multi-paragraph cases across 28 distinct texts, including CRLF, tabs and Unicode. All comparisons must have zero mismatches.
 
 The [engine tests](../packages/offline-engine/test/sydney.test.ts) inspect persisted attempts and mastery. Unsupported certainty and an understated closure affect writing. Conditional and double-conjunction errors affect grammar production. Guided correction keeps the error pending. Fresh confirmation clears it, then a different review eight simulated days later records a second independent success. Transcript use and assisted listening remain supported. Repeated submission, restart and repeated import preserve a single receipt. The Toronto A2 and Tokyo B1 suites retain their own attempt, delay, sealed writing and exposure checks. No protected B2 material is present.
 
