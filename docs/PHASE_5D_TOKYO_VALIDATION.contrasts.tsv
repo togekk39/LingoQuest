@@ -1,0 +1,233 @@
+exercise_actividad	path_ruta	contrast_contraste	response_respuesta	expected_esperado	error	observed_observado	dimensions_dimensiones
+tokyo-ask	story	equivalent	May I please photograph the origami display for my private journal?	target		target	writing,grammar_production
+tokyo-ask	study	equivalent	May I please photograph the origami display for my private journal?	target		target	writing,grammar_production
+tokyo-ask	story	alternative	Could I photograph the origami display for my private journal?	communication_only		communication_only	writing
+tokyo-ask	study	alternative	Could I photograph the origami display for my private journal?	communication_only		communication_only	writing
+tokyo-ask	story	alternative	Can I photograph the origami display for my private journal?	communication_only		communication_only	writing
+tokyo-ask	study	alternative	Can I photograph the origami display for my private journal?	communication_only		communication_only	writing
+tokyo-ask	story	alternative	Would it be okay if I photographed the origami display for my private journal?	communication_only		communication_only	writing
+tokyo-ask	study	alternative	Would it be okay if I photographed the origami display for my private journal?	communication_only		communication_only	writing
+tokyo-ask	story	equivalent	May I please take a photograph of the origami display for my private journal?	target		target	writing,grammar_production
+tokyo-ask	study	equivalent	May I please take a photograph of the origami display for my private journal?	target		target	writing,grammar_production
+tokyo-ask	story	alternative	Could I take a photograph of the origami display for my private journal?	communication_only		communication_only	writing
+tokyo-ask	study	alternative	Could I take a photograph of the origami display for my private journal?	communication_only		communication_only	writing
+tokyo-ask	story	alternative	Can I take a photograph of the origami display for my private journal?	communication_only		communication_only	writing
+tokyo-ask	study	alternative	Can I take a photograph of the origami display for my private journal?	communication_only		communication_only	writing
+tokyo-ask	story	alternative	Would it be okay if I took a photograph of the origami display for my private journal?	communication_only		communication_only	writing
+tokyo-ask	study	alternative	Would it be okay if I took a photograph of the origami display for my private journal?	communication_only		communication_only	writing
+tokyo-ask	story	equivalent	May I please take a photo of the origami display for my private journal?	target		target	writing,grammar_production
+tokyo-ask	study	equivalent	May I please take a photo of the origami display for my private journal?	target		target	writing,grammar_production
+tokyo-ask	story	alternative	Could I take a photo of the origami display for my private journal?	communication_only		communication_only	writing
+tokyo-ask	study	alternative	Could I take a photo of the origami display for my private journal?	communication_only		communication_only	writing
+tokyo-ask	story	alternative	Can I take a photo of the origami display for my private journal?	communication_only		communication_only	writing
+tokyo-ask	study	alternative	Can I take a photo of the origami display for my private journal?	communication_only		communication_only	writing
+tokyo-ask	story	alternative	Would it be okay if I took a photo of the origami display for my private journal?	communication_only		communication_only	writing
+tokyo-ask	study	alternative	Would it be okay if I took a photo of the origami display for my private journal?	communication_only		communication_only	writing
+tokyo-ask	story	equivalent	May I please photograph the display for my private journal?	target		target	writing,grammar_production
+tokyo-ask	study	equivalent	May I please photograph the display for my private journal?	target		target	writing,grammar_production
+tokyo-ask	story	alternative	Could I photograph the display for my private journal?	communication_only		communication_only	writing
+tokyo-ask	study	alternative	Could I photograph the display for my private journal?	communication_only		communication_only	writing
+tokyo-ask	story	alternative	Can I photograph the display for my private journal?	communication_only		communication_only	writing
+tokyo-ask	study	alternative	Can I photograph the display for my private journal?	communication_only		communication_only	writing
+tokyo-ask	story	alternative	Would it be okay if I photographed the display for my private journal?	communication_only		communication_only	writing
+tokyo-ask	study	alternative	Would it be okay if I photographed the display for my private journal?	communication_only		communication_only	writing
+tokyo-ask	story	equivalent	May I please take a photograph of the display for my private journal?	target		target	writing,grammar_production
+tokyo-ask	study	equivalent	May I please take a photograph of the display for my private journal?	target		target	writing,grammar_production
+tokyo-ask	story	alternative	Could I take a photograph of the display for my private journal?	communication_only		communication_only	writing
+tokyo-ask	study	alternative	Could I take a photograph of the display for my private journal?	communication_only		communication_only	writing
+tokyo-ask	story	alternative	Can I take a photograph of the display for my private journal?	communication_only		communication_only	writing
+tokyo-ask	study	alternative	Can I take a photograph of the display for my private journal?	communication_only		communication_only	writing
+tokyo-ask	story	alternative	Would it be okay if I took a photograph of the display for my private journal?	communication_only		communication_only	writing
+tokyo-ask	study	alternative	Would it be okay if I took a photograph of the display for my private journal?	communication_only		communication_only	writing
+tokyo-ask	story	equivalent	May I please take a photo of the display for my private journal?	target		target	writing,grammar_production
+tokyo-ask	study	equivalent	May I please take a photo of the display for my private journal?	target		target	writing,grammar_production
+tokyo-ask	story	alternative	Could I take a photo of the display for my private journal?	communication_only		communication_only	writing
+tokyo-ask	study	alternative	Could I take a photo of the display for my private journal?	communication_only		communication_only	writing
+tokyo-ask	story	alternative	Can I take a photo of the display for my private journal?	communication_only		communication_only	writing
+tokyo-ask	study	alternative	Can I take a photo of the display for my private journal?	communication_only		communication_only	writing
+tokyo-ask	story	alternative	Would it be okay if I took a photo of the display for my private journal?	communication_only		communication_only	writing
+tokyo-ask	study	alternative	Would it be okay if I took a photo of the display for my private journal?	communication_only		communication_only	writing
+tokyo-ask	story	structure	May I to photograph the display for my private journal?	incorrect	request_form	incorrect	grammar_production
+tokyo-ask	study	structure	May I to photograph the display for my private journal?	incorrect	request_form	incorrect	grammar_production
+tokyo-ask	story	unsupported	May I photograph the display? For my travel journal?	ungradable		ungradable	—
+tokyo-ask	study	unsupported	May I photograph the display? For my travel journal?	ungradable		ungradable	—
+tokyo-ask	story	unsupported	May I photograph the display for my travel journal? I will share it online.	ungradable		ungradable	—
+tokyo-ask	study	unsupported	May I photograph the display for my travel journal? I will share it online.	ungradable		ungradable	—
+tokyo-confirm	story	equivalent	I'll take it without visitors or flash. I will keep the photo private.	target		target	writing
+tokyo-confirm	study	equivalent	I'll take it without visitors or flash. I will keep the photo private.	target		target	writing
+tokyo-decline	story	equivalent	I understand. I will not take a photo of you.	target		target	writing
+tokyo-decline	study	equivalent	I understand. I will not take a photo of you.	target		target	writing
+tokyo-confirm	story	equivalent	I'll take it without visitors or flash. I will keep the photograph private.	target		target	writing
+tokyo-confirm	study	equivalent	I'll take it without visitors or flash. I will keep the photograph private.	target		target	writing
+tokyo-decline	story	equivalent	I understand. I will not take a photograph of you.	target		target	writing
+tokyo-decline	study	equivalent	I understand. I will not take a photograph of you.	target		target	writing
+tokyo-confirm	story	equivalent	I'll take it without visitors or flash. I will keep the picture private.	target		target	writing
+tokyo-confirm	study	equivalent	I'll take it without visitors or flash. I will keep the picture private.	target		target	writing
+tokyo-decline	story	equivalent	I understand. I will not take your picture.	target		target	writing
+tokyo-decline	study	equivalent	I understand. I will not take your picture.	target		target	writing
+tokyo-confirm	story	fact	I will keep it public. I will take it without flash or visitors.	context_mismatch	gallery_scope	context_mismatch	writing
+tokyo-confirm	study	fact	I will keep it public. I will take it without flash or visitors.	context_mismatch	gallery_scope	context_mismatch	writing
+tokyo-confirm	story	fact	I will keep the photo private. I will take it with flash or visitors.	context_mismatch	gallery_scope	context_mismatch	writing
+tokyo-confirm	study	fact	I will keep the photo private. I will take it with flash or visitors.	context_mismatch	gallery_scope	context_mismatch	writing
+tokyo-decline	story	fact	Of course. I will take your picture.	context_mismatch	gallery_limit	context_mismatch	writing
+tokyo-decline	study	fact	Of course. I will take your picture.	context_mismatch	gallery_limit	context_mismatch	writing
+tokyo-decline	story	unsupported	Of course. I won't take your picture. I will publish it.	ungradable		ungradable	—
+tokyo-decline	study	unsupported	Of course. I won't take your picture. I will publish it.	ungradable		ungradable	—
+tokyo-offer	story	equivalent	I would rather wait because the room is crowded. We could return after the workshop.	target		target	writing,grammar_production
+tokyo-offer	study	equivalent	I would rather wait because the room is crowded. We could return after the workshop.	target		target	writing,grammar_production
+tokyo-offer	story	structure	I'd rather to wait because the room is crowded. We could return after the workshop.	incorrect	gallery_rather	incorrect	grammar_production
+tokyo-offer	study	structure	I'd rather to wait because the room is crowded. We could return after the workshop.	incorrect	gallery_rather	incorrect	grammar_production
+tokyo-offer	story	unsupported	I'd rather wait because the room is crowded. We could return after the workshop. We cannot do that.	ungradable		ungradable	—
+tokyo-offer	study	unsupported	I'd rather wait because the room is crowded. We could return after the workshop. We cannot do that.	ungradable		ungradable	—
+tokyo-prefer	story	equivalent	I prefer waiting.	target		target	writing,grammar_production
+tokyo-prefer	study	equivalent	I prefer waiting.	target		target	writing,grammar_production
+tokyo-prefer	story	alternative	I prefer to wait.	communication_only		communication_only	writing
+tokyo-prefer	study	alternative	I prefer to wait.	communication_only		communication_only	writing
+tokyo-prefer	story	structure	I prefer wait.	incorrect	gallery_prefer	incorrect	grammar_production
+tokyo-prefer	study	structure	I prefer wait.	incorrect	gallery_prefer	incorrect	grammar_production
+tokyo-offer-guided	guided	equivalent	I would rather come back later because the studio is full. We could use the drawing.	target		target	writing,grammar_production
+tokyo-offer-guided	guided	structure	I'd rather to come back later because the studio is full. We could use the drawing.	incorrect	gallery_rather	incorrect	grammar_production
+tokyo-offer-guided	guided	unsupported	I'd rather come back later because the studio is full. We could use the drawing. We cannot do that.	ungradable		ungradable	—
+tokyo-prefer-guided	guided	equivalent	I prefer finishing early.	target		target	writing,grammar_production
+tokyo-prefer-guided	guided	alternative	I prefer to finish early.	communication_only		communication_only	writing
+tokyo-prefer-guided	guided	structure	I prefer finish early.	incorrect	gallery_prefer	incorrect	grammar_production
+tokyo-offer-confirm	confirm	equivalent	I would rather not appear in the photo because I feel uncomfortable. We could prepare the board now.	target		target	writing,grammar_production
+tokyo-offer-confirm	confirm	structure	I'd rather don't appear in the photo because I feel uncomfortable. We could prepare the board now.	incorrect	gallery_rather	incorrect	grammar_production
+tokyo-offer-confirm	confirm	unsupported	I'd rather not appear in the photo because I feel uncomfortable. We could prepare the board now. We cannot do that.	ungradable		ungradable	—
+tokyo-prefer-confirm	confirm	equivalent	I prefer coming back later.	target		target	writing,grammar_production
+tokyo-prefer-confirm	confirm	alternative	I prefer to come back later.	communication_only		communication_only	writing
+tokyo-prefer-confirm	confirm	structure	I prefer come back later.	incorrect	gallery_prefer	incorrect	grammar_production
+tokyo-offer-later	later	equivalent	I would rather wait until the room is empty because the room is busy. We could use the approved image.	target		target	writing,grammar_production
+tokyo-offer-later	later	structure	I'd rather to wait until the room is empty because the room is busy. We could use the approved image.	incorrect	gallery_rather	incorrect	grammar_production
+tokyo-offer-later	later	unsupported	I'd rather wait until the room is empty because the room is busy. We could use the approved image. We cannot do that.	ungradable		ungradable	—
+tokyo-prefer-later	later	equivalent	I prefer taking photos later.	target		target	writing,grammar_production
+tokyo-prefer-later	later	alternative	I prefer to take photos later.	communication_only		communication_only	writing
+tokyo-prefer-later	later	structure	I prefer take photos later.	incorrect	gallery_prefer	incorrect	grammar_production
+tokyo-offer	story	structure	I would rather waiting because the room is crowded. We could use the drawing.	incorrect	gallery_rather	incorrect	grammar_production
+tokyo-offer	study	structure	I would rather waiting because the room is crowded. We could use the drawing.	incorrect	gallery_rather	incorrect	grammar_production
+tokyo-offer	story	equivalent	I'd rather wait until the room is empty because the room is crowded. We could use the approved drawing instead.	target		target	writing,grammar_production
+tokyo-offer	study	equivalent	I'd rather wait until the room is empty because the room is crowded. We could use the approved drawing instead.	target		target	writing,grammar_production
+tokyo-offer	story	alternative	I'd prefer to wait because the room is crowded. We could use the drawing.	communication_only		communication_only	writing
+tokyo-offer	study	alternative	I'd prefer to wait because the room is crowded. We could use the drawing.	communication_only		communication_only	writing
+tokyo-offer	story	fact	I'd rather wait because the room is empty. We could use the drawing.	context_mismatch	gallery_reason	context_mismatch	writing
+tokyo-offer	study	fact	I'd rather wait because the room is empty. We could use the drawing.	context_mismatch	gallery_reason	context_mismatch	writing
+tokyo-report	story	equivalent	Haru asked us to not share the draft.	target		target	writing,grammar_production
+tokyo-report	study	equivalent	Haru asked us to not share the draft.	target		target	writing,grammar_production
+tokyo-report	story	alternative	Haru told us not to share the draft.	communication_only		communication_only	writing
+tokyo-report	study	alternative	Haru told us not to share the draft.	communication_only		communication_only	writing
+tokyo-report	story	structure	Haru asked us not share the draft.	incorrect	reported_form	incorrect	grammar_production
+tokyo-report	study	structure	Haru asked us not share the draft.	incorrect	reported_form	incorrect	grammar_production
+tokyo-report	story	fact	Haru asked us to share the draft.	context_mismatch	gallery_limit	context_mismatch	writing
+tokyo-report	study	fact	Haru asked us to share the draft.	context_mismatch	gallery_limit	context_mismatch	writing
+tokyo-report	story	fact	Haru asked me not to share the draft.	context_mismatch	gallery_person	context_mismatch	writing
+tokyo-report	study	fact	Haru asked me not to share the draft.	context_mismatch	gallery_person	context_mismatch	writing
+tokyo-report	story	fact	Sam asked us not to share the draft.	context_mismatch	gallery_owner	context_mismatch	writing
+tokyo-report	study	fact	Sam asked us not to share the draft.	context_mismatch	gallery_owner	context_mismatch	writing
+tokyo-approval	story	equivalent	Is the final version ready?	target		target	writing,grammar_production
+tokyo-approval	study	equivalent	Is the final version ready?	target		target	writing,grammar_production
+tokyo-approval	story	structure	the final version is ready?	incorrect	question_order	incorrect	grammar_production
+tokyo-approval	study	structure	the final version is ready?	incorrect	question_order	incorrect	grammar_production
+tokyo-clarify	story	equivalent	Do you know whether the side door is open?	target		target	writing,grammar_production
+tokyo-clarify	study	equivalent	Do you know whether the side door is open?	target		target	writing,grammar_production
+tokyo-clarify	story	alternative	Is the side door open?	communication_only		communication_only	writing
+tokyo-clarify	study	alternative	Is the side door open?	communication_only		communication_only	writing
+tokyo-clarify	story	structure	Could you tell me whether is the side door open?	incorrect	gallery_indirect	incorrect	grammar_production
+tokyo-clarify	study	structure	Could you tell me whether is the side door open?	incorrect	gallery_indirect	incorrect	grammar_production
+tokyo-report-guided	guided	equivalent	Eva asked us to not use the flash.	target		target	writing,grammar_production
+tokyo-report-guided	guided	alternative	Eva told us not to use the flash.	communication_only		communication_only	writing
+tokyo-report-guided	guided	structure	Eva asked us not use the flash.	incorrect	reported_form	incorrect	grammar_production
+tokyo-report-guided	guided	fact	Eva asked us to use the flash.	context_mismatch	gallery_limit	context_mismatch	writing
+tokyo-report-guided	guided	fact	Eva asked me not to use the flash.	context_mismatch	gallery_person	context_mismatch	writing
+tokyo-report-guided	guided	fact	Luz asked us not to use the flash.	context_mismatch	gallery_owner	context_mismatch	writing
+tokyo-approval-guided	guided	equivalent	Is the project folder ready?	target		target	writing,grammar_production
+tokyo-approval-guided	guided	structure	the project folder is ready?	incorrect	question_order	incorrect	grammar_production
+tokyo-clarify-guided	guided	equivalent	Do you know whether the garden is available?	target		target	writing,grammar_production
+tokyo-clarify-guided	guided	alternative	Is the garden available?	communication_only		communication_only	writing
+tokyo-clarify-guided	guided	structure	Could you tell me whether is the garden available?	incorrect	gallery_indirect	incorrect	grammar_production
+tokyo-report-confirm	confirm	equivalent	Sam asked us to not share the photos.	target		target	writing,grammar_production
+tokyo-report-confirm	confirm	alternative	Sam told us not to share the photos.	communication_only		communication_only	writing
+tokyo-report-confirm	confirm	structure	Sam asked us not share the photos.	incorrect	reported_form	incorrect	grammar_production
+tokyo-report-confirm	confirm	fact	Sam asked us to share the photos.	context_mismatch	gallery_limit	context_mismatch	writing
+tokyo-report-confirm	confirm	fact	Sam asked me not to share the photos.	context_mismatch	gallery_person	context_mismatch	writing
+tokyo-report-confirm	confirm	fact	Haru asked us not to share the photos.	context_mismatch	gallery_owner	context_mismatch	writing
+tokyo-approval-confirm	confirm	equivalent	Is the photo ready?	target		target	writing,grammar_production
+tokyo-approval-confirm	confirm	structure	the photo is ready?	incorrect	question_order	incorrect	grammar_production
+tokyo-clarify-confirm	confirm	equivalent	Do you know whether the studio is available?	target		target	writing,grammar_production
+tokyo-clarify-confirm	confirm	alternative	Is the studio available?	communication_only		communication_only	writing
+tokyo-clarify-confirm	confirm	structure	Could you tell me whether is the studio available?	incorrect	gallery_indirect	incorrect	grammar_production
+tokyo-report-later	later	equivalent	Luz asked us to not use the folder.	target		target	writing,grammar_production
+tokyo-report-later	later	alternative	Luz told us not to use the folder.	communication_only		communication_only	writing
+tokyo-report-later	later	structure	Luz asked us not use the folder.	incorrect	reported_form	incorrect	grammar_production
+tokyo-report-later	later	fact	Luz asked us to use the folder.	context_mismatch	gallery_limit	context_mismatch	writing
+tokyo-report-later	later	fact	Luz asked me not to use the folder.	context_mismatch	gallery_person	context_mismatch	writing
+tokyo-report-later	later	fact	Eva asked us not to use the folder.	context_mismatch	gallery_owner	context_mismatch	writing
+tokyo-approval-later	later	equivalent	Is the approved version ready?	target		target	writing,grammar_production
+tokyo-approval-later	later	structure	the approved version is ready?	incorrect	question_order	incorrect	grammar_production
+tokyo-clarify-later	later	equivalent	Do you know whether the library is open?	target		target	writing,grammar_production
+tokyo-clarify-later	later	alternative	Is the library open?	communication_only		communication_only	writing
+tokyo-clarify-later	later	structure	Could you tell me whether is the library open?	incorrect	gallery_indirect	incorrect	grammar_production
+tokyo-approval-guided	guided	equivalent	Is the folder ready?	target		target	writing,grammar_production
+tokyo-report-later	later	equivalent	Luz asked us not to use the project folder.	target		target	writing,grammar_production
+tokyo-approval	story	fact	Is the draft ready?	context_mismatch	gallery_scope	context_mismatch	writing
+tokyo-approval	study	fact	Is the draft ready?	context_mismatch	gallery_scope	context_mismatch	writing
+tokyo-approval	story	unsupported	Is the final version? Ready?	ungradable		ungradable	—
+tokyo-approval	study	unsupported	Is the final version? Ready?	ungradable		ungradable	—
+tokyo-summary	story	equivalent	The exhibition is on track. Luz finished the photos. However, approval is still pending. The team will check the captions on Friday and open the exhibit on Saturday.	target		target	writing,grammar_production
+tokyo-summary	study	equivalent	The exhibition is on track. Luz finished the photos. However, approval is still pending. The team will check the captions on Friday and open the exhibit on Saturday.	target		target	writing,grammar_production
+tokyo-summary	story	structure	The photos are ready. However, we still need approval. We will check the captions on Friday and open on Saturday.	incorrect	gallery_link	incorrect	grammar_production
+tokyo-summary	study	structure	The photos are ready. However, we still need approval. We will check the captions on Friday and open on Saturday.	incorrect	gallery_link	incorrect	grammar_production
+tokyo-summary	story	fact	The photos are ready. However, approval is still rejected. We will check the captions on Friday and open on Saturday.	context_mismatch	gallery_status	context_mismatch	writing
+tokyo-summary	study	fact	The photos are ready. However, approval is still rejected. We will check the captions on Friday and open on Saturday.	context_mismatch	gallery_status	context_mismatch	writing
+tokyo-assign	story	equivalent	Sam'll finish the captions instead.	target		target	writing,grammar_production
+tokyo-assign	study	equivalent	Sam'll finish the captions instead.	target		target	writing,grammar_production
+tokyo-assign	story	fact	Eva will finish the captions.	context_mismatch	gallery_owner	context_mismatch	writing
+tokyo-assign	study	fact	Eva will finish the captions.	context_mismatch	gallery_owner	context_mismatch	writing
+tokyo-assign	story	fact	Sam finished the captions.	context_mismatch	gallery_status	context_mismatch	writing
+tokyo-assign	study	fact	Sam finished the captions.	context_mismatch	gallery_status	context_mismatch	writing
+tokyo-assign	story	structure	Sam will finishes the captions.	incorrect	gallery_base	incorrect	grammar_production
+tokyo-assign	study	structure	Sam will finishes the captions.	incorrect	gallery_base	incorrect	grammar_production
+tokyo-assign	story	unsupported	Sam will finish the captions?	ungradable		ungradable	—
+tokyo-assign	study	unsupported	Sam will finish the captions?	ungradable		ungradable	—
+tokyo-who	story	equivalent	He will finish them.	target		target	writing
+tokyo-who	study	equivalent	He will finish them.	target		target	writing
+tokyo-conditional	story	equivalent	We'll use the signs unless we receive approval.	target		target	writing,grammar_production
+tokyo-conditional	study	equivalent	We'll use the signs unless we receive approval.	target		target	writing,grammar_production
+tokyo-conditional	story	alternative	If we don't receive approval, we'll use the signs.	communication_only		communication_only	writing
+tokyo-conditional	study	alternative	If we don't receive approval, we'll use the signs.	communication_only		communication_only	writing
+tokyo-conditional	story	fact	If we receive approval, we will use the signs.	context_mismatch	gallery_limit	context_mismatch	writing
+tokyo-conditional	study	fact	If we receive approval, we will use the signs.	context_mismatch	gallery_limit	context_mismatch	writing
+tokyo-conditional-guided	guided	equivalent	We'll use the photos unless we receive approval.	target		target	writing,grammar_production
+tokyo-conditional-guided	guided	alternative	If we don't receive approval, we'll use the photos.	communication_only		communication_only	writing
+tokyo-conditional-guided	guided	fact	If we receive approval, we will use the photos.	context_mismatch	gallery_limit	context_mismatch	writing
+tokyo-conditional-confirm	confirm	equivalent	We'll use the captions unless we receive approval.	target		target	writing,grammar_production
+tokyo-conditional-confirm	confirm	alternative	If we don't receive approval, we'll use the captions.	communication_only		communication_only	writing
+tokyo-conditional-confirm	confirm	fact	If we receive approval, we will use the captions.	context_mismatch	gallery_limit	context_mismatch	writing
+tokyo-conditional-later	later	equivalent	We'll use the labels unless we receive approval.	target		target	writing,grammar_production
+tokyo-conditional-later	later	alternative	If we don't receive approval, we'll use the labels.	communication_only		communication_only	writing
+tokyo-conditional-later	later	fact	If we receive approval, we will use the labels.	context_mismatch	gallery_limit	context_mismatch	writing
+tokyo-delivery	story	equivalent	First, Luz finished the photos. Next, Sam must finish the captions. Finally, Haru will print the labels if we receive approval. Please keep the journal private.	target		target	writing,grammar_production
+tokyo-delivery	study	equivalent	First, Luz finished the photos. Next, Sam must finish the captions. Finally, Haru will print the labels if we receive approval. Please keep the journal private.	target		target	writing,grammar_production
+tokyo-delivery	story	fact	Finally, Luz finished the photos. Next, Sam must finish the captions. Finally, Haru will print the labels if we receive approval. Please keep the journal private.	context_mismatch	gallery_order	context_mismatch	writing
+tokyo-delivery	study	fact	Finally, Luz finished the photos. Next, Sam must finish the captions. Finally, Haru will print the labels if we receive approval. Please keep the journal private.	context_mismatch	gallery_order	context_mismatch	writing
+tokyo-delivery	story	fact	First, Luz finished the photos. Next, Sam may finish the captions. Finally, Haru will print the labels if we receive approval. Please keep the journal private.	context_mismatch	gallery_limit	context_mismatch	writing
+tokyo-delivery	study	fact	First, Luz finished the photos. Next, Sam may finish the captions. Finally, Haru will print the labels if we receive approval. Please keep the journal private.	context_mismatch	gallery_limit	context_mismatch	writing
+tokyo-delivery	story	fact	First, Luz finished the photos. Next, Sam must finish the captions. Finally, Haru will print the labels unless we receive approval. Please keep the journal private.	context_mismatch	gallery_limit	context_mismatch	writing
+tokyo-delivery	study	fact	First, Luz finished the photos. Next, Sam must finish the captions. Finally, Haru will print the labels unless we receive approval. Please keep the journal private.	context_mismatch	gallery_limit	context_mismatch	writing
+tokyo-delivery	story	fact	First, Luz finished the photos. Next, Eva must finish the captions. Finally, Haru will print the labels if we receive approval. Please keep the journal private.	context_mismatch	gallery_owner	context_mismatch	writing
+tokyo-delivery	study	fact	First, Luz finished the photos. Next, Eva must finish the captions. Finally, Haru will print the labels if we receive approval. Please keep the journal private.	context_mismatch	gallery_owner	context_mismatch	writing
+tokyo-delivery	story	unsupported	First, Luz finished the photos. Next, Sam must finish the captions. Finally, Haru will print the labels if we receive approval. Please keep the journal private. Haru can print now.	ungradable		ungradable	—
+tokyo-delivery	study	unsupported	First, Luz finished the photos. Next, Sam must finish the captions. Finally, Haru will print the labels if we receive approval. Please keep the journal private. Haru can print now.	ungradable		ungradable	—
+tokyo-revise	story	equivalent	Could we please use the studio instead because the gallery is closed for repairs?	target		target	writing,grammar_production
+tokyo-revise	study	equivalent	Could we please use the studio instead because the gallery is closed for repairs?	target		target	writing,grammar_production
+tokyo-revise	story	fact	Could we use the gallery because the gallery is closed?	context_mismatch	followup_update	context_mismatch	writing
+tokyo-revise	study	fact	Could we use the gallery because the gallery is closed?	context_mismatch	followup_update	context_mismatch	writing
+tokyo-revise	story	fact	Could we use the studio because the gallery is open?	context_mismatch	gallery_reason	context_mismatch	writing
+tokyo-revise	study	fact	Could we use the studio because the gallery is open?	context_mismatch	gallery_reason	context_mismatch	writing
+tokyo-notify	story	equivalent	Eva, we agreed to use the studio because the latest notice says the gallery is closed. Please bring the signs and keep the photos private.	target		target	writing,grammar_production
+tokyo-notify	study	equivalent	Eva, we agreed to use the studio because the latest notice says the gallery is closed. Please bring the signs and keep the photos private.	target		target	writing,grammar_production
+tokyo-notify	story	equivalent	Because the notice says the gallery is closed, we agreed to use the studio. Please bring the signs.	target		target	writing,grammar_production
+tokyo-notify	study	equivalent	Because the notice says the gallery is closed, we agreed to use the studio. Please bring the signs.	target		target	writing,grammar_production
+tokyo-notify	story	fact	We agreed to use the studio because the notice says the gallery is closed.	context_mismatch	briefing_detail	context_mismatch	writing
+tokyo-notify	study	fact	We agreed to use the studio because the notice says the gallery is closed.	context_mismatch	briefing_detail	context_mismatch	writing
+tokyo-notify	story	unsupported	We agreed to use the studio because the notice says the gallery is closed. Please bring the signs. The gallery is open.	ungradable		ungradable	—
+tokyo-notify	study	unsupported	We agreed to use the studio because the notice says the gallery is closed. Please bring the signs. The gallery is open.	ungradable		ungradable	—

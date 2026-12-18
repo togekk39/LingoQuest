@@ -407,3 +407,20 @@ npm run voices:verify
 npm run packs:chapters -- --verify
 npx tsx scripts/singapore-validation.ts --verify
 ```
+
+### Tokio · Catálogo v39
+
+Reproduce el paquete en un entorno de preparación limpio con v38 como último catálogo. Usa el entorno de Kokoro fijado en el repositorio. Conserva la versión de referencia 6. En el inventario, omite las entradas con `previousAssetSha256` al generar candidatos. Conserva el contexto de grabación de cada prueba. El publicador acepta varias carpetas de candidatos. Consulta [la revisión de Tokio](PHASE_5D_TOKYO_VALIDATION.es-419.md) y [las pruebas de B1](PHASE_5D_B1_EXIT_VALIDATION.es-419.md).
+
+```sh
+CHAPTER_PACK_REVISION=7 npm run packs:chapters -- --chapter=tokyo --core-only
+npm run --silent voices:audit -- --requirements --staged-tokyo=apps/mobile/public/chapter-packs/7/tokyo.json > work/tokyo.json
+node -e "console.log(JSON.stringify(require('./work/tokyo.json').filter(r=>!r.previousAssetSha256)))" > work/render-tokyo.json
+python3 -B scripts/render-voice.py --models-dir work/models --requirements work/render-tokyo.json --output work/tokyo-candidates
+npx tsx scripts/publish-tokyo-voice.ts work/tokyo.json work/tokyo-candidates
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+npm run tokyo:verify
+```

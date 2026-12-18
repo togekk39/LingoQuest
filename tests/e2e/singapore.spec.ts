@@ -632,7 +632,9 @@ for (const reverse of [false, true]) {
       await choice(page, 'close');
       await page.getByTestId('story-handoff-tokyo').click();
       await expect(page.getByTestId('chapter-lesson-tokyo')).toBeVisible();
-      await expect(page.getByRole('button', exact(adventure))).toHaveCount(0);
+      await expect(page.getByRole('button', exact(adventure))).toBeVisible();
+      await expect(page.getByRole('button', exact('Ver mi evaluación B1'))).toBeVisible();
+      expect((await state(page)).chapterProgress?.tokyo?.bandExit?.active).toBeUndefined();
       await close(page);
       expect((await heard()).length).toBeGreaterThan(0);
       expect(await system()).toBe(0);
