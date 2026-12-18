@@ -1,3 +1,11 @@
+import { tokyoChapter, tokyoPractice } from '../content/source/tokyo-missions';
+import { tokyoAdventure } from '../content/source/tokyo-story';
+import { tokyoDefinitions, units as tokyoUnits } from '../content/source/tokyo-lessons';
+import {
+  challenges as tokyoChallenges,
+  dependencies as tokyoDependencies,
+} from '../content/source/tokyo-challenges';
+import tokyoReview from '../content/source/tokyo-rpg-review.json';
 import { singaporeChapter, singaporePractice } from '../content/source/singapore-missions';
 import { singaporeAdventure } from '../content/source/singapore-story';
 import { singaporeDefinitions, units as singaporeUnits } from '../content/source/singapore-lessons';
@@ -534,6 +542,25 @@ export const londonStory = {
   },
 };
 
+export const tokyoStory = {
+  chapter: tokyoChapter,
+  adventure: tokyoAdventure,
+  practice: tokyoPractice,
+  supportingLessons: tokyoUnits.map(({ lesson }) => lesson),
+  challenges: tokyoChallenges,
+  audit: {
+    teaching: tokyoReview.teaching,
+    assessments: tokyoReview.assessments,
+    definitions: tokyoDefinitions,
+    challenges: Object.fromEntries(
+      Object.entries(tokyoReview.challenges).map(([id, digest]) => [
+        id,
+        { digest, requires: tokyoDependencies[id] },
+      ]),
+    ),
+  },
+};
+
 export const singaporeStory = {
   chapter: singaporeChapter,
   adventure: singaporeAdventure,
@@ -611,6 +638,7 @@ export const parisStory = {
 };
 
 type AuthoredAdventure =
+  | typeof tokyoStory
   | typeof singaporeStory
   | typeof cairoStory
   | typeof istanbulStory
@@ -791,6 +819,16 @@ export const chapterAdventures = new Map<
       identityDeclarations: torontoDefinitions,
       properNames: ['Toronto', 'Canada', 'T', 'A', 'B', 'C', 'D'],
       phrases: adventurePhrases(torontoStory),
+    },
+  ],
+  [
+    tokyoChapter.id,
+    {
+      story: tokyoStory,
+      productionVoice: true,
+      identityDeclarations: tokyoDefinitions,
+      properNames: ['Tokyo', 'Sydney'],
+      phrases: adventurePhrases(tokyoStory),
     },
   ],
   [

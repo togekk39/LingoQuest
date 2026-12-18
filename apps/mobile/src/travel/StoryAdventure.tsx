@@ -32,6 +32,7 @@ import {
   parisIstanbulHandoff,
   istanbulCairoHandoff,
   cairoSingaporeHandoff,
+  tokyoSydneyHandoff,
   singaporeTokyoHandoff,
   lisbonMiamiHandoff,
   miamiHongKongHandoff,
@@ -217,6 +218,7 @@ export function StoryAdventure({
     parisIstanbulHandoff,
     istanbulCairoHandoff,
     cairoSingaporeHandoff,
+    tokyoSydneyHandoff,
     singaporeTokyoHandoff,
   ].find(
     ({ sourceId, postcardId }) =>
@@ -872,6 +874,12 @@ export function StoryAdventure({
             )}
           </View>
           <View testID="story-inventory" style={s.group}>
+            {nextDestination?.id === 'australia' && !hasPanel && (
+              <Text style={{ color: colors.ink, fontSize: 16 }}>
+                Puedes viajar a Sídney sin completar la evaluación B1. Consulta tus resultados en la
+                ficha de Tokio.
+              </Text>
+            )}
             {nextDestination && !hasPanel && (
               <StoryButton
                 id={`story-handoff-${nextDestination.id}`}

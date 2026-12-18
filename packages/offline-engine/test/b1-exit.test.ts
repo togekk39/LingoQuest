@@ -4,6 +4,7 @@ import { tokyoTransfer as forms } from '../../../content/source/tokyo-transfer';
 import { exitFormsSchema } from '../../course-pack/src/band-exit';
 import {
   bandExit,
+  assessGrid,
   bandExitSchema,
   mergeExitHistory,
   type Ratings,
@@ -121,6 +122,10 @@ function session() {
     submit,
     repair,
     at: (date: number) => (now = date),
+    snapshot: () => structuredClone(state),
+    restore: (data: typeof state) => {
+      state = mergeExitHistory(state, data, now);
+    },
     reload: () => {
       state = bandExitSchema.parse(JSON.parse(JSON.stringify(state)));
       state = mergeExitHistory(state, structuredClone(state), now);
@@ -191,5 +196,60 @@ test('B1 first exposure survives abandonment and delayed failure, clock and rest
   assert.equal((await d.submit(4)).milestone, true);
   d.reload();
   assert.equal((await d.call()).credited.length, 2);
+  assert.equal(await d.start(), undefined);
+});
+
+test('Six B1 grids keep the essential constraints even at three of four', () => {
+  const critical = ['1110/0111', '1101/0111', '1110/0111', '1110/0111', '1011/0111', '1110/1111'];
+  for (const [i, f] of forms.entries())
+    for (const [j, grid] of [f.listening, f.information].entries()) {
+      const flags = critical[i].split('/')[j];
+      const solution = keys[i].split('/')[j].split('').map(Number);
+      assert.equal(assessGrid(grid, solution), 'passed');
+      for (let q = 0; q < 4; q++) {
+        const answers = [...solution];
+        answers[q] = -1;
+        assert.equal(assessGrid(grid, answers), 'unobserved');
+        for (const wrong of [0, 1, 2].filter((x) => x !== solution[q])) {
+          answers[q] = wrong;
+          assert.equal(
+            assessGrid(grid, answers),
+            flags[q] === '1' ? 'missed' : 'passed',
+            f.id + ' ' + q,
+          );
+        }
+      }
+    }
+});
+test('Transcript use cannot be rolled back by importing a copy of the same attempt', async () => {
+  const d = session();
+  const { token } = await d.start();
+  const clean = d.snapshot();
+  await d.call({ action: 'transcript', token });
+  const assisted = d.snapshot();
+  d.restore(clean);
+  d.reload();
+  assert.equal((await d.call()).active?.transcriptUsed, true);
+  const other = session();
+  const complete = await other.submit(0);
+  assert.equal(complete.credited.length, 1);
+  other.restore(assisted);
+  other.restore(assisted);
+  assert.deepEqual((await other.call()).credited, []);
+  assert.equal((await other.call()).active, undefined);
+  assert.equal((await other.call()).next, forms[1].id);
+});
+test('Delayed bank exhaustion leaves the first recorded success intact', async () => {
+  const d = session();
+  const initial = await d.submit(0);
+  d.at(8 * day);
+  for (const i of [3, 4, 5]) {
+    const failed = await d.submit(i, 'critical');
+    assert.deepEqual(failed.credited, initial.credited);
+    assert.equal(failed.milestone, false);
+    await d.repair();
+    d.reload();
+  }
+  assert.equal((await d.call()).exhausted, true);
   assert.equal(await d.start(), undefined);
 });

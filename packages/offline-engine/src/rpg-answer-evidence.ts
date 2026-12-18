@@ -28,6 +28,7 @@ export function exactRpgAnswerEvidence(step: TravelExerciseStep) {
   if (!groups)
     return (
       !step.exercise.lodgingEnglish &&
+      !step.exercise.projectEnglish &&
       !step.exercise.timelineEnglish &&
       !step.exercise.briefingEnglish
     );
@@ -76,7 +77,8 @@ export function rpgAnswerTargets(
   error?: LearningError,
 ): UnifiedEvidenceTarget[] {
   if (
-    (step.exercise.timelineEnglish ||
+    (step.exercise.projectEnglish ||
+      step.exercise.timelineEnglish ||
       step.exercise.briefingEnglish ||
       step.exercise.transportForms ||
       step.exercise.museumEnglish ||
@@ -103,6 +105,7 @@ export function rpgAnswerTargets(
     return matched.length === 1 ? [...matched[0].targets] : [];
   }
   if (
+    step.exercise.projectEnglish ||
     step.exercise.timelineEnglish ||
     step.exercise.briefingEnglish ||
     step.exercise.lodgingEnglish ||

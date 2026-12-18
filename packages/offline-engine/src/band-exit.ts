@@ -109,7 +109,7 @@ const command = z.discriminatedUnion('action', [
 ]);
 export type ExitCommand = z.input<typeof command>;
 
-function assessGrid(items: ExitForm['listening'], answers: number[]) {
+export function assessGrid(items: ExitForm['listening'], answers: number[]) {
   if (answers.includes(-1)) return 'unobserved';
   const correct = items.filter((entry, i) => entry.correct === answers[i]);
   return correct.length >= 3 &&
@@ -161,7 +161,7 @@ function evaluate(current: Draft, form: ExitForm, scores?: Ratings) {
   const writingScore = current.writing.trim()
     ? performance(form.writing, scores?.writing)
     : 'unobserved';
-  const mediationScore =
+  const mediationScore: z.infer<typeof outcome> =
     form.mediation && current.writing.trim()
       ? performance(form.mediation, scores?.mediation)
       : 'unobserved';
@@ -201,12 +201,20 @@ export function mergeExitHistory(local: State, restored: State | undefined, now:
   for (const entry of [...local.attempts, ...(restored?.attempts ?? [])]) {
     const known = entries.get(key(entry));
     if (!known) entries.set(key(entry), entry);
-    else if (entry.repaired)
-      known.repaired = [...new Set([...(known.repaired ?? []), ...entry.repaired])];
+    else {
+      if (entry.transcriptUsed) known.transcriptUsed = true;
+      if (entry.repaired)
+        known.repaired = [...new Set([...(known.repaired ?? []), ...entry.repaired])];
+    }
   }
   let active: Draft | undefined;
   for (const a of [local.active, restored?.active]) {
-    if (!a || entries.has(key(a))) continue;
+    if (!a) continue;
+    const terminal = entries.get(key(a));
+    if (terminal) {
+      if (a.transcriptUsed) terminal.transcriptUsed = true;
+      continue;
+    }
     if (!active) active = a;
     else if (key(active) !== key(a)) entries.set(key(a), close(a, now, 'retired'));
     else {

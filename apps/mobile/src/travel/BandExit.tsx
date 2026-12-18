@@ -137,6 +137,12 @@ function Observer({
             En mediación compara el mensaje con las dos fuentes. No basta copiar. Registra una
             conversación solo si respondiste en vivo y escuchaste la negociación completa.
           </Label>
+          <Label>
+            Criterios provisionales. Para lograr la tarea se deben cumplir todas las condiciones,
+            con 2 en cumplimiento y al menos 1 en cada criterio restante. Acepta soluciones
+            equivalentes que respeten las fuentes. Una lista de frases sin conexión no demuestra una
+            explicación sostenida. En mediación verifica también a quién va dirigido el mensaje.
+          </Label>
           <Button variant={live ? 'secondary' : 'ghost'} onPress={() => setLive(!live)}>
             {(live ? '✓ ' : '') + 'Observé el intercambio en vivo'}
           </Button>
@@ -321,6 +327,12 @@ export function BandExit({ forms, chapterId }: { forms: ExitForm[]; chapterId: s
         <>
           {!active && (
             <>
+              {b1 && view.stage === 'delayed' && !view.milestone && (
+                <Label>
+                  Perfil inicial completado con observación declarada. Falta demostrar la retención
+                  en otra situación.
+                </Label>
+              )}
               {latest && (
                 <View style={layout} testID="exit-result">
                   <Label>

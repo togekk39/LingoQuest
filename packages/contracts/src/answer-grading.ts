@@ -15,6 +15,7 @@ export interface AnswerKey {
   acceptedAnswers: string[];
   clockHours?: number[];
   clockMinutes?: number[];
+  projectEnglish?: true;
   timelineEnglish?: true;
   briefingEnglish?: true;
   lodgingEnglish?: true;
@@ -228,6 +229,7 @@ type Equivalence = Pick<
   AnswerKey,
   | 'clockHours'
   | 'clockMinutes'
+  | 'projectEnglish'
   | 'timelineEnglish'
   | 'briefingEnglish'
   | 'lodgingEnglish'
@@ -345,6 +347,7 @@ function museumReasons(key: string, pairs?: MuseumReasonPair[]) {
 const briefingMinutes = [570, 600, 780, 840, 900, 960];
 function mixedIntent(exercise: Equivalence) {
   return (
+    !!exercise.projectEnglish ||
     !!exercise.timelineEnglish ||
     hasMixedLodgingIntent(exercise) ||
     !!(exercise.briefingEnglish && exercise.acceptedAnswers?.some((s) => s.includes('?')))
@@ -399,6 +402,14 @@ export function exercisePhraseKey(exercise: Equivalence, text: string) {
           .join(' ? ')
           .trim()
       : normalize(timed);
+  if (exercise.projectEnglish)
+    return key
+      .replace(/[.,!;]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .replace(/\b(could|can|may) (i|we|you) please /g, '$1 $2 ')
+      .replace(/\b(sam|eva|haru|luz)'ll /g, '$1 will ')
+      .replace(/\bcan not\b/g, 'cannot');
   if (exercise.timelineEnglish)
     return key
       .replace(/[.,!;]+/g, ' ')
@@ -495,7 +506,10 @@ export function exerciseAnswerKey(exercise: Equivalence, text: string) {
   if (!key || !frames) return key;
   return (
     matchMessageFrame(key, frames, (phrase) => exercisePhraseKey(exercise, phrase), mixed) ||
-    (exercise.timelineEnglish || exercise.lodgingEnglish || exercise.briefingEnglish
+    (exercise.projectEnglish ||
+    exercise.timelineEnglish ||
+    exercise.lodgingEnglish ||
+    exercise.briefingEnglish
       ? 'text:' + key
       : exercise.museumEnglish
         ? key

@@ -35,6 +35,7 @@ export interface TravelExerciseStep {
   response?: 'personal-introduction' | 'personal-spelling';
   requiredReply?: true;
   lodgingBranch?: import('@lingoquest/course-pack').LodgingBranch;
+  galleryTurn?: import('@lingoquest/course-pack').GalleryTurn;
   followupTurn?: import('@lingoquest/course-pack').FollowupTurn;
   briefingTurn?: import('@lingoquest/course-pack').BriefingTurn;
   lodgingTurn?: import('@lingoquest/course-pack').LodgingTurn;
