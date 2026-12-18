@@ -1,0 +1,956 @@
+import type { LearningError } from '@lingoquest/contracts';
+import type { RiskTurn } from '@lingoquest/course-pack';
+import type { TravelExerciseStep } from '../../packages/offline-engine/src/travel-content';
+import { message, type Frame } from './instruction-frames';
+import { series, type Task } from './sydney-activities';
+import { topics, line, type Scene } from './sydney-lessons';
+
+const notices = ['the advisory', 'the notice', 'the bulletin', 'the report'];
+const places = ['the exposed section', 'the bridge', 'the beach', 'the park'];
+const locations = ['el tramo expuesto', 'el puente', 'la playa', 'el parque'];
+const routes = ['the sheltered trail', 'the garden', 'the library', 'the studio'];
+const routesEs = ['el sendero resguardado', 'el jardín', 'la biblioteca', 'el estudio'];
+const hours = ['eleven', 'ten', 'two', 'noon'];
+const when = ['las once', 'las diez', 'las dos', 'el mediodía'];
+const service = ['the ferry', 'the bus', 'the train', 'the lift'];
+const serviceEs = ['el ferry', 'el autobús', 'el tren', 'el ascensor'];
+const trips = ['the outing', 'the trip', 'the walk', 'the workshop'];
+const tripsEs = ['la salida', 'el viaje', 'la caminata', 'el taller'];
+const vehicle = (i: number) =>
+  i ? [service[i]] : ['the ferry', 'the harbor ferry', 'the harbour ferry'];
+const exposed = (i: number) =>
+  i
+    ? [places[i]]
+    : [
+        places[0],
+        'the exposed part of the trail',
+        'the exposed section of the trail',
+        'the exposed part of the coastal trail',
+        'the exposed section of the coastal trail',
+      ];
+const open = (i: number) =>
+  i
+    ? [routes[i]]
+    : [routes[0], 'the sheltered route', 'the sheltered path', 'the sheltered part of the trail'];
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+const pair = (a: string[], b: string[]): Frame[] => [
+  [a, b],
+  [b, a],
+];
+const one = (prompt: string, answers: string[], other?: string[]) =>
+  message(prompt, [[answers]], undefined, other ? [[other]] : undefined);
+function write(
+  scene: Scene,
+  turn: RiskTurn,
+  key: string,
+  hint: string,
+  facts: LearningError[],
+  forms: LearningError[],
+  task: (i: number) => Task,
+) {
+  return series(scene, topics[scene][0], key, turn, hint, facts, forms, [0, 1, 2, 3].map(task));
+}
+function replies(
+  step: TravelExerciseStep,
+  speaker: string,
+  lines: [string, string][],
+  groups?: number[][],
+) {
+  step.storyReplies = lines.map(([en, es], i) => ({
+    speaker,
+    line: line(en, es),
+    answers: (groups?.[i] ?? [i]).map((n) => step.exercise.acceptedAnswers[n]),
+  }));
+}
+const closed = (i: number) =>
+  exposed(i).flatMap((p) => [cap(p) + ' is closed.', cap(p) + ' has been closed.']);
+const possibility = (i: number) =>
+  ['could', 'may', 'might'].flatMap((m) =>
+    ['There ' + m + ' be gusts', 'Gusts ' + m + ' occur', 'Gusts ' + m + ' hit the coast'].map(
+      (s) => s + ' at ' + hours[i] + '.',
+    ),
+  );
+const report = (i: number) => [
+  notices[i],
+  ...(i ? [] : ['the latest advisory', 'the current advisory']),
+];
+const uncertain = (i: number) =>
+  vehicle(i)
+    .flatMap((v) => [
+      cap(v) + ' might still be running.',
+      cap(v) + ' has not been confirmed.',
+      'We need to confirm whether ' + v + ' is running.',
+      'We need to confirm whether ' + v + ' is operating.',
+      'We should check ' + v + ' before deciding.',
+    ])
+    .concat([cap(service[i]) + ' might be running.', cap(service[i]) + ' may still be operating.'])
+    .concat(
+      i
+        ? []
+        : [
+            'We should check the service before deciding.',
+            'The ferry service has not been confirmed.',
+            'We need to confirm whether the service is running.',
+          ],
+    );
+const facts: LearningError[] = [
+  'risk_source',
+  'risk_scope',
+  'risk_probability',
+  'risk_time',
+  'risk_location',
+  'risk_status',
+  'risk_inference',
+  'risk_evidence',
+];
+export const closure = write(
+  'notice',
+  'closure',
+  'closure',
+  'Precisa qué parte está cerrada. Puedes citar la fuente. El cierre ya está confirmado.',
+  facts,
+  [],
+  (i) =>
+    message(
+      'Informa el cierre confirmado de ' + locations[i] + '. Fuente oficial: ' + notices[i] + '.',
+      [
+        [closed(i)],
+        [
+          report(i).flatMap((n) => [
+            cap(n) + ' confirms that',
+            cap(n) + ' says',
+            cap(n) + ' says that',
+          ]),
+          closed(i).map((s) => s.toLowerCase()),
+        ],
+        [closed(i), possibility(i)],
+      ],
+    ),
+);
+export const gusts = write(
+  'notice',
+  'gusts',
+  'gusts',
+  'Mantén la hora y expresa posibilidad con may, might o could.',
+  facts,
+  [],
+  (i) => {
+    const forms = possibility(i);
+    return message(
+      'Según ' +
+        notices[i] +
+        ', podría haber ráfagas a ' +
+        when[i] +
+        '. Informa esa posibilidad con un modal.',
+      [
+        [forms],
+        [
+          report(i).flatMap((n) => [cap(n) + ' says', cap(n) + ' says that']),
+          forms.map((s) => s.toLowerCase()),
+        ],
+        [
+          ['At ' + hours[i] + ','],
+          forms.map((s) => s.toLowerCase().replace(' at ' + hours[i], '')),
+        ],
+        [forms, closed(i)],
+      ],
+      undefined,
+      [[['Gusts are possible at ' + hours[i] + '.']]],
+    );
+  },
+);
+export const unknown = write(
+  'notice',
+  'unknown',
+  'unknown',
+  'Indica qué falta comprobar. Un estado desconocido no confirma una suspensión.',
+  facts,
+  [],
+  (i) =>
+    one(
+      'No hay respuesta sobre ' +
+        serviceEs[i] +
+        '. Di que aún podría funcionar o que hay que verificar el servicio.',
+      uncertain(i),
+    ),
+);
+export const update = write(
+  'notice',
+  'update',
+  'update',
+  'Reúne los tres datos en un mensaje. No presentes las ráfagas como seguras ni el servicio como cancelado.',
+  facts,
+  [],
+  (i) =>
+    message(
+      'Envía un informe breve. Menciona en cualquier orden las posibles ráfagas a ' +
+        when[i] +
+        ', el cierre confirmado de ' +
+        locations[i] +
+        ' y la duda sobre ' +
+        serviceEs[i] +
+        '.',
+      [
+        [closed(i), possibility(i), uncertain(i)],
+        [possibility(i), closed(i), uncertain(i)],
+        [uncertain(i), closed(i), possibility(i)],
+        [uncertain(i), possibility(i), closed(i)],
+        [possibility(i), uncertain(i), closed(i)],
+        [closed(i), uncertain(i), possibility(i)],
+      ],
+    ),
+);
+export const follow = write(
+  'views',
+  'follow',
+  'follow',
+  'Pregunta a la guía por el estado actual. Después de whether usa sujeto y verbo.',
+  ['risk_scope', 'risk_status'],
+  ['question_order'],
+  (i) =>
+    one(
+      'Pregunta si ' +
+        locations[i] +
+        ' sigue cerrado. Puedes hacer una pregunta directa o pedir confirmación.',
+      exposed(i).flatMap((p) => [
+        'Is ' + p + ' still closed?',
+        'Can you confirm whether ' + p + ' is still closed?',
+        'Could you confirm if ' + p + ' is still closed?',
+        'Could you tell me whether ' + p + ' is still closed?',
+      ]),
+    ),
+);
+follow.storyReply = {
+  speaker: 'Guía',
+  line: line(
+    'Yes, the exposed section is still closed. The sheltered trail is open for now. I can’t promise it will stay open.',
+    'Sí, el tramo expuesto sigue cerrado. El sendero resguardado está abierto por ahora. No puedo prometer que seguirá así.',
+  ),
+};
+const concession: LearningError[] = [
+  'risk_concession',
+  'risk_scope',
+  'risk_status',
+  'risk_counter',
+  'risk_contrast',
+];
+const people = ['the group', 'the team', 'the class', 'the crew'];
+export const although = write(
+  'views',
+  'although',
+  'concede',
+  'Concede primero o al final que el lugar está abierto. El cansancio sigue siendo el argumento principal.',
+  concession,
+  ['risk_double'],
+  (i) => {
+    const a = open(i).flatMap((p) => [p + ' is open', p + ' is still open']);
+    const b = [people[i] + ' is already tired', people[i] + ' is tired'];
+    return message(
+      'Usa although para reconocer que ' +
+        routesEs[i] +
+        ' está abierto. Señala que ' +
+        people[i] +
+        ' ya está cansado.',
+      [
+        [a.map((s) => 'Although ' + s + ','), b.map((s) => s + '.')],
+        [b.map(cap), a.map((s) => 'although ' + s + '.')],
+      ],
+      undefined,
+      [
+        [a.map((s) => cap(s) + ','), b.map((s) => 'but ' + s + '.')],
+        [a.map((s) => 'Even though ' + s + ','), b.map((s) => s + '.')],
+      ],
+    );
+  },
+);
+export const whereas = write(
+  'views',
+  'whereas',
+  'contrast',
+  'Contrasta dos hechos con whereas. Cada estado debe conservar su lugar.',
+  concession,
+  [],
+  (i) => {
+    const a = open(i).map((p) => p + ' is open'),
+      b = exposed(i).map((p) => p + ' is closed');
+    const both = (word: string): Frame[] => [
+      [a.map((s) => cap(s) + ','), b.map((s) => word + ' ' + s + '.')],
+      [b.map((s) => cap(s) + ','), a.map((s) => word + ' ' + s + '.')],
+    ];
+    return message(
+      'Contrasta con whereas dos hechos: ' +
+        routesEs[i] +
+        ' está abierto y ' +
+        locations[i] +
+        ' está cerrado.',
+      both('whereas'),
+      undefined,
+      [...both('but'), ...both('while')],
+    );
+  },
+);
+export const even = write(
+  'views',
+  'even',
+  'even',
+  'Presenta la mejora como una posibilidad. El cierre sigue vigente.',
+  concession,
+  [],
+  (i) => {
+    const condition = [
+      'the sky clears',
+      'the rain stops',
+      'the wind changes',
+      'the weather improves',
+    ][i];
+    const outcome = [...exposed(i).map((p) => p + ' is still closed'), 'the closure still applies'];
+    return message(
+      'Usa even if con «' +
+        condition +
+        '». Aun en ese caso se mantiene el cierre de ' +
+        locations[i] +
+        '.',
+      [
+        [['Even if ' + condition + ','], outcome.map((s) => s + '.')],
+        [outcome.map(cap), ['even if ' + condition + '.']],
+      ],
+    );
+  },
+);
+export const propose = write(
+  'options',
+  'propose',
+  'propose',
+  'Propón una opción con un motivo o una condición. Todavía falta confirmar el servicio.',
+  ['risk_access', 'risk_alternative', 'risk_inference', 'risk_evidence'],
+  [],
+  (i) => {
+    const a = i ? ['the park', 'the park', 'the library', 'the garden'][i] : 'the sheltered trail';
+    return message(
+      'Elige una propuesta. ' +
+        (i
+          ? 'El grupo está cansado. Hay asientos y acceso sin escalones en ' +
+            a +
+            ' y no se ha confirmado ' +
+            serviceEs[i] +
+            '. '
+          : 'Usa el plano y el mensaje del grupo. ') +
+        'Puedes sugerir el lugar con asientos, usar el servicio solo si funciona o aplazar por cansancio. Empieza con We could.',
+      [
+        [
+          ['We could take', 'We could use'],
+          vehicle(i),
+          ["if it's running.", 'if the service is confirmed.', 'if it is operating.'],
+        ],
+        [
+          ['We could use', 'We could take'],
+          i ? [a] : open(i),
+          ['because it has seats.', 'because it has step-free access.'],
+        ],
+        [
+          ['We could postpone', 'We could put off'],
+          [trips[i]],
+          ['because the group is tired.', 'because we are tired.'],
+        ],
+      ],
+    );
+  },
+);
+replies(propose, 'Luz', [
+  [
+    "That's an option if the operator confirms our sailing. Let's ask.",
+    'Es una posibilidad si el operador confirma la salida. Preguntemos.',
+  ],
+  [
+    "The south entrance looks promising. Let's check for changes.",
+    'La entrada sur parece una buena opción. Revisemos si hay cambios.',
+  ],
+  [
+    "A rest would help. Let's check our alternatives before we agree.",
+    'Nos vendría bien descansar. Veamos las alternativas antes de decidir.',
+  ],
+]);
+const stopped = (i: number) =>
+  vehicle(i)
+    .flatMap((v) => [v + ' is suspended', v + ' is not running', v + ' is not operating'])
+    .concat(i ? [] : ['the ferry service is suspended', 'the service is suspended']);
+const delay = (i: number) => ['we will postpone ', 'we will put off '].map((p) => p + trips[i]);
+function conditional(intro: string, conditions: string[], actions: string[]): Frame[] {
+  return [
+    [conditions.map((c) => cap(intro) + ' ' + c + ','), actions.map((a) => a + '.')],
+    [actions.map(cap), conditions.map((c) => intro + ' ' + c + '.')],
+  ];
+}
+export const first = write(
+  'change',
+  'first',
+  'first',
+  'Usa if con presente y will con el verbo base. Puedes empezar por la consecuencia. En este ejercicio una suspensión deja el servicio sin funcionar.',
+  ['risk_reverse', 'risk_status', 'risk_scope'],
+  ['risk_first', 'risk_would'],
+  (i) =>
+    message(
+      'Acuerdo hipotético para una posibilidad real. Si suspenden ' +
+        serviceEs[i] +
+        ', aplazaremos ' +
+        tripsEs[i] +
+        '. Usa if y will. Puedes usar postpone o put off.',
+      conditional('if', stopped(i), delay(i)),
+      undefined,
+      conditional(
+        'unless',
+        vehicle(i).map((v) => v + ' is running'),
+        delay(i),
+      ),
+    ),
+);
+export const second = write(
+  'change',
+  'second',
+  'second',
+  'En la versión formal imagina que organizas la actividad con If I were. Usa would en la consecuencia.',
+  ['risk_reverse', 'risk_scope'],
+  ['risk_second', 'risk_would'],
+  (i) => {
+    const cond = ['i were organizing ' + trips[i]],
+      actions = [
+        'i would check ' + notices[i] + ' first',
+        'i would check the latest ' + notices[i].slice(4) + ' first',
+        'i would check the current ' + notices[i].slice(4) + ' first',
+      ];
+    const forms = (word: string) =>
+      conditional(
+        'if',
+        cond.map((c) => c.replace('were', word)),
+        actions,
+      ).map((frame) => frame.map((slot) => slot.map((s) => s.replace(/\bi\b/g, 'I'))));
+    return message(
+      'Si organizaras ' +
+        tripsEs[i] +
+        ', primero consultarías ' +
+        notices[i] +
+        '. Usa el registro formal con If I were organizing y would.',
+      forms('were'),
+      undefined,
+      forms('was'),
+    );
+  },
+);
+export const unless = write(
+  'change',
+  'unless',
+  'unless',
+  'Mantén la excepción. Sin servicio no se puede hacer el viaje.',
+  ['risk_unless', 'risk_reverse', 'risk_scope'],
+  ['risk_first'],
+  (i) => {
+    const v = vehicle(i),
+      actions = v.map((s) => 'we will take ' + s);
+    return message(
+      'Ya se confirmó ' +
+        serviceEs[i] +
+        ' en este ensayo. Di que lo tomarán a menos que suspendan el servicio. Usa unless y will.',
+      conditional('unless', ['the service is suspended'], actions),
+      undefined,
+      conditional('if', ['the service is not suspended'], actions),
+    );
+  },
+);
+export const precaution = write(
+  'change',
+  'precaution',
+  'precaution',
+  'Con in case la consulta se hace antes de saber si el servicio está suspendido.',
+  ['risk_precaution', 'risk_reverse', 'risk_scope'],
+  ['risk_first'],
+  (i) =>
+    message(
+      'Verificarán el servicio de ' + serviceEs[i] + ' por si está suspendido. Usa in case y will.',
+      conditional(
+        'in case',
+        ['it is suspended'],
+        vehicle(i).flatMap((s) => ['we will check ' + s, 'we will check ' + s + ' service']),
+      ),
+    ),
+);
+export const request = write(
+  'change',
+  'request',
+  'request',
+  'Pide una comprobación. La pregunta sola no confirma el servicio.',
+  ['risk_scope', 'risk_inference'],
+  ['question_order'],
+  (i) =>
+    one(
+      'Pide a la guía que compruebe si funciona ' + serviceEs[i] + '. Usa Can you o Could you.',
+      vehicle(i).flatMap((v) => [
+        'Could you check whether ' + v + ' is running?',
+        'Could you please check whether ' + v + ' is operating?',
+        'Can you check if ' + v + ' is running?',
+        'Could you check ' + v + ' service?',
+        'Can you check ' + v + ' service?',
+        'Could you check if ' + v + ' is operating?',
+      ]),
+    ),
+);
+request.storyReply = {
+  speaker: 'Guía',
+  line: line(
+    "I'll check the ferry service. If it's suspended, let's postpone the outing. Which sailing should I ask about?",
+    'Voy a consultar el ferry. Si se suspende, aplacemos la salida. ¿Qué horario te interesa?',
+  ),
+};
+export const dispatch = write(
+  'change',
+  'dispatch',
+  'request',
+  'Elige una salida concreta. Espera la respuesta del operador.',
+  ['risk_time', 'risk_scope'],
+  ['question_order'],
+  (i) =>
+    message(
+      'Pide consultar ' +
+        serviceEs[i] +
+        ' de las diez, las once o el mediodía. Usa Could you check the… o Is the… running?',
+      ["ten o'clock", "eleven o'clock", 'noon'].flatMap((t) => [
+        [
+          ['Could you check the', 'Can you check the', 'Could you please check the'],
+          [t],
+          vehicle(i).map((s) => s.slice(4) + '?'),
+        ],
+        [['Is the'], [t], vehicle(i).map((s) => s.slice(4) + ' running?')],
+      ]),
+    ),
+);
+replies(
+  dispatch,
+  'Guía',
+  [
+    [
+      "The operator confirms the ten o'clock ferry is running. There's a ramp and there are seats.",
+      'El operador confirma el ferry de las diez. Hay rampa y asientos.',
+    ],
+    [
+      "The operator says the eleven o'clock ferry is suspended. We can't take that sailing.",
+      'El operador informa que el ferry de las once está suspendido. No podemos tomarlo.',
+    ],
+    [
+      "The operator can't confirm the noon ferry yet. It may run, but we don't know.",
+      'El operador aún no confirma la salida del mediodía. Podría funcionar, pero no lo sabemos.',
+    ],
+  ],
+  [
+    [0, 1],
+    [2, 3],
+    [4, 5],
+  ],
+);
+const recommendations: LearningError[] = [
+  'risk_reverse',
+  'risk_alternative',
+  'risk_evidence',
+  'risk_inference',
+  'risk_access',
+  'risk_superseded',
+  'risk_status',
+];
+const openings = ['I would recommend', 'I recommend', 'I would suggest', 'I suggest'];
+const later = (i: number) => ['postponing ' + trips[i], 'putting off ' + trips[i]];
+const alternatives = (i: number) => vehicle(i).flatMap((v) => ['taking ' + v, 'using ' + v]);
+export const revise = write(
+  'decision',
+  'revise',
+  'revise',
+  'Usa Now o Given the latest advisory para actualizar la propuesta. Recomienda una opción con -ing y justifícala con because.',
+  recommendations,
+  ['risk_recommend', 'risk_would'],
+  (i) => {
+    const intro = [
+      'Now',
+      'Given the latest advisory,',
+      'Given the current advisory,',
+      'Based on the available evidence,',
+    ];
+    const propose = [intro, openings];
+    return message(
+      (i
+        ? 'Ya se confirmó ' +
+          serviceEs[i] +
+          (i === 3 ? ' con espacio para el grupo. ' : ' con asientos. ') +
+          'El grupo está cansado. '
+        : 'Revisa el mensaje de la guía. Solo puedes usar la salida consultada. ') +
+        'Actualiza tu propuesta con Now I recommend o Given the latest advisory, I suggest. Recomienda ' +
+        serviceEs[i] +
+        (i === 3 ? ' por el espacio' : ' por los asientos') +
+        ' solo si se confirmó o aplaza ' +
+        tripsEs[i] +
+        ' por el cansancio.',
+      [
+        [
+          ...propose,
+          alternatives(i),
+          i === 3
+            ? ['because it has room for the group.']
+            : ['because it has seats.', 'because we can rest on board.'],
+        ],
+        [
+          ...propose,
+          later(i),
+          [
+            'because the group is tired.',
+            'because we are tired.',
+            'because the group is already tired.',
+          ],
+        ],
+      ],
+    );
+  },
+);
+replies(revise, 'Sam', [
+  [
+    "But what if the ferry stops running? What's our backup?",
+    '¿Y si el ferry deja de funcionar? ¿Qué otra opción tenemos?',
+  ],
+  [
+    "But the sky is clear now. Why can't we take the shorter trail?",
+    'Pero ya está despejado. ¿Por qué no podemos ir por el sendero más corto?',
+  ],
+]);
+const objections = [
+  'the sky is clear',
+  'the rain has stopped',
+  'the wind is light',
+  'the weather has improved',
+];
+const reason = (i: number) => exposed(i).flatMap((p) => [p + ' is still closed', p + ' is closed']);
+export const defend = write(
+  'decision',
+  'defend',
+  'defend',
+  'Contesta la objeción concreta. Reconoce una ventaja y presenta la restricción o la medida de respaldo.',
+  [...recommendations, 'risk_counter', 'risk_concession'],
+  ['risk_double', 'risk_first'],
+  (i) =>
+    message(
+      (i
+        ? 'Sam pregunta qué harán si el servicio se interrumpe. '
+        : 'Responde a Sam según tu recomendación. ') +
+        'Con although reconoce que el servicio funciona y añade que aplazarán ' +
+        tripsEs[i] +
+        ' si se suspende.' +
+        (i
+          ? ''
+          : ' Si decidiste aplazar, reconoce el cielo despejado y recuerda el cierre del tramo expuesto.'),
+      [
+        [
+          vehicle(i).flatMap((v) => [
+            'Although ' + v + ' is running,',
+            'Although ' + v + ' is operating,',
+          ]),
+          delay(i),
+          ['if the service is suspended.', 'if it stops running.'],
+        ],
+        [
+          delay(i).map(cap),
+          ['if the service is suspended', 'if it stops running'],
+          vehicle(i).flatMap((v) => [
+            'although ' + v + ' is running.',
+            'although ' + v + ' is operating.',
+          ]),
+        ],
+        ...(!i
+          ? [
+              [['Although ' + objections[i] + ','], reason(i).map((s) => s + '.')],
+              [reason(i).map(cap), ['although ' + objections[i] + '.']],
+            ]
+          : []),
+      ],
+    ),
+);
+const change = [
+  'the service changes',
+  'the lift stops working',
+  'the ramp closes',
+  'the weather changes',
+];
+const checks = [
+  'we should reassess the plan',
+  'we should review the decision again',
+  'we should reassess our decision',
+];
+export const trigger = write(
+  'decision',
+  'trigger',
+  'trigger',
+  'Indica con if qué cambio obliga a volver a evaluar el acuerdo.',
+  ['risk_trigger', 'risk_reverse', 'risk_time'],
+  ['risk_first'],
+  (i) =>
+    message(
+      'Propón volver a revisar el plan si ' +
+        [
+          'cambia el servicio',
+          'el ascensor deja de funcionar',
+          'cierran la rampa',
+          'cambia el tiempo',
+        ][i] +
+        '. Usa we should y reassess o review the decision again.',
+      conditional('if', [change[i]], checks),
+    ),
+);
+trigger.storyReply = {
+  speaker: 'Luz',
+  line: line(
+    "We agree. Let's review our decision if the service changes. Please send the update to the team.",
+    'De acuerdo. Revisemos la decisión si cambia el servicio. Avisa al resto del equipo.',
+  ),
+};
+export const notify = write(
+  'decision',
+  'notify',
+  'notify',
+  'Primer párrafo: da el motivo. Segundo: comunica el acuerdo y cuándo revisarlo. Separa los párrafos con una línea en blanco.',
+  [...recommendations, 'risk_trigger', 'risk_grouping', 'risk_paragraph'],
+  [],
+  (i) => {
+    const review = conditional('if', [change[i]], checks);
+    const forms: Frame[] = [];
+    for (const [why, what] of [
+      [
+        vehicle(i).flatMap((v) => [cap(v) + ' is running.', cap(v) + ' is operating.']),
+        vehicle(i).map((v) => 'We agreed to take ' + v + '.'),
+      ],
+      [
+        ['The group is tired.', 'We are tired.'],
+        ['We agreed to postpone ' + trips[i] + '.', 'We agreed to put off ' + trips[i] + '.'],
+      ],
+    ]) {
+      for (const cond of review) forms.push([why, what, ...cond]);
+    }
+    const m = message(
+      (i
+        ? 'Ensayo: se acordó tomar ' + serviceEs[i] + ', que está en servicio. '
+        : 'Informa a quien faltó. Respeta el acuerdo. ') +
+        'Dos párrafos con una línea en blanco. Primero indica que ' +
+        serviceEs[i] +
+        ' funciona' +
+        (i ? '' : ' o que el grupo está cansado si aplazaron') +
+        '. Luego escribe We agreed to y la acción. Agrega que deben revisar el plan si ' +
+        [
+          'cambia el servicio',
+          'el ascensor deja de funcionar',
+          'cierran la rampa',
+          'cambia el tiempo',
+        ][i] +
+        '.',
+      i ? forms.slice(0, 2) : forms,
+    );
+    return { ...m, answers: m.answers.map((a) => a.replace('. ', '.\n\n')) };
+  },
+);
+notify.storyReply = {
+  speaker: 'Sam',
+  line: line(
+    'Thanks for the update. The team has the plan and knows when to check again.',
+    'Gracias por avisar. El equipo tiene el plan y sabe cuándo volver a consultarlo.',
+  ),
+};
+const rooms = ['hall', 'studio', 'library', 'school'];
+const equipment = ['a ramp', 'a lift', 'seats', 'a ground floor entrance'];
+export const askRoom = write(
+  'event',
+  'askRoom',
+  'askRoom',
+  'Usa Does con have o pide confirmar con whether y has.',
+  ['risk_access', 'risk_location'],
+  ['question_order'],
+  (i) =>
+    one(
+      'Consulta a la administración si hay ' +
+        [
+          'rampa en el salón',
+          'ascensor en el estudio',
+          'asientos en la biblioteca',
+          'entrada en planta baja en la escuela',
+        ][i] +
+        '.',
+      [
+        'Does the ' + rooms[i] + ' have ' + equipment[i] + '?',
+        'Could you confirm whether the ' + rooms[i] + ' has ' + equipment[i] + '?',
+        'Can you confirm whether the ' + rooms[i] + ' has ' + equipment[i] + '?',
+        (i === 2 ? 'Are there ' : 'Is there ') + equipment[i] + ' in the ' + rooms[i] + '?',
+      ],
+    ),
+);
+askRoom.storyReply = {
+  speaker: 'Guía',
+  line: line(
+    'I have the answer from the center. The hall has a ramp for both sessions. You can book it until noon.',
+    'Tengo la respuesta del centro. El salón tiene rampa para ambos turnos. Puedes reservarlo hasta el mediodía.',
+  ),
+};
+export const capacity = write(
+  'event',
+  'capacity',
+  'move',
+  'Di en cuántos grupos dividirías a las personas. Asegúrate de que todos puedan participar.',
+  ['risk_access', 'risk_scope', 'risk_alternative'],
+  [],
+  (i) =>
+    one(
+      'Hay ' +
+        ['veinte', 'doce', 'dieciséis', 'diez'][i] +
+        ' visitantes y dos turnos de igual tamaño. Propón dividir el grupo en dos con We can split…',
+      ['the group', 'the visitors', 'the class'].map(
+        (g) =>
+          'We can split ' + g + ' into two groups of ' + ['ten', 'six', 'eight', 'five'][i] + '.',
+      ),
+    ),
+);
+export const move = write(
+  'event',
+  'move',
+  'move',
+  'Elige un espacio para ambos turnos o conserva al grupo unido en otra fecha.',
+  ['risk_scope', 'risk_access', 'risk_alternative'],
+  [],
+  (i) =>
+    message(
+      'Propón reservar ' +
+        ['el salón', 'el estudio', 'la biblioteca', 'la escuela'][i] +
+        ' para dos turnos o aplazar el evento para que todos asistan juntos. Usa We could.',
+      [
+        [
+          ['We could book', 'We could use'],
+          ['the ' + rooms[i]],
+          ['for two sessions.', 'for both sessions.'],
+        ],
+        [
+          ['We could postpone the event', 'We could put off the event'],
+          ['so everyone can attend together.', 'so the group can stay together.'],
+        ],
+      ],
+    ),
+);
+replies(move, 'Guía', [
+  [
+    'Leo would like a single session. Why split the group instead of inviting everyone at once?',
+    'Leo preferiría un solo turno. ¿Por qué dividir al grupo en vez de invitar a todos a la vez?',
+  ],
+  [
+    'Mia can offer two sessions today. Why wait for another date?',
+    'Mia puede ofrecer dos turnos hoy. ¿Por qué esperar otra fecha?',
+  ],
+]);
+export const objection = write(
+  'event',
+  'objection',
+  'objection',
+  'Concede el argumento contrario y explica el límite de cupo o la preferencia del grupo.',
+  ['risk_counter', 'risk_source', 'risk_access', 'risk_concession', 'risk_alternative'],
+  ['risk_double'],
+  (i) =>
+    message(
+      (i ? 'Se propusieron dos turnos. ' : 'Responde a la objeción de la guía con although. ') +
+        'Si dividiste al grupo, reconoce que Leo prefiere un turno y explica que el lugar solo admite a ' +
+        ['doce', 'diez', 'ocho', 'seis'][i] +
+        '.' +
+        (i ? '' : ' Si aplazaste, reconoce que hay dos turnos pero Leo prefiere uno.'),
+      [
+        [
+          ['Although Leo prefers one session,', 'Although Leo would prefer a single session,'],
+          [
+            'the ' + rooms[i] + ' only holds ' + ['twelve', 'ten', 'eight', 'six'][i] + ' people.',
+            'the ' + rooms[i] + ' holds only ' + ['twelve', 'ten', 'eight', 'six'][i] + ' people.',
+          ],
+        ],
+        ...(!i
+          ? [
+              [
+                ['Although two sessions are available,', 'Although we can book two sessions,'],
+                ['Leo prefers one session.', 'Leo would prefer a single session.'],
+              ],
+            ]
+          : []),
+      ],
+    ),
+);
+objection.storyReply = {
+  speaker: 'Guía',
+  line: line(
+    'New message from the center at ten. The hall is down to one session. The library can now take all twenty on the ground floor, with a ramp. Book before noon.',
+    'Mensaje del centro a las diez. Solo queda un turno en el salón. La biblioteca ahora recibe a las veinte personas en planta baja y tiene rampa. Reserva antes del mediodía.',
+  ),
+};
+const spaces = ['library', 'school', 'studio', 'hall'];
+const numbers = ['twenty', 'twelve', 'sixteen', 'ten'];
+export const amend = write(
+  'event',
+  'amend',
+  'amend',
+  'Actualiza la sede con suggest y -ing. Explica el cupo o el motivo para aplazar.',
+  recommendations,
+  ['risk_recommend'],
+  (i) =>
+    message(
+      'Se perdió un turno. Sugiere reservar ' +
+        ['la biblioteca', 'la escuela', 'el estudio', 'el salón'][i] +
+        ' porque caben ' +
+        ['veinte', 'doce', 'dieciséis', 'diez'][i] +
+        ' personas o aplazar para conservar al grupo unido. Usa I suggest.',
+      [
+        [
+          ['I suggest booking', 'I would suggest booking'],
+          ['the ' + spaces[i]],
+          [
+            'because it holds ' + numbers[i] + ' people.',
+            'because it can take ' + numbers[i] + ' people.',
+          ],
+        ],
+        [
+          [
+            'I suggest postponing the event',
+            'I would suggest putting off the event',
+            'I would suggest postponing the event',
+            'I suggest putting off the event',
+          ],
+          ['so everyone can attend together.', 'so the group can stay together.'],
+        ],
+      ],
+    ),
+);
+replies(amend, 'Guía', [
+  [
+    'Mia booked the library before noon. Please tell the visitors where to meet.',
+    'Mia reservó la biblioteca antes del mediodía. Avisa a los visitantes dónde se reunirán.',
+  ],
+  [
+    'Mia agreed to wait for a new date. Please tell the visitors the event is postponed.',
+    'Mia aceptó esperar otra fecha. Avisa a los visitantes que el evento se aplazó.',
+  ],
+]);
+export const announce = write(
+  'event',
+  'announce',
+  'announce',
+  'Indica a los visitantes el lugar acordado o que se aplazó el evento. Evita anunciar una cancelación.',
+  ['risk_alternative', 'risk_location', 'risk_status'],
+  [],
+  (i) =>
+    message(
+      (i ? 'Se reservó ' + spaces[i] + '. ' : 'Respeta el mensaje de Mia. ') +
+        'Pide a los visitantes que se reúnan en la sede en planta baja con Please meet…' +
+        (i ? '' : ' o informa que se aplazó el evento y pide esperar otra fecha.'),
+      [
+        [['Please meet us at', 'Please meet at'], ['the ' + spaces[i]], ['on the ground floor.']],
+        ...(!i
+          ? [
+              [
+                ['The event is postponed.', 'We have postponed the event.'],
+                ['Please wait for a new date.'],
+              ],
+            ]
+          : []),
+      ],
+    ),
+);

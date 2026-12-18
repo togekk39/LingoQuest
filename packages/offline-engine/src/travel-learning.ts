@@ -104,6 +104,39 @@ export const learningErrorFeedback: Record<LearningError, string> = {
   timeline_status: 'Revisa si la situación continúa o si solo mencionaste un hecho que terminó.',
   timeline_frequency:
     'Compara la frecuencia. Un episodio, una actividad intermitente y una actividad constante son distintos.',
+  risk_probability: 'Distingue una posibilidad de un pronóstico probable y de un hecho confirmado.',
+  risk_source:
+    'Comprueba quién dio el dato. Una opinión no sustituye el aviso de la fuente responsable.',
+  risk_inference:
+    'No des por hecho lo que todavía no se confirmó. Tampoco deduzcas que se canceló.',
+  risk_location: 'Revisa el lugar al que se aplica el aviso.',
+  risk_time: 'Compara la hora de emisión con la hora en que ocurre el cambio.',
+  risk_scope: 'Revisa qué tramo, servicio o grupo abarca el aviso.',
+  risk_status: 'Revisa el estado vigente. Una demora no equivale a una suspensión.',
+  risk_contrast: 'Contrasta los dos hechos con whereas sin intercambiar sus protagonistas.',
+  risk_concession:
+    'Reconoce la ventaja real con although. Even if plantea una posibilidad que no cambia la conclusión.',
+  risk_double: 'Con although ya expresaste la concesión. Quita el segundo conector but.',
+  risk_first: 'Para esta condición futura usa presente después de if y will en la consecuencia.',
+  risk_second: 'Para imaginar otra situación usa If I were y would en el resultado.',
+  risk_would: 'Después de would usa el verbo base, sin to. Reserva would para la consecuencia.',
+  risk_recommend: 'Después de recommend o suggest usa un verbo en -ing o una oración con sujeto.',
+  risk_unless:
+    'Unless introduce la excepción. Comprueba si cambiaste el sentido al negar dos veces.',
+  risk_precaution:
+    'In case explica por qué te preparas de antemano. If señala qué desencadena la acción.',
+  risk_reverse:
+    'Comprueba en qué situación se toma la medida. Conserva la condición y la consecuencia.',
+  risk_access: 'Comprueba el acceso sin escalones, el tiempo a pie y los lugares disponibles.',
+  risk_alternative:
+    'Elige una alternativa compatible con los datos que recibiste y con tu propuesta vigente.',
+  risk_superseded: 'La información cambió. Descarta la opción que ya no cumple las condiciones.',
+  risk_evidence: 'Vincula la propuesta con un dato pertinente y conserva su grado de certeza.',
+  risk_counter: 'Reconoce la objeción antes de justificar tu decisión.',
+  risk_trigger: 'Indica el cambio concreto que te haría volver a evaluar la decisión.',
+  risk_grouping:
+    'Agrupa por tema. Separa la información de la propuesta y deja la condición con su consecuencia.',
+  risk_paragraph: 'Deja una línea en blanco entre las partes del mensaje.',
   gallery_person: 'Comprueba quién habla, a quién se dirige y a quién se refiere el pronombre.',
   gallery_scope: 'Distingue el objeto, el uso privado, la exhibición y el permiso para publicar.',
   gallery_status: 'Pendiente no equivale a rechazado, terminado ni aprobado.',

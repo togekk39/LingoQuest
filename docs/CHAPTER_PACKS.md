@@ -438,3 +438,20 @@ npm run voices:verify
 npm run packs:chapters -- --verify
 npm run tokyo:verify
 ```
+
+### Sydney · Catalog v41
+
+Use the candidate code and pinned Kokoro environment in a staging tree with v40 as its last catalog. Keep Australia reference 19 and Voice 2 records. Render only requests without a compatible recording. For a split render, supply the candidate directories together to the publisher. See [Sydney validation](PHASE_5D_SYDNEY_VALIDATION.md).
+
+```sh
+CHAPTER_PACK_REVISION=20 npm run packs:chapters -- --chapter=australia --core-only
+npm run --silent voices:audit -- --requirements --staged-sydney=apps/mobile/public/chapter-packs/20/australia.json > work/sydney.json
+node -e "console.log(JSON.stringify(require('./work/sydney.json').filter(r=>!r.previousAssetSha256)))" > work/render-sydney.json
+python3 -B scripts/render-voice.py --models-dir work/models --requirements work/render-sydney.json --output work/sydney-candidates
+npx tsx scripts/publish-sydney-voice.ts work/sydney.json work/sydney-candidates
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+npm run sydney:verify
+```

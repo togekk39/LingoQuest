@@ -690,7 +690,11 @@ for (const reverse of [false, true]) {
       await choice(page, 'close');
       await page.getByTestId('story-handoff-australia').click();
       await expect(page.getByTestId('chapter-lesson-australia')).toBeVisible();
-      await expect(page.getByRole('button', exact(adventure))).toHaveCount(0);
+      await expect(page.getByRole('button', exact(adventure))).toBeVisible();
+      await click(page, adventure);
+      await expect(page.getByTestId('story-hotspot-sydney-incoming')).toBeVisible();
+      await expect(page.getByTestId('story-hotspot-sydney-walk-in')).toHaveCount(0);
+      await close(page);
       await close(page);
       const backup = await backupRoundTrip(page);
       expect(backup.chapterProgress?.tokyo.travel.gallery).toEqual(saved.travel.gallery);

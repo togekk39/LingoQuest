@@ -1,0 +1,242 @@
+import {
+  exercisePhraseKey,
+  judgeAnswer,
+  matchMessageFrame,
+  type LearningError,
+  type Answer,
+} from '@lingoquest/contracts';
+import type { TravelExerciseStep } from './travel-content';
+import type { ScenarioVerdict } from './scenario';
+import { rpgAnswerTargets } from './rpg-answer-evidence';
+import { learningErrorFeedback } from './travel-learning';
+
+// Diagnose a local change only when the entire repaired answer fits the prompt.
+// Solo diagnostica un cambio local si la respuesta corregida satisface toda la consigna.
+type Repair = [LearningError, RegExp, ...string[]];
+const repairs: Repair[] = [
+  ['risk_source', /\b(?:sam|luz|mia|the guide)\b/, 'leo'],
+  [
+    'risk_status',
+    /\bthe (group|team|class|crew) (?:is not tired|cannot participate|is unable to participate)\b/,
+    'the $1 is tired',
+  ],
+  ['risk_double', /\bbut /, ''],
+  ['risk_first', /\bwill (?:be|is) (suspended|running|not running|not operating)\b/, 'is $1'],
+  ['risk_first', /\bif (the \w+) will (change|close|stop)\b/, 'if $1 $2s'],
+  ['risk_first', /\bwe (would |will to )?(postpone|put off|take|check)\b/, 'we will $2'],
+  ['risk_would', /\bwould to /, 'would '],
+  ['risk_second', /\bif i (am|would be|will be) organizing/, 'if i were organizing'],
+  ['risk_second', /\bi will check/, 'i would check'],
+  [
+    'risk_recommend',
+    /\b(recommend|suggest) (?:to )?(take|use|postpone|book|put off)\b/,
+    '$1 taking',
+    '$1 using',
+    '$1 postponing',
+    '$1 booking',
+    '$1 putting off',
+  ],
+  [
+    'question_order',
+    /\bwhether is (the (?:exposed section|bridge|beach|park|bus|train|lift|ferry))\b/,
+    'whether $1 is',
+  ],
+  ['question_order', /\bdoes (the \w+) has\b/, 'does $1 have'],
+  [
+    'risk_source',
+    /\b(?:sam|luz|mia|leo|the operator|the radio|the guide|the forecast) (says|confirms)\b/,
+    'the advisory $1',
+    'the notice $1',
+    'the bulletin $1',
+    'the report $1',
+  ],
+  [
+    'risk_probability',
+    /\b(?:might be|may be|could be|is probably|is likely to be) closed\b/,
+    'is closed',
+  ],
+  [
+    'risk_probability',
+    /\b(?:will definitely|will|must|are expected to|are certain to) (occur|hit)\b/,
+    'could $1',
+  ],
+  ['risk_probability', /\bthere (?:will|will definitely|must) be gusts\b/, 'there might be gusts'],
+  [
+    'risk_status',
+    /\b(?:is (?:probably )?open|is crowded|is safe|is not closed|has been opened|is closed)\b/,
+    'is closed',
+    'is open',
+  ],
+  [
+    'risk_scope',
+    /\b(?:entire coastal route|whole trail|sheltered trail|sheltered route|exposed section|trail|park|bridge|beach|library|studio|garden)\b/,
+    'exposed section',
+    'sheltered trail',
+    'bridge',
+    'beach',
+    'park',
+    'library',
+    'studio',
+    'garden',
+  ],
+  [
+    'risk_location',
+    /\b(?:hall|studio|library|school|garden|park)\b/,
+    'hall',
+    'studio',
+    'library',
+    'school',
+  ],
+  ['risk_time', /\b(?:eleven|ten|noon|two|nine|three|midnight)\b/, 'eleven', 'ten', 'noon', 'two'],
+  [
+    'risk_unless',
+    /\b(?:if|unless) the service is (not )?suspended\b/,
+    'unless the service is suspended',
+  ],
+  ['risk_precaution', /\b(if|unless|when) it is suspended\b/, 'in case it is suspended'],
+  ['risk_status', /\b(?:delayed|canceled|cancelled|crowded)\b/, 'suspended'],
+  ['risk_reverse', /\bis (?:running|operating|not suspended)\b/, 'is suspended'],
+  ['risk_reverse', /\b(?:we will not|we would not|we should not) /, 'we will ', 'we should '],
+  [
+    'risk_reverse',
+    /\b(?:take it|take the (?:harbor )?ferry|cancel the (?:outing|trip|walk|workshop))\b/,
+    'postpone the outing',
+    'postpone the trip',
+    'postpone the walk',
+    'postpone the workshop',
+  ],
+  ['risk_reverse', /\bunless /, 'if '],
+  [
+    'risk_reverse',
+    /\b(?:not recommend|not suggest|canceling)\b/,
+    'recommend',
+    'suggest',
+    'postponing',
+  ],
+  ['risk_concession', /\b(?:although|even if|whereas)\b/, 'although', 'even if'],
+  ['risk_contrast', /\b(?:although|even if)\b/, 'whereas'],
+  [
+    'risk_access',
+    /\b(?:ten|six|five|eight|twelve|twenty|sixteen)\b/,
+    'ten',
+    'six',
+    'five',
+    'eight',
+    'twelve',
+    'twenty',
+    'sixteen',
+  ],
+  [
+    'risk_inference',
+    /\b(?:is (?:definitely )?running|has been cancel(?:l)?ed|is suspended|is not running|is confirmed)\b/,
+    'might still be running',
+    'has not been confirmed',
+  ],
+];
+export function riskFailure(
+  step: TravelExerciseStep,
+  answer: Answer,
+  error: LearningError,
+): ScenarioVerdict {
+  const grammar = step.errorTargets?.[error]?.some((t) => t.dimension === 'grammar_production');
+  const outcome = grammar || step.exercise.options ? 'incorrect' : 'context_mismatch';
+  return {
+    outcome,
+    error,
+    feedbackEs: learningErrorFeedback[error] + ' ' + step.exercise.feedbackEs,
+    targets: rpgAnswerTargets(step, answer, outcome, error),
+  };
+}
+function diagnose(step: TravelExerciseStep, key: string): LearningError | undefined {
+  const ex = step.exercise;
+  const norm = (s: string) => exercisePhraseKey(ex, s);
+  const frames =
+    ex.messageFrames
+      ?.slice(0, ex.acceptedAnswers.length)
+      .map((f) => f.map((slot) => slot.map(norm))) ?? [];
+  const matches = (text: string) => !!matchMessageFrame(text, frames, (x) => x, true);
+  const tests = (e: LearningError) => !!step.errorTargets?.[e];
+  if (
+    tests('risk_first') &&
+    /\bif the (?:harbou?r )?(?:ferry|train|bus|lift) will be suspended we will wait$/.test(key)
+  )
+    return 'risk_first';
+  const located = key.match(/ (?:at|in|near) (?:sydney|wellington|tokyo|circular quay)$/);
+  if (tests('risk_location') && located && matches(key.slice(0, located.index)))
+    return 'risk_location';
+  if (
+    tests('risk_time') &&
+    /^gusts are expected at (ten|eleven|two|noon)$/.test(key) &&
+    !matches(key.replace('are expected', 'may occur'))
+  )
+    return 'risk_time';
+  for (const [error, pattern, ...fixes] of repairs) {
+    if (!tests(error)) continue;
+    for (const m of key.matchAll(new RegExp(pattern, 'g'))) {
+      for (const fix of fixes) {
+        const replacement = fix.replace(/\$(\d)/g, (_, n) => m[Number(n)] ?? '');
+        if (matches(key.slice(0, m.index) + replacement + key.slice(m.index + m[0].length)))
+          return error;
+      }
+    }
+  }
+  if (
+    tests('risk_status') &&
+    / (?:is (?:definitely )?open|is closed|is suspended|is running|is safe|has been cancelled)$/.test(
+      key,
+    )
+  ) {
+    const suffix = key.match(
+      / (?:but |and )?the (?:exposed section|sheltered trail|ferry|bus|service|park|bridge|beach|lift|train) (?:is (?:definitely )?open|is closed|is suspended|is running|is safe|has been cancelled)$/,
+    );
+    if (suffix && matches(key.slice(0, suffix.index))) return 'risk_status';
+  }
+  for (const frame of frames) {
+    if (frame.length < 2) continue;
+    for (let n = 0; n < frame.length; n++) {
+      if (!matchMessageFrame(key, [frame.filter((_, i) => i !== n)], (x) => x, true)) continue;
+      if (tests('risk_counter') && n === 0) return 'risk_counter';
+      if (tests('risk_trigger') && (n >= 2 || frame[n][0].startsWith('if '))) return 'risk_trigger';
+      if (tests('risk_evidence')) return 'risk_evidence';
+    }
+    if (
+      tests('risk_trigger') &&
+      frame.length === 4 &&
+      matchMessageFrame(key, [frame.slice(0, 2)], (x) => x, true)
+    )
+      return 'risk_trigger';
+  }
+}
+export function assessRisk(step: TravelExerciseStep, answer: Answer): ScenarioVerdict {
+  const ex = step.exercise,
+    raw = answer.text ?? '';
+  let outcome = judgeAnswer(ex, answer);
+  const norm = (s: string) => exercisePhraseKey(ex, s);
+  if (outcome === 'target' && step.id.startsWith('sydney-notify')) {
+    const parts = raw.trim().split(/\r?\n\s*\r?\n/);
+    if (parts.length === 1) return riskFailure(step, answer, 'risk_paragraph');
+    if (
+      parts.length !== 2 ||
+      !ex.messageFrames?.some(
+        (f) =>
+          matchMessageFrame(norm(parts[0]), [f.slice(0, 1)], norm) &&
+          matchMessageFrame(norm(parts[1]), [f.slice(1)], norm),
+      )
+    )
+      return riskFailure(step, answer, 'risk_grouping');
+  }
+  if (outcome === 'incorrect') {
+    const error = ex.options
+      ? ex.learning?.optionErrors?.[answer.optionId ?? '']
+      : diagnose(step, norm(raw));
+    if (error) return riskFailure(step, answer, error);
+    outcome = 'ungradable';
+  }
+  const feedbackEs =
+    outcome === 'ungradable'
+      ? 'No pude verificar el mensaje completo. ' + ex.feedbackEs
+      : outcome === 'communication_only'
+        ? ex.communicationOnly?.feedbackEs
+        : undefined;
+  return { outcome, targets: rpgAnswerTargets(step, answer, outcome), feedbackEs };
+}

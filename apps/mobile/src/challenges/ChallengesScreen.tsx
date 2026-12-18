@@ -865,16 +865,22 @@ export function ChallengesScreen({
               <JournalLeaf compact kind="postcard" style={s.passage}>
                 <JournalArt source={illustrations.writing} aspectRatio={4.8} />
                 <SmallLabel>
-                  {run.question.id === 'singapore-reading-2'
+                  {['singapore-reading-2', 'sydney-reading-0'].includes(run.question.id)
                     ? 'ESCUCHA O LEE EL AVISO'
                     : 'LEE CON ATENCIÓN'}
                 </SmallLabel>
-                {/^(singapore|tokyo)-reading-/.test(run.question.id) ? (
+                {/^(singapore|tokyo|sydney)-reading-/.test(run.question.id) ? (
                   <ChallengeReading
-                    chapterId={run.question.id.split('-')[0]}
+                    chapterId={
+                      run.question.id.startsWith('sydney-')
+                        ? 'australia'
+                        : run.question.id.split('-')[0]
+                    }
                     key={run.question.id}
                     phrase={run.question.passage}
-                    listenFirst={run.question.id === 'singapore-reading-2'}
+                    listenFirst={['singapore-reading-2', 'sydney-reading-0'].includes(
+                      run.question.id,
+                    )}
                     passageStyle={s.passageText}
                   />
                 ) : (

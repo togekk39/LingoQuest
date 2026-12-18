@@ -1,5 +1,6 @@
 import { hasTokyoCorrections, migrateTokyoEvidence } from './tokyo-core7';
 import { hasSingaporeCorrections, migrateSingaporeEvidence } from './singapore-core7';
+import { assessRisk } from './risk-assessment';
 import { assessGallery } from './gallery-assessment';
 import { assessTimeline } from './timeline-assessment';
 import { assessBriefing } from './briefing-assessment';
@@ -82,6 +83,7 @@ import {
   cairoSingaporeHandoff,
   singaporeTokyoHandoff,
   tokyoSydneyHandoff,
+  sydneyWellingtonHandoff,
   salvadorLisbonHandoff,
 } from './travel-route';
 import {
@@ -211,6 +213,7 @@ import {
   PARIS_TRAVEL_TRACK,
   CAIRO_TRAVEL_TRACK,
   TOKYO_TRAVEL_TRACK,
+  SYDNEY_TRAVEL_TRACK,
   SINGAPORE_TRAVEL_TRACK,
   HONG_KONG_TRAVEL_TRACK,
   MIAMI_TRAVEL_TRACK,
@@ -272,6 +275,7 @@ export {
   istanbulCairoHandoff,
   cairoSingaporeHandoff,
   tokyoSydneyHandoff,
+  sydneyWellingtonHandoff,
   singaporeTokyoHandoff,
   type Destination,
   type HomeCountry,
@@ -1565,6 +1569,7 @@ export class OfflineEngine {
     const scenarioVerdict: ScenarioVerdict | undefined =
       context.scenarioVerdict ??
       (context.authored?.step.scenarioTurn ||
+      context.authored?.step.riskTurn ||
       context.authored?.step.galleryTurn ||
       context.authored?.step.followupTurn ||
       context.authored?.step.briefingTurn ||
@@ -1575,19 +1580,21 @@ export class OfflineEngine {
             outcome: 'ungradable' as const,
             feedbackEs: 'Abre el encuentro para continuar esta conversación.',
           }
-        : context.authored && exercise.projectEnglish
-          ? assessGallery(context.authored.step, parsed.answer)
-          : context.authored && exercise.timelineEnglish
-            ? assessTimeline(context.authored.step, parsed.answer)
-            : context.authored && exercise.briefingEnglish
-              ? assessBriefing(context.authored.step, parsed.answer)
-              : context.authored && exercise.lodgingEnglish
-                ? assessLodging(context.authored.step, parsed.answer)
-                : context.authored && exercise.museumEnglish
-                  ? assessMuseum(context.authored.step, parsed.answer)
-                  : context.authored && exercise.transportForms
-                    ? assessTransport(context.authored.step, parsed.answer)
-                    : undefined);
+        : context.authored && exercise.id.startsWith('sydney-') && !exercise.ungradable
+          ? assessRisk(context.authored.step, parsed.answer)
+          : context.authored && exercise.projectEnglish
+            ? assessGallery(context.authored.step, parsed.answer)
+            : context.authored && exercise.timelineEnglish
+              ? assessTimeline(context.authored.step, parsed.answer)
+              : context.authored && exercise.briefingEnglish
+                ? assessBriefing(context.authored.step, parsed.answer)
+                : context.authored && exercise.lodgingEnglish
+                  ? assessLodging(context.authored.step, parsed.answer)
+                  : context.authored && exercise.museumEnglish
+                    ? assessMuseum(context.authored.step, parsed.answer)
+                    : context.authored && exercise.transportForms
+                      ? assessTransport(context.authored.step, parsed.answer)
+                      : undefined);
     const outcome = scenarioVerdict?.outcome ?? judgeAnswer(exercise, parsed.answer, playerName);
     const needsStatement =
       !scenarioVerdict &&
@@ -1749,7 +1756,7 @@ export class OfflineEngine {
             ? playerName
               ? spellingModel(playerName)
               : exercise.spelling.model
-            : displayedAnswer(exercise);
+            : (scenarioVerdict?.model ?? displayedAnswer(exercise));
     let visited = own(state.visitedExercises, lesson.id);
     if (!visited) {
       visited = [];
@@ -2053,6 +2060,8 @@ export class OfflineEngine {
         );
       });
     const travelView = (travel: TravelState): TravelState => {
+      if (travel.active && travel.risk)
+        travel = { ...travel, active: { ...travel.active, risk: travel.risk } };
       if (travel.active && travel.gallery)
         travel = { ...travel, active: { ...travel.active, gallery: travel.gallery } };
       if (travel.active && travel.followup)
@@ -2412,6 +2421,7 @@ export class OfflineEngine {
         cairoSingaporeHandoff,
         singaporeTokyoHandoff,
         tokyoSydneyHandoff,
+        sydneyWellingtonHandoff,
       ].find(
         ({ destinationId }) =>
           destinationId === activeChapter.id &&
@@ -3891,7 +3901,8 @@ export class OfflineEngine {
                 id === PARIS_TRAVEL_TRACK ||
                 id === CAIRO_TRAVEL_TRACK ||
                 id === SINGAPORE_TRAVEL_TRACK ||
-                id === TOKYO_TRAVEL_TRACK;
+                id === TOKYO_TRAVEL_TRACK ||
+                id === SYDNEY_TRAVEL_TRACK;
               return [
                 {
                   id,
@@ -3997,6 +4008,7 @@ export class OfflineEngine {
               PARIS_TRAVEL_TRACK,
               CAIRO_TRAVEL_TRACK,
               TOKYO_TRAVEL_TRACK,
+              SYDNEY_TRAVEL_TRACK,
               SINGAPORE_TRAVEL_TRACK,
             ]),
           ),
@@ -4162,3 +4174,5 @@ export class OfflineEngine {
     );
   }
 }
+
+export { riskNotebook, currentRiskSources } from './risk';

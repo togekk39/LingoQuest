@@ -104,6 +104,31 @@ export type ExerciseType =
 export type EvidenceDimension =
   'vocabulary_recognition' | 'vocabulary_recall' | 'grammar_understanding' | 'grammar_production';
 export const learningErrorSchema = z.enum([
+  'risk_probability',
+  'risk_source',
+  'risk_inference',
+  'risk_location',
+  'risk_time',
+  'risk_scope',
+  'risk_status',
+  'risk_contrast',
+  'risk_concession',
+  'risk_double',
+  'risk_first',
+  'risk_second',
+  'risk_would',
+  'risk_recommend',
+  'risk_unless',
+  'risk_precaution',
+  'risk_reverse',
+  'risk_access',
+  'risk_alternative',
+  'risk_superseded',
+  'risk_evidence',
+  'risk_counter',
+  'risk_trigger',
+  'risk_grouping',
+  'risk_paragraph',
   'gallery_person',
   'gallery_scope',
   'gallery_status',
@@ -323,7 +348,7 @@ export interface PublicLesson {
   estimatedMinutes?: number;
   objectiveEs?: string;
   contextEs?: string;
-  cefr?: 'A1' | 'A2' | 'B1';
+  cefr?: 'A1' | 'A2' | 'B1' | 'B2';
   order?: number;
   properNames?: string[];
   vocabulary?: VocabularyItem[];

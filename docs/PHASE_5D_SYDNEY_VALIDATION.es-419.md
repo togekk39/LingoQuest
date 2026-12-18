@@ -1,0 +1,112 @@
+# Sídney · Revisión de la fase 5D-5A
+
+[English](PHASE_5D_SYDNEY_VALIDATION.md) · [Hoja de ruta](PHASE_5D_ROADMAP.es-419.md) · [Publicación](CHAPTER_PACKS.es-419.md#sídney--catálogo-v41)
+
+Sídney es la primera aventura de B2 y la propuesta para el capítulo 16. Se aceptaron de forma independiente quince capítulos hasta [Tokio #49](https://github.com/togekk39/LingoQuest/pull/49). El commit `ef619b4a6a2664101441774f1da578708a724597` de main incluye la versión aceptada `214a783955d0f340e5e8fd252237745f39e1f4e8`. La ruta conserva 20 destinos, 24 unidades y 83 lecciones. Las seis unidades de B2 abarcan 21 lecciones. Quedan pendientes Wellington, Nairobi, Ciudad del Cabo y la Antártida. La evaluación final independiente de B2 corresponde a la Antártida.
+
+## Material para la revisión
+
+El [registro de actividades](PHASE_5D_SYDNEY_VALIDATION.items.tsv) identifica la lección, la habilidad, las formas requeridas, la fuente, la consigna, los ejemplos, los comentarios y la huella digital. El campo `criteria_json` conserva los textos, las estructuras alternativas y las comprobaciones de cada ejercicio. El [registro de fuentes](PHASE_5D_SYDNEY_VALIDATION.sources.tsv) reúne 27 afirmaciones. El [registro de contrastes](PHASE_5D_SYDNEY_VALIDATION.contrasts.tsv) relaciona cada entrega con la evidencia y el avance esperados. Consulta el [inventario para la escucha](PHASE_5D_SYDNEY_VALIDATION.voice.tsv) junto con el [informe de señales](PHASE_5D_SYDNEY_VOICE_QUALITY.json).
+
+### Currículo
+
+Se mantiene la ficha de Sídney de la revisión 19 de Australia, con los textos originales de la radio, la guía, Sam y Luz. El identificador estable de la unidad de `australia` es `lq-hobart-risk`, «Interpret risk and defend a decision». La interfaz muestra Sídney.
+
+| Lección canónica                | Práctica independiente                                                                             | Tres requisitos previos                                                                                            |
+| ------------------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `lq-hobart-risk.certainty`      | Matizar una afirmación, comparar fuentes y redactar un informe                                     | `lq-london-disruptions.conditions:form`, `lq-london-disruptions.confirm-info:l`, `lq-london-disruptions.notices:r` |
+| `lq-hobart-risk.concede`        | Reconocer una objeción, comparar opciones, preguntar y distinguir condiciones reales e imaginarias | `lq-hobart-risk.certainty:form`, `lq-paris-recommendations.agree-view:s`, `lq-cairo-instructions.unless:form`      |
+| `lq-hobart-risk.recommend-risk` | Justificar y ajustar la propuesta, responder a una objeción y explicar cuándo reconsiderarla       | `lq-hobart-risk.certainty:r`, `lq-hobart-risk.concede:s`, `lq-cairo-instructions.adapt:w`                          |
+
+Cada misión tiene una introducción, secciones breves de enseñanza y práctica guiada de comprensión y producción. Se puede entrar directamente en cualquier misión desde Estudio. Cada una incluye el vocabulario, los ejemplos y las referencias gramaticales necesarios. El validador revisa cada ruta independiente e introduce 56 cambios de prueba que omiten o retrasan la enseñanza, quitan vocabulario o modifican sentidos, explicaciones, formas, traducciones y ejemplos. Otra comprobación recorre las palabras de cada segmento de respuesta. El validador curricular ejecuta 728 comprobaciones de evaluación para Sídney.
+
+| Misión           | Enseñanza | Escucha | Lectura | Escritura | Autoevaluación oral |
+| ---------------- | --------: | ------: | ------: | --------: | ------------------: |
+| Pronóstico       |         3 |       1 |       1 |         1 |                   1 |
+| Aviso            |         5 |       1 |       2 |         6 |                   1 |
+| Puntos de vista  |         6 |       2 |       1 |         5 |                   1 |
+| Alternativas     |         6 |       1 |       2 |         2 |                   1 |
+| Cambio de planes |         6 |       0 |       1 |         8 |                   1 |
+| Defensa          |         9 |       1 |       2 |         6 |                   2 |
+| Taller           |         6 |       1 |       2 |         8 |                   1 |
+| **Total**        |    **41** |   **7** |  **11** |    **36** |               **8** |
+
+Los 54 ejercicios principales incluyen 14 tareas guiadas, 36 decisiones o respuestas obligatorias y cuatro textos abiertos. Cada intervención obligatoria cuenta con práctica guiada, confirmación y repaso posterior. Se suman 21 ejercicios de escucha, 12 de lectura y 75 de escritura. En total hay 162 ejercicios y 247 entradas en el registro al incluir diálogos, enseñanza, práctica oral y 29 desafíos opcionales. El destino conserva el formato de una etapa por capítulo, con 12 ejercicios de gramática, 12 para completar y cinco lecturas, entre ellas un pronóstico que invita a escuchar primero. Se mantienen los 13 rangos compartidos, los corazones y los tiempos. El aprendizaje ordinario no tiene cronómetro.
+
+## Registro de decisiones ficticias
+
+Todas las fechas y condiciones de servicio pertenecen al ejercicio. La libreta muestra las fuentes consultadas, sus autores y las horas. Permite ver por separado las versiones anteriores y compara las condiciones para el momento de la actividad. Consultar un servicio, expresar una impresión y confirmar un dato oficialmente tienen efectos diferentes. Las expresiones de probabilidad carecen de una escala numérica fija.
+
+1. **16 de mayo de 2042, 07:00.** El plan inicial es fotografiar la costa de Bondi después de las nueve. La radio prevé viento leve y chubascos probables después del mediodía. Se clasifica una previsión antes de ver los datos registrados.
+2. **08:00.** La guía transmite un aviso del parque. Podría haber ráfagas a las once. El tramo expuesto está cerrado, el sendero resguardado sigue abierto y falta la respuesta del operador. El pronóstico general sigue vigente. Se redacta un informe con tres afirmaciones.
+3. **08:10–08:15.** A Sam le preocupa el viento. Luz prefiere viajar con asientos si es posible. La guía responde una pregunta de seguimiento. Se distinguen una concesión sobre un hecho, un contraste y una concesión hipotética.
+4. **08:20–08:22.** Se puede consultar primero al grupo o el plano. La entrada sur ofrece ocho minutos a pie, rampa y asientos. Se permiten fotos sin trípode. El acceso norte requiere quince minutos. El grupo necesita asientos, acceso sin escalones y una caminata de diez minutos como máximo. Se puede proponer el sendero resguardado, el ferry condicionado a su confirmación o aplazar la salida por cansancio.
+5. **08:35–08:40.** La solicitud deja el servicio sin confirmar. Se elige una salida. Solo la respuesta del operador confirma la de las 10:00 con rampa y asientos, informa la suspensión de las 11:00 o deja pendiente la del mediodía. Las dos últimas respuestas impiden tomar ese ferry. Se practican ambos órdenes del condicional, el registro formal de _If I were_, _unless_ e _in case_.
+6. **08:45–09:00.** A las 08:50 la guía comunica un aviso del parque vigente desde las nueve. Se cierra la entrada sur. El acceso norte excede el límite. Que Sam vea el cielo despejado no reabre el tramo expuesto. Se recomienda el ferry confirmado o se aplaza la salida por cansancio. Sam pregunta por un plan de respaldo o por el sendero corto según la decisión. La respuesta debe abordar esa objeción. Luz confirma el acuerdo tras proponer una revisión si cambia el servicio. Dos párrafos separan la razón de la medida y la condición de revisión.
+7. **17 de mayo.** Podría llover. Mia necesita acceso sin escalones para veinte personas y Leo prefiere un solo grupo. El aviso de las 09:00 cierra el patio por obras desde las 13:00. Se consulta la rampa a las 09:20. Se puede dividir al grupo en dos turnos de diez en un salón para doce o aplazar el taller para mantener al grupo unido. Tras una objeción, el aviso de las 10:00 elimina un turno. Se reserva la biblioteca accesible para veinte antes del mediodía o se aplaza el taller. Se avisa a las familias y se guarda la invitación para registrar observaciones y proponer mejoras con el voluntariado de conservación de Wellington. Se mantienen la ficha `new-zealand` y `lq-wellington-reporting`.
+
+El motor guarda cada respuesta original, la réplica, las fuentes recibidas, la propuesta, su pérdida de vigencia, la revisión, la objeción, la defensa, el acuerdo, la condición de revisión, el mensaje y el desenlace del taller. Solo una fuente con autoridad sobre el mismo tema y lugar puede sustituir información anterior. El operador resuelve la consulta de una salida específica. Las pruebas cambian hora de vigencia, tema, lugar, tipo, autor y alcance. También bloquean consultas prematuras y repetidas. Estudio usa una simulación independiente con la salida confirmada de las 10:00 para la misión de defensa.
+
+## Lengua y evidencia
+
+Los siete audios conectados contienen 39, 40, 37, 39, 34, 80 y 78 palabras separadas por espacios. Los dos puntos de vista tienen voces distintas. Las cuatro lecturas independientes combinan avisos con horario, plano, restricciones del grupo e información de la sede. Se comparan fuentes en voz alta, se defiende una decisión durante uno o dos minutos aproximadamente y se adapta el mensaje para alguien ausente. Omitir la práctica oral o ensayar con un modelo no certifica la expresión espontánea.
+
+Los textos abiertos abarcan un informe de riesgos, una comparación, un memorando de tres párrafos y una carta a las familias. El memorando pide fuentes e incertidumbre, acción y objeción, y luego una alternativa, una contingencia y una condición para revisar la decisión. El editor permite corregir antes de entregar y conserva borradores hasta el límite vigente de 2000 caracteres. Los textos abiertos quedan como `ungradable` con una guía de autoevaluación. El motor comprueba hechos y organización específicos solo en tareas delimitadas. Las formulaciones libres desconocidas pueden quedar sin verificar. Completar el capítulo no mide el dominio global de B2 ni otorga una certificación del MCER.
+
+Los [casos independientes](../packages/offline-engine/test/sydney-probes.ts) establecen por separado las expectativas de gramática, hechos, alternativas comunicativas y transiciones bloqueadas. El generador de respuestas de producción no define los resultados esperados. Los 888 textos originales distintos tienen 906 relaciones con actividades y rutas. Hay 404 casos principales, cinco con suspensión y cinco sin confirmar, además de 164 por etapa de repaso. Repetir los 404 casos principales en Estudio da 1310 comprobaciones, con 818 transiciones en Historia o Estudio y 492 comprobaciones de repaso.
+
+| Resultado esperado          | Antes de repetir en Estudio | Con Estudio |
+| --------------------------- | --------------------------: | ----------: |
+| Objetivo cumplido           |                         515 |         742 |
+| Solo comunicación           |                          24 |          33 |
+| Incompatibilidad contextual |                         298 |         433 |
+| Forma incorrecta            |                          67 |          98 |
+| Sin verificar               |                           2 |           4 |
+
+Los 531 controles de hechos y forma incluyen fuentes, horas, lugares, certeza, condiciones, consecuencias y estados incorrectos, además de finales contradictorios. Otros cuatro controles sin verificar bloquean el avance. Separa cada línea del TSV por tabulaciones literales y decodifica `original_json` como JSON una sola vez. El validador compara el texto original, repite la evaluación y comprueba resultado, error, identificadores, dimensiones y estado. Hay 44 casos de varios párrafos con 28 textos distintos, incluidos saltos CRLF, tabulaciones y Unicode. Todas las comparaciones deben tener cero discrepancias.
+
+Las [pruebas del motor](../packages/offline-engine/test/sydney.test.ts) revisan los intentos y el dominio guardados. Presentar como seguro un dato pendiente o como dudoso un cierre confirmado afecta la escritura. Los errores de condicional y la doble conjunción afectan la producción gramatical. La práctica guiada mantiene pendiente el error. La confirmación independiente lo resuelve y un repaso distinto ocho días simulados después registra el segundo acierto independiente. La transcripción y la escucha asistida cuentan como ayuda. Repetir el envío, reiniciar e importar varias veces conserva un único registro. Las pruebas de A2 en Toronto y B1 en Tokio mantienen sus propias comprobaciones de intentos, intervalos, escritura sellada y exposición. No se incluye material protegido de B2.
+
+## Paquete y voces
+
+| Archivo                  |     Bytes | SHA-256                                                            |
+| ------------------------ | --------: | ------------------------------------------------------------------ |
+| `catalog-v41.json`       |      7746 | `47913a987756443370a3ba48cc437515a107ce6c184ea6eae00b74a349822c2b` |
+| `20/australia.json`      | 1 336 921 | `da0a8b7047e4496c41d1314fc7c8ee143d0d11b8a7b1c738e5abc0ad62da5a51` |
+| `voice/australia/3.json` |   326 437 | `4573d08aa5ef7ddf7e97bb6974619df82d4fbee1352281b154ff0e470bb9d280` |
+
+Todas las demás entradas coinciden con v40. Voz 3 admite los núcleos 19 y 20. Las 649 solicitudes, incluidas 28 grabaciones de evaluación, se resuelven localmente. Hay 426 identidades y 424 archivos distintos en 11 bloques con 9 556 992 bytes de audio. Se conservan los 11 archivos anteriores y su bloque de 306 864 bytes. Diez bloques adicionales contienen 413 archivos con 9 250 128 bytes. Diez archivos ya existían en otras partes del repositorio, de modo que hay 403 huellas MP3 nuevas. El publicador verificó 412 identidades nuevas. Con núcleo y manifiesto, la descarga inicial ocupa 11 220 350 bytes y la actualización 10 913 486 bytes, sin contar catálogo ni transporte.
+
+La versión fijada de Kokoro mantiene las voces en inglés británico de la guía y la radio, y en inglés estadounidense del narrador, Sam y Luz. Las comprobaciones automáticas cubren fonemas, MP3 de 24 kHz y 48 kbps, duración, pico, RMS, huellas, alias y reproducción sin la voz del sistema. La señal nueva más larga dura 26,28 segundos. Todas las velocidades usan la misma grabación. Queda pendiente la escucha humana.
+
+## Reproducción y revisión independiente
+
+En una copia limpia con Node 24, ejecuta los siguientes comandos. Para regenerar los cuatro registros tras un cambio intencional, ejecuta `npx tsx scripts/sydney-validation.ts` antes de verificar. Para las pruebas del navegador, inicia `PORT=3000 npm run preview` en otra terminal. El flujo de Android prepara las herramientas nativas fijadas, ejecuta las pruebas nativas, compila y verifica la firma.
+
+```sh
+npm ci
+npm run curriculum:verify
+npm run packs:verify
+npm run packs:chapters -- --verify
+npm run voices:audit
+git diff --exit-code -- docs/PHASE_5D_VOICE_COVERAGE.json docs/PHASE_5D_VOICE_COVERAGE.tsv
+npm run voices:verify-integrity
+npm run voices:verify
+python3 -B -m unittest discover -s tests/voice
+for city in toronto london paris istanbul cairo; do node "scripts/$city-validation.mjs" --verify; done
+npx tsx scripts/singapore-validation.ts --verify
+npm run check
+npm test
+npm run test:sql
+npm run format:check
+npm run build:web
+npm run build:android
+npm run test:e2e -- --workers=2
+npm run build:apk
+```
+
+- [ ] Repite ambas rutas móviles completas en 390 × 844 y 360 × 740. Revisa ambos órdenes de consulta, la afirmación infundada, la corrección guiada, la reproducción sin conexión, el memorando restaurado, el taller y la invitación guardada. Prueba aparte la tercera respuesta del operador.
+- [ ] Revisa la ficha archivada de v13 y la actualización de Núcleo 19 y Voz 2. Interrumpe la instalación, altera el núcleo y el último bloque, comprueba la reproducción y el registro anteriores y vuelve a intentarlo. Verifica la invitación de Tokio y los registros previos de Singapur, Toronto y Tokio al restaurar el respaldo.
+- [ ] Escucha cada fila del inventario con altavoces y audífonos. Revisa Bondi, Sydney, Circular Quay, las consonantes finales de _gusts_, las contracciones, la acentuación, la continuidad de voces, el ritmo, las pausas y el tono en cada velocidad.
+- [ ] En un teléfono Android ARM, prueba el paso a segundo plano, el almacenamiento limitado, el reinicio sin conexión, el espacio del teclado, los borradores largos, el desplazamiento, las etiquetas del lector de pantalla, la omisión del habla y el audio sin voz del sistema.
+- [ ] Revisa de forma independiente la autoridad de las fuentes, ambas decisiones justificables, las alternativas accesibles, los comentarios y la calidad oral y escrita sin observar. Registra por separado la aceptación.

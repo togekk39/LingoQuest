@@ -33,6 +33,7 @@ import {
   istanbulCairoHandoff,
   cairoSingaporeHandoff,
   tokyoSydneyHandoff,
+  sydneyWellingtonHandoff,
   singaporeTokyoHandoff,
   lisbonMiamiHandoff,
   miamiHongKongHandoff,
@@ -219,6 +220,7 @@ export function StoryAdventure({
     istanbulCairoHandoff,
     cairoSingaporeHandoff,
     tokyoSydneyHandoff,
+    sydneyWellingtonHandoff,
     singaporeTokyoHandoff,
   ].find(
     ({ sourceId, postcardId }) =>

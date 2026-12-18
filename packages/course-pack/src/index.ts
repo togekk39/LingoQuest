@@ -1,3 +1,5 @@
+import { riskSourcesSchema, riskTurnSchema } from './risk.ts';
+export * from './risk.ts';
 import { galleryTurnSchema } from './gallery.ts';
 export * from './gallery.ts';
 import { followupDefinitionSchema, followupTurnSchema } from './followup.ts';
@@ -252,7 +254,7 @@ export const lessonSchema = z
     estimatedMinutes: z.number().int().min(1).max(120),
     objectiveEs: text,
     contextEs: text,
-    cefr: z.enum(['A1', 'A2', 'B1']),
+    cefr: z.enum(['A1', 'A2', 'B1', 'B2']),
     order: z.number().int().min(1).max(1000),
     properNames: z.array(text).max(50).optional(),
     vocabulary: z.array(vocabularyItemSchema).min(1).max(15),
@@ -505,6 +507,7 @@ const storyStepSchema = z
     requiredReply: z.literal(true).optional(),
     skipWhenMastered: z.literal(true).optional(),
     storyReplies: travelStoryRepliesSchema.optional(),
+    riskTurn: riskTurnSchema.optional(),
     galleryTurn: galleryTurnSchema.optional(),
     followupTurn: followupTurnSchema.optional(),
     briefingTurn: briefingTurnSchema.optional(),
@@ -563,6 +566,7 @@ export const chapterPackSchema = z
             postcard: text,
             message: text,
             collectible: text,
+            riskSources: riskSourcesSchema.optional(),
             exitForms: exitFormsSchema.optional(),
             followup: followupDefinitionSchema.optional(),
             briefing: briefingDefinitionSchema.optional(),

@@ -16,6 +16,7 @@ import {
   View,
   type ImageSourcePropType,
 } from 'react-native';
+import { RiskBoard } from './RiskBoard';
 import { GalleryBoard } from './GalleryBoard';
 import { FollowupNotes } from './FollowupNotes';
 import { BriefingNotes } from './BriefingNotes';
@@ -398,9 +399,17 @@ export function TravelFlow({
     (embedded ||
       step.storyReplies ||
       scenarioTurn ||
-      (['new-york', 'toronto', 'london', 'paris', 'rome', 'cairo', 'singapore', 'tokyo'].includes(
-        chapter.id,
-      ) &&
+      ([
+        'new-york',
+        'toronto',
+        'london',
+        'paris',
+        'rome',
+        'cairo',
+        'singapore',
+        'tokyo',
+        'australia',
+      ].includes(chapter.id) &&
         step.storyReply))
       ? travelStoryReply(step, current)
       : undefined;
@@ -806,7 +815,7 @@ export function TravelFlow({
             : current.answer
         }
       />
-      {(chapter.id === 'tokyo' || chapter.id === 'singapore') &&
+      {['tokyo', 'australia', 'singapore'].includes(chapter.id) &&
         (step.exercise.passage ||
           step.exercise.projectEnglish ||
           step.exercise.timelineEnglish ||
@@ -815,10 +824,15 @@ export function TravelFlow({
             journal
             secondary
             onPress={() =>
-              void play(step.exercise.passage ?? step.exercise.acceptedAnswers[0], {
-                purpose: 'grammar-example',
-                characterId: 'narrator',
-              })
+              void play(
+                step.exercise.passage ??
+                  (step.riskTurn ? current.result?.acceptedAnswer : undefined) ??
+                  step.exercise.acceptedAnswers[0],
+                {
+                  purpose: 'grammar-example',
+                  characterId: 'narrator',
+                },
+              )
             }
           >
             {step.exercise.passage ? 'Escuchar la lectura' : 'Escuchar un modelo'}
@@ -890,6 +904,27 @@ export function TravelFlow({
           <Label style={{ flex: 1 }}>Retomamos donde lo dejaste. {mission.objective}</Label>
         </JournalLeaf>
       )}
+      {current.risk &&
+        !current.finished &&
+        !prerequisiteBlocked &&
+        step.type === 'exercise' &&
+        chapter.riskSources && (
+          <RiskBoard
+            sources={chapter.riskSources}
+            state={current.risk}
+            turn={step.riskTurn}
+            onSwitch={
+              !busy &&
+              !current.result &&
+              !current.hint &&
+              !current.retry &&
+              !current.prerequisitePrepared
+                ? (personId) =>
+                    void act({ action: 'scenarioSpeaker', token: current.token, personId })
+                : undefined
+            }
+          />
+        )}
       {current.gallery &&
         !current.finished &&
         !prerequisiteBlocked &&
@@ -1476,7 +1511,9 @@ export function TravelFlow({
         <Text accessibilityRole="alert" style={f.quiet}>
           {speechMessage}
         </Text>
-      ) : inline && word && (chapter.followup || chapter.id === 'tokyo') ? (
+      ) : inline &&
+        word &&
+        (chapter.followup || chapter.id === 'tokyo' || chapter.id === 'australia') ? (
         <View accessible={false} style={{ height: f.quiet.lineHeight }} />
       ) : null}
     </>

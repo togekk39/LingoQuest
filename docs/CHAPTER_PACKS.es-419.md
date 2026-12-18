@@ -438,3 +438,20 @@ npm run voices:verify
 npm run packs:chapters -- --verify
 npm run tokyo:verify
 ```
+
+### Sídney · Catálogo v41
+
+En una copia de preparación con v40 como último catálogo, usa el código de esta propuesta y el entorno fijado de Kokoro. Conserva la ficha Australia 19 y los registros de Voz 2. Genera solo las solicitudes sin una grabación compatible. Para repartir el trabajo, pasa las carpetas de candidatos en el mismo comando de publicación. Revisa los resultados en la [validación de Sídney](PHASE_5D_SYDNEY_VALIDATION.es-419.md).
+
+```sh
+CHAPTER_PACK_REVISION=20 npm run packs:chapters -- --chapter=australia --core-only
+npm run --silent voices:audit -- --requirements --staged-sydney=apps/mobile/public/chapter-packs/20/australia.json > work/sydney.json
+node -e "console.log(JSON.stringify(require('./work/sydney.json').filter(r=>!r.previousAssetSha256)))" > work/render-sydney.json
+python3 -B scripts/render-voice.py --models-dir work/models --requirements work/render-sydney.json --output work/sydney-candidates
+npx tsx scripts/publish-sydney-voice.ts work/sydney.json work/sydney-candidates
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+npm run sydney:verify
+```
