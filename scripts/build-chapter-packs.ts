@@ -349,23 +349,25 @@ async function main() {
     for (let version = catalogVersion - 1; version >= 1; version--) {
       const earlier = version === catalogVersion - 1 ? previousCatalog : await readCatalog(version);
       await verifyCatalog(earlier, false);
-      if (version >= 20 && version <= 37) {
+      if (version >= 20 && version <= 38) {
         const updated =
-          version >= 36
-            ? 'singapore'
-            : version >= 34
-              ? 'cairo'
-              : version >= 32
-                ? 'rome'
-                : version >= 30
-                  ? 'paris'
-                  : version >= 28
-                    ? 'london'
-                    : version >= 26
-                      ? 'toronto'
-                      : version >= 22
-                        ? 'new-york'
-                        : 'miami';
+          version === 38
+            ? 'tokyo'
+            : version >= 36
+              ? 'singapore'
+              : version >= 34
+                ? 'cairo'
+                : version >= 32
+                  ? 'rome'
+                  : version >= 30
+                    ? 'paris'
+                    : version >= 28
+                      ? 'london'
+                      : version >= 26
+                        ? 'toronto'
+                        : version >= 22
+                          ? 'new-york'
+                          : 'miami';
         for (const { id } of route)
           if (id !== updated)
             assert.deepEqual(
