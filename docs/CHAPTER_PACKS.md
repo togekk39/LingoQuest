@@ -407,3 +407,34 @@ npm run voices:verify
 npm run packs:chapters -- --verify
 npx tsx scripts/singapore-validation.ts --verify
 ```
+
+### Tokyo · Catalog v39
+
+Reproduce this pack in a clean staging tree with v38 as the last catalog. Use the pinned Kokoro environment. Preserve reference revision 6. Skip entries with `previousAssetSha256` when rendering candidates. Keep each protected recording context intact. The publisher accepts multiple candidate directories. See [Tokyo review](PHASE_5D_TOKYO_VALIDATION.md) and [B1 forms](PHASE_5D_B1_EXIT_VALIDATION.md).
+
+```sh
+CHAPTER_PACK_REVISION=7 npm run packs:chapters -- --chapter=tokyo --core-only
+npm run --silent voices:audit -- --requirements --staged-tokyo=apps/mobile/public/chapter-packs/7/tokyo.json > work/tokyo.json
+node -e "console.log(JSON.stringify(require('./work/tokyo.json').filter(r=>!r.previousAssetSha256)))" > work/render-tokyo.json
+python3 -B scripts/render-voice.py --models-dir work/models --requirements work/render-tokyo.json --output work/tokyo-candidates
+npx tsx scripts/publish-tokyo-voice.ts work/tokyo.json work/tokyo-candidates
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+npm run tokyo:verify
+```
+
+### Tokyo · Catalog v40
+
+In a staging tree with v39 as the last catalog and this revision of the code, generate only the core and compatible manifest. The publisher applies Prettier before computing size and hash. The compact compatibility array avoids the Voice 3 formatting warning. Leave historical revisions intact. See [Tokyo validation](PHASE_5D_TOKYO_VALIDATION.md).
+
+```sh
+CHAPTER_PACK_REVISION=8 npm run packs:chapters -- --chapter=tokyo --core-only
+npx tsx scripts/publish-compatible-voice.ts tokyo 8 4
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+npm run tokyo:verify
+```

@@ -148,3 +148,14 @@ Ambas reglas rigen para todos los capítulos posteriores de B1 y B2, en Historia
 5. Distingue el lugar de registro del punto de contacto para resolver un problema. Prueba ambos usos cuando un aviso cambie uno de ellos. Verifica la respuesta del personaje y el estado guardado antes de permitir el siguiente turno.
 
 El [registro de correcciones de Singapur](PHASE_5D_SINGAPORE_VALIDATION.corrections.tsv) muestra ejemplos antes y después del cambio.
+
+## Composición y evidencia desde Tokio hasta B2
+
+1. Combina cada verbo equivalente con los órdenes de cláusulas permitidos en todas las etapas. Verifica las combinaciones con casos independientes.
+2. Vincula cada condición y su polaridad con la consecuencia y el objeto correctos. Comprueba también la inversión.
+3. Distingue invertir una preferencia de construir mal would rather. Evalúa la comunicación y la forma por separado.
+4. Combina las alternativas de cada segmento del traspaso sin cambiar responsable, estado, orden, plazo ni permiso.
+5. Guarda el texto original en JSON, vuelve a leer el archivo publicado y comprueba igualdad exacta, resultado, error, objetivos y dimensiones. Conserva los párrafos también en B2.
+6. Da orientación específica sobre separación y agrupación. Exige evidencia independiente para diagnosticar un error gramatical.
+
+[Ejemplos de Tokio](PHASE_5D_TOKYO_VALIDATION.es-419.md)

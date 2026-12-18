@@ -1,3 +1,4 @@
+import { format } from 'prettier';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import {
@@ -60,14 +61,17 @@ async function publish(chapterId: string, coreRevision: number, voiceRevision: n
       `Missing compatible recording: ${chapterId}/${requirement.activityId}: ${requirement.text}`,
     );
 
-  const body = json({
-    ...manifest,
-    revision: voiceRevision,
-    compatibleChapters: {
-      ...manifest.compatibleChapters,
-      [chapterId]: [...new Set([...manifest.compatibleChapters[chapterId], coreRevision])],
-    },
-  });
+  const body = await format(
+    json({
+      ...manifest,
+      revision: voiceRevision,
+      compatibleChapters: {
+        ...manifest.compatibleChapters,
+        [chapterId]: [...new Set([...manifest.compatibleChapters[chapterId], coreRevision])],
+      },
+    }),
+    { filepath: 'manifest.json' },
+  );
   const reference: VoicePackReference = {
     id: previousVoice.id,
     revision: voiceRevision,

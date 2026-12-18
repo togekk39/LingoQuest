@@ -104,6 +104,27 @@ export const learningErrorFeedback: Record<LearningError, string> = {
   timeline_status: 'Revisa si la situación continúa o si solo mencionaste un hecho que terminó.',
   timeline_frequency:
     'Compara la frecuencia. Un episodio, una actividad intermitente y una actividad constante son distintos.',
+  gallery_person: 'Comprueba quién habla, a quién se dirige y a quién se refiere el pronombre.',
+  gallery_scope: 'Distingue el objeto, el uso privado, la exhibición y el permiso para publicar.',
+  gallery_status: 'Pendiente no equivale a rechazado, terminado ni aprobado.',
+  gallery_owner: 'Verifica a quién se asignó cada tarea en el tablero vigente.',
+  gallery_limit: 'Conserva la negación y la condición. Unless significa si no.',
+  gallery_order: 'Respeta el orden de las tareas y lo que depende de aprobación.',
+  gallery_reason: 'Comprueba que la causa explique la decisión y no la contradiga.',
+  gallery_prefer: 'Prefer admite un sustantivo, un verbo con -ing o to más verbo base.',
+  gallery_rather: 'Usa would rather más verbo base sin to. Para negar, usa would rather not.',
+  gallery_indirect: 'Después de whether usa sujeto y verbo, sin inversión.',
+  gallery_base: 'Después de will o must usa el verbo base, sin to.',
+  gallery_paragraph:
+    'Separa los dos párrafos con una línea en blanco. Pulsa Intro dos veces antes de las fechas.',
+  gallery_grouping:
+    'Agrupa el avance y el obstáculo en el primer párrafo. Deja las dos fechas para el segundo.',
+  gallery_date: 'Comprueba qué día se hará la revisión y qué día será la apertura.',
+  gallery_milestone: 'Incluye la revisión y la apertura, cada una con su fecha.',
+  gallery_preference:
+    'Revisa la preferencia. Conserva lo que la persona quiere hacer y lo que prefiere evitar.',
+  gallery_link:
+    'Separa los temas y enlaza contraste, razón y paso siguiente con el conector adecuado.',
   followup_material: 'Comprueba qué objeto pide la persona y cuál se menciona en la condición.',
   followup_polarity:
     'Revisa si la indicación pide realizar la acción o evitarla. Al agregar not se invierte el sentido.',

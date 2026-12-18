@@ -35,16 +35,18 @@ import { useChapterAudio } from '../travel/useChapterAudio';
 import { PlaybackSpeedControl } from '../features/PlaybackSpeedControl';
 
 function ChallengeReading({
+  chapterId,
   phrase,
   listenFirst,
   passageStyle,
 }: {
+  chapterId: string;
   phrase: string;
   listenFirst: boolean;
   passageStyle: React.ComponentProps<typeof Text>['style'];
 }) {
   const [showText, setShowText] = useState(!listenFirst);
-  const { play, speechMessage, speed } = useChapterAudio('singapore', phrase);
+  const { play, speechMessage, speed } = useChapterAudio(chapterId, phrase);
   return (
     <>
       <Action
@@ -867,8 +869,9 @@ export function ChallengesScreen({
                     ? 'ESCUCHA O LEE EL AVISO'
                     : 'LEE CON ATENCIÓN'}
                 </SmallLabel>
-                {run.question.id.startsWith('singapore-reading-') ? (
+                {/^(singapore|tokyo)-reading-/.test(run.question.id) ? (
                   <ChallengeReading
+                    chapterId={run.question.id.split('-')[0]}
                     key={run.question.id}
                     phrase={run.question.passage}
                     listenFirst={run.question.id === 'singapore-reading-2'}

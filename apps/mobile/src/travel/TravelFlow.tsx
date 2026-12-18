@@ -16,6 +16,7 @@ import {
   View,
   type ImageSourcePropType,
 } from 'react-native';
+import { GalleryBoard } from './GalleryBoard';
 import { FollowupNotes } from './FollowupNotes';
 import { BriefingNotes } from './BriefingNotes';
 import { LodgingNotes } from './LodgingNotes';
@@ -397,7 +398,7 @@ export function TravelFlow({
     (embedded ||
       step.storyReplies ||
       scenarioTurn ||
-      (['new-york', 'toronto', 'london', 'paris', 'rome', 'cairo', 'singapore'].includes(
+      (['new-york', 'toronto', 'london', 'paris', 'rome', 'cairo', 'singapore', 'tokyo'].includes(
         chapter.id,
       ) &&
         step.storyReply))
@@ -657,6 +658,8 @@ export function TravelFlow({
     step.type === 'exercise' &&
     (!personalSpelling || !!playerName) &&
     (!step.audio || current.audioPlayed || current.transcript) &&
+    (step.id !== 'tokyo-progress-journal-free' ||
+      /\S[\s\S]*\n\s*\n[\s\S]*\S/.test(answer.text ?? '')) &&
     hasAnswer(answer, step.exercise);
   function submitAnswer() {
     if (!canSubmit || current.finished || current.result || actionInFlight.current) return;
@@ -710,6 +713,7 @@ export function TravelFlow({
               !(
                 step.type === 'exercise' &&
                 (step.exercise.museumEnglish ||
+                  step.exercise.projectEnglish ||
                   step.exercise.timelineEnglish ||
                   step.exercise.briefingEnglish ||
                   step.exercise.lodgingEnglish)
@@ -802,20 +806,24 @@ export function TravelFlow({
             : current.answer
         }
       />
-      {chapter.id === 'singapore' && (step.exercise.passage || step.exercise.timelineEnglish) && (
-        <Action
-          journal
-          secondary
-          onPress={() =>
-            void play(step.exercise.passage ?? step.exercise.acceptedAnswers[0], {
-              purpose: 'grammar-example',
-              characterId: 'narrator',
-            })
-          }
-        >
-          {step.exercise.passage ? 'Escuchar la lectura' : 'Escuchar un modelo'}
-        </Action>
-      )}
+      {(chapter.id === 'tokyo' || chapter.id === 'singapore') &&
+        (step.exercise.passage ||
+          step.exercise.projectEnglish ||
+          step.exercise.timelineEnglish ||
+          step.exercise.ungradable) && (
+          <Action
+            journal
+            secondary
+            onPress={() =>
+              void play(step.exercise.passage ?? step.exercise.acceptedAnswers[0], {
+                purpose: 'grammar-example',
+                characterId: 'narrator',
+              })
+            }
+          >
+            {step.exercise.passage ? 'Escuchar la lectura' : 'Escuchar un modelo'}
+          </Action>
+        )}
       {storyReply && (
         <View testID="travel-story-reply" style={s.dialogue}>
           <StorySpeaker name={storyReply.speaker} portrait={portraits?.[storyReply.speaker]} />
@@ -882,6 +890,26 @@ export function TravelFlow({
           <Label style={{ flex: 1 }}>Retomamos donde lo dejaste. {mission.objective}</Label>
         </JournalLeaf>
       )}
+      {current.gallery &&
+        !current.finished &&
+        !prerequisiteBlocked &&
+        step.type === 'exercise' &&
+        step.galleryTurn && (
+          <GalleryBoard
+            state={current.gallery}
+            turn={step.galleryTurn}
+            onSwitch={
+              !busy &&
+              !current.result &&
+              !current.hint &&
+              !current.retry &&
+              !current.prerequisitePrepared
+                ? (personId) =>
+                    void act({ action: 'scenarioSpeaker', token: current.token, personId })
+                : undefined
+            }
+          />
+        )}
       {current.followup &&
         !current.finished &&
         !prerequisiteBlocked &&
@@ -1448,7 +1476,7 @@ export function TravelFlow({
         <Text accessibilityRole="alert" style={f.quiet}>
           {speechMessage}
         </Text>
-      ) : inline && word && chapter.followup ? (
+      ) : inline && word && (chapter.followup || chapter.id === 'tokyo') ? (
         <View accessible={false} style={{ height: f.quiet.lineHeight }} />
       ) : null}
     </>

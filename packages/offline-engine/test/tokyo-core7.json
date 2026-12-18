@@ -1,0 +1,271 @@
+[
+  {
+    "event": {
+      "id": "tokyo-device-16",
+      "source": "study",
+      "materialId": "lq-tokyo-collaboration.handover",
+      "exerciseId": "tokyo-conditional",
+      "materialVersion": "tokyo:7",
+      "timestamp": 1797153000000,
+      "contextId": "tokyo-conditional",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "context_mismatch",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.tokyo.condition",
+          "dimension": "writing"
+        }
+      ],
+      "error": "gallery_limit",
+      "errors": [
+        "gallery_base",
+        "gallery_person",
+        "gallery_scope",
+        "gallery_status",
+        "gallery_owner",
+        "gallery_limit",
+        "gallery_order",
+        "gallery_reason",
+        "briefing_detail",
+        "followup_update"
+      ],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"tokyo-device-16\",\"lessonId\":\"lq-tokyo-collaboration.handover\",\"exerciseId\":\"tokyo-conditional\",\"answer\":{\"text\":\"If we don't get approval, we'll use the signs.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "context_mismatch",
+        "feedbackEs": "Conserva la negación y la condición. Unless significa si no. Unless equivale a if we do not. Mantén el resultado vinculado a la falta de aprobación.",
+        "acceptedAnswer": "Unless we receive approval, we will use the signs.",
+        "errorType": "gallery_limit",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "tokyo-device-13",
+      "source": "study",
+      "materialId": "lq-tokyo-permission.preference",
+      "exerciseId": "tokyo-offer",
+      "materialVersion": "tokyo:7",
+      "timestamp": 1797153000000,
+      "contextId": "tokyo-offer",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "ungradable",
+      "aids": [],
+      "retry": false,
+      "independent": false,
+      "targets": [],
+      "errors": [
+        "gallery_rather",
+        "gallery_person",
+        "gallery_scope",
+        "gallery_status",
+        "gallery_owner",
+        "gallery_limit",
+        "gallery_order",
+        "gallery_reason",
+        "briefing_detail",
+        "followup_update"
+      ],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"tokyo-device-13\",\"lessonId\":\"lq-tokyo-permission.preference\",\"exerciseId\":\"tokyo-offer\",\"answer\":{\"text\":\"I'd rather not wait because the room is crowded. We could return after the workshop.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "ungradable",
+        "feedbackEs": "No pude verificar el mensaje completo. Revisa los datos y dónde termina cada pregunta. Usa I’d rather con verbo base. Explica con because y propón la solución con We could.",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "tokyo-device-14",
+      "source": "study",
+      "materialId": "lq-tokyo-collaboration.summarize-project",
+      "exerciseId": "tokyo-summary",
+      "materialVersion": "tokyo:7",
+      "timestamp": 1797153000000,
+      "contextId": "tokyo-summary",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "incorrect",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "lq-tokyo-collaboration.summarize-project",
+          "dimension": "grammar_production"
+        }
+      ],
+      "error": "gallery_link",
+      "errors": [
+        "gallery_link",
+        "gallery_person",
+        "gallery_scope",
+        "gallery_status",
+        "gallery_owner",
+        "gallery_limit",
+        "gallery_order",
+        "gallery_reason",
+        "briefing_detail",
+        "followup_update"
+      ],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"tokyo-device-14\",\"lessonId\":\"lq-tokyo-collaboration.summarize-project\",\"exerciseId\":\"tokyo-summary\",\"answer\":{\"text\":\"The photos are ready. However, we still need approval. We will check the captions on Friday and open on Saturday.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "incorrect",
+        "feedbackEs": "Buen intento. Puedes volver a intentarlo. Separa los temas y enlaza contraste, razón y paso siguiente con el conector adecuado. Separa los temas y enlaza contraste, razón y paso siguiente con el conector adecuado. Escribe dos párrafos. En el primero contrasta el avance y el obstáculo con However. En el segundo conecta las dos fechas con and.",
+        "acceptedAnswer": "The photos are ready. However, we still need approval.\n\nWe will check the captions on Friday and open on Saturday.",
+        "errorType": "gallery_link",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "tokyo-device-14",
+      "source": "study",
+      "materialId": "lq-tokyo-collaboration.handover",
+      "exerciseId": "tokyo-delivery",
+      "materialVersion": "tokyo:7",
+      "timestamp": 1797153000000,
+      "contextId": "tokyo-delivery",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "ungradable",
+      "aids": [],
+      "retry": false,
+      "independent": false,
+      "targets": [],
+      "errors": [
+        "gallery_base",
+        "gallery_link",
+        "gallery_person",
+        "gallery_scope",
+        "gallery_status",
+        "gallery_owner",
+        "gallery_limit",
+        "gallery_order",
+        "gallery_reason",
+        "briefing_detail",
+        "followup_update"
+      ],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"tokyo-device-14\",\"lessonId\":\"lq-tokyo-collaboration.handover\",\"exerciseId\":\"tokyo-delivery\",\"answer\":{\"text\":\"First, Luz finished the photos. Next, Sam has to finish the captions. Finally, if we get approval, Haru will print the labels. Keep the journal private.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "ungradable",
+        "feedbackEs": "No pude verificar el mensaje completo. Revisa los datos y dónde termina cada pregunta. Ordena con First, Next y Finally. Distingue finished y must finish. Vincula will print con if y conserva el diario privado.",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "tokyo-device-13",
+      "source": "study",
+      "materialId": "lq-tokyo-permission.preference",
+      "exerciseId": "tokyo-offer",
+      "materialVersion": "tokyo:7",
+      "timestamp": 1797153000000,
+      "contextId": "tokyo-offer",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "incorrect",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "lq-tokyo-permission.preference",
+          "dimension": "grammar_production"
+        }
+      ],
+      "error": "gallery_rather",
+      "errors": [
+        "gallery_rather",
+        "gallery_person",
+        "gallery_scope",
+        "gallery_status",
+        "gallery_owner",
+        "gallery_limit",
+        "gallery_order",
+        "gallery_reason",
+        "briefing_detail",
+        "followup_update"
+      ],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"tokyo-device-13\",\"lessonId\":\"lq-tokyo-permission.preference\",\"exerciseId\":\"tokyo-offer\",\"answer\":{\"text\":\"I'd rather to wait because the room is crowded. We could return after the workshop.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "incorrect",
+        "feedbackEs": "Buen intento. Puedes volver a intentarlo. Usa would rather más verbo base sin to. Para negar, usa would rather not. Usa would rather más verbo base sin to. Para negar, usa would rather not. Usa I’d rather con verbo base. Explica con because y propón la solución con We could.",
+        "acceptedAnswer": "I'd rather wait because the room is crowded. We could come back after the workshop.",
+        "errorType": "gallery_rather",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "tokyo-device-15",
+      "source": "remediation",
+      "materialId": "lq-tokyo-permission.preference",
+      "exerciseId": "tokyo-offer-confirm",
+      "materialVersion": "tokyo:7",
+      "timestamp": 1797153000000,
+      "contextId": "tokyo-offer-confirm",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "incorrect",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "lq-tokyo-permission.preference",
+          "dimension": "grammar_production"
+        }
+      ],
+      "error": "gallery_rather",
+      "errors": ["gallery_rather"],
+      "remediates": ["gallery_rather"],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"tokyo-device-15\",\"lessonId\":\"lq-tokyo-permission.preference\",\"exerciseId\":\"tokyo-offer-confirm\",\"answer\":{\"text\":\"I'd rather appear in the photo because I feel uncomfortable. We could prepare the board now.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "incorrect",
+        "feedbackEs": "Buen intento. Puedes volver a intentarlo. Usa would rather más verbo base sin to. Para negar, usa would rather not. Usa would rather más verbo base sin to. Para negar, usa would rather not. Usa I’d rather con verbo base. Explica con because y propón la solución con We could.",
+        "acceptedAnswer": "I'd rather not appear in the photo because I feel uncomfortable. We could prepare the board now.",
+        "errorType": "gallery_rather",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  }
+]

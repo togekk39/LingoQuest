@@ -5,6 +5,7 @@ export { travelChallengePools } from './home-content';
 
 export const HOME_TRAVEL_TRACK = 'home_journey';
 export const MIAMI_TRAVEL_TRACK = 'miami_journey';
+export const TOKYO_TRAVEL_TRACK = 'tokyo_journey';
 export const SINGAPORE_TRAVEL_TRACK = 'singapore_journey';
 export const CAIRO_TRAVEL_TRACK = 'cairo_journey';
 export const ISTANBUL_TRAVEL_TRACK = 'istanbul_journey';
@@ -61,6 +62,14 @@ const adventureChallengeCourse = (nameEs: string): CourseData => ({
 });
 
 export const adventureChallengeTracks = [
+  {
+    id: TOKYO_TRAVEL_TRACK,
+    chapterId: 'tokyo',
+    unitId: 'lq-tokyo-collaboration',
+    titleEs: 'Desafíos de Tokio',
+    descriptionEs: 'Pide permiso, organiza tareas y resuelve cambios de plan.',
+    course: adventureChallengeCourse('Una exposición entre todos'),
+  },
   {
     id: MIAMI_TRAVEL_TRACK,
     chapterId: 'miami',

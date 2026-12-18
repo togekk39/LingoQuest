@@ -1,3 +1,5 @@
+import { galleryStateSchema, galleryInquiries, type GalleryState } from '@lingoquest/course-pack';
+import { beginGallery, evaluateGallery, isGalleryInquiry, known } from './gallery';
 import { beginFollowup, evaluateFollowup, inquiry as followupInquiry, learned } from './followup';
 import { followupStateSchema, inquiryTurns, type FollowupState } from '@lingoquest/course-pack';
 import { beginBriefing, evaluateBriefing } from './briefing';
@@ -138,9 +140,13 @@ const checkpointSchema = z
     retry: z.boolean().optional(),
     prerequisitePrepared: z.literal(true).optional(),
     result: savedResultSchema.optional(),
+    pausedGallery: galleryStateSchema.optional(),
     pausedFollowup: followupStateSchema.optional(),
     inquiryDrafts: z
       .object({
+        board: draftAnswerSchema.optional(),
+        absence: draftAnswerSchema.optional(),
+        approval: draftAnswerSchema.optional(),
         onset: draftAnswerSchema.optional(),
         frequency: draftAnswerSchema.optional(),
         log: draftAnswerSchema.optional(),
@@ -177,6 +183,7 @@ export const travelStateSchema = z
     planHistory: z.record(planScenarioStateSchema).optional(),
     preparationHistory: z.record(preparationScenarioStateSchema).optional(),
     agreements: z.record(serviceAgreementSchema).optional(),
+    gallery: galleryStateSchema.optional(),
     followup: followupStateSchema.optional(),
     briefing: briefingStateSchema.optional(),
     lodging: lodgingStateSchema.optional(),
@@ -194,6 +201,7 @@ export type TravelState = z.infer<typeof travelStateSchema> & {
 };
 export type TravelCheckpoint = z.infer<typeof checkpointSchema> & {
   prerequisiteInstruction?: Pick<ReviewInstruction, 'sections'>;
+  gallery?: GalleryState;
   followup?: FollowupState;
   briefing?: BriefingState;
   lodging?: LodgingState;
@@ -215,6 +223,7 @@ export function travelStoryReply(
     if (
       (step.exercise.transportForms ||
         step.exercise.museumEnglish ||
+        step.exercise.projectEnglish ||
         step.exercise.timelineEnglish ||
         step.exercise.briefingEnglish ||
         step.exercise.lodgingEnglish) &&
@@ -586,27 +595,40 @@ export function updateTravel(
     )
       return;
     if (!canStartTravelMission(travel, input.missionId, chapter, studySnapshot)) return;
-    if (chapter.followup && !studySnapshot && travel.completed[input.missionId]) return;
+    if (
+      (chapter.id === 'tokyo' || chapter.followup) &&
+      !studySnapshot &&
+      travel.completed[input.missionId]
+    )
+      return;
     const paused = (travel.paused ??= {});
     if (current && !current.finished && current.contentRevision === chapter.revision)
       paused[current.missionId] =
-        studySnapshot && chapter.followup && travel.followup
-          ? { ...current, pausedFollowup: travel.followup }
-          : studySnapshot && chapter.briefing && travel.briefing
-            ? { ...current, pausedBriefing: travel.briefing }
-            : studySnapshot && chapter.lodging && travel.lodging
-              ? { ...current, pausedLodging: travel.lodging }
-              : studySnapshot && chapter.museum && travel.visit
-                ? { ...current, pausedVisit: travel.visit }
-                : studySnapshot && chapter.transport && travel.journey
-                  ? { ...current, pausedJourney: travel.journey }
-                  : current;
+        studySnapshot && chapter.id === 'tokyo' && travel.gallery
+          ? { ...current, pausedGallery: travel.gallery }
+          : studySnapshot && chapter.followup && travel.followup
+            ? { ...current, pausedFollowup: travel.followup }
+            : studySnapshot && chapter.briefing && travel.briefing
+              ? { ...current, pausedBriefing: travel.briefing }
+              : studySnapshot && chapter.lodging && travel.lodging
+                ? { ...current, pausedLodging: travel.lodging }
+                : studySnapshot && chapter.museum && travel.visit
+                  ? { ...current, pausedVisit: travel.visit }
+                  : studySnapshot && chapter.transport && travel.journey
+                    ? { ...current, pausedJourney: travel.journey }
+                    : current;
     const saved = paused[input.missionId];
     travel.active =
       saved?.contentRevision === chapter.revision
         ? saved
         : checkpoint(chapter, input.missionId, entry, id());
     const next = travel.active;
+    if (chapter.id === 'tokyo' && mission) {
+      if (studySnapshot && next.pausedGallery) {
+        travel.gallery = next.pausedGallery;
+        delete next.pausedGallery;
+      } else if (!saved) travel.gallery = beginGallery(mission, travel.gallery, studySnapshot);
+    }
     if (chapter.followup && mission) {
       if (studySnapshot && next.pausedFollowup) {
         travel.followup = next.pausedFollowup;
@@ -773,6 +795,30 @@ export function updateTravel(
       : undefined;
   const inquiry = step.type === 'exercise' && step.scenarioTurn?.action === 'inquire';
   if (input.action === 'scenarioSpeaker') {
+    if (step.type === 'exercise' && isGalleryInquiry(step.galleryTurn) && travel.gallery) {
+      const turn = galleryInquiries.find((t) => t === input.personId);
+      if (
+        !turn ||
+        turn === step.galleryTurn ||
+        current.result ||
+        current.hint ||
+        current.retry ||
+        current.prerequisitePrepared ||
+        known(travel.gallery, turn)
+      )
+        return;
+      const destination = mission.steps.findIndex(
+        (s) => s.type === 'exercise' && s.galleryTurn === turn,
+      );
+      const drafts = { ...current.inquiryDrafts, [step.galleryTurn]: current.answer };
+      if (destination >= 0)
+        travel.active = {
+          ...checkpoint(chapter, mission.id, destination, id(), current),
+          inquiryDrafts: drafts,
+          answer: drafts[turn] ?? {},
+        };
+      return;
+    }
     if (step.type === 'exercise' && followupInquiry(step.followupTurn) && travel.followup) {
       const turn = inquiryTurns.find((t) => t === input.personId);
       if (
@@ -836,6 +882,7 @@ export function updateTravel(
   const skipKnown =
     input.action === 'skipKnown' &&
     step.type === 'exercise' &&
+    !step.galleryTurn &&
     !step.followupTurn &&
     !step.scenarioTurn &&
     (!!mission.optional || (step.skipWhenMastered && !!step.exercise.learning?.guided)) &&
@@ -883,6 +930,11 @@ export function updateTravel(
       current.listening = keepListeningPlayback(current.listening, input.playback);
     }
     if (input.action === 'answer' && !current.result) {
+      if (
+        step.id === 'tokyo-progress-journal-free' &&
+        !/\S[\s\S]*\n\s*\n[\s\S]*\S/.test(input.answer.text ?? '')
+      )
+        return;
       if (step.audio && !current.audioPlayed && !current.transcript) return;
       const aids: LearningAid[] = [];
       if (current.hint) aids.push('hint');
@@ -906,6 +958,9 @@ export function updateTravel(
                 route?.travelers.find(({ id }) => !routeState?.known.includes(id))?.id,
             )
           : undefined;
+      const gallery = step.galleryTurn
+        ? evaluateGallery(travel.gallery, step, input.answer, studySnapshot)
+        : undefined;
       const followup =
         step.followupTurn && chapter.followup
           ? evaluateFollowup(chapter.followup, travel.followup, step, input.answer, studySnapshot)
@@ -948,6 +1003,7 @@ export function updateTravel(
           listeningPrompt: step.audio,
           referenceAnswer: !!current.answerShown,
           retry: !!(current.retry || current.identityRetry),
+          ...(gallery && { scenarioVerdict: gallery.verdict }),
           ...(followup && { scenarioVerdict: followup.verdict }),
           ...(briefing && { scenarioVerdict: briefing.verdict }),
           ...(lodging && { scenarioVerdict: lodging.verdict }),
@@ -974,6 +1030,7 @@ export function updateTravel(
         if (model) current.result.feedbackEs += ' ' + model;
       }
       current.answer = input.answer;
+      if (gallery?.state && current.result.correct) travel.gallery = gallery.state;
       if (followup?.state && current.result.correct) travel.followup = followup.state;
       if (briefing?.state && current.result.correct) travel.briefing = briefing.state;
       if (lodging?.state && current.result.correct) travel.lodging = lodging.state;
@@ -1024,6 +1081,7 @@ export function updateTravel(
         (!current.result.communicationOnly ||
           !!step.journeyTurn ||
           !!step.exercise.museumEnglish ||
+          step.exercise.projectEnglish ||
           step.exercise.timelineEnglish ||
           step.exercise.briefingEnglish ||
           step.exercise.lodgingEnglish))
@@ -1100,6 +1158,22 @@ export function updateTravel(
     return;
   }
   let next = current.step + 1;
+  if (step.type === 'exercise' && isGalleryInquiry(step.galleryTurn) && travel.gallery) {
+    const state = travel.gallery;
+    const turn = galleryInquiries.find((t) => !known(state, t)) ?? 'assign';
+    next = mission.steps.findIndex((s) => s.type === 'exercise' && s.galleryTurn === turn);
+    if (next < 0) return;
+    if (isGalleryInquiry(turn)) {
+      travel.active = {
+        ...checkpoint(chapter, mission.id, next, id(), current),
+        ...(current.inquiryDrafts && {
+          inquiryDrafts: current.inquiryDrafts,
+          answer: current.inquiryDrafts[turn] ?? {},
+        }),
+      };
+      return;
+    }
+  }
   if (step.type === 'exercise' && followupInquiry(step.followupTurn) && travel.followup) {
     const state = travel.followup;
     const turn = inquiryTurns.find((t) => !learned(state, t)) ?? 'clarify';

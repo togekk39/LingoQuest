@@ -104,6 +104,23 @@ export type ExerciseType =
 export type EvidenceDimension =
   'vocabulary_recognition' | 'vocabulary_recall' | 'grammar_understanding' | 'grammar_production';
 export const learningErrorSchema = z.enum([
+  'gallery_person',
+  'gallery_scope',
+  'gallery_status',
+  'gallery_owner',
+  'gallery_limit',
+  'gallery_order',
+  'gallery_reason',
+  'gallery_prefer',
+  'gallery_rather',
+  'gallery_indirect',
+  'gallery_base',
+  'gallery_paragraph',
+  'gallery_grouping',
+  'gallery_date',
+  'gallery_milestone',
+  'gallery_preference',
+  'gallery_link',
   'subject_omission',
   'be_omission',
   'be_agreement',

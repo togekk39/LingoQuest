@@ -295,7 +295,7 @@ export function ExerciseInput({
             placeholder="Escribe tu respuesta en inglés…"
             placeholderTextColor="#91A09B"
             value={answer.text ?? ''}
-            onSubmit={onSubmit}
+            onSubmit={exercise.id.startsWith('tokyo-') ? undefined : onSubmit}
             onChangeText={(text) => {
               setAnswer({ text });
               revealFocusedInput();

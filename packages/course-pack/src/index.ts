@@ -1,3 +1,5 @@
+import { galleryTurnSchema } from './gallery.ts';
+export * from './gallery.ts';
 import { followupDefinitionSchema, followupTurnSchema } from './followup.ts';
 export * from './followup.ts';
 import { briefingDefinitionSchema, briefingTurnSchema } from './briefing.ts';
@@ -135,6 +137,7 @@ const alternateAnswerMetadata = {
     .max(24)
     .optional(),
   clockMinutes: z.array(z.number().int().min(0).max(1439)).min(1).max(24).optional(),
+  projectEnglish: z.literal(true).optional(),
   timelineEnglish: z.literal(true).optional(),
   briefingEnglish: z.literal(true).optional(),
   lodgingEnglish: z.literal(true).optional(),
@@ -502,6 +505,7 @@ const storyStepSchema = z
     requiredReply: z.literal(true).optional(),
     skipWhenMastered: z.literal(true).optional(),
     storyReplies: travelStoryRepliesSchema.optional(),
+    galleryTurn: galleryTurnSchema.optional(),
     followupTurn: followupTurnSchema.optional(),
     briefingTurn: briefingTurnSchema.optional(),
     lodgingTurn: lodgingTurnSchema.optional(),

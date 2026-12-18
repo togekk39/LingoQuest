@@ -204,7 +204,7 @@ export function QuickReview({
         !waiting && review?.result && exercise ? (
           <>
             <AnswerFeedback result={review.result} exercise={exercise} answer={answer} />
-            {voiceChapterId === 'singapore' &&
+            {(voiceChapterId === 'singapore' || voiceChapterId === 'tokyo') &&
               (exercise.passage || (!exercise.options && review.result.acceptedAnswer)) && (
                 <Action
                   journal

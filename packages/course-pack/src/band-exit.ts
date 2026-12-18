@@ -27,6 +27,7 @@ export const exitFormSchema = z
     interaction: task,
     explanation: task,
     writing: task,
+    mediation: task.optional(),
     partner: text,
   })
   .strict();
@@ -36,6 +37,18 @@ export const exitFormsSchema = z
   .min(2)
   .max(60)
   .refine((forms) => {
+    if (forms.some((f) => f.id.startsWith('tokyo-') || f.mediation)) {
+      if (
+        forms.some(
+          (f) =>
+            !f.id.startsWith('tokyo-exit-') ||
+            !f.mediation ||
+            [...f.listening, ...f.information].some((q) => new Set(q.options).size !== 3),
+        )
+      )
+        return false;
+      if (new Set(forms.map((f) => f.mediation!.prompt)).size !== forms.length) return false;
+    }
     const legacy =
       forms.length === 2 &&
       forms.every((f, i) => !f.stage && f.id === ['toronto-exit-library', 'toronto-exit-bikes'][i]);
