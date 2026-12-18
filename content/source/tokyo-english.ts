@@ -31,7 +31,11 @@ function write(
     key,
     turn,
     guide,
-    facts,
+    turn === 'offer' || turn === 'prefer'
+      ? [...facts, 'gallery_preference']
+      : turn === 'summary'
+        ? [...facts, 'gallery_paragraph', 'gallery_grouping', 'gallery_date', 'gallery_milestone']
+        : facts,
     errors,
     [0, 1, 2, 3].map(row),
     reply,
@@ -43,6 +47,14 @@ const either = (a: string[], b: string[]): Frame[] => [
 ];
 const one = (p: string, a: string[], b?: string[]) =>
   message(p, [[a]], undefined, b ? [[b]] : undefined);
+function approvalClauses(condition: string, action: string, verbs: string[], prefix = '') {
+  const sentence = (text: string) =>
+    prefix ? prefix + text : text[0].toUpperCase() + text.slice(1);
+  return verbs.map((verb) => {
+    const clause = condition + ' ' + verb + ' approval';
+    return [sentence(clause + ', ' + action + '.'), sentence(action + ' ' + clause + '.')];
+  });
+}
 const names = ['Sam', 'Luz', 'Eva', 'Haru'];
 const rotate = (i: number) => names[(i + 1) % 4];
 const products = ['captions', 'labels', 'signs', 'photos'];
@@ -120,10 +132,11 @@ export const confirm = write(
         ] +
         '. Usa without.',
       either(keep, [
-        'I will take it without ' + no + '.',
-        'I will take the photo without ' + no + '.',
-        'I will take the photograph without ' + no + '.',
-        'I will take it without ' + no.split(' or ').reverse().join(' or ') + '.',
+        ...['it', 'the photo', 'the photograph'].flatMap((object) =>
+          [no, no.split(' or ').reverse().join(' or ')].map(
+            (limit) => 'I will take ' + object + ' without ' + limit + '.',
+          ),
+        ),
         ...(i
           ? []
           : [
@@ -311,9 +324,14 @@ export const summary = write(
         '. Usa However y and. Separa los párrafos con una línea en blanco.',
       [[intro, barrier, ...dates]],
       undefined,
-      [[intro, ['We still need approval.'], ...dates]],
+      [[intro, barrier.map((s) => s.replace('However, ', '')), ...dates]],
     );
-    return { ...task, answers: task.answers.map((a) => a.replace('. We will', '.\n\nWe will')) };
+    const separate = (a: string) => a.replace('. We will', '.\n\nWe will');
+    return {
+      ...task,
+      answers: task.answers.map(separate),
+      alternatives: task.alternatives?.map(separate),
+    };
   },
   ['Luz', 'What is holding us up?', '¿Qué nos está retrasando?'],
 );
@@ -403,7 +421,12 @@ export const delivery = write(
       done = products[(i + 3) % 4],
       due = products[i],
       print = products[(i + 1) % 4];
-    const when = ['if we receive approval.', 'if we get approval.', 'if we have approval.'];
+    const actions = approvalClauses(
+      'if we',
+      c + ' will print the ' + print,
+      ['receive', 'get', 'have'],
+      'Finally, ',
+    );
     return message(
       'Deja un traspaso conectado para el turno siguiente. Primero, ' +
         a +
@@ -418,32 +441,23 @@ export const delivery = write(
         ' imprimirá ' +
         items[(i + 1) % 4] +
         ' si recibimos aprobación. Pide mantener el diario en privado. Usa First, Next, Finally e if.',
-      [
+      [1, 0].map((order) => [
         [
-          [
-            'First, ' + a + ' finished the ' + done + '.',
-            'First, ' + a + ' has finished the ' + done + '.',
-          ],
-          [
-            'Next, ' + b + ' must finish the ' + due + '.',
-            'Next, ' + b + ' has to finish the ' + due + '.',
-          ],
-          ['Finally, ' + c + ' will print the ' + print],
-          when,
-          [
-            'Keep the journal private.',
-            'Please keep the journal private.',
-            'Keep the travel journal private.',
-            'Keep the journal and the drawing private.',
-          ],
+          'First, ' + a + ' finished the ' + done + '.',
+          'First, ' + a + ' has finished the ' + done + '.',
         ],
         [
-          ['First, ' + a + ' finished the ' + done + '.'],
-          ['Next, ' + b + ' must finish the ' + due + '.'],
-          ['Finally, if we receive approval, ' + c + ' will print the ' + print + '.'],
-          ['Keep the journal private.', 'Please keep the journal private.'],
+          'Next, ' + b + ' must finish the ' + due + '.',
+          'Next, ' + b + ' has to finish the ' + due + '.',
         ],
-      ],
+        actions.map((pair) => pair[order]),
+        [
+          'Keep the journal private.',
+          'Please keep the journal private.',
+          'Keep the travel journal private.',
+          'Keep the journal and the drawing private.',
+        ],
+      ]),
     );
   },
   [
@@ -478,14 +492,11 @@ export const conditional = write(
   ['gallery_base'],
   (i) => {
     const a = 'we will use the ' + products[(i + 2) % 4];
+    const clauses = (condition: string) => approvalClauses(condition, a, ['receive', 'get']).flat();
     return one(
       'Sin aprobación, usaremos ' + items[(i + 2) % 4] + '. Responde con Unless.',
-      [
-        'Unless we receive approval, ' + a + '.',
-        a + ' unless we receive approval.',
-        'Unless we get approval, ' + a + '.',
-      ],
-      ['If we do not receive approval, ' + a + '.', a + ' if we do not receive approval.'],
+      clauses('unless we'),
+      clauses('if we do not'),
     );
   },
   [
@@ -523,7 +534,9 @@ export const clarify = write(
         [
           [
             'Is ' + subject + ' ' + adj + '?',
-            'Could you confirm if ' + subject + ' is ' + adj + '?',
+            ...['Could you confirm', 'Could you tell me', 'Do you know'].map(
+              (start) => start + ' if ' + subject + ' is ' + adj + '?',
+            ),
           ],
         ],
       ],
@@ -565,7 +578,12 @@ export const revise = write(
         ],
       ],
       undefined,
-      [[['Can we use the ' + fresh[i]], [because(i) + '?']]],
+      [
+        [
+          ['Can we use the ' + fresh[i], 'Can we use the ' + fresh[i] + ' instead'],
+          [because(i) + '?', because(i) + ' for repairs?'].slice(0, i === 1 ? 1 : 2),
+        ],
+      ],
     ),
   [
     'Haru',
@@ -588,6 +606,16 @@ export const notify = write(
       'the latest notice says ' + reason + '.',
       'the notice says ' + reason + ' for repairs.',
     ].slice(0, i === 1 ? 2 : 3);
+    const reminder = [
+      'Please bring the ' + file + '.',
+      'Please bring the ' + file + ' to the ' + place + '.',
+      'Please bring the ' + file + ' and keep the photos private.',
+    ];
+    const name = ['Eva', 'Sam', 'Luz', 'Haru'][i];
+    const decisions = [
+      'we agreed to use the ' + place,
+      'we agreed to use the ' + place + ' instead',
+    ];
     return message(
       'Escribe a ' +
         ['Eva', 'Sam', 'Luz', 'Haru'][i] +
@@ -600,24 +628,16 @@ export const notify = write(
         '. Usa agreed, because y Please bring.',
       [
         [
-          [
-            'We agreed to use the ' + place,
-            'We agreed to use the ' + place + ' instead',
-            ['Eva', 'Sam', 'Luz', 'Haru'][i] + ', we agreed to use the ' + place,
-          ],
+          decisions.flatMap((d) => [d[0].toUpperCase() + d.slice(1), name + ', ' + d]),
           ['because'],
           source,
-          [
-            'Please bring the ' + file + '.',
-            'Please bring the ' + file + ' to the ' + place + '.',
-            'Please bring the ' + file + ' and keep the photos private.',
-          ],
+          reminder,
         ],
         [
-          ['Because'],
+          ['Because', name + ', because'],
           source.map((s) => s.slice(0, -1) + ','),
-          ['we agreed to use the ' + place + '.'],
-          ['Please bring the ' + file + '.'],
+          decisions.map((d) => d + '.'),
+          reminder,
         ],
       ],
     );

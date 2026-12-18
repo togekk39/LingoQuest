@@ -259,6 +259,7 @@ export async function bandExit(
   });
   const compatible = (a: Draft) =>
     a.version === version ||
+    (version === 'tokyo:8' && a.version === 'tokyo:7') ||
     (version === 'toronto:8' &&
       a.version === 'toronto:7' &&
       ['toronto-exit-library', 'toronto-exit-bikes'].includes(a.formId));
@@ -279,7 +280,16 @@ export async function bandExit(
       (await verify(expected, a.playback))
     )
       a.playbackBinding = binding(a);
-    return a.playbackBinding === binding(a) && (await currentRecording(expected, a.playback));
+    if (a.playbackBinding !== binding(a)) return false;
+    if (await currentRecording(expected, a.playback)) return true;
+    // Voice 4 carries the same recordings. Only recheck a bound Core 7 proof against its successor.
+    // Voz 4 conserva las grabaciones. Solo se coteja una prueba vinculada del núcleo 7 con su sucesora.
+    return (
+      version === 'tokyo:8' &&
+      a.version === 'tokyo:7' &&
+      a.playback.revision === 3 &&
+      currentRecording(expected, { ...a.playback, revision: 4 })
+    );
   }
   const inspect = async (): Promise<Omit<ExitView, 'attempts' | 'active'>> => {
     const seenIds = new Set<string>(),

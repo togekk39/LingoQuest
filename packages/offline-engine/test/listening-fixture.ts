@@ -23,7 +23,11 @@ function fixtureRecording(item: Omit<ListeningItem, 'attemptScope'>): ListeningR
   return { assetId: `fixture-listening:${digest}`, revision: 1, digest };
 }
 
-export function listeningFixture() {
+export function listeningFixture(revision = () => 1) {
+  const recording = (item: Omit<ListeningItem, 'attemptScope'>) => ({
+    ...fixtureRecording(item),
+    revision: revision(),
+  });
   const completed = new Map<string, { item: ListeningItem; playback: FormalListeningPlayback }>();
   let sequence = 0;
 
@@ -33,7 +37,7 @@ export function listeningFixture() {
   ): FormalListeningPlayback {
     const { chapterId, activityId, phrase } = item;
     const playback = {
-      ...fixtureRecording(item),
+      ...recording(item),
       chapterId,
       activityId,
       phrase,
@@ -48,7 +52,7 @@ export function listeningFixture() {
   return {
     verify: {
       resolveListeningRecording: async (item: Omit<ListeningItem, 'attemptScope'>) =>
-        fixtureRecording(item),
+        recording(item),
       verifyListeningPlayback: async (item: ListeningItem, playback: FormalListeningPlayback) => {
         const proof = completed.get(playback.runId);
         if (

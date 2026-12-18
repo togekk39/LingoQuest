@@ -1,4 +1,4 @@
-# Tokio · Revisión de la fase 5D-4F
+# Tokio · Revisión de la fase 5D-4F.1
 
 [English](PHASE_5D_TOKYO_VALIDATION.md) · [Evaluación de B1](PHASE_5D_B1_EXIT_VALIDATION.es-419.md) · [Publicación](CHAPTER_PACKS.es-419.md)
 
@@ -38,17 +38,27 @@ Las misiones incluyen 29 pasos de enseñanza y 49 ejercicios. Las 32 decisiones 
 
 Los marcos del mensaje completo permiten combinaciones dentro de una misma interpretación. Conservan los límites de las preguntas, la polaridad, el referente y las condiciones. Una corrección gramatical debe recuperar el mensaje completo. Una alternativa válida puede aportar solo evidencia comunicativa. Una respuesta desconocida queda sin diagnóstico. El diario conserva el original y permite compararlo con un modelo sin puntuar la calidad de la escritura. Escribir no da crédito oral. La escucha con texto, las pistas, los reintentos y la guía cuentan como práctica. Un error guardado lleva a apoyo guiado, confirmación nueva y transferencia posterior. La orientación corresponde a la consigna actual. Por ejemplo, en el informe negativo cambian la persona, la acción y el objeto entre los cuatro contextos.
 
-El [registro de actividades](PHASE_5D_TOKYO_VALIDATION.items.tsv) incluye 217 entradas. Los [contrastes independientes](PHASE_5D_TOKYO_VALIDATION.contrasts.tsv) cubren 147 respuestas distintas en 232 comprobaciones de rutas. Se esperan 46 logros de la forma solicitada, 35 respuestas solo comunicativas, 31 discrepancias de hechos, 24 errores de forma y 11 respuestas sin evaluar. El validador quita o modifica instrucciones, redacción, vocabulario, significado, forma y ejemplos, y desplaza la enseñanza para después de la evaluación. También verifica los resúmenes criptográficos y las tareas publicadas y originales.
+El [registro de actividades](PHASE_5D_TOKYO_VALIDATION.items.tsv) incluye 217 entradas. Los [contrastes independientes](PHASE_5D_TOKYO_VALIDATION.contrasts.tsv) incluyen 708 respuestas distintas en 728 casos y 977 comprobaciones por ruta o etapa, incluidas las 232 originales. Se esperan 471 logros de la forma solicitada, 106 respuestas solo comunicativas, 95 discrepancias de hechos, 30 errores de forma y 26 respuestas sin evaluar. El validador quita o modifica instrucciones, redacción, vocabulario, significado, forma y ejemplos, y desplaza la enseñanza para después de la evaluación. También verifica los resúmenes criptográficos y las tareas publicadas y originales.
+
+## Correcciones y reproducción
+
+El [registro de correcciones](PHASE_5D_TOKYO_VALIDATION.corrections.tsv) compara el núcleo 7 en `5cbbef2e` con el núcleo 8. Las listas anteriores omitían combinaciones. En cada una de las cuatro etapas se verifican ocho respuestas con Unless y 16 con if negativo. Solo las primeras demuestran la forma pedida. Los objetos son signs, photos, captions y labels, en ese orden. Se prueban 96 traspasos por etapa al combinar dos tiempos, dos formas de obligación, tres verbos de aprobación, dos órdenes y cuatro recordatorios. Cambiar de responsable, invertir una condición o autorizar la publicación impide avanzar. También se revisaron los órdenes de las restricciones y del aviso, las preguntas indirectas y las propuestas alternativas.
+
+La reparación anterior agregaba not a una preferencia bien formada. Invertir el deseo afecta la escritura. Los errores de infinitivo, gerundio o negación reciben apoyo gramatical solo si la corrección recupera el mensaje completo. La agrupación del resumen se comprueba por segmentos. Se distinguen separación, agrupación, conector, estado, hito y fecha. Sin However se puede comunicar la idea sin acreditar la forma.
+
+La exportación anterior aplanaba dos respuestas y solo se reproducían 230 de 232 filas. Divide cada línea del TSV por tabuladores y aplica `JSON.parse` a `original_json`. El campo de lectura es solo una vista. El validador vuelve a leer el archivo, compara cada texto exacto y ejecuta `assessGallery` con el paquete publicado. Verifica resultado, error, objetivos y dimensiones, incluso con CRLF, tabuladores, comillas y apóstrofos tipográficos.
+
+Al cargar o importar, se cotejan versión, actividad, objetivo, dimensión, resultado e identificadores con el envío original. Se conserva el intento y se aparta de la evaluación solo una penalización falsa demostrable por condición, preferencia o párrafo. Se conserva el diagnóstico anterior en `previousIdentity`. Una entrega antes sin evaluar sigue sin crédito. Los turnos pendientes afectados recuperan el borrador con apoyo. La acción requiere un nuevo envío. No se otorgan puntos, dominio ni avance retroactivo. Se prueban registros reales del núcleo 7, datos inconsistentes, un error gramatical genuino, reinicio e importación repetida.
 
 ## Publicación sin conexión
 
 | Archivo publicado    | Bytes   | SHA-256                                                            |
 | -------------------- | ------- | ------------------------------------------------------------------ |
-| `7/tokyo.json`       | 1142959 | `f3028599500a4fff4f8cbef7ff4e80e19ccedadee667a38c945d7fb7df354d75` |
-| `voice/tokyo/3.json` | 312253  | `a62a53f67cbbafd69d72aeac5ef27f39b70f6c308672c83c50bc16e1b518a2af` |
-| `catalog-v39.json`   | 7742    | `37ce60ed4acaa70d849357808418db16aa22fcc43d49a6b771234f7368a3cdd4` |
+| `8/tokyo.json`       | 1150697 | `53ba571a68ad36f2a4672a96e0a09670278eddfc590d5453b29afbdf048a2cf5` |
+| `voice/tokyo/4.json` | 312238  | `ab967f66805dba211a11d93a6c0d19f72b20999ced47504c454df37b2608a626` |
+| `catalog-v40.json`   | 7742    | `91fe1480cc5a3db51b7d0f4da8af4aaacb0d53b438e40027ffb1c5dfd09f023e` |
 
-La Voz 3 funciona con los núcleos 6 y 7. Las otras entradas coinciden con v38. La referencia original conserva la revisión 6. Nueve bloques contienen 8,286,192 bytes en 409 grabaciones distintas para 412 identidades. El primer bloque conserva los nueve archivos originales. De las 400 grabaciones adicionales, 11 reutilizan contenido y 389 son nuevas. La actualización desde 6/2 necesita ocho bloques (8,114,544 bytes), el núcleo y el manifiesto, en total 9,569,756 bytes sin transporte ni catálogo. Una instalación nueva requiere 9,741,404 bytes con ese mismo criterio. Las seis pruebas ocupan 23,478 bytes como arreglo compacto y 853,632 bytes de audio designado ya incluidos en las cifras anteriores.
+Voz 4 sirve a los núcleos 6, 7 y 8. Las demás entradas coinciden con v39 y la referencia sigue en 6. Se reutilizan las 409 grabaciones de Voz 3 para 412 identidades en nueve bloques de 8,286,192 bytes en total. No se generó audio. Sin catálogo ni transporte, la actualización desde 7/3 requiere 1,462,935 bytes sin audio adicional. Desde 6/2 requiere 9,577,479 bytes con ocho bloques adicionales. Una instalación nueva ocupa 9,749,127 bytes. Las seis pruebas ocupan 23,478 bytes como arreglo compacto y 853,632 bytes de audio designado ya incluidos en las cifras anteriores.
 
 [Registro de voz](PHASE_5D_TOKYO_VALIDATION.voice.tsv) · [Informe acústico automatizado](PHASE_5D_TOKYO_VOICE_QUALITY.json). Los 590 usos requeridos, incluidos 50 de evaluación, cuentan con archivos locales. Se verifican identidad, hash, perfil, duración, señal, fonemas y veinte objetivos de pronunciación. Los metadatos sitúan el acento principal en la primera sílaba de photograph y la segunda de photographer y photography. Falta la escucha humana.
 

@@ -1,4 +1,4 @@
-# Tokyo · Phase 5D-4F review
+# Tokyo · Phase 5D-4F.1 review
 
 [Español (Latinoamérica)](PHASE_5D_TOKYO_VALIDATION.es-419.md) · [B1 exit](PHASE_5D_B1_EXIT_VALIDATION.md) · [Publishing](CHAPTER_PACKS.md)
 
@@ -38,17 +38,27 @@ There are 29 teaching steps and 49 exercises in the missions. The 32 decisions c
 
 Whole-message frames allow combinations within one reading of the task. They retain question boundaries, polarity, referent and conditions. A grammatical repair must recover the complete message. A plausible alternative can earn communication evidence alone. An unknown response gets no invented diagnosis. An open journal preserves the original and invites comparison with a model. It does not receive a writing-quality score. Typing gives no speaking credit. Listening with a transcript, hints, retries and guided work provide practice. A saved error leads to guided support, an unseen confirmation and later transfer. Feedback follows the current prompt. For example, the negative report changes speaker, action and object across the four contexts.
 
-The [item ledger](PHASE_5D_TOKYO_VALIDATION.items.tsv) lists 217 entries. The [independent contrasts](PHASE_5D_TOKYO_VALIDATION.contrasts.tsv) cover 147 different responses across 232 path checks. Expected outcomes include 46 target, 35 communication-only, 31 factual mismatches, 24 form errors and 11 unsupported answers. The validator removes or edits instruction, wording, vocabulary, meaning, form and examples, and moves instruction past assessment. It also checks the frozen digests and both the published and authored tasks.
+The [item ledger](PHASE_5D_TOKYO_VALIDATION.items.tsv) lists 217 entries. The [independent contrasts](PHASE_5D_TOKYO_VALIDATION.contrasts.tsv) cover 708 distinct raw responses in 728 cases and 977 path or stage checks, including the original 232. Expected outcomes comprise 471 target, 106 communication-only, 95 context mismatches, 30 form errors and 26 unsupported responses. The validator removes or edits instruction, wording, vocabulary, meaning, form and examples, and moves instruction past assessment. It also checks the frozen digests and both the published and authored tasks.
+
+## Corrections and replay
+
+The [correction ledger](PHASE_5D_TOKYO_VALIDATION.corrections.tsv) compares Core 7 at `5cbbef2e` with Core 8. The old lists omitted combinations. Each of four stages checks eight Unless responses and 16 negative if alternatives. Only the former demonstrate the requested form. The objects are signs, photos, captions and labels in that order. Each stage tests 96 handovers combining two tenses, two obligations, three approval verbs, two orders and four reminders. Reassigning an owner, reversing a condition or authorizing publication prevents progression. The audit also covered restriction and notice ordering, indirect questions and alternative proposals.
+
+The earlier repair inserted not into a well-formed preference. Reversed intent now affects writing. Infinitive, gerund or negative form errors receive grammar guidance only when the repair recovers the entire message. The summary checks topic boundaries against the actual clauses. Separation, grouping, connector, status, milestone and date have distinct feedback. Omitting However can communicate the idea without demonstrating the form.
+
+The old export flattened two answers and only 230 of 232 rows replayed. Split each TSV line on tabs and apply `JSON.parse` to `original_json`. The display field is for reading only. The validator reads back the file, compares every exact input and runs `assessGallery` against the published pack. It checks outcome, error, targets and dimensions, including cases with CRLF, tabs, quotes and curly apostrophes.
+
+Load and import check version, activity, target, dimension, result and identifiers against the original submission. The attempt remains intact. Only an attributable false condition, preference or paragraph penalty is neutralized, with the original diagnosis in `previousIdentity`. An ungraded handover stays uncredited. Affected pending turns reopen as assisted drafts that require a new submission. No points, mastery or travel progress are granted retroactively. Tests cover actual Core 7 receipts, inconsistent provenance, a genuine grammar error, restart and repeated import.
 
 ## Offline release
 
 | Release file         | Bytes   | SHA-256                                                            |
 | -------------------- | ------- | ------------------------------------------------------------------ |
-| `7/tokyo.json`       | 1142959 | `f3028599500a4fff4f8cbef7ff4e80e19ccedadee667a38c945d7fb7df354d75` |
-| `voice/tokyo/3.json` | 312253  | `a62a53f67cbbafd69d72aeac5ef27f39b70f6c308672c83c50bc16e1b518a2af` |
-| `catalog-v39.json`   | 7742    | `37ce60ed4acaa70d849357808418db16aa22fcc43d49a6b771234f7368a3cdd4` |
+| `8/tokyo.json`       | 1150697 | `53ba571a68ad36f2a4672a96e0a09670278eddfc590d5453b29afbdf048a2cf5` |
+| `voice/tokyo/4.json` | 312238  | `ab967f66805dba211a11d93a6c0d19f72b20999ced47504c454df37b2608a626` |
+| `catalog-v40.json`   | 7742    | `91fe1480cc5a3db51b7d0f4da8af4aaacb0d53b438e40027ffb1c5dfd09f023e` |
 
-Voice 3 serves Cores 6 and 7. All other chapter entries match v38. The original reference remains revision 6. Nine chunks contain 8,286,192 bytes in 409 distinct recordings for 412 identities. The first chunk retains all nine original files. Of 400 additional recordings, 11 reuse existing content and 389 are new. The upgrade from 6/2 needs eight chunks (8,114,544 bytes) plus core and manifest, or 9,569,756 bytes before transport and catalog overhead. A fresh install takes 9,741,404 bytes on that basis. The six exit forms occupy 23,478 bytes as a compact array and 853,632 bytes of designated audio already included above.
+Voice 4 serves Cores 6, 7 and 8. Other chapters match v39 and the reference remains at 6. All 409 Voice 3 recordings serve 412 identities in nine chunks totaling 8,286,192 bytes. No audio was generated. Excluding catalog and transport, upgrading from 7/3 takes 1,462,935 bytes with zero audio download. Upgrading from 6/2 takes 9,577,479 bytes including eight additional chunks. Fresh installation takes 9,749,127 bytes. The six exit forms occupy 23,478 bytes as a compact array and 853,632 bytes of designated audio already included above.
 
 [Voice ledger](PHASE_5D_TOKYO_VALIDATION.voice.tsv) · [Automated acoustic report](PHASE_5D_TOKYO_VOICE_QUALITY.json). All 590 required uses, including 50 assessment uses, are mapped to local assets. Checks include identity, hash, profile, duration, signal, phonemes and twenty pronunciation targets. The rendering metadata puts the main stress on the first syllable of photograph and the second of photographer and photography. Human listening remains pending.
 

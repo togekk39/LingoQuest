@@ -7,7 +7,7 @@
     "textOnlyChallengeItems": 124
   },
   "baselineCatalog": "catalog-v16.json",
-  "currentCatalog": "catalog-v39.json",
+  "currentCatalog": "catalog-v40.json",
   "scope": {
     "inventoryBasis": "playback occurrences by material, entry point, speaker, and text",
     "measuresAreStatic": true,
@@ -4738,20 +4738,20 @@
         }
       },
       "tokyo": {
-        "coreRevision": 7,
-        "materialRevision": 7,
-        "coreBytes": 1142959,
+        "coreRevision": 8,
+        "materialRevision": 8,
+        "coreBytes": 1150697,
         "embeddedClips": 0,
         "voiceAssets": 408,
         "voiceAssetIdentities": 412,
         "uniqueVoiceFiles": 409,
         "deliveryChunks": 9,
-        "totalDownloadBytes": 9741404,
+        "totalDownloadBytes": 9749127,
         "voicePack": {
           "id": "tokyo",
-          "revision": 3,
-          "sizeBytes": 312253,
-          "sha256": "a62a53f67cbbafd69d72aeac5ef27f39b70f6c308672c83c50bc16e1b518a2af",
+          "revision": 4,
+          "sizeBytes": 312238,
+          "sha256": "ab967f66805dba211a11d93a6c0d19f72b20999ced47504c454df37b2608a626",
           "totalAssetBytes": 8286192
         }
       },

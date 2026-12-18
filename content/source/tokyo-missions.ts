@@ -54,7 +54,7 @@ function journal(scene: Scene, key: string, prompt: string, feedback: string, mo
 const project = 'summarize-project';
 export const tokyoChapter: TravelChapter = {
   id: 'tokyo',
-  revision: 7,
+  revision: 8,
   studySnapshots: true,
   exitForms: tokyoTransfer,
   title: 'Una exposición entre todos',

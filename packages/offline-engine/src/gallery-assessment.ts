@@ -12,13 +12,29 @@ import { learningErrorFeedback } from './travel-learning';
 
 type Repair = [LearningError, RegExp, ...string[]];
 const repairs: Repair[] = [
+  ['gallery_rather', /\brather (not )?to (wait|appear|come|be)\b/, 'rather $1$2'],
+  ['gallery_rather', /\brather (not )?(wait|appear|be)ing\b/, 'rather $1$2'],
+  ['gallery_rather', /\brather (not )?coming\b/, 'rather $1come'],
+  ['gallery_rather', /\brather (?:to )?do not /, 'rather not '],
+  ['gallery_preference', /\b(rather|prefer to|prefer) (not )?/, '$1 ', '$1 not '],
+  ['gallery_person', /^(we|she|he|they|you) would rather /, 'i would rather '],
   [
-    'gallery_rather',
-    /\brather (?:to |don't |do not )?(wait|appear|come|be)(?:ing)?\b/,
-    'rather $1',
-    'rather not $1',
+    'gallery_date',
+    /\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/,
+    'monday',
+    'tuesday',
+    'wednesday',
+    'thursday',
+    'friday',
+    'saturday',
+    'sunday',
   ],
-  ['gallery_rather', /\brather (?:to )?(?:do not|don't|not to) /, 'rather not '],
+  [
+    'gallery_status',
+    /\b(?:we (?:already )?have approval|approval (?:has been granted|is confirmed|is approved))\b/,
+    'we still need approval',
+  ],
+  ['gallery_milestone', /\b(?:review|check|finish|print|open|close|publish)\b/, 'check', 'open'],
   ['gallery_prefer', /\bprefer (wait|finish|take|come)\b/, 'prefer to $1'],
   ['reported_form', /\b(asked|told) (me|us|you) (not )?(share|use|keep|check)\b/, '$1 $2 $3to $4'],
   ['reported_form', /\b(asked|told) (me|us|you) (?:do not|don't) /, '$1 $2 not to '],
@@ -38,9 +54,13 @@ const repairs: Repair[] = [
   ['gallery_limit', /\bto (share|use)\b/, 'not to $1'],
   [
     'gallery_limit',
-    /\b(unless|if|if we do not|if we|unless we) (we )?(receive|get)\b/,
-    'unless we $3',
-    'if we $3',
+    /\b(?:if we|unless we do not) (receive|get) approval\b/,
+    'unless we $1 approval',
+  ],
+  [
+    'gallery_limit',
+    /\b(?:unless we|if we do not) (receive|get|have) approval\b/,
+    'if we $1 approval',
   ],
   ['gallery_limit', /\b(will|must|may|can|would) (not )?/, 'will ', 'must ', 'will not ', 'would '],
   ['gallery_scope', /\bwith (?:the )?flash\b/, 'without flash'],
@@ -113,6 +133,22 @@ function diagnosis(step: TravelExerciseStep, raw: string) {
     }
   }
   if (
+    step.id.startsWith('tokyo-summary') &&
+    frames.some((frame) => {
+      const [intro, barrier, verb, due, open, date] = frame;
+      return matchMessageFrame(
+        key,
+        [
+          [intro, barrier, verb, due],
+          [intro, barrier, open.map((x) => x.replace(/^and (?:we will )?/, 'we will ')), date],
+        ],
+        (x) => x,
+        true,
+      );
+    })
+  )
+    return 'gallery_milestone';
+  if (
     frames.some(
       (frame) =>
         frame.length > 1 &&
@@ -129,15 +165,23 @@ export function assessGallery(step: TravelExerciseStep, answer: Answer): Scenari
     raw = answer.text ?? '';
   let outcome = judgeAnswer(ex, answer);
   let error: LearningError | undefined;
-  if (outcome === 'target' && step.id.startsWith('tokyo-summary')) {
+  if (
+    (outcome === 'target' || outcome === 'communication_only') &&
+    step.id.startsWith('tokyo-summary')
+  ) {
     const paragraphs = raw.trim().split(/\n\s*\n/);
-    if (
+    const norm = (s: string) => exercisePhraseKey(ex, s);
+    if (paragraphs.length === 1) error = 'gallery_paragraph';
+    else if (
       paragraphs.length !== 2 ||
-      !/^((we|the team)\b|our next step)/i.test(paragraphs[1].trim())
-    ) {
-      outcome = 'incorrect';
-      error = 'gallery_link';
-    }
+      !ex.messageFrames?.some(
+        (frame) =>
+          matchMessageFrame(norm(paragraphs[0]), [frame.slice(0, 2)], norm, true) &&
+          matchMessageFrame(norm(paragraphs[1]), [frame.slice(2)], norm, true),
+      )
+    )
+      error = 'gallery_grouping';
+    if (error) outcome = 'context_mismatch';
   }
   if (outcome === 'incorrect' && !error) {
     error = ex.options ? ex.learning?.optionErrors?.[answer.optionId ?? ''] : diagnosis(step, raw);
@@ -148,13 +192,16 @@ export function assessGallery(step: TravelExerciseStep, answer: Answer): Scenari
     )
       outcome = 'context_mismatch';
   }
-  const feedbackEs = error
-    ? learningErrorFeedback[error] + ' ' + ex.feedbackEs
-    : outcome === 'communication_only'
-      ? ex.communicationOnly?.feedbackEs
-      : outcome === 'ungradable'
-        ? 'No pude verificar el mensaje completo. Revisa los datos y dónde termina cada pregunta. ' +
-          ex.feedbackEs
-        : undefined;
+  const feedbackEs =
+    error === 'gallery_preference' && step.id === 'tokyo-offer-confirm'
+      ? 'Revisa la preferencia. La persona no quiere aparecer en la foto. Conserva esa idea al responder.'
+      : error
+        ? learningErrorFeedback[error] + ' ' + ex.feedbackEs
+        : outcome === 'communication_only'
+          ? ex.communicationOnly?.feedbackEs
+          : outcome === 'ungradable'
+            ? 'No pude verificar el mensaje completo. Revisa los datos y dónde termina cada pregunta. ' +
+              ex.feedbackEs
+            : undefined;
   return { outcome, error, feedbackEs, targets: rpgAnswerTargets(step, answer, outcome, error) };
 }

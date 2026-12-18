@@ -424,3 +424,17 @@ npm run voices:verify
 npm run packs:chapters -- --verify
 npm run tokyo:verify
 ```
+
+### Tokio · Catálogo v40
+
+En un árbol de preparación con v39 como último catálogo y el código de esta corrección, genera solo el núcleo y el manifiesto compatible. El publicador aplica Prettier antes de calcular tamaño y hash. La lista compacta de compatibilidad evita el aviso de formato de Voz 3. Conserva intactas las revisiones anteriores. Consulta la [validación de Tokio](PHASE_5D_TOKYO_VALIDATION.es-419.md).
+
+```sh
+CHAPTER_PACK_REVISION=8 npm run packs:chapters -- --chapter=tokyo --core-only
+npx tsx scripts/publish-compatible-voice.ts tokyo 8 4
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+npm run tokyo:verify
+```

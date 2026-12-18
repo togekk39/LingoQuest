@@ -45,9 +45,12 @@ type Exercise = Extract<TravelStep, { type: 'exercise' }>;
 
 test.use({ viewport: { width: 390, height: 844 } });
 
-for (const [core, voice, version] of [[6, 2, 38]])
+for (const [core, voice, version] of [
+  [6, 2, 38],
+  [7, 3, 39],
+])
   test(
-    'Tokyo retains ' + core + '/' + voice + ' on interruption, then verifies 7/3 offline',
+    'Tokyo retains ' + core + '/' + voice + ' on interruption, then verifies 8/4 offline',
     async ({ page, request, context }) => {
       test.setTimeout(240_000);
       const old = await chapterRelease(id, request, '/chapter-packs/catalog-v' + version + '.json');
@@ -93,7 +96,7 @@ for (const [core, voice, version] of [[6, 2, 38]])
       await readyOfflineShell(page, context);
       await chapter(page);
       expect(await installation()).toEqual({ core, voice });
-      await expect(page.getByRole('button', exact(adventure))).toHaveCount(0);
+      await expect(page.getByRole('button', exact(adventure))).toHaveCount(core === 7 ? 1 : 0);
       const { speaker, en } = old.pack.lesson.dialogue[0];
       const media = findVoiceAsset(old.voices, id, {
         phrase: en,
@@ -110,7 +113,7 @@ for (const [core, voice, version] of [[6, 2, 38]])
       await play();
       await context.unroute('**' + manifest);
       await context.setOffline(false);
-      const corePath = '**/chapter-packs/7/tokyo.json';
+      const corePath = '**/chapter-packs/8/tokyo.json';
       await context.route(corePath, (r) =>
         r.fulfill({
           body: JSON.stringify({ ...current.pack, revision: 17 }),
@@ -118,12 +121,12 @@ for (const [core, voice, version] of [[6, 2, 38]])
         }),
       );
       const corrupt = page.waitForResponse(
-        (r) => new URL(r.url()).pathname === '/chapter-packs/7/tokyo.json',
+        (r) => new URL(r.url()).pathname === '/chapter-packs/8/tokyo.json',
       );
       await page.reload();
       await corrupt;
       await chapter(page);
-      await expect(page.getByRole('button', exact(adventure))).toHaveCount(0);
+      await expect(page.getByRole('button', exact(adventure))).toHaveCount(core === 7 ? 1 : 0);
       expect(await installation()).toEqual({ core, voice });
       await play();
       await context.unroute(corePath);
@@ -151,12 +154,13 @@ for (const [core, voice, version] of [[6, 2, 38]])
       await page.reload();
       await expect
         .poll(installation, { timeout: initialChapterTimeout })
-        .toEqual({ core: 7, voice: 3 });
+        .toEqual({ core: 8, voice: 4 });
       await readyOfflineShell(page, context);
       await page.reload();
       await chapter(page);
       await expect(page.getByRole('button', exact(adventure))).toBeVisible();
-      expect(fetchedChunks.length).toBeGreaterThan(0);
+      if (core === 7) expect(fetchedChunks).toEqual([]);
+      else expect(fetchedChunks.length).toBeGreaterThan(0);
       await play();
       expect((await state(page)).unifiedLearning.evidence).toContainEqual(receipt);
       expect((await progress(page))?.travel.stamps.tokyo).toBeUndefined();
@@ -339,7 +343,7 @@ async function answer(
         assetId: asset.assetId,
         digest: asset.asset.sha256,
         mode: 'independent',
-        revision: 3,
+        revision: 4,
       });
     }
   }
@@ -587,6 +591,30 @@ for (const reverse of [false, true]) {
           if (turn) await expect(page.getByTestId('gallery-board')).toBeVisible();
           let retry = false;
           let text: string | undefined;
+          if (turn === 'conditional') text = "We'll use the signs unless we get approval.";
+          if (turn === 'delivery')
+            text =
+              'First, Luz finished the photos. Next, Sam has to finish the captions. Finally, if we get approval, Haru will print the labels. Keep the journal private.';
+          if (turn === 'summary') {
+            const input = field(page, step.id);
+            await input.fill(
+              'The exhibition is on track. Luz finished the photos. However, approval is still pending.',
+            );
+            await input.press('Enter');
+            await input.press('Enter');
+            await input.pressSequentially(
+              'The team will check the captions on Friday and open the exhibit on Saturday.',
+            );
+            text = await input.inputValue();
+            expect(text).toContain('\n\n');
+            await expect
+              .poll(async () => (await progress(page))?.travel.active?.answer.text)
+              .toBe(text);
+            await page.reload();
+            await chapter(page);
+            await click(page, adventure);
+            await expect(input).toHaveValue(text);
+          }
           if (turn === 'offer')
             text = reverse
               ? "I'd rather wait because the room is crowded. We could use the drawing."

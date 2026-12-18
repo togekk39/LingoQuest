@@ -148,3 +148,14 @@ Apply both rules to every subsequent B1 and B2 chapter, across Story, Study, rev
 5. Keep the place to check in separate from the place to contact about a problem. Test both roles after a notice changes one of them. Check the actual reply and saved state before letting the next turn proceed.
 
 See the [Singapore correction ledger](PHASE_5D_SINGAPORE_VALIDATION.corrections.tsv) for before-and-after examples.
+
+## Composition and evidence from Tokyo through B2
+
+1. Combine each equivalent verb with the permitted clause orders at every stage. Test the combinations with independent cases.
+2. Bind each condition and its polarity to the correct consequence and object. Test the inversion too.
+3. Distinguish a reversed preference from malformed would rather. Assess communication and form separately.
+4. Combine alternatives in every handover slot while holding owner, status, sequence, deadline and permission fixed.
+5. Save raw input as JSON, read the published artifact back and verify exact equality, outcome, error, targets and dimensions. Preserve paragraph boundaries in B2 as well.
+6. Give specific feedback on separation and grouping. Require separate evidence to diagnose a grammar error.
+
+[Tokyo examples](PHASE_5D_TOKYO_VALIDATION.md)

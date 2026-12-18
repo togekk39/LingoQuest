@@ -13,7 +13,8 @@ import {
 
 const keys = ['1201/2010', '0210/1202', '2012/1201', '0121/2012', '2010/1201', '1020/2012'];
 const day = 86400000;
-function session() {
+function session(upgradeAt?: 'draft' | 'seal') {
+  let version = 'tokyo:7';
   let state = bandExitSchema.parse({ attempts: [] }),
     now = day,
     seq = 0;
@@ -21,7 +22,7 @@ function session() {
     bandExit(
       state,
       forms,
-      'tokyo:7',
+      version,
       prepared,
       now,
       () => 'trial-' + ++seq,
@@ -73,11 +74,13 @@ function session() {
       writing: 'Here is our update.\n\nPlease call before you leave.',
     };
     await call({ action: 'draft', token, response });
+    if (upgradeAt === 'draft') version = 'tokyo:8';
     assert.ok((await call({ action: 'finish', token })).active);
     state = bandExitSchema.parse(JSON.parse(JSON.stringify(state)));
     assert.equal((await start()).writing, response.writing);
     const before = structuredClone(state);
     await call({ action: 'seal', token, response });
+    if (upgradeAt === 'seal') version = 'tokyo:8';
     state = mergeExitHistory(state, before, now);
     assert.equal(
       (await call({ action: 'draft', token, response: { ...response, writing: 'changed' } })).active
@@ -122,6 +125,9 @@ function session() {
     submit,
     repair,
     at: (date: number) => (now = date),
+    upgrade: () => {
+      version = 'tokyo:8';
+    },
     snapshot: () => structuredClone(state),
     restore: (data: typeof state) => {
       state = mergeExitHistory(state, data, now);
@@ -253,3 +259,25 @@ test('Delayed bank exhaustion leaves the first recorded success intact', async (
   assert.equal((await d.call()).exhausted, true);
   assert.equal(await d.start(), undefined);
 });
+
+for (const phase of ['draft', 'seal', 'finished'] as const)
+  test('Tokyo 7 to 8 retains B1 after ' + phase, async () => {
+    const d = session(phase === 'finished' ? undefined : phase);
+    const { token } = await d.start();
+    await d.call({ action: 'abandon', token });
+    const result = await d.submit(1);
+    assert.equal(result.attempts[1].formId, forms[1].id);
+    assert.deepEqual(result.credited, [result.attempts[1].token]);
+    const snapshot = d.snapshot();
+    d.upgrade();
+    for (let i = 0; i < 2; i++) {
+      d.reload();
+      d.restore(snapshot);
+      const saved = await d.call();
+      assert.equal(saved.attempts.length, 2);
+      assert.deepEqual(saved.credited, result.credited);
+      assert.equal(saved.due, new Date(8 * day).toISOString());
+    }
+    d.at(8 * day);
+    assert.equal((await d.start()).formId, forms[3].id);
+  });

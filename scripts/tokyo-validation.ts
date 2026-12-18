@@ -13,7 +13,7 @@ import {
 import { inspectAdventurePrerequisites } from './published-adventure-prerequisites';
 import { inspectAdventureChallenges } from './published-adventure-challenges';
 import { tokyoStory } from './chapter-adventures';
-import { contrasts } from '../packages/offline-engine/test/tokyo-probes';
+import { contrasts, composition, corrections } from '../packages/offline-engine/test/tokyo-probes';
 import { assessGallery } from '../packages/offline-engine/src/gallery-assessment';
 import type {
   TravelExerciseStep,
@@ -27,11 +27,20 @@ const packs = 'apps/mobile/public/chapter-packs/';
 const catalog = (n: number) => JSON.parse(read(packs + 'catalog-v' + n + '.json')).chapters;
 
 const { tokyo: old, ...before } = catalog(38),
-  { tokyo: current, ...after } = catalog(39);
+  { tokyo: reviewed, ...middle } = catalog(39),
+  { tokyo: current, ...after } = catalog(40);
+assert.deepEqual(before, middle);
 assert.deepEqual(before, after);
 assert.deepEqual(
-  [old.revision, old.voicePack.revision, current.revision, current.voicePack.revision],
-  [6, 2, 7, 3],
+  [
+    old.revision,
+    old.voicePack.revision,
+    reviewed.revision,
+    reviewed.voicePack.revision,
+    current.revision,
+    current.voicePack.revision,
+  ],
+  [6, 2, 7, 3, 8, 4],
 );
 function checked(path: string, metadata: { sha256: string; sizeBytes: number }) {
   const bytes = readFileSync(new URL(packs + path, root));
@@ -40,7 +49,10 @@ function checked(path: string, metadata: { sha256: string; sizeBytes: number }) 
   return bytes;
 }
 const prior = parseChapterPack(checked('6/tokyo.json', old).toString(), 'tokyo');
-const pack = parseChapterPack(checked('7/tokyo.json', current).toString(), 'tokyo');
+const original = parseChapterPack(checked('7/tokyo.json', reviewed).toString(), 'tokyo');
+const pack = parseChapterPack(checked('8/tokyo.json', current).toString(), 'tokyo');
+assert.deepEqual(pack.story!.chapter.exitForms, original.story!.chapter.exitForms);
+assert.deepEqual(pack.story!.audit!.teaching, original.story!.audit!.teaching);
 assert.equal(pack.referenceRevision, 6);
 for (const key of ['lesson', 'unit', 'additionalLessons'] as const)
   assert.deepEqual(pack[key], prior[key]);
@@ -212,8 +224,13 @@ function ledger(key: string, rows: unknown[][]) {
   if (process.argv.includes('--verify'))
     assert.ok(readFileSync(path, 'utf8') === body, path.pathname);
   else writeFileSync(path, body);
+  return readFileSync(path, 'utf8')
+    .trimEnd()
+    .split('\n')
+    .slice(1)
+    .map((line) => line.split('\t'));
 }
-const probes = contrasts();
+const probes = [...contrasts(), ...composition()];
 const rows: unknown[][] = [
   [
     'exercise_actividad',
@@ -224,6 +241,8 @@ const rows: unknown[][] = [
     'error',
     'observed_observado',
     'dimensions_dimensiones',
+    'original_json',
+    'targets_objetivos',
   ],
 ];
 for (const { name, text, relation, outcome, error } of probes) {
@@ -248,9 +267,69 @@ for (const { name, text, relation, outcome, error } of probes) {
       error,
       actual.outcome,
       actual.targets?.map((t) => t.dimension).join(',') || '—',
+      JSON.stringify(text),
+      dimensionsFrom(actual.targets) || '—',
     ]);
 }
-ledger('contrasts', rows);
+const published = ledger('contrasts', rows);
+assert.equal(published.length, rows.length - 1);
+for (const [
+  index,
+  [id, , , , outcome, error, observed, dimensions, raw, targets],
+] of published.entries()) {
+  const text = JSON.parse(raw);
+  assert.equal(text, rows[index + 1][3]);
+  const actual = assessGallery(
+    all.find((s) => s.id === id)!,
+    { text },
+  );
+  assert.equal(actual.outcome, observed);
+  assert.deepEqual(
+    [
+      actual.outcome,
+      actual.error ?? '',
+      actual.targets?.map((t) => t.dimension).join(',') || '—',
+      dimensionsFrom(actual.targets) || '—',
+    ],
+    [outcome, error, dimensions, targets],
+    id + ' ' + raw,
+  );
+}
+const changes: unknown[][] = [
+  [
+    'exercise_actividad',
+    'stage_etapa',
+    'original_json',
+    'prior_anterior',
+    'diagnostic_diagnostico',
+    'expected_esperado',
+    'observed_observado',
+    'error',
+    'dimensions_dimensiones',
+    'handover_traspaso',
+    'test_prueba',
+  ],
+];
+for (const [name, text, prior, diagnostic, expected, error, transition] of corrections) {
+  const step = all.find((s) => s.id === 'tokyo-' + name)!;
+  const v = assessGallery(step, { text });
+  assert.deepEqual([v.outcome, v.error ?? ''], [expected, error]);
+  changes.push([
+    step.id,
+    step.reviewMissionId ? 'confirm' : 'story|study',
+    JSON.stringify(text),
+    prior,
+    diagnostic,
+    expected,
+    v.outcome,
+    error,
+    dimensionsFrom(v.targets),
+    transition,
+    'packages/offline-engine/test/tokyo.test.ts',
+  ]);
+}
+for (const [i, row] of ledger('corrections', changes).entries())
+  assert.equal(JSON.parse(row[2]), corrections[i][1]);
 function dimensionsFrom(targets?: ReadonlyArray<{ dimension: string; targetId: string }>) {
   return targets?.map((t) => t.dimension + ':' + t.targetId).join('|');
 }
@@ -354,7 +433,13 @@ const manifest = (entry: typeof current) =>
   parseVoicePackManifest(read(packs + voiceManifestPath(entry.voicePack)), entry.voicePack);
 const priorVoice = manifest(old),
   voice = manifest(current);
-assert.deepEqual(voice.compatibleChapters.tokyo, [6, 7]);
+const v3 = manifest(reviewed);
+assert.deepEqual(v3.compatibleChapters.tokyo, [6, 7]);
+assert.deepEqual(voice, {
+  ...v3,
+  revision: 4,
+  compatibleChapters: { ...v3.compatibleChapters, tokyo: [6, 7, 8] },
+});
 for (const [id, asset] of Object.entries(priorVoice.assets))
   assert.deepEqual(voice.assets[id], asset);
 for (const [key, id] of Object.entries(priorVoice.aliases.tokyo))
@@ -363,7 +448,7 @@ for (const chunk of priorVoice.chunks!)
   assert.ok(voice.chunks!.some((c) => c.sha256 === chunk.sha256));
 for (const chunk of voice.chunks!) checked(voiceChunkPath(chunk), chunk);
 const files = voicePackFiles(voice);
-const previous = voicePackFiles(priorVoice);
+const previous = voicePackFiles(v3);
 const fromReference = voicePackFiles(priorVoice);
 const existing = new Set<string>();
 for (const entry of Object.values(before) as (typeof current)[])

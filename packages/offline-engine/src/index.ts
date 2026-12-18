@@ -1,3 +1,4 @@
+import { hasTokyoCorrections, migrateTokyoEvidence } from './tokyo-core7';
 import { hasSingaporeCorrections, migrateSingaporeEvidence } from './singapore-core7';
 import { assessGallery } from './gallery-assessment';
 import { assessTimeline } from './timeline-assessment';
@@ -1450,6 +1451,12 @@ export class OfflineEngine {
             hasSingaporeCorrections(state)
           )
             ids.add('singapore');
+          if (
+            (route === '/v1/me' || route === '/v1/me/progress' || route === '/v1/me/export') &&
+            verb === 'GET' &&
+            hasTokyoCorrections(state)
+          )
+            ids.add('tokyo');
           const adventures = new Map<string, InstalledAdventure>();
           const home =
             !requested &&
@@ -1478,6 +1485,9 @@ export class OfflineEngine {
           const singapore = adventures.get('singapore');
           if (singapore?.version === 'singapore:8' && hasSingaporeCorrections(state))
             migrateSingaporeEvidence(state, singapore.exercises);
+          const tokyo = adventures.get('tokyo');
+          if (tokyo?.version === 'tokyo:8' && hasTokyoCorrections(state))
+            migrateTokyoEvidence(state, tokyo.exercises);
           const istanbul = adventures.get('rome');
           if (istanbul?.version === 'rome:21') migrateIstanbulEvidence(state, istanbul.exercises);
           const london = adventures.get('london');
@@ -1961,6 +1971,7 @@ export class OfflineEngine {
       const receipts = state.unifiedLearning.evidence.filter(
         (e) =>
           (e.materialVersion === adventure.version ||
+            (adventure.version === 'tokyo:8' && e.materialVersion === 'tokyo:7') ||
             (adventure.version === 'toronto:8' && e.materialVersion === 'toronto:7')) &&
           e.format === 'instruction' &&
           e.activity === 'introduced' &&
@@ -3416,6 +3427,10 @@ export class OfflineEngine {
         );
         if (singapore?.version === 'singapore:8')
           migrateSingaporeEvidence(next, singapore.exercises);
+      }
+      if (hasTokyoCorrections(next)) {
+        const tokyo = installedAdventure((await this.options.getChapterCards?.('tokyo')) ?? null);
+        if (tokyo?.version === 'tokyo:8') migrateTokyoEvidence(next, tokyo.exercises);
       }
       if (hasIstanbulCorrections(next)) {
         const istanbul = installedAdventure((await this.options.getChapterCards?.('rome')) ?? null);

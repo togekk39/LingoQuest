@@ -115,6 +115,14 @@ export const learningErrorFeedback: Record<LearningError, string> = {
   gallery_rather: 'Usa would rather más verbo base sin to. Para negar, usa would rather not.',
   gallery_indirect: 'Después de whether usa sujeto y verbo, sin inversión.',
   gallery_base: 'Después de will o must usa el verbo base, sin to.',
+  gallery_paragraph:
+    'Separa los dos párrafos con una línea en blanco. Pulsa Intro dos veces antes de las fechas.',
+  gallery_grouping:
+    'Agrupa el avance y el obstáculo en el primer párrafo. Deja las dos fechas para el segundo.',
+  gallery_date: 'Comprueba qué día se hará la revisión y qué día será la apertura.',
+  gallery_milestone: 'Incluye la revisión y la apertura, cada una con su fecha.',
+  gallery_preference:
+    'Revisa la preferencia. Conserva lo que la persona quiere hacer y lo que prefiere evitar.',
   gallery_link:
     'Separa los temas y enlaza contraste, razón y paso siguiente con el conector adecuado.',
   followup_material: 'Comprueba qué objeto pide la persona y cuál se menciona en la condición.',
