@@ -499,3 +499,18 @@ npm run voices:verify
 npm run packs:chapters -- --verify
 npm run sydney:verify
 ```
+
+### Sydney · Catalog v45
+
+Use `6205d607` to reproduce v44. For v45 stage the assets through v44 with Phase 5D-5A.5 code. Only Australia changes. Core 24 adds supporting clauses to answer frames. Voice 7 extends compatibility with identical audio files and aliases. Reference 19 remains the original card. Keep all earlier files. See [validation](PHASE_5D_SYDNEY_VALIDATION.md).
+
+```sh
+CHAPTER_PACK_REVISION=24 npm run packs:chapters -- --chapter=australia --core-only
+npx tsx scripts/publish-compatible-voice.ts australia 24 7
+npm run voices:audit
+npx tsx scripts/sydney-validation.ts
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+npm run sydney:verify
+```

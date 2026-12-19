@@ -50,9 +50,10 @@ for (const [core, voice, version] of [
   [20, 3, 41],
   [21, 4, 42],
   [22, 5, 43],
+  [23, 6, 44],
 ])
   test(
-    'Sydney retains ' + core + '/' + voice + ' on interruption, then verifies 23/6 offline',
+    'Sydney retains ' + core + '/' + voice + ' on interruption, then verifies 24/7 offline',
     async ({ page, request, context }) => {
       test.setTimeout(240_000);
       const old = await chapterRelease(id, request, '/chapter-packs/catalog-v' + version + '.json');
@@ -115,7 +116,7 @@ for (const [core, voice, version] of [
       await play();
       await context.unroute('**' + manifest);
       await context.setOffline(false);
-      const corePath = '**/chapter-packs/23/australia.json';
+      const corePath = '**/chapter-packs/24/australia.json';
       await context.route(corePath, (r) =>
         r.fulfill({
           body: JSON.stringify({ ...current.pack, revision: 17 }),
@@ -123,7 +124,7 @@ for (const [core, voice, version] of [
         }),
       );
       const corrupt = page.waitForResponse(
-        (r) => new URL(r.url()).pathname === '/chapter-packs/23/australia.json',
+        (r) => new URL(r.url()).pathname === '/chapter-packs/24/australia.json',
       );
       await page.reload();
       await corrupt;
@@ -156,7 +157,7 @@ for (const [core, voice, version] of [
       await page.reload();
       await expect
         .poll(installation, { timeout: initialChapterTimeout })
-        .toEqual({ core: 23, voice: 6 });
+        .toEqual({ core: 24, voice: 7 });
       await readyOfflineShell(page, context);
       await page.reload();
       await chapter(page);

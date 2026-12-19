@@ -35,6 +35,7 @@ export {
 import { foundationPath } from './foundation-path';
 import { z, ZodError } from 'zod';
 import {
+  sha256Hex,
   chapterMaterialRevision,
   type ChapterPack,
   type RpgAdventureAudit,
@@ -143,7 +144,7 @@ import { revisedHongKongReview } from './hong-kong-review-revision';
 import {
   emptyUnifiedLearning,
   getUnifiedMastery,
-  gradableReviewAnswer,
+  recentReviewExposure,
   learningEvidenceOutcome,
   masteryAtLeast,
   recordUnifiedEvidence,
@@ -1690,6 +1691,7 @@ export class OfflineEngine {
         parsed.answer.text,
         now,
         context.sources,
+        state.attempts,
       )
     )
       supports.add('answer_shown');
@@ -2205,13 +2207,8 @@ export class OfflineEngine {
       const input = parseTravelOperation(operation);
       if (input.action === 'revealModel') {
         const current = travel.active;
-        if (
-          !current?.result ||
-          current.finished ||
-          current.token !== input.token ||
-          !travelView(travel).active?.riskModel
-        )
-          return;
+        const model = travelView(travel).active?.riskModel;
+        if (!current?.result || current.finished || current.token !== input.token || !model) return;
         const receipt = state.unifiedLearning.evidence.find(
           (e) =>
             e.id === input.token &&
@@ -2221,6 +2218,7 @@ export class OfflineEngine {
         );
         if (receipt) {
           receipt.modelShownAt = now;
+          receipt.modelShownDigest = sha256Hex(model);
           current.answerShown = true;
         }
         return;
@@ -2707,6 +2705,14 @@ export class OfflineEngine {
       const result = own(state.attempts, saved.eventId)?.result;
       return done({ saved, result });
     }
+    const recentExercises = () =>
+      new Set(
+        state.unifiedLearning.evidence.flatMap((event) =>
+          recentReviewExposure(event, now, adventureExercises.get(event.exerciseId)?.version)
+            ? [event.exerciseId]
+            : [],
+        ),
+      );
     if (route === '/v1/reviews/quick') {
       const travelOnly = params.get('source') === 'travel';
       const courseOnly = params.get('source') === 'course';
@@ -2822,6 +2828,7 @@ export class OfflineEngine {
             this.options.resolveListeningRecording,
           )
         : undefined;
+      const recent = recentExercises();
       let cachedPlans: ReturnType<typeof unifiedReviewPlans> | undefined;
       const plans = () =>
         (cachedPlans ??= unifiedReviewPlans(
@@ -2832,22 +2839,12 @@ export class OfflineEngine {
           mission,
           missionTargets,
           chapterPractice.flatMap(({ definitions }) => definitions ?? []),
-        ));
-      let recent: Set<string> | undefined;
-      const recentExercises = () =>
-        (recent ??= new Set(
-          state.unifiedLearning.evidence.flatMap((event) =>
-            gradableReviewAnswer(event, adventureExercises.get(event.exerciseId)?.version) &&
-            event.timestamp <= now &&
-            now - event.timestamp < dayMs
-              ? [event.exerciseId]
-              : [],
-          ),
+          recent,
         ));
       const planFor = (key?: string) => plans().find(({ row }) => row.key === key);
       const nextRemediation = (key?: string, error?: LearningError) => {
         const plan = planFor(key);
-        return plan && planRemediation(plan, recentExercises(), error);
+        return plan && planRemediation(plan, recent, error);
       };
       const confirmationPlan = (saved: QuickCheckpoint) => {
         if (!mayNeedListeningConfirmation || !saved.reviewKey) return;
@@ -2865,7 +2862,7 @@ export class OfflineEngine {
             item.exerciseId === saved.exerciseId &&
             (!remediation ||
               (canConfirmRemediation(plan, item, remediation.error) &&
-                (saved.result || !recentExercises().has(item.exerciseId)))),
+                (saved.result || !recent.has(item.exerciseId)))),
         );
       };
       const nextForSaved = (saved: QuickCheckpoint) => {
@@ -2887,7 +2884,10 @@ export class OfflineEngine {
             .filter(
               ({ key, saved }) =>
                 saved?.reviewKey &&
-                (saved.remediation || (target && key?.startsWith('sydney-draft:'))) &&
+                (saved.remediation ||
+                  (target &&
+                    key?.startsWith('sydney-draft:') &&
+                    !planFor(saved.reviewKey)?.mastery.pendingErrors.length)) &&
                 (!chapterScoped || adventureExercises.has(saved.exerciseId)) &&
                 (!target || saved.reviewKey === target) &&
                 (!missionTargets ||
@@ -3413,7 +3413,7 @@ export class OfflineEngine {
         for (const plan of availablePlans) {
           if (target && plan.row.key !== target) continue;
           if (plan.mastery.pendingErrors.length) {
-            const next = planRemediation(plan, recentExercises());
+            const next = planRemediation(plan, recent);
             if (next && next.phase !== 'waiting') return createRemediation(next, plan.row.key);
           } else if (plan.candidates.length) {
             const [candidate] = plan.candidates;
@@ -3440,7 +3440,7 @@ export class OfflineEngine {
             (plan) =>
               (!target || plan.row.key === target) &&
               (plan.mastery.pendingListeningConfirmation || plan.row.waitingForConfirmation) &&
-              planRemediation(plan, recentExercises())?.phase === 'waiting',
+              planRemediation(plan, recent)?.phase === 'waiting',
           )
         )
           return waitingView();
@@ -3742,6 +3742,7 @@ export class OfflineEngine {
           undefined,
           undefined,
           chapterPractice.flatMap(({ definitions }) => definitions ?? []),
+          recentExercises(),
         )
           .map(({ row }) => row)
           .filter(

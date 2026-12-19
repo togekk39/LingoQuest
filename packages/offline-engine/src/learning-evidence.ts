@@ -74,6 +74,10 @@ export const learningEvidenceSchema = z
     materialVersion: identifier,
     timestamp,
     modelShownAt: timestamp.optional(),
+    modelShownDigest: z
+      .string()
+      .regex(/^[a-f0-9]{64}$/)
+      .optional(),
     contextId: identifier,
     practiceKey: identifier.optional(),
     format: formatSchema,
@@ -310,6 +314,21 @@ export function gradableReviewAnswer(event: LearningEvidence, currentVersion?: s
   );
 }
 
+export function recentReviewExposure(
+  event: LearningEvidence,
+  now: number,
+  currentVersion?: string,
+) {
+  return (
+    (gradableReviewAnswer(event, currentVersion) &&
+      event.timestamp <= now &&
+      now - event.timestamp < dayMs) ||
+    (event.modelShownAt !== undefined &&
+      event.modelShownAt <= now &&
+      now - event.modelShownAt < dayMs)
+  );
+}
+
 export function hasRecentGradableAnswer(
   state: UnifiedLearningState,
   exerciseId: string,
@@ -317,14 +336,7 @@ export function hasRecentGradableAnswer(
   currentVersion?: string,
 ) {
   return state.evidence.some(
-    (event) =>
-      event.exerciseId === exerciseId &&
-      ((gradableReviewAnswer(event, currentVersion) &&
-        event.timestamp <= now &&
-        now - event.timestamp < dayMs) ||
-        (event.modelShownAt !== undefined &&
-          event.modelShownAt <= now &&
-          now - event.modelShownAt < dayMs)),
+    (event) => event.exerciseId === exerciseId && recentReviewExposure(event, now, currentVersion),
   );
 }
 

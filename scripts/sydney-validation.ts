@@ -37,7 +37,7 @@ function checked(path: string, metadata: { sha256: string; sizeBytes: number }) 
   return bytes;
 }
 const prior = parseChapterPack(checked('19/australia.json', old).toString(), 'australia');
-const pack = parseChapterPack(read(packs + '23/australia.json'), 'australia');
+const pack = parseChapterPack(read(packs + '24/australia.json'), 'australia');
 assert.equal(pack.referenceRevision, 19);
 for (const key of ['lesson', 'unit', 'additionalLessons'] as const)
   assert.deepEqual(pack[key], prior[key]);
@@ -157,6 +157,7 @@ for (const s of all) {
         : [
             ...e.acceptedAnswers,
             ...(e.messageFrames?.flat(2) ?? []),
+            ...(e.messageDetails?.flat(2) ?? []),
             ...(e.communicationOnly?.answers ?? []),
           ]),
     ].join(' '),
@@ -247,6 +248,7 @@ function item(mission: string, s: TravelExerciseStep) {
       inputs: e.passage ?? s.audio,
       answers: e.acceptedAnswers,
       frames: e.messageFrames,
+      details: e.messageDetails,
       evidence: s.answerEvidence,
       alternative: e.communicationOnly?.answers,
       errors: s.errorTargets ?? e.learning?.optionErrors,
@@ -473,20 +475,20 @@ console.log({
   mismatches: mismatches.length,
 });
 
-const { australia: current, ...after } = catalog(44);
+const { australia: current, ...after } = catalog(45);
 assert.deepEqual(before, after);
 assert.deepEqual(
   [old.revision, old.voicePack.revision, current.revision, current.voicePack.revision],
-  [19, 2, 23, 6],
+  [19, 2, 24, 7],
 );
-checked('23/australia.json', current);
+checked('24/australia.json', current);
 checked(voiceManifestPath(current.voicePack), current.voicePack);
 const manifest = (entry: typeof current) =>
   parseVoicePackManifest(read(packs + voiceManifestPath(entry.voicePack)), entry.voicePack);
 const priorVoice = manifest(old),
   voice = manifest(current);
-assert.deepEqual(voice.compatibleChapters.australia, [19, 20, 21, 22, 23]);
-for (const version of [42, 43]) {
+assert.deepEqual(voice.compatibleChapters.australia, [19, 20, 21, 22, 23, 24]);
+for (const version of [42, 43, 44]) {
   const previousRelease = catalog(version).australia;
   checked(previousRelease.revision + '/australia.json', previousRelease);
   checked(voiceManifestPath(previousRelease.voicePack), previousRelease.voicePack);

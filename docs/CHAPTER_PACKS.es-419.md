@@ -499,3 +499,18 @@ npm run voices:verify
 npm run packs:chapters -- --verify
 npm run sydney:verify
 ```
+
+### Sídney · Catálogo v45
+
+Para reproducir v44 usa `6205d607`. Para v45 usa el código de la fase 5D-5A.5 con los archivos publicados hasta v44. Solo cambia Australia. El núcleo 24 agrega cláusulas de apoyo a las estructuras de respuesta. Voz 7 amplía la compatibilidad sin cambiar los archivos de audio ni las claves. El núcleo de referencia sigue siendo el 19. Conserva todos los archivos anteriores. Consulta la [validación](PHASE_5D_SYDNEY_VALIDATION.es-419.md).
+
+```sh
+CHAPTER_PACK_REVISION=24 npm run packs:chapters -- --chapter=australia --core-only
+npx tsx scripts/publish-compatible-voice.ts australia 24 7
+npm run voices:audit
+npx tsx scripts/sydney-validation.ts
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+npm run sydney:verify
+```

@@ -5,7 +5,7 @@ import type { CourseData, CourseExercise, CourseLesson, OfflineState } from './i
 import type { reviewPrerequisites } from './learning-prerequisites';
 import {
   emptyUnifiedMastery,
-  hasRecentGradableAnswer,
+  recentReviewExposure,
   isRemediationFollowUp,
   rankUnifiedReviewCandidates,
   unifiedMastery,
@@ -217,6 +217,11 @@ export function unifiedReviewPlans(
   missionId?: string | null,
   missionTargets = reviewTargetsForMission(missionId),
   definitions: readonly RpgFormalDefinition[] = [],
+  recent: ReadonlySet<string> = new Set(
+    state.unifiedLearning.evidence
+      .filter((e) => recentReviewExposure(e, now))
+      .map((e) => e.exerciseId),
+  ),
 ): ReviewPlan[] {
   const records = unifiedReviewQueue(state.unifiedLearning, now);
   const knownTargets = new Set(records.map(({ targetId }) => targetId));
@@ -260,22 +265,14 @@ export function unifiedReviewPlans(
       mastery.needsReview ||
       (!!mastery.nextReviewAt && Date.parse(mastery.nextReviewAt) <= now);
     const reason = mastery.pendingErrors.length ? 'remediation' : due ? 'due' : 'practice';
+    // Offer the same follow-up as dispatch, including when all fresh prompts are exhausted.
+    // Se ofrece el mismo seguimiento que al abrir el repaso, incluso si se agotan las preguntas.
     const checkAvailability =
-      (mastery.pendingListeningConfirmation && mastery.pendingErrors.length > 0) ||
-      (mastery.targetId.startsWith('pattern.sydney.') &&
-        mastery.dimension === 'grammar_production' &&
-        !!mastery.remediationSupport.question_order);
+      mastery.pendingErrors.length > 0 &&
+      (mastery.pendingListeningConfirmation ||
+        mastery.pendingErrors.some((error) => mastery.remediationSupport[error]));
     const remediation = checkAvailability
-      ? planRemediation(
-          { mastery, candidates: alternatives },
-          new Set(
-            alternatives
-              .filter(({ exerciseId }) =>
-                hasRecentGradableAnswer(state.unifiedLearning, exerciseId, now),
-              )
-              .map(({ exerciseId }) => exerciseId),
-          ),
-        )
+      ? planRemediation({ mastery, candidates: alternatives }, recent)
       : undefined;
     const waitingForConfirmation = remediation?.phase === 'waiting';
     return [

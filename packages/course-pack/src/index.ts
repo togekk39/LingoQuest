@@ -125,6 +125,16 @@ const framePhrase = z
   .max(2000)
   .refine((value) => value === '' || value.trim().length > 0);
 const reasonFact = z.object({ id: z.string().min(1).max(80), text: answerText }).strict();
+const messageFrames = z
+  .array(
+    z
+      .array(z.array(framePhrase).min(1).max(40))
+      .min(1)
+      .max(12)
+      .refine((frame) => frame.some((slot) => !slot.includes(''))),
+  )
+  .min(1)
+  .max(8);
 const alternateAnswerMetadata = {
   museumReasons: z
     .array(
@@ -157,17 +167,8 @@ const alternateAnswerMetadata = {
     })
     .strict()
     .optional(),
-  messageFrames: z
-    .array(
-      z
-        .array(z.array(framePhrase).min(1).max(40))
-        .min(1)
-        .max(12)
-        .refine((frame) => frame.some((slot) => !slot.includes(''))),
-    )
-    .min(1)
-    .max(8)
-    .optional(),
+  messageFrames: messageFrames.optional(),
+  messageDetails: messageFrames.optional(),
   clockHours: z
     .array(z.number().int().min(0).max(23))
     .min(1)

@@ -1,8 +1,14 @@
-# Sídney · Revisión de la fase 5D-5A.3
+# Sídney · Revisión de la fase 5D-5A.5
 
-[English](PHASE_5D_SYDNEY_VALIDATION.md) · [Hoja de ruta](PHASE_5D_ROADMAP.es-419.md) · [Publicación](CHAPTER_PACKS.es-419.md#sídney--catálogo-v44)
+[English](PHASE_5D_SYDNEY_VALIDATION.md) · [Hoja de ruta](PHASE_5D_ROADMAP.es-419.md) · [Publicación](CHAPTER_PACKS.es-419.md#sídney--catálogo-v45)
 
 Sídney es la primera aventura de B2 y la propuesta para el capítulo 16. Se aceptaron de forma independiente quince capítulos hasta [Tokio #49](https://github.com/togekk39/LingoQuest/pull/49). El commit `ef619b4a6a2664101441774f1da578708a724597` de main incluye la versión aceptada `214a783955d0f340e5e8fd252237745f39e1f4e8`. La ruta conserva 20 destinos, 24 unidades y 83 lecciones. Las seis unidades de B2 abarcan 21 lecciones. Quedan pendientes Wellington, Nairobi, Ciudad del Cabo y la Antártida. La evaluación final independiente de B2 corresponde a la Antártida.
+
+## Cambios de la fase 5D-5A.5
+
+La [auditoría](PHASE_5D_ENGLISH_AUDIT.es-419.md) en `f2065b7` fijó la matriz y los registros antes de los cambios de producción. El núcleo 24 conserva los ejemplos grabados. La lista opcional `messageDetails` declara estructuras completas de apoyo. Cada segmento `['']` admite como máximo una de ellas. No hay recursión. Un segmento contiguo con una opción vacía y lugares introducidos por _at_, _from_, _in_ u _on_ permite ubicar el lugar tras el sujeto, antes de la hora final o al final de esa misma afirmación. Cada lugar se consume una sola vez. Las estructuras anteriores conservan su interpretación.
+
+Las peticiones, condiciones, excepciones, precauciones y defensas reutilizan los nombres de servicio de cada etapa. La evaluación y los diagnósticos comprueban todo el mensaje. En la recuperación de preguntas, _is running_ sigue siendo obligatorio para acreditar la forma. La pantalla de habilidades y el repaso aplican la misma vigencia de 24 horas. Se conserva el borrador si coinciden tarea, lección y objetivo revisados. La reproducción explícita registra la huella del ejemplo. La migración solo reconstruye ejemplos previos de respuesta fija con exposición e intento comprobados. No otorga aciertos.
 
 ## Correcciones de la fase 5D-5A.3
 
@@ -105,11 +111,11 @@ Las [pruebas del motor](../packages/offline-engine/test/sydney.test.ts) revisan 
 
 | Archivo                  |     Bytes | SHA-256                                                            |
 | ------------------------ | --------: | ------------------------------------------------------------------ |
-| `catalog-v44.json`       |     7 746 | `d2693b557a6b451f684db415a5d39acbf2fd6d86c8f7b72095afe2d83c4ddffe` |
-| `23/australia.json`      | 1 406 474 | `d6e63887444fbb628a5c926027aed886ff4cc7016936de6413267a7dffc46c50` |
-| `voice/australia/6.json` |   326 449 | `843551abbd9dbf0b616a397750943ae76209e2da018a53c7246de1b7b623b21b` |
+| `catalog-v45.json`       |     7 746 | `05a58314c40d9fe0a171270b31d464ff45fd1c1e57349586689853e1e2b34eee` |
+| `24/australia.json`      | 1 403 596 | `1150a6d68785c41fcaa7a2e4aae901731d80b50535786d61822f2f0411428999` |
+| `voice/australia/7.json` |   326 453 | `873af2d7fe2e1061f039c73998b06a0152a27c2c9f3a594dd27743042a42fe98` |
 
-Todas las demás entradas coinciden con v43. Voz 6 admite los núcleos 19 a 23. Las 651 solicitudes, incluidas 28 de evaluación, se resuelven localmente. Se conservan las 426 identidades y los 424 archivos de Voz 5 en 11 bloques con 9 556 992 bytes de audio. Una descarga nueva ocupa 11 289 915 bytes. La actualización desde el núcleo 22 con Voz 5 ocupa 1 732 923 bytes y reutiliza todo el audio, sin contar el catálogo ni el transporte.
+Todas las demás entradas coinciden con v44. Voz 7 admite los núcleos 19 a 24. Las 651 solicitudes, incluidas 28 de evaluación, se resuelven localmente. Se conservan las 426 identidades y los 424 archivos de Voz 6 en 11 bloques con 9 556 992 bytes de audio. Una descarga nueva ocupa 11 287 041 bytes. La actualización desde el núcleo 23 con Voz 6 ocupa 1 730 049 bytes y reutiliza todo el audio, sin contar el catálogo ni el transporte.
 
 La versión fijada de Kokoro mantiene las voces en inglés británico de la guía y la radio, y en inglés estadounidense del narrador, Sam y Luz. Las comprobaciones automáticas cubren fonemas, MP3 de 24 kHz y 48 kbps, duración, pico, RMS, huellas, alias y reproducción sin la voz del sistema. La señal nueva más larga dura 26,28 segundos. Todas las velocidades usan la misma grabación. Queda pendiente la escucha humana.
 

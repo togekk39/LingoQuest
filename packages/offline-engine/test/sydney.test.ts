@@ -31,7 +31,7 @@ const read = (path: string) => readFileSync(new URL(path, root), 'utf8');
 const bundle = JSON.parse(read('../../src/content/bundled-course.json'));
 const content = { ...bundle.payload, courseVersion: bundle.manifest.version } as CourseData;
 
-const pack = parseChapterPack(read('23/australia.json'), 'australia');
+const pack = parseChapterPack(read('24/australia.json'), 'australia');
 const sources = pack.story!.chapter.riskSources!;
 const story = pack.story!;
 const missions = story.chapter.missions as unknown as TravelMission[];
@@ -510,7 +510,7 @@ test('Sydney Core 20 corrects only traceable receipts and keeps the unfinished S
   assert.equal(view.active?.retry, true);
   assert.notEqual(view.active?.token, pending.event.id);
   assert.deepEqual(view.active?.answer, answer);
-  assert.equal(view.active?.contentRevision, 23);
+  assert.equal(view.active?.contentRevision, 24);
   assert.deepEqual(view.risk, saved.risk);
   assert.deepEqual(corrected.attempts, snapshot.attempts);
   assert.equal(corrected.xp, snapshot.xp);
@@ -728,7 +728,7 @@ test('Sydney upgrades Core 20 and 21 without inventing passes, changing answers 
   d.restart(pack);
   const view = await d.study();
   const updated = d.state();
-  assert.equal(view.active?.contentRevision, 23);
+  assert.equal(view.active?.contentRevision, 24);
   assert.deepEqual(view.active?.answer, answer);
   assert.notEqual(view.active?.token, at(6));
   assert.equal(view.active?.retry, true);

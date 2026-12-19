@@ -1,8 +1,14 @@
-# Sydney · Phase 5D-5A.3 review
+# Sydney · Phase 5D-5A.5 review
 
-[Español (Latinoamérica)](PHASE_5D_SYDNEY_VALIDATION.es-419.md) · [Roadmap](PHASE_5D_ROADMAP.md) · [Publication](CHAPTER_PACKS.md#sydney--catalog-v44)
+[Español (Latinoamérica)](PHASE_5D_SYDNEY_VALIDATION.es-419.md) · [Roadmap](PHASE_5D_ROADMAP.md) · [Publication](CHAPTER_PACKS.md#sydney--catalog-v45)
 
 Sydney is the first B2 adventure and candidate chapter 16. Fifteen chapters have independent acceptance through [Tokyo #49](https://github.com/togekk39/LingoQuest/pull/49). Main at `ef619b4a6a2664101441774f1da578708a724597` contains accepted head `214a783955d0f340e5e8fd252237745f39e1f4e8`. The route retains 20 destinations, 24 units and 83 lessons. The six B2 units span 21 lessons. Wellington, Nairobi, Cape Town and Antarctica remain pending. Antarctica owns the independent B2 exit.
+
+## Phase 5D-5A.5 changes
+
+The [audit](PHASE_5D_ENGLISH_AUDIT.md) at `f2065b7` froze the matrix and receipts before production changes. Core 24 retains the recorded examples. The optional `messageDetails` list declares complete supporting frames. Each `['']` boundary accepts at most one of these frames without recursion. An adjacent slot with an empty option and places beginning with _at_, _from_, _in_ or _on_ permits the place after the subject, before the final time or at the end of that same claim. Each place is consumed once. Earlier frames retain their semantics.
+
+Requests, conditions, exceptions, precautions and defenses share the service names of each stage. Assessment and diagnostics check the complete message. Question remediation still requires _is running_ for form credit. The skill list and review use the same 24-hour freshness rule. An unfinished response resumes on the same reviewed exercise, lesson and objective. Explicit model playback records the example digest. Migration reconstructs only prior fixed examples with a verified reveal and attempt. It grants no successes.
 
 ## Phase 5D-5A.3 corrections
 
@@ -105,11 +111,11 @@ The [engine tests](../packages/offline-engine/test/sydney.test.ts) inspect persi
 
 | File                     |     Bytes | SHA-256                                                            |
 | ------------------------ | --------: | ------------------------------------------------------------------ |
-| `catalog-v44.json`       |     7,746 | `d2693b557a6b451f684db415a5d39acbf2fd6d86c8f7b72095afe2d83c4ddffe` |
-| `23/australia.json`      | 1,406,474 | `d6e63887444fbb628a5c926027aed886ff4cc7016936de6413267a7dffc46c50` |
-| `voice/australia/6.json` |   326,449 | `843551abbd9dbf0b616a397750943ae76209e2da018a53c7246de1b7b623b21b` |
+| `catalog-v45.json`       |     7,746 | `05a58314c40d9fe0a171270b31d464ff45fd1c1e57349586689853e1e2b34eee` |
+| `24/australia.json`      | 1,403,596 | `1150a6d68785c41fcaa7a2e4aae901731d80b50535786d61822f2f0411428999` |
+| `voice/australia/7.json` |   326,453 | `873af2d7fe2e1061f039c73998b06a0152a27c2c9f3a594dd27743042a42fe98` |
 
-Every other entry matches v43. Voice 6 supports cores 19 through 23. All 651 requests, including 28 assessment recordings, resolve locally. All 426 identities and 424 files from Voice 5 remain in the same 11 chunks totaling 9,556,992 audio bytes. A fresh download is 11,289,915 bytes. The upgrade from Core 22 with Voice 5 is 1,732,923 bytes and reuses all audio, excluding catalog and transport overhead.
+Every other entry matches v44. Voice 7 supports cores 19 through 24. All 651 requests, including 28 assessment recordings, resolve locally. All 426 identities and 424 files from Voice 6 remain in the same 11 chunks totaling 9,556,992 audio bytes. A fresh download is 11,287,041 bytes. The upgrade from Core 23 with Voice 6 is 1,730,049 bytes and reuses all audio, excluding catalog and transport overhead.
 
 The pinned Kokoro render keeps the existing British English guide and radio voices and American English narrator, Sam and Luz. Automated checks cover phonemes, 24 kHz, 48 kbps MP3, duration, peak, RMS, digests, aliases and playable coverage without system TTS. The longest new signal lasts 26.28 seconds. Playback speed reuses the same recording. These checks leave human listening pending.
 

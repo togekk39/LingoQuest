@@ -19,6 +19,7 @@ export type Task = {
   prompt: string;
   answers: string[];
   frames?: Frame[];
+  details?: Frame[];
   writingOnly?: number[];
   alternatives?: string[];
   audio?: string;
@@ -41,7 +42,7 @@ export function make(
   stage: Stage,
 ): TravelExerciseStep {
   const id = 'sydney-' + name + (stage === 'main' ? '' : '-' + stage);
-  const { answers, frames, alternatives, passage, audio, other } = data;
+  const { answers, frames, details, alternatives, passage, audio, other } = data;
   const targetId = unit(topic).forms[key].id;
   const skill = audio ? 'listening' : other ? 'reading' : 'writing';
   const review = ['guided', 'confirm', 'later'].includes(stage),
@@ -68,7 +69,14 @@ export function make(
     requires: requirements(scene, topic, key, [
       audio ?? '',
       passage ?? '',
-      ...(!other ? [...answers, ...(alternatives ?? []), ...(frames?.flat(2) ?? [])] : []),
+      ...(!other
+        ? [
+            ...answers,
+            ...(alternatives ?? []),
+            ...(frames?.flat(2) ?? []),
+            ...(details?.flat(2) ?? []),
+          ]
+        : []),
     ]),
     targets,
     ...(!other &&
@@ -107,6 +115,7 @@ export function make(
         ungradable: { feedbackEs: 'Autoevaluación sin puntaje. ' + feedback },
       }),
       ...(frames && { messageFrames: frames }),
+      ...(details && { messageDetails: details }),
       ...(passage && { passage }),
       ...(alternatives?.length && {
         communicationOnly: {

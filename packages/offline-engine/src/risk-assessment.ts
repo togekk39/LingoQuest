@@ -38,7 +38,7 @@ const repairs: Repair[] = [
   ],
   [
     'question_order',
-    /\b(if|whether) is (the (?:exposed section|bridge|beach|park|bus|train|lift|(?:harbor )?ferry))\b/,
+    /\b(if|whether) is (the (?:exposed section|bridge|beach|park|bus|train|lift|(?:harbor )?ferry)(?: service)?)\b/,
     '$1 $2 is',
   ],
   ['question_order', /\bdoes (the \w+) has\b/, 'does $1 have'],
@@ -92,6 +92,11 @@ const repairs: Repair[] = [
     'risk_unless',
     /\b(?:if|unless) the service is (not )?suspended\b/,
     'unless the service is suspended',
+  ],
+  [
+    'risk_unless',
+    /\bunless (the (?:\w+ ){0,2}service) is not suspended\b/,
+    'unless $1 is suspended',
   ],
   ['risk_precaution', /\b(if|unless|when) it is suspended\b/, 'in case it is suspended'],
   ['risk_status', /\b(?:delayed|canceled|cancelled|crowded)\b/, 'suspended'],
@@ -181,7 +186,8 @@ function diagnose(step: TravelExerciseStep, key: string): LearningError | undefi
     ex.messageFrames
       ?.slice(0, ex.acceptedAnswers.length)
       .map((f) => f.map((slot) => slot.map(norm))) ?? [];
-  const matches = (text: string) => !!matchMessageFrame(text, frames, (x) => x, true);
+  const details = ex.messageDetails?.map((f) => f.map((slot) => slot.map(norm)));
+  const matches = (text: string) => !!matchMessageFrame(text, frames, (x) => x, true, details);
   const tests = (e: LearningError) => !!step.errorTargets?.[e];
   if (
     tests('risk_first') &&
@@ -230,6 +236,19 @@ function diagnose(step: TravelExerciseStep, key: string): LearningError | undefi
     )
   )
     return 'risk_superseded';
+  // Substitute one named service from the task and require the whole message to match.
+  // Se cambia un servicio por otro de la tarea y se exige que coincida todo el mensaje.
+  if (key.includes(' service') && (tests('risk_scope') || tests('risk_alternative'))) {
+    const service = /\bthe (?:(?:harbor )?ferry|bus|train|lift) service\b/g;
+    const choices = new Set(frames.flat(2).flatMap((phrase) => phrase.match(service) ?? []));
+    for (const m of key.matchAll(service)) {
+      if (choices.has(m[0])) continue;
+      for (const subject of choices) {
+        if (matches(key.slice(0, m.index) + subject + key.slice(m.index + m[0].length)))
+          return tests('risk_scope') ? 'risk_scope' : 'risk_alternative';
+      }
+    }
+  }
   if (tests('risk_location')) {
     for (const place of key.matchAll(
       / (?:at|in|near|from) (?:sydney|wellington|tokyo|circular quay|bondi)\b/g,
@@ -279,7 +298,7 @@ function diagnose(step: TravelExerciseStep, key: string): LearningError | undefi
       if (frame[n].includes('')) continue;
       const start = frame[n - 1]?.includes('') ? n - 1 : n;
       const rest = [...frame.slice(0, start), ...frame.slice(n + 1)];
-      if (!matchMessageFrame(key, [rest], (x) => x, true)) continue;
+      if (!matchMessageFrame(key, [rest], (x) => x, true, details)) continue;
       if (tests('risk_counter') && n === 0) return 'risk_counter';
       if (tests('risk_trigger') && (n >= 2 || frame[n][0].startsWith('if '))) return 'risk_trigger';
       if (tests('risk_evidence')) return 'risk_evidence';

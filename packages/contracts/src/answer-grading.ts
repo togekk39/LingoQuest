@@ -1,3 +1,4 @@
+import { legacyProjectPlace } from './legacy-sydney.ts';
 import { normalizeClockTimes, normalizeMinuteClocks } from './clock-times.ts';
 import type { Answer, AnswerOutcome, PublicExercise } from './index.ts';
 import { matchesIntroductionName, meetsIntroduction, readIntroduction } from './introduction.ts';
@@ -24,6 +25,7 @@ export interface AnswerKey {
   transportEnglish?: true;
   transportForms?: { bus?: 'replacement' | 'scheduled'; train?: true };
   messageFrames?: string[][][];
+  messageDetails?: string[][][];
   answerIntent?: 'statement';
   correctOptionId?: string;
   introduction?: { greetingRequired: boolean; model: string };
@@ -239,6 +241,7 @@ type Equivalence = Pick<
   | 'transportEnglish'
   | 'transportForms'
   | 'messageFrames'
+  | 'messageDetails'
 > &
   Partial<Pick<AnswerKey, 'acceptedAnswers' | 'communicationOnly'>>;
 
@@ -379,28 +382,6 @@ function briefingPhrase(key: string) {
     .replace(/\broom (4|7)\b/g, (_, n: string) => 'room ' + (n === '4' ? 'four' : 'seven'));
 }
 
-// Move a place within its own claim to the authored location slot. The slot checks the place.
-// Se mueve el lugar dentro de su propio dato al espacio que verifica si el lugar es válido.
-function sydneyReport(key: string) {
-  return key
-    .replace(
-      /\b(the exposed (?:section|part)(?: of the (?:coastal )?trail)?) (in sydney|at bondi|in bondi|on the bondi coast) (is closed|has been closed)\b/g,
-      '$1 $3 $2',
-    )
-    .replace(
-      /\b(the (?:harbor )?ferry(?: service)?) (in sydney|at circular quay|from circular quay) ((?:may|could|might) (?:still )?be (?:running|operating)|has not been confirmed|is (?:running|operating))\b/g,
-      '$1 $3 $2',
-    )
-    .replace(
-      /\b(gusts(?: (?:may|could|might) (?:occur|hit the coast))?) (in sydney|at bondi|in bondi|on the bondi coast) (at eleven)\b/g,
-      '$1 $3 $2',
-    )
-    .replace(
-      /\b(the sheltered (?:trail|route|path|part of the trail)) (?:(?:in sydney|at bondi|in bondi|on the bondi coast) (is (?:still )?open)|(is (?:still )?open) (?:in sydney|at bondi|in bondi|on the bondi coast))\b/g,
-      '$1 $2$3',
-    );
-}
-
 export function exercisePhraseKey(exercise: Equivalence, text: string) {
   const timed = exercise.briefingEnglish
     ? normalizeMinuteClocks(text.replace(/\bis still (?!at\b)/gi, 'is still at '), briefingMinutes)
@@ -433,9 +414,7 @@ export function exercisePhraseKey(exercise: Equivalence, text: string) {
       .replace(/\b(could|can|may) (i|we|you) please /g, '$1 $2 ')
       .replace(/\b(sam|eva|haru|luz)'ll /g, '$1 will ')
       .replace(/\bcan not\b/g, 'cannot');
-    return exercise.messageFrames?.some((frame) => frame.some((slot) => slot.includes('in Sydney')))
-      ? sydneyReport(key)
-      : key;
+    return exercise.messageDetails ? key : legacyProjectPlace(key, exercise.messageFrames);
   }
   if (exercise.timelineEnglish)
     return key
@@ -532,7 +511,13 @@ export function exerciseAnswerKey(exercise: Equivalence, text: string) {
       : undefined);
   if (!key || !frames) return key;
   return (
-    matchMessageFrame(key, frames, (phrase) => exercisePhraseKey(exercise, phrase), mixed) ||
+    matchMessageFrame(
+      key,
+      frames,
+      (phrase) => exercisePhraseKey(exercise, phrase),
+      mixed,
+      exercise.messageDetails,
+    ) ||
     (exercise.projectEnglish ||
     exercise.timelineEnglish ||
     exercise.lodgingEnglish ||
@@ -544,28 +529,74 @@ export function exerciseAnswerKey(exercise: Equivalence, text: string) {
   );
 }
 
+// An adjacent optional place can also follow the subject or precede a final time.
+// El lugar opcional contiguo también puede seguir al sujeto o preceder a la hora final.
+function locatedPhrases(phrase: string, places: string[]) {
+  const variants = [phrase];
+  const positions = [phrase.search(/ at \w+$/)];
+  if (!/^(?:at \w+ )?there /.test(phrase))
+    positions.push(phrase.search(/ (?:is|has|may|might|could) /));
+  for (const place of places) {
+    if (!place) continue;
+    variants.push(phrase + ' ' + place);
+    for (const at of positions) {
+      if (at > 0) variants.push(phrase.slice(0, at) + ' ' + place + phrase.slice(at));
+    }
+  }
+  return variants;
+}
+
+// A single empty slot is a boundary only for authors opting into complete details.
+// Un segmento vacío marca un límite solo cuando se admiten detalles completos.
+// Each detail consumes its own qualifiers and cannot recursively add more details.
+// Cada detalle consume sus propios modificadores y no admite anidamiento.
 export function matchMessageFrame(
   key: string,
   frames: string[][][],
   normalize: (phrase: string) => string,
   optionalQuestions = false,
+  details?: string[][][],
 ) {
-  for (const [index, frame] of frames.entries()) {
-    let remaining = new Set([key]);
-    for (const alternatives of frame) {
+  const normalized = new Map<string, string>();
+  const norm = (value: string) => {
+    if (!details) return normalize(value);
+    let result = normalized.get(value);
+    if (result === undefined) {
+      result = normalize(value);
+      normalized.set(value, result);
+    }
+    return result;
+  };
+  function consume(frame: string[][], remaining: Set<string>, main: boolean) {
+    for (let i = 0; i < frame.length; i++) {
+      const alternatives = frame[i];
+      if (main && details && alternatives.length === 1 && alternatives[0] === '') {
+        const next = new Set(remaining);
+        for (const detail of details)
+          for (const suffix of consume(detail, remaining, false)) next.add(suffix);
+        remaining = next;
+        continue;
+      }
+      const following = frame[i + 1];
+      const places =
+        details &&
+        following?.[0] === '' &&
+        following.length > 1 &&
+        following.slice(1).every((p) => /^(at|from|in|on) /i.test(p))
+          ? following.map(norm)
+          : undefined;
+      if (places) i++;
       const next = new Set<string>();
       for (const phrase of alternatives) {
-        // Only an explicit empty alternative makes a slot optional.
-        // Solo una alternativa vacía explícita permite omitir un segmento.
         if (phrase === '') {
           for (const rest of remaining) next.add(rest);
           continue;
         }
-        const part = normalize(phrase);
+        const part = norm(phrase);
         for (const rest of remaining) {
           if (optionalQuestions && part.includes(' ?')) {
-            // Consume an explicit mark only at a model question boundary.
-            // Admite el signo explícito solo donde termina una pregunta del modelo.
+            // Only the authored question boundary may omit a question mark.
+            // Solo se puede omitir el signo en el límite de una pregunta prevista.
             const words = rest.split(' ');
             let at = 0;
             const matched = part.split(' ').every((word) => {
@@ -574,6 +605,12 @@ export function matchMessageFrame(
               return true;
             });
             if (matched) next.add(words.slice(at).join(' '));
+          } else if (places) {
+            if (rest !== part && !rest.startsWith(part.split(' ', 1)[0] + ' ')) continue;
+            for (const variant of locatedPhrases(part, places)) {
+              if (rest === variant) next.add('');
+              else if (rest.startsWith(variant + ' ')) next.add(rest.slice(variant.length + 1));
+            }
           } else if (rest === part) next.add('');
           else if (rest.startsWith(part + ' ')) next.add(rest.slice(part.length + 1));
         }
@@ -581,7 +618,10 @@ export function matchMessageFrame(
       remaining = next;
       if (!remaining.size) break;
     }
-    if (remaining.has('')) return 'frame:' + index;
+    return remaining;
+  }
+  for (const [index, frame] of frames.entries()) {
+    if (consume(frame, new Set([key]), true).has('')) return 'frame:' + index;
   }
   return '';
 }
