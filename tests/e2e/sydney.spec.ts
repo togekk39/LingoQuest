@@ -45,9 +45,12 @@ type Exercise = Extract<TravelStep, { type: 'exercise' }>;
 
 test.use({ viewport: { width: 390, height: 844 } });
 
-for (const [core, voice, version] of [[19, 2, 40]])
+for (const [core, voice, version] of [
+  [19, 2, 40],
+  [20, 3, 41],
+])
   test(
-    'Sydney retains ' + core + '/' + voice + ' on interruption, then verifies 20/3 offline',
+    'Sydney retains ' + core + '/' + voice + ' on interruption, then verifies 21/4 offline',
     async ({ page, request, context }) => {
       test.setTimeout(240_000);
       const old = await chapterRelease(id, request, '/chapter-packs/catalog-v' + version + '.json');
@@ -93,7 +96,7 @@ for (const [core, voice, version] of [[19, 2, 40]])
       await readyOfflineShell(page, context);
       await chapter(page);
       expect(await installation()).toEqual({ core, voice });
-      await expect(page.getByRole('button', exact(adventure))).toHaveCount(0);
+      await expect(page.getByRole('button', exact(adventure))).toHaveCount(core === 20 ? 1 : 0);
       const { speaker, en } = old.pack.lesson.dialogue[0];
       const media = findVoiceAsset(old.voices, id, {
         phrase: en,
@@ -110,7 +113,7 @@ for (const [core, voice, version] of [[19, 2, 40]])
       await play();
       await context.unroute('**' + manifest);
       await context.setOffline(false);
-      const corePath = '**/chapter-packs/20/australia.json';
+      const corePath = '**/chapter-packs/21/australia.json';
       await context.route(corePath, (r) =>
         r.fulfill({
           body: JSON.stringify({ ...current.pack, revision: 17 }),
@@ -118,16 +121,16 @@ for (const [core, voice, version] of [[19, 2, 40]])
         }),
       );
       const corrupt = page.waitForResponse(
-        (r) => new URL(r.url()).pathname === '/chapter-packs/20/australia.json',
+        (r) => new URL(r.url()).pathname === '/chapter-packs/21/australia.json',
       );
       await page.reload();
       await corrupt;
       await chapter(page);
-      await expect(page.getByRole('button', exact(adventure))).toHaveCount(0);
+      await expect(page.getByRole('button', exact(adventure))).toHaveCount(core === 20 ? 1 : 0);
       expect(await installation()).toEqual({ core, voice });
       await play();
       await context.unroute(corePath);
-      {
+      if (core === 19) {
         const last = '/chapter-packs/' + voiceChunkPath(current.voices.chunks!.at(-1)!);
         const damaged = await (await request.get(last)).body();
         damaged[damaged.length - 1] ^= 1;
@@ -151,12 +154,13 @@ for (const [core, voice, version] of [[19, 2, 40]])
       await page.reload();
       await expect
         .poll(installation, { timeout: initialChapterTimeout })
-        .toEqual({ core: 20, voice: 3 });
+        .toEqual({ core: 21, voice: 4 });
       await readyOfflineShell(page, context);
       await page.reload();
       await chapter(page);
       await expect(page.getByRole('button', exact(adventure))).toBeVisible();
-      expect(fetchedChunks.length).toBeGreaterThan(0);
+      if (core === 20) expect(fetchedChunks).toEqual([]);
+      else expect(fetchedChunks.length).toBeGreaterThan(0);
       await play();
       expect((await state(page)).unifiedLearning.evidence).toContainEqual(receipt);
       expect((await progress(page))?.travel.stamps.australia).toBeUndefined();
@@ -336,7 +340,7 @@ async function answer(
         assetId: asset.assetId,
         digest: asset.asset.sha256,
         mode: assisted ? 'supported' : 'independent',
-        revision: 3,
+        revision: 4,
       });
     }
   }
@@ -478,6 +482,33 @@ for (const reverse of [false, true]) {
               : undefined;
           let text = model === undefined ? undefined : step.exercise.acceptedAnswers[model];
           let retry = false;
+          if (
+            reverse &&
+            turn &&
+            ['revise', 'defend', 'notify', 'objection', 'announce'].includes(turn)
+          ) {
+            const previous = (await progress(page))!.travel;
+            await field(page, step.id).fill('I am not sure.');
+            await click(page, 'Comprobar respuesta');
+            const feedback = page.getByTestId('answer-feedback');
+            await expect(feedback).toBeVisible();
+            expect((await progress(page))!.travel.active?.result?.outcome).toBe('ungradable');
+            await expect(page.getByRole('button', exact('Seguir la historia'))).toHaveCount(0);
+            const before = (await heard()).length;
+            const asset = findVoiceAsset(voices, id, {
+              phrase: text!,
+              characterId: 'narrator',
+              purpose: 'grammar-example',
+            })!;
+            await click(page, 'Escuchar un modelo');
+            await expect
+              .poll(async () => (await heard()).slice(before), { timeout: 40000 })
+              .toContain(asset.asset.sha256);
+            await expect(feedback).toContainText(text!.replace(/\s+/g, ' '));
+            expect((await progress(page))!.travel.risk).toEqual(previous.risk);
+            await retryStory(page, step.id, previous.active!.token);
+            retry = true;
+          }
           if (turn === 'unknown') {
             await board.getByRole('button', { name: /Comparar fuentes/ }).click();
             await expect(board).toContainText('07:00 · Radio');
@@ -571,3 +602,94 @@ for (const reverse of [false, true]) {
     },
   );
 }
+
+test('Sydney model playback in Study survives an offline restart before Story', async ({
+  page,
+  request,
+  context,
+}) => {
+  test.setTimeout(300000);
+  const { pack, voices } = await chapterRelease(id, request);
+  const missions = pack.story!.chapter.missions as unknown as TravelMission[];
+  const heard = await traceVoiceMedia(page),
+    system = await traceUnexpectedSystemVoice(page);
+  await explore(page);
+  await page.getByRole('tab', exact('Aprender')).click();
+  await click(page, 'Cursos A1–A2');
+  await click(page, 'Practicar las misiones de Sídney');
+  await expect(page.getByTestId('chapter-lesson-australia')).toBeVisible({
+    timeout: initialChapterTimeout,
+  });
+  await readyOfflineShell(page, context);
+  await click(page, 'Practicar las misiones');
+  await click(page, missions[1].title);
+  const name = 'sydney-closure';
+  for (const step of missions[1].steps) {
+    if (step.id === name) break;
+    if (await teach(page, missions[1], step)) continue;
+    if (step.type !== 'exercise') throw Error(step.id);
+    await answer(page, step, 'study');
+  }
+  await field(page, name).fill('I am not sure.');
+  await click(page, 'Comprobar respuesta');
+  await expect(page.getByTestId('answer-feedback')).toBeVisible();
+  const receipts = async () =>
+    (await state(page)).unifiedLearning.evidence.filter(
+      (e) => e.exerciseId === name && e.activity === 'answer',
+    );
+  expect((await receipts())[0]).toMatchObject({
+    source: 'study',
+    outcome: 'ungradable',
+    targets: [],
+  });
+  expect((await receipts())[0].modelShownAt).toBeUndefined();
+  const model = 'The exposed section is closed.';
+  const asset = findVoiceAsset(voices, id, {
+    phrase: model,
+    characterId: 'narrator',
+    purpose: 'grammar-example',
+  })!;
+  const before = (await heard()).length;
+  await click(page, 'Escuchar un modelo');
+  await expect
+    .poll(async () => (await heard()).slice(before), { timeout: 30000 })
+    .toContain(asset.asset.sha256);
+  expect((await receipts())[0].modelShownAt).toBeTruthy();
+  await close(page);
+  await page.reload();
+  await chapter(page);
+  await click(page, adventure);
+  await hotspot(page, 'sydney-walk-in');
+  await choice(page, 'close');
+  for (const mission of missions.slice(0, 2)) {
+    await hotspot(page, mission.id + '-open');
+    await choice(page, mission.id + '-start');
+    for (const step of mission.steps) {
+      if (step.id === name) {
+        await field(page, name).fill(model);
+        await click(page, 'Comprobar respuesta');
+        await expect(page.getByTestId('answer-feedback')).toBeVisible();
+        const log = await receipts();
+        expect(log).toHaveLength(2);
+        expect(log[1]).toMatchObject({
+          source: 'story',
+          outcome: 'target',
+          independent: false,
+          aids: ['answer_shown'],
+        });
+        expect(await system()).toBe(0);
+        return;
+      }
+      if (await teach(page, mission, step)) continue;
+      if (step.type !== 'exercise') throw Error(step.id);
+      const repeated = mission === missions[1];
+      await answer(page, step, 'story', undefined, undefined, repeated);
+    }
+    const finish = page.getByTestId('story-encounter-finish');
+    const next = page.getByTestId('story-choice-' + mission.id + '-continue');
+    await expect(finish.or(next)).toBeVisible();
+    if (await finish.isVisible()) await finish.click();
+    await next.click();
+  }
+  throw Error(name);
+});

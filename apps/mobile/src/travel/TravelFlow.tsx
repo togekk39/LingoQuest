@@ -797,15 +797,17 @@ export function TravelFlow({
         result={
           selfCheck
             ? { ...current.result, acceptedAnswer: step.exercise.acceptedAnswers[0] }
-            : tokenLabel
-              ? {
-                  ...current.result,
-                  acceptedAnswer: current.result.acceptedAnswer?.replace(
-                    '[tu nombre]',
-                    () => playerName!,
-                  ),
-                }
-              : current.result
+            : current.answerShown && current.riskModel
+              ? { ...current.result, acceptedAnswer: current.riskModel }
+              : tokenLabel
+                ? {
+                    ...current.result,
+                    acceptedAnswer: current.result.acceptedAnswer?.replace(
+                      '[tu nombre]',
+                      () => playerName!,
+                    ),
+                  }
+                : current.result
         }
         exercise={step.exercise}
         selfCheck={selfCheck}
@@ -817,23 +819,25 @@ export function TravelFlow({
       />
       {['tokyo', 'australia', 'singapore'].includes(chapter.id) &&
         (step.exercise.passage ||
-          step.exercise.projectEnglish ||
+          (step.exercise.projectEnglish && (!step.riskTurn || current.riskModel)) ||
           step.exercise.timelineEnglish ||
           step.exercise.ungradable) && (
           <Action
             journal
             secondary
-            onPress={() =>
-              void play(
+            disabled={busy}
+            onPress={async () => {
+              const phrase =
                 step.exercise.passage ??
-                  (step.riskTurn ? current.result?.acceptedAnswer : undefined) ??
-                  step.exercise.acceptedAnswers[0],
-                {
-                  purpose: 'grammar-example',
-                  characterId: 'narrator',
-                },
+                (step.riskTurn ? current.riskModel : step.exercise.acceptedAnswers[0]);
+              if (!phrase) return;
+              if (
+                current.riskModel &&
+                !(await act({ action: 'revealModel', token: current.token }))
               )
-            }
+                return;
+              void play(phrase, { purpose: 'grammar-example', characterId: 'narrator' });
+            }}
           >
             {step.exercise.passage ? 'Escuchar la lectura' : 'Escuchar un modelo'}
           </Action>

@@ -186,7 +186,11 @@ function diagnose(step: TravelExerciseStep, key: string): LearningError | undefi
             f[1],
             ['taking', 'using'],
             ['the sheltered trail', 'the sheltered route', 'the sheltered path'],
-            ['because it has seats', 'because it has step free access'],
+            [
+              'because it has seats',
+              'because it has step free access',
+              'because it has step-free access',
+            ],
           ],
         ],
         (x) => x,
@@ -221,21 +225,32 @@ function diagnose(step: TravelExerciseStep, key: string): LearningError | undefi
       }
     }
   }
-  if (
-    tests('risk_status') &&
-    / (?:is (?:definitely )?open|is closed|is suspended|is running|is safe|has been cancelled)$/.test(
-      key,
-    )
-  ) {
+  if (tests('risk_status')) {
     const suffix = key.match(
-      / (?:but |and )?the (?:exposed section|sheltered trail|ferry|bus|service|park|bridge|beach|lift|train) (?:is (?:definitely )?open|is closed|is suspended|is running|is safe|has been cancelled)$/,
+      / (?:but |and )?(the (?:exposed section|sheltered trail|south entrance|ferry|bus|service|park|bridge|beach|lift|train)) (is (?:definitely )?open|is closed|is suspended|is running|is safe|has been cancelled)$/,
     );
-    if (suffix && matches(key.slice(0, suffix.index))) return 'risk_status';
+    if (suffix) {
+      const [, subject, status] = suffix;
+      const prefix = key.slice(0, suffix.index);
+      // Only diagnose a conflict with the same subject. Unrecognized additions stay neutral.
+      // Solo se marca un conflicto con el mismo sujeto. Otros datos desconocidos quedan sin evaluar.
+      if (
+        matches(prefix) &&
+        ((prefix.includes(subject + ' is closed') && status.endsWith('open')) ||
+          (prefix.includes(subject + ' is open') && status === 'is closed') ||
+          (prefix.includes(subject + ' is running') &&
+            ['is suspended', 'has been cancelled'].includes(status)))
+      )
+        return 'risk_status';
+    }
   }
   for (const frame of frames) {
     if (frame.length < 2) continue;
     for (let n = 0; n < frame.length; n++) {
-      if (!matchMessageFrame(key, [frame.filter((_, i) => i !== n)], (x) => x, true)) continue;
+      if (frame[n].includes('')) continue;
+      const start = frame[n - 1]?.includes('') ? n - 1 : n;
+      const rest = [...frame.slice(0, start), ...frame.slice(n + 1)];
+      if (!matchMessageFrame(key, [rest], (x) => x, true)) continue;
       if (tests('risk_counter') && n === 0) return 'risk_counter';
       if (tests('risk_trigger') && (n >= 2 || frame[n][0].startsWith('if '))) return 'risk_trigger';
       if (tests('risk_evidence')) return 'risk_evidence';

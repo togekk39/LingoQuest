@@ -455,3 +455,17 @@ npm run voices:verify
 npm run packs:chapters -- --verify
 npm run sydney:verify
 ```
+
+### Sydney · Catalog v42
+
+Use `e81794c2` to reproduce v41. For v42, stage the published assets through v41 with the Phase 5D-5A.1 code. The publisher checks all 649 requests before reusing the 11 audio chunks. Only the core, manifest and Australia catalog entry change. The reference card stays at revision 19. See [Sydney validation](PHASE_5D_SYDNEY_VALIDATION.md).
+
+```sh
+CHAPTER_PACK_REVISION=21 npm run packs:chapters -- --chapter=australia --core-only
+npx tsx scripts/publish-compatible-voice.ts australia 21 4
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+npm run sydney:verify
+```

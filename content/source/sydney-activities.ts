@@ -19,6 +19,7 @@ export type Task = {
   prompt: string;
   answers: string[];
   frames?: Frame[];
+  writingOnly?: number[];
   alternatives?: string[];
   audio?: string;
   passage?: string;
@@ -72,7 +73,12 @@ export function make(
     targets,
     ...(!other &&
       stage !== 'free' && {
-        answerEvidence: [{ answers, targets }],
+        answerEvidence: data.writingOnly
+          ? [
+              { answers: answers.filter((_, n) => !data.writingOnly!.includes(n)), targets },
+              { answers: answers.filter((_, n) => data.writingOnly!.includes(n)), targets: [task] },
+            ]
+          : [{ answers, targets }],
         errorTargets: {
           ...Object.fromEntries(facts.map((e) => [e, [task]])),
           ...Object.fromEntries(forms.map((e) => [e, [grammar]])),

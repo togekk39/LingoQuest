@@ -208,6 +208,7 @@ export type TravelState = z.infer<typeof travelStateSchema> & {
 export type TravelCheckpoint = z.infer<typeof checkpointSchema> & {
   prerequisiteInstruction?: Pick<ReviewInstruction, 'sections'>;
   risk?: RiskState;
+  riskModel?: string;
   gallery?: GalleryState;
   followup?: FollowupState;
   briefing?: BriefingState;
@@ -319,6 +320,7 @@ const operationSchema = z.discriminatedUnion('action', [
         'hint',
         'transcript',
         'listenWithHelp',
+        'revealModel',
         'retry',
         'dismiss',
         'prepare',

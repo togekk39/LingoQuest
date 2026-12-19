@@ -37,7 +37,7 @@ function checked(path: string, metadata: { sha256: string; sizeBytes: number }) 
   return bytes;
 }
 const prior = parseChapterPack(checked('19/australia.json', old).toString(), 'australia');
-const pack = parseChapterPack(read(packs + '20/australia.json'), 'australia');
+const pack = parseChapterPack(read(packs + '21/australia.json'), 'australia');
 assert.equal(pack.referenceRevision, 19);
 for (const key of ['lesson', 'unit', 'additionalLessons'] as const)
   assert.deepEqual(pack[key], prior[key]);
@@ -247,6 +247,7 @@ function item(mission: string, s: TravelExerciseStep) {
       inputs: e.passage ?? s.audio,
       answers: e.acceptedAnswers,
       frames: e.messageFrames,
+      evidence: s.answerEvidence,
       alternative: e.communicationOnly?.answers,
       errors: s.errorTargets ?? e.learning?.optionErrors,
       remediates: e.learning?.remediates,
@@ -472,19 +473,25 @@ console.log({
   mismatches: mismatches.length,
 });
 
-const { australia: current, ...after } = catalog(41);
+const { australia: current, ...after } = catalog(42);
 assert.deepEqual(before, after);
 assert.deepEqual(
   [old.revision, old.voicePack.revision, current.revision, current.voicePack.revision],
-  [19, 2, 20, 3],
+  [19, 2, 21, 4],
 );
-checked('20/australia.json', current);
+checked('21/australia.json', current);
 checked(voiceManifestPath(current.voicePack), current.voicePack);
 const manifest = (entry: typeof current) =>
   parseVoicePackManifest(read(packs + voiceManifestPath(entry.voicePack)), entry.voicePack);
 const priorVoice = manifest(old),
   voice = manifest(current);
-assert.deepEqual(voice.compatibleChapters.australia, [19, 20]);
+assert.deepEqual(voice.compatibleChapters.australia, [19, 20, 21]);
+const draft = catalog(41).australia;
+checked('20/australia.json', draft);
+const draftVoice = manifest(draft);
+assert.deepEqual(voice.assets, draftVoice.assets);
+assert.deepEqual(voice.chunks, draftVoice.chunks);
+assert.deepEqual(voice.aliases, draftVoice.aliases);
 for (const [id, asset] of Object.entries(priorVoice.assets))
   assert.deepEqual(voice.assets[id], asset);
 for (const [key, id] of Object.entries(priorVoice.aliases.australia))

@@ -73,6 +73,7 @@ export const learningEvidenceSchema = z
     exerciseId: identifier,
     materialVersion: identifier,
     timestamp,
+    modelShownAt: timestamp.optional(),
     contextId: identifier,
     practiceKey: identifier.optional(),
     format: formatSchema,
@@ -91,6 +92,8 @@ export const learningEvidenceSchema = z
         error: learningErrorSchema.optional(),
         errors: z.array(learningErrorSchema).max(learningErrorSchema.options.length).optional(),
         languageOutcome: answerOutcomeSchema.optional(),
+        independent: z.boolean().optional(),
+        aids: z.array(aidSchema).max(aidSchema.options.length).optional(),
         teaches: z.array(teachingReferenceSchema).max(100).optional(),
       })
       .strict()
@@ -316,9 +319,12 @@ export function hasRecentGradableAnswer(
   return state.evidence.some(
     (event) =>
       event.exerciseId === exerciseId &&
-      gradableReviewAnswer(event, currentVersion) &&
-      event.timestamp <= now &&
-      now - event.timestamp < dayMs,
+      ((gradableReviewAnswer(event, currentVersion) &&
+        event.timestamp <= now &&
+        now - event.timestamp < dayMs) ||
+        (event.modelShownAt !== undefined &&
+          event.modelShownAt <= now &&
+          now - event.modelShownAt < dayMs)),
   );
 }
 

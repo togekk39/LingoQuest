@@ -455,3 +455,17 @@ npm run voices:verify
 npm run packs:chapters -- --verify
 npm run sydney:verify
 ```
+
+### Sídney · Catálogo v42
+
+Para reproducir v41, usa el código de `e81794c2`. Para v42 prepara una copia con los archivos publicados hasta v41 y el código de la fase 5D-5A.1. El publicador comprueba las 649 solicitudes antes de reutilizar los 11 bloques de audio. Solo cambian el núcleo, el manifiesto y la entrada de Australia. La ficha sigue en la revisión 19. Consulta la [validación de Sídney](PHASE_5D_SYDNEY_VALIDATION.es-419.md).
+
+```sh
+CHAPTER_PACK_REVISION=21 npm run packs:chapters -- --chapter=australia --core-only
+npx tsx scripts/publish-compatible-voice.ts australia 21 4
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+npm run sydney:verify
+```

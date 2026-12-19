@@ -1,8 +1,20 @@
-# Sydney · Phase 5D-5A review
+# Sydney · Phase 5D-5A.1 review
 
-[Español (Latinoamérica)](PHASE_5D_SYDNEY_VALIDATION.es-419.md) · [Roadmap](PHASE_5D_ROADMAP.md) · [Publication](CHAPTER_PACKS.md#sydney--catalog-v41)
+[Español (Latinoamérica)](PHASE_5D_SYDNEY_VALIDATION.es-419.md) · [Roadmap](PHASE_5D_ROADMAP.md) · [Publication](CHAPTER_PACKS.md#sydney--catalog-v42)
 
 Sydney is the first B2 adventure and candidate chapter 16. Fifteen chapters have independent acceptance through [Tokyo #49](https://github.com/togekk39/LingoQuest/pull/49). Main at `ef619b4a6a2664101441774f1da578708a724597` contains accepted head `214a783955d0f340e5e8fd252237745f39e1f4e8`. The route retains 20 destinations, 24 units and 83 lessons. The six B2 units span 21 lessons. Wellington, Nairobi, Cape Town and Antarctica remain pending. Antarctica owns the independent B2 exit.
+
+## Phase 5D-5A.1 corrections
+
+The [independent matrix](../packages/offline-engine/test/sydney-recheck.test.ts) reproduces all 504 review cases across 501 distinct texts. Core 20 failed 97 cases. The matrix runs under `npm test` alongside the original 1,322 ledger checks. It also checks all six report orders and contradictory controls at each of the four stages.
+
+1. Source attribution and time placement combine with the correct closure. Unrecognized additions stay ungraded. Provable contradictions still block progress.
+2. Revision, defense, handover, objection and announcement models follow the saved decision. [Browser tests](../tests/e2e/sydney.spec.ts) compare the recording digests actually played after ungraded answers with the expected postponement models.
+3. Requesting a model records the exposure time. Repeating the task in Study or Story within 24 hours counts as assisted, including after restart or restore. Copying an example from recent instruction or the guidance reading also counts as assisted. Submitting an ungraded answer alone leaves the model unseen.
+4. Short requests earn writing credit. Only questions using the requested construction earn grammar production credit for _is running_ or _Does … have_. Splitting the group and proposing the venue now have separate writing objectives.
+5. Supported combinations include modal variants, direct and indirect questions, trailing _please_, either order for concessions and backup conditions, and the south entrance closure. A habitual conditional without _will_ counts as communication only. Recommending the trail on outdated access information receives feedback about the change.
+
+The [upgrade tests](../packages/offline-engine/test/sydney.test.ts) use [15 Core 20 records](../packages/offline-engine/test/sydney-core20.json) captured on `e81794c2`. The engine cross-checks submission, result, activity and version before correcting evidence. It keeps the original attempt and previous attribution, removes false penalties and unsupported credit, retains genuine errors and reopens the pending draft for assisted resubmission. Migration never completes a turn or adds points. Earlier records cannot identify unlogged audio playback.
 
 ## What to inspect
 
@@ -18,7 +30,7 @@ The published Sydney card remains Australia reference 19, including its original
 | `lq-hobart-risk.concede`        | Acknowledge an objection, compare options, ask a question and distinguish real and imagined conditions | `lq-hobart-risk.certainty:form`, `lq-paris-recommendations.agree-view:s`, `lq-cairo-instructions.unless:form`      |
 | `lq-hobart-risk.recommend-risk` | Give a reason, revise the proposal, respond to a challenge and explain when to reconsider              | `lq-hobart-risk.certainty:r`, `lq-hobart-risk.concede:s`, `lq-cairo-instructions.adapt:w`                          |
 
-Every mission has an opening, short teaching sections and guided comprehension and production. Direct Study can enter any mission. Its local vocabulary, examples and form references support that entry. The validator checks every independent path and 56 mutations covering omitted or late instruction, missing vocabulary, changed senses, explanations, forms, translations and examples. A separate scan checks the words in every answer slot. The curriculum validator runs 728 Sydney grading checks.
+Every mission has an opening, short teaching sections and guided comprehension and production. Direct Study can enter any mission. Its local vocabulary, examples and form references support that entry. The validator checks every independent path and 56 mutations covering omitted or late instruction, missing vocabulary, changed senses, explanations, forms, translations and examples. A separate scan checks the words in every answer slot. The curriculum validator runs 744 Sydney grading checks.
 
 | Mission          | Teaching | Listen |   Read |  Write | Oral self-check |
 | ---------------- | -------: | -----: | -----: | -----: | --------------: |
@@ -71,11 +83,11 @@ The [engine tests](../packages/offline-engine/test/sydney.test.ts) inspect persi
 
 | File                     |     Bytes | SHA-256                                                            |
 | ------------------------ | --------: | ------------------------------------------------------------------ |
-| `catalog-v41.json`       |     7,746 | `47913a987756443370a3ba48cc437515a107ce6c184ea6eae00b74a349822c2b` |
-| `20/australia.json`      | 1,336,921 | `da0a8b7047e4496c41d1314fc7c8ee143d0d11b8a7b1c738e5abc0ad62da5a51` |
-| `voice/australia/3.json` |   326,437 | `4573d08aa5ef7ddf7e97bb6974619df82d4fbee1352281b154ff0e470bb9d280` |
+| `catalog-v42.json`       |     7,746 | `3244c324ae3f7cd48d0f0ab5cdd8202beeb38a258f3fba60e780c22a11cad4ef` |
+| `21/australia.json`      | 1,380,203 | `1687eac689619152f1cc012fcc63a68c7985e3c561da12317fa190e83a420e17` |
+| `voice/australia/4.json` |   326,441 | `5131679bc51e64da2a7cab2eca7a141cbdf039fdb994de5745beedf33f8d3bc1` |
 
-All other catalog entries match v40. Voice 3 supports cores 19 and 20. All 649 requests, including 28 assessment recordings, resolve locally. There are 426 asset identities and 424 distinct files in 11 chunks totaling 9,556,992 audio bytes. The previous 11 files and their 306,864-byte chunk are retained. Ten additional chunks contain 413 files totaling 9,250,128 bytes. Ten of these files already exist elsewhere in the repository, leaving 403 new MP3 digests. The publisher verified 412 new identities. Including core and manifest, a fresh download is 11,220,350 bytes and the upgrade is 10,913,486 bytes before catalog and transport overhead.
+Every other entry matches v41. Voice 4 supports cores 19, 20 and 21. All 649 requests, including 28 assessment recordings, resolve locally. All 426 identities and 424 files from Voice 3 remain in the same 11 chunks totaling 9,556,992 audio bytes. A fresh download is 11,263,636 bytes. The upgrade from Core 20 with Voice 3 is 1,706,644 bytes and reuses all audio, excluding catalog and transport overhead.
 
 The pinned Kokoro render keeps the existing British English guide and radio voices and American English narrator, Sam and Luz. Automated checks cover phonemes, 24 kHz, 48 kbps MP3, duration, peak, RMS, digests, aliases and playable coverage without system TTS. The longest new signal lasts 26.28 seconds. Playback speed reuses the same recording. These checks leave human listening pending.
 
@@ -106,7 +118,7 @@ npm run build:apk
 ```
 
 - [ ] Replay the two complete mobile routes at 390 × 844 and 360 × 740. Check both inquiry orders, the unsupported claim, guided correction, offline playback, a restored memo, the workshop and the saved invitation. Test the third operator response separately.
-- [ ] Inspect the v13 archived route card and Core 19 / Voice 2 upgrade. Interrupt installation, damage the core and last chunk, verify the previous audio and receipt, then retry. Confirm the Tokyo invitation and existing Singapore, Toronto and Tokyo records after backup restore.
+- [ ] Inspect the v13 archived route card and both upgrades from Core 19 / Voice 2 and Core 20 / Voice 3. Interrupt installation, damage the core and last chunk, verify the previous audio and receipt, then retry. Confirm the Tokyo invitation and existing Singapore, Toronto and Tokyo records after backup restore.
 - [ ] Listen to each inventory row on speakers and headphones. Check Bondi, Sydney, Circular Quay, final consonants in _gusts_, modal contractions, word stress, speaker continuity, pacing, pauses and pitch at each speed.
 - [ ] On an ARM Android phone, check background interruption, storage pressure, offline relaunch, keyboard clearance, long drafts, scrolling, screen reader labels, skipped speech and audio without a system voice.
 - [ ] Independently review source authority, both defensible plans, accessible alternatives, learner feedback and unobserved oral and written quality. Record acceptance separately.

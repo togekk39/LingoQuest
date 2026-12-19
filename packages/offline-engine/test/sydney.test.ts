@@ -31,7 +31,7 @@ const read = (path: string) => readFileSync(new URL(path, root), 'utf8');
 const bundle = JSON.parse(read('../../src/content/bundled-course.json'));
 const content = { ...bundle.payload, courseVersion: bundle.manifest.version } as CourseData;
 
-const pack = parseChapterPack(read('20/australia.json'), 'australia');
+const pack = parseChapterPack(read('21/australia.json'), 'australia');
 const sources = pack.story!.chapter.riskSources!;
 const story = pack.story!;
 const missions = story.chapter.missions as unknown as TravelMission[];
@@ -46,7 +46,7 @@ function device(initial = pack) {
     seq = 0,
     now = Date.UTC(2026, 11, 13, 9, 10),
     saved: string;
-  const voice = listeningFixture(() => (active.revision === 20 ? 3 : 2));
+  const voice = listeningFixture(() => active.revision - 17);
   const open = () =>
     new OfflineEngine({
       ...voice.verify,
@@ -86,12 +86,25 @@ function device(initial = pack) {
 }
 
 type Device = ReturnType<typeof device>;
+const noonAnswers: Record<string, string> = {
+  gusts: 'At eleven, there may be gusts. The exposed section is closed.',
+  unknown: 'We need to confirm whether the ferry is operating.',
+  propose: 'We could take the ferry if the service is confirmed.',
+  request: 'Could you check the ferry service?',
+  dispatch: 'Could you check the noon ferry, please?',
+  revise: 'Now I suggest postponing the outing because the group is tired.',
+  defend: 'Although the sky is clear, the exposed section is closed. The south entrance is closed.',
+  trigger: 'We should reassess the plan if the service changes.',
+  objection: 'Leo prefers one session although two sessions are available.',
+  announce: 'The event has been postponed. Please wait for a new date.',
+};
 async function play(
   d: Device,
   m: TravelMission,
   source: 'story' | 'study',
   reverse = false,
   stopAt?: string,
+  noon = false,
 ) {
   const path = d[source];
   let view = await path({ action: 'start', missionId: m.id });
@@ -108,7 +121,7 @@ async function play(
 
     assert.equal(view.active?.stepId, s.id);
     if (s.id === stopAt) return;
-    const token = view.active!.token;
+    let token = view.active!.token;
     if (s.type === 'teach')
       for (const [i] of travelStepVocabulary(m, s).entries())
         await path({ action: 'word', token, position: i + 1 });
@@ -135,8 +148,8 @@ async function play(
       const index = reverse
         ? ((
             {
-              propose: 1,
-              dispatch: 2,
+              propose: noon ? 0 : 1,
+              dispatch: noon ? 4 : 2,
               revise: 1,
               defend: 2,
               notify: 2,
@@ -147,9 +160,25 @@ async function play(
             } as Record<string, number>
           )[s.riskTurn ?? ''] ?? 0)
         : 0;
+      const turn = s.riskTurn ?? '';
+      if (noon && ['revise', 'defend', 'notify', 'objection', 'announce'].includes(turn)) {
+        const prior = view.risk;
+        await path({ action: 'answer', token, answer: { text: 'I am not sure.' } });
+        d.restart();
+        const failed = await path();
+        assert.equal(failed.active?.result?.outcome, 'ungradable');
+        assert.equal(failed.active?.riskModel, e.acceptedAnswers[index]);
+        assert.deepEqual(failed.risk, prior);
+        assert.deepEqual(eventFor(d, token).targets, []);
+        const exposed = await path({ action: 'revealModel', token });
+        assert.equal(exposed.active?.answerShown, true);
+        assert.ok(eventFor(d, token).modelShownAt);
+        view = await path({ action: 'retry', token });
+        token = view.active!.token;
+      }
       const answer = e.options
         ? { optionId: e.correctOptionId }
-        : { text: e.acceptedAnswers[index] };
+        : { text: (noon && noonAnswers[turn]) || e.acceptedAnswers[index] };
       if (s.id === 'sydney-decision-journal-free') {
         answer.text =
           'A typed note.  Sam’s voice…\n\n' + answer.text + '\n\nNew lines\nremain.\tEven a tab.';
@@ -176,9 +205,24 @@ async function play(
       }
       if (s.riskTurn) {
         assert.equal(view.risk?.history.at(-1)?.turn, s.riskTurn);
+        if (noon && ['trigger', 'propose', 'unknown'].includes(turn)) {
+          assert.equal(event.independent, false, s.id);
+          assert.deepEqual(event.aids, ['answer_shown']);
+        }
+        if (noon && ['gusts', 'dispatch', 'request'].includes(turn))
+          assert.equal(event.independent, true, s.id);
+        if (noon && ['revise', 'defend', 'notify', 'objection', 'announce'].includes(turn)) {
+          assert.equal(event.independent, false);
+          assert.ok(event.aids.includes('answer_shown'));
+        }
         if (s.storyReplies || ['defend', 'notify', 'objection', 'announce'].includes(s.riskTurn))
           assert.equal(view.active?.result?.acceptedAnswer, e.acceptedAnswers[index]);
-        assert.deepEqual(event.targets, s.targets);
+        assert.deepEqual(
+          event.targets,
+          s.riskTurn === 'dispatch' || (noon && turn === 'request')
+            ? [{ dimension: 'writing', targetId: 'pattern.sydney.request' }]
+            : s.targets,
+        );
         assert.equal(
           evaluateRisk(view.risk, sources, s, answer, source === 'study').state,
           undefined,
@@ -422,4 +466,220 @@ test('An older reference cannot issue a new stamp or an initial review success',
     );
     assert.ok(result.levels.every((l) => !l.unlocked));
   }
+});
+
+// Captured from Study and remediation on e81794c2, including valid credit and real errors.
+// Registros de Estudio y recuperación en e81794c2, con aciertos válidos y errores reales.
+const frozen: {
+  event: OfflineState['unifiedLearning']['evidence'][number];
+  attempt: OfflineState['attempts'][string];
+}[] = JSON.parse(readFileSync(new URL('./sydney-core20.json', import.meta.url), 'utf8'));
+const draft = parseChapterPack(read('20/australia.json'), 'australia');
+const eventFor = (d: Device, token: string) =>
+  d.state().unifiedLearning.evidence.find((e) => e.id === token)!;
+
+test('Sydney Core 20 corrects only traceable receipts and keeps the unfinished Study message', async () => {
+  const d = device(draft);
+  const old = draft.story!.chapter.missions[1] as unknown as TravelMission;
+  await play(d, old, 'study', false, 'sydney-gusts');
+  const snapshot = d.state();
+  const saved = snapshot.chapterProgress!.australia.study!;
+  const pending = frozen[8];
+  const answer = JSON.parse(pending.attempt.fingerprint).answer;
+  Object.assign(saved.active!, { token: pending.event.id, answer, result: pending.attempt.result });
+  for (const { event, attempt } of frozen.slice(0, 11)) {
+    snapshot.unifiedLearning.evidence.push(event);
+    snapshot.attempts[event.id] = attempt;
+  }
+  const altered = structuredClone(snapshot);
+  altered.attempts[pending.event.id].fingerprint = pending.attempt.fingerprint.replace(
+    pending.event.id,
+    'other-client-attempt',
+  );
+  d.tick();
+  d.restart(pack, altered);
+  await d.study();
+  assert.deepEqual(eventFor(d, pending.event.id), pending.event);
+  assert.deepEqual((await d.study()).active?.result, pending.attempt.result);
+  d.restart(draft, snapshot);
+  const backup = await d.engine.request('/v1/me/export');
+  d.restart(pack);
+  const view = await d.study();
+  const corrected = d.state();
+  assert.equal(view.active?.result, undefined);
+  assert.equal(view.active?.retry, true);
+  assert.notEqual(view.active?.token, pending.event.id);
+  assert.deepEqual(view.active?.answer, answer);
+  assert.equal(view.active?.contentRevision, 21);
+  assert.deepEqual(view.risk, saved.risk);
+  assert.deepEqual(corrected.attempts, snapshot.attempts);
+  assert.equal(corrected.xp, snapshot.xp);
+  assert.deepEqual(
+    corrected.chapterProgress!.australia.travel,
+    snapshot.chapterProgress!.australia.travel,
+  );
+  assert.equal(corrected.unifiedLearning.evidence.length, snapshot.unifiedLearning.evidence.length);
+  const receipt = (i: number) => eventFor(d, frozen[i].event.id);
+  const mastery = (key: string, dim: 'writing' | 'grammar_production') =>
+    getUnifiedMastery(d.state().unifiedLearning, 'pattern.sydney.' + key, dim);
+  for (const i of [8, 9, 10]) {
+    assert.equal(receipt(i).languageOutcome, 'ungradable');
+    assert.equal(receipt(i).previousIdentity?.error, frozen[i].event.error);
+    assert.deepEqual(receipt(i).targets, []);
+    assert.equal(receipt(i).error, undefined);
+  }
+  assert.deepEqual(mastery('gusts', 'writing').pendingErrors, []);
+  assert.equal(mastery('gusts', 'writing').independentSuccesses, 0);
+  assert.deepEqual(mastery('first', 'grammar_production').pendingErrors, []);
+  for (const i of [0, 1, 4]) {
+    assert.deepEqual(
+      receipt(i).targets.map((t) => t.dimension),
+      ['writing'],
+    );
+    assert.deepEqual(receipt(i).previousIdentity?.targets, frozen[i].event.targets);
+  }
+  assert.equal(mastery('request', 'grammar_production').independentSuccesses, 0);
+  assert.equal(mastery('askRoom', 'grammar_production').independentSuccesses, 0);
+  assert.equal(mastery('request', 'writing').independentSuccesses, 2);
+  assert.equal(mastery('move', 'writing').transfer, 'unverified');
+  assert.equal(mastery('capacity', 'writing').independentSuccesses, 1);
+  assert.equal(receipt(3).independent, false);
+  assert.deepEqual(receipt(3).aids, ['answer_shown']);
+  assert.equal(receipt(3).previousIdentity?.independent, true);
+  for (const i of [2, 6, 7]) assert.deepEqual(receipt(i), frozen[i].event);
+  for (const item of [backup, backup, await d.engine.request('/v1/me/export')]) {
+    await d.engine.request('/v1/me/import', { backup: item });
+    d.restart();
+    assert.deepEqual((await d.study()).active, view.active);
+    assert.deepEqual(d.state().attempts, snapshot.attempts);
+    assert.deepEqual(d.state().unifiedLearning, corrected.unifiedLearning);
+  }
+  const next = await d.study({ action: 'answer', token: view.active!.token, answer });
+  assert.equal(next.active?.result?.outcome, 'target');
+  assert.equal(next.risk?.history.at(-1)?.answer, answer.text);
+  assert.equal(eventFor(d, view.active!.token).independent, false);
+  assert.equal(mastery('gusts', 'writing').independentSuccesses, 0);
+  assert.deepEqual(mastery('gusts', 'writing').pendingErrors, []);
+});
+
+test('Sydney Core 20 leaves genuine errors and direct or embedded running questions intact', async () => {
+  const d = device(draft);
+  await d.study();
+  const state = d.state();
+  for (const { event, attempt } of frozen.slice(11)) {
+    state.unifiedLearning.evidence.push(event);
+    state.attempts[event.id] = attempt;
+  }
+  d.tick();
+  d.restart(pack, state);
+  await d.engine.request('/v1/me/progress');
+  assert.deepEqual(d.state().unifiedLearning, state.unifiedLearning);
+  assert.deepEqual(d.state().attempts, state.attempts);
+  const { unifiedLearning } = d.state();
+  assert.deepEqual(
+    getUnifiedMastery(unifiedLearning, 'pattern.sydney.first', 'grammar_production').pendingErrors,
+    ['risk_first'],
+  );
+  assert.deepEqual(
+    getUnifiedMastery(unifiedLearning, 'pattern.sydney.gusts', 'writing').pendingErrors,
+    ['risk_status'],
+  );
+  assert.equal(
+    getUnifiedMastery(unifiedLearning, 'pattern.sydney.request', 'grammar_production')
+      .independentSuccesses,
+    2,
+  );
+});
+
+test('Sydney distinguishes a recorded model from an unseen answer across Study, restore and Story', async () => {
+  const d = device();
+  await play(d, missions[1], 'study', false, 'sydney-closure');
+  const { token } = (await d.study()).active!;
+  const answer = { text: 'I am not sure.' };
+  await d.study({ action: 'revealModel', token });
+  assert.equal((await d.study()).active?.riskModel, undefined);
+  const first = await d.study({ action: 'answer', token, answer });
+  assert.equal(first.active?.result?.outcome, 'ungradable');
+  assert.equal(first.active?.riskModel, 'The exposed section is closed.');
+  assert.equal(eventFor(d, token).modelShownAt, undefined);
+  const clean = d.state();
+  await d.study({ action: 'revealModel', token });
+  assert.ok(eventFor(d, token).modelShownAt);
+  const backup = await d.engine.request('/v1/me/export');
+  for (let n = 0; n < 2; n++) await d.engine.request('/v1/me/import', { backup });
+  const revealed = d.state();
+  d.restart(pack, clean);
+  await play(d, missions[0], 'story');
+  await play(d, missions[1], 'story', true, 'sydney-closure');
+  const beforeSubmission = d.state();
+  const story = beforeSubmission.chapterProgress!.australia.travel;
+  for (const [start, wait, independent] of [
+    [clean, false, true],
+    [revealed, false, false],
+    [revealed, true, true],
+  ] as const) {
+    const initial = structuredClone(start);
+    initial.chapterProgress!.australia.travel = story;
+    initial.unifiedLearning.evidence.push(
+      ...beforeSubmission.unifiedLearning.evidence.filter((e) => e.source === 'story'),
+    );
+    d.restart(pack, initial);
+    if (wait) d.tick();
+    const id = (await d.story()).active!.token;
+    const submitted = await d.story({
+      action: 'answer',
+      token: id,
+      answer: { text: first.active!.riskModel! },
+    });
+    assert.equal(submitted.active?.result?.outcome, 'target');
+    assert.equal(eventFor(d, id).independent, independent);
+    assert.deepEqual(eventFor(d, id).aids, independent ? [] : ['answer_shown']);
+    assert.deepEqual(d.state().attempts[token], clean.attempts[token]);
+  }
+});
+
+test('Sydney noon sailing keeps the unresolved service, branch models and assisted copies through restore', async () => {
+  const d = device();
+  for (const m of missions) await play(d, m, 'story', true, undefined, true);
+  const before = d.state();
+  const backup = await d.engine.request('/v1/me/export');
+  for (let n = 0; n < 2; n++) await d.engine.request('/v1/me/import', { backup });
+  d.restart();
+  const trip = await d.story();
+  assert.deepEqual(trip.risk, before.chapterProgress!.australia.travel.risk);
+  assert.equal(trip.risk?.sailing, 'noon');
+  assert.equal(trip.risk?.service, 'unknown');
+  assert.equal(trip.risk?.invalidated, 'ferry');
+  assert.equal(trip.risk?.agreed, 'postpone');
+  assert.equal(trip.risk?.eventFinal, 'postpone');
+  assert.ok(trip.stamps.australia);
+  assert.equal(trip.risk?.history.length, 36);
+  const learning = d.state().unifiedLearning;
+  assert.deepEqual(learning, before.unifiedLearning);
+  assert.equal(
+    getUnifiedMastery(learning, 'pattern.sydney.request', 'grammar_production')
+      .independentSuccesses,
+    0,
+  );
+  assert.equal(
+    getUnifiedMastery(learning, 'pattern.sydney.request', 'writing').independentSuccesses,
+    2,
+  );
+  assert.equal(
+    getUnifiedMastery(learning, 'pattern.sydney.trigger', 'grammar_production')
+      .independentSuccesses,
+    0,
+  );
+  assert.equal(
+    getUnifiedMastery(learning, 'pattern.sydney.trigger', 'grammar_production').assistedSuccesses,
+    1,
+  );
+  assert.equal(
+    getUnifiedMastery(learning, 'pattern.sydney.move', 'writing').transfer,
+    'unverified',
+  );
+  assert.deepEqual(
+    getUnifiedMastery(learning, 'pattern.sydney.gusts', 'writing').pendingErrors,
+    [],
+  );
 });

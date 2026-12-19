@@ -1,8 +1,20 @@
-# Sídney · Revisión de la fase 5D-5A
+# Sídney · Revisión de la fase 5D-5A.1
 
-[English](PHASE_5D_SYDNEY_VALIDATION.md) · [Hoja de ruta](PHASE_5D_ROADMAP.es-419.md) · [Publicación](CHAPTER_PACKS.es-419.md#sídney--catálogo-v41)
+[English](PHASE_5D_SYDNEY_VALIDATION.md) · [Hoja de ruta](PHASE_5D_ROADMAP.es-419.md) · [Publicación](CHAPTER_PACKS.es-419.md#sídney--catálogo-v42)
 
 Sídney es la primera aventura de B2 y la propuesta para el capítulo 16. Se aceptaron de forma independiente quince capítulos hasta [Tokio #49](https://github.com/togekk39/LingoQuest/pull/49). El commit `ef619b4a6a2664101441774f1da578708a724597` de main incluye la versión aceptada `214a783955d0f340e5e8fd252237745f39e1f4e8`. La ruta conserva 20 destinos, 24 unidades y 83 lecciones. Las seis unidades de B2 abarcan 21 lecciones. Quedan pendientes Wellington, Nairobi, Ciudad del Cabo y la Antártida. La evaluación final independiente de B2 corresponde a la Antártida.
+
+## Correcciones de la fase 5D-5A.1
+
+La [matriz independiente](../packages/offline-engine/test/sydney-recheck.test.ts) reproduce los 504 casos de la revisión sobre 501 textos distintos. En el núcleo 20 fallaban 97 casos. La matriz se ejecuta con `npm test` y complementa los 1322 controles del registro. También comprueba los seis órdenes del informe y sus contradicciones en las cuatro etapas.
+
+1. Las atribuciones y la hora se combinan con el cierre correcto. Un dato adicional desconocido queda sin evaluar. Una contradicción comprobable sigue bloqueando el avance.
+2. Cada modelo de revisión, defensa, aviso al equipo, objeción y anuncio respeta el estado de la partida. Las [pruebas de navegador](../tests/e2e/sydney.spec.ts) comparan las huellas de las grabaciones reproducidas después de respuestas sin evaluar con las esperadas para la ruta de aplazamiento.
+3. Al pedir el modelo se guarda la hora de exposición. En las 24 horas siguientes, repetir la tarea en Estudio o Historia cuenta como práctica con ayuda, incluso tras reiniciar o restaurar. Copiar un ejemplo visto en la lección o lectura también cuenta como ayuda. Una respuesta sin evaluar por sí sola no marca el modelo como visto.
+4. Las solicitudes breves reciben crédito de escritura. Solo las preguntas que usan la forma solicitada aportan evidencia de producción gramatical para _is running_ o _Does … have_. El cálculo del cupo y la propuesta de sede tienen objetivos distintos.
+5. Se admiten combinaciones de modales, preguntas directas e indirectas, _please_ al final, ambos órdenes de concesión y de la condición de respaldo y el cierre de la entrada sur. Una condición habitual sin _will_ comunica la idea. Una recomendación basada en el acceso anterior recibe una explicación sobre el cambio de condiciones.
+
+Las [pruebas de actualización](../packages/offline-engine/test/sydney.test.ts) usan [15 registros del núcleo 20](../packages/offline-engine/test/sydney-core20.json) capturados en `e81794c2`. El motor comprueba el envío, el resultado, la actividad y la versión antes de corregir la evidencia. Conserva el intento original y el criterio anterior. Retira penalizaciones erróneas y crédito sin sustento, mantiene los errores reales y permite reenviar el borrador con ayuda. No completa turnos ni otorga puntos por la migración. Los registros antiguos no permiten determinar si se escuchó un modelo sin dejar constancia.
 
 ## Material para la revisión
 
@@ -18,7 +30,7 @@ Se mantiene la ficha de Sídney de la revisión 19 de Australia, con los textos 
 | `lq-hobart-risk.concede`        | Reconocer una objeción, comparar opciones, preguntar y distinguir condiciones reales e imaginarias | `lq-hobart-risk.certainty:form`, `lq-paris-recommendations.agree-view:s`, `lq-cairo-instructions.unless:form`      |
 | `lq-hobart-risk.recommend-risk` | Justificar y ajustar la propuesta, responder a una objeción y explicar cuándo reconsiderarla       | `lq-hobart-risk.certainty:r`, `lq-hobart-risk.concede:s`, `lq-cairo-instructions.adapt:w`                          |
 
-Cada misión tiene una introducción, secciones breves de enseñanza y práctica guiada de comprensión y producción. Se puede entrar directamente en cualquier misión desde Estudio. Cada una incluye el vocabulario, los ejemplos y las referencias gramaticales necesarios. El validador revisa cada ruta independiente e introduce 56 cambios de prueba que omiten o retrasan la enseñanza, quitan vocabulario o modifican sentidos, explicaciones, formas, traducciones y ejemplos. Otra comprobación recorre las palabras de cada segmento de respuesta. El validador curricular ejecuta 728 comprobaciones de evaluación para Sídney.
+Cada misión tiene una introducción, secciones breves de enseñanza y práctica guiada de comprensión y producción. Se puede entrar directamente en cualquier misión desde Estudio. Cada una incluye el vocabulario, los ejemplos y las referencias gramaticales necesarios. El validador revisa cada ruta independiente e introduce 56 cambios de prueba que omiten o retrasan la enseñanza, quitan vocabulario o modifican sentidos, explicaciones, formas, traducciones y ejemplos. Otra comprobación recorre las palabras de cada segmento de respuesta. El validador curricular ejecuta 744 comprobaciones de evaluación para Sídney.
 
 | Misión           | Enseñanza | Escucha | Lectura | Escritura | Autoevaluación oral |
 | ---------------- | --------: | ------: | ------: | --------: | ------------------: |
@@ -71,11 +83,11 @@ Las [pruebas del motor](../packages/offline-engine/test/sydney.test.ts) revisan 
 
 | Archivo                  |     Bytes | SHA-256                                                            |
 | ------------------------ | --------: | ------------------------------------------------------------------ |
-| `catalog-v41.json`       |      7746 | `47913a987756443370a3ba48cc437515a107ce6c184ea6eae00b74a349822c2b` |
-| `20/australia.json`      | 1 336 921 | `da0a8b7047e4496c41d1314fc7c8ee143d0d11b8a7b1c738e5abc0ad62da5a51` |
-| `voice/australia/3.json` |   326 437 | `4573d08aa5ef7ddf7e97bb6974619df82d4fbee1352281b154ff0e470bb9d280` |
+| `catalog-v42.json`       |     7 746 | `3244c324ae3f7cd48d0f0ab5cdd8202beeb38a258f3fba60e780c22a11cad4ef` |
+| `21/australia.json`      | 1 380 203 | `1687eac689619152f1cc012fcc63a68c7985e3c561da12317fa190e83a420e17` |
+| `voice/australia/4.json` |   326 441 | `5131679bc51e64da2a7cab2eca7a141cbdf039fdb994de5745beedf33f8d3bc1` |
 
-Todas las demás entradas coinciden con v40. Voz 3 admite los núcleos 19 y 20. Las 649 solicitudes, incluidas 28 grabaciones de evaluación, se resuelven localmente. Hay 426 identidades y 424 archivos distintos en 11 bloques con 9 556 992 bytes de audio. Se conservan los 11 archivos anteriores y su bloque de 306 864 bytes. Diez bloques adicionales contienen 413 archivos con 9 250 128 bytes. Diez archivos ya existían en otras partes del repositorio, de modo que hay 403 huellas MP3 nuevas. El publicador verificó 412 identidades nuevas. Con núcleo y manifiesto, la descarga inicial ocupa 11 220 350 bytes y la actualización 10 913 486 bytes, sin contar catálogo ni transporte.
+Todas las demás entradas coinciden con v41. Voz 4 admite los núcleos 19, 20 y 21. Las 649 solicitudes, incluidas 28 de evaluación, se resuelven localmente. Se conservan las 426 identidades y los 424 archivos de Voz 3 en 11 bloques con 9 556 992 bytes de audio. Una descarga nueva ocupa 11 263 636 bytes. La actualización desde el núcleo 20 con Voz 3 ocupa 1 706 644 bytes y reutiliza todo el audio, sin contar el catálogo ni el transporte.
 
 La versión fijada de Kokoro mantiene las voces en inglés británico de la guía y la radio, y en inglés estadounidense del narrador, Sam y Luz. Las comprobaciones automáticas cubren fonemas, MP3 de 24 kHz y 48 kbps, duración, pico, RMS, huellas, alias y reproducción sin la voz del sistema. La señal nueva más larga dura 26,28 segundos. Todas las velocidades usan la misma grabación. Queda pendiente la escucha humana.
 
@@ -106,7 +118,7 @@ npm run build:apk
 ```
 
 - [ ] Repite ambas rutas móviles completas en 390 × 844 y 360 × 740. Revisa ambos órdenes de consulta, la afirmación infundada, la corrección guiada, la reproducción sin conexión, el memorando restaurado, el taller y la invitación guardada. Prueba aparte la tercera respuesta del operador.
-- [ ] Revisa la ficha archivada de v13 y la actualización de Núcleo 19 y Voz 2. Interrumpe la instalación, altera el núcleo y el último bloque, comprueba la reproducción y el registro anteriores y vuelve a intentarlo. Verifica la invitación de Tokio y los registros previos de Singapur, Toronto y Tokio al restaurar el respaldo.
+- [ ] Revisa la ficha archivada de v13 y las actualizaciones desde Núcleo 19 con Voz 2 y Núcleo 20 con Voz 3. Interrumpe la instalación, altera el núcleo y el último bloque, comprueba la reproducción y el registro anteriores y vuelve a intentarlo. Verifica la invitación de Tokio y los registros previos de Singapur, Toronto y Tokio al restaurar el respaldo.
 - [ ] Escucha cada fila del inventario con altavoces y audífonos. Revisa Bondi, Sydney, Circular Quay, las consonantes finales de _gusts_, las contracciones, la acentuación, la continuidad de voces, el ritmo, las pausas y el tono en cada velocidad.
 - [ ] En un teléfono Android ARM, prueba el paso a segundo plano, el almacenamiento limitado, el reinicio sin conexión, el espacio del teclado, los borradores largos, el desplazamiento, las etiquetas del lector de pantalla, la omisión del habla y el audio sin voz del sistema.
 - [ ] Revisa de forma independiente la autoridad de las fuentes, ambas decisiones justificables, las alternativas accesibles, los comentarios y la calidad oral y escrita sin observar. Registra por separado la aceptación.

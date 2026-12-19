@@ -160,7 +160,7 @@ export const modules: Record<Topic, Lesson> = {
       ],
     ],
     explanation:
-      'Con although reconoces un hecho que limita tu argumento. Con even if imaginas una condición que no cambia la conclusión. Whereas contrapone dos hechos. Puedes invertir el orden de las cláusulas si respetas qué idea se concede. Evita añadir but después de although.',
+      'Con although reconoces un hecho que limita tu argumento. Con even if imaginas una condición que no cambia la conclusión. Whereas contrapone dos hechos. Puedes invertir el orden de las cláusulas si respetas qué idea se concede. Evita añadir but después de although. Para preguntar por el estado, coloca is antes del sujeto o después del sujeto si la pregunta empieza con Can you confirm whether.',
     examples: [
       [
         'Although the group is tired, the route is still open.',
@@ -194,7 +194,7 @@ export const modules: Record<Topic, Lesson> = {
       concede: ['although + fact', 'Conceder un punto válido', [0, 1, 4]],
       contrast: ['whereas', 'Contrastar dos hechos', 3],
       even: ['even if', 'Concesión hipotética', 2],
-      follow: ['is still open', 'Preguntar por el estado actual', 0],
+      follow: ['is + still + adjective', 'Preguntar por el estado actual', 0],
       options: ['although / whereas', 'Comparar opciones', [0, 3]],
       propose: ['although / because', 'Proponer una alternativa', 4],
       first: ['if + present, will', 'Condición futura real', 5],
@@ -251,7 +251,7 @@ export const modules: Record<Topic, Lesson> = {
       ],
     ],
     explanation:
-      'Parte de un dato y explica qué permite concluir. Given introduce el motivo. Tras recommend o suggest usa la forma en -ing o una oración completa. Una sugerencia no es una obligación. Explica qué cambio concreto te haría revisar la decisión y qué harías entonces.',
+      'Parte de un dato y explica qué permite concluir. Given introduce el motivo. Tras recommend o suggest usa la forma en -ing o una oración completa. Una sugerencia no es una obligación. Explica qué cambio concreto te haría revisar la decisión y qué harías entonces. Al consultar un requisito, usa Does con el sujeto y luego have, sin la s final.',
     examples: [
       [
         'Given the latest advisory, I think we should wait.',
@@ -280,13 +280,14 @@ export const modules: Record<Topic, Lesson> = {
     forms: {
       'recommend-risk': ['given / should', 'Sopesar la información', [0, 3]],
       brief: ['may still', 'Seguir una argumentación', 3],
-      revise: ['recommend + -ing', 'Revisar una recomendación', [1, 2]],
-      defend: ['although / because', 'Contestar una objeción', 7],
-      trigger: ['reassess if', 'Fijar un umbral para revisar', 4],
+      revise: ['recommend / suggest + -ing', 'Revisar una recomendación', [1, 2]],
+      defend: ['although', 'Contestar una objeción', 7],
+      trigger: ['should + verb / if', 'Fijar un umbral para revisar', 4],
       notify: ['should / if', 'Resumir para otra persona', [0, 4]],
       event: ['provided that', 'Evaluar otra sede', [5, 6]],
-      askRoom: ['can / as long as', 'Comprobar un requisito', 5],
-      move: ['can / provided that', 'Proponer una distribución', 6],
+      askRoom: ['does + subject + have', 'Preguntar si hay una adaptación', 5],
+      capacity: ['can', 'Distribuir al grupo según el cupo', 5],
+      move: ['could', 'Proponer una distribución', 6],
       objection: ['although', 'Responder a una preferencia', 7],
       amend: ['suggest + -ing', 'Ajustar la propuesta', 2],
       announce: ['if / should', 'Avisar de los cambios', 4],
@@ -322,7 +323,14 @@ function prepare(topic: Topic, index: number) {
         key === topic ? id : 'pattern.sydney.' + key,
         'pattern',
         label,
-        (Array.isArray(n) ? n : [n]).map((i) => examples[i]),
+        key === 'askRoom'
+          ? [
+              line(
+                'Does the room have a ramp for wheelchair users?',
+                '¿El salón tiene una rampa para personas que usan silla de ruedas?',
+              ),
+            ]
+          : (Array.isArray(n) ? n : [n]).map((i) => examples[i]),
         form,
       ),
     ]),

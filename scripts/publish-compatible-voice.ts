@@ -70,7 +70,7 @@ async function publish(chapterId: string, coreRevision: number, voiceRevision: n
         [chapterId]: [...new Set([...manifest.compatibleChapters[chapterId], coreRevision])],
       },
     }),
-    { filepath: 'manifest.json' },
+    { filepath: 'manifest.json', printWidth: 100 },
   );
   const reference: VoicePackReference = {
     id: previousVoice.id,

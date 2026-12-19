@@ -133,7 +133,8 @@ La aventura y Aprender abren el mismo material revisado de bases. Los ID de lecc
 | 5D-4D.1 · B1 · El Cairo | Catálogo v36 · Núcleo 8 y Voz 4. Se corrigieron la evaluación entre etapas y las instrucciones en orden. Aceptado en #47. |
 | 5D-4E.1 · B1 · Singapur | Catálogo v38 · Núcleo 8 y Voz 4. Aceptado en #48. |
 | 5D-4F.1 · B1 · Tokio | Catálogo v40 · Núcleo 8 y Voz 4. Capítulo 15 aceptado con seis pruebas independientes de B1. |
-| 5D-5A · B2 · Sídney | Catálogo v41 · Núcleo 20 y Voz 3. Propuesta 16 en revisión independiente. |
+| 5D-5A · B2 · Sídney | Catálogo v41 · Núcleo 20 y Voz 3. Versión de la primera revisión. |
+| 5D-5A.1 · B2 · Sídney | Catálogo v42 · Núcleo 21 y Voz 4. La propuesta 16 sigue pendiente de aceptación independiente. |
 | 5D-5 · B2                                  | Desarrollar Wellington, Nairobi, Ciudad del Cabo y la Antártida. Revisar el uso de fuentes, los matices, la negociación y el informe final autónomo.                                                                                                                                                                                                                                                                                                                                                                 |
 | 5D-6 · Verificación final                  | Conciliar la matriz con la implementación y la evidencia de los 83 objetivos. Verificar la continuidad de la ruta, la compatibilidad de los paquetes y las afirmaciones de cada nivel del MCER de acuerdo con los descriptores de capacidad evaluados.                                                                                                                                                                                                                                                                       |
 

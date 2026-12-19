@@ -120,6 +120,10 @@ const answerText = z
   .min(1)
   .max(2000)
   .refine((value) => value.trim().length > 0);
+const framePhrase = z
+  .string()
+  .max(2000)
+  .refine((value) => value === '' || value.trim().length > 0);
 const reasonFact = z.object({ id: z.string().min(1).max(80), text: answerText }).strict();
 const alternateAnswerMetadata = {
   museumReasons: z
@@ -154,7 +158,13 @@ const alternateAnswerMetadata = {
     .strict()
     .optional(),
   messageFrames: z
-    .array(z.array(z.array(answerText).min(1).max(20)).min(1).max(12))
+    .array(
+      z
+        .array(z.array(framePhrase).min(1).max(40))
+        .min(1)
+        .max(12)
+        .refine((frame) => frame.some((slot) => !slot.includes(''))),
+    )
     .min(1)
     .max(8)
     .optional(),

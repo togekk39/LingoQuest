@@ -1,0 +1,599 @@
+[
+  {
+    "event": {
+      "id": "pr50-check-1015",
+      "source": "study",
+      "materialId": "lq-hobart-risk.concede",
+      "exerciseId": "sydney-request",
+      "materialVersion": "australia:20",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-request",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "target",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.request",
+          "dimension": "writing"
+        },
+        {
+          "targetId": "pattern.sydney.request",
+          "dimension": "grammar_production"
+        }
+      ],
+      "errors": ["question_order", "risk_scope", "risk_inference"],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"pr50-check-1015\",\"lessonId\":\"lq-hobart-risk.concede\",\"exerciseId\":\"sydney-request\",\"answer\":{\"text\":\"Could you check the ferry service?\"},\"hintUsed\":false}",
+      "result": {
+        "correct": true,
+        "outcome": "target",
+        "feedbackEs": "¡Muy bien! Pide una comprobación. La pregunta sola no confirma el servicio.",
+        "acceptedAnswer": "Could you check whether the ferry is running?",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "pr50-check-1016",
+      "source": "study",
+      "materialId": "lq-hobart-risk.concede",
+      "exerciseId": "sydney-dispatch",
+      "materialVersion": "australia:20",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-dispatch",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "target",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.request",
+          "dimension": "writing"
+        },
+        {
+          "targetId": "pattern.sydney.request",
+          "dimension": "grammar_production"
+        }
+      ],
+      "errors": ["question_order", "risk_time", "risk_scope"],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"pr50-check-1016\",\"lessonId\":\"lq-hobart-risk.concede\",\"exerciseId\":\"sydney-dispatch\",\"answer\":{\"text\":\"Could you check the ten o'clock ferry?\"},\"hintUsed\":false}",
+      "result": {
+        "correct": true,
+        "outcome": "target",
+        "feedbackEs": "¡Muy bien! Elige una salida concreta. Espera la respuesta del operador.",
+        "acceptedAnswer": "Could you check the ten o'clock ferry?",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "pr50-check-1029",
+      "source": "study",
+      "materialId": "lq-hobart-risk.recommend-risk",
+      "exerciseId": "sydney-guidance-practice",
+      "materialVersion": "australia:20",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-guidance-practice",
+      "format": "meaning",
+      "activity": "answer",
+      "outcome": "target",
+      "aids": ["guided"],
+      "retry": false,
+      "independent": false,
+      "targets": [
+        {
+          "targetId": "lq-hobart-risk.recommend-risk",
+          "dimension": "reading"
+        },
+        {
+          "targetId": "lq-hobart-risk.recommend-risk",
+          "dimension": "grammar_understanding"
+        }
+      ],
+      "errors": [],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"pr50-check-1029\",\"lessonId\":\"lq-hobart-risk.recommend-risk\",\"exerciseId\":\"sydney-guidance-practice\",\"answer\":{\"optionId\":\"0\"},\"hintUsed\":false}",
+      "result": {
+        "correct": true,
+        "outcome": "target",
+        "feedbackEs": "¡Muy bien! Se necesita una condición que realmente cambie la decisión.",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "pr50-check-1035",
+      "source": "study",
+      "materialId": "lq-hobart-risk.recommend-risk",
+      "exerciseId": "sydney-trigger",
+      "materialVersion": "australia:20",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-trigger",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "target",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.trigger",
+          "dimension": "writing"
+        },
+        {
+          "targetId": "pattern.sydney.trigger",
+          "dimension": "grammar_production"
+        }
+      ],
+      "errors": ["risk_first", "risk_trigger", "risk_reverse", "risk_time"],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"pr50-check-1035\",\"lessonId\":\"lq-hobart-risk.recommend-risk\",\"exerciseId\":\"sydney-trigger\",\"answer\":{\"text\":\"We should reassess the plan if the service changes.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": true,
+        "outcome": "target",
+        "feedbackEs": "¡Muy bien! Indica con if qué cambio obliga a volver a evaluar el acuerdo.",
+        "acceptedAnswer": "If the service changes, we should reassess the plan.",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "pr50-check-1051",
+      "source": "study",
+      "materialId": "lq-hobart-risk.recommend-risk",
+      "exerciseId": "sydney-askRoom",
+      "materialVersion": "australia:20",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-askRoom",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "target",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.askRoom",
+          "dimension": "writing"
+        },
+        {
+          "targetId": "pattern.sydney.askRoom",
+          "dimension": "grammar_production"
+        }
+      ],
+      "errors": ["question_order", "risk_access", "risk_location"],
+      "transfer": true
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"pr50-check-1051\",\"lessonId\":\"lq-hobart-risk.recommend-risk\",\"exerciseId\":\"sydney-askRoom\",\"answer\":{\"text\":\"Does the hall have a ramp?\"},\"hintUsed\":false}",
+      "result": {
+        "correct": true,
+        "outcome": "target",
+        "feedbackEs": "¡Muy bien! Usa Does con have o pide confirmar con whether y has.",
+        "acceptedAnswer": "Does the hall have a ramp?",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "pr50-check-1052",
+      "source": "study",
+      "materialId": "lq-hobart-risk.recommend-risk",
+      "exerciseId": "sydney-capacity",
+      "materialVersion": "australia:20",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-capacity",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "target",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.move",
+          "dimension": "writing"
+        }
+      ],
+      "errors": ["risk_access", "risk_scope", "risk_alternative"],
+      "transfer": true
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"pr50-check-1052\",\"lessonId\":\"lq-hobart-risk.recommend-risk\",\"exerciseId\":\"sydney-capacity\",\"answer\":{\"text\":\"We can split the visitors into two groups of ten.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": true,
+        "outcome": "target",
+        "feedbackEs": "¡Muy bien! Di en cuántos grupos dividirías a las personas. Asegúrate de que todos puedan participar.",
+        "acceptedAnswer": "We can split the group into two groups of ten.",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "pr50-check-1053",
+      "source": "study",
+      "materialId": "lq-hobart-risk.recommend-risk",
+      "exerciseId": "sydney-move",
+      "materialVersion": "australia:20",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-move",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "target",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.move",
+          "dimension": "writing"
+        }
+      ],
+      "errors": ["risk_scope", "risk_access", "risk_alternative"],
+      "transfer": true
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"pr50-check-1053\",\"lessonId\":\"lq-hobart-risk.recommend-risk\",\"exerciseId\":\"sydney-move\",\"answer\":{\"text\":\"We could use the hall for both sessions.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": true,
+        "outcome": "target",
+        "feedbackEs": "¡Muy bien! Elige un espacio para ambos turnos o conserva al grupo unido en otra fecha.",
+        "acceptedAnswer": "We could book the hall for two sessions.",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "pr50-check-1054",
+      "source": "study",
+      "materialId": "lq-hobart-risk.recommend-risk",
+      "exerciseId": "sydney-objection",
+      "materialVersion": "australia:20",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-objection",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "ungradable",
+      "aids": [],
+      "retry": false,
+      "independent": false,
+      "targets": [],
+      "errors": [
+        "risk_double",
+        "risk_counter",
+        "risk_source",
+        "risk_access",
+        "risk_concession",
+        "risk_alternative"
+      ],
+      "transfer": true
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"pr50-check-1054\",\"lessonId\":\"lq-hobart-risk.recommend-risk\",\"exerciseId\":\"sydney-objection\",\"answer\":{\"text\":\"The hall only holds twelve people although Leo prefers one session.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "ungradable",
+        "feedbackEs": "No pude verificar el mensaje completo. Concede el argumento contrario y explica el límite de cupo o la preferencia del grupo.",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "pr50-check-2013",
+      "source": "study",
+      "materialId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-gusts",
+      "materialVersion": "australia:20",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-gusts",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "context_mismatch",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.gusts",
+          "dimension": "writing"
+        }
+      ],
+      "error": "risk_status",
+      "errors": [
+        "risk_source",
+        "risk_scope",
+        "risk_probability",
+        "risk_time",
+        "risk_location",
+        "risk_status",
+        "risk_inference",
+        "risk_evidence"
+      ],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"pr50-check-2013\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-gusts\",\"answer\":{\"text\":\"At eleven, there may be gusts. The exposed section is closed.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "context_mismatch",
+        "feedbackEs": "Revisa el estado vigente. Una demora no equivale a una suspensión. Mantén la hora y expresa posibilidad con may, might o could.",
+        "acceptedAnswer": "There could be gusts at eleven.",
+        "errorType": "risk_status",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "pr50-check-2014",
+      "source": "remediation",
+      "materialId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-gusts-guided",
+      "materialVersion": "australia:20",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-gusts-guided",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "context_mismatch",
+      "aids": ["guided"],
+      "retry": false,
+      "independent": false,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.gusts",
+          "dimension": "writing"
+        }
+      ],
+      "error": "risk_status",
+      "errors": ["risk_status"],
+      "remediates": ["risk_status"],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"pr50-check-2014\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-gusts-guided\",\"answer\":{\"text\":\"At ten, there might be gusts. The bridge is closed.\"},\"hintUsed\":true}",
+      "result": {
+        "correct": false,
+        "outcome": "context_mismatch",
+        "feedbackEs": "Revisa el estado vigente. Una demora no equivale a una suspensión. Mantén la hora y expresa posibilidad con may, might o could.",
+        "acceptedAnswer": "There could be gusts at ten.",
+        "errorType": "risk_status",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "pr50-check-3011",
+      "source": "study",
+      "materialId": "lq-hobart-risk.concede",
+      "exerciseId": "sydney-first",
+      "materialVersion": "australia:20",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-first",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "incorrect",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.first",
+          "dimension": "grammar_production"
+        }
+      ],
+      "error": "risk_first",
+      "errors": ["risk_first", "risk_would", "risk_reverse", "risk_status", "risk_scope"],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"pr50-check-3011\",\"lessonId\":\"lq-hobart-risk.concede\",\"exerciseId\":\"sydney-first\",\"answer\":{\"text\":\"If the ferry is suspended, we postpone the outing.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "incorrect",
+        "feedbackEs": "Buen intento. Puedes volver a intentarlo. Para esta condición futura usa presente después de if y will en la consecuencia. Usa if con presente y will con el verbo base. Puedes empezar por la consecuencia. En este ejercicio una suspensión deja el servicio sin funcionar.",
+        "acceptedAnswer": "If the ferry is suspended, we will postpone the outing.",
+        "errorType": "risk_first",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "pr50-check-4015",
+      "source": "study",
+      "materialId": "lq-hobart-risk.concede",
+      "exerciseId": "sydney-request",
+      "materialVersion": "australia:20",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-request",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "target",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.request",
+          "dimension": "writing"
+        },
+        {
+          "targetId": "pattern.sydney.request",
+          "dimension": "grammar_production"
+        }
+      ],
+      "errors": ["question_order", "risk_scope", "risk_inference"],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"pr50-check-4015\",\"lessonId\":\"lq-hobart-risk.concede\",\"exerciseId\":\"sydney-request\",\"answer\":{\"text\":\"Could you check whether the ferry is running?\"},\"hintUsed\":false}",
+      "result": {
+        "correct": true,
+        "outcome": "target",
+        "feedbackEs": "¡Muy bien! Pide una comprobación. La pregunta sola no confirma el servicio.",
+        "acceptedAnswer": "Could you check whether the ferry is running?",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "pr50-check-4016",
+      "source": "study",
+      "materialId": "lq-hobart-risk.concede",
+      "exerciseId": "sydney-dispatch",
+      "materialVersion": "australia:20",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-dispatch",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "target",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.request",
+          "dimension": "writing"
+        },
+        {
+          "targetId": "pattern.sydney.request",
+          "dimension": "grammar_production"
+        }
+      ],
+      "errors": ["question_order", "risk_time", "risk_scope"],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"pr50-check-4016\",\"lessonId\":\"lq-hobart-risk.concede\",\"exerciseId\":\"sydney-dispatch\",\"answer\":{\"text\":\"Is the eleven o'clock ferry running?\"},\"hintUsed\":false}",
+      "result": {
+        "correct": true,
+        "outcome": "target",
+        "feedbackEs": "¡Muy bien! Elige una salida concreta. Espera la respuesta del operador.",
+        "acceptedAnswer": "Is the eleven o'clock ferry running?",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "pr50-check-5011",
+      "source": "study",
+      "materialId": "lq-hobart-risk.concede",
+      "exerciseId": "sydney-first",
+      "materialVersion": "australia:20",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-first",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "incorrect",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.first",
+          "dimension": "grammar_production"
+        }
+      ],
+      "error": "risk_first",
+      "errors": ["risk_first", "risk_would", "risk_reverse", "risk_status", "risk_scope"],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"pr50-check-5011\",\"lessonId\":\"lq-hobart-risk.concede\",\"exerciseId\":\"sydney-first\",\"answer\":{\"text\":\"If the ferry will be suspended, we will postpone the outing.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "incorrect",
+        "feedbackEs": "Buen intento. Puedes volver a intentarlo. Para esta condición futura usa presente después de if y will en la consecuencia. Usa if con presente y will con el verbo base. Puedes empezar por la consecuencia. En este ejercicio una suspensión deja el servicio sin funcionar.",
+        "acceptedAnswer": "If the ferry is suspended, we will postpone the outing.",
+        "errorType": "risk_first",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "pr50-check-6013",
+      "source": "study",
+      "materialId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-gusts",
+      "materialVersion": "australia:20",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-gusts",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "context_mismatch",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.gusts",
+          "dimension": "writing"
+        }
+      ],
+      "error": "risk_status",
+      "errors": [
+        "risk_source",
+        "risk_scope",
+        "risk_probability",
+        "risk_time",
+        "risk_location",
+        "risk_status",
+        "risk_inference",
+        "risk_evidence"
+      ],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"pr50-check-6013\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-gusts\",\"answer\":{\"text\":\"There could be gusts at eleven. The exposed section is open.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "context_mismatch",
+        "feedbackEs": "Revisa el estado vigente. Una demora no equivale a una suspensión. Mantén la hora y expresa posibilidad con may, might o could.",
+        "acceptedAnswer": "There could be gusts at eleven.",
+        "errorType": "risk_status",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  }
+]

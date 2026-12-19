@@ -38,7 +38,6 @@ const goals: Record<string, string> = {
   although: 'lq-hobart-risk.concede',
   whereas: 'pattern.sydney.contrast',
   dispatch: 'pattern.sydney.request',
-  capacity: 'pattern.sydney.move',
 };
 // Independently written cases, with no dependency on the production frames or judge.
 // Casos redactados por separado, sin usar los marcos ni el evaluador de producción.
@@ -73,7 +72,10 @@ export function sydneyProbes() {
           ? []
           : form
             ? ['grammar_production']
-            : !error && structures.includes(name)
+            : !error &&
+                structures.includes(name) &&
+                (!['request', 'dispatch'].includes(name) || /\brunning\b/i.test(text)) &&
+                (name !== 'askRoom' || /^Does /i.test(text))
               ? ['writing', 'grammar_production']
               : ['writing'],
     });

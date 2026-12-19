@@ -1,5 +1,7 @@
 import { hasTokyoCorrections, migrateTokyoEvidence } from './tokyo-core7';
 import { hasSingaporeCorrections, migrateSingaporeEvidence } from './singapore-core7';
+import { hasSydneyCorrections, migrateSydneyEvidence, copiedSydneyExample } from './sydney-core20';
+import { riskModelIndex } from './risk';
 import { assessRisk } from './risk-assessment';
 import { assessGallery } from './gallery-assessment';
 import { assessTimeline } from './timeline-assessment';
@@ -1461,6 +1463,12 @@ export class OfflineEngine {
             hasTokyoCorrections(state)
           )
             ids.add('tokyo');
+          if (
+            verb === 'GET' &&
+            ['/v1/me', '/v1/me/progress', '/v1/me/export'].includes(route) &&
+            hasSydneyCorrections(state)
+          )
+            ids.add('australia');
           const adventures = new Map<string, InstalledAdventure>();
           const home =
             !requested &&
@@ -1489,6 +1497,9 @@ export class OfflineEngine {
           const singapore = adventures.get('singapore');
           if (singapore?.version === 'singapore:8' && hasSingaporeCorrections(state))
             migrateSingaporeEvidence(state, singapore.exercises);
+          const sydney = adventures.get('australia');
+          if (sydney?.version === 'australia:21' && hasSydneyCorrections(state))
+            migrateSydneyEvidence(state, sydney.exercises);
           const tokyo = adventures.get('tokyo');
           if (tokyo?.version === 'tokyo:8' && hasTokyoCorrections(state))
             migrateTokyoEvidence(state, tokyo.exercises);
@@ -1667,6 +1678,18 @@ export class OfflineEngine {
       ...(context.aids ?? []),
     ]);
     if (parsed.hintUsed && !supports.size) supports.add('hint');
+    if (
+      context.authored?.chapterId === 'australia' &&
+      parsed.answer.text &&
+      (outcome === 'target' || outcome === 'communication_only') &&
+      copiedSydneyExample(
+        state.unifiedLearning.evidence,
+        context.authored.step,
+        parsed.answer.text,
+        now,
+      )
+    )
+      supports.add('answer_shown');
     if (learning?.guided) supports.add('guided');
     const retry = !!context.retry || supports.has('retry');
     if (retry) supports.add('retry');
@@ -2060,8 +2083,16 @@ export class OfflineEngine {
         );
       });
     const travelView = (travel: TravelState): TravelState => {
-      if (travel.active && travel.risk)
-        travel = { ...travel, active: { ...travel.active, risk: travel.risk } };
+      if (travel.active && travel.risk) {
+        const { result, stepId } = travel.active;
+        const step = stepId && adventure?.exercises.get(stepId)?.step;
+        const riskModel =
+          result && step && step.riskTurn && step.exercise.projectEnglish
+            ? (result.acceptedAnswer ??
+              step.exercise.acceptedAnswers[riskModelIndex(travel.risk, step.riskTurn)])
+            : undefined;
+        travel = { ...travel, active: { ...travel.active, risk: travel.risk, riskModel } };
+      }
       if (travel.active && travel.gallery)
         travel = { ...travel, active: { ...travel.active, gallery: travel.gallery } };
       if (travel.active && travel.followup)
@@ -2157,6 +2188,28 @@ export class OfflineEngine {
       studySnapshot = false,
     ) => {
       const input = parseTravelOperation(operation);
+      if (input.action === 'revealModel') {
+        const current = travel.active;
+        if (
+          !current?.result ||
+          current.finished ||
+          current.token !== input.token ||
+          !travelView(travel).active?.riskModel
+        )
+          return;
+        const receipt = state.unifiedLearning.evidence.find(
+          (e) =>
+            e.id === input.token &&
+            e.activity === 'answer' &&
+            e.source === source &&
+            e.exerciseId === current.stepId,
+        );
+        if (receipt) {
+          receipt.modelShownAt = now;
+          current.answerShown = true;
+        }
+        return;
+      }
       if (input.action === 'listened') {
         const current = travel.active;
         if (!current || current.token !== input.token || current.result || current.finished) return;
@@ -3437,6 +3490,12 @@ export class OfflineEngine {
         );
         if (singapore?.version === 'singapore:8')
           migrateSingaporeEvidence(next, singapore.exercises);
+      }
+      if (hasSydneyCorrections(next)) {
+        const sydney = installedAdventure(
+          (await this.options.getChapterCards?.('australia')) ?? null,
+        );
+        if (sydney?.version === 'australia:21') migrateSydneyEvidence(next, sydney.exercises);
       }
       if (hasTokyoCorrections(next)) {
         const tokyo = installedAdventure((await this.options.getChapterCards?.('tokyo')) ?? null);

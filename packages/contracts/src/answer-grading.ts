@@ -528,6 +528,12 @@ export function matchMessageFrame(
     for (const alternatives of frame) {
       const next = new Set<string>();
       for (const phrase of alternatives) {
+        // Only an explicit empty alternative makes a slot optional.
+        // Solo una alternativa vacía explícita permite omitir un segmento.
+        if (phrase === '') {
+          for (const rest of remaining) next.add(rest);
+          continue;
+        }
         const part = normalize(phrase);
         for (const rest of remaining) {
           if (optionalQuestions && part.includes(' ?')) {
