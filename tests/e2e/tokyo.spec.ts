@@ -695,7 +695,7 @@ for (const reverse of [false, true]) {
       await expect(page.getByTestId('story-hotspot-sydney-incoming')).toBeVisible();
       await expect(page.getByTestId('story-hotspot-sydney-walk-in')).toHaveCount(0);
       await close(page);
-      await close(page);
+      await expect(page.getByRole('tab', exact('Mapa'))).toBeVisible();
       const backup = await backupRoundTrip(page);
       expect(backup.chapterProgress?.tokyo.travel.gallery).toEqual(saved.travel.gallery);
       expect((await progress(page))?.story?.events[invitation + '-read']).toBe(true);
