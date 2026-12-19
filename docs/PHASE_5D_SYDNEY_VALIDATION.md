@@ -1,0 +1,176 @@
+# Sydney · Phase 5D-5A.6 review
+
+[Español (Latinoamérica)](PHASE_5D_SYDNEY_VALIDATION.es-419.md) · [Roadmap](PHASE_5D_ROADMAP.md) · [Publication](CHAPTER_PACKS.md#sydney--catalog-v45)
+
+Sydney is the first B2 adventure and candidate chapter 16. Fifteen chapters have independent acceptance through [Tokyo #49](https://github.com/togekk39/LingoQuest/pull/49). Main at `ef619b4a6a2664101441774f1da578708a724597` contains accepted head `214a783955d0f340e5e8fd252237745f39e1f4e8`. The route retains 20 destinations, 24 units and 83 lessons. The six B2 units span 21 lessons. Wellington, Nairobi, Cape Town and Antarctica remain pending. Antarctica owns the independent B2 exit.
+
+## Phase 5D-5A.6 verification
+
+[PR 50](https://github.com/togekk39/LingoQuest/pull/50) keeps Sydney as candidate 16. The [frozen ledger](../packages/offline-engine/test/sydney-foundation.tsv) and [runner](../packages/offline-engine/test/sydney-foundation.test.ts) are unchanged since the [audit](PHASE_5D_ENGLISH_AUDIT.md). The review, contrast and held-out groups have 736 distinct texts across 768 task/text pairs. Running each of 567 main pairs in both Story and Study plus 201 single-stage review pairs gives 1,335 evaluations.
+
+| Group | Pairs | Pairs missing expectations, 23 → 24 | Checks, 23 → 24 | Advances, 23 → 24 | Blocked, 23 → 24 |
+| ----- | ----: | ----------------------------------: | --------------: | ----------------: | ---------------: |
+| M     |   726 |                             364 → 0 | 10,203 → 12,095 |         374 → 674 |        688 → 388 |
+| P     |    26 |                               1 → 0 |       464 → 474 |           18 → 20 |          34 → 32 |
+| H     |    16 |                               9 → 0 |       191 → 234 |            4 → 10 |          16 → 10 |
+
+The runner counts comparison fields, including extra checks on each credited target and successful state change. A wrong verdict, error, dimension or transition flags the pair once. The 1,134 transition attempts stayed fixed. On Core 24, 704 advance and 430 remain blocked. The earlier inventories below run separately. The [Story replay](../packages/offline-engine/test/sydney-routes.test.ts) takes 96 routes through all 36 decisions and rejects 528 incompatible updates without mutating history. It also verifies the three historical report models and all 75 short review prompts against each of Cores 20–23.
+
+The [cross-chapter replay](../scripts/english-replay.ts) gives identical rows for Mexico City (784), Lisbon (257), London (377), Tokyo (251) and Sydney (515). It compares outcomes, errors, targets and reply indices. The new cases cover omissions in that sample. For example, a pending ferry at Circular Quay now accompanies a gust forecast without a location penalty. A definite sailing remains blocked. Combining revealed examples gives assisted practice. An indirect request about the ferry service earns writing and grammar credit when it uses the taught form.
+
+The [persistence tests](../packages/offline-engine/test/sydney.test.ts) cover model receipts, exhausted practice, cross-skill drafts and repeated imports. During verification, opening both skills after a Core 20 upgrade erased a capacity draft. Core 20 grouped that prompt under the workshop plan. Commit `f0a7a8e` moves the unfinished checkpoint to its corrected skill while keeping both drafts, attempts and XP. The [browser suite](../tests/e2e/sydney.spec.ts) checks interrupted upgrades from 19–23, voice digests, offline restarts and the pending review screen. Chromium emulation cannot establish physical Android behavior or listening quality.
+
+On the same Linux host with Node 24, `assessRisk` took 4.590/28.855 ms before and 3.066/15.515 ms after (median/p95, 2,256 calls after warm-up). P25 and P26 alone took 0.061/7.799 and 0.144/9.587 ms (120 calls). A separate CPU profile of 100 calls per case localized the higher tail to checking complete clauses during diagnosis of P25's long unmatched suffix. The median for initial judgment stayed near 3.9 ms. Punctuation alone still exits early. These are desktop measurements.
+
+Run the audit commands and the checks below. Compare formatting with the original 88 warnings. Use the matching commit's [CI jobs](https://github.com/togekk39/LingoQuest/actions/workflows/ci.yml) and [Android jobs](https://github.com/togekk39/LingoQuest/actions/workflows/android-apk.yml) for full results and the development APK. Keep human review separate.
+
+### Rollback
+
+Stop distributing the affected build and pin new installs to catalog 44. For devices that already have Core 24 or new receipts, ship a forward maintenance build that retains the pack reader, optional model digest and saved history. Disable the new matching path only with compatible older content. Retest export, repeated import and restart before distribution. Never overwrite published versions, erase drafts or infer past exposure from audio.
+
+## Phase 5D-5A.5 changes
+
+The [audit](PHASE_5D_ENGLISH_AUDIT.md) at `f2065b7` froze the matrix and receipts before production changes. Core 24 retains the recorded examples. The optional `messageDetails` list declares complete supporting frames. Each `['']` boundary accepts at most one of these frames without recursion. An adjacent slot with an empty option and places beginning with _at_, _from_, _in_ or _on_ permits the place after the subject, before the final time or at the end of that same claim. Each place is consumed once. Earlier frames retain their semantics.
+
+Requests, conditions, exceptions, precautions and defenses share the service names of each stage. Assessment and diagnostics check the complete message. Question remediation still requires _is running_ for form credit. The skill list and review use the same 24-hour freshness rule. An unfinished response resumes on the same reviewed exercise, lesson and objective. Explicit model playback records the example digest. Migration reconstructs only prior fixed examples with a verified reveal and attempt. It grants no successes.
+
+## Phase 5D-5A.3 corrections
+
+The [independent cases from cd308421](../packages/offline-engine/test/sydney-composition.test.ts) add 988 task and answer pairs across 956 texts. They include 500 controls. Each of Story and Study runs 712 transitions against the same expectations. Only the 392 supported responses should advance, each adding the original answer once while keeping the ferry status unknown.
+
+1. The grader binds a location to its own fact when it comes before the verb or time. Reports allow all six fact orders. The sheltered trail can be open at Bondi while the exposed section is closed. The three review stages accept _bus service_, _train service_ and _lift service_ in either clause order.
+2. The event speaking exercise follows the revised plan. After a postponement the recorded proposal starts the learner's defense. After a library booking the recording explains the ramp condition. The [offline tests](../tests/e2e/sydney.spec.ts) check the displayed example against the actual audio digest on both paths.
+3. A copied answer from a reading or visible transcript remains assisted when other facts or paragraphs surround it. The 24-hour limit still applies. Listening alone and a distinct paraphrase remain eligible for independent credit.
+4. A different question can communicate the message and earn writing credit. Grammar confirmation still requires the requested form. If a new question is available, Quick Review offers it. Otherwise the queue shows a pending check until a question becomes eligible again.
+5. The [saved drafts](../packages/offline-engine/test/sydney-drafts.json) from cores 20–22 and [copied answers](../packages/offline-engine/test/sydney-copies.json) from Core 22 exercise the [migration](../packages/offline-engine/test/sydney.test.ts). Verified false penalties clear without awarding a pass. Open the same writing skill to finish an earlier guided draft as assisted practice. Direct upgrades and repeated imports preserve text, original prompts, attempts, XP, decisions and genuine corrections.
+
+## Phase 5D-5A.2 corrections
+
+The [composition tests](../packages/offline-engine/test/sydney-composition.test.ts) exercise 1,673 cases with 1,649 distinct submissions, including 1,069 negative controls. They also check 64 diagnoses across the original, guided, confirmation and delayed tasks. The 504 earlier cases and the original ledger still run separately.
+
+1. Bind each location to its claim. A reported closure, a forecast and an unresolved service can appear in any order. Additional supported details such as an open sheltered trail are compatible with a closure on the exposed section. Incorrect locations, conflicting statuses and unsupported certainty still block progress.
+2. Diagnose inverted indirect questions with either _if_ or _whether_. Check service claims with _operating_ as well as _running_. Give a specific correction for each requested question form.
+3. Match the spoken handover to the agreed plan. The ferry route uses the recorded ferry message. The postponement route keeps its own message. [Browser tests](../tests/e2e/sydney.spec.ts) compare the displayed text and the digest of the audio actually played offline.
+4. Attribute a copied sentence to the reading or displayed transcript for 24 hours across Study, Story and restored sessions. Hearing the audio alone does not establish that the learner saw the transcript. A distinct paraphrase remains eligible for independent credit.
+5. Keep guided grammar review editable when a short request or a different question conveys the message. Preserve writing credit and the pending grammar error. Test a retry after reload, an independent confirmation and a delayed return for both _is running_ and _Does … have_.
+
+[Nine additional saved attempts](../packages/offline-engine/test/sydney-upgrade.json) from cores 20 and 21 test the upgrade to Core 22. A verified false error loses its pending penalty. A verified copy becomes assisted. The original submission and result, earned credit, real errors, decisions and XP survive repeated imports. An unfinished answer reopens for editing without an automatic pass. Ambiguous records remain unchanged.
+
+## Phase 5D-5A.1 corrections
+
+The [independent matrix](../packages/offline-engine/test/sydney-recheck.test.ts) reproduces all 504 review cases across 501 distinct texts. Core 20 failed 97 cases. The matrix runs under `npm test` alongside the original 1,322 ledger checks. It also checks all six report orders and contradictory controls at each of the four stages.
+
+1. Source attribution and time placement combine with the correct closure. Unrecognized additions stay ungraded. Provable contradictions still block progress.
+2. Revision, defense, handover, objection and announcement models follow the saved decision. [Browser tests](../tests/e2e/sydney.spec.ts) compare the recording digests actually played after ungraded answers with the expected postponement models.
+3. Requesting a model records the exposure time. Repeating the task in Study or Story within 24 hours counts as assisted, including after restart or restore. Copying an example from recent instruction or the guidance reading also counts as assisted. Submitting an ungraded answer alone leaves the model unseen.
+4. Short requests earn writing credit. Only questions using the requested construction earn grammar production credit for _is running_ or _Does … have_. Splitting the group and proposing the venue now have separate writing objectives.
+5. Supported combinations include modal variants, direct and indirect questions, trailing _please_, either order for concessions and backup conditions, and the south entrance closure. A habitual conditional without _will_ counts as communication only. Recommending the trail on outdated access information receives feedback about the change.
+
+The [upgrade tests](../packages/offline-engine/test/sydney.test.ts) use [15 Core 20 records](../packages/offline-engine/test/sydney-core20.json) captured on `e81794c2`. The engine cross-checks submission, result, activity and version before correcting evidence. It keeps the original attempt and previous attribution, removes false penalties and unsupported credit, retains genuine errors and reopens the pending draft for assisted resubmission. Migration never completes a turn or adds points. Earlier records cannot identify unlogged audio playback.
+
+## What to inspect
+
+The [item ledger](PHASE_5D_SYDNEY_VALIDATION.items.tsv) identifies the lesson, skill, exact prerequisite forms, source, prompt, examples, feedback and digest. Its `criteria_json` preserves the input, alternative frames and checks for each exercise. The [source ledger](PHASE_5D_SYDNEY_VALIDATION.sources.tsv) lists the 27 propositions. The [contrast ledger](PHASE_5D_SYDNEY_VALIDATION.contrasts.tsv) pairs submissions with expected evidence and progression. Use the [listening inventory](PHASE_5D_SYDNEY_VALIDATION.voice.tsv) with the [signal report](PHASE_5D_SYDNEY_VOICE_QUALITY.json).
+
+### Curriculum
+
+The published Sydney card remains Australia reference 19, including its original radio, guide, Sam and Luz lines. The stable unit for `australia` is `lq-hobart-risk`, “Interpret risk and defend a decision”. The interface shows Sídney.
+
+| Canonical lesson                | Independent practice                                                                                   | Three prerequisite edges                                                                                           |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| `lq-hobart-risk.certainty`      | Calibrate a claim, compare sources, write an update                                                    | `lq-london-disruptions.conditions:form`, `lq-london-disruptions.confirm-info:l`, `lq-london-disruptions.notices:r` |
+| `lq-hobart-risk.concede`        | Acknowledge an objection, compare options, ask a question and distinguish real and imagined conditions | `lq-hobart-risk.certainty:form`, `lq-paris-recommendations.agree-view:s`, `lq-cairo-instructions.unless:form`      |
+| `lq-hobart-risk.recommend-risk` | Give a reason, revise the proposal, respond to a challenge and explain when to reconsider              | `lq-hobart-risk.certainty:r`, `lq-hobart-risk.concede:s`, `lq-cairo-instructions.adapt:w`                          |
+
+Every mission has an opening, short teaching sections and guided comprehension and production. Direct Study can enter any mission. Its local vocabulary, examples and form references support that entry. The validator checks every independent path and 56 mutations covering omitted or late instruction, missing vocabulary, changed senses, explanations, forms, translations and examples. A separate scan checks the words in every answer slot. The curriculum validator runs 744 Sydney grading checks.
+
+| Mission          | Teaching | Listen |   Read |  Write | Oral self-check |
+| ---------------- | -------: | -----: | -----: | -----: | --------------: |
+| Morning forecast |        3 |      1 |      1 |      1 |               1 |
+| Advisory         |        5 |      1 |      2 |      6 |               1 |
+| Perspectives     |        6 |      2 |      1 |      5 |               1 |
+| Alternatives     |        6 |      1 |      2 |      2 |               1 |
+| Changing plans   |        6 |      0 |      1 |      8 |               1 |
+| Defense          |        9 |      1 |      2 |      6 |               2 |
+| Workshop         |        6 |      1 |      2 |      8 |               1 |
+| **Total**        |   **41** |  **7** | **11** | **36** |           **8** |
+
+The 54 main exercises include 14 guided tasks, 36 required decisions or responses and four open journals. Each required turn has a guided, confirmation and later variant, adding 21 listening, 12 reading and 75 writing tasks. That makes 162 exercises and 247 ledger entries including dialogue, teaching, oral practice and 29 optional challenges. The optional destination track follows the existing single-stage chapter format with 12 grammar, 12 cloze and five reading items, including a listen-first forecast. The shared 13 ranks, hearts and timers are unchanged. Ordinary learning has no timer.
+
+## Fictional decision record
+
+All dates and operating information belong to the exercise. The notebook displays consulted sources, their authors and times, with earlier versions available separately. It compares conditions for the intended activity. A service inquiry, a personal impression and an official confirmation have different effects. Forecast language has no numeric scale.
+
+1. **May 16, 2042, 07:00.** The original plan is to photograph the Bondi coast after nine. The radio expects light winds and likely showers after noon. Learners classify a prediction before seeing the stored observations.
+2. **08:00.** The park advisory relayed by the guide adds possible gusts at eleven. The exposed part is closed, the sheltered trail is open and the operator has yet to answer. The general forecast remains relevant. The learner assembles a three-claim risk update.
+3. **08:10–08:15.** Sam worries about the wind. Luz prefers a seated alternative if available. The guide answers a follow-up. Learners distinguish a factual concession, a contrast and a hypothetical concession.
+4. **08:20–08:22.** Consult the map or the group first. The south entrance offers eight minutes, a ramp and seats. Photos are allowed without a tripod. The north access takes fifteen minutes. The group needs seats, step-free access and at most ten minutes on foot. The sheltered trail, a conditional ferry or postponement for fatigue are defensible proposals.
+5. **08:35–08:40.** A request leaves the service unknown. Choose one sailing. Only the operator reply establishes the 10:00 sailing with seats and a ramp, the suspended 11:00 sailing or the still unresolved noon sailing. The last two block taking that ferry. Practice covers both conditional orders, formal _If I were_, _unless_ and _in case_.
+6. **08:45–09:00.** At 08:50 the guide relays a park notice effective at nine. The south entrance closes. The north walk exceeds the limit. Sam's clear sky cannot reopen the exposed section. Recommend the confirmed ferry or postpone for fatigue. Sam asks about a backup or the shorter trail, depending on the decision. The reply must address that objection. Luz acknowledges the agreement after a service-change trigger. A two-paragraph handover separates the reason from the action and trigger.
+7. **May 17.** The outlook predicts possible rain. Mia requires step-free access for twenty and Leo prefers one group. The 09:00 venue notice closes the courtyard from 13:00 for repairs. The learner checks the ramp at 09:20 and can split the group into two sessions of ten in a hall holding twelve or postpone to stay together. After a challenge the 10:00 update removes one session. Book the accessible library for twenty before noon or postpone. Notify the families. Save the invitation to help Wellington conservation volunteers log observations and propose improvements. The `new-zealand` card and `lq-wellington-reporting` remain unchanged.
+
+The engine stores each original answer, reply, received source IDs, proposal, invalidation, revision, objection, defense, agreement, trigger, handover and event outcome. Only an applicable authority can supersede an earlier claim for the same topic and place. The service reply resolves the inquiry for a specific sailing. Tests vary effective time, topic, place, source type, author and scope. They block premature and repeated inquiries. Study uses an isolated snapshot with a confirmed 10:00 example for the defense mission.
+
+## Language and evidence
+
+Seven connected recordings contain 39, 40, 37, 39, 34, 80 and 78 space-delimited words. The two viewpoints are separate voices. Four independent readings combine the timed notices, map, group constraints and venue information. Learners compare sources aloud, defend a decision for roughly one or two minutes and adapt the update for an absent listener. Skipping speech or practicing with a model cannot certify spontaneous speech.
+
+Open journals cover a risk update, a comparison, a three-paragraph memo and a letter to families. The memo calls for sources and uncertainty, action and counterargument, then an alternative, contingency and reconsideration trigger. The multiline editor allows revision before submission and preserves drafts up to the existing 2,000-character input limit. Open work remains `ungradable` with a self-review rubric. The engine verifies specific facts and grouping only in bounded tasks. Unrecognized free formulations can remain unverified. A successful chapter does not measure overall B2 proficiency or confer CEFR certification.
+
+[Independent cases](../packages/offline-engine/test/sydney-probes.ts) use separate assertions for grammar, facts, communicative alternatives and blocked transitions. No production frame generator supplies their expected results. The 894 distinct original texts have 912 task and route relationships. These comprise 410 default cases, five suspended and five unconfirmed cases and 164 per review stage. Running the 410 default cases in Study produces 1,322 checks. This includes 830 Story or Study transitions and 492 review checks.
+
+| Expected outcome   | Before Study replay | Including Study |
+| ------------------ | ------------------: | --------------: |
+| Target             |                 515 |             742 |
+| Communication only |                  24 |              33 |
+| Context mismatch   |                 301 |             439 |
+| Incorrect form     |                  70 |             104 |
+| Unverified         |                   2 |               4 |
+
+The 543 expanded factual and form controls include wrong sources, times, places, certainty, conditions, consequences, current status and contradictory endings. Four unverified controls also block advancement. Read each TSV line by splitting on literal tabs, then JSON-decode `original_json` exactly once. The validator compares the raw string, replays the assessment and checks the outcome, error, target IDs, dimensions and state. There are 44 multi-paragraph cases across 28 distinct texts, including CRLF, tabs and Unicode. All comparisons must have zero mismatches.
+
+The [engine tests](../packages/offline-engine/test/sydney.test.ts) inspect persisted attempts and mastery. Unsupported certainty and an understated closure affect writing. Conditional and double-conjunction errors affect grammar production. Guided correction keeps the error pending. Fresh confirmation clears it, then a different review eight simulated days later records a second independent success. Transcript use and assisted listening remain supported. Repeated submission, restart and repeated import preserve a single receipt. The Toronto A2 and Tokyo B1 suites retain their own attempt, delay, sealed writing and exposure checks. No protected B2 material is present.
+
+## Pack and voice audit
+
+| File                     |     Bytes | SHA-256                                                            |
+| ------------------------ | --------: | ------------------------------------------------------------------ |
+| `catalog-v45.json`       |     7,746 | `05a58314c40d9fe0a171270b31d464ff45fd1c1e57349586689853e1e2b34eee` |
+| `24/australia.json`      | 1,403,596 | `1150a6d68785c41fcaa7a2e4aae901731d80b50535786d61822f2f0411428999` |
+| `voice/australia/7.json` |   326,453 | `873af2d7fe2e1061f039c73998b06a0152a27c2c9f3a594dd27743042a42fe98` |
+
+Every other entry matches v44. Voice 7 supports cores 19 through 24. All 651 requests, including 28 assessment recordings, resolve locally. All 426 identities and 424 files from Voice 6 remain in the same 11 chunks totaling 9,556,992 audio bytes. A fresh download is 11,287,041 bytes. The upgrade from Core 23 with Voice 6 is 1,730,049 bytes and reuses all audio, excluding catalog and transport overhead.
+
+The pinned Kokoro render keeps the existing British English guide and radio voices and American English narrator, Sam and Luz. Automated checks cover phonemes, 24 kHz, 48 kbps MP3, duration, peak, RMS, digests, aliases and playable coverage without system TTS. The longest new signal lasts 26.28 seconds. Playback speed reuses the same recording. These checks leave human listening pending.
+
+## Reproduction and independent review
+
+From a clean checkout with Node 24, run the commands below. To regenerate the four ledgers after an intentional content change, run `npx tsx scripts/sydney-validation.ts` before verification. Run the browser suite against `PORT=3000 npm run preview` in another shell. The Android workflow supplies the pinned native toolchain and runs the native tests, build and signature checks.
+
+```sh
+npm ci
+npm run curriculum:verify
+npm run packs:verify
+npm run packs:chapters -- --verify
+npm run voices:audit
+git diff --exit-code -- docs/PHASE_5D_VOICE_COVERAGE.json docs/PHASE_5D_VOICE_COVERAGE.tsv
+npm run voices:verify-integrity
+npm run voices:verify
+python3 -B -m unittest discover -s tests/voice
+for city in toronto london paris istanbul cairo; do node "scripts/$city-validation.mjs" --verify; done
+npx tsx scripts/singapore-validation.ts --verify
+npm run check
+npm test
+npm run test:sql
+npm run format:check
+npm run build:web
+npm run build:android
+npm run test:e2e -- --workers=2
+npm run build:apk
+```
+
+- [ ] Replay the two complete mobile routes at 390 × 844 and 360 × 740. Check both inquiry orders, the unsupported claim, guided correction, offline playback, a restored memo, the workshop and the saved invitation. Test the third operator response separately.
+- [ ] Inspect the v13 archived route card and upgrades from Core 19 / Voice 2, Core 20 / Voice 3, Core 21 / Voice 4, Core 22 / Voice 5 and Core 23 / Voice 6. Interrupt installation, damage the core and last chunk, verify the previous audio and receipt, then retry. Confirm the Tokyo invitation and existing Singapore, Toronto and Tokyo records after backup restore.
+- [ ] Listen to each inventory row on speakers and headphones. Check Bondi, Sydney, Circular Quay, final consonants in _gusts_, modal contractions, word stress, speaker continuity, pacing, pauses and pitch at each speed.
+- [ ] On an ARM Android phone, check background interruption, storage pressure, offline relaunch, keyboard clearance, long drafts, scrolling, screen reader labels, skipped speech and audio without a system voice.
+- [ ] Independently review source authority, both defensible plans, accessible alternatives, learner feedback and unobserved oral and written quality. Record acceptance separately.

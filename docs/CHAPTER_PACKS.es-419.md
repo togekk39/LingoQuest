@@ -438,3 +438,79 @@ npm run voices:verify
 npm run packs:chapters -- --verify
 npm run tokyo:verify
 ```
+
+### Sídney · Catálogo v41
+
+En una copia de preparación con v40 como último catálogo, usa el código de esta propuesta y el entorno fijado de Kokoro. Conserva la ficha Australia 19 y los registros de Voz 2. Genera solo las solicitudes sin una grabación compatible. Para repartir el trabajo, pasa las carpetas de candidatos en el mismo comando de publicación. Revisa los resultados en la [validación de Sídney](PHASE_5D_SYDNEY_VALIDATION.es-419.md).
+
+```sh
+CHAPTER_PACK_REVISION=20 npm run packs:chapters -- --chapter=australia --core-only
+npm run --silent voices:audit -- --requirements --staged-sydney=apps/mobile/public/chapter-packs/20/australia.json > work/sydney.json
+node -e "console.log(JSON.stringify(require('./work/sydney.json').filter(r=>!r.previousAssetSha256)))" > work/render-sydney.json
+python3 -B scripts/render-voice.py --models-dir work/models --requirements work/render-sydney.json --output work/sydney-candidates
+npx tsx scripts/publish-sydney-voice.ts work/sydney.json work/sydney-candidates
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+npm run sydney:verify
+```
+
+### Sídney · Catálogo v42
+
+Para reproducir v41, usa el código de `e81794c2`. Para v42 prepara una copia con los archivos publicados hasta v41 y el código de la fase 5D-5A.1. El publicador comprueba las 649 solicitudes antes de reutilizar los 11 bloques de audio. Solo cambian el núcleo, el manifiesto y la entrada de Australia. La ficha sigue en la revisión 19. Consulta la [validación de Sídney](PHASE_5D_SYDNEY_VALIDATION.es-419.md).
+
+```sh
+CHAPTER_PACK_REVISION=21 npm run packs:chapters -- --chapter=australia --core-only
+npx tsx scripts/publish-compatible-voice.ts australia 21 4
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+npm run sydney:verify
+```
+
+### Sídney · Catálogo v43
+
+Usa `85cd9cef` para reproducir v42. Para v43, prepara los archivos publicados hasta v42 con el código de la fase 5D-5A.2. El núcleo 22 conserva la ficha 19. Voz 5 valida 650 solicitudes y reutiliza los 11 bloques de Voz 4. El aviso oral del ferry usa la grabación existente del acuerdo. Solo cambia la entrada de Australia en el catálogo. Consulta la [validación de Sídney](PHASE_5D_SYDNEY_VALIDATION.es-419.md).
+
+```sh
+CHAPTER_PACK_REVISION=22 npm run packs:chapters -- --chapter=australia --core-only
+npx tsx scripts/publish-compatible-voice.ts australia 22 5
+npm run voices:audit
+npx tsx scripts/sydney-validation.ts
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+npm run sydney:verify
+```
+
+### Sídney · Catálogo v44
+
+Usa `cd308421` para reproducir v43. Para v44, prepara los archivos publicados hasta v43 con el código de la fase 5D-5A.3. El núcleo 23 conserva la ficha 19. Voz 6 valida 651 solicitudes y reutiliza los 11 bloques de Voz 5. La práctica oral del evento usa la propuesta grabada para el aplazamiento cuando corresponde. Solo cambia la entrada de Australia en el catálogo. Consulta la [validación de Sídney](PHASE_5D_SYDNEY_VALIDATION.es-419.md).
+
+```sh
+CHAPTER_PACK_REVISION=23 npm run packs:chapters -- --chapter=australia --core-only
+npx tsx scripts/publish-compatible-voice.ts australia 23 6
+npm run voices:audit
+npx tsx scripts/sydney-validation.ts
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+npm run sydney:verify
+```
+
+### Sídney · Catálogo v45
+
+Para reproducir v44 usa `6205d607`. Para v45 usa el código de la fase 5D-5A.5 con los archivos publicados hasta v44. Solo cambia Australia. El núcleo 24 agrega cláusulas de apoyo a las estructuras de respuesta. Voz 7 amplía la compatibilidad sin cambiar los archivos de audio ni las claves. El núcleo de referencia sigue siendo el 19. Conserva todos los archivos anteriores. Consulta la [validación](PHASE_5D_SYDNEY_VALIDATION.es-419.md).
+
+```sh
+CHAPTER_PACK_REVISION=24 npm run packs:chapters -- --chapter=australia --core-only
+npx tsx scripts/publish-compatible-voice.ts australia 24 7
+npm run voices:audit
+npx tsx scripts/sydney-validation.ts
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+npm run sydney:verify
+```

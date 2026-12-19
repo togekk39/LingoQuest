@@ -89,6 +89,9 @@
     }
   },
   "properNames": {
+    "Bondi": { "phonemes": "bˈɑːndaɪ", "en-GB": "bˈɒndaɪ" },
+    "Circular Quay": { "phonemes": "sˈɜːkjəlɚ kˈiː", "en-GB": "sˈɜːkjʊlə kˈiː" },
+    "Sydney": { "phonemes": "sˈɪdni" },
     "Holborn": { "phonemes": "ˈhoʊbən", "en-GB": "ˈhəʊbən" },
     "Inês": { "phonemes": "iˈnɛʃ" },
     "Inés": { "phonemes": "iˈnɛs" },

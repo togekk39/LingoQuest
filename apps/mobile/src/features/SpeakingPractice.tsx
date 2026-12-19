@@ -34,6 +34,7 @@ export function SpeakingPanel({
   selfCheck = false,
   allowSystemRecognition,
   referenceText = text,
+  referencePurpose = 'pronunciation',
   feedback,
   acceptedPhrases,
   exampleLabel,
@@ -55,6 +56,7 @@ export function SpeakingPanel({
   matchesTranscript?: (transcript: string) => boolean;
   allowSystemRecognition?: boolean;
   referenceText?: string;
+  referencePurpose?: 'pronunciation' | 'grammar-example';
   feedback?: (transcript: string) => { content: string; grammar: string };
   evidenceScope?: SpeechEvidenceScope;
   inline?: boolean;
@@ -85,7 +87,7 @@ export function SpeakingPanel({
     speechMessage,
     stop: stopAudio,
     speed,
-  } = useOfflineSpeech(chapterId, 'pronunciation', referenceText);
+  } = useOfflineSpeech(chapterId, referencePurpose, referenceText);
   const [comparing, setComparing] = useState(false);
   const comparison = useRef<AbortController | null>(null);
   const sent = useRef<string | undefined>(undefined);

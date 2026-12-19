@@ -1,0 +1,380 @@
+[
+  {
+    "event": {
+      "id": "review-20-1013",
+      "source": "study",
+      "materialId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-gusts",
+      "materialVersion": "australia:20",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-gusts",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "context_mismatch",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.gusts",
+          "dimension": "writing"
+        }
+      ],
+      "error": "risk_location",
+      "errors": [
+        "risk_source",
+        "risk_scope",
+        "risk_probability",
+        "risk_time",
+        "risk_location",
+        "risk_status",
+        "risk_inference",
+        "risk_evidence"
+      ],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"review-20-1013\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-gusts\",\"answer\":{\"text\":\"Gusts may occur at eleven in Sydney.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "context_mismatch",
+        "feedbackEs": "Revisa el lugar al que se aplica el aviso. Mantén la hora y expresa posibilidad con may, might o could.",
+        "acceptedAnswer": "There could be gusts at eleven.",
+        "errorType": "risk_location",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    },
+    "checkpoint": {
+      "token": "review-20-2001",
+      "lessonId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-gusts-guided",
+      "answer": {
+        "text": "There may be gusts at ten, according to"
+      },
+      "starter": false,
+      "reason": "remediation",
+      "reviewKey": "writing:pattern.sydney.gusts",
+      "remediation": {
+        "phase": "support",
+        "error": "risk_location"
+      },
+      "assessmentDigest": "fedcbbfe4538677b785620ea80f73effafe849663a04565ac4cace466a0ca830"
+    }
+  },
+  {
+    "event": {
+      "id": "review-20-1014",
+      "source": "study",
+      "materialId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-unknown",
+      "materialVersion": "australia:20",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-unknown",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "context_mismatch",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.unknown",
+          "dimension": "writing"
+        }
+      ],
+      "error": "risk_location",
+      "errors": [
+        "risk_source",
+        "risk_scope",
+        "risk_probability",
+        "risk_time",
+        "risk_location",
+        "risk_status",
+        "risk_inference",
+        "risk_evidence"
+      ],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"review-20-1014\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-unknown\",\"answer\":{\"text\":\"The ferry might still be running at Circular Quay.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "context_mismatch",
+        "feedbackEs": "Revisa el lugar al que se aplica el aviso. Indica qué falta comprobar. Un estado desconocido no confirma una suspensión.",
+        "acceptedAnswer": "The ferry might still be running.",
+        "errorType": "risk_location",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    },
+    "checkpoint": {
+      "token": "review-20-3001",
+      "lessonId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-unknown-guided",
+      "answer": {
+        "text": "We need to confirm whether the bus is"
+      },
+      "starter": false,
+      "reason": "remediation",
+      "reviewKey": "writing:pattern.sydney.unknown",
+      "remediation": {
+        "phase": "support",
+        "error": "risk_location"
+      },
+      "assessmentDigest": "a43da241f188486fe74b45cd443a6f3c64098d10f8593d115d021e6eda8a9796"
+    }
+  },
+  {
+    "event": {
+      "id": "review-21-1013",
+      "source": "study",
+      "materialId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-gusts",
+      "materialVersion": "australia:21",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-gusts",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "context_mismatch",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.gusts",
+          "dimension": "writing"
+        }
+      ],
+      "error": "risk_location",
+      "errors": [
+        "risk_source",
+        "risk_scope",
+        "risk_probability",
+        "risk_time",
+        "risk_location",
+        "risk_status",
+        "risk_inference",
+        "risk_evidence"
+      ],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"review-21-1013\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-gusts\",\"answer\":{\"text\":\"Gusts may occur at eleven in Sydney.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "context_mismatch",
+        "feedbackEs": "Revisa el lugar al que se aplica el aviso. Mantén la hora y expresa posibilidad con may, might o could.",
+        "acceptedAnswer": "There could be gusts at eleven.",
+        "errorType": "risk_location",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    },
+    "checkpoint": {
+      "token": "review-21-2001",
+      "lessonId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-gusts-guided",
+      "answer": {
+        "text": "There may be gusts at ten, according to"
+      },
+      "starter": false,
+      "reason": "remediation",
+      "reviewKey": "writing:pattern.sydney.gusts",
+      "remediation": {
+        "phase": "support",
+        "error": "risk_location"
+      },
+      "assessmentDigest": "7a3c2dc29faca02c9d1cdb0dae0bb1d7c1d9db1218e6089f540107377ca935ae"
+    }
+  },
+  {
+    "event": {
+      "id": "review-21-1014",
+      "source": "study",
+      "materialId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-unknown",
+      "materialVersion": "australia:21",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-unknown",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "context_mismatch",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.unknown",
+          "dimension": "writing"
+        }
+      ],
+      "error": "risk_location",
+      "errors": [
+        "risk_source",
+        "risk_scope",
+        "risk_probability",
+        "risk_time",
+        "risk_location",
+        "risk_status",
+        "risk_inference",
+        "risk_evidence"
+      ],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"review-21-1014\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-unknown\",\"answer\":{\"text\":\"The ferry might still be running at Circular Quay.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "context_mismatch",
+        "feedbackEs": "Revisa el lugar al que se aplica el aviso. Indica qué falta comprobar. Un estado desconocido no confirma una suspensión.",
+        "acceptedAnswer": "The ferry might still be running.",
+        "errorType": "risk_location",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    },
+    "checkpoint": {
+      "token": "review-21-3001",
+      "lessonId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-unknown-guided",
+      "answer": {
+        "text": "We need to confirm whether the bus is"
+      },
+      "starter": false,
+      "reason": "remediation",
+      "reviewKey": "writing:pattern.sydney.unknown",
+      "remediation": {
+        "phase": "support",
+        "error": "risk_location"
+      },
+      "assessmentDigest": "b81789c5ac575cb4335abb993e484fac01e00d33c478059e30e9313d4ddd5b61"
+    }
+  },
+  {
+    "event": {
+      "id": "review-22-1013",
+      "source": "study",
+      "materialId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-gusts",
+      "materialVersion": "australia:22",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-gusts",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "context_mismatch",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.gusts",
+          "dimension": "writing"
+        }
+      ],
+      "error": "risk_location",
+      "errors": [
+        "risk_source",
+        "risk_scope",
+        "risk_probability",
+        "risk_time",
+        "risk_location",
+        "risk_status",
+        "risk_inference",
+        "risk_evidence"
+      ],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"review-22-1013\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-gusts\",\"answer\":{\"text\":\"There may be gusts in Sydney at eleven.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "context_mismatch",
+        "feedbackEs": "Revisa el lugar al que se aplica el aviso. Mantén la hora y expresa posibilidad con may, might o could.",
+        "acceptedAnswer": "There could be gusts at eleven.",
+        "errorType": "risk_location",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    },
+    "checkpoint": {
+      "token": "review-22-2001",
+      "lessonId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-gusts-guided",
+      "answer": {
+        "text": "There may be gusts at ten, according to"
+      },
+      "starter": false,
+      "reason": "remediation",
+      "reviewKey": "writing:pattern.sydney.gusts",
+      "remediation": {
+        "phase": "support",
+        "error": "risk_location"
+      },
+      "assessmentDigest": "7a3c2dc29faca02c9d1cdb0dae0bb1d7c1d9db1218e6089f540107377ca935ae"
+    }
+  },
+  {
+    "event": {
+      "id": "review-22-1014",
+      "source": "study",
+      "materialId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-unknown",
+      "materialVersion": "australia:22",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-unknown",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "context_mismatch",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.unknown",
+          "dimension": "writing"
+        }
+      ],
+      "error": "risk_location",
+      "errors": [
+        "risk_source",
+        "risk_scope",
+        "risk_probability",
+        "risk_time",
+        "risk_location",
+        "risk_status",
+        "risk_inference",
+        "risk_evidence"
+      ],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"review-22-1014\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-unknown\",\"answer\":{\"text\":\"The ferry at Circular Quay might still be running.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "context_mismatch",
+        "feedbackEs": "Revisa el lugar al que se aplica el aviso. Indica qué falta comprobar. Un estado desconocido no confirma una suspensión.",
+        "acceptedAnswer": "The ferry might still be running.",
+        "errorType": "risk_location",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    },
+    "checkpoint": {
+      "token": "review-22-5001",
+      "lessonId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-unknown-guided",
+      "answer": {
+        "text": "We need to confirm whether the bus is"
+      },
+      "starter": false,
+      "reason": "remediation",
+      "reviewKey": "writing:pattern.sydney.unknown",
+      "remediation": {
+        "phase": "support",
+        "error": "risk_location"
+      },
+      "assessmentDigest": "80368b00d647b5b95c33aa39d4ee404830cdce9d03a4bdef60246e5765e08deb"
+    }
+  }
+]

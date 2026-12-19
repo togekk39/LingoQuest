@@ -1,0 +1,166 @@
+[
+  [
+    {
+      "event": {
+        "id": "review-22-1011",
+        "source": "study",
+        "materialId": "lq-hobart-risk.certainty",
+        "exerciseId": "sydney-compare-read",
+        "materialVersion": "australia:22",
+        "timestamp": 1797660000000,
+        "contextId": "sydney-compare-read",
+        "format": "meaning",
+        "activity": "answer",
+        "outcome": "target",
+        "aids": [],
+        "retry": false,
+        "independent": true,
+        "targets": [
+          {
+            "targetId": "lq-hobart-risk.certainty",
+            "dimension": "reading"
+          }
+        ],
+        "errors": ["risk_source", "risk_status"],
+        "transfer": false
+      },
+      "attempt": {
+        "fingerprint": "{\"clientAttemptId\":\"review-22-1011\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-compare-read\",\"answer\":{\"optionId\":\"2\"},\"hintUsed\":false}",
+        "result": {
+          "correct": true,
+          "outcome": "target",
+          "feedbackEs": "¡Muy bien! Busca el lugar y la hora de cada informe. Un aviso local puede añadir una restricción sin anular el pronóstico general.",
+          "xpAwarded": 0,
+          "pending": false
+        }
+      }
+    },
+    {
+      "event": {
+        "id": "review-22-1013",
+        "source": "study",
+        "materialId": "lq-hobart-risk.certainty",
+        "exerciseId": "sydney-gusts",
+        "materialVersion": "australia:22",
+        "timestamp": 1797660000000,
+        "contextId": "sydney-gusts",
+        "format": "short_text",
+        "activity": "answer",
+        "outcome": "target",
+        "aids": [],
+        "retry": false,
+        "independent": true,
+        "targets": [
+          {
+            "targetId": "pattern.sydney.gusts",
+            "dimension": "writing"
+          }
+        ],
+        "errors": [
+          "risk_source",
+          "risk_scope",
+          "risk_probability",
+          "risk_time",
+          "risk_location",
+          "risk_status",
+          "risk_inference",
+          "risk_evidence"
+        ],
+        "transfer": false
+      },
+      "attempt": {
+        "fingerprint": "{\"clientAttemptId\":\"review-22-1013\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-gusts\",\"answer\":{\"text\":\"Gusts may occur at eleven. The exposed section is closed.\"},\"hintUsed\":false}",
+        "result": {
+          "correct": true,
+          "outcome": "target",
+          "feedbackEs": "¡Muy bien! Mantén la hora y expresa posibilidad con may, might o could.",
+          "acceptedAnswer": "There could be gusts at eleven.",
+          "xpAwarded": 0,
+          "pending": false
+        }
+      }
+    }
+  ],
+  [
+    {
+      "event": {
+        "id": "review-22-1010",
+        "source": "study",
+        "materialId": "lq-hobart-risk.certainty",
+        "exerciseId": "sydney-advisory-listen",
+        "materialVersion": "australia:22",
+        "timestamp": 1797660000000,
+        "contextId": "sydney-advisory-listen",
+        "format": "meaning",
+        "activity": "answer",
+        "outcome": "ungradable",
+        "aids": ["transcript"],
+        "retry": false,
+        "independent": false,
+        "targets": [
+          {
+            "targetId": "pattern.sydney.advisory",
+            "dimension": "listening"
+          }
+        ],
+        "errors": ["risk_scope", "risk_probability"],
+        "transfer": false
+      },
+      "attempt": {
+        "fingerprint": "{\"clientAttemptId\":\"review-22-1010\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-advisory-listen\",\"answer\":{\"optionId\":\"2\"},\"hintUsed\":true}",
+        "result": {
+          "correct": true,
+          "outcome": "target",
+          "feedbackEs": "¡Muy bien! Escucha el contraste entre could e is closed. No extiendas una restricción a toda la zona.",
+          "xpAwarded": 0,
+          "pending": false
+        }
+      }
+    },
+    {
+      "event": {
+        "id": "review-22-1013",
+        "source": "study",
+        "materialId": "lq-hobart-risk.certainty",
+        "exerciseId": "sydney-gusts",
+        "materialVersion": "australia:22",
+        "timestamp": 1797660000000,
+        "contextId": "sydney-gusts",
+        "format": "short_text",
+        "activity": "answer",
+        "outcome": "target",
+        "aids": [],
+        "retry": false,
+        "independent": true,
+        "targets": [
+          {
+            "targetId": "pattern.sydney.gusts",
+            "dimension": "writing"
+          }
+        ],
+        "errors": [
+          "risk_source",
+          "risk_scope",
+          "risk_probability",
+          "risk_time",
+          "risk_location",
+          "risk_status",
+          "risk_inference",
+          "risk_evidence"
+        ],
+        "transfer": false
+      },
+      "attempt": {
+        "fingerprint": "{\"clientAttemptId\":\"review-22-1013\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-gusts\",\"answer\":{\"text\":\"The latest advisory says gusts could hit the coast at eleven. The sheltered trail is still open.\"},\"hintUsed\":false}",
+        "result": {
+          "correct": true,
+          "outcome": "target",
+          "feedbackEs": "¡Muy bien! Mantén la hora y expresa posibilidad con may, might o could.",
+          "acceptedAnswer": "There could be gusts at eleven.",
+          "xpAwarded": 0,
+          "pending": false
+        }
+      }
+    }
+  ]
+]

@@ -5,6 +5,7 @@ export { travelChallengePools } from './home-content';
 
 export const HOME_TRAVEL_TRACK = 'home_journey';
 export const MIAMI_TRAVEL_TRACK = 'miami_journey';
+export const SYDNEY_TRAVEL_TRACK = 'sydney_journey';
 export const TOKYO_TRAVEL_TRACK = 'tokyo_journey';
 export const SINGAPORE_TRAVEL_TRACK = 'singapore_journey';
 export const CAIRO_TRAVEL_TRACK = 'cairo_journey';
@@ -62,6 +63,14 @@ const adventureChallengeCourse = (nameEs: string): CourseData => ({
 });
 
 export const adventureChallengeTracks = [
+  {
+    id: SYDNEY_TRAVEL_TRACK,
+    chapterId: 'australia',
+    unitId: 'lq-hobart-risk',
+    titleEs: 'Desafíos de Sídney',
+    descriptionEs: 'Contrasta fuentes y defiende una decisión ante un cambio.',
+    course: adventureChallengeCourse('Decisiones en la costa'),
+  },
   {
     id: TOKYO_TRAVEL_TRACK,
     chapterId: 'tokyo',
