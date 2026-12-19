@@ -37,7 +37,7 @@ function checked(path: string, metadata: { sha256: string; sizeBytes: number }) 
   return bytes;
 }
 const prior = parseChapterPack(checked('19/australia.json', old).toString(), 'australia');
-const pack = parseChapterPack(read(packs + '21/australia.json'), 'australia');
+const pack = parseChapterPack(read(packs + '22/australia.json'), 'australia');
 assert.equal(pack.referenceRevision, 19);
 for (const key of ['lesson', 'unit', 'additionalLessons'] as const)
   assert.deepEqual(pack[key], prior[key]);
@@ -473,19 +473,26 @@ console.log({
   mismatches: mismatches.length,
 });
 
-const { australia: current, ...after } = catalog(42);
+const { australia: current, ...after } = catalog(43);
 assert.deepEqual(before, after);
 assert.deepEqual(
   [old.revision, old.voicePack.revision, current.revision, current.voicePack.revision],
-  [19, 2, 21, 4],
+  [19, 2, 22, 5],
 );
-checked('21/australia.json', current);
+checked('22/australia.json', current);
 checked(voiceManifestPath(current.voicePack), current.voicePack);
 const manifest = (entry: typeof current) =>
   parseVoicePackManifest(read(packs + voiceManifestPath(entry.voicePack)), entry.voicePack);
 const priorVoice = manifest(old),
   voice = manifest(current);
-assert.deepEqual(voice.compatibleChapters.australia, [19, 20, 21]);
+assert.deepEqual(voice.compatibleChapters.australia, [19, 20, 21, 22]);
+const previousRelease = catalog(42).australia;
+checked('21/australia.json', previousRelease);
+checked(voiceManifestPath(previousRelease.voicePack), previousRelease.voicePack);
+const previousVoice = manifest(previousRelease);
+assert.deepEqual(voice.assets, previousVoice.assets);
+assert.deepEqual(voice.chunks, previousVoice.chunks);
+assert.deepEqual(voice.aliases, previousVoice.aliases);
 const draft = catalog(41).australia;
 checked('20/australia.json', draft);
 const draftVoice = manifest(draft);
@@ -513,7 +520,7 @@ const keys = header.split('\t');
 const requests = data
   .filter((s) => s.startsWith('australia\t'))
   .map((s) => Object.fromEntries(s.split('\t').map((v, i) => [keys[i], v])));
-assert.equal(requests.length, 649);
+assert.equal(requests.length, 650);
 assert.equal(requests.filter((r) => r.formal_assessment === 'true').length, 28);
 for (const r of requests) {
   assert.equal(r.current_system_independent, 'true');

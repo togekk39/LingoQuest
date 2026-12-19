@@ -1,0 +1,382 @@
+[
+  {
+    "event": {
+      "id": "rereview-old-1013",
+      "source": "study",
+      "materialId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-gusts",
+      "materialVersion": "australia:20",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-gusts",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "context_mismatch",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.gusts",
+          "dimension": "writing"
+        }
+      ],
+      "error": "risk_status",
+      "errors": [
+        "risk_source",
+        "risk_scope",
+        "risk_probability",
+        "risk_time",
+        "risk_location",
+        "risk_status",
+        "risk_inference",
+        "risk_evidence"
+      ],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"rereview-old-1013\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-gusts\",\"answer\":{\"text\":\"At eleven, there may be gusts. The sheltered trail is open.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "context_mismatch",
+        "feedbackEs": "Revisa el estado vigente. Una demora no equivale a una suspensión. Mantén la hora y expresa posibilidad con may, might o could.",
+        "acceptedAnswer": "There could be gusts at eleven.",
+        "errorType": "risk_status",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "rereview-new-1013",
+      "source": "study",
+      "materialId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-gusts",
+      "materialVersion": "australia:21",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-gusts",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "ungradable",
+      "aids": [],
+      "retry": false,
+      "independent": false,
+      "targets": [],
+      "errors": [
+        "risk_source",
+        "risk_scope",
+        "risk_probability",
+        "risk_time",
+        "risk_location",
+        "risk_status",
+        "risk_inference",
+        "risk_evidence"
+      ],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"rereview-new-1013\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-gusts\",\"answer\":{\"text\":\"At eleven, there may be gusts. The sheltered trail is open.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "ungradable",
+        "feedbackEs": "No pude verificar el mensaje completo. Mantén la hora y expresa posibilidad con may, might o could.",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "rereview-new-2010",
+      "source": "study",
+      "materialId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-advisory-listen",
+      "materialVersion": "australia:21",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-advisory-listen",
+      "format": "meaning",
+      "activity": "answer",
+      "outcome": "ungradable",
+      "aids": ["transcript"],
+      "retry": false,
+      "independent": false,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.advisory",
+          "dimension": "listening"
+        }
+      ],
+      "errors": ["risk_scope", "risk_probability"],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"rereview-new-2010\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-advisory-listen\",\"answer\":{\"optionId\":\"2\"},\"hintUsed\":true}",
+      "result": {
+        "correct": true,
+        "outcome": "target",
+        "feedbackEs": "¡Muy bien! Escucha el contraste entre could e is closed. No extiendas una restricción a toda la zona.",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "rereview-new-2013",
+      "source": "study",
+      "materialId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-gusts",
+      "materialVersion": "australia:21",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-gusts",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "target",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.gusts",
+          "dimension": "writing"
+        }
+      ],
+      "errors": [
+        "risk_source",
+        "risk_scope",
+        "risk_probability",
+        "risk_time",
+        "risk_location",
+        "risk_status",
+        "risk_inference",
+        "risk_evidence"
+      ],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"rereview-new-2013\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-gusts\",\"answer\":{\"text\":\"The latest advisory says gusts could hit the coast at eleven.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": true,
+        "outcome": "target",
+        "feedbackEs": "¡Muy bien! Mantén la hora y expresa posibilidad con may, might o could.",
+        "acceptedAnswer": "There could be gusts at eleven.",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "rereview-new-3011",
+      "source": "study",
+      "materialId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-compare-read",
+      "materialVersion": "australia:21",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-compare-read",
+      "format": "meaning",
+      "activity": "answer",
+      "outcome": "target",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "lq-hobart-risk.certainty",
+          "dimension": "reading"
+        }
+      ],
+      "errors": ["risk_source", "risk_status"],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"rereview-new-3011\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-compare-read\",\"answer\":{\"optionId\":\"2\"},\"hintUsed\":false}",
+      "result": {
+        "correct": true,
+        "outcome": "target",
+        "feedbackEs": "¡Muy bien! Busca el lugar y la hora de cada informe. Un aviso local puede añadir una restricción sin anular el pronóstico general.",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "rereview-new-3013",
+      "source": "study",
+      "materialId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-gusts",
+      "materialVersion": "australia:21",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-gusts",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "target",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.gusts",
+          "dimension": "writing"
+        }
+      ],
+      "errors": [
+        "risk_source",
+        "risk_scope",
+        "risk_probability",
+        "risk_time",
+        "risk_location",
+        "risk_status",
+        "risk_inference",
+        "risk_evidence"
+      ],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"rereview-new-3013\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-gusts\",\"answer\":{\"text\":\"Gusts may occur at eleven.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": true,
+        "outcome": "target",
+        "feedbackEs": "¡Muy bien! Mantén la hora y expresa posibilidad con may, might o could.",
+        "acceptedAnswer": "There could be gusts at eleven.",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "rereview-new-4014",
+      "source": "study",
+      "materialId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-unknown",
+      "materialVersion": "australia:21",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-unknown",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "context_mismatch",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.unknown",
+          "dimension": "writing"
+        }
+      ],
+      "error": "risk_location",
+      "errors": [
+        "risk_source",
+        "risk_scope",
+        "risk_probability",
+        "risk_time",
+        "risk_location",
+        "risk_status",
+        "risk_inference",
+        "risk_evidence"
+      ],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"rereview-new-4014\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-unknown\",\"answer\":{\"text\":\"The ferry might still be running at Circular Quay.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "context_mismatch",
+        "feedbackEs": "Revisa el lugar al que se aplica el aviso. Indica qué falta comprobar. Un estado desconocido no confirma una suspensión.",
+        "acceptedAnswer": "The ferry might still be running.",
+        "errorType": "risk_location",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "rereview-new-5012",
+      "source": "study",
+      "materialId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-closure",
+      "materialVersion": "australia:21",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-closure",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "context_mismatch",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.closure",
+          "dimension": "writing"
+        }
+      ],
+      "error": "risk_location",
+      "errors": [
+        "risk_source",
+        "risk_scope",
+        "risk_probability",
+        "risk_time",
+        "risk_location",
+        "risk_status",
+        "risk_inference",
+        "risk_evidence"
+      ],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"rereview-new-5012\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-closure\",\"answer\":{\"text\":\"The exposed section is closed in Wellington.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "context_mismatch",
+        "feedbackEs": "Revisa el lugar al que se aplica el aviso. Precisa qué parte está cerrada. Puedes citar la fuente. El cierre ya está confirmado.",
+        "acceptedAnswer": "The exposed section is closed.",
+        "errorType": "risk_location",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "rereview-new-6013",
+      "source": "study",
+      "materialId": "lq-hobart-risk.recommend-risk",
+      "exerciseId": "sydney-askRoom",
+      "materialVersion": "australia:21",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-askRoom",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "target",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.askRoom",
+          "dimension": "writing"
+        },
+        {
+          "targetId": "pattern.sydney.askRoom",
+          "dimension": "grammar_production"
+        }
+      ],
+      "errors": ["question_order", "risk_access", "risk_location"],
+      "transfer": true
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"rereview-new-6013\",\"lessonId\":\"lq-hobart-risk.recommend-risk\",\"exerciseId\":\"sydney-askRoom\",\"answer\":{\"text\":\"Does the hall have a ramp?\"},\"hintUsed\":false}",
+      "result": {
+        "correct": true,
+        "outcome": "target",
+        "feedbackEs": "¡Muy bien! Usa Does con have o pide confirmar con whether y has.",
+        "acceptedAnswer": "Does the hall have a ramp?",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  }
+]

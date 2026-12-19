@@ -96,7 +96,7 @@ test('the atlas and offline cards use the rebalanced route without promoting his
       name: 'Sídney',
       previous: 'Hobart',
       position: [151.2093, -33.8688],
-      storyRevision: 21,
+      storyRevision: 22,
     },
   ];
   const legacy: ChapterCatalog = await (

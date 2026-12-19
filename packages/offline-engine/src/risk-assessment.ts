@@ -38,8 +38,8 @@ const repairs: Repair[] = [
   ],
   [
     'question_order',
-    /\bwhether is (the (?:exposed section|bridge|beach|park|bus|train|lift|ferry))\b/,
-    'whether $1 is',
+    /\b(if|whether) is (the (?:exposed section|bridge|beach|park|bus|train|lift|(?:harbor )?ferry))\b/,
+    '$1 $2 is',
   ],
   ['question_order', /\bdoes (the \w+) has\b/, 'does $1 have'],
   [
@@ -128,11 +128,20 @@ const repairs: Repair[] = [
   ],
   [
     'risk_inference',
-    /\b(?:is (?:definitely )?running|has been cancel(?:l)?ed|is suspended|is not running|is confirmed)\b/,
+    /\b(?:is (?:definitely )?(?:not )?(?:running|operating)|has been cancel(?:l)?ed|is suspended|is confirmed)\b/,
     'might still be running',
     'has not been confirmed',
   ],
 ];
+export function riskQuestionFeedback(id: string) {
+  if (id.startsWith('sydney-askRoom')) return 'Usa Does, el sujeto y luego have sin la s final.';
+  if (id.startsWith('sydney-request'))
+    return 'Después de check if o check whether, escribe el sujeto y luego is running.';
+  if (id.startsWith('sydney-dispatch'))
+    return 'Empieza con Is, indica el horario y el servicio y termina con running?';
+  if (id.startsWith('sydney-follow'))
+    return 'Después de if o whether, coloca el sujeto antes de is.';
+}
 export function riskFailure(
   step: TravelExerciseStep,
   answer: Answer,
@@ -206,25 +215,20 @@ function diagnose(step: TravelExerciseStep, key: string): LearningError | undefi
     )
   )
     return 'risk_superseded';
-  const located = key.match(/ (?:at|in|near) (?:sydney|wellington|tokyo|circular quay)$/);
-  if (tests('risk_location') && located && matches(key.slice(0, located.index)))
-    return 'risk_location';
+  if (tests('risk_location')) {
+    for (const place of key.matchAll(
+      / (?:at|in|near|from) (?:sydney|wellington|tokyo|circular quay|bondi)\b/g,
+    )) {
+      if (matches(key.slice(0, place.index) + key.slice(place.index + place[0].length)))
+        return 'risk_location';
+    }
+  }
   if (
     tests('risk_time') &&
     /^gusts are expected at (ten|eleven|two|noon)$/.test(key) &&
     !matches(key.replace('are expected', 'may occur'))
   )
     return 'risk_time';
-  for (const [error, pattern, ...fixes] of repairs) {
-    if (!tests(error)) continue;
-    for (const m of key.matchAll(new RegExp(pattern, 'g'))) {
-      for (const fix of fixes) {
-        const replacement = fix.replace(/\$(\d)/g, (_, n) => m[Number(n)] ?? '');
-        const repaired = key.slice(0, m.index) + replacement + key.slice(m.index + m[0].length);
-        if (matches(repaired) || (error === 'risk_recommend' && compact(repaired))) return error;
-      }
-    }
-  }
   if (tests('risk_status')) {
     const suffix = key.match(
       / (?:but |and )?(the (?:exposed section|sheltered trail|south entrance|ferry|bus|service|park|bridge|beach|lift|train)) (is (?:definitely )?open|is closed|is suspended|is running|is safe|has been cancelled)$/,
@@ -242,6 +246,16 @@ function diagnose(step: TravelExerciseStep, key: string): LearningError | undefi
             ['is suspended', 'has been cancelled'].includes(status)))
       )
         return 'risk_status';
+    }
+  }
+  for (const [error, pattern, ...fixes] of repairs) {
+    if (!tests(error)) continue;
+    for (const m of key.matchAll(new RegExp(pattern, 'g'))) {
+      for (const fix of fixes) {
+        const replacement = fix.replace(/\$(\d)/g, (_, n) => m[Number(n)] ?? '');
+        const repaired = key.slice(0, m.index) + replacement + key.slice(m.index + m[0].length);
+        if (matches(repaired) || (error === 'risk_recommend' && compact(repaired))) return error;
+      }
     }
   }
   for (const frame of frames) {

@@ -469,3 +469,18 @@ npm run voices:verify
 npm run packs:chapters -- --verify
 npm run sydney:verify
 ```
+
+### Sydney · Catalog v43
+
+Use `85cd9cef` to reproduce v42. For v43, stage the published assets through v42 with the Phase 5D-5A.2 code. Core 22 keeps the revision 19 card. Voice 5 validates 650 requests and reuses the 11 Voice 4 chunks. The spoken ferry update uses the existing recording of the agreement. Only the Australia catalog entry changes. See [Sydney validation](PHASE_5D_SYDNEY_VALIDATION.md).
+
+```sh
+CHAPTER_PACK_REVISION=22 npm run packs:chapters -- --chapter=australia --core-only
+npx tsx scripts/publish-compatible-voice.ts australia 22 5
+npm run voices:audit
+npx tsx scripts/sydney-validation.ts
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+npm run sydney:verify
+```

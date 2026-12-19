@@ -13,35 +13,38 @@ export function copiedSydneyExample(
   step: TravelExerciseStep,
   text: string,
   now: number,
+  exercises: ReadonlyMap<string, ChapterPractice>,
 ) {
   if (!step.exercise.projectEnglish) return false;
   const key = (s: string) => exercisePhraseKey(step.exercise, s).replace(/ \?$/, '');
   const actual = key(text);
+  const copied = (source?: string) =>
+    !!source &&
+    (key(source) === actual || source.split(/[.!?]\s+|\n+/).some((s) => key(s) === actual));
   return prior.some((e) => {
     if (
-      !/^australia:(20|21)$/.test(e.materialVersion) ||
+      !/^australia:(20|21|22)$/.test(e.materialVersion) ||
       e.timestamp > now ||
       now - e.timestamp >= 86_400_000
     )
       return false;
     if (e.activity === 'introduced' && e.format === 'instruction')
-      return e.teaches?.some(
-        ({ id, form }) =>
-          id.startsWith('lex.sydney-') &&
-          form &&
-          (key(form) === actual || form.split(/[.!?]\s+/).some((s) => key(s) === actual)),
-      );
+      return e.teaches?.some(({ id, form }) => id.startsWith('lex.sydney-') && copied(form));
+    if (e.activity !== 'answer' || e.contextId !== e.exerciseId) return false;
+    const source = exercises.get(e.exerciseId);
+    if (!source?.reviewedDigest || source.step.lessonId !== e.materialId) return false;
+    // A recording alone does not establish that its transcript was displayed.
+    // Escuchar la grabación no implica que se haya mostrado la transcripción.
     return (
-      e.activity === 'answer' &&
-      e.exerciseId === 'sydney-guidance-practice' &&
-      actual === 'we should reassess the plan if the service changes'
+      copied(source.step.exercise.passage) ||
+      (e.aids.includes('transcript') && copied(source.step.transcript))
     );
   });
 }
 
 function candidate(event: LearningEvidence) {
   return (
-    event.materialVersion === 'australia:20' &&
+    (event.materialVersion === 'australia:20' || event.materialVersion === 'australia:21') &&
     event.activity === 'answer' &&
     event.format === 'short_text' &&
     ['story', 'study', 'review', 'remediation'].includes(event.source) &&
@@ -54,7 +57,8 @@ function candidate(event: LearningEvidence) {
     ) &&
     ((event.outcome === 'target' && !event.error) ||
       (event.outcome === 'ungradable' && !event.error) ||
-      (event.outcome === 'context_mismatch' && event.error === 'risk_status') ||
+      (event.outcome === 'context_mismatch' &&
+        (event.error === 'risk_status' || event.error === 'risk_location')) ||
       (event.outcome === 'incorrect' && event.error === 'risk_first'))
   );
 }
@@ -74,7 +78,8 @@ export function migrateSydneyEvidence(
     const item = exercises.get(event.exerciseId);
     if (
       !item?.reviewedDigest ||
-      item.version !== 'australia:21' ||
+      (item.version !== 'australia:22' &&
+        !(item.version === 'australia:21' && event.materialVersion === 'australia:20')) ||
       item.step.lessonId !== event.materialId ||
       !item.step.exercise.projectEnglish ||
       item.step.exercise.learning?.contextId !== event.contextId
@@ -103,7 +108,9 @@ export function migrateSydneyEvidence(
     )
       continue;
     const name = event.exerciseId.split('-')[1];
-    const originalId = name === 'capacity' ? 'pattern.sydney.move' : item.step.exercise.skillId;
+    const from20 = event.materialVersion === 'australia:20';
+    const originalId =
+      from20 && name === 'capacity' ? 'pattern.sydney.move' : item.step.exercise.skillId;
     if (
       event.targets.some(
         (t) =>
@@ -124,15 +131,21 @@ export function migrateSydneyEvidence(
         continue;
       const targets = event.targets.flatMap((t) => {
         if (t.dimension === 'writing') return [{ ...t, targetId: item.step.exercise.skillId }];
-        return name !== 'askRoom' && verdict.targets?.some((v) => v.dimension === t.dimension)
+        return !(from20 && name === 'askRoom') &&
+          verdict.targets?.some((v) => v.dimension === t.dimension)
           ? [t]
           : [];
       });
       const copied =
         event.independent &&
         !event.aids.length &&
-        copiedSydneyExample(evidence.slice(0, index), item.step, text, event.timestamp);
-      if (!copied && targets.length === event.targets.length && name !== 'capacity') continue;
+        copiedSydneyExample(evidence.slice(0, index), item.step, text, event.timestamp, exercises);
+      if (
+        !copied &&
+        targets.length === event.targets.length &&
+        originalId === item.step.exercise.skillId
+      )
+        continue;
       event.previousIdentity = previousIdentity;
       event.targets = targets;
       if (copied) {
@@ -178,7 +191,7 @@ export function migrateSydneyEvidence(
         active.result.errorType !== result.errorType
       )
         continue;
-      active.token = 'syd21-' + sha256Hex(fingerprint);
+      active.token = 'syd' + item.version.split(':')[1] + '-' + sha256Hex(fingerprint);
       active.retry = true;
       delete active.result;
     }

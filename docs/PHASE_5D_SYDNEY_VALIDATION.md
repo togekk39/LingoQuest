@@ -1,8 +1,20 @@
-# Sydney · Phase 5D-5A.1 review
+# Sydney · Phase 5D-5A.2 review
 
-[Español (Latinoamérica)](PHASE_5D_SYDNEY_VALIDATION.es-419.md) · [Roadmap](PHASE_5D_ROADMAP.md) · [Publication](CHAPTER_PACKS.md#sydney--catalog-v42)
+[Español (Latinoamérica)](PHASE_5D_SYDNEY_VALIDATION.es-419.md) · [Roadmap](PHASE_5D_ROADMAP.md) · [Publication](CHAPTER_PACKS.md#sydney--catalog-v43)
 
 Sydney is the first B2 adventure and candidate chapter 16. Fifteen chapters have independent acceptance through [Tokyo #49](https://github.com/togekk39/LingoQuest/pull/49). Main at `ef619b4a6a2664101441774f1da578708a724597` contains accepted head `214a783955d0f340e5e8fd252237745f39e1f4e8`. The route retains 20 destinations, 24 units and 83 lessons. The six B2 units span 21 lessons. Wellington, Nairobi, Cape Town and Antarctica remain pending. Antarctica owns the independent B2 exit.
+
+## Phase 5D-5A.2 corrections
+
+The [composition tests](../packages/offline-engine/test/sydney-composition.test.ts) exercise 1,673 cases with 1,649 distinct submissions, including 1,069 negative controls. They also check 64 diagnoses across the original, guided, confirmation and delayed tasks. The 504 earlier cases and the original ledger still run separately.
+
+1. Bind each location to its claim. A reported closure, a forecast and an unresolved service can appear in any order. Additional supported details such as an open sheltered trail are compatible with a closure on the exposed section. Incorrect locations, conflicting statuses and unsupported certainty still block progress.
+2. Diagnose inverted indirect questions with either _if_ or _whether_. Check service claims with _operating_ as well as _running_. Give a specific correction for each requested question form.
+3. Match the spoken handover to the agreed plan. The ferry route uses the recorded ferry message. The postponement route keeps its own message. [Browser tests](../tests/e2e/sydney.spec.ts) compare the displayed text and the digest of the audio actually played offline.
+4. Attribute a copied sentence to the reading or displayed transcript for 24 hours across Study, Story and restored sessions. Hearing the audio alone does not establish that the learner saw the transcript. A distinct paraphrase remains eligible for independent credit.
+5. Keep guided grammar review editable when a short request or a different question conveys the message. Preserve writing credit and the pending grammar error. Test a retry after reload, an independent confirmation and a delayed return for both _is running_ and _Does … have_.
+
+[Nine additional saved attempts](../packages/offline-engine/test/sydney-upgrade.json) from cores 20 and 21 test the upgrade to Core 22. A verified false error loses its pending penalty. A verified copy becomes assisted. The original submission and result, earned credit, real errors, decisions and XP survive repeated imports. An unfinished answer reopens for editing without an automatic pass. Ambiguous records remain unchanged.
 
 ## Phase 5D-5A.1 corrections
 
@@ -83,11 +95,11 @@ The [engine tests](../packages/offline-engine/test/sydney.test.ts) inspect persi
 
 | File                     |     Bytes | SHA-256                                                            |
 | ------------------------ | --------: | ------------------------------------------------------------------ |
-| `catalog-v42.json`       |     7,746 | `3244c324ae3f7cd48d0f0ab5cdd8202beeb38a258f3fba60e780c22a11cad4ef` |
-| `21/australia.json`      | 1,380,203 | `1687eac689619152f1cc012fcc63a68c7985e3c561da12317fa190e83a420e17` |
-| `voice/australia/4.json` |   326,441 | `5131679bc51e64da2a7cab2eca7a141cbdf039fdb994de5745beedf33f8d3bc1` |
+| `catalog-v43.json`       |     7,746 | `9abec5e661c8bd642fb54c60e47265bb9856bdb1b10d94e2322370310f8900c7` |
+| `22/australia.json`      | 1,403,612 | `762c1866c03e96f3b369ad6456051490de862fd5826510a48ccb2f956e9f8220` |
+| `voice/australia/5.json` |   326,445 | `ec3b0be66f2f5e9d7655948972f6d2a66253c586dee7a6d4de3a7fed13913ac8` |
 
-Every other entry matches v41. Voice 4 supports cores 19, 20 and 21. All 649 requests, including 28 assessment recordings, resolve locally. All 426 identities and 424 files from Voice 3 remain in the same 11 chunks totaling 9,556,992 audio bytes. A fresh download is 11,263,636 bytes. The upgrade from Core 20 with Voice 3 is 1,706,644 bytes and reuses all audio, excluding catalog and transport overhead.
+Every other entry matches v42. Voice 5 supports cores 19, 20, 21 and 22. All 650 requests, including 28 assessment recordings, resolve locally. All 426 identities and 424 files from Voice 4 remain in the same 11 chunks totaling 9,556,992 audio bytes. A fresh download is 11,287,049 bytes. The upgrade from Core 21 with Voice 4 is 1,730,057 bytes and reuses all audio, excluding catalog and transport overhead.
 
 The pinned Kokoro render keeps the existing British English guide and radio voices and American English narrator, Sam and Luz. Automated checks cover phonemes, 24 kHz, 48 kbps MP3, duration, peak, RMS, digests, aliases and playable coverage without system TTS. The longest new signal lasts 26.28 seconds. Playback speed reuses the same recording. These checks leave human listening pending.
 
@@ -118,7 +130,7 @@ npm run build:apk
 ```
 
 - [ ] Replay the two complete mobile routes at 390 × 844 and 360 × 740. Check both inquiry orders, the unsupported claim, guided correction, offline playback, a restored memo, the workshop and the saved invitation. Test the third operator response separately.
-- [ ] Inspect the v13 archived route card and both upgrades from Core 19 / Voice 2 and Core 20 / Voice 3. Interrupt installation, damage the core and last chunk, verify the previous audio and receipt, then retry. Confirm the Tokyo invitation and existing Singapore, Toronto and Tokyo records after backup restore.
+- [ ] Inspect the v13 archived route card and upgrades from Core 19 / Voice 2, Core 20 / Voice 3 and Core 21 / Voice 4. Interrupt installation, damage the core and last chunk, verify the previous audio and receipt, then retry. Confirm the Tokyo invitation and existing Singapore, Toronto and Tokyo records after backup restore.
 - [ ] Listen to each inventory row on speakers and headphones. Check Bondi, Sydney, Circular Quay, final consonants in _gusts_, modal contractions, word stress, speaker continuity, pacing, pauses and pitch at each speed.
 - [ ] On an ARM Android phone, check background interruption, storage pressure, offline relaunch, keyboard clearance, long drafts, scrolling, screen reader labels, skipped speech and audio without a system voice.
 - [ ] Independently review source authority, both defensible plans, accessible alternatives, learner feedback and unobserved oral and written quality. Record acceptance separately.

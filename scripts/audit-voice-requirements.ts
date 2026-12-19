@@ -365,6 +365,17 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
               'authored-only',
               { category: 'grammar-example' },
             );
+        if (chapterId === 'australia' && step.id === 'sydney-notify')
+          add(
+            'sydney-absent-speak/ferry',
+            exercise.acceptedAnswers[0],
+            'teaching',
+            'TravelFlow',
+            'authored-only',
+            {
+              category: 'grammar-example',
+            },
+          );
         if (phrase)
           add(
             step.id + '/example',

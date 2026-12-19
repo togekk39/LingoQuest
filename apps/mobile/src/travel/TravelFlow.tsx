@@ -323,14 +323,14 @@ export function TravelFlow({
     if (!embedded.translationsVisible) markTranslationShown();
     embedded.onToggleTranslation();
   }
+  const speakingReference = step.type === 'speak' ? (current.riskModel ?? step.phrase) : '';
   const speakingText =
     step.type === 'speak'
       ? personalResponse && playerName
         ? `${step.phrase} ${playerName}.`
-        : step.phrase
+        : speakingReference
       : '';
   const speakingTemplate = personalResponse && !playerName;
-  const speakingReference = step.type === 'speak' ? step.phrase : '';
   const openSpeech =
     step.type === 'speak' &&
     !step.response &&
@@ -1473,6 +1473,7 @@ export function TravelFlow({
                 step.speech ? !!step.speech.allowSystemRecognition : openSpeech || undefined
               }
               referenceText={speakingReference}
+              referencePurpose={current.riskModel ? 'grammar-example' : 'pronunciation'}
               evidenceScope={{
                 source: inline ? 'story' : 'study',
                 materialId: mission.id,
@@ -1503,7 +1504,7 @@ export function TravelFlow({
               feedback={
                 step.learning.conceptId === 'introduction'
                   ? (transcript) => introductionFeedback(transcript, playerName)
-                  : (transcript) => drillFeedback(transcript, step.phrase)
+                  : (transcript) => drillFeedback(transcript, speakingReference)
               }
             />
           </>

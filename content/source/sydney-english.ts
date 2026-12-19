@@ -76,36 +76,63 @@ const attribution = (i: number, confirmed = false) => [
     ...(confirmed ? [cap(n) + ' confirms that'] : []),
   ]),
 ];
-const closureFact = (i: number): Frame => [attribution(i, true), closed(i)];
-const forecastFact = (i: number): Frame => [
-  attribution(i),
+// Keep each location attached to its own fact, even when the report changes order.
+// Cada lugar se vincula con su dato aunque se cambie el orden del informe.
+const location = (i: number, ferry = false): Frame =>
+  i
+    ? []
+    : [
+        [
+          '',
+          'in Sydney',
+          ...(ferry
+            ? ['at Circular Quay', 'from Circular Quay']
+            : ['at Bondi', 'in Bondi', 'on the Bondi coast']),
+        ],
+      ];
+const closureFact = (i: number): Frame => [attribution(i, true), closed(i), ...location(i)];
+const forecasts = (i: number) =>
   ['could', 'may', 'might'].flatMap((m) =>
     ['There ' + m + ' be gusts', 'Gusts ' + m + ' occur', 'Gusts ' + m + ' hit the coast'].flatMap(
       (s) => [s + ' at ' + hours[i] + '.', 'At ' + hours[i] + ', ' + s.toLowerCase() + '.'],
     ),
-  ),
-];
+  );
+const forecastFact = (i: number): Frame => [attribution(i), forecasts(i), ...location(i)];
 const uncertain = (i: number) =>
-  vehicle(i)
+  (i ? vehicle(i) : ['the ferry', 'the harbor ferry'])
     .flatMap((v) => [
       ...['might', 'may', 'could'].flatMap((modal) =>
-        ['running', 'operating'].map((verb) => cap(v) + ' ' + modal + ' still be ' + verb + '.'),
+        [' still be ', ' be '].flatMap((link) =>
+          ['running', 'operating'].map((verb) => cap(v) + ' ' + modal + link + verb + '.'),
+        ),
       ),
       cap(v) + ' has not been confirmed.',
       'We need to confirm whether ' + v + ' is running.',
       'We need to confirm whether ' + v + ' is operating.',
       'We should check ' + v + ' before deciding.',
     ])
-    .concat([cap(service[i]) + ' might be running.'])
     .concat(
       i
         ? []
         : [
             'We should check the service before deciding.',
+            'We should check the ferry service before deciding.',
             'The ferry service has not been confirmed.',
             'We need to confirm whether the service is running.',
+            'We need to confirm whether the service is operating.',
           ],
     );
+const pendingFact = (i: number): Frame => [uncertain(i), ...location(i, true)];
+const sheltered = open(0).flatMap((p) => [cap(p) + ' is open.', cap(p) + ' is still open.']);
+function withDetails(i: number, blocks: Frame[], extra: string[] = []) {
+  if (i) return blocks.flat();
+  const optional = ['', ...sheltered, ...extra];
+  return [optional, ...blocks.flatMap((block) => [...block, optional])];
+}
+const supplemental = [
+  'The ferry service has not been confirmed.',
+  'The ferry has not been confirmed.',
+];
 const facts: LearningError[] = [
   'risk_source',
   'risk_scope',
@@ -127,9 +154,9 @@ export const closure = write(
     message(
       'Informa el cierre confirmado de ' + locations[i] + '. Fuente oficial: ' + notices[i] + '.',
       [
-        closureFact(i),
-        [...closureFact(i), ...forecastFact(i)],
-        [...forecastFact(i), ...closureFact(i)],
+        withDetails(i, [closureFact(i)], supplemental),
+        withDetails(i, [closureFact(i), forecastFact(i)], supplemental),
+        withDetails(i, [forecastFact(i), closureFact(i)], supplemental),
       ],
     ),
 );
@@ -148,9 +175,9 @@ export const gusts = write(
         when[i] +
         '. Informa esa posibilidad con un modal.',
       [
-        forecastFact(i),
-        [...forecastFact(i), ...closureFact(i)],
-        [...closureFact(i), ...forecastFact(i)],
+        withDetails(i, [forecastFact(i)], supplemental),
+        withDetails(i, [forecastFact(i), closureFact(i)], supplemental),
+        withDetails(i, [closureFact(i), forecastFact(i)], supplemental),
       ],
       undefined,
       [[['Gusts are possible at ' + hours[i] + '.']]],
@@ -165,11 +192,11 @@ export const unknown = write(
   facts,
   [],
   (i) =>
-    one(
+    message(
       'No hay respuesta sobre ' +
         serviceEs[i] +
         '. Di que aún podría funcionar o que hay que verificar el servicio.',
-      uncertain(i),
+      [withDetails(i, [pendingFact(i)], [...closed(i), ...forecasts(i)])],
     ),
 );
 export const update = write(
@@ -189,12 +216,12 @@ export const update = write(
         serviceEs[i] +
         '.',
       [
-        [...closureFact(i), ...forecastFact(i), uncertain(i)],
-        [...forecastFact(i), ...closureFact(i), uncertain(i)],
-        [uncertain(i), ...closureFact(i), ...forecastFact(i)],
-        [uncertain(i), ...forecastFact(i), ...closureFact(i)],
-        [...forecastFact(i), uncertain(i), ...closureFact(i)],
-        [...closureFact(i), uncertain(i), ...forecastFact(i)],
+        withDetails(i, [closureFact(i), forecastFact(i), pendingFact(i)]),
+        withDetails(i, [forecastFact(i), closureFact(i), pendingFact(i)]),
+        withDetails(i, [pendingFact(i), closureFact(i), forecastFact(i)]),
+        withDetails(i, [pendingFact(i), forecastFact(i), closureFact(i)]),
+        withDetails(i, [forecastFact(i), pendingFact(i), closureFact(i)]),
+        withDetails(i, [closureFact(i), pendingFact(i), forecastFact(i)]),
       ],
     ),
 );
@@ -369,9 +396,10 @@ replies(propose, 'Luz', [
   ],
 ]);
 const stopped = (i: number) =>
-  vehicle(i)
-    .flatMap((v) => [v + ' is suspended', v + ' is not running', v + ' is not operating'])
-    .concat(i ? [] : ['the ferry service is suspended', 'the service is suspended']);
+  [
+    ...vehicle(i),
+    ...(i ? [] : ['the ferry service', 'the service', 'the harbor ferry service']),
+  ].flatMap((v) => [v + ' is suspended', v + ' is not running', v + ' is not operating']);
 const delay = (i: number) => ['we will postpone ', 'we will put off '].map((p) => p + trips[i]);
 function conditional(intro: string, conditions: string[], actions: string[]): Frame[] {
   return [

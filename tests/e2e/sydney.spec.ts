@@ -48,9 +48,10 @@ test.use({ viewport: { width: 390, height: 844 } });
 for (const [core, voice, version] of [
   [19, 2, 40],
   [20, 3, 41],
+  [21, 4, 42],
 ])
   test(
-    'Sydney retains ' + core + '/' + voice + ' on interruption, then verifies 21/4 offline',
+    'Sydney retains ' + core + '/' + voice + ' on interruption, then verifies 22/5 offline',
     async ({ page, request, context }) => {
       test.setTimeout(240_000);
       const old = await chapterRelease(id, request, '/chapter-packs/catalog-v' + version + '.json');
@@ -96,7 +97,7 @@ for (const [core, voice, version] of [
       await readyOfflineShell(page, context);
       await chapter(page);
       expect(await installation()).toEqual({ core, voice });
-      await expect(page.getByRole('button', exact(adventure))).toHaveCount(core === 20 ? 1 : 0);
+      await expect(page.getByRole('button', exact(adventure))).toHaveCount(core >= 20 ? 1 : 0);
       const { speaker, en } = old.pack.lesson.dialogue[0];
       const media = findVoiceAsset(old.voices, id, {
         phrase: en,
@@ -113,7 +114,7 @@ for (const [core, voice, version] of [
       await play();
       await context.unroute('**' + manifest);
       await context.setOffline(false);
-      const corePath = '**/chapter-packs/21/australia.json';
+      const corePath = '**/chapter-packs/22/australia.json';
       await context.route(corePath, (r) =>
         r.fulfill({
           body: JSON.stringify({ ...current.pack, revision: 17 }),
@@ -121,12 +122,12 @@ for (const [core, voice, version] of [
         }),
       );
       const corrupt = page.waitForResponse(
-        (r) => new URL(r.url()).pathname === '/chapter-packs/21/australia.json',
+        (r) => new URL(r.url()).pathname === '/chapter-packs/22/australia.json',
       );
       await page.reload();
       await corrupt;
       await chapter(page);
-      await expect(page.getByRole('button', exact(adventure))).toHaveCount(core === 20 ? 1 : 0);
+      await expect(page.getByRole('button', exact(adventure))).toHaveCount(core >= 20 ? 1 : 0);
       expect(await installation()).toEqual({ core, voice });
       await play();
       await context.unroute(corePath);
@@ -154,12 +155,12 @@ for (const [core, voice, version] of [
       await page.reload();
       await expect
         .poll(installation, { timeout: initialChapterTimeout })
-        .toEqual({ core: 21, voice: 4 });
+        .toEqual({ core: 22, voice: 5 });
       await readyOfflineShell(page, context);
       await page.reload();
       await chapter(page);
       await expect(page.getByRole('button', exact(adventure))).toBeVisible();
-      if (core === 20) expect(fetchedChunks).toEqual([]);
+      if (core >= 20) expect(fetchedChunks).toEqual([]);
       else expect(fetchedChunks.length).toBeGreaterThan(0);
       await play();
       expect((await state(page)).unifiedLearning.evidence).toContainEqual(receipt);
@@ -167,7 +168,7 @@ for (const [core, voice, version] of [
     },
   );
 
-for (const [name, target, error, response, explanation, guided, confirm, later] of [
+for (const [name, target, error, response, explanation, guided, confirm, later, writingOnly] of [
   [
     'first',
     'pattern.sydney.first',
@@ -177,6 +178,29 @@ for (const [name, target, error, response, explanation, guided, confirm, later] 
     "We'll put off the trip if the bus is not running.",
     "If the train isn't running, we will postpone the walk.",
     "We'll put off the workshop if the lift is suspended.",
+    undefined,
+  ],
+  [
+    'request',
+    'pattern.sydney.request',
+    'question_order',
+    'Could you check whether is the ferry running?',
+    'Después de check if',
+    'Could you check whether the bus is running?',
+    'Could you check whether the train is running?',
+    'Can you check if the lift is running?',
+    'Could you check whether the bus is operating?',
+  ],
+  [
+    'askRoom',
+    'pattern.sydney.askRoom',
+    'question_order',
+    'Does the hall has a ramp?',
+    'Usa Does',
+    'Does the studio have a lift?',
+    'Does the library have seats?',
+    'Does the school have a ground floor entrance?',
+    'Is there a lift in the studio?',
   ],
 ] as const)
   test(
@@ -184,7 +208,9 @@ for (const [name, target, error, response, explanation, guided, confirm, later] 
     async ({ page, request, context }) => {
       test.setTimeout(240_000);
       const { pack } = await chapterRelease(id, request);
-      const mission = pack.story!.chapter.missions[4] as unknown as TravelMission;
+      const mission = pack.story!.chapter.missions[
+        name === 'askRoom' ? 6 : 4
+      ] as unknown as TravelMission;
       await explore(page);
       await page.getByRole('tab', exact('Aprender')).click();
       await click(page, 'Cursos A1–A2');
@@ -240,6 +266,28 @@ for (const [name, target, error, response, explanation, guided, confirm, later] 
         .click();
       await expect(page.getByText('Revisa esta idea', { exact: true })).toBeVisible();
       const base = 'sydney-' + name + '-';
+      if (writingOnly) {
+        await field(page, base + 'guided').fill(writingOnly);
+        await click(page, 'Comprobar respuesta');
+        await expect(page.getByTestId('answer-feedback')).toContainText('Lograste comunicarte');
+        const receipt = (await state(page)).unifiedLearning.evidence.find(
+          (e) => e.exerciseId === base + 'guided' && e.activity === 'answer',
+        );
+        expect(receipt).toMatchObject({
+          independent: false,
+          targets: [{ targetId: target, dimension: 'writing' }],
+        });
+        expect(await mastery()).toMatchObject(pending);
+        await page.reload();
+        await page.getByRole('tab', exact('Aprender')).click();
+        await click(page, 'Mis habilidades');
+        await page
+          .getByTestId('learning-review-grammar_production:' + target)
+          .getByRole('button', { name: /^Abrir repaso rápido:/ })
+          .click();
+        await click(page, 'Intentar otra vez');
+        await expect(field(page, base + 'guided')).toBeEditable();
+      }
       for (const [stage, text] of [
         ['guided', guided],
         ['confirm', confirm],
@@ -252,7 +300,7 @@ for (const [name, target, error, response, explanation, guided, confirm, later] 
               .filter((e) => e.exerciseId === base + stage && e.activity === 'answer')
               .map((e) => e.outcome),
           )
-          .toEqual(['target']);
+          .toEqual(writingOnly && stage === 'guided' ? ['target', 'target'] : ['target']);
         await expect(page.getByText('¡Muy bien!', { exact: true })).toBeVisible();
         if (stage === 'guided') {
           expect(await mastery()).toMatchObject(pending);
@@ -264,8 +312,8 @@ for (const [name, target, error, response, explanation, guided, confirm, later] 
         (e) =>
           [base + 'guided', base + 'confirm'].includes(e.exerciseId) && e.activity === 'answer',
       );
-      expect(events).toHaveLength(2);
-      for (const [i, event] of events.entries())
+      expect(events).toHaveLength(writingOnly ? 3 : 2);
+      for (const [i, event] of events.slice(-2).entries())
         expect(event).toMatchObject({
           source: 'remediation',
           outcome: 'target',
@@ -307,6 +355,7 @@ async function answer(
   text?: string,
   retry = false,
   assisted = false,
+  copied = false,
 ) {
   const checkpoint = async () => {
     const chapter = await progress(page);
@@ -340,7 +389,7 @@ async function answer(
         assetId: asset.assetId,
         digest: asset.asset.sha256,
         mode: assisted ? 'supported' : 'independent',
-        revision: 4,
+        revision: 5,
       });
     }
   }
@@ -360,8 +409,9 @@ async function answer(
   });
   if (!step.exercise.ungradable)
     expect(evidence?.independent, step.id).toBe(
-      !step.exercise.learning?.guided && !retry && !assisted,
+      !step.exercise.learning?.guided && !retry && !assisted && !copied,
     );
+  if (copied) expect(evidence?.aids).toContain('answer_shown');
   if (voices && (step.storyReplies || step.storyReply)) {
     const reply = travelStoryReply(step, (await checkpoint())!)!;
     const view = page.getByTestId('travel-story-reply');
@@ -460,6 +510,27 @@ for (const reverse of [false, true]) {
           const turn = step.type === 'exercise' ? step.riskTurn : undefined;
 
           if (reverse && turn === 'needs') await click(page, 'Escuchar al equipo');
+          if (step.id === 'sydney-absent-speak') {
+            const agreed = reverse ? 'postpone' : 'ferry';
+            const report = (await progress(page))!.travel.risk!;
+            expect(report.agreed).toBe(agreed);
+            const decision = reverse
+              ? 'We agreed to postpone the outing.'
+              : 'We agreed to take the ferry.';
+            expect(report.handover).toContain(decision);
+            const panel = page.getByTestId('speaking-studio');
+            await expect(panel).toContainText(decision);
+            const before = (await heard()).length;
+            await click(page, 'Escuchar ejemplo');
+            await expect
+              .poll(async () => (await heard()).length, { timeout: 30000 })
+              .toBeGreaterThan(before);
+            const digest = (await heard()).at(-1);
+            const played = Object.values(voices.assets).find((a) => a.sha256 === digest)!;
+            expect(played.text).toContain(decision);
+            await expect(panel).toContainText(played.text.replace(/\s+/g, ' '));
+            expect(await system()).toBe(0);
+          }
           if (await teach(page, mission, step)) continue;
           if (step.type !== 'exercise') throw Error(step.id);
           const board = page.getByTestId('risk-board');
@@ -509,6 +580,12 @@ for (const reverse of [false, true]) {
             await retryStory(page, step.id, previous.active!.token);
             retry = true;
           }
+          if (turn === 'compare')
+            await expect(page.getByText(/Gusts may occur at eleven\./).first()).toBeVisible();
+          if (turn === 'gusts')
+            text = reverse
+              ? 'The latest advisory says gusts could hit the coast at eleven.'
+              : 'Gusts may occur at eleven.';
           if (turn === 'unknown') {
             await board.getByRole('button', { name: /Comparar fuentes/ }).click();
             await expect(board).toContainText('07:00 · Radio');
@@ -523,7 +600,9 @@ for (const reverse of [false, true]) {
             expect(failed.risk?.service).toBe('unknown');
             await retryStory(page, step.id, token);
             retry = true;
-            text = 'We need to confirm whether the ferry is operating.';
+            text = reverse
+              ? 'We need to confirm whether the ferry is operating.'
+              : 'The ferry might still be running at Circular Quay.';
           }
           if (turn === 'first')
             text = "We'll put off the outing if the harbour ferry isn’t running.";
@@ -558,7 +637,8 @@ for (const reverse of [false, true]) {
             step.audio || turn === 'revise' || turn === 'move' ? voices : undefined,
             text,
             retry,
-            reverse && turn === 'forecast',
+            reverse && (turn === 'forecast' || turn === 'advisory'),
+            turn === 'gusts',
           );
           expect(
             await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),

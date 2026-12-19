@@ -1,8 +1,20 @@
-# Sídney · Revisión de la fase 5D-5A.1
+# Sídney · Revisión de la fase 5D-5A.2
 
-[English](PHASE_5D_SYDNEY_VALIDATION.md) · [Hoja de ruta](PHASE_5D_ROADMAP.es-419.md) · [Publicación](CHAPTER_PACKS.es-419.md#sídney--catálogo-v42)
+[English](PHASE_5D_SYDNEY_VALIDATION.md) · [Hoja de ruta](PHASE_5D_ROADMAP.es-419.md) · [Publicación](CHAPTER_PACKS.es-419.md#sídney--catálogo-v43)
 
 Sídney es la primera aventura de B2 y la propuesta para el capítulo 16. Se aceptaron de forma independiente quince capítulos hasta [Tokio #49](https://github.com/togekk39/LingoQuest/pull/49). El commit `ef619b4a6a2664101441774f1da578708a724597` de main incluye la versión aceptada `214a783955d0f340e5e8fd252237745f39e1f4e8`. La ruta conserva 20 destinos, 24 unidades y 83 lecciones. Las seis unidades de B2 abarcan 21 lecciones. Quedan pendientes Wellington, Nairobi, Ciudad del Cabo y la Antártida. La evaluación final independiente de B2 corresponde a la Antártida.
+
+## Correcciones de la fase 5D-5A.2
+
+Las [pruebas de composición](../packages/offline-engine/test/sydney-composition.test.ts) abarcan 1673 casos con 1649 respuestas distintas, incluidos 1069 controles negativos. También verifican 64 diagnósticos en la tarea inicial, la práctica guiada, la confirmación y el repaso diferido. Los 504 casos anteriores y el registro original se ejecutan por separado.
+
+1. Vincula cada lugar con su dato. El cierre, el pronóstico y el servicio sin confirmar pueden aparecer en cualquier orden. Un dato adicional como la apertura del sendero protegido es compatible con el cierre del tramo expuesto. Los lugares incorrectos, los estados contradictorios y la certeza sin respaldo siguen bloqueando el avance.
+2. Detecta la inversión en las preguntas indirectas con _if_ o _whether_. Revisa las afirmaciones sobre el servicio tanto con _operating_ como con _running_. Indica cómo corregir cada forma interrogativa solicitada.
+3. Ajusta el aviso oral al acuerdo del grupo. La ruta del ferry usa el aviso grabado del ferry. La ruta de aplazamiento conserva su propio aviso. Las [pruebas de navegador](../tests/e2e/sydney.spec.ts) comparan el texto visible y la huella del audio reproducido sin conexión.
+4. Durante 24 horas, identifica las oraciones copiadas de una lectura o transcripción visible, incluso al cambiar entre Estudio e Historia o restaurar la sesión. Escuchar el audio por sí solo no implica haber visto la transcripción. Una paráfrasis propia puede recibir crédito independiente.
+5. Permite editar el repaso guiado de gramática si una solicitud breve u otra pregunta comunica el mensaje. Conserva el crédito de escritura y el error gramatical pendiente. Prueba otro intento tras recargar, una confirmación independiente y el repaso diferido tanto con _is running_ como con _Does … have_.
+
+[Nueve intentos adicionales](../packages/offline-engine/test/sydney-upgrade.json) de los núcleos 20 y 21 comprueban la actualización al núcleo 22. Se retira la penalización de un error falso comprobado y una copia verificada pasa a contar como práctica con ayuda. Se conservan el envío y el resultado originales, el crédito ganado, los errores reales, las decisiones y la XP tras varias importaciones. Una respuesta pendiente se vuelve a abrir para editarla sin otorgar un acierto automático. Los registros ambiguos quedan intactos.
 
 ## Correcciones de la fase 5D-5A.1
 
@@ -83,11 +95,11 @@ Las [pruebas del motor](../packages/offline-engine/test/sydney.test.ts) revisan 
 
 | Archivo                  |     Bytes | SHA-256                                                            |
 | ------------------------ | --------: | ------------------------------------------------------------------ |
-| `catalog-v42.json`       |     7 746 | `3244c324ae3f7cd48d0f0ab5cdd8202beeb38a258f3fba60e780c22a11cad4ef` |
-| `21/australia.json`      | 1 380 203 | `1687eac689619152f1cc012fcc63a68c7985e3c561da12317fa190e83a420e17` |
-| `voice/australia/4.json` |   326 441 | `5131679bc51e64da2a7cab2eca7a141cbdf039fdb994de5745beedf33f8d3bc1` |
+| `catalog-v43.json`       |     7 746 | `9abec5e661c8bd642fb54c60e47265bb9856bdb1b10d94e2322370310f8900c7` |
+| `22/australia.json`      | 1 403 612 | `762c1866c03e96f3b369ad6456051490de862fd5826510a48ccb2f956e9f8220` |
+| `voice/australia/5.json` |   326 445 | `ec3b0be66f2f5e9d7655948972f6d2a66253c586dee7a6d4de3a7fed13913ac8` |
 
-Todas las demás entradas coinciden con v41. Voz 4 admite los núcleos 19, 20 y 21. Las 649 solicitudes, incluidas 28 de evaluación, se resuelven localmente. Se conservan las 426 identidades y los 424 archivos de Voz 3 en 11 bloques con 9 556 992 bytes de audio. Una descarga nueva ocupa 11 263 636 bytes. La actualización desde el núcleo 20 con Voz 3 ocupa 1 706 644 bytes y reutiliza todo el audio, sin contar el catálogo ni el transporte.
+Todas las demás entradas coinciden con v42. Voz 5 admite los núcleos 19, 20, 21 y 22. Las 650 solicitudes, incluidas 28 de evaluación, se resuelven localmente. Se conservan las 426 identidades y los 424 archivos de Voz 4 en 11 bloques con 9 556 992 bytes de audio. Una descarga nueva ocupa 11 287 049 bytes. La actualización desde el núcleo 21 con Voz 4 ocupa 1 730 057 bytes y reutiliza todo el audio, sin contar el catálogo ni el transporte.
 
 La versión fijada de Kokoro mantiene las voces en inglés británico de la guía y la radio, y en inglés estadounidense del narrador, Sam y Luz. Las comprobaciones automáticas cubren fonemas, MP3 de 24 kHz y 48 kbps, duración, pico, RMS, huellas, alias y reproducción sin la voz del sistema. La señal nueva más larga dura 26,28 segundos. Todas las velocidades usan la misma grabación. Queda pendiente la escucha humana.
 
@@ -118,7 +130,7 @@ npm run build:apk
 ```
 
 - [ ] Repite ambas rutas móviles completas en 390 × 844 y 360 × 740. Revisa ambos órdenes de consulta, la afirmación infundada, la corrección guiada, la reproducción sin conexión, el memorando restaurado, el taller y la invitación guardada. Prueba aparte la tercera respuesta del operador.
-- [ ] Revisa la ficha archivada de v13 y las actualizaciones desde Núcleo 19 con Voz 2 y Núcleo 20 con Voz 3. Interrumpe la instalación, altera el núcleo y el último bloque, comprueba la reproducción y el registro anteriores y vuelve a intentarlo. Verifica la invitación de Tokio y los registros previos de Singapur, Toronto y Tokio al restaurar el respaldo.
+- [ ] Revisa la ficha archivada de v13 y las actualizaciones desde Núcleo 19 con Voz 2, Núcleo 20 con Voz 3 y Núcleo 21 con Voz 4. Interrumpe la instalación, altera el núcleo y el último bloque, comprueba la reproducción y el registro anteriores y vuelve a intentarlo. Verifica la invitación de Tokio y los registros previos de Singapur, Toronto y Tokio al restaurar el respaldo.
 - [ ] Escucha cada fila del inventario con altavoces y audífonos. Revisa Bondi, Sydney, Circular Quay, las consonantes finales de _gusts_, las contracciones, la acentuación, la continuidad de voces, el ritmo, las pausas y el tono en cada velocidad.
 - [ ] En un teléfono Android ARM, prueba el paso a segundo plano, el almacenamiento limitado, el reinicio sin conexión, el espacio del teclado, los borradores largos, el desplazamiento, las etiquetas del lector de pantalla, la omisión del habla y el audio sin voz del sistema.
 - [ ] Revisa de forma independiente la autoridad de las fuentes, ambas decisiones justificables, las alternativas accesibles, los comentarios y la calidad oral y escrita sin observar. Registra por separado la aceptación.

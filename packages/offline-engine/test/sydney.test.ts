@@ -31,7 +31,7 @@ const read = (path: string) => readFileSync(new URL(path, root), 'utf8');
 const bundle = JSON.parse(read('../../src/content/bundled-course.json'));
 const content = { ...bundle.payload, courseVersion: bundle.manifest.version } as CourseData;
 
-const pack = parseChapterPack(read('21/australia.json'), 'australia');
+const pack = parseChapterPack(read('22/australia.json'), 'australia');
 const sources = pack.story!.chapter.riskSources!;
 const story = pack.story!;
 const missions = story.chapter.missions as unknown as TravelMission[];
@@ -510,7 +510,7 @@ test('Sydney Core 20 corrects only traceable receipts and keeps the unfinished S
   assert.equal(view.active?.retry, true);
   assert.notEqual(view.active?.token, pending.event.id);
   assert.deepEqual(view.active?.answer, answer);
-  assert.equal(view.active?.contentRevision, 21);
+  assert.equal(view.active?.contentRevision, 22);
   assert.deepEqual(view.risk, saved.risk);
   assert.deepEqual(corrected.attempts, snapshot.attempts);
   assert.equal(corrected.xp, snapshot.xp);
@@ -683,3 +683,195 @@ test('Sydney noon sailing keeps the unresolved service, branch models and assist
     [],
   );
 });
+
+// Real Study receipts from e81794c2 and 85cd9cef, in order within each source and answer pair.
+// Registros de Estudio de e81794c2 y 85cd9cef. Cada fuente precede a la respuesta correspondiente.
+const upgrade: typeof frozen = JSON.parse(
+  readFileSync(new URL('./sydney-upgrade.json', import.meta.url), 'utf8'),
+);
+test('Sydney upgrades Core 20 and 21 without inventing passes, changing answers or clearing real errors', async () => {
+  const old = parseChapterPack(read('21/australia.json'), 'australia');
+  const d = device(old);
+  await play(
+    d,
+    old.story!.chapter.missions[1] as unknown as TravelMission,
+    'study',
+    false,
+    'sydney-unknown',
+  );
+  const initial = d.state();
+  const active = initial.chapterProgress!.australia.study!.active!;
+  const at = (index: number) => upgrade[index].event.id;
+  const earned = getUnifiedMastery(
+    initial.unifiedLearning,
+    'pattern.sydney.gusts',
+    'writing',
+  ).independentSuccesses;
+  assert.equal(earned, 1);
+  const pending = upgrade[6];
+  const answer = JSON.parse(pending.attempt.fingerprint).answer;
+  Object.assign(active, { token: at(6), answer, result: pending.attempt.result });
+  for (const { event, attempt } of upgrade) {
+    initial.unifiedLearning.evidence.push(event);
+    initial.attempts[event.id] = attempt;
+  }
+  const ambiguous = structuredClone(initial);
+  ambiguous.attempts[at(6)].fingerprint = pending.attempt.fingerprint.replace(
+    at(6),
+    'different-token',
+  );
+  d.restart(pack, ambiguous);
+  await d.study();
+  assert.deepEqual(eventFor(d, at(6)), pending.event);
+  d.restart(old, initial);
+  const backup = await d.engine.request('/v1/me/export');
+  d.restart(pack);
+  const view = await d.study();
+  const updated = d.state();
+  assert.equal(view.active?.contentRevision, 22);
+  assert.deepEqual(view.active?.answer, answer);
+  assert.notEqual(view.active?.token, at(6));
+  assert.equal(view.active?.retry, true);
+  assert.equal(view.active?.result, undefined);
+  assert.deepEqual(view.risk, initial.chapterProgress!.australia.study!.risk);
+  assert.deepEqual(updated.attempts, initial.attempts);
+  assert.equal(updated.xp, initial.xp);
+  assert.equal(updated.unifiedLearning.evidence.length, initial.unifiedLearning.evidence.length);
+  for (const i of [0, 6]) {
+    const receipt = eventFor(d, at(i));
+    assert.equal(receipt.previousIdentity?.error, upgrade[i].event.error);
+    assert.equal(receipt.error, undefined);
+    assert.equal(receipt.languageOutcome, 'ungradable');
+    assert.deepEqual(receipt.targets, []);
+  }
+  for (const i of [3, 5]) {
+    const receipt = eventFor(d, at(i));
+    assert.equal(receipt.previousIdentity?.independent, true);
+    assert.equal(receipt.independent, false);
+    assert.deepEqual(receipt.aids, ['answer_shown']);
+  }
+  for (const i of [1, 2, 4, 7, 8]) assert.deepEqual(eventFor(d, at(i)), upgrade[i].event);
+  const mastery = (name: string) =>
+    getUnifiedMastery(updated.unifiedLearning, 'pattern.sydney.' + name, 'writing');
+  assert.deepEqual(mastery('closure').pendingErrors, ['risk_location']);
+  assert.deepEqual(mastery('gusts').pendingErrors, []);
+  assert.equal(mastery('gusts').independentSuccesses, earned);
+  assert.deepEqual(mastery('unknown').pendingErrors, []);
+  assert.equal(
+    getUnifiedMastery(updated.unifiedLearning, 'pattern.sydney.askRoom', 'grammar_production')
+      .independentSuccesses,
+    1,
+  );
+  for (const item of [backup, backup, await d.engine.request('/v1/me/export')]) {
+    await d.engine.request('/v1/me/import', { backup: item });
+    d.restart();
+    assert.deepEqual((await d.study()).active, view.active);
+    assert.deepEqual(d.state().attempts, initial.attempts);
+    assert.deepEqual(d.state().unifiedLearning, updated.unifiedLearning);
+  }
+  const retry = await d.study({ action: 'answer', token: view.active!.token, answer });
+  assert.equal(retry.active?.result?.outcome, 'target');
+  assert.equal(retry.risk?.service, 'unknown');
+  assert.equal(eventFor(d, view.active!.token).independent, false);
+});
+
+test('Sydney attributes complete sentences to the actual reading or displayed transcript', async () => {
+  const d = device();
+  const reading = 'Gusts may occur at eleven.';
+  const transcript = 'The latest advisory says gusts could hit the coast at eleven.';
+  assert.ok(task('compare-read').exercise.passage?.includes(reading));
+  assert.ok(task('advisory-listen').transcript?.startsWith(transcript));
+  for (const shown of [false, true]) {
+    const source = device();
+    await play(source, missions[1], 'study', shown, 'sydney-gusts');
+    const backup = await source.engine.request('/v1/me/export');
+    for (const [text, independent] of [
+      [reading, false],
+      [transcript, !shown],
+      ['Gusts might occur at eleven.', true],
+    ] as const) {
+      await d.engine.request('/v1/me/import', { backup });
+      d.restart();
+      const token = (await d.study()).active!.token;
+      const result = await d.study({ action: 'answer', token, answer: { text } });
+      assert.equal(result.active?.result?.outcome, 'target');
+      const event = eventFor(d, token);
+      assert.equal(event.independent, independent, text);
+      assert.deepEqual(event.aids, independent ? [] : ['answer_shown']);
+      assert.equal(
+        getUnifiedMastery(d.state().unifiedLearning, 'pattern.sydney.gusts', 'writing')
+          .independentSuccesses,
+        Number(independent),
+      );
+    }
+  }
+});
+
+for (const [name, index, error, alternate, correction, confirm] of [
+  [
+    'request',
+    4,
+    'Could you check whether is the ferry running?',
+    'Could you check whether the bus is operating?',
+    'Could you check if the bus is running?',
+    'Can you check whether the train is running?',
+  ],
+  [
+    'askRoom',
+    6,
+    'Does the hall has a ramp?',
+    'Is there a lift in the studio?',
+    'Does the studio have a lift?',
+    'Does the library have seats?',
+  ],
+] as const)
+  test(
+    'Sydney restores a writing-only correction and allows another grammar attempt for ' + name,
+    async () => {
+      const d = device();
+      const id = 'sydney-' + name,
+        target = 'pattern.sydney.' + name;
+      const path =
+        '/v1/reviews/quick?chapter=australia&source=unified&target=' +
+        encodeURIComponent('grammar_production:' + target);
+      const review = (op?: unknown) => d.engine.request<QuickReviewState>(path, op);
+      const pending = () =>
+        getUnifiedMastery(d.state().unifiedLearning, target, 'grammar_production').pendingErrors;
+      await play(d, missions[index], 'study', false, id);
+      const token = (await d.study()).active!.token;
+      await d.study({ action: 'answer', token, answer: { text: error } });
+      const first = await review();
+      assert.equal(first.exerciseId, id + '-guided');
+      const respond = (token: string, text: string) =>
+        review({ action: 'answer', token, answer: { text } });
+      const partial = await respond(first.token, alternate);
+      assert.equal(partial.result?.communicationOnly, true);
+      assert.equal(partial.guidedSuccess, undefined);
+      const original = eventFor(d, first.token);
+      assert.deepEqual(original.targets, [{ targetId: target, dimension: 'writing' }]);
+      assert.equal(original.independent, false);
+      assert.equal(original.outcome, 'target');
+      const backup = await d.engine.request('/v1/me/export');
+      for (let n = 0; n < 2; n++) {
+        await d.engine.request('/v1/me/import', { backup });
+        d.restart();
+        assert.deepEqual(eventFor(d, first.token), original);
+        const recovered = await review();
+        assert.equal(recovered.result?.communicationOnly, true);
+        assert.equal(recovered.guidedSuccess, undefined);
+        assert.deepEqual(pending(), ['question_order']);
+      }
+      const retry = await review({ action: 'retry', token: first.token });
+      assert.notEqual(retry.token, first.token);
+      assert.equal(retry.result, undefined);
+      const guided = await respond(retry.token, correction);
+      assert.equal(guided.guidedSuccess, true);
+      assert.equal(eventFor(d, retry.token).independent, false);
+      assert.deepEqual(pending(), ['question_order']);
+      const fresh = await review({ action: 'continue', token: retry.token });
+      assert.equal(fresh.exerciseId, id + '-confirm');
+      await respond(fresh.token, confirm);
+      assert.equal(eventFor(d, fresh.token).independent, true);
+      assert.deepEqual(pending(), []);
+    },
+  );

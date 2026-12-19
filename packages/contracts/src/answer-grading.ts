@@ -404,6 +404,7 @@ export function exercisePhraseKey(exercise: Equivalence, text: string) {
       : normalize(timed);
   if (exercise.projectEnglish)
     return key
+      .replace(/\bharbour ferry\b/g, 'harbor ferry')
       .replace(/[.,!;]+/g, ' ')
       .replace(/\s+/g, ' ')
       .trim()
