@@ -1379,3 +1379,60 @@ for (const [name, index, dim, bad, guide, partial, proper] of [
       }
     },
   );
+
+test('Core 20 capacity drafts follow the corrected skill without replacing a move response', async () => {
+  const old = parseChapterPack(read('20/australia.json'), 'australia');
+  const d = device(old);
+  await play(
+    d,
+    old.story!.chapter.missions[6] as unknown as TravelMission,
+    'study',
+    false,
+    'sydney-capacity',
+  );
+  await d.study({
+    action: 'answer',
+    token: (await d.study()).active!.token,
+    answer: { text: 'We can split the group into two groups of ten.' },
+  });
+  const review = (name: string, op?: unknown) =>
+    d.engine.request<QuickReviewState>(
+      '/v1/reviews/quick?source=unified&chapter=australia&target=writing:pattern.sydney.' + name,
+      op,
+    );
+  const original = await review('move');
+  assert.equal(original.exerciseId, 'sydney-capacity-confirm');
+  const text = 'We can split them into ';
+  await review('move', { action: 'draft', token: original.token, answer: { text } });
+  const snapshot = d.state();
+  const backup = await d.engine.request('/v1/me/export');
+  d.restart(pack, snapshot);
+  for (let n = 0; n < 2; n++) {
+    if (n) for (let i = 0; i < 2; i++) await d.engine.request('/v1/me/import', { backup });
+    const move = await review('move');
+    assert.notEqual(move.exerciseId, original.exerciseId);
+    assert.equal(move.answer.text, undefined);
+    await review('move', {
+      action: 'draft',
+      token: move.token,
+      answer: { text: 'We could book ' },
+    });
+    const updated = await d.engine.request('/v1/me/export');
+    await d.engine.request('/v1/me/import', { backup: updated });
+    d.restart();
+    const restored = await review('capacity');
+    assert.equal(restored.exerciseId, original.exerciseId);
+    assert.equal(restored.exercise.promptEs, original.exercise.promptEs);
+    assert.equal(restored.answer.text, text);
+    assert.equal(restored.token, original.token);
+    assert.equal(restored.result, undefined);
+    assert.equal((await review('move')).answer.text, 'We could book ');
+    assert.equal(
+      getUnifiedMastery(d.state().unifiedLearning, 'pattern.sydney.capacity', 'writing')
+        .independentSuccesses,
+      1,
+    );
+    assert.deepEqual(d.state().attempts, snapshot.attempts);
+    assert.equal(d.state().xp, snapshot.xp);
+  }
+});

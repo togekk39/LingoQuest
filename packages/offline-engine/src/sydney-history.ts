@@ -143,7 +143,7 @@ export function hasSydneyCorrections(state: OfflineState) {
 // Al corregir una penalización puede quedar un borrador guiado aunque la consigna no haya cambiado.
 function restoreSydneyDrafts(state: OfflineState, exercises: ReadonlyMap<string, ChapterPractice>) {
   const checkpoints = state.travelReviewCheckpoints ?? {};
-  for (const [key, saved] of [
+  for (const [slot, saved] of [
     ...Object.entries(checkpoints),
     [undefined, state.travelQuickReview] as const,
   ]) {
@@ -155,17 +155,32 @@ function restoreSydneyDrafts(state: OfflineState, exercises: ReadonlyMap<string,
       saved.lessonId !== item.step.lessonId
     )
       continue;
-    // These reviewed writing prompts keep their identity across the pack upgrade.
-    // Estas consignas de escritura revisadas conservan su identidad al actualizar el paquete.
-    const target = item.step.targets?.find((t) => unifiedMasteryKey(t) === saved.reviewKey);
-    if (!target) continue;
-    if (
+    const unfinished =
       !saved.result &&
-      saved.answer.text &&
+      !!saved.answer.text &&
       item.step.reviewMissionId &&
-      item.step.exercise.type === 'short_text'
-    ) {
+      item.step.exercise.type === 'short_text';
+    // Core 20 grouped capacity with the workshop plan. The prompt and lesson stayed the same.
+    // El núcleo 20 agrupaba el aforo con el plan del taller. La consigna y la lección siguen iguales.
+    const oldKey = saved.reviewKey;
+    const reviewKey =
+      unfinished &&
+      oldKey === 'writing:pattern.sydney.move' &&
+      saved.exerciseId.startsWith('sydney-capacity-')
+        ? 'writing:pattern.sydney.capacity'
+        : oldKey;
+    const target = item.step.targets?.find((t) => unifiedMasteryKey(t) === reviewKey);
+    if (!target) continue;
+    let key = slot;
+    if (unfinished) {
       saved.assessmentDigest = item.reviewedDigest;
+      saved.reviewKey = reviewKey;
+      if (slot && reviewKey !== oldKey && slot.endsWith(':' + oldKey)) {
+        const destination = slot.slice(0, -oldKey.length) + reviewKey;
+        key = Object.hasOwn(checkpoints, destination) ? 'sydney-draft:' + saved.token : destination;
+        checkpoints[key] = saved;
+        delete checkpoints[slot];
+      }
     }
     if (!saved.remediation) continue;
     const { error } = saved.remediation;
