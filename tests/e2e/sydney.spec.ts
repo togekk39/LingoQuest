@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import {
   CHAPTER_CATALOG_FILE,
+  sha256Hex,
   voiceManifestPath,
   voiceChunkPath,
   findVoiceAsset,
@@ -194,68 +195,147 @@ async function openStudyTask(
   }
 }
 
-test('Sydney keeps a fresh grammar check pending offline when both messages earn only writing credit', async ({
+test('Sydney retains an unfinished writing response across grammar practice and an offline upgrade', async ({
   page,
   context,
   request,
 }) => {
   test.setTimeout(240000);
-  const { pack } = await chapterRelease(id, request);
-  const target = 'pattern.sydney.askRoom';
+  const old = await chapterRelease(id, request, '/chapter-packs/catalog-v43.json');
+  const catalog = '**/chapter-packs/' + CHAPTER_CATALOG_FILE;
+  const install = () => installedChapter(page, id);
+  await context.route(catalog, (r) => r.fulfill({ json: old.catalog }));
   await openStudyTask(
     page,
     context,
-    pack.story!.chapter.missions[6] as unknown as TravelMission,
-    'askRoom',
+    old.pack.story!.chapter.missions[4] as unknown as TravelMission,
+    'first',
   );
-  const submit = async (suffix: string, text: string) => {
-    await field(page, 'sydney-askRoom' + suffix).fill(text);
-    await click(page, 'Comprobar respuesta');
-    await expect(page.getByTestId('answer-feedback')).toBeVisible();
-  };
-  const row = page.getByTestId('learning-review-grammar_production:' + target);
-  const open = async (waiting = false) => {
-    await page.reload();
+  await field(page, 'sydney-first').fill('If the ferry is suspended, we will postpone the outing.');
+  await click(page, 'Comprobar respuesta');
+  await expect(page.getByTestId('answer-feedback')).toContainText('¡Muy bien!');
+  await close(page);
+  await page.reload();
+  expect(await install()).toEqual({ core: 22, voice: 5 });
+  const review = async (dimension: 'writing' | 'grammar_production') => {
     await page.getByRole('tab', exact('Aprender')).click();
     await click(page, 'Mis habilidades');
-    await row
-      .getByRole('button', {
-        name: waiting ? /^Ver comprobación pendiente/ : /^Abrir repaso rápido:/,
-      })
-      .click();
+    await page.getByRole('tab', exact('Todas mis habilidades')).click();
+    const row = page.getByTestId('learning-review-' + dimension + ':pattern.sydney.first');
+    await row.getByRole('button', { name: /^Abrir repaso rápido:/ }).click();
+    const box = field(page, 'sydney-first-confirm');
+    await expect(box).toBeEditable();
+    return box;
   };
-  const grammar = async () =>
-    getUnifiedMastery((await state(page)).unifiedLearning, target, 'grammar_production');
-  await submit('', 'Does the hall has a ramp?');
-  await close(page);
-  await open();
-  await submit('-guided', 'Does the studio have a lift?');
-  await click(page, 'Probar otra escena');
-  for (const [suffix, text] of [
-    ['-confirm', 'Are there seats in the library?'],
-    ['-later', 'Is there a ground floor entrance in the school?'],
-  ]) {
-    if (suffix === '-later') await open();
-    await submit(suffix, text);
-    const feedback = page.getByTestId('answer-feedback');
-    await expect(feedback).toContainText('Lograste comunicarte');
-    await expect(feedback).toContainText('Aún falta comprobar');
-    await expect(feedback).not.toContainText('¡Muy bien!');
-    expect(await grammar()).toMatchObject({
-      pendingErrors: ['question_order'],
-      independentSuccesses: 0,
-    });
-    await click(page, 'Volver al viaje');
+  const draft = "We'll put off the walk if the train isn't ";
+  await (await review('writing')).fill(draft);
+  await expect.poll(async () => JSON.stringify(await state(page)).includes(draft)).toBe(true);
+  await page.reload();
+  const grammar = await review('grammar_production');
+  await expect(grammar).toHaveValue('');
+  await grammar.fill('If the train is suspended, we will postpone the walk.');
+  await click(page, 'Comprobar respuesta');
+  await expect(page.getByTestId('answer-feedback')).toBeVisible();
+  await click(page, 'Volver al viaje');
+  await page.reload();
+  await expect(await review('writing')).toHaveValue(draft);
+  await context.unroute(catalog);
+  await context.setOffline(false);
+  await page.reload();
+  await expect.poll(install, { timeout: initialChapterTimeout }).toEqual({ core: 24, voice: 7 });
+  await readyOfflineShell(page, context);
+  for (let restart = 0; restart < 2; restart++) {
+    await page.reload();
+    await expect(await review('writing')).toHaveValue(draft);
   }
-  await open(true);
-  await expect(page.getByText('Comprobación pendiente', { exact: true })).toBeVisible();
-  await expect(page.getByText(/No pudimos conectar/)).toHaveCount(0);
-  const last = (await state(page)).unifiedLearning.evidence.at(-1)!;
-  await page.clock.setFixedTime(last.timestamp + 2 * 86400000);
-  await open();
-  await submit('-confirm', 'Does the library have seats?');
-  expect(await grammar()).toMatchObject({ pendingErrors: [], independentSuccesses: 1 });
 });
+
+for (const [task, missionIndex, error, bad, support, one, two, confirmation] of [
+  [
+    'askRoom',
+    6,
+    'question_order',
+    'Does the hall has a ramp?',
+    'Does the studio have a lift?',
+    'Are there seats in the library?',
+    'Is there a ground floor entrance in the school?',
+    'Does the library have seats?',
+  ],
+  [
+    'first',
+    4,
+    'risk_first',
+    'If the ferry will be suspended, we will postpone the outing.',
+    "We'll put off the trip if the bus service isn't operating.",
+    'Unless the train is running, we will postpone the walk.',
+    "Unless the lift is running, we'll put off the workshop.",
+    "If the train service isn't operating, we'll postpone the walk.",
+  ],
+] as const)
+  test(
+    'Sydney keeps a fresh grammar check pending offline when both messages earn only writing credit · ' +
+      task,
+    async ({ page, context, request }) => {
+      test.setTimeout(240000);
+      const { pack } = await chapterRelease(id, request);
+      const target = 'pattern.sydney.' + task;
+      await openStudyTask(
+        page,
+        context,
+        pack.story!.chapter.missions[missionIndex] as unknown as TravelMission,
+        task,
+      );
+      const submit = async (suffix: string, text: string) => {
+        await field(page, 'sydney-' + task + suffix).fill(text);
+        await click(page, 'Comprobar respuesta');
+        await expect(page.getByTestId('answer-feedback')).toBeVisible();
+      };
+      const row = page.getByTestId('learning-review-grammar_production:' + target);
+      const open = async (waiting = false) => {
+        await page.reload();
+        await page.getByRole('tab', exact('Aprender')).click();
+        await click(page, 'Mis habilidades');
+        await row
+          .getByRole('button', {
+            name: waiting ? /^Ver comprobación pendiente/ : /^Abrir repaso rápido:/,
+          })
+          .click();
+      };
+      const grammar = async () =>
+        getUnifiedMastery((await state(page)).unifiedLearning, target, 'grammar_production');
+      await submit('', bad);
+      await close(page);
+      await open();
+      await submit('-guided', support);
+      await click(page, 'Probar otra escena');
+      for (const [suffix, text] of [
+        ['-confirm', one],
+        ['-later', two],
+      ]) {
+        if (suffix === '-later') await open();
+        await submit(suffix, text);
+        const feedback = page.getByTestId('answer-feedback');
+        await expect(feedback).toContainText('Lograste comunicarte');
+        await expect(feedback).toContainText(
+          task === 'askRoom' ? 'Aún falta comprobar' : 'Usa if con presente',
+        );
+        await expect(feedback).not.toContainText('¡Muy bien!');
+        expect(await grammar()).toMatchObject({
+          pendingErrors: [error],
+          independentSuccesses: 0,
+        });
+        await click(page, 'Volver al viaje');
+      }
+      await open(true);
+      await expect(page.getByText('Comprobación pendiente', { exact: true })).toBeVisible();
+      await expect(page.getByText(/No pudimos conectar/)).toHaveCount(0);
+      const last = (await state(page)).unifiedLearning.evidence.at(-1)!;
+      await page.clock.setFixedTime(last.timestamp + 2 * 86400000);
+      await open();
+      await submit('-confirm', confirmation);
+      expect(await grammar()).toMatchObject({ pendingErrors: [], independentSuccesses: 1 });
+    },
+  );
 
 for (const [name, target, error, response, explanation, guided, confirm, later, writingOnly] of [
   [
@@ -463,7 +543,7 @@ async function answer(
         assetId: asset.assetId,
         digest: asset.asset.sha256,
         mode: assisted ? 'supported' : 'independent',
-        revision: 6,
+        revision: 7,
       });
     }
   }
@@ -817,6 +897,7 @@ test('Sydney model playback in Study survives an offline restart before Story', 
     .poll(async () => (await heard()).slice(before), { timeout: 30000 })
     .toContain(asset.asset.sha256);
   expect((await receipts())[0].modelShownAt).toBeTruthy();
+  expect((await receipts())[0].modelShownDigest).toBe(sha256Hex(model));
   await close(page);
   await page.reload();
   await chapter(page);

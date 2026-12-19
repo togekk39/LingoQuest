@@ -1,8 +1,32 @@
-# Sydney · Phase 5D-5A.5 review
+# Sydney · Phase 5D-5A.6 review
 
 [Español (Latinoamérica)](PHASE_5D_SYDNEY_VALIDATION.es-419.md) · [Roadmap](PHASE_5D_ROADMAP.md) · [Publication](CHAPTER_PACKS.md#sydney--catalog-v45)
 
 Sydney is the first B2 adventure and candidate chapter 16. Fifteen chapters have independent acceptance through [Tokyo #49](https://github.com/togekk39/LingoQuest/pull/49). Main at `ef619b4a6a2664101441774f1da578708a724597` contains accepted head `214a783955d0f340e5e8fd252237745f39e1f4e8`. The route retains 20 destinations, 24 units and 83 lessons. The six B2 units span 21 lessons. Wellington, Nairobi, Cape Town and Antarctica remain pending. Antarctica owns the independent B2 exit.
+
+## Phase 5D-5A.6 verification
+
+[PR 50](https://github.com/togekk39/LingoQuest/pull/50) keeps Sydney as candidate 16. The [frozen ledger](../packages/offline-engine/test/sydney-foundation.tsv) and [runner](../packages/offline-engine/test/sydney-foundation.test.ts) are unchanged since the [audit](PHASE_5D_ENGLISH_AUDIT.md). The review, contrast and held-out groups have 736 distinct texts across 768 task/text pairs. Running each of 567 main pairs in both Story and Study plus 201 single-stage review pairs gives 1,335 evaluations.
+
+| Group | Pairs | Pairs missing expectations, 23 → 24 | Checks, 23 → 24 | Advances, 23 → 24 | Blocked, 23 → 24 |
+| ----- | ----: | ----------------------------------: | --------------: | ----------------: | ---------------: |
+| M     |   726 |                             364 → 0 | 10,203 → 12,095 |         374 → 674 |        688 → 388 |
+| P     |    26 |                               1 → 0 |       464 → 474 |           18 → 20 |          34 → 32 |
+| H     |    16 |                               9 → 0 |       191 → 234 |            4 → 10 |          16 → 10 |
+
+The runner counts comparison fields, including extra checks on each credited target and successful state change. A wrong verdict, error, dimension or transition flags the pair once. The 1,134 transition attempts stayed fixed. On Core 24, 704 advance and 430 remain blocked. The earlier inventories below run separately. The [Story replay](../packages/offline-engine/test/sydney-routes.test.ts) takes 96 routes through all 36 decisions and rejects 528 incompatible updates without mutating history. It also verifies the three historical report models and all 75 short review prompts against each of Cores 20–23.
+
+The [cross-chapter replay](../scripts/english-replay.ts) gives identical rows for Mexico City (784), Lisbon (257), London (377), Tokyo (251) and Sydney (515). It compares outcomes, errors, targets and reply indices. The new cases cover omissions in that sample. For example, a pending ferry at Circular Quay now accompanies a gust forecast without a location penalty. A definite sailing remains blocked. Combining revealed examples gives assisted practice. An indirect request about the ferry service earns writing and grammar credit when it uses the taught form.
+
+The [persistence tests](../packages/offline-engine/test/sydney.test.ts) cover model receipts, exhausted practice, cross-skill drafts and repeated imports. During verification, opening both skills after a Core 20 upgrade erased a capacity draft. Core 20 grouped that prompt under the workshop plan. Commit `f0a7a8e` moves the unfinished checkpoint to its corrected skill while keeping both drafts, attempts and XP. The [browser suite](../tests/e2e/sydney.spec.ts) checks interrupted upgrades from 19–23, voice digests, offline restarts and the pending review screen. Chromium emulation cannot establish physical Android behavior or listening quality.
+
+On the same Linux host with Node 24, `assessRisk` took 4.590/28.855 ms before and 3.066/15.515 ms after (median/p95, 2,256 calls after warm-up). P25 and P26 alone took 0.061/7.799 and 0.144/9.587 ms (120 calls). A separate CPU profile of 100 calls per case localized the higher tail to checking complete clauses during diagnosis of P25's long unmatched suffix. The median for initial judgment stayed near 3.9 ms. Punctuation alone still exits early. These are desktop measurements.
+
+Run the audit commands and the checks below. Compare formatting with the original 88 warnings. Use the matching commit's [CI jobs](https://github.com/togekk39/LingoQuest/actions/workflows/ci.yml) and [Android jobs](https://github.com/togekk39/LingoQuest/actions/workflows/android-apk.yml) for full results and the development APK. Keep human review separate.
+
+### Rollback
+
+Stop distributing the affected build and pin new installs to catalog 44. For devices that already have Core 24 or new receipts, ship a forward maintenance build that retains the pack reader, optional model digest and saved history. Disable the new matching path only with compatible older content. Retest export, repeated import and restart before distribution. Never overwrite published versions, erase drafts or infer past exposure from audio.
 
 ## Phase 5D-5A.5 changes
 
@@ -146,7 +170,7 @@ npm run build:apk
 ```
 
 - [ ] Replay the two complete mobile routes at 390 × 844 and 360 × 740. Check both inquiry orders, the unsupported claim, guided correction, offline playback, a restored memo, the workshop and the saved invitation. Test the third operator response separately.
-- [ ] Inspect the v13 archived route card and upgrades from Core 19 / Voice 2, Core 20 / Voice 3, Core 21 / Voice 4 and Core 22 / Voice 5. Interrupt installation, damage the core and last chunk, verify the previous audio and receipt, then retry. Confirm the Tokyo invitation and existing Singapore, Toronto and Tokyo records after backup restore.
+- [ ] Inspect the v13 archived route card and upgrades from Core 19 / Voice 2, Core 20 / Voice 3, Core 21 / Voice 4, Core 22 / Voice 5 and Core 23 / Voice 6. Interrupt installation, damage the core and last chunk, verify the previous audio and receipt, then retry. Confirm the Tokyo invitation and existing Singapore, Toronto and Tokyo records after backup restore.
 - [ ] Listen to each inventory row on speakers and headphones. Check Bondi, Sydney, Circular Quay, final consonants in _gusts_, modal contractions, word stress, speaker continuity, pacing, pauses and pitch at each speed.
 - [ ] On an ARM Android phone, check background interruption, storage pressure, offline relaunch, keyboard clearance, long drafts, scrolling, screen reader labels, skipped speech and audio without a system voice.
 - [ ] Independently review source authority, both defensible plans, accessible alternatives, learner feedback and unobserved oral and written quality. Record acceptance separately.

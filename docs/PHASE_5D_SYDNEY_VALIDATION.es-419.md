@@ -1,8 +1,32 @@
-# Sídney · Revisión de la fase 5D-5A.5
+# Sídney · Revisión de la fase 5D-5A.6
 
 [English](PHASE_5D_SYDNEY_VALIDATION.md) · [Hoja de ruta](PHASE_5D_ROADMAP.es-419.md) · [Publicación](CHAPTER_PACKS.es-419.md#sídney--catálogo-v45)
 
 Sídney es la primera aventura de B2 y la propuesta para el capítulo 16. Se aceptaron de forma independiente quince capítulos hasta [Tokio #49](https://github.com/togekk39/LingoQuest/pull/49). El commit `ef619b4a6a2664101441774f1da578708a724597` de main incluye la versión aceptada `214a783955d0f340e5e8fd252237745f39e1f4e8`. La ruta conserva 20 destinos, 24 unidades y 83 lecciones. Las seis unidades de B2 abarcan 21 lecciones. Quedan pendientes Wellington, Nairobi, Ciudad del Cabo y la Antártida. La evaluación final independiente de B2 corresponde a la Antártida.
+
+## Verificación de la fase 5D-5A.6
+
+El [PR 50](https://github.com/togekk39/LingoQuest/pull/50) mantiene a Sídney como propuesta 16. La [matriz fijada](../packages/offline-engine/test/sydney-foundation.tsv) y el [programa de prueba](../packages/offline-engine/test/sydney-foundation.test.ts) siguen sin cambios desde la [auditoría](PHASE_5D_ENGLISH_AUDIT.es-419.md). Los grupos de revisión, contraste y reserva tienen 736 textos distintos en 768 pares de actividad y texto. Los 567 pares principales se ejecutan en Historia y Estudio. Con los 201 pares de repaso de una sola etapa suman 1,335 evaluaciones.
+
+| Grupo | Pares | Pares con diferencias, 23 → 24 | Comprobaciones, 23 → 24 | Avances, 23 → 24 | Bloqueos, 23 → 24 |
+| ----- | ----: | -----------------------------: | ----------------------: | ---------------: | ----------------: |
+| M     |   726 |                        364 → 0 |         10,203 → 12,095 |        374 → 674 |         688 → 388 |
+| P     |    26 |                          1 → 0 |               464 → 474 |          18 → 20 |           34 → 32 |
+| H     |    16 |                          9 → 0 |               191 → 234 |           4 → 10 |           16 → 10 |
+
+El programa cuenta los campos comparados, incluidas las comprobaciones adicionales de cada objetivo acreditado y cambio de estado exitoso. Una diferencia en el resultado, error, dimensión o transición marca el par una sola vez. Se mantuvieron los 1,134 intentos de transición. En el núcleo 24 avanzan 704 y se bloquean 430. Los inventarios anteriores descritos más adelante se ejecutan por separado. La [prueba de Historia](../packages/offline-engine/test/sydney-routes.test.ts) recorre 96 rutas de 36 decisiones cada una y rechaza 528 cambios incompatibles sin alterar el historial. También comprueba los tres modelos históricos de informes y las 75 consignas de repaso con respuesta breve de cada núcleo del 20 al 23.
+
+La [comparación entre capítulos](../scripts/english-replay.ts) arroja filas idénticas para Ciudad de México (784), Lisboa (257), Londres (377), Tokio (251) y Sídney (515). Compara resultados, errores, objetivos e índices de réplicas. Los casos nuevos cubren omisiones de esa muestra. Por ejemplo, ahora se puede informar que el ferry de Circular Quay sigue sin confirmarse junto con un pronóstico de ráfagas sin recibir una penalización de lugar. Afirmar que saldrá sigue bloqueando el avance. Combinar ejemplos revelados cuenta como práctica con ayuda. Una pregunta indirecta sobre el servicio del ferry acredita escritura y gramática cuando se usa la forma enseñada.
+
+Las [pruebas de persistencia](../packages/offline-engine/test/sydney.test.ts) cubren registros de ejemplos, práctica agotada, borradores entre habilidades e importaciones repetidas. Durante la verificación, abrir ambas habilidades tras actualizar el núcleo 20 borraba un borrador sobre el aforo. El núcleo 20 agrupaba esa consigna con el plan del taller. El commit `f0a7a8e` mueve el repaso sin terminar a la habilidad corregida y conserva ambos borradores, los intentos y los puntos de experiencia. Las [pruebas de navegador](../tests/e2e/sydney.spec.ts) comprueban actualizaciones interrumpidas desde los núcleos 19–23, huellas de voz, reinicios sin conexión y la pantalla de comprobación pendiente. La emulación en Chromium no verifica el funcionamiento en un teléfono Android ni la calidad de la escucha.
+
+En el mismo equipo Linux con Node 24, `assessRisk` tardó 4.590/28.855 ms antes y 3.066/15.515 ms después (mediana y percentil 95, 2,256 llamadas tras el calentamiento). P25 y P26 por sí solos tardaron 0.061/7.799 y 0.144/9.587 ms (120 llamadas). Una medición aparte de CPU de 100 llamadas por caso atribuyó el aumento del percentil alto a la comprobación de cláusulas completas al diagnosticar el final largo sin coincidencia de P25. La mediana de la evaluación inicial se mantuvo cerca de 3.9 ms. Si solo hay puntuación, el proceso sigue terminando de inmediato. Se midió en una computadora de escritorio.
+
+Ejecuta los comandos de auditoría y las comprobaciones de abajo. Compara el formato con las 88 advertencias originales. Consulta los [trabajos de CI](https://github.com/togekk39/LingoQuest/actions/workflows/ci.yml) y los [de Android](https://github.com/togekk39/LingoQuest/actions/workflows/android-apk.yml) del mismo commit para ver los resultados completos y el APK de desarrollo. Registra la revisión humana por separado.
+
+### Reversión
+
+Detén la distribución de la compilación afectada y fija el catálogo 44 para instalaciones nuevas. Para dispositivos que ya tengan el núcleo 24 o registros nuevos, distribuye una actualización de mantenimiento que conserve el lector de paquetes, la huella opcional del ejemplo y el historial guardado. Desactiva la evaluación nueva solo con contenido anterior compatible. Vuelve a probar la exportación, la importación repetida y el reinicio antes de distribuirla. Nunca sobrescribas versiones publicadas, borres borradores ni deduzcas del audio que se mostró un texto.
 
 ## Cambios de la fase 5D-5A.5
 
@@ -146,7 +170,7 @@ npm run build:apk
 ```
 
 - [ ] Repite ambas rutas móviles completas en 390 × 844 y 360 × 740. Revisa ambos órdenes de consulta, la afirmación infundada, la corrección guiada, la reproducción sin conexión, el memorando restaurado, el taller y la invitación guardada. Prueba aparte la tercera respuesta del operador.
-- [ ] Revisa la ficha archivada de v13 y las actualizaciones desde Núcleo 19 con Voz 2, Núcleo 20 con Voz 3, Núcleo 21 con Voz 4 y Núcleo 22 con Voz 5. Interrumpe la instalación, altera el núcleo y el último bloque, comprueba la reproducción y el registro anteriores y vuelve a intentarlo. Verifica la invitación de Tokio y los registros previos de Singapur, Toronto y Tokio al restaurar el respaldo.
+- [ ] Revisa la ficha archivada de v13 y las actualizaciones desde Núcleo 19 con Voz 2, Núcleo 20 con Voz 3, Núcleo 21 con Voz 4, Núcleo 22 con Voz 5 y Núcleo 23 con Voz 6. Interrumpe la instalación, altera el núcleo y el último bloque, comprueba la reproducción y el registro anteriores y vuelve a intentarlo. Verifica la invitación de Tokio y los registros previos de Singapur, Toronto y Tokio al restaurar el respaldo.
 - [ ] Escucha cada fila del inventario con altavoces y audífonos. Revisa Bondi, Sydney, Circular Quay, las consonantes finales de _gusts_, las contracciones, la acentuación, la continuidad de voces, el ritmo, las pausas y el tono en cada velocidad.
 - [ ] En un teléfono Android ARM, prueba el paso a segundo plano, el almacenamiento limitado, el reinicio sin conexión, el espacio del teclado, los borradores largos, el desplazamiento, las etiquetas del lector de pantalla, la omisión del habla y el audio sin voz del sistema.
 - [ ] Revisa de forma independiente la autoridad de las fuentes, ambas decisiones justificables, las alternativas accesibles, los comentarios y la calidad oral y escrita sin observar. Registra por separado la aceptación.
