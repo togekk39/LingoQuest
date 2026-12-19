@@ -133,14 +133,29 @@ const repairs: Repair[] = [
     'has not been confirmed',
   ],
 ];
-export function riskQuestionFeedback(id: string) {
-  if (id.startsWith('sydney-askRoom')) return 'Usa Does, el sujeto y luego have sin la s final.';
-  if (id.startsWith('sydney-request'))
-    return 'Después de check if o check whether, escribe el sujeto y luego is running.';
-  if (id.startsWith('sydney-dispatch'))
-    return 'Empieza con Is, indica el horario y el servicio y termina con running?';
-  if (id.startsWith('sydney-follow'))
-    return 'Después de if o whether, coloca el sujeto antes de is.';
+export function riskQuestionForm(id: string) {
+  switch (id.replace(/-(guided|confirm|later)$/, '')) {
+    case 'sydney-askRoom':
+      return {
+        prompt: 'Formula la pregunta con Does y have.',
+        feedback: 'Usa Does, el sujeto y luego have sin la s final.',
+      };
+    case 'sydney-request':
+      return {
+        prompt: 'Pregunta con if o whether y la expresión is running.',
+        feedback: 'Después de check if o check whether, escribe el sujeto y luego is running.',
+      };
+    case 'sydney-dispatch':
+      return {
+        prompt: 'Haz una pregunta directa con Is y running.',
+        feedback: 'Empieza con Is, indica el horario y el servicio y termina con running?',
+      };
+    case 'sydney-follow':
+      return {
+        prompt: 'Usa una pregunta indirecta con if o whether.',
+        feedback: 'Después de if o whether, coloca el sujeto antes de is.',
+      };
+  }
 }
 export function riskFailure(
   step: TravelExerciseStep,

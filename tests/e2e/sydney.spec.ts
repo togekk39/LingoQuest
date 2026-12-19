@@ -14,7 +14,7 @@ import {
   type TravelMission,
   type TravelStep,
 } from '@lingoquest/offline-engine';
-import type { Page } from '@playwright/test';
+import type { BrowserContext, Page } from '@playwright/test';
 import { getVoiceCharacterId } from '../../content/voice/registry';
 import {
   test,
@@ -49,9 +49,10 @@ for (const [core, voice, version] of [
   [19, 2, 40],
   [20, 3, 41],
   [21, 4, 42],
+  [22, 5, 43],
 ])
   test(
-    'Sydney retains ' + core + '/' + voice + ' on interruption, then verifies 22/5 offline',
+    'Sydney retains ' + core + '/' + voice + ' on interruption, then verifies 23/6 offline',
     async ({ page, request, context }) => {
       test.setTimeout(240_000);
       const old = await chapterRelease(id, request, '/chapter-packs/catalog-v' + version + '.json');
@@ -114,7 +115,7 @@ for (const [core, voice, version] of [
       await play();
       await context.unroute('**' + manifest);
       await context.setOffline(false);
-      const corePath = '**/chapter-packs/22/australia.json';
+      const corePath = '**/chapter-packs/23/australia.json';
       await context.route(corePath, (r) =>
         r.fulfill({
           body: JSON.stringify({ ...current.pack, revision: 17 }),
@@ -122,7 +123,7 @@ for (const [core, voice, version] of [
         }),
       );
       const corrupt = page.waitForResponse(
-        (r) => new URL(r.url()).pathname === '/chapter-packs/22/australia.json',
+        (r) => new URL(r.url()).pathname === '/chapter-packs/23/australia.json',
       );
       await page.reload();
       await corrupt;
@@ -155,7 +156,7 @@ for (const [core, voice, version] of [
       await page.reload();
       await expect
         .poll(installation, { timeout: initialChapterTimeout })
-        .toEqual({ core: 22, voice: 5 });
+        .toEqual({ core: 23, voice: 6 });
       await readyOfflineShell(page, context);
       await page.reload();
       await chapter(page);
@@ -167,6 +168,93 @@ for (const [core, voice, version] of [
       expect((await progress(page))?.travel.stamps.australia).toBeUndefined();
     },
   );
+
+async function openStudyTask(
+  page: Page,
+  context: BrowserContext,
+  mission: TravelMission,
+  name: string,
+) {
+  await explore(page);
+  await page.getByRole('tab', exact('Aprender')).click();
+  await click(page, 'Cursos A1–A2');
+  await click(page, 'Practicar las misiones de Sídney');
+  await expect(page.getByTestId('chapter-lesson-australia')).toBeVisible({
+    timeout: initialChapterTimeout,
+  });
+  await readyOfflineShell(page, context);
+  await click(page, 'Practicar las misiones');
+  await click(page, mission.title);
+  for (const step of mission.steps) {
+    if (step.id === 'sydney-' + name) break;
+    if (await teach(page, mission, step)) continue;
+    if (step.type !== 'exercise') throw Error(step.id);
+    await answer(page, step, 'study');
+  }
+}
+
+test('Sydney keeps a fresh grammar check pending offline when both messages earn only writing credit', async ({
+  page,
+  context,
+  request,
+}) => {
+  test.setTimeout(240000);
+  const { pack } = await chapterRelease(id, request);
+  const target = 'pattern.sydney.askRoom';
+  await openStudyTask(
+    page,
+    context,
+    pack.story!.chapter.missions[6] as unknown as TravelMission,
+    'askRoom',
+  );
+  const submit = async (suffix: string, text: string) => {
+    await field(page, 'sydney-askRoom' + suffix).fill(text);
+    await click(page, 'Comprobar respuesta');
+    await expect(page.getByTestId('answer-feedback')).toBeVisible();
+  };
+  const row = page.getByTestId('learning-review-grammar_production:' + target);
+  const open = async (waiting = false) => {
+    await page.reload();
+    await page.getByRole('tab', exact('Aprender')).click();
+    await click(page, 'Mis habilidades');
+    await row
+      .getByRole('button', {
+        name: waiting ? /^Ver comprobación pendiente/ : /^Abrir repaso rápido:/,
+      })
+      .click();
+  };
+  const grammar = async () =>
+    getUnifiedMastery((await state(page)).unifiedLearning, target, 'grammar_production');
+  await submit('', 'Does the hall has a ramp?');
+  await close(page);
+  await open();
+  await submit('-guided', 'Does the studio have a lift?');
+  await click(page, 'Probar otra escena');
+  for (const [suffix, text] of [
+    ['-confirm', 'Are there seats in the library?'],
+    ['-later', 'Is there a ground floor entrance in the school?'],
+  ]) {
+    if (suffix === '-later') await open();
+    await submit(suffix, text);
+    const feedback = page.getByTestId('answer-feedback');
+    await expect(feedback).toContainText('Lograste comunicarte');
+    await expect(feedback).toContainText('Aún falta comprobar');
+    await expect(feedback).not.toContainText('¡Muy bien!');
+    expect(await grammar()).toMatchObject({
+      pendingErrors: ['question_order'],
+      independentSuccesses: 0,
+    });
+    await click(page, 'Volver al viaje');
+  }
+  await open(true);
+  await expect(page.getByText('Comprobación pendiente', { exact: true })).toBeVisible();
+  await expect(page.getByText(/No pudimos conectar/)).toHaveCount(0);
+  const last = (await state(page)).unifiedLearning.evidence.at(-1)!;
+  await page.clock.setFixedTime(last.timestamp + 2 * 86400000);
+  await open();
+  await submit('-confirm', 'Does the library have seats?');
+  expect(await grammar()).toMatchObject({ pendingErrors: [], independentSuccesses: 1 });
+});
 
 for (const [name, target, error, response, explanation, guided, confirm, later, writingOnly] of [
   [
@@ -211,22 +299,7 @@ for (const [name, target, error, response, explanation, guided, confirm, later, 
       const mission = pack.story!.chapter.missions[
         name === 'askRoom' ? 6 : 4
       ] as unknown as TravelMission;
-      await explore(page);
-      await page.getByRole('tab', exact('Aprender')).click();
-      await click(page, 'Cursos A1–A2');
-      await click(page, 'Practicar las misiones de Sídney');
-      await expect(page.getByTestId('chapter-lesson-australia')).toBeVisible({
-        timeout: initialChapterTimeout,
-      });
-      await readyOfflineShell(page, context);
-      await click(page, 'Practicar las misiones');
-      await click(page, mission.title);
-      for (const step of mission.steps) {
-        if (step.id === 'sydney-' + name) break;
-        if (await teach(page, mission, step)) continue;
-        if (step.type !== 'exercise') throw Error(step.id);
-        await answer(page, step, 'study');
-      }
+      await openStudyTask(page, context, mission, name);
       const mastery = async () =>
         getUnifiedMastery((await state(page)).unifiedLearning, target, 'grammar_production');
       const stepId = 'sydney-' + name;
@@ -389,7 +462,7 @@ async function answer(
         assetId: asset.assetId,
         digest: asset.asset.sha256,
         mode: assisted ? 'supported' : 'independent',
-        revision: 5,
+        revision: 6,
       });
     }
   }
@@ -510,14 +583,21 @@ for (const reverse of [false, true]) {
           const turn = step.type === 'exercise' ? step.riskTurn : undefined;
 
           if (reverse && turn === 'needs') await click(page, 'Escuchar al equipo');
-          if (step.id === 'sydney-absent-speak') {
-            const agreed = reverse ? 'postpone' : 'ferry';
+          if (step.id === 'sydney-absent-speak' || step.id === 'sydney-event-speak') {
             const report = (await progress(page))!.travel.risk!;
-            expect(report.agreed).toBe(agreed);
-            const decision = reverse
-              ? 'We agreed to postpone the outing.'
-              : 'We agreed to take the ferry.';
-            expect(report.handover).toContain(decision);
+            const event = step.id === 'sydney-event-speak';
+            const decision = event
+              ? reverse
+                ? 'postponing the event'
+                : 'in the library'
+              : reverse
+                ? 'We agreed to postpone the outing.'
+                : 'We agreed to take the ferry.';
+            if (event) expect(report.eventFinal).toBe(reverse ? 'postpone' : 'library');
+            else {
+              expect(report.agreed).toBe(reverse ? 'postpone' : 'ferry');
+              expect(report.handover).toContain(decision);
+            }
             const panel = page.getByTestId('speaking-studio');
             await expect(panel).toContainText(decision);
             const before = (await heard()).length;
@@ -584,8 +664,9 @@ for (const reverse of [false, true]) {
             await expect(page.getByText(/Gusts may occur at eleven\./).first()).toBeVisible();
           if (turn === 'gusts')
             text = reverse
-              ? 'The latest advisory says gusts could hit the coast at eleven.'
-              : 'Gusts may occur at eleven.';
+              ? 'The latest advisory says gusts could hit the coast at eleven. The sheltered trail is still open.'
+              : 'The ferry has not been confirmed.\n\nGusts may occur at eleven.';
+          if (turn === 'closure') text = 'The exposed section at Bondi is closed.';
           if (turn === 'unknown') {
             await board.getByRole('button', { name: /Comparar fuentes/ }).click();
             await expect(board).toContainText('07:00 · Radio');

@@ -31,7 +31,7 @@ const read = (path: string) => readFileSync(new URL(path, root), 'utf8');
 const bundle = JSON.parse(read('../../src/content/bundled-course.json'));
 const content = { ...bundle.payload, courseVersion: bundle.manifest.version } as CourseData;
 
-const pack = parseChapterPack(read('22/australia.json'), 'australia');
+const pack = parseChapterPack(read('23/australia.json'), 'australia');
 const sources = pack.story!.chapter.riskSources!;
 const story = pack.story!;
 const missions = story.chapter.missions as unknown as TravelMission[];
@@ -510,7 +510,7 @@ test('Sydney Core 20 corrects only traceable receipts and keeps the unfinished S
   assert.equal(view.active?.retry, true);
   assert.notEqual(view.active?.token, pending.event.id);
   assert.deepEqual(view.active?.answer, answer);
-  assert.equal(view.active?.contentRevision, 22);
+  assert.equal(view.active?.contentRevision, 23);
   assert.deepEqual(view.risk, saved.risk);
   assert.deepEqual(corrected.attempts, snapshot.attempts);
   assert.equal(corrected.xp, snapshot.xp);
@@ -728,7 +728,7 @@ test('Sydney upgrades Core 20 and 21 without inventing passes, changing answers 
   d.restart(pack);
   const view = await d.study();
   const updated = d.state();
-  assert.equal(view.active?.contentRevision, 22);
+  assert.equal(view.active?.contentRevision, 23);
   assert.deepEqual(view.active?.answer, answer);
   assert.notEqual(view.active?.token, at(6));
   assert.equal(view.active?.retry, true);
@@ -788,6 +788,10 @@ test('Sydney attributes complete sentences to the actual reading or displayed tr
     for (const [text, independent] of [
       [reading, false],
       [transcript, !shown],
+      [reading + ' The exposed section is closed.', false],
+      ['The ferry has not been confirmed.\n\n' + reading, false],
+      [transcript + ' The sheltered trail is still open.', !shown],
+      ['The sheltered trail is open. Gusts might occur at eleven.', true],
       ['Gusts might occur at eleven.', true],
     ] as const) {
       await d.engine.request('/v1/me/import', { backup });
@@ -873,5 +877,237 @@ for (const [name, index, error, alternate, correction, confirm] of [
       await respond(fresh.token, confirm);
       assert.equal(eventFor(d, fresh.token).independent, true);
       assert.deepEqual(pending(), []);
+    },
+  );
+
+// Real guided checkpoints from e81794c2, 85cd9cef and cd308421, plus Core 22 source/answer pairs.
+// Puntos de repaso de e81794c2, 85cd9cef y cd308421 y pares de fuente y respuesta del núcleo 22.
+const savedDrafts: ((typeof frozen)[number] & {
+  checkpoint: NonNullable<OfflineState['travelQuickReview']>;
+})[] = JSON.parse(readFileSync(new URL('./sydney-drafts.json', import.meta.url), 'utf8'));
+const copiedPairs: (typeof frozen)[] = JSON.parse(
+  readFileSync(new URL('./sydney-copies.json', import.meta.url), 'utf8'),
+);
+
+test('Sydney upgrades copied clauses without rewriting attempts or granting fresh progress', async () => {
+  const d = device();
+  await d.study();
+  const base = d.state();
+  for (const pair of copiedPairs) {
+    const state = structuredClone(base);
+    for (const { event, attempt } of pair) {
+      state.unifiedLearning.evidence.push(event);
+      state.attempts[event.id] = attempt;
+    }
+    d.restart(pack, state);
+    const backup = await d.engine.request('/v1/me/export');
+    for (let i = 0; i < 2; i++) {
+      await d.engine.request('/v1/me/import', { backup });
+      d.restart();
+      await d.study();
+      const receipt = eventFor(d, pair[1].event.id);
+      assert.equal(receipt.previousIdentity?.independent, true);
+      assert.equal(receipt.independent, false);
+      assert.deepEqual(receipt.aids, ['answer_shown']);
+      assert.deepEqual(eventFor(d, pair[0].event.id), pair[0].event);
+      assert.deepEqual(d.state().attempts, state.attempts);
+      assert.equal(d.state().xp, state.xp);
+      assert.equal(
+        getUnifiedMastery(d.state().unifiedLearning, 'pattern.sydney.gusts', 'writing')
+          .independentSuccesses,
+        0,
+      );
+    }
+  }
+});
+
+for (const { event, attempt, checkpoint } of savedDrafts)
+  test(
+    'Sydney keeps guided drafts after a false penalty clears · ' +
+      event.materialVersion +
+      ' ' +
+      event.exerciseId,
+    async () => {
+      const core = event.materialVersion.split(':')[1];
+      const legacy = parseChapterPack(read(core + '/australia.json'), 'australia');
+      const d = device(legacy);
+      await play(
+        d,
+        legacy.story!.chapter.missions[1] as unknown as TravelMission,
+        'study',
+        false,
+        event.exerciseId,
+      );
+      const target = event.targets[0].targetId;
+      const key = checkpoint.reviewKey!;
+      const route =
+        '/v1/reviews/quick?source=unified&chapter=australia&target=' + encodeURIComponent(key);
+      const review = (op?: unknown) => d.engine.request<QuickReviewState>(route, op);
+      const clean = d.state();
+      for (const genuine of [false, true]) {
+        d.restart(legacy, clean);
+        if (genuine) {
+          const wrong =
+            event.exerciseId === 'sydney-gusts'
+              ? 'Gusts may occur at eleven in Wellington.'
+              : 'The ferry might still be running in Wellington.';
+          const result = await d.study({
+            action: 'answer',
+            token: (await d.study()).active!.token,
+            answer: { text: wrong },
+          });
+          assert.equal(result.active?.result?.errorType, 'risk_location');
+          const q = await review();
+          await review({ action: 'draft', token: q.token, answer: checkpoint.answer });
+        } else {
+          const snapshot = d.state();
+          const active = snapshot.chapterProgress!.australia.study!.active!;
+          Object.assign(active, {
+            token: event.id,
+            answer: JSON.parse(attempt.fingerprint).answer,
+            result: attempt.result,
+          });
+          snapshot.attempts[event.id] = attempt;
+          snapshot.unifiedLearning.evidence.push(event);
+          snapshot.travelReviewCheckpoints = { ['remediation:' + key]: checkpoint };
+          d.restart(legacy, snapshot);
+        }
+        const original = d.state();
+        const backup = await d.engine.request('/v1/me/export');
+        d.restart(pack);
+        for (const restore of [false, true]) {
+          if (restore)
+            for (let i = 0; i < 2; i++) await d.engine.request('/v1/me/import', { backup });
+          d.restart();
+          const view = await d.study();
+          const saved = original.chapterProgress!.australia.study!;
+          assert.deepEqual(view.active?.answer, saved.active?.answer);
+          assert.deepEqual(view.risk, saved.risk);
+          if (!genuine) {
+            assert.equal(view.active?.retry, true);
+            assert.equal(view.active?.result, undefined);
+            assert.equal(eventFor(d, event.id).previousIdentity?.error, 'risk_location');
+          }
+          const mastery = getUnifiedMastery(d.state().unifiedLearning, target, 'writing');
+          assert.deepEqual(mastery.pendingErrors, genuine ? ['risk_location'] : []);
+          assert.equal(mastery.independentSuccesses, 0);
+          const generic = await d.engine.request<QuickReviewState>(
+            '/v1/reviews/quick?source=unified&chapter=australia',
+          );
+          if (!genuine) assert.notEqual(generic.exerciseId, checkpoint.exerciseId);
+          const opened = await review();
+          assert.equal(opened.exerciseId, checkpoint.exerciseId);
+          assert.deepEqual(opened.answer, checkpoint.answer);
+          assert.equal(opened.remediation?.error, genuine ? 'risk_location' : undefined);
+          assert.equal(opened.reason, genuine ? 'remediation' : 'practice');
+          assert.equal(opened.result, undefined);
+          if (!genuine) assert.equal(opened.retry, true);
+          const next = await d.engine.request('/v1/me/export');
+          await d.engine.request('/v1/me/import', { backup: next });
+          d.restart();
+          assert.deepEqual((await review()).answer, checkpoint.answer);
+          assert.deepEqual(d.state().attempts, original.attempts);
+          assert.equal(d.state().xp, original.xp);
+        }
+        if (!genuine) {
+          const { token } = await review();
+          const text =
+            event.exerciseId === 'sydney-gusts'
+              ? 'Gusts might occur at ten.'
+              : 'The bus might still be running.';
+          const result = await review({ action: 'answer', token, answer: { text } });
+          assert.equal(result.result?.outcome, 'target');
+          assert.equal(eventFor(d, token).independent, false);
+          await review({ action: 'dismiss', token });
+          assert.notEqual((await review()).token, token);
+        }
+      }
+    },
+  );
+
+for (const [name, index, bad, support, alternate, other, proper] of [
+  [
+    'request',
+    4,
+    'Can you check whether is the ferry operating?',
+    'Can you check whether the bus is running?',
+    'Can you check the train service?',
+    'Could you check if the lift is operating?',
+    "Is the ten o'clock train running?",
+  ],
+  [
+    'askRoom',
+    6,
+    'Does the hall has a ramp?',
+    'Does the studio have a lift?',
+    'Are there seats in the library?',
+    'Is there a ground floor entrance in the school?',
+    'Does the library have seats?',
+  ],
+] as const)
+  test(
+    'Sydney distinguishes writing from grammar in fresh and delayed confirmations · ' + name,
+    async () => {
+      const d = device(),
+        id = 'sydney-' + name,
+        skill = 'pattern.sydney.' + name;
+      const key = 'grammar_production:' + skill;
+      const path =
+        '/v1/reviews/quick?source=unified&chapter=australia&target=' + encodeURIComponent(key);
+      const review = (op?: unknown) => d.engine.request<QuickReviewState>(path, op);
+      const respond = (token: string, text: string) =>
+        review({ action: 'answer', token, answer: { text } });
+      const mastery = () =>
+        getUnifiedMastery(d.state().unifiedLearning, skill, 'grammar_production');
+      await play(d, missions[index], 'study', false, id);
+      await d.study({
+        action: 'answer',
+        token: (await d.study()).active!.token,
+        answer: { text: bad },
+      });
+      const guided = await review();
+      assert.equal((await respond(guided.token, support)).guidedSuccess, true);
+      let next = await review({ action: 'continue', token: guided.token });
+      for (const [suffix, text] of [
+        ['-confirm', alternate],
+        ['-later', other],
+      ]) {
+        assert.equal(next.exerciseId, id + suffix);
+        assert.equal(next.remediation?.phase, 'confirmation');
+        assert.equal(next.explanation, undefined);
+        assert.match(next.exercise.promptEs, name === 'request' ? /is running/ : /Does y have/);
+        const result = await respond(next.token, text);
+        assert.equal(result.result?.outcome, 'communication_only');
+        assert.equal(result.result?.correct, false);
+        assert.match(result.result!.feedbackEs, /Aún falta comprobar/);
+        const receipt = eventFor(d, next.token);
+        assert.equal(receipt.independent, true);
+        assert.deepEqual(receipt.targets, [{ targetId: skill, dimension: 'writing' }]);
+        assert.deepEqual(mastery().pendingErrors, ['question_order']);
+        assert.equal(mastery().independentSuccesses, 0);
+        const backup = await d.engine.request('/v1/me/export');
+        await d.engine.request('/v1/me/import', { backup });
+        d.restart();
+        assert.deepEqual((await review()).result, result.result);
+        await review({ action: 'dismiss', token: next.token });
+        next = await review();
+      }
+      if (name === 'askRoom') {
+        assert.equal(next.waitingForConfirmation, true);
+        const { reviews } = await d.engine.request<{
+          reviews: { key: string; waitingForConfirmation?: boolean; canPractice: boolean }[];
+        }>('/v1/reviews/today?source=unified');
+        const row = reviews.find((r) => r.key === key)!;
+        assert.equal(row.waitingForConfirmation, true);
+        assert.equal(row.canPractice, false);
+        d.tick();
+        d.restart();
+        next = await review();
+        assert.equal(next.exerciseId, id + '-confirm');
+      } else assert.equal(next.exerciseId, 'sydney-dispatch-confirm');
+      assert.equal((await respond(next.token, proper)).result?.outcome, 'target');
+      assert.equal(eventFor(d, next.token).independent, true);
+      assert.deepEqual(mastery().pendingErrors, []);
+      assert.equal(mastery().independentSuccesses, 1);
     },
   );

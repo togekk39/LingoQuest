@@ -1,7 +1,7 @@
-import { attemptSchema, exercisePhraseKey } from '@lingoquest/contracts';
+import { attemptSchema, exercisePhraseKey, judgeAnswer } from '@lingoquest/contracts';
 import { sha256Hex } from '@lingoquest/course-pack';
 import type { OfflineState } from './index';
-import type { LearningEvidence } from './learning-evidence';
+import { getUnifiedMastery, unifiedMasteryKey, type LearningEvidence } from './learning-evidence';
 import type { ChapterPractice } from './learning-persistence';
 import { assessRisk } from './risk-assessment';
 import type { TravelExerciseStep } from './travel-content';
@@ -18,12 +18,28 @@ export function copiedSydneyExample(
   if (!step.exercise.projectEnglish) return false;
   const key = (s: string) => exercisePhraseKey(step.exercise, s).replace(/ \?$/, '');
   const actual = key(text);
+  // A copied answer still counts as shown when surrounded by other facts. Ignore incidental overlap.
+  // Una respuesta copiada sigue contando como vista entre otros datos. Se omiten coincidencias parciales.
   const copied = (source?: string) =>
     !!source &&
-    (key(source) === actual || source.split(/[.!?]\s+|\n+/).some((s) => key(s) === actual));
+    (key(source) === actual ||
+      source.split(/[.!?]\s+|\n+/).some((sentence) => {
+        const part = key(sentence);
+        if (!part) return false;
+        if (part === actual) return true;
+        if (!(' ' + actual + ' ').includes(' ' + part + ' ')) return false;
+        const objectives =
+          step.id === 'sydney-update'
+            ? ['sydney-closure', 'sydney-gusts', 'sydney-unknown']
+            : [step.id];
+        return objectives.some((id) => {
+          const objective = id === step.id ? step : exercises.get(id)?.step;
+          return objective && judgeAnswer(objective.exercise, { text: sentence }) === 'target';
+        });
+      }));
   return prior.some((e) => {
     if (
-      !/^australia:(20|21|22)$/.test(e.materialVersion) ||
+      !/^australia:(20|21|22|23)$/.test(e.materialVersion) ||
       e.timestamp > now ||
       now - e.timestamp >= 86_400_000
     )
@@ -44,7 +60,7 @@ export function copiedSydneyExample(
 
 function candidate(event: LearningEvidence) {
   return (
-    (event.materialVersion === 'australia:20' || event.materialVersion === 'australia:21') &&
+    /^australia:(20|21|22)$/.test(event.materialVersion) &&
     event.activity === 'answer' &&
     event.format === 'short_text' &&
     ['story', 'study', 'review', 'remediation'].includes(event.source) &&
@@ -63,7 +79,69 @@ function candidate(event: LearningEvidence) {
   );
 }
 export function hasSydneyCorrections(state: OfflineState) {
-  return state.unifiedLearning.evidence.some(candidate);
+  return (
+    state.unifiedLearning.evidence.some(candidate) ||
+    ([state.travelQuickReview, ...Object.values(state.travelReviewCheckpoints ?? {})].some(
+      (saved) => saved?.remediation && saved.exerciseId.startsWith('sydney-'),
+    ) &&
+      state.unifiedLearning.evidence.some(
+        (event) => event.exerciseId.startsWith('sydney-') && event.previousIdentity?.error,
+      ))
+  );
+}
+
+// A corrected penalty can leave a guided draft behind, even if the prompt did not change.
+// Al corregir una penalización puede quedar un borrador guiado aunque la consigna no haya cambiado.
+function restoreSydneyDrafts(state: OfflineState, exercises: ReadonlyMap<string, ChapterPractice>) {
+  const checkpoints = state.travelReviewCheckpoints ?? {};
+  for (const [key, saved] of [
+    ...Object.entries(checkpoints),
+    [undefined, state.travelQuickReview] as const,
+  ]) {
+    if (!saved?.remediation || !saved.reviewKey || !saved.exerciseId.startsWith('sydney-'))
+      continue;
+    const item = exercises.get(saved.exerciseId);
+    if (
+      item?.version !== 'australia:23' ||
+      !item.reviewedDigest ||
+      saved.lessonId !== item.step.lessonId
+    )
+      continue;
+    const { error } = saved.remediation;
+    // A newer real error must keep its own checkpoint, including a submitted confirmation.
+    // Un error real posterior conserva su propio repaso, incluida una confirmación enviada.
+    const target = item.step.targets?.find((t) => unifiedMasteryKey(t) === saved.reviewKey);
+    if (
+      !target ||
+      getUnifiedMastery(
+        state.unifiedLearning,
+        target.targetId,
+        target.dimension,
+      ).pendingErrors.includes(error)
+    )
+      continue;
+    const lastError = [...state.unifiedLearning.evidence].reverse().find((event) => {
+      const identity = event.previousIdentity ?? event;
+      return (
+        identity.error === error &&
+        identity.targets.some((t) => unifiedMasteryKey(t) === saved.reviewKey)
+      );
+    });
+    if (
+      !lastError?.exerciseId.startsWith('sydney-') ||
+      !lastError.previousIdentity ||
+      lastError.languageOutcome !== 'ungradable'
+    )
+      continue;
+    if (key !== undefined) delete checkpoints[key];
+    else delete state.travelQuickReview;
+    if (saved.result || !saved.answer.text) continue;
+    delete saved.remediation;
+    saved.reason = 'practice';
+    saved.retry = true;
+    saved.assessmentDigest = item.reviewedDigest;
+    (state.travelReviewCheckpoints ??= checkpoints)['sydney-draft:' + saved.token] = saved;
+  }
 }
 
 // Keep the original fingerprint, verdict, branch and history. Never award a retroactive pass.
@@ -78,8 +156,8 @@ export function migrateSydneyEvidence(
     const item = exercises.get(event.exerciseId);
     if (
       !item?.reviewedDigest ||
-      (item.version !== 'australia:22' &&
-        !(item.version === 'australia:21' && event.materialVersion === 'australia:20')) ||
+      !/^australia:(21|22|23)$/.test(item.version) ||
+      Number(item.version.split(':')[1]) <= Number(event.materialVersion.split(':')[1]) ||
       item.step.lessonId !== event.materialId ||
       !item.step.exercise.projectEnglish ||
       item.step.exercise.learning?.contextId !== event.contextId
@@ -196,4 +274,5 @@ export function migrateSydneyEvidence(
       delete active.result;
     }
   }
+  restoreSydneyDrafts(state, exercises);
 }

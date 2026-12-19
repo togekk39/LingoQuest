@@ -398,7 +398,9 @@ replies(propose, 'Luz', [
 const stopped = (i: number) =>
   [
     ...vehicle(i),
-    ...(i ? [] : ['the ferry service', 'the service', 'the harbor ferry service']),
+    service[i] + ' service',
+    'the service',
+    ...(i ? [] : ['the harbor ferry service']),
   ].flatMap((v) => [v + ' is suspended', v + ' is not running', v + ' is not operating']);
 const delay = (i: number) => ['we will postpone ', 'we will put off '].map((p) => p + trips[i]);
 function conditional(intro: string, conditions: string[], actions: string[]): Frame[] {

@@ -365,10 +365,15 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
               'authored-only',
               { category: 'grammar-example' },
             );
-        if (chapterId === 'australia' && step.id === 'sydney-notify')
+        if (
+          chapterId === 'australia' &&
+          (step.id === 'sydney-notify' || step.id === 'sydney-amend')
+        )
           add(
-            'sydney-absent-speak/ferry',
-            exercise.acceptedAnswers[0],
+            step.id === 'sydney-notify'
+              ? 'sydney-absent-speak/ferry'
+              : 'sydney-event-speak/postpone',
+            exercise.acceptedAnswers[step.id === 'sydney-notify' ? 0 : 1],
             'teaching',
             'TravelFlow',
             'authored-only',

@@ -1486,7 +1486,11 @@ export function TravelFlow({
               }}
               onStopReference={stop}
               acceptedPhrases={step.acceptedPhrases}
-              exampleLabel={step.exampleLabel}
+              exampleLabel={
+                step.id === 'sydney-event-speak' && current.risk?.eventFinal === 'postpone'
+                  ? 'Cómo empezar a defender el aplazamiento'
+                  : step.exampleLabel
+              }
               matchesTranscript={
                 personalResponse
                   ? (text) => matchesPersonalIntroduction(text, playerName)

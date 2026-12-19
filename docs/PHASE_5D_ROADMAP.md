@@ -135,7 +135,8 @@ The goals are unchanged. Story and Study open the same reviewed foundation mater
 | 5D-4F.1 · B1 · Tokyo | Catalog v40 · Core 8 and Voice 4. Accepted chapter 15 with six independent B1 forms. |
 | 5D-5A · B2 · Sydney | Catalog v41 · Core 20 and Voice 3 supplied the review baseline. |
 | 5D-5A.1 · B2 · Sydney | Catalog v42 · Core 21 and Voice 4. Baseline for the second review. |
-| 5D-5A.2 · B2 · Sydney | Catalog v43 · Core 22 and Voice 5. Candidate 16 awaits independent acceptance. |
+| 5D-5A.2 · B2 · Sydney | Catalog v43 · Core 22 and Voice 5. Baseline for the third review. |
+| 5D-5A.3 · B2 · Sydney | Catalog v44 · Core 23 and Voice 6. Candidate 16 awaits independent acceptance. |
 | 5D-5 · B2                         | Develop Wellington, Nairobi, Cape Town and Antarctica. Check source use, qualification, negotiation and the independent final report.                                                                                                                                                                                                                                                                                   |
 | 5D-6 · Final verification         | Reconcile the matrix against implementation and evidence for all 83 goals. Check route continuity, pack compatibility and each CEFR band's claims against its assessed Can-do descriptors.                                                                                                                                                                                                                                      |
 

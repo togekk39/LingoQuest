@@ -379,6 +379,28 @@ function briefingPhrase(key: string) {
     .replace(/\broom (4|7)\b/g, (_, n: string) => 'room ' + (n === '4' ? 'four' : 'seven'));
 }
 
+// Move a place within its own claim to the authored location slot. The slot checks the place.
+// Se mueve el lugar dentro de su propio dato al espacio que verifica si el lugar es válido.
+function sydneyReport(key: string) {
+  return key
+    .replace(
+      /\b(the exposed (?:section|part)(?: of the (?:coastal )?trail)?) (in sydney|at bondi|in bondi|on the bondi coast) (is closed|has been closed)\b/g,
+      '$1 $3 $2',
+    )
+    .replace(
+      /\b(the (?:harbor )?ferry(?: service)?) (in sydney|at circular quay|from circular quay) ((?:may|could|might) (?:still )?be (?:running|operating)|has not been confirmed|is (?:running|operating))\b/g,
+      '$1 $3 $2',
+    )
+    .replace(
+      /\b(gusts(?: (?:may|could|might) (?:occur|hit the coast))?) (in sydney|at bondi|in bondi|on the bondi coast) (at eleven)\b/g,
+      '$1 $3 $2',
+    )
+    .replace(
+      /\b(the sheltered (?:trail|route|path|part of the trail)) (?:(?:in sydney|at bondi|in bondi|on the bondi coast) (is (?:still )?open)|(is (?:still )?open) (?:in sydney|at bondi|in bondi|on the bondi coast))\b/g,
+      '$1 $2$3',
+    );
+}
+
 export function exercisePhraseKey(exercise: Equivalence, text: string) {
   const timed = exercise.briefingEnglish
     ? normalizeMinuteClocks(text.replace(/\bis still (?!at\b)/gi, 'is still at '), briefingMinutes)
@@ -402,8 +424,8 @@ export function exercisePhraseKey(exercise: Equivalence, text: string) {
           .join(' ? ')
           .trim()
       : normalize(timed);
-  if (exercise.projectEnglish)
-    return key
+  if (exercise.projectEnglish) {
+    key = key
       .replace(/\bharbour ferry\b/g, 'harbor ferry')
       .replace(/[.,!;]+/g, ' ')
       .replace(/\s+/g, ' ')
@@ -411,6 +433,10 @@ export function exercisePhraseKey(exercise: Equivalence, text: string) {
       .replace(/\b(could|can|may) (i|we|you) please /g, '$1 $2 ')
       .replace(/\b(sam|eva|haru|luz)'ll /g, '$1 will ')
       .replace(/\bcan not\b/g, 'cannot');
+    return exercise.messageFrames?.some((frame) => frame.some((slot) => slot.includes('in Sydney')))
+      ? sydneyReport(key)
+      : key;
+  }
   if (exercise.timelineEnglish)
     return key
       .replace(/[.,!;]+/g, ' ')

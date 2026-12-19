@@ -484,3 +484,18 @@ npm run voices:verify
 npm run packs:chapters -- --verify
 npm run sydney:verify
 ```
+
+### Sídney · Catálogo v44
+
+Usa `cd308421` para reproducir v43. Para v44, prepara los archivos publicados hasta v43 con el código de la fase 5D-5A.3. El núcleo 23 conserva la ficha 19. Voz 6 valida 651 solicitudes y reutiliza los 11 bloques de Voz 5. La práctica oral del evento usa la propuesta grabada para el aplazamiento cuando corresponde. Solo cambia la entrada de Australia en el catálogo. Consulta la [validación de Sídney](PHASE_5D_SYDNEY_VALIDATION.es-419.md).
+
+```sh
+CHAPTER_PACK_REVISION=23 npm run packs:chapters -- --chapter=australia --core-only
+npx tsx scripts/publish-compatible-voice.ts australia 23 6
+npm run voices:audit
+npx tsx scripts/sydney-validation.ts
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+npm run sydney:verify
+```

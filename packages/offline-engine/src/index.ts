@@ -2,7 +2,7 @@ import { hasTokyoCorrections, migrateTokyoEvidence } from './tokyo-core7';
 import { hasSingaporeCorrections, migrateSingaporeEvidence } from './singapore-core7';
 import { hasSydneyCorrections, migrateSydneyEvidence, copiedSydneyExample } from './sydney-history';
 import { riskModelIndex } from './risk';
-import { assessRisk, riskQuestionFeedback } from './risk-assessment';
+import { assessRisk, riskQuestionForm } from './risk-assessment';
 import { assessGallery } from './gallery-assessment';
 import { assessTimeline } from './timeline-assessment';
 import { assessBriefing } from './briefing-assessment';
@@ -1916,7 +1916,7 @@ export class OfflineEngine {
     }
     const errorFeedback =
       errorType &&
-      ((errorType === 'question_order' && riskQuestionFeedback(exercise.id)) ||
+      ((errorType === 'question_order' && riskQuestionForm(exercise.id)?.feedback) ||
         learningErrorFeedback[errorType]);
     const result: AttemptResult = {
       correct,
@@ -2093,17 +2093,19 @@ export class OfflineEngine {
       if (travel.active && travel.risk) {
         const { result, stepId } = travel.active;
         const step = stepId && adventure?.exercises.get(stepId)?.step;
-        // The spoken update uses the recorded ferry handover only after agreement.
-        // La nota de voz usa el aviso grabado del ferry solo después del acuerdo.
+        // Use the recording for the learner's last agreement or revised event decision.
+        // Se usa la grabación del último acuerdo o del plan actualizado para el evento.
         const riskModel =
           stepId === 'sydney-absent-speak' && travel.risk.agreed === 'ferry'
             ? adventure?.exercises.get('sydney-notify')?.step.exercise.acceptedAnswers[
                 riskModelIndex(travel.risk, 'notify')
               ]
-            : result && step && step.riskTurn && step.exercise.projectEnglish
-              ? (result.acceptedAnswer ??
-                step.exercise.acceptedAnswers[riskModelIndex(travel.risk, step.riskTurn)])
-              : undefined;
+            : stepId === 'sydney-event-speak' && travel.risk.eventFinal === 'postpone'
+              ? adventure?.exercises.get('sydney-amend')?.step.exercise.acceptedAnswers[1]
+              : result && step && step.riskTurn && step.exercise.projectEnglish
+                ? (result.acceptedAnswer ??
+                  step.exercise.acceptedAnswers[riskModelIndex(travel.risk, step.riskTurn)])
+                : undefined;
         travel = { ...travel, active: { ...travel.active, risk: travel.risk, riskModel } };
       }
       if (travel.active && travel.gallery)
@@ -2883,9 +2885,9 @@ export class OfflineEngine {
             { key: undefined, saved: state.travelQuickReview },
           ]
             .filter(
-              ({ saved }) =>
-                saved?.remediation &&
-                saved.reviewKey &&
+              ({ key, saved }) =>
+                saved?.reviewKey &&
+                (saved.remediation || (target && key?.startsWith('sydney-draft:'))) &&
                 (!chapterScoped || adventureExercises.has(saved.exerciseId)) &&
                 (!target || saved.reviewKey === target) &&
                 (!missionTargets ||
@@ -3038,17 +3040,24 @@ export class OfflineEngine {
               (!saved.reviewKey ||
                 event.targets.some((t) => unifiedMasteryKey(t) === saved.reviewKey)),
           );
-        // A successful message may still need a guided retry for the requested form.
-        // Un mensaje válido aún puede requerir otro intento guiado con la forma pedida.
-        const formHint =
-          saved.remediation?.error === 'question_order'
-            ? riskQuestionFeedback(saved.exerciseId)
-            : undefined;
+        // Writing credit alone cannot confirm the requested grammar, even on a later review.
+        // El crédito de escritura no confirma la gramática solicitada, ni en un repaso posterior.
+        const grammarReview =
+          saved.reviewKey?.startsWith('grammar_production:') ||
+          saved.remediation?.error === 'question_order';
+        const form = grammarReview ? riskQuestionForm(saved.exerciseId) : undefined;
+        const formHint = form?.feedback;
+        const requestedForm = saved.remediation?.phase !== 'support' && form?.prompt;
         const missingForm =
-          saved.remediation?.phase === 'support' &&
+          formHint &&
           saved.result?.correct &&
-          !guidedSuccess &&
-          formHint;
+          (saved.remediation?.phase === 'support'
+            ? !guidedSuccess
+            : state.unifiedLearning.evidence.some(
+                (event) =>
+                  event.id === saved.token &&
+                  !event.targets.some((t) => unifiedMasteryKey(t) === saved.reviewKey),
+              ));
         const normalListeningSuggested =
           step?.audio &&
           (authored?.step.targets ?? exerciseEvidenceTargets(exercise, saved.lessonId)).some(
@@ -3080,8 +3089,11 @@ export class OfflineEngine {
                 outcome: 'communication_only' as const,
                 communicationOnly: true,
                 feedbackEs:
-                  'Tu pregunta se entiende. Practica ahora la estructura del repaso. ' +
-                  missingForm,
+                  'Tu pregunta se entiende. ' +
+                  (saved.remediation?.phase === 'support'
+                    ? 'Practica ahora la estructura del repaso. '
+                    : 'Aún falta comprobar la estructura en otra pregunta. ') +
+                  formHint,
               },
             }),
           ...(normalListeningSuggested && { normalListeningSuggested: true }),
@@ -3092,7 +3104,9 @@ export class OfflineEngine {
                   ...exercise,
                   promptEs: `«${word.en}» significa «${word.es}». ${exercise.promptEs}`,
                 }
-              : exercise,
+              : requestedForm
+                ? { ...exercise, promptEs: exercise.promptEs + ' ' + requestedForm }
+                : exercise,
           ),
           situation: step?.situation ?? archivedStep?.situation,
           hintText: step?.hint ?? archivedStep?.hint,
@@ -3425,7 +3439,7 @@ export class OfflineEngine {
           availablePlans.some(
             (plan) =>
               (!target || plan.row.key === target) &&
-              plan.mastery.pendingListeningConfirmation &&
+              (plan.mastery.pendingListeningConfirmation || plan.row.waitingForConfirmation) &&
               planRemediation(plan, recentExercises())?.phase === 'waiting',
           )
         )

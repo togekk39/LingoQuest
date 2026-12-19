@@ -260,8 +260,12 @@ export function unifiedReviewPlans(
       mastery.needsReview ||
       (!!mastery.nextReviewAt && Date.parse(mastery.nextReviewAt) <= now);
     const reason = mastery.pendingErrors.length ? 'remediation' : due ? 'due' : 'practice';
-    const overlapping = mastery.pendingListeningConfirmation && mastery.pendingErrors.length > 0;
-    const remediation = overlapping
+    const checkAvailability =
+      (mastery.pendingListeningConfirmation && mastery.pendingErrors.length > 0) ||
+      (mastery.targetId.startsWith('pattern.sydney.') &&
+        mastery.dimension === 'grammar_production' &&
+        !!mastery.remediationSupport.question_order);
+    const remediation = checkAvailability
       ? planRemediation(
           { mastery, candidates: alternatives },
           new Set(
@@ -287,7 +291,7 @@ export function unifiedReviewPlans(
           transfer: mastery.transfer,
           nextReviewAt: mastery.nextReviewAt,
           reason,
-          canPractice: overlapping
+          canPractice: checkAvailability
             ? !!remediation && !waitingForConfirmation
             : alternatives.length > 0,
           independentSuccesses: mastery.independentSuccesses,
