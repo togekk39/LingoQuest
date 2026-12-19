@@ -8,26 +8,25 @@ Sídney es la primera aventura de B2 y la propuesta para el capítulo 16. Se ace
 
 Los [casos de la revisión independiente](../packages/offline-engine/test/sydney-stabilization.test.ts) proceden de `66224f62`. El commit `5ddcb2f` reprodujo los cinco problemas antes de aplicar las correcciones. El generador comprueba la huella del JSON original `de20fd5875037e78b08e1f40035a648a09bd102b765bfcb349d7a3bd6eb01e07`. Sus 320 textos forman 624 pares de tarea y respuesta. Los 768 pares anteriores se conservan en una prueba aparte.
 
-| Comprobación | Núcleo 24 | Núcleo 25 |
-| --- | ---: | ---: |
-| Respuestas válidas aceptadas | 190/322 | 322/322 |
-| Controles negativos bloqueados | 302/302 | 302/302 |
-| Avances válidos en Historia y Estudio | 296/500 | 500/500 |
-| Avances indebidos en Historia y Estudio | 0/466 | 0/466 |
-| Diagnósticos de precaución con el nombre del servicio | 0/8 | 8/8 |
+| Comprobación                                          | Núcleo 24 | Núcleo 25 |
+| ----------------------------------------------------- | --------: | --------: |
+| Respuestas válidas aceptadas                          |   190/322 |   322/322 |
+| Controles negativos bloqueados                        |   302/302 |   302/302 |
+| Avances válidos en Historia y Estudio                 |   296/500 |   500/500 |
+| Avances indebidos en Historia y Estudio               |     0/466 |     0/466 |
+| Diagnósticos de precaución con el nombre del servicio |       0/8 |       8/8 |
 
 1. Se registra la exposición tanto al ejemplo visible en el comentario como al modelo solicitado. Tras un error de certeza, vuelve a intentarlo con otras palabras e incluye la oración mostrada en un informe nuevo. El informe permite avanzar y cuenta como escritura con ayuda. Una redacción distinta y el audio sin transcripción siguen permitiendo crédito independiente. Para reconstruir una exposición automática anterior se exigen el ejemplo registrado y un reintento verificable marcado con esa ayuda.
-2. Una pregunta directa sigue comunicando la idea. Cuando la comprobación exige *if* o *whether*, “Is the beach still closed?” da crédito de escritura y mantiene pendiente el orden de palabras. Una pregunta indirecta completa y válida puede confirmar la gramática. Los [intentos anteriores](../packages/offline-engine/test/sydney-core24.json) incluyen el repaso a los ocho días. La corrección conserva la identidad original de la evidencia, los intentos y la XP.
+2. Una pregunta directa sigue comunicando la idea. Cuando la comprobación exige _if_ o _whether_, “Is the beach still closed?” da crédito de escritura y mantiene pendiente el orden de palabras. Una pregunta indirecta completa y válida puede confirmar la gramática. Los [intentos anteriores](../packages/offline-engine/test/sydney-core24.json) incluyen el repaso a los ocho días. La corrección conserva la identidad original de la evidencia, los intentos y la XP.
 3. Se admiten datos de apoyo completos en cualquier orden en el mismo límite entre cláusulas. Cada tipo se utiliza una sola vez en ese límite. El paquete admite hasta ocho tipos. Colocar el dato correcto del sendero resguardado junto al estado del ferry ya permite informar el cierre. Un dato contradictorio sigue impidiendo avanzar.
 4. Las tareas sobre incertidumbre y los avisos de dos párrafos usan los mismos nombres completos y abreviados de servicios que las solicitudes. El segmento más grande contiene 67 alternativas. El lector admite hasta 80. Se siguen comprobando el acuerdo, el estado actual y la agrupación en párrafos.
-5. El diagnóstico de precaución sustituye solo el conector y valida el mensaje completo con los mismos marcos. El nombre del servicio y el pronombre reciben la misma corrección de escritura cuando se usa *if* en lugar de *in case*.
+5. El diagnóstico de precaución sustituye solo el conector y valida el mensaje completo con los mismos marcos. El nombre del servicio y el pronombre reciben la misma corrección de escritura cuando se usa _if_ en lugar de _in case_.
 
 La comparación de cinco capítulos conservó los 2184 registros de resultados, errores, objetivos y réplicas. Las [pruebas sin conexión](../packages/offline-engine/test/sydney.test.ts) cubren reintentos, el plazo de 24 horas, evidencia histórica incompleta e importaciones repetidas. Las 32 comprobaciones de borradores de los núcleos 20 a 24 conservaron el texto, el identificador, los intentos y la XP. Las [pruebas de navegador](../tests/e2e/sydney.spec.ts) verifican el comentario visible, la confirmación, el repaso posterior y las actualizaciones interrumpidas.
 
 En Linux con Node 24 se alternaron los mismos casos entre versiones tras el calentamiento. En 2256 llamadas a `assessRisk` por versión, la mediana y el percentil 95 de tiempo de CPU del hilo pasaron de 4,26 y 22,17 ms a 4,00 y 14,09 ms. En 120 llamadas con P25 y P26, el percentil 95 pasó de 14,39 a 12,93 ms. La normalización se reutiliza durante una sola comparación. Queda pendiente medir el rendimiento en un teléfono.
 
 Para revertir la distribución, pausa la entrega y mantén el catálogo 45 en las instalaciones sin actualizar. En los dispositivos con núcleo 25 conserva el lector, los registros de modelos y la evidencia original. Publica una actualización correctiva y comprueba la exportación, la importación repetida y el reinicio sin conexión. Sídney sigue pendiente de aceptación independiente.
-
 
 ## Verificación de la fase 5D-5A.6
 

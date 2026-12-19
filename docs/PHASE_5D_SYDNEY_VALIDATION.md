@@ -8,26 +8,25 @@ Sydney is the first B2 adventure and candidate chapter 16. Fifteen chapters have
 
 The [independent review inputs](../packages/offline-engine/test/sydney-stabilization.test.ts) came from `66224f62`. Commit `5ddcb2f` reproduced all five issues before the corrections. The generator checks the original JSON digest `de20fd5875037e78b08e1f40035a648a09bd102b765bfcb349d7a3bd6eb01e07`. Its 320 texts make 624 task and response pairs. The earlier 768 pairs remain a separate suite.
 
-| Check | Core 24 | Core 25 |
-| --- | ---: | ---: |
-| Supported answers accepted | 190/322 | 322/322 |
-| Negative controls blocked | 302/302 | 302/302 |
-| Valid advances in Story and Study | 296/500 | 500/500 |
-| Invalid advances in Story and Study | 0/466 | 0/466 |
-| Named precautions diagnosed | 0/8 | 8/8 |
+| Check                               | Core 24 | Core 25 |
+| ----------------------------------- | ------: | ------: |
+| Supported answers accepted          | 190/322 | 322/322 |
+| Negative controls blocked           | 302/302 | 302/302 |
+| Valid advances in Story and Study   | 296/500 | 500/500 |
+| Invalid advances in Story and Study |   0/466 |   0/466 |
+| Named precautions diagnosed         |     0/8 |     8/8 |
 
 1. A visible feedback example and explicit playback both record exposure. After a certainty error, retry in fresh words and reuse the displayed sentence inside a new report. The report advances as assisted writing. Distinct wording and audio alone remain eligible for independent credit. Historical automatic exposure requires the recorded example and a verified retry marked as shown.
-2. A direct question still communicates successfully. When confirmation requires *if* or *whether*, “Is the beach still closed?” earns writing credit and keeps the word-order repair open. A complete matching indirect question can confirm grammar. [Historical attempts](../packages/offline-engine/test/sydney-core24.json) cover the eight-day follow-up. Corrections retain the original evidence identity and preserve the attempts and XP.
+2. A direct question still communicates successfully. When confirmation requires _if_ or _whether_, “Is the beach still closed?” earns writing credit and keeps the word-order repair open. A complete matching indirect question can confirm grammar. [Historical attempts](../packages/offline-engine/test/sydney-core24.json) cover the eight-day follow-up. Corrections retain the original evidence identity and preserve the attempts and XP.
 3. Complete supporting facts may occupy the same boundary in either order. Each kind is consumed at most once there. The pack bounds the search to eight kinds. Moving a true sheltered-trail detail beside the ferry status no longer blocks a closure report. A contradictory detail still blocks it.
 4. Uncertainty and two-paragraph handovers use the same full and abbreviated service subjects as requests. The largest slot contains 67 choices. The pack reader permits up to 80. Agreement, current status and paragraph grouping still apply.
-5. The precaution diagnosis substitutes only the connector, then validates the entire message against the same frames. A named service and a pronoun now receive the same writing repair for *if* in place of *in case*.
+5. The precaution diagnosis substitutes only the connector, then validates the entire message against the same frames. A named service and a pronoun now receive the same writing repair for _if_ in place of _in case_.
 
 The five-chapter comparison retained all 2,184 verdict, error, evidence and reply rows. The [offline tests](../packages/offline-engine/test/sydney.test.ts) cover retries, the 24-hour window, incomplete historical evidence and repeated imports. All 32 draft checks across cores 20–24 preserved the text, token, attempt history and XP. [Browser tests](../tests/e2e/sydney.spec.ts) exercise the rendered feedback, confirmation, delayed review and interrupted updates.
 
 On Linux with Node 24, the same cases alternated between versions after warm-up. Across 2,256 calls to `assessRisk` per version, median and p95 thread CPU time moved from 4.26 and 22.17 ms to 4.00 and 14.09 ms. Across 120 calls on P25 and P26, p95 moved from 14.39 to 12.93 ms. Normalization is reused within a single comparison. Phone performance remains unmeasured.
 
 For rollback, pause distribution and keep catalog 45 for installations that have not upgraded. On existing Core 25 devices retain the reader, model records and original evidence. Deliver corrections through a forward update and verify export, repeated import and offline restart. Sydney remains a candidate pending independent acceptance.
-
 
 ## Phase 5D-5A.6 verification
 
