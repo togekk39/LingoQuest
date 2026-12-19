@@ -1,0 +1,244 @@
+[
+  {
+    "event": {
+      "id": "phase2-1013",
+      "source": "study",
+      "materialId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-gusts",
+      "materialVersion": "australia:23",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-gusts",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "context_mismatch",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.gusts",
+          "dimension": "writing"
+        }
+      ],
+      "error": "risk_location",
+      "errors": [
+        "risk_source",
+        "risk_scope",
+        "risk_probability",
+        "risk_time",
+        "risk_location",
+        "risk_status",
+        "risk_inference",
+        "risk_evidence"
+      ],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"phase2-1013\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-gusts\",\"answer\":{\"text\":\"There could be gusts at eleven. The ferry has not been confirmed at Circular Quay.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "context_mismatch",
+        "feedbackEs": "Revisa el lugar al que se aplica el aviso. Mantén la hora y expresa posibilidad con may, might o could.",
+        "acceptedAnswer": "There could be gusts at eleven.",
+        "errorType": "risk_location",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "phase2-5012",
+      "source": "study",
+      "materialId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-closure",
+      "materialVersion": "australia:23",
+      "timestamp": 1797660000000,
+      "modelShownAt": 1797660000000,
+      "contextId": "sydney-closure",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "ungradable",
+      "aids": [],
+      "retry": false,
+      "independent": false,
+      "targets": [],
+      "errors": [
+        "risk_source",
+        "risk_scope",
+        "risk_probability",
+        "risk_time",
+        "risk_location",
+        "risk_status",
+        "risk_inference",
+        "risk_evidence"
+      ],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"phase2-5012\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-closure\",\"answer\":{\"text\":\"I need more information.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "ungradable",
+        "feedbackEs": "No pude verificar el mensaje completo. Precisa qué parte está cerrada. Puedes citar la fuente. El cierre ya está confirmado.",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "phase2-5014",
+      "source": "study",
+      "materialId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-gusts",
+      "materialVersion": "australia:23",
+      "timestamp": 1797660000000,
+      "modelShownAt": 1797660000000,
+      "contextId": "sydney-gusts",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "ungradable",
+      "aids": [],
+      "retry": false,
+      "independent": false,
+      "targets": [],
+      "errors": [
+        "risk_source",
+        "risk_scope",
+        "risk_probability",
+        "risk_time",
+        "risk_location",
+        "risk_status",
+        "risk_inference",
+        "risk_evidence"
+      ],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"phase2-5014\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-gusts\",\"answer\":{\"text\":\"I need more information.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "ungradable",
+        "feedbackEs": "No pude verificar el mensaje completo. Mantén la hora y expresa posibilidad con may, might o could.",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "phase2-5016",
+      "source": "study",
+      "materialId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-unknown",
+      "materialVersion": "australia:23",
+      "timestamp": 1797660000000,
+      "modelShownAt": 1797660000000,
+      "contextId": "sydney-unknown",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "ungradable",
+      "aids": [],
+      "retry": false,
+      "independent": false,
+      "targets": [],
+      "errors": [
+        "risk_source",
+        "risk_scope",
+        "risk_probability",
+        "risk_time",
+        "risk_location",
+        "risk_status",
+        "risk_inference",
+        "risk_evidence"
+      ],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"phase2-5016\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-unknown\",\"answer\":{\"text\":\"I need more information.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "ungradable",
+        "feedbackEs": "No pude verificar el mensaje completo. Indica qué falta comprobar. Un estado desconocido no confirma una suspensión.",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "phase2-5018",
+      "source": "study",
+      "materialId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-update",
+      "materialVersion": "australia:23",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-update",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "target",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.update",
+          "dimension": "writing"
+        }
+      ],
+      "errors": [
+        "risk_source",
+        "risk_scope",
+        "risk_probability",
+        "risk_time",
+        "risk_location",
+        "risk_status",
+        "risk_inference",
+        "risk_evidence"
+      ],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"phase2-5018\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-update\",\"answer\":{\"text\":\"The ferry might still be running. There could be gusts at eleven. The exposed section is closed.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": true,
+        "outcome": "target",
+        "feedbackEs": "¡Muy bien! Reúne los tres datos en un mensaje. No presentes las ráfagas como seguras ni el servicio como cancelado.",
+        "acceptedAnswer": "The exposed section is closed. There could be gusts at eleven. The ferry might still be running.",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "phase2-6015",
+      "source": "study",
+      "materialId": "lq-hobart-risk.concede",
+      "exerciseId": "sydney-request",
+      "materialVersion": "australia:23",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-request",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "ungradable",
+      "aids": [],
+      "retry": false,
+      "independent": false,
+      "targets": [],
+      "errors": ["question_order", "risk_scope", "risk_inference"],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"phase2-6015\",\"lessonId\":\"lq-hobart-risk.concede\",\"exerciseId\":\"sydney-request\",\"answer\":{\"text\":\"Could you check whether the ferry service is running, please?\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "ungradable",
+        "feedbackEs": "No pude verificar el mensaje completo. Pide una comprobación. La pregunta sola no confirma el servicio.",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  }
+]

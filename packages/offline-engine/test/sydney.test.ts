@@ -1111,3 +1111,271 @@ for (const [name, index, bad, support, alternate, other, proper] of [
       assert.equal(mastery().independentSuccesses, 1);
     },
   );
+
+const core23: typeof frozen = JSON.parse(
+  readFileSync(new URL('./sydney-core23.json', import.meta.url), 'utf8'),
+);
+test('Core 23 preserves original records and corrects only provable model reuse or false errors', async () => {
+  const d = device();
+  d.tick();
+  await d.study();
+  const saved = d.state();
+  for (const { event, attempt } of core23) {
+    saved.unifiedLearning.evidence.push(event);
+    saved.attempts[event.id] = attempt;
+  }
+  const [penalty, ...others] = core23;
+  const update = others.find((x) => x.event.exerciseId === 'sydney-update')!;
+  for (const revealed of [false, true]) {
+    const snapshot = structuredClone(saved);
+    if (!revealed) for (const e of snapshot.unifiedLearning.evidence) delete e.modelShownAt;
+    d.restart(pack, snapshot);
+    for (let i = 0; i < 2; i++) {
+      const backup = await d.engine.request('/v1/me/export');
+      await d.engine.request('/v1/me/import', { backup });
+      d.restart();
+      await d.study();
+      assert.deepEqual(d.state().attempts, snapshot.attempts);
+      assert.equal(d.state().xp, saved.xp);
+      const e = eventFor(d, update.event.id);
+      assert.equal(e.independent, !revealed);
+      assert.deepEqual(e.aids, revealed ? ['answer_shown'] : []);
+      assert.equal(eventFor(d, penalty.event.id).previousIdentity?.error, 'risk_location');
+      assert.equal(eventFor(d, penalty.event.id).languageOutcome, 'ungradable');
+      assert.equal(
+        getUnifiedMastery(d.state().unifiedLearning, 'pattern.sydney.gusts', 'writing')
+          .independentSuccesses,
+        0,
+      );
+    }
+  }
+});
+
+test('Sydney model exposure follows the actual claim into a report, expires and survives restore', async () => {
+  const d = device();
+  await play(d, missions[1], 'study', false, 'sydney-closure');
+  const shown: string[] = [];
+  for (const [id, text, model] of [
+    ['closure', 'The exposed part of the trail has been closed.', 'The exposed section is closed.'],
+    ['gusts', 'At eleven, gusts might occur.', 'There could be gusts at eleven.'],
+    ['unknown', 'The ferry may be operating.', 'The ferry might still be running.'],
+  ]) {
+    const active = (await d.study()).active!;
+    assert.equal(active.stepId, 'sydney-' + id);
+    const token = active.token;
+    await d.study({ action: 'answer', token, answer: { text: 'I need more information.' } });
+    const v = await d.study({ action: 'revealModel', token });
+    assert.equal(v.active?.riskModel, model);
+    assert.ok(eventFor(d, token).modelShownAt);
+    shown.push(model);
+    const retry = (await d.study({ action: 'retry', token })).active!.token;
+    const answer = await d.study({ action: 'answer', token: retry, answer: { text } });
+    assert.equal(answer.active?.result?.outcome, 'target');
+    await d.study({ action: 'advance', token: retry });
+  }
+  const before = d.state();
+  const [a, b, c] = shown;
+  for (const [text, independent] of [
+    [
+      'The exposed part of the trail has been closed. At eleven, gusts might occur. The ferry may be operating.',
+      true,
+    ],
+    ...[
+      [a, b, c],
+      [a, c, b],
+      [b, a, c],
+      [b, c, a],
+      [c, a, b],
+      [c, b, a],
+    ].map((parts) => [parts.join(' '), false] as const),
+    [a + '\n\nAt eleven, gusts might occur. The ferry may be operating.', false],
+    [a + ' ' + b + ' ' + c, true],
+  ] as const) {
+    if (text === shown.join(' ') && independent) d.tick();
+    d.restart(pack, before);
+    const token = (await d.study()).active!.token;
+    const result = await d.study({ action: 'answer', token, answer: { text } });
+    assert.equal(result.active?.result?.outcome, 'target');
+    const backup = await d.engine.request('/v1/me/export');
+    await d.engine.request('/v1/me/import', { backup });
+    d.restart();
+    assert.equal((await d.study()).risk?.history.at(-1)?.answer, text);
+    assert.equal(eventFor(d, token).independent, independent, text);
+    assert.deepEqual(eventFor(d, token).aids, independent ? [] : ['answer_shown']);
+    assert.equal(
+      getUnifiedMastery(d.state().unifiedLearning, 'pattern.sydney.update', 'writing')
+        .independentSuccesses,
+      Number(independent),
+    );
+  }
+});
+
+test('A revised assessment keeps ordinary drafts even when another dimension completed the item', async () => {
+  const old = parseChapterPack(read('22/australia.json'), 'australia');
+  const d = device(old);
+  await play(
+    d,
+    old.story!.chapter.missions[4] as unknown as TravelMission,
+    'study',
+    false,
+    'sydney-first',
+  );
+  await d.study({
+    action: 'answer',
+    token: (await d.study()).active!.token,
+    answer: { text: 'If the ferry is suspended, we will postpone the outing.' },
+  });
+  const initial = d.state();
+  const review = (dim: string, op?: unknown) =>
+    d.engine.request<QuickReviewState>(
+      '/v1/reviews/quick?source=unified&target=' + dim + ':pattern.sydney.first',
+      op,
+    );
+  const text = "We'll put off the walk if the train isn't ";
+  for (const [dim, other] of [
+    ['grammar_production', 'writing'],
+    ['writing', 'grammar_production'],
+  ]) {
+    d.restart(old, initial);
+    const original = await review(dim);
+    assert.equal(original.exerciseId, 'sydney-first-confirm');
+    await review(dim, { action: 'draft', token: original.token, answer: { text } });
+    const peer = await review(other);
+    assert.equal(peer.exerciseId, original.exerciseId);
+    assert.notEqual(original.token, peer.token);
+    const result = await review(other, {
+      action: 'answer',
+      token: peer.token,
+      answer: { text: 'If the train is suspended, we will postpone the walk.' },
+    });
+    assert.equal(result.result?.outcome, 'target');
+    await review(other, { action: 'dismiss', token: peer.token });
+    assert.equal((await review(dim)).answer.text, text);
+    const state = d.state(),
+      backup = await d.engine.request('/v1/me/export');
+    for (const useImport of [false, true]) {
+      d.restart(pack, state);
+      if (useImport)
+        for (let n = 0; n < 2; n++) await d.engine.request('/v1/me/import', { backup });
+      for (let n = 0; n < 2; n++) {
+        const reopened = await review(dim);
+        assert.equal(reopened.exerciseId, original.exerciseId);
+        assert.equal(reopened.answer.text, text);
+        assert.equal(reopened.exercise.promptEs, original.exercise.promptEs);
+        assert.equal(reopened.result, undefined);
+        assert.deepEqual(d.state().attempts, state.attempts);
+        assert.equal(d.state().xp, state.xp);
+        assert.deepEqual(
+          d.state().chapterProgress!.australia.study!.risk,
+          state.chapterProgress!.australia.study!.risk,
+        );
+        const updated = await d.engine.request('/v1/me/export');
+        await d.engine.request('/v1/me/import', { backup: updated });
+        d.restart();
+      }
+    }
+  }
+});
+
+for (const [name, index, dim, bad, guide, partial, proper] of [
+  [
+    'first',
+    4,
+    'grammar_production',
+    'If the ferry will be suspended, we’ll postpone the outing.',
+    "We'll put off the trip if the bus service isn't operating.",
+    [
+      'Unless the train is running, we will postpone the walk.',
+      "Unless the lift is running, we'll put off the workshop.",
+    ],
+    [
+      "If the train service isn't operating, we'll postpone the walk.",
+      "We'll put off the workshop if the lift service is suspended.",
+    ],
+  ],
+  [
+    'gusts',
+    1,
+    'writing',
+    'Gusts will definitely occur at eleven.',
+    'Gusts may occur at ten.',
+    ['Gusts are possible at two.', 'Gusts are possible at noon.'],
+    ['Gusts might occur at two.', 'Gusts could occur at noon.'],
+  ],
+  [
+    'unknown',
+    1,
+    'writing',
+    'The ferry is definitely operating.',
+    'The bus might still be running.',
+    null,
+    ['The train might still be operating.', 'The lift could be running.'],
+  ],
+] as const)
+  test(
+    'Exhausted Sydney confirmations stay pending instead of offering an unavailable question · ' +
+      name,
+    async () => {
+      const d = device();
+      await play(d, missions[index], 'study', false, 'sydney-' + name);
+      const main = await d.study({
+        action: 'answer',
+        token: (await d.study()).active!.token,
+        answer: { text: bad },
+      });
+      const error = main.active!.result!.errorType!;
+      const skill = 'pattern.sydney.' + name,
+        key = dim + ':' + skill;
+      const url = '/v1/reviews/quick?source=unified&target=' + encodeURIComponent(key);
+      const review = (op?: unknown) => d.engine.request<QuickReviewState>(url, op);
+      const guided = await review();
+      assert.equal(
+        (await review({ action: 'answer', token: guided.token, answer: { text: guide } }))
+          .guidedSuccess,
+        true,
+      );
+      await review({ action: 'continue', token: guided.token });
+      const snapshot = d.state();
+      for (const answers of [partial, proper]) {
+        if (!answers) continue;
+        const v = device();
+        v.restart(pack, snapshot);
+        const quick = (op?: unknown) => v.engine.request<QuickReviewState>(url, op);
+        const mastery = () => getUnifiedMastery(v.state().unifiedLearning, skill, dim);
+        for (const [i, text] of answers.entries()) {
+          const q = await quick();
+          assert.equal(q.exerciseId, 'sydney-' + name + (i ? '-later' : '-confirm'));
+          if (answers === proper) await quick({ action: 'hint', token: q.token });
+          const res = await quick({ action: 'answer', token: q.token, answer: { text } });
+          assert.equal(res.result!.outcome, answers === proper ? 'target' : 'communication_only');
+          if (answers === proper) assert.equal(eventFor(v, q.token).independent, false);
+          await quick({ action: 'dismiss', token: q.token });
+        }
+        const backup = await v.engine.request('/v1/me/export');
+        await v.engine.request('/v1/me/import', { backup });
+        v.restart();
+        assert.deepEqual(mastery().pendingErrors, [error]);
+        const { reviews } = await v.engine.request<{
+          reviews: { key: string; canPractice: boolean; waitingForConfirmation?: boolean }[];
+        }>('/v1/reviews/today?source=unified&all=true');
+        const row = reviews.find((r) => r.key === key)!;
+        assert.equal(row.waitingForConfirmation, true);
+        assert.equal(row.canPractice, false);
+        assert.equal((await quick()).waitingForConfirmation, true);
+        assert.equal(
+          (await v.engine.request<QuickReviewState>(url + '&chapter=australia'))
+            .waitingForConfirmation,
+          true,
+        );
+        v.tick();
+        const next = await quick();
+        assert.equal(next.exerciseId, 'sydney-' + name + '-confirm');
+        assert.equal(
+          (await quick({ action: 'answer', token: next.token, answer: { text: proper[0] } })).result
+            ?.outcome,
+          'target',
+        );
+        assert.deepEqual(mastery().pendingErrors, []);
+      }
+    },
+  );
