@@ -18,6 +18,10 @@ const trips = ['the outing', 'the trip', 'the walk', 'the workshop'];
 const tripsEs = ['la salida', 'el viaje', 'la caminata', 'el taller'];
 const vehicle = (i: number) =>
   i ? [service[i]] : ['the ferry', 'the harbor ferry', 'the harbour ferry'];
+const namedServices = (i: number) => vehicle(i).map((name) => name + ' service');
+const serviceSubjects = (i: number) => [...vehicle(i), ...namedServices(i)];
+const serviceStatus = (i: number, status: string) =>
+  ['the service', ...namedServices(i)].map((subject) => subject + ' ' + status);
 const exposed = (i: number) =>
   i
     ? [places[i]]
@@ -99,7 +103,10 @@ const forecasts = (i: number) =>
   );
 const forecastFact = (i: number): Frame => [attribution(i), forecasts(i), ...location(i)];
 const uncertain = (i: number) =>
-  (i ? vehicle(i) : ['the ferry', 'the harbor ferry'])
+  // The shared English key already normalizes harbour to harbor.
+  // La clave compartida del inglés ya normaliza harbour como harbor.
+  serviceSubjects(i)
+    .filter((name) => !name.includes('harbour'))
     .flatMap((v) => [
       ...['might', 'may', 'could'].flatMap((modal) =>
         [' still be ', ' be '].flatMap((link) =>
@@ -116,19 +123,17 @@ const uncertain = (i: number) =>
         ? []
         : [
             'We should check the service before deciding.',
-            'We should check the ferry service before deciding.',
-            'The ferry service has not been confirmed.',
             'We need to confirm whether the service is running.',
             'We need to confirm whether the service is operating.',
           ],
     );
 const pendingFact = (i: number): Frame => [uncertain(i), ...location(i, true)];
 const sheltered = open(0).flatMap((p) => [cap(p) + ' is open.', cap(p) + ' is still open.']);
-// Each boundary accepts a complete supporting fact with its own place and source.
-// Cada límite admite un dato de apoyo completo con su propio lugar y fuente.
+// Supporting facts keep their own places and sources at any clause boundary.
+// Cada dato de apoyo conserva su lugar y su fuente en cualquier límite de cláusula.
 function withDetails(i: number, blocks: Frame[]) {
   if (i) return blocks.flat();
-  const boundary = blocks.length === 1 ? [[''], ['']] : [['']];
+  const boundary = [['']];
   return [...boundary, ...blocks.flatMap((block) => [...block, ...boundary])];
 }
 function reportMessage(i: number, details: Frame[], ...args: Parameters<typeof message>) {
@@ -407,10 +412,6 @@ replies(propose, 'Luz', [
     'Nos vendría bien descansar. Veamos las alternativas antes de decidir.',
   ],
 ]);
-const namedServices = (i: number) => vehicle(i).map((name) => name + ' service');
-const serviceSubjects = (i: number) => [...vehicle(i), ...namedServices(i)];
-const serviceStatus = (i: number, status: string) =>
-  ['the service', ...namedServices(i)].map((subject) => subject + ' ' + status);
 const stopped = (i: number) =>
   [...serviceSubjects(i), 'the service'].flatMap((v) => [
     v + ' is suspended',
@@ -787,7 +788,7 @@ export const notify = write(
     const forms: Frame[] = [];
     for (const [why, what] of [
       [
-        vehicle(i).flatMap((v) => [cap(v) + ' is running.', cap(v) + ' is operating.']),
+        serviceSubjects(i).flatMap((v) => [cap(v) + ' is running.', cap(v) + ' is operating.']),
         vehicle(i).map((v) => 'We agreed to take ' + v + '.'),
       ],
       [

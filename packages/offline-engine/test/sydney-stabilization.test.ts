@@ -1,3 +1,4 @@
+import { exerciseAnswerKey } from '@lingoquest/contracts';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
@@ -323,4 +324,38 @@ test('Sydney preserves all 624 reviewed answers and controls across 966 Story an
     { missed: [], advanced: [], diagnostics: [] },
   );
   assert.deepEqual([valid, controls, passes, blocks], [322, 302, 500, 466]);
+});
+
+test('Adjacent supporting facts cannot borrow qualifiers, repeat a kind or replace the main claim', () => {
+  const key = (text: string) =>
+    exerciseAnswerKey(
+      {
+        projectEnglish: true,
+        messageFrames: [[[''], ['The class starts at nine.'], ['']]],
+        messageDetails: [
+          [['The museum is open.'], ['', 'on Friday']],
+          [['The guide is available.'], ['', 'at noon']],
+        ],
+      },
+      text,
+    );
+  const main = 'The class starts at nine.',
+    a = 'The museum is open on Friday.',
+    b = 'The guide is available at noon.';
+  for (const good of [
+    [a, b, main],
+    [b, a, main],
+    [main, b, a],
+    [main, a, b],
+    [a, main, b],
+  ])
+    assert.equal(key(good.join(' ')), 'frame:0');
+  for (const bad of [
+    [a, b],
+    [main, a, a],
+    [main, a, 'The guide is available on Friday.'],
+    [main, b, 'The museum is closed.'],
+    [a, main, 'The guide is not available.'],
+  ])
+    assert.notEqual(key(bad.join(' ')), 'frame:0');
 });

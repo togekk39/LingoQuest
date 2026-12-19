@@ -46,6 +46,7 @@ import {
   challengeQuestionCount,
   challengeRequiredUnit,
   equivalentAnswerText,
+  feedbackExample,
   judgeAnswer,
   learningErrorSchema,
   matchesIntroductionName,
@@ -1087,6 +1088,12 @@ const quickCheckpointSchema = z
   })
   .strict();
 type QuickCheckpoint = z.infer<typeof quickCheckpointSchema>;
+function reviewQuestionForm(saved: QuickCheckpoint) {
+  return saved.reviewKey?.startsWith('grammar_production:') ||
+    saved.remediation?.error === 'question_order'
+    ? riskQuestionForm(saved.exerciseId)
+    : undefined;
+}
 export type QuickReviewState = QuickCheckpoint & {
   listeningItem?: Omit<ListeningItem, 'attemptScope'>;
   chapterId?: string;
@@ -1556,6 +1563,7 @@ export class OfflineEngine {
       listeningPrompt?: string;
       authored?: ChapterPractice;
       sources?: ReadonlyMap<string, ChapterPractice>;
+      questionForm?: ReturnType<typeof riskQuestionForm>;
       scenarioVerdict?: ScenarioVerdict;
     } = {},
   ) {
@@ -1594,7 +1602,7 @@ export class OfflineEngine {
             feedbackEs: 'Abre el encuentro para continuar esta conversación.',
           }
         : context.authored && exercise.id.startsWith('sydney-') && !exercise.ungradable
-          ? assessRisk(context.authored.step, parsed.answer)
+          ? assessRisk(context.authored.step, parsed.answer, context.questionForm)
           : context.authored && exercise.projectEnglish
             ? assessGallery(context.authored.step, parsed.answer)
             : context.authored && exercise.timelineEnglish
@@ -1774,6 +1782,18 @@ export class OfflineEngine {
         listeningPrompt: context.listening ? undefined : context.listeningPrompt,
       }),
     });
+    const finish = (result: AttemptResult) => {
+      const example = feedbackExample(result);
+      if (example && context.authored?.chapterId === 'australia' && exercise.projectEnglish) {
+        const receipt = state.unifiedLearning.evidence.at(-1);
+        if (receipt?.id === parsed.clientAttemptId) {
+          receipt.modelShownAt = now;
+          receipt.modelShownDigest = sha256Hex(example);
+        }
+      }
+      set(state.attempts, parsed.clientAttemptId, { fingerprint, result });
+      return result;
+    };
     const identityFeedback = `Usa tu propio nombre para presentarte: ${playerName}.`;
     const model =
       scenarioVerdict && !exercise.projectEnglish && !exercise.timelineEnglish
@@ -1825,8 +1845,7 @@ export class OfflineEngine {
         xpAwarded: 0,
         pending: false,
       };
-      set(state.attempts, parsed.clientAttemptId, { fingerprint, result });
-      return result;
+      return finish(result);
     }
     let unassisted = !parsed.hintUsed;
     if (learning && learning.skill !== 'speaking' && countLegacy) {
@@ -1936,8 +1955,7 @@ export class OfflineEngine {
       xpAwarded,
       pending: false,
     };
-    set(state.attempts, parsed.clientAttemptId, { fingerprint, result });
-    return result;
+    return finish(result);
   }
   private async dispatch(
     state: OfflineState,
@@ -3042,12 +3060,15 @@ export class OfflineEngine {
           );
         // Writing credit alone cannot confirm the requested grammar, even on a later review.
         // El crédito de escritura no confirma la gramática solicitada, ni en un repaso posterior.
-        const grammarReview =
-          saved.reviewKey?.startsWith('grammar_production:') ||
-          saved.remediation?.error === 'question_order';
-        const form = grammarReview ? riskQuestionForm(saved.exerciseId) : undefined;
+        const form = reviewQuestionForm(saved);
         const formHint = form?.feedback;
-        const requestedForm = saved.remediation?.phase !== 'support' && form?.prompt;
+        const requestedForm =
+          (form?.indirectOnly || saved.remediation?.phase !== 'support') && form?.prompt;
+        const prompt = form?.indirectOnly
+          ? exercise.promptEs
+              .replace(' Puedes hacer una pregunta directa o pedir confirmación.', '')
+              .replace('la playa sigue cerrado', 'la playa sigue cerrada')
+          : exercise.promptEs;
         const missingForm =
           formHint &&
           saved.result?.correct &&
@@ -3105,10 +3126,10 @@ export class OfflineEngine {
                   promptEs: `«${word.en}» significa «${word.es}». ${exercise.promptEs}`,
                 }
               : requestedForm
-                ? { ...exercise, promptEs: exercise.promptEs + ' ' + requestedForm }
+                ? { ...exercise, promptEs: prompt + ' ' + requestedForm }
                 : exercise,
           ),
-          situation: step?.situation ?? archivedStep?.situation,
+          situation: form?.indirectOnly ? undefined : (step?.situation ?? archivedStep?.situation),
           hintText: step?.hint ?? archivedStep?.hint,
           audio: step?.audio,
           listeningItem: reviewListeningItem(saved, exercise.id),
@@ -3317,6 +3338,7 @@ export class OfflineEngine {
                 undefined,
                 {
                   source: previous.reason === 'remediation' ? 'remediation' : 'review',
+                  questionForm: reviewQuestionForm(previous),
                   listening: previous.listening,
                   assistedListening: previous.guidedListening,
                   listeningPrompt: step?.audio,

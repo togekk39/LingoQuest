@@ -1,9 +1,14 @@
-import { attemptSchema, exercisePhraseKey, judgeAnswer } from '@lingoquest/contracts';
+import {
+  attemptSchema,
+  exercisePhraseKey,
+  feedbackExample,
+  judgeAnswer,
+} from '@lingoquest/contracts';
 import { sha256Hex } from '@lingoquest/course-pack';
 import type { OfflineState } from './index';
 import { getUnifiedMastery, unifiedMasteryKey, type LearningEvidence } from './learning-evidence';
 import type { ChapterPractice } from './learning-persistence';
-import { assessRisk } from './risk-assessment';
+import { assessRisk, riskQuestionForm } from './risk-assessment';
 import type { TravelExerciseStep } from './travel-content';
 
 // Compare the actual wording within a shared answer frame.
@@ -38,8 +43,9 @@ export function copiedSydneyExample(
           return objective && judgeAnswer(objective.exercise, { text: sentence }) === 'target';
         });
       }));
-  return prior.some((e) => {
-    if (!/^australia:(20|21|22|23|24)$/.test(e.materialVersion) || e.timestamp > now) return false;
+  return prior.some((e, index) => {
+    if (!/^australia:(20|21|22|23|24|25)$/.test(e.materialVersion) || e.timestamp > now)
+      return false;
     const recent = now - e.timestamp < 86_400_000;
     if (e.activity === 'introduced' && e.format === 'instruction')
       return (
@@ -60,7 +66,7 @@ export function copiedSydneyExample(
       if (e.modelShownDigest) {
         if (models.some((m) => sha256Hex(m) === e.modelShownDigest && copied(m))) return true;
       } else if (
-        e.materialVersion !== 'australia:24' &&
+        /^australia:(20|21|22|23)$/.test(e.materialVersion) &&
         ['closure', 'gusts', 'unknown'].includes(source.step.riskTurn)
       ) {
         // Only these prior fixed models have a verified fallback across the supported reports.
@@ -71,6 +77,36 @@ export function copiedSydneyExample(
       }
     }
     if (!recent) return false;
+    // Older versions marked automatic feedback on the next retry. Require both receipts.
+    // Las versiones anteriores marcaban el ejemplo en el reintento. Se exigen ambos registros.
+    if (
+      e.materialVersion !== 'australia:25' &&
+      !e.modelShownAt &&
+      (e.source === 'story' || e.source === 'study') &&
+      ['closure', 'gusts', 'unknown'].includes(source.step.riskTurn ?? '') &&
+      e.outcome !== 'target'
+    ) {
+      const failed = verifiedAttempt(e, attempts);
+      const example = failed && feedbackExample(failed.result);
+      if (example && source.step.exercise.acceptedAnswers.includes(example) && copied(example)) {
+        const retry = prior
+          .slice(index + 1)
+          .find(
+            (r) =>
+              r.source === e.source && r.exerciseId === e.exerciseId && r.activity === 'answer',
+          );
+        if (
+          retry?.retry &&
+          retry.aids.includes('answer_shown') &&
+          retry.materialId === e.materialId &&
+          retry.contextId === e.contextId &&
+          retry.timestamp >= e.timestamp &&
+          retry.timestamp <= now &&
+          verifiedAttempt(retry, attempts)
+        )
+          return true;
+      }
+    }
     // A recording alone does not establish that its transcript was displayed.
     // Escuchar la grabación no implica que se haya mostrado la transcripción.
     return (
@@ -106,7 +142,7 @@ function verifiedAttempt(event: LearningEvidence, attempts: OfflineState['attemp
 
 function candidate(event: LearningEvidence) {
   return (
-    /^australia:(20|21|22|23)$/.test(event.materialVersion) &&
+    /^australia:(20|21|22|23|24)$/.test(event.materialVersion) &&
     event.activity === 'answer' &&
     event.format === 'short_text' &&
     ['story', 'study', 'review', 'remediation'].includes(event.source) &&
@@ -114,7 +150,7 @@ function candidate(event: LearningEvidence) {
     !event.practiceKey &&
     !event.previousIdentity &&
     !event.languageOutcome &&
-    /^sydney-(closure|unknown|gusts|update|first|propose|request|dispatch|defend|trigger|askRoom|capacity|objection|announce|precaution|unless)(-(guided|confirm|later))?$/.test(
+    /^sydney-(closure|unknown|gusts|update|follow|notify|first|propose|request|dispatch|defend|trigger|askRoom|capacity|objection|announce|precaution|unless)(-(guided|confirm|later))?$/.test(
       event.exerciseId,
     ) &&
     ((event.outcome === 'target' && !event.error) ||
@@ -150,7 +186,8 @@ function restoreSydneyDrafts(state: OfflineState, exercises: ReadonlyMap<string,
     if (!saved?.reviewKey || !saved.exerciseId.startsWith('sydney-')) continue;
     const item = exercises.get(saved.exerciseId);
     if (
-      (item?.version !== 'australia:23' && item?.version !== 'australia:24') ||
+      !item ||
+      !/^australia:(23|24|25)$/.test(item.version) ||
       !item.reviewedDigest ||
       saved.lessonId !== item.step.lessonId
     )
@@ -230,7 +267,7 @@ export function migrateSydneyEvidence(
     const item = exercises.get(event.exerciseId);
     if (
       !item?.reviewedDigest ||
-      !/^australia:(21|22|23|24)$/.test(item.version) ||
+      !/^australia:(21|22|23|24|25)$/.test(item.version) ||
       Number(item.version.split(':')[1]) <= Number(event.materialVersion.split(':')[1]) ||
       item.step.lessonId !== event.materialId ||
       !item.step.exercise.projectEnglish ||
@@ -251,7 +288,23 @@ export function migrateSydneyEvidence(
       )
     )
       continue;
-    const verdict = assessRisk(item.step, input.answer);
+    // Only a targeted repair or its still-pending follow-up requires indirect word order.
+    // Solo la corrección específica o su seguimiento pendiente exigen la forma indirecta.
+    const indirectReview =
+      name === 'follow' &&
+      event.outcome === 'target' &&
+      ((event.source === 'remediation' && event.remediates?.includes('question_order')) ||
+        (event.source === 'review' &&
+          getUnifiedMastery(
+            { ...state.unifiedLearning, evidence: evidence.slice(0, index) },
+            item.step.exercise.skillId,
+            'grammar_production',
+          ).pendingErrors.includes('question_order')));
+    const verdict = assessRisk(
+      item.step,
+      input.answer,
+      indirectReview ? riskQuestionForm(event.exerciseId) : undefined,
+    );
     const previousIdentity = {
       targets: event.targets,
       error: event.error,

@@ -1,5 +1,4 @@
 import {
-  equivalentExerciseAnswer,
   exerciseAnswerKey,
   type Answer,
   type AnswerOutcome,
@@ -18,9 +17,12 @@ function matchingGroups(
   groups: readonly RpgAnswerEvidence[],
   text: string,
 ) {
-  return groups.filter(({ answers }) =>
-    answers.some((model) => equivalentExerciseAnswer(step.exercise, text, model)),
-  );
+  const key = exerciseAnswerKey(step.exercise, text);
+  return key
+    ? groups.filter(({ answers }) =>
+        answers.some((model) => exerciseAnswerKey(step.exercise, model) === key),
+      )
+    : [];
 }
 
 export function exactRpgAnswerEvidence(step: TravelExerciseStep) {

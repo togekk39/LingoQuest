@@ -1,4 +1,5 @@
 import {
+  createPhraseNormalizer,
   exercisePhraseKey,
   judgeAnswer,
   matchMessageFrame,
@@ -98,7 +99,7 @@ const repairs: Repair[] = [
     /\bunless (the (?:\w+ ){0,2}service) is not suspended\b/,
     'unless $1 is suspended',
   ],
-  ['risk_precaution', /\b(if|unless|when) it is suspended\b/, 'in case it is suspended'],
+  ['risk_precaution', /\b(?:if|unless|when)\b/, 'in case'],
   ['risk_status', /\b(?:delayed|canceled|cancelled|crowded)\b/, 'suspended'],
   ['risk_reverse', /\bis (?:running|operating|not suspended)\b/, 'is suspended'],
   ['risk_reverse', /\b(?:we will not|we would not|we should not) /, 'we will ', 'we should '],
@@ -157,6 +158,7 @@ export function riskQuestionForm(id: string) {
       };
     case 'sydney-follow':
       return {
+        indirectOnly: true,
         prompt: 'Usa una pregunta indirecta con if o whether.',
         feedback: 'Después de if o whether, coloca el sujeto antes de is.',
       };
@@ -181,7 +183,7 @@ export function riskFailure(
 }
 function diagnose(step: TravelExerciseStep, key: string): LearningError | undefined {
   const ex = step.exercise;
-  const norm = (s: string) => exercisePhraseKey(ex, s);
+  const norm = createPhraseNormalizer(ex);
   const frames =
     ex.messageFrames
       ?.slice(0, ex.acceptedAnswers.length)
@@ -311,7 +313,11 @@ function diagnose(step: TravelExerciseStep, key: string): LearningError | undefi
       return 'risk_trigger';
   }
 }
-export function assessRisk(step: TravelExerciseStep, answer: Answer): ScenarioVerdict {
+export function assessRisk(
+  step: TravelExerciseStep,
+  answer: Answer,
+  form?: ReturnType<typeof riskQuestionForm>,
+): ScenarioVerdict {
   const ex = step.exercise,
     raw = answer.text ?? '';
   let outcome = judgeAnswer(ex, answer);
@@ -342,5 +348,21 @@ export function assessRisk(step: TravelExerciseStep, answer: Answer): ScenarioVe
       : outcome === 'communication_only'
         ? ex.communicationOnly?.feedbackEs
         : undefined;
-  return { outcome, targets: rpgAnswerTargets(step, answer, outcome), feedbackEs };
+  const targets = rpgAnswerTargets(step, answer, outcome);
+  if (form?.indirectOnly) {
+    // The complete question must already match. Only the requested construction can repair order.
+    // Ya se verificó la pregunta completa. Solo la estructura pedida permite corregir el orden.
+    const indirect = (text: string) => /\b(?:if|whether)\b/.test(norm(text));
+    const model = ex.messageFrames?.[0]?.[0]?.find(indirect);
+    return {
+      outcome,
+      model,
+      feedbackEs,
+      targets:
+        outcome === 'target' && !indirect(raw)
+          ? targets.filter((t) => t.dimension !== 'grammar_production')
+          : targets,
+    };
+  }
+  return { outcome, targets, feedbackEs };
 }

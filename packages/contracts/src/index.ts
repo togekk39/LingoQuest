@@ -5,6 +5,7 @@ export {
   selectChallengeQuestions,
 } from './challenge-selection.ts';
 export {
+  createPhraseNormalizer,
   equivalentAnswerText,
   equivalentExerciseAnswer,
   exerciseAnswerKey,
@@ -422,6 +423,11 @@ export interface AttemptResult {
   errorType?: LearningError;
   xpAwarded: number;
   pending: false;
+}
+// Feedback automatically displays the supplied model on an unsuccessful attempt.
+// En un intento fallido, el comentario muestra automáticamente el modelo proporcionado.
+export function feedbackExample(result: AttemptResult) {
+  return !result.correct && result.acceptedAnswer ? result.acceptedAnswer : undefined;
 }
 export const answerOutcomeSchema = z.enum([
   'target',

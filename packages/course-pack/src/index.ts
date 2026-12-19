@@ -128,7 +128,7 @@ const reasonFact = z.object({ id: z.string().min(1).max(80), text: answerText })
 const messageFrames = z
   .array(
     z
-      .array(z.array(framePhrase).min(1).max(40))
+      .array(z.array(framePhrase).min(1).max(80))
       .min(1)
       .max(12)
       .refine((frame) => frame.some((slot) => !slot.includes(''))),

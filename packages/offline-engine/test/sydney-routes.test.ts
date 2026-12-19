@@ -194,7 +194,7 @@ test('Historical fixed report models and the identity of each Sydney review prom
       )
       .map((t) => [t.id, t.exercise.acceptedAnswers[0]]);
   assert.equal(models(story).length, 3);
-  for (const prior of [20, 21, 22, 23]) {
+  for (const prior of [20, 21, 22, 23, 24]) {
     const old = parseChapterPack(read(prior + '/australia.json'), 'australia').story!;
     assert.deepEqual(models(old), models(story));
     const prompts = (old.practice as TravelExerciseStep[]).filter(

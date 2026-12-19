@@ -7,7 +7,7 @@
     "textOnlyChallengeItems": 124
   },
   "baselineCatalog": "catalog-v16.json",
-  "currentCatalog": "catalog-v45.json",
+  "currentCatalog": "catalog-v46.json",
   "scope": {
     "inventoryBasis": "playback occurrences by material, entry point, speaker, and text",
     "measuresAreStatic": true,
@@ -4756,20 +4756,20 @@
         }
       },
       "australia": {
-        "coreRevision": 24,
-        "materialRevision": 24,
-        "coreBytes": 1403596,
+        "coreRevision": 25,
+        "materialRevision": 25,
+        "coreBytes": 1431852,
         "embeddedClips": 0,
         "voiceAssets": 423,
         "voiceAssetIdentities": 426,
         "uniqueVoiceFiles": 424,
         "deliveryChunks": 11,
-        "totalDownloadBytes": 11287041,
+        "totalDownloadBytes": 11315301,
         "voicePack": {
           "id": "australia",
-          "revision": 7,
-          "sizeBytes": 326453,
-          "sha256": "873af2d7fe2e1061f039c73998b06a0152a27c2c9f3a594dd27743042a42fe98",
+          "revision": 8,
+          "sizeBytes": 326457,
+          "sha256": "fd322bd44b6339054a6de643eb7a6f534d190289dcd4c62f723d7dfff996431d",
           "totalAssetBytes": 9556992
         }
       },

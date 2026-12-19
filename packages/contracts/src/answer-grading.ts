@@ -497,10 +497,31 @@ export function exercisePhraseKey(exercise: Equivalence, text: string) {
     .replace(/ +/g, ' ');
 }
 
+// Reuse normalized authored phrases only within this comparison, never across submissions.
+// Se reutilizan las frases normalizadas solo en esta comparación, nunca entre respuestas.
+export function createPhraseNormalizer(exercise: Equivalence) {
+  if (!exercise.messageDetails) return (phrase: string) => exercisePhraseKey(exercise, phrase);
+  const phrases = new Map<string, string>();
+  return (phrase: string) => {
+    const prior = phrases.get(phrase);
+    if (prior !== undefined) return prior;
+    const normalized = exercisePhraseKey(exercise, phrase);
+    phrases.set(phrase, normalized);
+    return normalized;
+  };
+}
+function comparisonKeys(exercise: Equivalence) {
+  const normalize = createPhraseNormalizer(exercise);
+  return (text: string) => answerKey(exercise, text, normalize);
+}
+
 // Match a complete sequence of clauses in one frame. Alternatives cannot cross branches.
 // Compara una secuencia completa de cláusulas. Las alternativas no se mezclan entre rutas.
 export function exerciseAnswerKey(exercise: Equivalence, text: string) {
-  const key = exercisePhraseKey(exercise, text);
+  return comparisonKeys(exercise)(text);
+}
+function answerKey(exercise: Equivalence, text: string, normalize: (phrase: string) => string) {
+  const key = normalize(text);
   const mixed = mixedIntent(exercise);
   const frames =
     exercise.messageFrames ??
@@ -511,13 +532,7 @@ export function exerciseAnswerKey(exercise: Equivalence, text: string) {
       : undefined);
   if (!key || !frames) return key;
   return (
-    matchMessageFrame(
-      key,
-      frames,
-      (phrase) => exercisePhraseKey(exercise, phrase),
-      mixed,
-      exercise.messageDetails,
-    ) ||
+    matchMessageFrame(key, frames, normalize, mixed, exercise.messageDetails) ||
     (exercise.projectEnglish ||
     exercise.timelineEnglish ||
     exercise.lodgingEnglish ||
@@ -553,27 +568,35 @@ function locatedPhrases(phrase: string, places: string[]) {
 export function matchMessageFrame(
   key: string,
   frames: string[][][],
-  normalize: (phrase: string) => string,
+  norm: (phrase: string) => string,
   optionalQuestions = false,
   details?: string[][][],
 ) {
-  const normalized = new Map<string, string>();
-  const norm = (value: string) => {
-    if (!details) return normalize(value);
-    let result = normalized.get(value);
-    if (result === undefined) {
-      result = normalize(value);
-      normalized.set(value, result);
-    }
-    return result;
-  };
   function consume(frame: string[][], remaining: Set<string>, main: boolean) {
     for (let i = 0; i < frame.length; i++) {
       const alternatives = frame[i];
       if (main && details && alternatives.length === 1 && alternatives[0] === '') {
+        // Consume distinct complete details in any order at this boundary. The pack allows
+        // up to eight kinds. Merge paths with the same consumed kinds and remaining text.
+        // Se admiten detalles completos distintos en cualquier orden en este límite. El paquete
+        // permite hasta ocho tipos. Se agrupan las rutas con los mismos tipos y texto restante.
         const next = new Set(remaining);
-        for (const detail of details)
-          for (const suffix of consume(detail, remaining, false)) next.add(suffix);
+        const paths = new Map<number, Set<string>>([[0, remaining]]);
+        for (const [used, suffixes] of paths) {
+          for (const [index, detail] of details.entries()) {
+            const bit = 1 << index;
+            if (used & bit) continue;
+            const rest = consume(detail, suffixes, false);
+            for (const suffix of rest) {
+              next.add(suffix);
+              if (!suffix) continue;
+              const key = used | bit;
+              const pending = paths.get(key);
+              if (pending) pending.add(suffix);
+              else paths.set(key, new Set([suffix]));
+            }
+          }
+        }
         remaining = next;
         continue;
       }
@@ -627,8 +650,9 @@ export function matchMessageFrame(
 }
 
 export function equivalentExerciseAnswer(exercise: Equivalence, answer: string, model: string) {
-  const key = exerciseAnswerKey(exercise, answer);
-  return !!key && key === exerciseAnswerKey(exercise, model);
+  const keyOf = comparisonKeys(exercise);
+  const key = keyOf(answer);
+  return !!key && key === keyOf(model);
 }
 
 export function spellingModel(name: string) {
@@ -748,9 +772,9 @@ export function judgeAnswer(
   const normalized = mixed ? response.normalize('NFKC') : response;
   if (mixed && /¿(?!\s*(?:could|would|is there|when will)\b)/i.test(normalized))
     return 'ungradable';
-  const submitted = exerciseAnswerKey(exercise, response);
-  const matches = (model: string) =>
-    !!submitted && submitted === exerciseAnswerKey(exercise, model);
+  const keyOf = comparisonKeys(exercise);
+  const submitted = keyOf(response);
+  const matches = (model: string) => !!submitted && submitted === keyOf(model);
   if (exercise.acceptedAnswers.some(matches)) return 'target';
   if (exercise.communicationOnly?.answers.some(matches)) return 'communication_only';
   // A misplaced mark can explain a mismatch, but removing it cannot earn credit.
