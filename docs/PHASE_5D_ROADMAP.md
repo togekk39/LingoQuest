@@ -139,7 +139,8 @@ The goals are unchanged. Story and Study open the same reviewed foundation mater
 | 5D-5A.3 · B2 · Sydney | Catalog v44 · Core 23 and Voice 6. Candidate 16 awaits independent acceptance. |
 | 5D-5A.4 · B2 · Sydney | [Audit complete and matrix frozen](PHASE_5D_ENGLISH_AUDIT.md). |
 | 5D-5A.5 · B2 · Sydney | [Implemented shared clause matching and review continuity](PHASE_5D_SYDNEY_VALIDATION.md). Catalog v45, Core 24 and Voice 7. |
-| 5D-5A.6 · B2 · Sydney | [Cross-chapter and compatibility replay complete](PHASE_5D_SYDNEY_VALIDATION.md). Check CI and APK against the candidate commit. Independent acceptance pending. |
+| 5D-5A.6 · B2 · Sydney | Compatibility checks passed on `66224f62`. The subsequent review identified five defects. |
+| 5D-5A.7 · B2 · Sydney | [Grading and evidence corrections](PHASE_5D_SYDNEY_VALIDATION.md). Catalog v46, Core 25 and Voice 8. Independent acceptance remains pending. |
 | 5D-5 · B2                         | On hold. Develop Wellington, Nairobi, Cape Town and Antarctica. Check source use, qualification, negotiation and the independent final report.                                                                                                                                                                                                                                                                                   |
 | 5D-6 · Final verification         | Reconcile the matrix against implementation and evidence for all 83 goals. Check route continuity, pack compatibility and each CEFR band's claims against its assessed Can-do descriptors.                                                                                                                                                                                                                                      |
 
