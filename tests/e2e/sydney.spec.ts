@@ -271,6 +271,16 @@ for (const [task, missionIndex, error, bad, support, one, two, confirmation] of 
     "Unless the lift is running, we'll put off the workshop.",
     "If the train service isn't operating, we'll postpone the walk.",
   ],
+  [
+    'follow',
+    2,
+    'question_order',
+    'Could you tell me whether is the exposed section still closed?',
+    'Could you tell me whether the bridge is still closed?',
+    'Is the beach still closed?',
+    'Is the park still closed?',
+    'Could you confirm if the beach is still closed?',
+  ],
 ] as const)
   test(
     'Sydney keeps a fresh grammar check pending offline when both messages earn only writing credit · ' +
@@ -317,7 +327,7 @@ for (const [task, missionIndex, error, bad, support, one, two, confirmation] of 
         const feedback = page.getByTestId('answer-feedback');
         await expect(feedback).toContainText('Lograste comunicarte');
         await expect(feedback).toContainText(
-          task === 'askRoom' ? 'Aún falta comprobar' : 'Usa if con presente',
+          task === 'first' ? 'Usa if con presente' : 'Aún falta comprobar',
         );
         await expect(feedback).not.toContainText('¡Muy bien!');
         expect(await grammar()).toMatchObject({

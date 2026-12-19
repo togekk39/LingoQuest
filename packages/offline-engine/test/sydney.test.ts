@@ -1044,6 +1044,15 @@ for (const [name, index, bad, support, alternate, other, proper] of [
     'Is there a ground floor entrance in the school?',
     'Does the library have seats?',
   ],
+  [
+    'follow',
+    2,
+    'Could you tell me whether is the exposed section still closed?',
+    'Could you tell me whether the bridge is still closed?',
+    'Is the beach still closed?',
+    'Is the park still closed?',
+    'Could you confirm if the beach is still closed?',
+  ],
 ] as const)
   test(
     'Sydney distinguishes writing from grammar in fresh and delayed confirmations · ' + name,
@@ -1075,7 +1084,14 @@ for (const [name, index, bad, support, alternate, other, proper] of [
         assert.equal(next.exerciseId, id + suffix);
         assert.equal(next.remediation?.phase, 'confirmation');
         assert.equal(next.explanation, undefined);
-        assert.match(next.exercise.promptEs, name === 'request' ? /is running/ : /Does y have/);
+        assert.match(
+          next.exercise.promptEs,
+          name === 'request'
+            ? /is running/
+            : name === 'follow'
+              ? /indirecta con if o whether/
+              : /Does y have/,
+        );
         const result = await respond(next.token, text);
         assert.equal(result.result?.outcome, 'communication_only');
         assert.equal(result.result?.correct, false);
@@ -1092,7 +1108,7 @@ for (const [name, index, bad, support, alternate, other, proper] of [
         await review({ action: 'dismiss', token: next.token });
         next = await review();
       }
-      if (name === 'askRoom') {
+      if (name === 'askRoom' || name === 'follow') {
         assert.equal(next.waitingForConfirmation, true);
         const { reviews } = await d.engine.request<{
           reviews: { key: string; waitingForConfirmation?: boolean; canPractice: boolean }[];
@@ -1434,5 +1450,125 @@ test('Core 20 capacity drafts follow the corrected skill without replacing a mov
     );
     assert.deepEqual(d.state().attempts, snapshot.attempts);
     assert.equal(d.state().xp, snapshot.xp);
+  }
+});
+
+for (const source of ['study', 'story'] as const)
+  test(
+    'Automatic feedback counts as a displayed example across Sydney turns · ' + source,
+    async () => {
+      const d = device();
+      if (source === 'story') await play(d, missions[0], source);
+      await play(d, missions[1], source, false, 'sydney-closure');
+      const path = d[source];
+      const shown: string[] = [];
+      const retries = [
+        'The exposed part of the trail has been closed.',
+        'At eleven, gusts may occur in Sydney.',
+        'The harbor ferry from Circular Quay could be operating.',
+      ];
+      const wrong = [
+        'The exposed section might be closed.',
+        'Gusts will definitely occur at eleven.',
+        'The ferry is definitely running.',
+      ];
+      for (const [i, text] of wrong.entries()) {
+        const { token } = (await path()).active!;
+        const first = await path({ action: 'answer', token, answer: { text } });
+        const example = first.active!.result!.acceptedAnswer!;
+        assert.ok(example);
+        assert.equal(first.active?.result?.correct, false);
+        shown.push(example);
+        const retry = (await path({ action: 'retry', token })).active!.token;
+        const result = await path({ action: 'answer', token: retry, answer: { text: retries[i] } });
+        assert.equal(result.active?.result?.outcome, 'target');
+        assert.equal(eventFor(d, retry).modelShownAt, undefined);
+        await path({ action: 'advance', token: retry });
+      }
+      const before = d.state();
+      for (const [parts, independent] of [
+        [[shown[1], shown[0], shown[2]], false],
+        [[retries[2], shown[0], retries[1]], false],
+        [retries, true],
+        [shown, true],
+      ] as const) {
+        if (parts === shown) d.tick();
+        d.restart(pack, before);
+        const { token, stepId } = (await path()).active!;
+        assert.equal(stepId, 'sydney-update');
+        const text = parts.join(' ');
+        const result = await path({ action: 'answer', token, answer: { text } });
+        assert.equal(result.active?.result?.outcome, 'target');
+        const backup = await d.engine.request('/v1/me/export');
+        for (let i = 0; i < 2; i++) await d.engine.request('/v1/me/import', { backup });
+        d.restart();
+        assert.equal((await path()).risk?.history.at(-1)?.answer, text);
+        const event = eventFor(d, token);
+        assert.equal(event.independent, independent, text);
+        assert.deepEqual(event.aids, independent ? [] : ['answer_shown']);
+        const m = getUnifiedMastery(d.state().unifiedLearning, 'pattern.sydney.update', 'writing');
+        assert.deepEqual(
+          [m.independentSuccesses, m.assistedSuccesses],
+          [Number(independent), Number(!independent)],
+        );
+      }
+    },
+  );
+
+test('Core 24 restores writing and indirect grammar separately without changing attempts or XP', async () => {
+  const rows: typeof frozen = JSON.parse(
+    readFileSync(new URL('./sydney-core24.json', import.meta.url), 'utf8'),
+  );
+  const d = device();
+  d.tick();
+  d.tick();
+  await d.study();
+  const saved = d.state();
+  for (const { event, attempt } of rows) {
+    saved.unifiedLearning.evidence.push(event);
+    saved.attempts[event.id] = attempt;
+  }
+  const find = (id: string) =>
+    eventFor(d, rows.find((r) => r.event.exerciseId === 'sydney-' + id)!.event.id);
+  for (const intact of [true, false]) {
+    const initial = structuredClone(saved);
+    if (!intact)
+      for (const { event } of rows)
+        if (event.outcome === 'context_mismatch') delete initial.attempts[event.id];
+    d.restart(pack, initial);
+    await d.study();
+    const baseline = d.state();
+    const backup = await d.engine.request('/v1/me/export');
+    for (let i = 0; i < 2; i++) {
+      await d.engine.request('/v1/me/import', { backup });
+      d.restart();
+      await d.study();
+      assert.deepEqual(d.state().attempts, initial.attempts);
+      assert.equal(d.state().xp, initial.xp);
+      assert.deepEqual(d.state().unifiedLearning.evidence, baseline.unifiedLearning.evidence);
+      assert.equal(find('update').independent, !intact);
+      assert.deepEqual(find('update').aids, intact ? ['answer_shown'] : []);
+      assert.equal(find('closure').error, 'risk_probability');
+      for (const suffix of ['confirm', 'later']) {
+        const receipt = find('follow-' + suffix);
+        assert.deepEqual(receipt.targets, [
+          { targetId: 'pattern.sydney.follow', dimension: 'writing' },
+        ]);
+        assert.equal(receipt.previousIdentity?.targets.length, 2);
+      }
+      const grammar = getUnifiedMastery(
+        d.state().unifiedLearning,
+        'pattern.sydney.follow',
+        'grammar_production',
+      );
+      assert.equal(grammar.independentSuccesses, 0);
+      assert.deepEqual(grammar.pendingErrors, ['question_order']);
+      assert.equal(grammar.transfer, 'unverified');
+      assert.equal(
+        getUnifiedMastery(d.state().unifiedLearning, 'pattern.sydney.follow', 'writing')
+          .independentSuccesses,
+        2,
+      );
+    }
   }
 });
