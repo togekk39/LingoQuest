@@ -503,7 +503,8 @@ export function exercisePhraseKey(exercise: Equivalence, text: string) {
 // Reuse normalized authored phrases only within this comparison, never across submissions.
 // Se reutilizan las frases normalizadas solo en esta comparación, nunca entre respuestas.
 export function createPhraseNormalizer(exercise: Equivalence) {
-  if (!exercise.messageDetails) return (phrase: string) => exercisePhraseKey(exercise, phrase);
+  if (!exercise.messageDetails && !(exercise.projectEnglish && exercise.messageFrames))
+    return (phrase: string) => exercisePhraseKey(exercise, phrase);
   const phrases = new Map<string, string>();
   return (phrase: string) => {
     const prior = phrases.get(phrase);
@@ -579,14 +580,21 @@ export function matchMessageFrame(
     for (let i = 0; i < frame.length; i++) {
       const alternatives = frame[i];
       const following = frame[i + 1];
-      const places =
+      const placeSlot =
         details &&
         following?.[0] === '' &&
         following.length > 1 &&
         following.slice(1).every((p) => /^(at|from|in|on) /i.test(p))
-          ? following.map(norm)
+          ? following
           : undefined;
-      if (places) i++;
+      if (placeSlot) i++;
+      // Generate a placement only for phrases present in this answer. The full fact must still match.
+      // Solo se generan posiciones de los lugares presentes. Todavía debe coincidir el dato completo.
+      const places = placeSlot
+        ?.slice(1)
+        .map(norm)
+        .filter((place) => key.includes(place));
+
       const next = new Set<string>();
       for (const phrase of alternatives) {
         if (phrase === '') {
@@ -606,7 +614,7 @@ export function matchMessageFrame(
               return true;
             });
             if (matched) next.add(words.slice(at).join(' '));
-          } else if (places) {
+          } else if (places?.length) {
             if (
               rest !== part &&
               !rest.startsWith(part.split(' ', 1)[0] + ' ') &&

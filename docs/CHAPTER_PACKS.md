@@ -529,3 +529,18 @@ npm run voices:verify
 npm run packs:chapters -- --verify
 npm run sydney:verify
 ```
+
+### Sydney · Catalog v47
+
+Commit `6ce89970` reproduces v46. Use Phase 5D-5A.8 with the published files through v46 to build v47. Only the Australia entry changes. Core 26 retains reference card 19. Voice 9 reuses all 11 chunks across cores 19 through 26. Keep all earlier files. See [verification](PHASE_5D_SYDNEY_VALIDATION.md).
+
+```sh
+CHAPTER_PACK_REVISION=26 npm run packs:chapters -- --chapter=australia --core-only
+npx tsx scripts/publish-compatible-voice.ts australia 26 9
+npm run voices:audit
+npx tsx scripts/sydney-validation.ts
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+npm run sydney:verify
+```
