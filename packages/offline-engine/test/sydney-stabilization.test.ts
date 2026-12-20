@@ -353,9 +353,90 @@ test('Adjacent supporting facts cannot borrow qualifiers, repeat a kind or repla
   for (const bad of [
     [a, b],
     [main, a, a],
+    [a, main, 'The museum is open.'],
+    ['The guide is available.', main, b],
+    ['The museum is open.', 'On Friday, the guide is available.', main],
+    ['The museum is open;', 'on Friday the guide is available.', main],
     [main, a, 'The guide is available on Friday.'],
     [main, b, 'The museum is closed.'],
     [a, main, 'The guide is not available.'],
   ])
     assert.notEqual(key(bad.join(' ')), 'frame:0');
+});
+
+test('The 298 independent Core 25 cases preserve meaning, feedback and 308 transitions', () => {
+  const rows: {
+    id: string;
+    turn: string;
+    text: string;
+    expected: 'yes' | 'no';
+    diag: string | null;
+  }[] = JSON.parse(readFileSync(new URL('./sydney-boundaries.json', import.meta.url), 'utf8'));
+  assert.equal(
+    createHash('sha256')
+      .update(JSON.stringify(rows, null, 1) + '\n')
+      .digest('hex'),
+    '97bf3a5a7f03a83dbda22476278753a3ce17267af9bb2e71d939b4b327fe806e',
+  );
+  assert.equal(new Set(rows.map((row) => row.text)).size, 256);
+  let valid = 0,
+    blocked = 0,
+    diagnostics = 0,
+    advanced = 0,
+    stopped = 0;
+  const errors: string[] = [];
+  for (const { id, turn, text, expected, diag } of rows) {
+    const step = items.get('sydney-' + turn)!;
+    const answer = { text };
+    const verdict = assessRisk(step, answer);
+    const good = expected === 'yes';
+    if (good) valid++;
+    else blocked++;
+    if ((verdict.outcome === 'target') !== good) errors.push(id + ' ' + verdict.outcome);
+    if (diag) {
+      diagnostics++;
+      const grammar = diag === 'question_order';
+      if (
+        verdict.error !== diag ||
+        verdict.outcome !== (grammar ? 'incorrect' : 'context_mismatch') ||
+        verdict.targets?.map((t) => t.dimension).join(' ') !==
+          (grammar ? 'grammar_production' : 'writing')
+      )
+        errors.push(id + ' expected ' + diag + ', got ' + verdict.error);
+    }
+    if (!step.riskTurn) continue;
+    for (const [i, path] of paths.entries()) {
+      const previous = path.get(step.id)!;
+      const snapshot = structuredClone(previous);
+      const next = evaluateRisk(previous, facts, step, answer, !!i);
+      assert.deepEqual(previous, snapshot, id);
+      if (!!next.state !== good) errors.push(id + ' transition ' + i);
+      if (next.state) {
+        advanced++;
+        assert.equal(next.state.history.at(-1)?.answer, text, id);
+        assert.equal(next.state.history.length, previous.history.length + 1, id);
+      } else stopped++;
+    }
+  }
+  assert.deepEqual(errors, []);
+  assert.deepEqual([valid, blocked, diagnostics, advanced, stopped], [149, 149, 60, 154, 154]);
+});
+
+test('A complete supporting fact is used once across the entire report', () => {
+  const support = 'The sheltered trail is open.';
+  for (const turn of ['closure', 'update']) {
+    const step = items.get('sydney-' + turn)!;
+    const main = step.exercise.acceptedAnswers[0];
+    for (const [i, path] of paths.entries()) {
+      const previous = path.get(step.id)!;
+      for (const text of [
+        support + ' ' + main + ' ' + support,
+        support + ' ' + support + ' ' + main,
+        support + ' ' + main + ' The sheltered path is still open.',
+      ]) {
+        assert.equal(evaluateRisk(previous, facts, step, { text }, !!i).state, undefined, text);
+      }
+      assert.ok(evaluateRisk(previous, facts, step, { text: support + ' ' + main }, !!i).state);
+    }
+  }
 });

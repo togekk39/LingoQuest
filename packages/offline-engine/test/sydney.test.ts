@@ -1572,3 +1572,145 @@ test('Core 24 restores writing and indirect grammar separately without changing 
     }
   }
 });
+
+const followSkill = 'pattern.sydney.follow';
+function assertIndirectPending(d: Device, count: number) {
+  const { unifiedLearning: saved } = d.state();
+  const grammar = getUnifiedMastery(saved, followSkill, 'grammar_production');
+  assert.deepEqual(grammar.pendingErrors, ['question_order']);
+  assert.equal(grammar.independentSuccesses, 0);
+  assert.equal(grammar.transfer, 'unverified');
+  const writing = getUnifiedMastery(saved, followSkill, 'writing');
+  assert.equal(writing.independentSuccesses, count);
+  if (count === 2) assert.equal(writing.transfer, 'verified');
+}
+for (const continued of [false, true]) {
+  test(
+    'Switching to writing preserves indirect order before and after delayed review · continue ' +
+      continued,
+    async () => {
+      const d = device();
+      const review = (dim: string, op?: unknown) =>
+        d.engine.request<QuickReviewState>(
+          '/v1/reviews/quick?source=unified&chapter=australia&target=' +
+            encodeURIComponent(dim + ':' + followSkill),
+          op,
+        );
+      const grammar = 'grammar_production';
+      await play(d, missions[2], 'study', false, 'sydney-follow');
+      await d.study({
+        action: 'answer',
+        token: (await d.study()).active!.token,
+        answer: { text: 'Could you confirm if is the exposed section still closed?' },
+      });
+      const guided = await review(grammar);
+      assert.equal(
+        (
+          await review(grammar, {
+            action: 'answer',
+            token: guided.token,
+            answer: { text: 'Can you confirm whether the bridge is still closed?' },
+          })
+        ).guidedSuccess,
+        true,
+      );
+      if (continued) await review(grammar, { action: 'continue', token: guided.token });
+      assertIndirectPending(d, 0);
+      for (const [i, place] of ['beach', 'park'].entries()) {
+        if (i) d.tick();
+        const p = await review('writing');
+        assert.equal(p.exerciseId, i ? 'sydney-follow-later' : 'sydney-follow-confirm');
+        assert.match(p.exercise.promptEs, /Puedes hacer una pregunta directa/);
+        const result = await review('writing', {
+          action: 'answer',
+          token: p.token,
+          answer: { text: 'Is the ' + place + ' still closed?' },
+        });
+        assert.equal(result.result?.outcome, 'target');
+        assert.deepEqual(eventFor(d, p.token).targets, [
+          { targetId: followSkill, dimension: 'writing' },
+        ]);
+        await review('writing', { action: 'dismiss', token: p.token });
+        const backup = await d.engine.request('/v1/me/export');
+        await d.engine.request('/v1/me/import', { backup });
+        d.restart();
+        await d.study();
+        assertIndirectPending(d, i + 1);
+      }
+    },
+  );
+}
+
+test('Core 25 repairs only verified credit and preserves the original answers through repeated imports', async () => {
+  const rows: typeof frozen = ['sydney-core25', 'sydney-core25-facts'].flatMap((file) =>
+    JSON.parse(readFileSync(new URL('./' + file + '.json', import.meta.url), 'utf8')),
+  );
+  const d = device();
+  d.tick();
+  d.tick();
+  await d.study();
+  const saved = d.state();
+  for (const { event, attempt } of rows) {
+    saved.unifiedLearning.evidence.push(event);
+    saved.attempts[event.id] = attempt;
+  }
+  const reports = rows.filter(({ event }) => event.exerciseId === 'sydney-closure');
+  assert.equal(reports.length, 4);
+  for (const intact of [true, false]) {
+    const initial = structuredClone(saved);
+    if (!intact) delete initial.attempts[reports[0].event.id];
+    d.restart(pack, initial);
+    await d.study();
+    const stable = d.state();
+    const backup = await d.engine.request('/v1/me/export');
+    for (let n = 0; n < 2; n++) {
+      await d.engine.request('/v1/me/import', { backup });
+      d.restart();
+      await d.study();
+      assert.deepEqual(d.state().attempts, initial.attempts);
+      assert.equal(d.state().xp, initial.xp);
+      assert.deepEqual(d.state().unifiedLearning.evidence, stable.unifiedLearning.evidence);
+      assertIndirectPending(d, 2);
+      for (const { event } of rows.filter(
+        ({ event }) => event.exerciseId.startsWith('sydney-follow-') && event.independent,
+      )) {
+        const receipt = eventFor(d, event.id);
+        assert.deepEqual(receipt.previousIdentity?.targets, event.targets);
+        assert.deepEqual(receipt.targets, [{ targetId: followSkill, dimension: 'writing' }]);
+      }
+      for (const [i, { event }] of reports.entries()) {
+        const receipt = eventFor(d, event.id);
+        if (i >= 2 || (!intact && i === 0)) {
+          assert.deepEqual(receipt, event);
+          continue;
+        }
+        assert.deepEqual(receipt.previousIdentity?.targets, event.targets);
+        assert.equal(receipt.outcome, 'target');
+        assert.equal(receipt.languageOutcome, 'ungradable');
+        assert.deepEqual(receipt.targets, []);
+        assert.equal(receipt.independent, false);
+      }
+    }
+  }
+});
+
+test('An exact closure from the displayed reading is accepted as assisted in Study and Story', async () => {
+  for (const source of ['study', 'story'] as const) {
+    const d = device();
+    if (source === 'story') await play(d, missions[0], source);
+    await play(d, missions[1], source, false, 'sydney-closure');
+    const token = (await d[source]()).active!.token;
+    const text = 'The exposed section is closed until further notice.';
+    const next = await d[source]({ action: 'answer', token, answer: { text } });
+    assert.equal(next.active?.result?.outcome, 'target');
+    assert.equal(next.risk?.history.at(-1)?.answer, text);
+    const event = eventFor(d, token);
+    assert.equal(event.independent, false);
+    assert.deepEqual(event.aids, ['answer_shown']);
+    assert.equal(
+      getUnifiedMastery(d.state().unifiedLearning, 'pattern.sydney.closure', 'writing')
+        .independentSuccesses,
+      0,
+    );
+  }
+});
