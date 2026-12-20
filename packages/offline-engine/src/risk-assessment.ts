@@ -21,6 +21,8 @@ const repairs: Repair[] = [
     /\bthe (group|team|class|crew) (?:is not tired|cannot participate|is unable to participate)\b/,
     'the $1 is tired',
   ],
+  ['risk_status', /\b(remains|is still) (?:closed|open)\b/, '$1 open', '$1 closed'],
+  ['risk_alternative', /\b(is|'s) suspended\b/, '$1 running'],
   ['risk_double', /\bbut /, ''],
   ['risk_first', /\bwill (?:be|is) (suspended|running|not running|not operating)\b/, 'is $1'],
   ['risk_first', /\bif (the \w+) will (change|close|stop)\b/, 'if $1 $2s'],

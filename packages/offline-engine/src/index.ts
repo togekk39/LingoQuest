@@ -4,7 +4,8 @@ import {
   hasSydneyCorrections,
   migrateSydneyEvidence,
   copiedSydneyExample,
-  pendingIndirectOrder,
+  recordSydneyTranscript,
+  requiresIndirectOrder,
 } from './sydney-history';
 import { riskModelIndex } from './risk';
 import { assessRisk, riskQuestionForm, indirectQuestion } from './risk-assessment';
@@ -1697,7 +1698,7 @@ export class OfflineEngine {
     if (
       context.authored?.chapterId === 'australia' &&
       context.sources &&
-      parsed.answer.text &&
+      !supports.has('transcript') &&
       (outcome === 'target' || outcome === 'communication_only') &&
       copiedSydneyExample(
         state.unifiedLearning.evidence,
@@ -1742,12 +1743,12 @@ export class OfflineEngine {
           : context.authored?.step.targets
             ? rpgAnswerTargets(context.authored.step, parsed.answer, outcome, errorType)
             : exerciseEvidenceTargets(exercise, lesson.id, parsed.answer);
-    // A direct question can succeed in writing without resolving an indirect-order error.
-    // Una pregunta directa puede valer en escritura sin resolver el error de orden indirecto.
+    // A direct question can earn writing credit throughout indirect-question repair and transfer.
+    // La pregunta directa puede valer en escritura durante la corrección y la transferencia de la indirecta.
     const writingOnly =
       correct &&
       context.authored &&
-      pendingIndirectOrder(state.unifiedLearning, context.authored.step) &&
+      requiresIndirectOrder(state.unifiedLearning, context.authored.step) &&
       !indirectQuestion(exercisePhraseKey(exercise, parsed.answer.text ?? ''));
     const actualAlternative =
       !exercise.transportForms &&
@@ -2275,6 +2276,7 @@ export class OfflineEngine {
         )
           return;
       }
+      const revealTranscript = input.action === 'transcript' && !travel.active?.transcript;
       updateTravel(
         travel,
         input,
@@ -2396,6 +2398,15 @@ export class OfflineEngine {
         },
         studySnapshot,
       );
+      const current = travel.active;
+      if (revealTranscript && current?.transcript && current.stepId)
+        recordSydneyTranscript(
+          state.unifiedLearning,
+          adventure?.exercises.get(current.stepId),
+          source,
+          current.token,
+          now,
+        );
     };
     if (route.startsWith('/v1/auth/') || route.startsWith('/v1/sync/'))
       throw new LocalError(
@@ -3272,7 +3283,16 @@ export class OfflineEngine {
               (step?.hint || archivedTravelReviewStep(state, existing.id)?.hint)
             )
               previous.hint = true;
-            if (update.action === 'transcript' && step?.transcript) previous.transcript = true;
+            if (update.action === 'transcript' && step?.transcript && !previous.transcript) {
+              previous.transcript = true;
+              recordSydneyTranscript(
+                state.unifiedLearning,
+                savedAuthored,
+                previous.reason === 'remediation' ? 'remediation' : 'review',
+                previous.token,
+                now,
+              );
+            }
             if (update.action === 'listenWithHelp' && step?.audio) previous.guidedListening = true;
             if (update.action === 'listened') {
               const item = reviewListeningItem(previous, existing.id);

@@ -6,22 +6,70 @@ import {
 } from '@lingoquest/contracts';
 import { sha256Hex } from '@lingoquest/course-pack';
 import type { OfflineState } from './index';
-import { getUnifiedMastery, unifiedMasteryKey, type LearningEvidence } from './learning-evidence';
+import {
+  getUnifiedMastery,
+  recordUnifiedEvidence,
+  unifiedMasteryKey,
+  type LearningEvidence,
+} from './learning-evidence';
 import type { ChapterPractice } from './learning-persistence';
 import { assessRisk, riskQuestionForm } from './risk-assessment';
 import type { TravelExerciseStep } from './travel-content';
 
-// A pending construction follows the learner across queues and Story or Study.
-// La estructura pendiente se conserva entre colas, Historia y Estudio.
-export function pendingIndirectOrder(
+// Confirmation clears the pending error. Transfer still requires the construction that was repaired.
+// La confirmación resuelve el error. La transferencia aún requiere la estructura que se corrigió.
+export function requiresIndirectOrder(
   learning: OfflineState['unifiedLearning'],
   step: TravelExerciseStep,
 ) {
+  if (!riskQuestionForm(step.id)?.indirectOnly) return false;
+  const mastery = getUnifiedMastery(learning, step.exercise.skillId, 'grammar_production');
+  return !!mastery.errorCounts.question_order;
+}
+
+// A transcript can be read without submitting. Keep one reveal per checkpoint, with no score.
+// Se puede leer una transcripción sin responder. Guarda una vista por intento, sin puntuarla.
+export function recordSydneyTranscript(
+  learning: OfflineState['unifiedLearning'],
+  item: ChapterPractice | undefined,
+  source: LearningEvidence['source'],
+  token: string,
+  now: number,
+) {
+  if (item?.chapterId !== 'australia' || !item.reviewedDigest) return;
+  const { step } = item;
+  if (!step.transcript || !step.lessonId) return;
+  recordUnifiedEvidence(learning, {
+    id: 'sydney-transcript:' + token,
+    source,
+    materialId: step.lessonId,
+    materialVersion: item.version,
+    exerciseId: step.id,
+    contextId: step.id,
+    timestamp: now,
+    modelShownDigest: sha256Hex(step.transcript),
+    format: step.exercise.type,
+    activity: 'introduced',
+    aids: ['transcript'],
+    retry: false,
+    independent: false,
+    targets: [],
+  });
+}
+
+const sydneyVersion = /^australia:(20|21|22|23|24|25|26|27)$/;
+function recentTranscript(e: LearningEvidence, step: TravelExerciseStep, now: number) {
   return (
-    riskQuestionForm(step.id)?.indirectOnly &&
-    getUnifiedMastery(learning, step.exercise.skillId, 'grammar_production').pendingErrors.includes(
-      'question_order',
-    )
+    e.activity === 'introduced' &&
+    e.exerciseId === step.id &&
+    e.contextId === step.id &&
+    e.materialId === step.lessonId &&
+    sydneyVersion.test(e.materialVersion) &&
+    e.timestamp <= now &&
+    now - e.timestamp < 86_400_000 &&
+    e.aids.includes('transcript') &&
+    !!step.transcript &&
+    e.modelShownDigest === sha256Hex(step.transcript)
   );
 }
 
@@ -30,12 +78,13 @@ export function pendingIndirectOrder(
 export function copiedSydneyExample(
   prior: readonly LearningEvidence[],
   step: TravelExerciseStep,
-  text: string,
+  text: string | undefined,
   now: number,
   exercises: ReadonlyMap<string, ChapterPractice>,
   attempts: OfflineState['attempts'],
 ) {
-  if (!step.exercise.projectEnglish) return false;
+  if (step.transcript) return prior.some((e) => recentTranscript(e, step, now));
+  if (!step.exercise.projectEnglish || !text) return false;
   const key = (s: string) => exercisePhraseKey(step.exercise, s).replace(/ \?$/, '');
   const actual = key(text);
   // A copied answer still counts as shown when surrounded by other facts. Ignore incidental overlap.
@@ -58,16 +107,18 @@ export function copiedSydneyExample(
         });
       }));
   return prior.some((e, index) => {
-    if (!/^australia:(20|21|22|23|24|25|26)$/.test(e.materialVersion) || e.timestamp > now)
-      return false;
+    if (!sydneyVersion.test(e.materialVersion) || e.timestamp > now) return false;
     const recent = now - e.timestamp < 86_400_000;
     if (e.activity === 'introduced' && e.format === 'instruction')
       return (
         recent && e.teaches?.some(({ id, form }) => id.startsWith('lex.sydney-') && copied(form))
       );
-    if (e.activity !== 'answer' || e.contextId !== e.exerciseId) return false;
+    if (e.contextId !== e.exerciseId) return false;
     const source = exercises.get(e.exerciseId);
     if (!source?.reviewedDigest || source.step.lessonId !== e.materialId) return false;
+    if (e.activity === 'introduced')
+      return recentTranscript(e, source.step, now) && copied(source.step.transcript);
+    if (e.activity !== 'answer') return false;
     if (
       e.modelShownAt !== undefined &&
       e.modelShownAt >= e.timestamp &&
@@ -156,22 +207,27 @@ function verifiedAttempt(event: LearningEvidence, attempts: OfflineState['attemp
 
 function candidate(event: LearningEvidence) {
   return (
-    /^australia:(20|21|22|23|24|25)$/.test(event.materialVersion) &&
+    /^australia:(20|21|22|23|24|25|26)$/.test(event.materialVersion) &&
     event.activity === 'answer' &&
     event.format === 'short_text' &&
     ['story', 'study', 'review', 'remediation'].includes(event.source) &&
     event.contextId === event.exerciseId &&
     !event.practiceKey &&
-    !event.previousIdentity &&
-    !event.languageOutcome &&
-    /^sydney-(closure|unknown|gusts|update|follow|notify|first|propose|request|dispatch|defend|trigger|askRoom|capacity|objection|announce|precaution|unless)(-(guided|confirm|later))?$/.test(
+    /^sydney-(closure|unknown|gusts|update|although|whereas|follow|notify|first|propose|request|dispatch|defend|trigger|askRoom|capacity|objection|announce|precaution|unless)(-(guided|confirm|later))?$/.test(
       event.exerciseId,
     ) &&
-    ((event.outcome === 'target' && !event.error) ||
-      (event.outcome === 'ungradable' && !event.error) ||
-      (event.outcome === 'context_mismatch' &&
-        (event.error === 'risk_status' || event.error === 'risk_location')) ||
-      (event.outcome === 'incorrect' && event.error === 'risk_first'))
+    ((event.previousIdentity?.error === 'risk_location' &&
+      event.languageOutcome === 'ungradable' &&
+      event.outcome === 'context_mismatch' &&
+      !event.error &&
+      !event.targets.length) ||
+      (!event.previousIdentity &&
+        !event.languageOutcome &&
+        ((event.outcome === 'target' && !event.error) ||
+          (event.outcome === 'ungradable' && !event.error) ||
+          (event.outcome === 'context_mismatch' &&
+            (event.error === 'risk_status' || event.error === 'risk_location')) ||
+          (event.outcome === 'incorrect' && event.error === 'risk_first'))))
   );
 }
 export function hasSydneyCorrections(state: OfflineState) {
@@ -201,7 +257,7 @@ function restoreSydneyDrafts(state: OfflineState, exercises: ReadonlyMap<string,
     const item = exercises.get(saved.exerciseId);
     if (
       !item ||
-      !/^australia:(23|24|25|26)$/.test(item.version) ||
+      !/^australia:(23|24|25|26|27)$/.test(item.version) ||
       !item.reviewedDigest ||
       saved.lessonId !== item.step.lessonId
     )
@@ -281,13 +337,39 @@ export function migrateSydneyEvidence(
     const item = exercises.get(event.exerciseId);
     if (
       !item?.reviewedDigest ||
-      !/^australia:(21|22|23|24|25|26)$/.test(item.version) ||
+      !/^australia:(21|22|23|24|25|26|27)$/.test(item.version) ||
       Number(item.version.split(':')[1]) <= Number(event.materialVersion.split(':')[1]) ||
       item.step.lessonId !== event.materialId ||
       !item.step.exercise.projectEnglish ||
       item.step.exercise.learning?.contextId !== event.contextId
     )
       continue;
+    // Core 26 could clear a genuine error by moving a place across a paragraph break.
+    // El núcleo 26 podía borrar un error real al mover un lugar entre párrafos.
+    // Restore only the original diagnosis confirmed by both the receipt and the new grader.
+    // Solo se recupera el diagnóstico original que confirman el registro y el nuevo evaluador.
+    const original = event.previousIdentity;
+    if (original) {
+      if (
+        item.version !== 'australia:27' ||
+        !item.step.exercise.messageDetails ||
+        original.targets.length !== 1 ||
+        original.targets[0].targetId !== item.step.exercise.skillId ||
+        original.targets[0].dimension !== 'writing' ||
+        !original.errors?.includes('risk_location') ||
+        original.independent === undefined
+      )
+        continue;
+      const receipt = verifiedAttempt({ ...event, error: original.error }, state.attempts);
+      if (receipt && assessRisk(item.step, receipt.input.answer).error === 'risk_location') {
+        event.error = original.error;
+        event.targets = original.targets;
+        event.errors = original.errors;
+        event.independent = original.independent;
+        delete event.languageOutcome;
+      }
+      continue;
+    }
     const receipt = verifiedAttempt(event, state.attempts);
     if (!receipt) continue;
     const { fingerprint, result, input, text } = receipt;
@@ -302,13 +384,13 @@ export function migrateSydneyEvidence(
       )
     )
       continue;
-    // Only a targeted repair or its still-pending follow-up requires indirect word order.
-    // Solo la corrección específica o su seguimiento pendiente exigen la forma indirecta.
+    // Consult only earlier evidence so a later error cannot invalidate an ordinary direct question.
+    // Solo se consulta la evidencia previa para que un error posterior no invalide una pregunta directa.
     const indirectReview =
       name === 'follow' &&
       event.outcome === 'target' &&
       ((event.source === 'remediation' && event.remediates?.includes('question_order')) ||
-        pendingIndirectOrder(
+        requiresIndirectOrder(
           { ...state.unifiedLearning, evidence: evidence.slice(0, index) },
           item.step,
         ));
@@ -327,12 +409,13 @@ export function migrateSydneyEvidence(
     if (event.outcome === 'target') {
       if (!event.targets.some((t) => t.dimension === 'writing')) continue;
       if (verdict.outcome !== 'target') {
-        // Core 25 could count the same detail twice or move a qualifier across a sentence.
-        // El núcleo 25 podía repetir un dato o mover un modificador a otra oración.
+        // Cores 25 and 26 misplaced qualifiers. Only Core 25 allowed duplicate details.
+        // Los núcleos 25 y 26 cambiaban de lugar los modificadores. Solo el 25 admitía datos repetidos.
         if (
-          event.materialVersion === 'australia:25' &&
           item.step.exercise.messageDetails &&
-          (verdict.error === 'risk_location' || verdict.outcome === 'ungradable')
+          ((event.materialVersion === 'australia:25' &&
+            (verdict.error === 'risk_location' || verdict.outcome === 'ungradable')) ||
+            (event.materialVersion === 'australia:26' && verdict.error === 'risk_location'))
         ) {
           event.previousIdentity = previousIdentity;
           event.targets = [];

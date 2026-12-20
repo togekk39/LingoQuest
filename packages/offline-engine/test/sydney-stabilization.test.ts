@@ -474,3 +474,32 @@ test('A complete supporting fact is used once across the entire report', () => {
     }
   }
 });
+
+test('A contradictory detail or unusable proposal affects only writing after a complete repair', () => {
+  for (const [id, text, error] of [
+    [
+      'closure',
+      'The exposed section is closed. The sheltered route remains closed.',
+      'risk_status',
+    ],
+    [
+      'closure',
+      'The exposed section is closed. The sheltered trail is still closed.',
+      'risk_status',
+    ],
+    ['propose', 'We could take the ferry if the service is suspended.', 'risk_alternative'],
+    ['propose-later', 'We could take the lift if it is suspended.', 'risk_alternative'],
+  ]) {
+    const step = items.get('sydney-' + id)!;
+    const verdict = assessRisk(step, { text });
+    assert.equal(verdict.outcome, 'context_mismatch', text);
+    assert.equal(verdict.error, error, text);
+    assert.deepEqual(
+      verdict.targets?.map((t) => t.dimension),
+      ['writing'],
+    );
+    const unknown = assessRisk(step, { text: text + ' I have another question.' });
+    assert.equal(unknown.outcome, 'ungradable');
+    assert.deepEqual(unknown.targets, []);
+  }
+});

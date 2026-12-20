@@ -392,7 +392,18 @@ export function exercisePhraseKey(exercise: Equivalence, text: string) {
         : text;
   // A question mark may end only the reviewed question slot of a mixed message.
   // El signo de interrogación solo puede cerrar la pregunta revisada del mensaje mixto.
-  const normalize = (part: string) => expanded(normalizeAnswerText(part));
+  // A paragraph ends a claim just as a full stop does. Preserve line wrapping within it.
+  // Un párrafo cierra un dato igual que un punto. Se permiten saltos de línea internos.
+  const normalize = (part: string) => {
+    const bounded =
+      exercise.projectEnglish && exercise.messageDetails
+        ? part
+            .trim()
+            .replace(/\r\n?|\u2028/g, '\n')
+            .replace(/\n(?:[^\S\n]*\n)+|\u2029/g, '. ')
+        : part;
+    return expanded(normalizeAnswerText(bounded));
+  };
   const mixed = mixedIntent(exercise);
   let key = !timed
     ? ''
@@ -552,7 +563,7 @@ function answerKey(exercise: Equivalence, text: string, normalize: (phrase: stri
 // El lugar opcional contiguo también puede seguir al sujeto o preceder a la hora final.
 function locatedPhrases(phrase: string, places: string[]) {
   const variants = [phrase];
-  const positions = [phrase.search(/ at \w+$/)];
+  const positions = [phrase.search(/ (?:at \w+$|until\b)/)];
   if (!/^(?:at \w+ )?there /.test(phrase))
     positions.push(phrase.search(/ (?:is|has|may|might|could) /));
   for (const place of places) {

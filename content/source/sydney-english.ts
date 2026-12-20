@@ -20,8 +20,15 @@ const vehicle = (i: number) =>
   i ? [service[i]] : ['the ferry', 'the harbor ferry', 'the harbour ferry'];
 const namedServices = (i: number) => vehicle(i).map((name) => name + ' service');
 const serviceSubjects = (i: number) => [...vehicle(i), ...namedServices(i)];
-const serviceStatus = (i: number, status: string) =>
-  ['the service', ...serviceSubjects(i)].map((subject) => subject + ' ' + status);
+// The other clause identifies the service. Keep the recorded model first.
+// La otra cláusula identifica el servicio. El modelo grabado sigue en primer lugar.
+const serviceStatus = (i: number, status: string, model: 'name' | 'it' | "it's" = 'name') => {
+  const named = ['the service', ...serviceSubjects(i)].map((name) => name + ' ' + status);
+  const pronouns = ['it ' + status];
+  if (status.startsWith('is ')) pronouns.push("it's " + status.slice(3));
+  if (model === "it's") pronouns.reverse();
+  return model === 'name' ? [...named, ...pronouns] : [...pronouns, ...named];
+};
 const exposed = (i: number) =>
   i
     ? [places[i]]
@@ -36,6 +43,8 @@ const open = (i: number) =>
   i
     ? [routes[i]]
     : [routes[0], 'the sheltered route', 'the sheltered path', 'the sheltered part of the trail'];
+const currentStatus = (subjects: string[], status: 'open' | 'closed') =>
+  subjects.flatMap((p) => [p + ' is ' + status, p + ' is still ' + status]);
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 const pair = (a: string[], b: string[]): Frame[] => [
   [a, b],
@@ -108,6 +117,16 @@ const forecasts = (i: number) =>
     ),
   );
 const forecastFact = (i: number): Frame => [attribution(i), forecasts(i), ...location(i)];
+const awaitingConfirmation = (i: number) =>
+  [
+    'the service',
+    ...namedServices(i).filter((name) => !name.includes('harbour')),
+    service[i].slice(4) + ' service',
+  ].flatMap((subject) =>
+    ['', ' by the operator'].map(
+      (agent) => cap(subject) + ' is subject to confirmation' + agent + '.',
+    ),
+  );
 const uncertain = (i: number) =>
   // The shared English key already normalizes harbour to harbor.
   // La clave compartida del inglés ya normaliza harbour como harbor.
@@ -125,6 +144,7 @@ const uncertain = (i: number) =>
       'We should check ' + v + ' before deciding.',
     ])
     .concat(
+      awaitingConfirmation(i),
       i
         ? []
         : [
@@ -134,7 +154,10 @@ const uncertain = (i: number) =>
           ],
     );
 const pendingFact = (i: number): Frame => [uncertain(i), ...location(i, true)];
-const sheltered = open(0).flatMap((p) => [cap(p) + ' is open.', cap(p) + ' is still open.']);
+const sheltered = [
+  ...currentStatus(open(0), 'open'),
+  ...open(0).map((p) => p + ' remains open'),
+].map((claim) => cap(claim) + '.');
 // Supporting facts keep their own places and sources at any clause boundary.
 // Cada dato de apoyo conserva su lugar y su fuente en cualquier límite de cláusula.
 function withDetails(i: number, blocks: Frame[]) {
@@ -145,7 +168,7 @@ function withDetails(i: number, blocks: Frame[]) {
 function reportMessage(i: number, details: Frame[], ...args: Parameters<typeof message>) {
   return {
     ...message(...args),
-    ...(!i && { details: [[sheltered, ...location(i)], ...details] }),
+    ...(!i && { details: [[['', 'but'], sheltered, ...location(i)], ...details] }),
   };
 }
 const facts: LearningError[] = [
@@ -293,7 +316,7 @@ export const although = write(
   concession,
   ['risk_double'],
   (i) => {
-    const a = open(i).flatMap((p) => [p + ' is open', p + ' is still open']);
+    const a = currentStatus(open(i), 'open');
     const b = [people[i] + ' is already tired', people[i] + ' is tired'];
     return message(
       'Usa although para reconocer que ' +
@@ -321,8 +344,8 @@ export const whereas = write(
   concession,
   [],
   (i) => {
-    const a = open(i).map((p) => p + ' is open'),
-      b = exposed(i).map((p) => p + ' is closed');
+    const a = currentStatus(open(i), 'open'),
+      b = currentStatus(exposed(i), 'closed');
     const both = (word: string): Frame[] => [
       [a.map((s) => cap(s) + ','), b.map((s) => word + ' ' + s + '.')],
       [b.map((s) => cap(s) + ','), a.map((s) => word + ' ' + s + '.')],
@@ -390,7 +413,9 @@ export const propose = write(
         [
           ['We could take', 'We could use'],
           vehicle(i),
-          ["if it's running.", 'if the service is confirmed.', 'if it is operating.'],
+          ['is running', 'is operating', 'is confirmed'].flatMap((status) =>
+            serviceStatus(i, status, "it's").map((clause) => 'if ' + clause + '.'),
+          ),
         ],
         [
           ['We could use', 'We could take'],
@@ -426,10 +451,10 @@ const stopped = (i: number) =>
     v + ' is not running',
     v + ' is not operating',
   ]);
-const contingencies = (i: number) => [
-  ...serviceStatus(i, 'is suspended').map((c) => 'if ' + c),
-  'if it stops running',
-];
+const contingencies = (i: number) =>
+  ['is suspended', 'stops running'].flatMap((status) =>
+    serviceStatus(i, status).map((clause) => 'if ' + clause),
+  );
 const delay = (i: number) => ['we will postpone ', 'we will put off '].map((p) => p + trips[i]);
 function conditional(intro: string, conditions: string[], actions: string[]): Frame[] {
   return [
@@ -531,7 +556,7 @@ export const precaution = write(
       'Verificarán el servicio de ' + serviceEs[i] + ' por si está suspendido. Usa in case y will.',
       conditional(
         'in case',
-        ['it is suspended', ...serviceStatus(i, 'is suspended')],
+        serviceStatus(i, 'is suspended', 'it'),
         vehicle(i).flatMap((s) => ['we will check ' + s, 'we will check ' + s + ' service']),
       ),
     ),
@@ -745,10 +770,10 @@ export const defend = write(
     ),
 );
 const change = [
-  'the service changes',
-  'the lift stops working',
-  'the ramp closes',
-  'the weather changes',
+  ['the service', ...namedServices(0)].map((name) => name + ' changes'),
+  ['the lift stops working'],
+  ['the ramp closes'],
+  ['the weather changes'],
 ];
 const checks = [
   'we should reassess the plan',
@@ -772,7 +797,7 @@ export const trigger = write(
           'cambia el tiempo',
         ][i] +
         '. Usa we should y reassess o review the decision again.',
-      conditional('if', [change[i]], checks),
+      conditional('if', change[i], checks),
     ),
 );
 trigger.storyReply = {
@@ -790,7 +815,7 @@ export const notify = write(
   [...recommendations, 'risk_trigger', 'risk_grouping', 'risk_paragraph'],
   [],
   (i) => {
-    const review = conditional('if', [change[i]], checks);
+    const review = conditional('if', change[i], checks);
     const forms: Frame[] = [];
     for (const [why, what] of [
       [

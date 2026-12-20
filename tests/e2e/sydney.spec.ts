@@ -54,9 +54,10 @@ for (const [core, voice, version] of [
   [23, 6, 44],
   [24, 7, 45],
   [25, 8, 46],
+  [26, 9, 47],
 ])
   test(
-    'Sydney retains ' + core + '/' + voice + ' on interruption, then verifies 26/9 offline',
+    'Sydney retains ' + core + '/' + voice + ' on interruption, then verifies 27/10 offline',
     async ({ page, request, context }) => {
       test.setTimeout(240_000);
       const old = await chapterRelease(id, request, '/chapter-packs/catalog-v' + version + '.json');
@@ -119,7 +120,7 @@ for (const [core, voice, version] of [
       await play();
       await context.unroute('**' + manifest);
       await context.setOffline(false);
-      const corePath = '**/chapter-packs/26/australia.json';
+      const corePath = '**/chapter-packs/27/australia.json';
       await context.route(corePath, (r) =>
         r.fulfill({
           body: JSON.stringify({ ...current.pack, revision: 17 }),
@@ -127,7 +128,7 @@ for (const [core, voice, version] of [
         }),
       );
       const corrupt = page.waitForResponse(
-        (r) => new URL(r.url()).pathname === '/chapter-packs/26/australia.json',
+        (r) => new URL(r.url()).pathname === '/chapter-packs/27/australia.json',
       );
       await page.reload();
       await corrupt;
@@ -160,7 +161,7 @@ for (const [core, voice, version] of [
       await page.reload();
       await expect
         .poll(installation, { timeout: initialChapterTimeout })
-        .toEqual({ core: 26, voice: 9 });
+        .toEqual({ core: 27, voice: 10 });
       await readyOfflineShell(page, context);
       await page.reload();
       await chapter(page);
@@ -244,7 +245,7 @@ test('Sydney retains an unfinished writing response across grammar practice and 
   await context.unroute(catalog);
   await context.setOffline(false);
   await page.reload();
-  await expect.poll(install, { timeout: initialChapterTimeout }).toEqual({ core: 26, voice: 9 });
+  await expect.poll(install, { timeout: initialChapterTimeout }).toEqual({ core: 27, voice: 10 });
   await readyOfflineShell(page, context);
   for (let restart = 0; restart < 2; restart++) {
     await page.reload();
@@ -560,7 +561,7 @@ async function answer(
         assetId: asset.assetId,
         digest: asset.asset.sha256,
         mode: assisted ? 'supported' : 'independent',
-        revision: 9,
+        revision: 10,
       });
     }
   }
@@ -1093,3 +1094,196 @@ for (const [name, text, accept] of [
       getUnifiedMastery(record, 'pattern.sydney.closure', 'writing').independentSuccesses,
     ).toBe(0);
   });
+
+test('Sydney keeps the closure location in its paragraph and accepts a place before the duration', async ({
+  page,
+  context,
+  request,
+}) => {
+  const { pack } = await chapterRelease(id, request);
+  const mission = pack.story!.chapter.missions[1] as unknown as TravelMission;
+  const step = mission.steps.find((s) => s.id === 'sydney-closure') as Exercise;
+  await openStudyTask(page, context, mission, 'closure');
+  await expect(field(page, step.id)).toBeEditable();
+  const before = (await progress(page))!.study!;
+  const wrong =
+    'The exposed section is closed at Circular Quay\n\nThe ferry might still be running. Gusts could occur at eleven.';
+  await submitSydneyText(page, 'closure', wrong);
+  const failed = (await progress(page))!.study!;
+  expect(failed.active!.answer.text).toBe(wrong);
+  expect(failed.risk).toEqual(before.risk);
+  await expect(page.getByRole('button', exact('Seguir la historia'))).toHaveCount(0);
+  const targetId = 'pattern.sydney.closure';
+  const record = (await state(page)).unifiedLearning;
+  expect(record.evidence.find((e) => e.id === before.active!.token)).toMatchObject({
+    outcome: 'context_mismatch',
+    error: 'risk_location',
+    targets: [{ targetId, dimension: 'writing' }],
+  });
+  expect(getUnifiedMastery(record, targetId, 'writing')).toMatchObject({
+    pendingErrors: ['risk_location'],
+    independentSuccesses: 0,
+  });
+  await click(page, 'Intentar otra vez');
+  await expect(page.getByTestId('answer-feedback')).toBeHidden();
+  const correct = 'The exposed section is closed at Bondi until further notice.';
+  await answer(page, step, 'study', undefined, correct, true);
+  await expect(page.getByTestId('exercise-sydney-gusts')).toBeVisible();
+  await page.reload();
+  await page.getByRole('tab', exact('Aprender')).click();
+  expect((await progress(page))!.study!.risk!.history.at(-1)).toMatchObject({
+    turn: 'closure',
+    answer: correct,
+  });
+  expect(getUnifiedMastery((await state(page)).unifiedLearning, targetId, 'writing')).toMatchObject(
+    {
+      independentSuccesses: 0,
+      assistedSuccesses: getUnifiedMastery(record, targetId, 'writing').assistedSuccesses + 1,
+    },
+  );
+});
+
+test('Sydney remembers an unanswered Study transcript when the learner copies it in Story', async ({
+  page,
+  context,
+  request,
+}) => {
+  test.setTimeout(360_000);
+  const { pack, voices } = await chapterRelease(id, request);
+  const missions = pack.story!.chapter.missions as unknown as TravelMission[];
+  const heard = await traceVoiceMedia(page);
+  const system = await traceUnexpectedSystemVoice(page);
+  await openStudyTask(page, context, missions[1], 'advisory-listen');
+  const advisory = missions[1].steps.find((s) => s.id === 'sydney-advisory-listen') as Exercise;
+  const quote = 'The latest advisory says gusts could hit the coast at eleven.';
+  expect(advisory.audio).toContain(quote);
+  await click(page, 'Practicar con ayuda');
+  await expect(page.getByText('Práctica con ayuda', { exact: true })).toBeVisible();
+  await click(page, advisory.listeningButton!);
+  await expect
+    .poll(async () => (await progress(page))?.study?.active?.listening?.activityId, {
+      timeout: 70_000,
+    })
+    .toBe(advisory.id);
+  await click(page, 'Leer la transcripción');
+  await expect(page.getByText(advisory.audio!, { exact: true })).toBeVisible();
+  const shown = (await progress(page))!.study!.active!;
+  expect(shown.transcript).toBe(true);
+  expect(shown.result).toBeUndefined();
+  const digest = shown.listening!.digest;
+  await expect.poll(heard).toContain(digest);
+  expect(await system()).toBe(0);
+  await close(page);
+  await page.reload();
+  await chapter(page);
+  await click(page, adventure);
+  await hotspot(page, 'sydney-walk-in');
+  await choice(page, 'close');
+  for (const mission of missions.slice(0, 2)) {
+    await hotspot(page, mission.id + '-open');
+    await choice(page, mission.id + '-start');
+    for (const step of mission.steps) {
+      if (await teach(page, mission, step)) continue;
+      if (step.type !== 'exercise') throw Error(step.id);
+      if (step.id === 'sydney-gusts') {
+        await answer(page, step, 'story', undefined, quote, false, false, true);
+        await expect(page.getByTestId('exercise-sydney-unknown')).toBeVisible();
+        expect(await system()).toBe(0);
+        await page.reload();
+        await page.getByRole('tab', exact('Aprender')).click();
+        const saved = (await progress(page))!;
+        expect(saved.study!.active).toMatchObject({ token: shown.token, transcript: true });
+        expect(saved.study!.active!.result).toBeUndefined();
+        expect(saved.travel.risk!.history.at(-1)).toMatchObject({ turn: 'gusts', answer: quote });
+        const record = (await state(page)).unifiedLearning;
+        expect(
+          getUnifiedMastery(record, 'pattern.sydney.gusts', 'writing').independentSuccesses,
+        ).toBe(0);
+        return;
+      }
+      const text =
+        step.id === 'sydney-closure' ? 'At Bondi, the exposed section is closed.' : undefined;
+      if (step.id === advisory.id) {
+        await answer(page, step, 'story', voices, undefined, false, false, true);
+        await expect.poll(heard).toContain(digest);
+      } else await answer(page, step, 'story', undefined, text);
+    }
+    const finish = page.getByTestId('story-encounter-finish');
+    const next = page.getByTestId('story-choice-' + mission.id + '-continue');
+    await expect(finish.or(next)).toBeVisible();
+    if (await finish.isVisible()) await finish.click();
+    await next.click();
+  }
+  throw Error('sydney-gusts');
+});
+
+test('Sydney delayed Writing verifies a direct question without verifying indirect transfer', async ({
+  page,
+  context,
+  request,
+}) => {
+  const { pack } = await chapterRelease(id, request);
+  await openStudyTask(
+    page,
+    context,
+    pack.story!.chapter.missions[2] as unknown as TravelMission,
+    'follow',
+  );
+  const targetId = 'pattern.sydney.follow';
+  const open = async (dim: string) => {
+    await page.reload();
+    await page.getByRole('tab', exact('Aprender')).click();
+    await click(page, 'Mis habilidades');
+    await page.getByRole('tab', exact('Todas mis habilidades')).click();
+    await page
+      .getByTestId('learning-review-' + dim + ':' + targetId)
+      .getByRole('button', { name: /^Abrir repaso rápido:/ })
+      .click();
+  };
+  await submitSydneyText(
+    page,
+    'follow',
+    'Could you tell me whether is the exposed section still closed?',
+  );
+  await close(page);
+  await open('grammar_production');
+  await submitSydneyText(
+    page,
+    'follow-guided',
+    'Can you confirm whether the bridge is still closed?',
+  );
+  await click(page, 'Probar otra escena');
+  await expect(page.getByTestId('exercise-sydney-follow-confirm')).toContainText(
+    'Usa una pregunta indirecta con if o whether.',
+  );
+  await submitSydneyText(
+    page,
+    'follow-confirm',
+    'Could you tell me whether the beach is still closed?',
+  );
+  const confirmed = (await state(page)).unifiedLearning;
+  const grammar = { pendingErrors: [], independentSuccesses: 1, transfer: 'unverified' };
+  expect(getUnifiedMastery(confirmed, targetId, 'grammar_production')).toMatchObject(grammar);
+  await page.clock.setFixedTime(confirmed.evidence.at(-1)!.timestamp + 8 * 86400000);
+  await open('writing');
+  await expect(page.getByTestId('exercise-sydney-follow-later')).toContainText(
+    'Puedes hacer una pregunta directa',
+  );
+  await submitSydneyText(page, 'follow-later', 'Is the park still closed?');
+  await page.reload();
+  await page.getByRole('tab', exact('Aprender')).click();
+  const record = (await state(page)).unifiedLearning;
+  expect(
+    record.evidence.find((e) => e.exerciseId === 'sydney-follow-later' && e.activity === 'answer'),
+  ).toMatchObject({
+    source: 'review',
+    outcome: 'target',
+    independent: true,
+    targets: [{ targetId, dimension: 'writing' }],
+  });
+  expect(getUnifiedMastery(record, targetId, 'writing')).toMatchObject({
+    independentSuccesses: 2,
+    transfer: 'verified',
+  });
+  expect(getUnifiedMastery(record, targetId, 'grammar_production')).toMatchObject(grammar);
+});
