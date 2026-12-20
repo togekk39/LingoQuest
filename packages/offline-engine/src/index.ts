@@ -1,8 +1,13 @@
 import { hasTokyoCorrections, migrateTokyoEvidence } from './tokyo-core7';
 import { hasSingaporeCorrections, migrateSingaporeEvidence } from './singapore-core7';
-import { hasSydneyCorrections, migrateSydneyEvidence, copiedSydneyExample } from './sydney-history';
+import {
+  hasSydneyCorrections,
+  migrateSydneyEvidence,
+  copiedSydneyExample,
+  pendingIndirectOrder,
+} from './sydney-history';
 import { riskModelIndex } from './risk';
-import { assessRisk, riskQuestionForm } from './risk-assessment';
+import { assessRisk, riskQuestionForm, indirectQuestion } from './risk-assessment';
 import { assessGallery } from './gallery-assessment';
 import { assessTimeline } from './timeline-assessment';
 import { assessBriefing } from './briefing-assessment';
@@ -46,6 +51,7 @@ import {
   challengeQuestionCount,
   challengeRequiredUnit,
   equivalentAnswerText,
+  exercisePhraseKey,
   feedbackExample,
   judgeAnswer,
   learningErrorSchema,
@@ -1736,6 +1742,13 @@ export class OfflineEngine {
           : context.authored?.step.targets
             ? rpgAnswerTargets(context.authored.step, parsed.answer, outcome, errorType)
             : exerciseEvidenceTargets(exercise, lesson.id, parsed.answer);
+    // A direct question can succeed in writing without resolving an indirect-order error.
+    // Una pregunta directa puede valer en escritura sin resolver el error de orden indirecto.
+    const writingOnly =
+      correct &&
+      context.authored &&
+      pendingIndirectOrder(state.unifiedLearning, context.authored.step) &&
+      !indirectQuestion(exercisePhraseKey(exercise, parsed.answer.text ?? ''));
     const actualAlternative =
       !exercise.transportForms &&
       !exercise.projectEnglish &&
@@ -1771,7 +1784,9 @@ export class OfflineEngine {
       aids: [...supports],
       retry,
       independent: !supports.size,
-      targets: [...evidencedTargets],
+      targets: writingOnly
+        ? evidencedTargets.filter((t) => t.dimension !== 'grammar_production')
+        : [...evidencedTargets],
       error: evidenceOutcome === 'ungradable' ? undefined : errorType,
       errors: checksErrors,
       remediates: context.remediates ?? learning?.remediates,
@@ -3064,11 +3079,13 @@ export class OfflineEngine {
         const formHint = form?.feedback;
         const requestedForm =
           (form?.indirectOnly || saved.remediation?.phase !== 'support') && form?.prompt;
+        const basePrompt = exercise.promptEs.replace(
+          'la playa sigue cerrado',
+          'la playa sigue cerrada',
+        );
         const prompt = form?.indirectOnly
-          ? exercise.promptEs
-              .replace(' Puedes hacer una pregunta directa o pedir confirmación.', '')
-              .replace('la playa sigue cerrado', 'la playa sigue cerrada')
-          : exercise.promptEs;
+          ? basePrompt.replace(' Puedes hacer una pregunta directa o pedir confirmación.', '')
+          : basePrompt;
         const missingForm =
           formHint &&
           saved.result?.correct &&
@@ -3125,9 +3142,7 @@ export class OfflineEngine {
                   ...exercise,
                   promptEs: `«${word.en}» significa «${word.es}». ${exercise.promptEs}`,
                 }
-              : requestedForm
-                ? { ...exercise, promptEs: prompt + ' ' + requestedForm }
-                : exercise,
+              : { ...exercise, promptEs: requestedForm ? prompt + ' ' + requestedForm : prompt },
           ),
           situation: form?.indirectOnly ? undefined : (step?.situation ?? archivedStep?.situation),
           hintText: step?.hint ?? archivedStep?.hint,

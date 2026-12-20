@@ -96,7 +96,7 @@ test('the atlas and offline cards use the rebalanced route without promoting his
       name: 'Sídney',
       previous: 'Hobart',
       position: [151.2093, -33.8688],
-      storyRevision: 25,
+      storyRevision: 26,
     },
   ];
   const legacy: ChapterCatalog = await (
@@ -183,7 +183,12 @@ test('the atlas and offline cards use the rebalanced route without promoting his
         await request.get('/chapter-packs/23/australia.json')
       ).json();
       expect(previous.story?.chapter.revision).toBe(23);
-      expect(chapterMaterialRevision(revised)).toBe(25);
+      expect(chapterMaterialRevision(revised)).toBe(26);
+      const last: ChapterPack = await (
+        await request.get('/chapter-packs/25/australia.json')
+      ).json();
+      expect(chapterMaterialRevision(last)).toBe(25);
+      expect(last.lesson).toEqual(revised.lesson);
       const prior: ChapterPack = await (
         await request.get('/chapter-packs/24/australia.json')
       ).json();

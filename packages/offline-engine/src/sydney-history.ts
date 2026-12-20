@@ -11,6 +11,20 @@ import type { ChapterPractice } from './learning-persistence';
 import { assessRisk, riskQuestionForm } from './risk-assessment';
 import type { TravelExerciseStep } from './travel-content';
 
+// A pending construction follows the learner across queues and Story or Study.
+// La estructura pendiente se conserva entre colas, Historia y Estudio.
+export function pendingIndirectOrder(
+  learning: OfflineState['unifiedLearning'],
+  step: TravelExerciseStep,
+) {
+  return (
+    riskQuestionForm(step.id)?.indirectOnly &&
+    getUnifiedMastery(learning, step.exercise.skillId, 'grammar_production').pendingErrors.includes(
+      'question_order',
+    )
+  );
+}
+
 // Compare the actual wording within a shared answer frame.
 // Se compara la redacción de cada respuesta dentro de un marco común.
 export function copiedSydneyExample(
@@ -44,7 +58,7 @@ export function copiedSydneyExample(
         });
       }));
   return prior.some((e, index) => {
-    if (!/^australia:(20|21|22|23|24|25)$/.test(e.materialVersion) || e.timestamp > now)
+    if (!/^australia:(20|21|22|23|24|25|26)$/.test(e.materialVersion) || e.timestamp > now)
       return false;
     const recent = now - e.timestamp < 86_400_000;
     if (e.activity === 'introduced' && e.format === 'instruction')
@@ -80,7 +94,7 @@ export function copiedSydneyExample(
     // Older versions marked automatic feedback on the next retry. Require both receipts.
     // Las versiones anteriores marcaban el ejemplo en el reintento. Se exigen ambos registros.
     if (
-      e.materialVersion !== 'australia:25' &&
+      /^australia:(20|21|22|23|24)$/.test(e.materialVersion) &&
       !e.modelShownAt &&
       (e.source === 'story' || e.source === 'study') &&
       ['closure', 'gusts', 'unknown'].includes(source.step.riskTurn ?? '') &&
@@ -142,7 +156,7 @@ function verifiedAttempt(event: LearningEvidence, attempts: OfflineState['attemp
 
 function candidate(event: LearningEvidence) {
   return (
-    /^australia:(20|21|22|23|24)$/.test(event.materialVersion) &&
+    /^australia:(20|21|22|23|24|25)$/.test(event.materialVersion) &&
     event.activity === 'answer' &&
     event.format === 'short_text' &&
     ['story', 'study', 'review', 'remediation'].includes(event.source) &&
@@ -187,7 +201,7 @@ function restoreSydneyDrafts(state: OfflineState, exercises: ReadonlyMap<string,
     const item = exercises.get(saved.exerciseId);
     if (
       !item ||
-      !/^australia:(23|24|25)$/.test(item.version) ||
+      !/^australia:(23|24|25|26)$/.test(item.version) ||
       !item.reviewedDigest ||
       saved.lessonId !== item.step.lessonId
     )
@@ -267,7 +281,7 @@ export function migrateSydneyEvidence(
     const item = exercises.get(event.exerciseId);
     if (
       !item?.reviewedDigest ||
-      !/^australia:(21|22|23|24|25)$/.test(item.version) ||
+      !/^australia:(21|22|23|24|25|26)$/.test(item.version) ||
       Number(item.version.split(':')[1]) <= Number(event.materialVersion.split(':')[1]) ||
       item.step.lessonId !== event.materialId ||
       !item.step.exercise.projectEnglish ||
@@ -294,12 +308,10 @@ export function migrateSydneyEvidence(
       name === 'follow' &&
       event.outcome === 'target' &&
       ((event.source === 'remediation' && event.remediates?.includes('question_order')) ||
-        (event.source === 'review' &&
-          getUnifiedMastery(
-            { ...state.unifiedLearning, evidence: evidence.slice(0, index) },
-            item.step.exercise.skillId,
-            'grammar_production',
-          ).pendingErrors.includes('question_order')));
+        pendingIndirectOrder(
+          { ...state.unifiedLearning, evidence: evidence.slice(0, index) },
+          item.step,
+        ));
     const verdict = assessRisk(
       item.step,
       input.answer,
@@ -313,8 +325,22 @@ export function migrateSydneyEvidence(
       aids: event.aids,
     };
     if (event.outcome === 'target') {
-      if (verdict.outcome !== 'target' || !event.targets.some((t) => t.dimension === 'writing'))
+      if (!event.targets.some((t) => t.dimension === 'writing')) continue;
+      if (verdict.outcome !== 'target') {
+        // Core 25 could count the same detail twice or move a qualifier across a sentence.
+        // El núcleo 25 podía repetir un dato o mover un modificador a otra oración.
+        if (
+          event.materialVersion === 'australia:25' &&
+          item.step.exercise.messageDetails &&
+          (verdict.error === 'risk_location' || verdict.outcome === 'ungradable')
+        ) {
+          event.previousIdentity = previousIdentity;
+          event.targets = [];
+          event.independent = false;
+          event.languageOutcome = 'ungradable';
+        }
         continue;
+      }
       const targets = event.targets.flatMap((t) => {
         if (t.dimension === 'writing') return [{ ...t, targetId: item.step.exercise.skillId }];
         return !(from20 && name === 'askRoom') &&

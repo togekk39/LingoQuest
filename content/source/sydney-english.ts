@@ -21,7 +21,7 @@ const vehicle = (i: number) =>
 const namedServices = (i: number) => vehicle(i).map((name) => name + ' service');
 const serviceSubjects = (i: number) => [...vehicle(i), ...namedServices(i)];
 const serviceStatus = (i: number, status: string) =>
-  ['the service', ...namedServices(i)].map((subject) => subject + ' ' + status);
+  ['the service', ...serviceSubjects(i)].map((subject) => subject + ' ' + status);
 const exposed = (i: number) =>
   i
     ? [places[i]]
@@ -67,7 +67,13 @@ function replies(
   }));
 }
 const closed = (i: number) =>
-  exposed(i).flatMap((p) => [cap(p) + ' is closed.', cap(p) + ' has been closed.']);
+  exposed(i).flatMap((p) =>
+    ['is closed', 'has been closed'].flatMap((status) =>
+      (i ? [''] : ['', ' until further notice']).map(
+        (duration) => cap(p) + ' ' + status + duration + '.',
+      ),
+    ),
+  );
 const report = (i: number) => [
   notices[i],
   ...(i ? [] : ['the latest advisory', 'the current advisory']),
@@ -256,9 +262,11 @@ export const follow = write(
         ' sigue cerrado. Puedes hacer una pregunta directa o pedir confirmación.',
       exposed(i).flatMap((p) => [
         'Is ' + p + ' still closed?',
-        'Can you confirm whether ' + p + ' is still closed?',
-        'Could you confirm if ' + p + ' is still closed?',
-        'Could you tell me whether ' + p + ' is still closed?',
+        ...['Can you', 'Could you'].flatMap((request) =>
+          ['confirm', 'tell me'].flatMap((verb) =>
+            ['whether', 'if'].map((link) => [request, verb, link, p, 'is still closed?'].join(' ')),
+          ),
+        ),
       ]),
     ),
 );
@@ -690,6 +698,10 @@ const reason = (i: number) => {
   const limits = exposed(i).flatMap((p) => [p + ' is still closed', p + ' is closed']);
   return [...limits, south, ...limits.map((s) => s + '. ' + cap(south))];
 };
+const fallbackPlans = (i: number) =>
+  delay(i).flatMap((action) =>
+    contingencies(i).flatMap((condition) => [action + ' ' + condition, condition + ', ' + action]),
+  );
 export const defend = write(
   'decision',
   'defend',
@@ -714,16 +726,10 @@ export const defend = write(
             'Although ' + v + ' is running,',
             'Although ' + v + ' is operating,',
           ]),
-          delay(i).flatMap((action) =>
-            contingencies(i).flatMap((condition) => [
-              action + ' ' + condition + '.',
-              condition + ', ' + action + '.',
-            ]),
-          ),
+          fallbackPlans(i).map((plan) => plan + '.'),
         ],
         [
-          delay(i).map(cap),
-          contingencies(i),
+          fallbackPlans(i).map(cap),
           serviceSubjects(i).flatMap((v) => [
             'although ' + v + ' is running.',
             'although ' + v + ' is operating.',

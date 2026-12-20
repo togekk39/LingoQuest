@@ -31,7 +31,7 @@ const read = (path: string) => readFileSync(new URL(path, root), 'utf8');
 const bundle = JSON.parse(read('../../src/content/bundled-course.json'));
 const content = { ...bundle.payload, courseVersion: bundle.manifest.version } as CourseData;
 
-const pack = parseChapterPack(read('25/australia.json'), 'australia');
+const pack = parseChapterPack(read('26/australia.json'), 'australia');
 const sources = pack.story!.chapter.riskSources!;
 const story = pack.story!;
 const missions = story.chapter.missions as unknown as TravelMission[];
@@ -510,7 +510,7 @@ test('Sydney Core 20 corrects only traceable receipts and keeps the unfinished S
   assert.equal(view.active?.retry, true);
   assert.notEqual(view.active?.token, pending.event.id);
   assert.deepEqual(view.active?.answer, answer);
-  assert.equal(view.active?.contentRevision, 25);
+  assert.equal(view.active?.contentRevision, 26);
   assert.deepEqual(view.risk, saved.risk);
   assert.deepEqual(corrected.attempts, snapshot.attempts);
   assert.equal(corrected.xp, snapshot.xp);
@@ -728,7 +728,7 @@ test('Sydney upgrades Core 20 and 21 without inventing passes, changing answers 
   d.restart(pack);
   const view = await d.study();
   const updated = d.state();
-  assert.equal(view.active?.contentRevision, 25);
+  assert.equal(view.active?.contentRevision, 26);
   assert.deepEqual(view.active?.answer, answer);
   assert.notEqual(view.active?.token, at(6));
   assert.equal(view.active?.retry, true);
@@ -1712,5 +1712,56 @@ test('An exact closure from the displayed reading is accepted as assisted in Stu
         .independentSuccesses,
       0,
     );
+  }
+});
+
+test('Core 25 keeps a guided question draft and a separate Study journal through upgrade and import', async () => {
+  const old = parseChapterPack(read('25/australia.json'), 'australia');
+  const d = device(old);
+  const chapters = old.story!.chapter.missions as unknown as TravelMission[];
+  const review = (op?: unknown) =>
+    d.engine.request<QuickReviewState>(
+      '/v1/reviews/quick?source=unified&chapter=australia&target=grammar_production:pattern.sydney.follow',
+      op,
+    );
+  await play(d, chapters[2], 'study', false, 'sydney-follow');
+  await d.study({
+    action: 'answer',
+    token: (await d.study()).active!.token,
+    answer: { text: 'Could you tell me whether is the exposed section still closed?' },
+  });
+  const support = await review();
+  const draft = 'Can you confirm whether the bridge is still\t';
+  await review({ action: 'draft', token: support.token, answer: { text: draft } });
+  await play(d, chapters[1], 'study', false, 'sydney-notice-journal-free');
+  const journal = (await d.study()).active!;
+  const text =
+    'The wind’s changing.  \n\nI’d review at ten.\nSecond line.\t' +
+    'Additional draft.\n'.repeat(46);
+  await d.study({ action: 'draft', token: journal.token, answer: { text } });
+  const original = d.state();
+  const backup = await d.engine.request('/v1/me/export');
+  d.restart(pack);
+  const check = async () => {
+    const view = await d.study();
+    const q = await review();
+    assert.deepEqual(
+      [q.exerciseId, q.token, q.answer.text, q.result],
+      [support.exerciseId, support.token, draft, undefined],
+    );
+    assert.deepEqual(
+      [view.active?.stepId, view.active?.token, view.active?.answer.text, view.active?.result],
+      [journal.stepId, journal.token, text, undefined],
+    );
+    assert.deepEqual(view.risk, original.chapterProgress!.australia.study!.risk);
+    assert.deepEqual(d.state().attempts, original.attempts);
+    assert.equal(d.state().xp, original.xp);
+    assertIndirectPending(d, 0);
+  };
+  await check();
+  for (const copy of [backup, await d.engine.request('/v1/me/export')]) {
+    for (let i = 0; i < 2; i++) await d.engine.request('/v1/me/import', { backup: copy });
+    d.restart();
+    await check();
   }
 });

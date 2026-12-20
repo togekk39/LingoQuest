@@ -408,7 +408,10 @@ export function exercisePhraseKey(exercise: Equivalence, text: string) {
   if (exercise.projectEnglish) {
     key = key
       .replace(/\bharbour ferry\b/g, 'harbor ferry')
-      .replace(/[.,!;]+/g, ' ')
+      // Retain sentence breaks until the entire fact, including its qualifiers, has matched.
+      // Conserva los límites entre oraciones hasta verificar el dato y sus modificadores.
+      .replace(/[.!;]+/g, exercise.messageDetails ? ' . ' : ' ')
+      .replace(/,+/g, ' ')
       .replace(/\s+/g, ' ')
       .trim()
       .replace(/\b(could|can|may) (i|we|you) please /g, '$1 $2 ')
@@ -553,7 +556,7 @@ function locatedPhrases(phrase: string, places: string[]) {
     positions.push(phrase.search(/ (?:is|has|may|might|could) /));
   for (const place of places) {
     if (!place) continue;
-    variants.push(phrase + ' ' + place);
+    variants.push(phrase + ' ' + place, place + ' ' + phrase);
     for (const at of positions) {
       if (at > 0) variants.push(phrase.slice(0, at) + ' ' + place + phrase.slice(at));
     }
@@ -572,34 +575,9 @@ export function matchMessageFrame(
   optionalQuestions = false,
   details?: string[][][],
 ) {
-  function consume(frame: string[][], remaining: Set<string>, main: boolean) {
+  function consume(frame: string[][], remaining: Set<string>) {
     for (let i = 0; i < frame.length; i++) {
       const alternatives = frame[i];
-      if (main && details && alternatives.length === 1 && alternatives[0] === '') {
-        // Consume distinct complete details in any order at this boundary. The pack allows
-        // up to eight kinds. Merge paths with the same consumed kinds and remaining text.
-        // Se admiten detalles completos distintos en cualquier orden en este límite. El paquete
-        // permite hasta ocho tipos. Se agrupan las rutas con los mismos tipos y texto restante.
-        const next = new Set(remaining);
-        const paths = new Map<number, Set<string>>([[0, remaining]]);
-        for (const [used, suffixes] of paths) {
-          for (const [index, detail] of details.entries()) {
-            const bit = 1 << index;
-            if (used & bit) continue;
-            const rest = consume(detail, suffixes, false);
-            for (const suffix of rest) {
-              next.add(suffix);
-              if (!suffix) continue;
-              const key = used | bit;
-              const pending = paths.get(key);
-              if (pending) pending.add(suffix);
-              else paths.set(key, new Set([suffix]));
-            }
-          }
-        }
-        remaining = next;
-        continue;
-      }
       const following = frame[i + 1];
       const places =
         details &&
@@ -629,7 +607,12 @@ export function matchMessageFrame(
             });
             if (matched) next.add(words.slice(at).join(' '));
           } else if (places) {
-            if (rest !== part && !rest.startsWith(part.split(' ', 1)[0] + ' ')) continue;
+            if (
+              rest !== part &&
+              !rest.startsWith(part.split(' ', 1)[0] + ' ') &&
+              !places.some((place) => place && rest.startsWith(place + ' '))
+            )
+              continue;
             for (const variant of locatedPhrases(part, places)) {
               if (rest === variant) next.add('');
               else if (rest.startsWith(variant + ' ')) next.add(rest.slice(variant.length + 1));
@@ -643,8 +626,53 @@ export function matchMessageFrame(
     }
     return remaining;
   }
+
+  function matches(frame: string[][]) {
+    const initial = new Set([key]);
+    if (!details?.length) return consume(frame, initial).has('');
+
+    // Carry the used kinds across all boundaries. Each detail adds one bit, so a
+    // numeric pass visits every predecessor first. The pack limits this to eight kinds.
+    // Conserva los tipos usados en todos los límites. Cada dato agrega un bit, así que
+    // el orden numérico visita primero los predecesores. El paquete admite hasta ocho tipos.
+    const paths = new Map<number, Set<string>>([[0, initial]]);
+    const complete = (fact: string[][], suffixes: Set<string>) => {
+      const next = new Set<string>();
+      for (const rest of consume(fact, suffixes)) next.add(rest.replace(/^\. ?/, ''));
+      return next;
+    };
+    let start = 0;
+    for (let end = 0; end <= frame.length; end++) {
+      if (end < frame.length && !(frame[end].length === 1 && frame[end][0] === '')) continue;
+      if (end > start) {
+        const fact = frame.slice(start, end);
+        for (const [used, suffixes] of paths) {
+          const next = complete(fact, suffixes);
+          if (next.size) paths.set(used, next);
+          else paths.delete(used);
+        }
+        if (!paths.size) return false;
+      }
+      if (end === frame.length) break;
+      start = end + 1;
+      for (let used = 0; used < 1 << details.length; used++) {
+        const suffixes = paths.get(used);
+        if (!suffixes || (suffixes.size === 1 && suffixes.has(''))) continue;
+        for (const [index, detail] of details.entries()) {
+          const bit = 1 << index;
+          if (used & bit) continue;
+          const rest = complete(detail, suffixes);
+          if (!rest.size) continue;
+          const pending = paths.get(used | bit);
+          if (pending) for (const suffix of rest) pending.add(suffix);
+          else paths.set(used | bit, rest);
+        }
+      }
+    }
+    return Array.from(paths.values()).some((suffixes) => suffixes.has(''));
+  }
   for (const [index, frame] of frames.entries()) {
-    if (consume(frame, new Set([key]), true).has('')) return 'frame:' + index;
+    if (matches(frame)) return 'frame:' + index;
   }
   return '';
 }

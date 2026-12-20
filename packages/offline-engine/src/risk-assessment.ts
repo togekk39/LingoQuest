@@ -39,7 +39,7 @@ const repairs: Repair[] = [
   ],
   [
     'question_order',
-    /\b(if|whether) is (the (?:exposed section|bridge|beach|park|bus|train|lift|(?:harbor )?ferry)(?: service)?)\b/,
+    /\b(if|whether) is (the (?:\w+ ){0,5}\w+)(?= (?:still closed|running|operating)\b)/,
     '$1 $2 is',
   ],
   ['question_order', /\bdoes (the \w+) has\b/, 'does $1 have'],
@@ -91,12 +91,7 @@ const repairs: Repair[] = [
   ['risk_time', /\b(?:eleven|ten|noon|two|nine|three|midnight)\b/, 'eleven', 'ten', 'noon', 'two'],
   [
     'risk_unless',
-    /\b(?:if|unless) the service is (not )?suspended\b/,
-    'unless the service is suspended',
-  ],
-  [
-    'risk_unless',
-    /\bunless (the (?:\w+ ){0,2}service) is not suspended\b/,
+    /\b(?:if|unless) (the (?:\w+ ){0,3}\w+) is (?:not )?suspended\b/,
     'unless $1 is suspended',
   ],
   ['risk_precaution', /\b(?:if|unless|when)\b/, 'in case'],
@@ -139,6 +134,8 @@ const repairs: Repair[] = [
     'has not been confirmed',
   ],
 ];
+export const indirectQuestion = (text: string) => /\b(?:if|whether)\b/.test(text);
+
 export function riskQuestionForm(id: string) {
   switch (id.replace(/-(guided|confirm|later)$/, '')) {
     case 'sydney-askRoom':
@@ -253,9 +250,15 @@ function diagnose(step: TravelExerciseStep, key: string): LearningError | undefi
   }
   if (tests('risk_location')) {
     for (const place of key.matchAll(
-      / (?:at|in|near|from) (?:sydney|wellington|tokyo|circular quay|bondi)\b/g,
+      /\b(?:at|in|near|from) (?:sydney|wellington|tokyo|circular quay|bondi)\b/g,
     )) {
-      if (matches(key.slice(0, place.index) + key.slice(place.index + place[0].length)))
+      if (
+        matches(
+          (key.slice(0, place.index) + key.slice(place.index + place[0].length))
+            .replace(/ +/g, ' ')
+            .trim(),
+        )
+      )
         return 'risk_location';
     }
   }
@@ -271,7 +274,7 @@ function diagnose(step: TravelExerciseStep, key: string): LearningError | undefi
     );
     if (suffix) {
       const [, subject, status] = suffix;
-      const prefix = key.slice(0, suffix.index);
+      const prefix = key.slice(0, suffix.index).replace(/ \.$/, '');
       // Only diagnose a conflict with the same subject. Unrecognized additions stay neutral.
       // Solo se marca un conflicto con el mismo sujeto. Otros datos desconocidos quedan sin evaluar.
       if (
@@ -352,7 +355,7 @@ export function assessRisk(
   if (form?.indirectOnly) {
     // The complete question must already match. Only the requested construction can repair order.
     // Ya se verificó la pregunta completa. Solo la estructura pedida permite corregir el orden.
-    const indirect = (text: string) => /\b(?:if|whether)\b/.test(norm(text));
+    const indirect = (text: string) => indirectQuestion(norm(text));
     const model = ex.messageFrames?.[0]?.[0]?.find(indirect);
     return {
       outcome,
