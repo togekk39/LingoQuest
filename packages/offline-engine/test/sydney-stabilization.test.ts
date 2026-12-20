@@ -357,6 +357,9 @@ test('Adjacent supporting facts cannot borrow qualifiers, repeat a kind or repla
     ['The guide is available.', main, b],
     ['The museum is open.', 'On Friday, the guide is available.', main],
     ['The museum is open;', 'on Friday the guide is available.', main],
+    ['The museum is open\n\nOn Friday, the guide is available.', main],
+    ['The museum is open\r\n \r\nOn Friday, the guide is available.', main],
+    ['The museum is open\u2029On Friday, the guide is available.', main],
     [main, a, 'The guide is available on Friday.'],
     [main, b, 'The museum is closed.'],
     [a, main, 'The guide is not available.'],
@@ -364,21 +367,27 @@ test('Adjacent supporting facts cannot borrow qualifiers, repeat a kind or repla
     assert.notEqual(key(bad.join(' ')), 'frame:0');
 });
 
-test('The 298 independent Core 25 cases preserve meaning, feedback and 308 transitions', () => {
+function replayReports(
+  fixture: string,
+  hash: string,
+  distinct: number,
+  counts: number[],
+  checkDimensions = false,
+) {
   const rows: {
     id: string;
     turn: string;
     text: string;
     expected: 'yes' | 'no';
     diag: string | null;
-  }[] = JSON.parse(readFileSync(new URL('./sydney-boundaries.json', import.meta.url), 'utf8'));
+  }[] = JSON.parse(readFileSync(new URL(fixture, import.meta.url), 'utf8'));
   assert.equal(
     createHash('sha256')
       .update(JSON.stringify(rows, null, 1) + '\n')
       .digest('hex'),
-    '97bf3a5a7f03a83dbda22476278753a3ce17267af9bb2e71d939b4b327fe806e',
+    hash,
   );
-  assert.equal(new Set(rows.map((row) => row.text)).size, 256);
+  assert.equal(new Set(rows.map((row) => row.text)).size, distinct);
   let valid = 0,
     blocked = 0,
     diagnostics = 0,
@@ -393,6 +402,12 @@ test('The 298 independent Core 25 cases preserve meaning, feedback and 308 trans
     if (good) valid++;
     else blocked++;
     if ((verdict.outcome === 'target') !== good) errors.push(id + ' ' + verdict.outcome);
+    if (checkDimensions && good) {
+      const form = /^(?:follow|unless|precaution|first|defend)(?:-|$)/.test(turn);
+      const dimensions = verdict.targets?.map((t) => t.dimension).sort();
+      if (verdict.outcome === 'target')
+        assert.deepEqual(dimensions, form ? ['grammar_production', 'writing'] : ['writing'], id);
+    }
     if (diag) {
       diagnostics++;
       const grammar = diag === 'question_order';
@@ -419,7 +434,26 @@ test('The 298 independent Core 25 cases preserve meaning, feedback and 308 trans
     }
   }
   assert.deepEqual(errors, []);
-  assert.deepEqual([valid, blocked, diagnostics, advanced, stopped], [149, 149, 60, 154, 154]);
+  assert.deepEqual([valid, blocked, diagnostics, advanced, stopped], counts);
+}
+
+test('The 298 independent Core 25 cases preserve meaning, feedback and 308 transitions', () => {
+  replayReports(
+    './sydney-boundaries.json',
+    '97bf3a5a7f03a83dbda22476278753a3ce17267af9bb2e71d939b4b327fe806e',
+    256,
+    [149, 149, 60, 154, 154],
+  );
+});
+
+test('Core 26 review preserves the raw 385 pairs, credit and 434 required transitions', () => {
+  replayReports(
+    './sydney-reports.json',
+    'aa4fca9219bcafbe3f5a06ecb2748cb3023362ff833028bf146111e6a7123b0e',
+    281,
+    [217, 168, 78, 230, 204],
+    true,
+  );
 });
 
 test('A complete supporting fact is used once across the entire report', () => {
