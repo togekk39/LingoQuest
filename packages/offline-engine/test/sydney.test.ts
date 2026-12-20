@@ -1726,8 +1726,10 @@ for (const continued of [false, true]) {
 
 // Study receipts from 6ce89970 and 606c7ef1, including a Core 25 error cleared by Core 26.
 // Registros de Estudio de 6ce89970 y 606c7ef1, incluido un error del núcleo 25 que borró el 26.
-const locationHistory: Record<string, (typeof frozen)[number] & { active?: TravelState['active'] }> =
-  JSON.parse(readFileSync(new URL('./sydney-core26-reports.json', import.meta.url), 'utf8'));
+const locationHistory: Record<
+  string,
+  (typeof frozen)[number] & { active?: TravelState['active'] }
+> = JSON.parse(readFileSync(new URL('./sydney-core26-reports.json', import.meta.url), 'utf8'));
 
 test('Sydney preserves a genuine location repair and any edited draft through a direct or staged upgrade', async () => {
   const old = parseChapterPack(read('26/australia.json'), 'australia');
