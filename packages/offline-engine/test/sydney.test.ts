@@ -2094,3 +2094,194 @@ test('Core 26 preserves the confirmed indirect answer and removes only proven fa
     }
   }
 });
+
+test('Sydney records the reading before submission and keeps the other mode independent for new wording', async () => {
+  const d = device();
+  await play(d, missions[0], 'story');
+  await play(d, missions[1], 'story', false, 'sydney-closure');
+  const quote = 'The exposed section is closed until further notice.';
+  assert.ok(task('compare-read').exercise.passage?.includes(quote));
+  d.tick();
+  const before = d.state();
+  const submit = async (text: string, independent: boolean) => {
+    const { token } = (await d.story()).active!;
+    const view = await d.story({ action: 'answer', token, answer: { text } });
+    assert.equal(view.active?.result?.outcome, 'target');
+    assert.equal(view.risk?.history.at(-1)?.answer, text);
+    assert.equal(eventFor(d, token).independent, independent);
+    assert.deepEqual(eventFor(d, token).aids, independent ? [] : ['answer_shown']);
+  };
+  await submit(quote, true);
+  d.restart(pack, before);
+  await play(d, missions[1], 'study', false, 'sydney-compare-read');
+  const reading = (await d.study()).active!;
+  assert.equal(reading.result, undefined);
+  const backup = await d.engine.request('/v1/me/export');
+  for (let i = 0; i < 2; i++) await d.engine.request('/v1/me/import', { backup });
+  d.restart();
+  const snapshot = d.state();
+  await submit(quote, false);
+  const shown = snapshot.unifiedLearning.evidence.filter(
+    (e) => e.source === 'study' && e.exerciseId === reading.stepId,
+  );
+  assert.equal(shown.length, 1);
+  assert.equal(shown[0].activity, 'introduced');
+  assert.deepEqual(shown[0].targets, []);
+  d.restart(pack, snapshot);
+  await submit('The exposed section at Bondi is closed.', true);
+  d.restart(pack, snapshot);
+  d.tick();
+  await submit(quote, true);
+});
+
+test('Sydney distinguishes a copied trigger inside the handover from a new review condition', async () => {
+  const d = device();
+  await play(d, missions[5], 'study', false, 'sydney-notify');
+  assert.equal((await d.study()).risk?.agreed, 'ferry');
+  const shown = task('guidance-practice').exercise.passage;
+  assert.equal(shown, 'We should reassess the plan if the service changes.');
+  const snapshot = d.state();
+  for (const [condition, independent] of [
+    [shown, false],
+    ['We should reassess our decision if the ferry service changes.', true],
+    [shown, true],
+  ] as const) {
+    if (independent && condition === shown) d.tick();
+    d.restart(pack, snapshot);
+    const token = (await d.study()).active!.token;
+    const text = 'The ferry is running.\n\nWe agreed to take the ferry. ' + condition;
+    const result = await d.study({ action: 'answer', token, answer: { text } });
+    assert.equal(result.active?.result?.outcome, 'target');
+    assert.equal(result.risk?.handover, text);
+    assert.equal(eventFor(d, token).independent, independent);
+    assert.deepEqual(eventFor(d, token).aids, independent ? [] : ['answer_shown']);
+  }
+});
+
+test('Sydney quick review keeps reused feedback assisted in both directions between a fact and a report', async () => {
+  const d = device();
+  const wrong = 'The exposed section might be closed.';
+  await play(d, missions[1], 'study', false, 'sydney-closure');
+  const answer = async (text: string) =>
+    d.study({
+      action: 'answer',
+      token: (await d.study()).active!.token,
+      answer: { text },
+    });
+  const failed = await answer(wrong);
+  assert.equal(failed.active?.result?.errorType, 'risk_probability');
+  await d.study({ action: 'retry', token: failed.active!.token });
+  for (const name of ['closure', 'gusts', 'unknown']) {
+    const result = await answer(task(name).exercise.acceptedAnswers[0]);
+    await d.study({ action: 'advance', token: result.active!.token });
+  }
+  const report = await answer(
+    wrong + ' There could be gusts at eleven. The ferry might still be running.',
+  );
+  assert.equal(report.active?.result?.errorType, 'risk_probability');
+  const before = d.state();
+  const review = (name: string, op?: unknown) =>
+    d.engine.request<QuickReviewState>(
+      '/v1/reviews/quick?source=unified&chapter=australia&target=' +
+        encodeURIComponent('writing:pattern.sydney.' + name),
+      op,
+    );
+  const fresh = async (name: string) => {
+    const guided = await review(name);
+    assert.equal(guided.exerciseId, 'sydney-' + name + '-guided');
+    const support = await review(name, {
+      action: 'answer',
+      token: guided.token,
+      answer: { text: task(name + '-guided').exercise.acceptedAnswers[0] },
+    });
+    assert.equal(support.guidedSuccess, true);
+    const confirmation = await review(name, { action: 'continue', token: guided.token });
+    assert.equal(confirmation.exerciseId, 'sydney-' + name + '-confirm');
+    return confirmation.token;
+  };
+  const closure = 'The beach is closed.';
+  const otherFacts = ' There could be gusts at two. The train might still be running.';
+  for (const [from, to] of [
+    ['closure', 'update'],
+    ['update', 'closure'],
+  ]) {
+    d.restart(pack, before);
+    const first = await fresh(from);
+    const suffix = from === 'update' ? otherFacts : '';
+    const result = await review(from, {
+      action: 'answer',
+      token: first,
+      answer: { text: 'The beach might be closed.' + suffix },
+    });
+    assert.equal(result.result?.acceptedAnswer, closure + suffix);
+    assert.ok(eventFor(d, first).modelShownDigest);
+    await review(from, { action: 'dismiss', token: first });
+    const token = await fresh(to);
+    const snapshot = d.state();
+    for (const [fact, independent] of [
+      [closure, false],
+      ['The beach has been closed.', true],
+    ] as const) {
+      d.restart(pack, snapshot);
+      const text = fact + (to === 'update' ? otherFacts : '');
+      const submitted = await review(to, { action: 'answer', token, answer: { text } });
+      assert.equal(submitted.result?.outcome, 'target');
+      const backup = await d.engine.request('/v1/me/export');
+      for (let i = 0; i < 2; i++) await d.engine.request('/v1/me/import', { backup });
+      d.restart();
+      const event = eventFor(d, token);
+      assert.equal(event.independent, independent);
+      assert.deepEqual(event.aids, independent ? [] : ['answer_shown']);
+      const mastery = getUnifiedMastery(
+        d.state().unifiedLearning,
+        'pattern.sydney.' + to,
+        'writing',
+      );
+      assert.equal(mastery.independentSuccesses, Number(independent));
+      assert.deepEqual(mastery.pendingErrors, independent ? [] : ['risk_probability']);
+    }
+  }
+});
+
+test('Sydney trigger corrections retain should in the decision and the guided review', async () => {
+  const d = device();
+  await play(d, missions[5], 'study', false, 'sydney-trigger');
+  const token = (await d.study()).active!.token;
+  const before = (await d.study()).risk;
+  const failed = await d.study({
+    action: 'answer',
+    token,
+    answer: { text: 'If the service will change, we should reassess the plan.' },
+  });
+  assert.deepEqual(failed.risk, before);
+  const correction = (text: string) => {
+    assert.match(text, /presente.*if/i);
+    assert.match(text, /we should/i);
+    assert.doesNotMatch(text, /\bwill\b/i);
+  };
+  assert.equal(failed.active?.result?.errorType, 'risk_first');
+  correction(failed.active!.result!.feedbackEs);
+  const review = (op?: unknown) =>
+    d.engine.request<QuickReviewState>(
+      '/v1/reviews/quick?source=unified&chapter=australia&target=grammar_production:pattern.sydney.trigger',
+      op,
+    );
+  const guided = await review();
+  assert.equal(guided.exerciseId, 'sydney-trigger-guided');
+  correction(guided.explanation!);
+  const snapshot = d.state();
+  const respond = (text: string) =>
+    review({ action: 'answer', token: guided.token, answer: { text } });
+  const incorrect = await respond('If the lift will stop working, we should reassess the plan.');
+  assert.equal(incorrect.result?.errorType, 'risk_first');
+  correction(incorrect.result!.feedbackEs);
+  d.restart(pack, snapshot);
+  assert.notEqual(
+    (await respond('If the lift stops working, we will reassess the plan.')).result?.outcome,
+    'target',
+  );
+  d.restart(pack, snapshot);
+  const right = await respond('If the lift stops working, we should reassess the plan.');
+  assert.equal(right.guidedSuccess, true);
+  assert.equal(eventFor(d, guided.token).independent, false);
+});

@@ -1,0 +1,1449 @@
+[
+  {
+    "id": "C001",
+    "group": "contrast",
+    "turn": "whereas",
+    "text": "The exposed section is closed, whereas the sheltered path is open.",
+    "expected": "yes"
+  },
+  {
+    "id": "C002",
+    "group": "contrast",
+    "turn": "whereas",
+    "text": "The sheltered path is open, whereas the exposed section is closed.",
+    "expected": "yes"
+  },
+  {
+    "id": "C003",
+    "group": "contrast",
+    "turn": "whereas",
+    "text": "The exposed section has been closed, whereas the sheltered path is open.",
+    "expected": "yes"
+  },
+  {
+    "id": "C004",
+    "group": "contrast",
+    "turn": "whereas",
+    "text": "The sheltered path is open, whereas the exposed section has been closed.",
+    "expected": "yes"
+  },
+  {
+    "id": "C005",
+    "group": "contrast",
+    "turn": "whereas",
+    "text": "The exposed section is open, whereas the sheltered path is open.",
+    "expected": "no"
+  },
+  {
+    "id": "C006",
+    "group": "contrast",
+    "turn": "whereas",
+    "text": "The sheltered path is open, whereas the exposed section is open.",
+    "expected": "no"
+  },
+  {
+    "id": "C007",
+    "group": "contrast",
+    "turn": "whereas-guided",
+    "text": "The bridge is closed, whereas the garden is open.",
+    "expected": "yes"
+  },
+  {
+    "id": "C008",
+    "group": "contrast",
+    "turn": "whereas-guided",
+    "text": "The garden is open, whereas the bridge is closed.",
+    "expected": "yes"
+  },
+  {
+    "id": "C009",
+    "group": "contrast",
+    "turn": "whereas-guided",
+    "text": "The bridge has been closed, whereas the garden is open.",
+    "expected": "yes"
+  },
+  {
+    "id": "C010",
+    "group": "contrast",
+    "turn": "whereas-guided",
+    "text": "The garden is open, whereas the bridge has been closed.",
+    "expected": "yes"
+  },
+  {
+    "id": "C011",
+    "group": "contrast",
+    "turn": "whereas-guided",
+    "text": "The bridge is open, whereas the garden is open.",
+    "expected": "no"
+  },
+  {
+    "id": "C012",
+    "group": "contrast",
+    "turn": "whereas-guided",
+    "text": "The garden is open, whereas the bridge is open.",
+    "expected": "no"
+  },
+  {
+    "id": "C013",
+    "group": "contrast",
+    "turn": "whereas-confirm",
+    "text": "The beach is closed, whereas the library is open.",
+    "expected": "yes"
+  },
+  {
+    "id": "C014",
+    "group": "contrast",
+    "turn": "whereas-confirm",
+    "text": "The library is open, whereas the beach is closed.",
+    "expected": "yes"
+  },
+  {
+    "id": "C015",
+    "group": "contrast",
+    "turn": "whereas-confirm",
+    "text": "The beach has been closed, whereas the library is open.",
+    "expected": "yes"
+  },
+  {
+    "id": "C016",
+    "group": "contrast",
+    "turn": "whereas-confirm",
+    "text": "The library is open, whereas the beach has been closed.",
+    "expected": "yes"
+  },
+  {
+    "id": "C017",
+    "group": "contrast",
+    "turn": "whereas-confirm",
+    "text": "The beach is open, whereas the library is open.",
+    "expected": "no"
+  },
+  {
+    "id": "C018",
+    "group": "contrast",
+    "turn": "whereas-confirm",
+    "text": "The library is open, whereas the beach is open.",
+    "expected": "no"
+  },
+  {
+    "id": "C019",
+    "group": "contrast",
+    "turn": "whereas-later",
+    "text": "The park is closed, whereas the studio is open.",
+    "expected": "yes"
+  },
+  {
+    "id": "C020",
+    "group": "contrast",
+    "turn": "whereas-later",
+    "text": "The studio is open, whereas the park is closed.",
+    "expected": "yes"
+  },
+  {
+    "id": "C021",
+    "group": "contrast",
+    "turn": "whereas-later",
+    "text": "The park has been closed, whereas the studio is open.",
+    "expected": "yes"
+  },
+  {
+    "id": "C022",
+    "group": "contrast",
+    "turn": "whereas-later",
+    "text": "The studio is open, whereas the park has been closed.",
+    "expected": "yes"
+  },
+  {
+    "id": "C023",
+    "group": "contrast",
+    "turn": "whereas-later",
+    "text": "The park is open, whereas the studio is open.",
+    "expected": "no"
+  },
+  {
+    "id": "C024",
+    "group": "contrast",
+    "turn": "whereas-later",
+    "text": "The studio is open, whereas the park is open.",
+    "expected": "no"
+  },
+  {
+    "id": "C025",
+    "group": "source",
+    "turn": "gusts",
+    "text": "The guide says gusts could occur at eleven.",
+    "expected": "yes"
+  },
+  {
+    "id": "C026",
+    "group": "source",
+    "turn": "gusts",
+    "text": "The advisory says gusts could occur at eleven.",
+    "expected": "yes"
+  },
+  {
+    "id": "C027",
+    "group": "source",
+    "turn": "gusts",
+    "text": "The radio says gusts could occur at eleven.",
+    "expected": "no",
+    "diag": "risk_source"
+  },
+  {
+    "id": "C028",
+    "group": "source",
+    "turn": "update",
+    "text": "The guide says gusts could occur at eleven. The exposed section is closed. The ferry might still be running.",
+    "expected": "yes"
+  },
+  {
+    "id": "C029",
+    "group": "source",
+    "turn": "update",
+    "text": "The advisory says gusts could occur at eleven. The exposed section is closed. The ferry might still be running.",
+    "expected": "yes"
+  },
+  {
+    "id": "C030",
+    "group": "source",
+    "turn": "update",
+    "text": "The radio says gusts could occur at eleven. The exposed section is closed. The ferry might still be running.",
+    "expected": "no",
+    "diag": "risk_source"
+  },
+  {
+    "id": "C031",
+    "group": "location",
+    "turn": "closure",
+    "text": "At Bondi, the current advisory says the exposed section is closed.",
+    "expected": "yes"
+  },
+  {
+    "id": "C032",
+    "group": "location",
+    "turn": "closure",
+    "text": "At Bondi, the exposed section is closed.",
+    "expected": "yes"
+  },
+  {
+    "id": "C033",
+    "group": "location",
+    "turn": "closure",
+    "text": "At Circular Quay, the current advisory says the exposed section is closed.",
+    "expected": "no",
+    "diag": "risk_location"
+  },
+  {
+    "id": "C034",
+    "group": "location",
+    "turn": "closure",
+    "text": "At Circular Quay, the exposed section is closed.",
+    "expected": "no",
+    "diag": "risk_location"
+  },
+  {
+    "id": "C035",
+    "group": "location",
+    "turn": "closure",
+    "text": "The current advisory says the exposed section is closed.",
+    "expected": "yes"
+  },
+  {
+    "id": "C036",
+    "group": "location",
+    "turn": "closure",
+    "text": "The exposed section is closed.",
+    "expected": "yes"
+  },
+  {
+    "id": "C037",
+    "group": "location",
+    "turn": "update",
+    "text": "The ferry might still be running. Gusts may occur at eleven. At Bondi, the current advisory says the exposed section is closed.",
+    "expected": "yes"
+  },
+  {
+    "id": "C038",
+    "group": "location",
+    "turn": "update",
+    "text": "The ferry might still be running. Gusts may occur at eleven. At Bondi, the exposed section is closed.",
+    "expected": "yes"
+  },
+  {
+    "id": "C039",
+    "group": "location",
+    "turn": "update",
+    "text": "The ferry might still be running. Gusts may occur at eleven. At Circular Quay, the current advisory says the exposed section is closed.",
+    "expected": "no",
+    "diag": "risk_location"
+  },
+  {
+    "id": "C040",
+    "group": "location",
+    "turn": "update",
+    "text": "The ferry might still be running. Gusts may occur at eleven. At Circular Quay, the exposed section is closed.",
+    "expected": "no",
+    "diag": "risk_location"
+  },
+  {
+    "id": "C041",
+    "group": "location",
+    "turn": "update",
+    "text": "The ferry might still be running. Gusts may occur at eleven. The current advisory says the exposed section is closed.",
+    "expected": "yes"
+  },
+  {
+    "id": "C042",
+    "group": "location",
+    "turn": "update",
+    "text": "The ferry might still be running. Gusts may occur at eleven. The exposed section is closed.",
+    "expected": "yes"
+  },
+  {
+    "id": "C043",
+    "group": "additional",
+    "turn": "update",
+    "text": "The exposed section is closed until further notice. Gusts may occur at eleven. Ferry service is subject to confirmation by the operator.",
+    "expected": "yes"
+  },
+  {
+    "id": "C044",
+    "group": "additional",
+    "turn": "update",
+    "text": "The exposed section is closed until further notice. Gusts may occur at eleven. Ferry service is subject to confirmation by the operator. Showers are likely after noon.",
+    "expected": "yes"
+  },
+  {
+    "id": "C045",
+    "group": "additional",
+    "turn": "update",
+    "text": "The exposed section is closed until further notice. Gusts may occur at eleven. Ferry service is subject to confirmation by the operator. Showers are likely before noon.",
+    "expected": "no"
+  },
+  {
+    "id": "C046",
+    "group": "additional",
+    "turn": "update",
+    "text": "The exposed section is closed until further notice. Gusts may occur at eleven. Ferry service is subject to confirmation by the operator. Showers are still likely after noon.",
+    "expected": "yes"
+  },
+  {
+    "id": "C047",
+    "group": "additional",
+    "turn": "update",
+    "text": "The exposed section is closed until further notice. Gusts may occur at eleven. Ferry service is subject to confirmation by the operator. Showers are still likely before noon.",
+    "expected": "no"
+  },
+  {
+    "id": "C048",
+    "group": "additional",
+    "turn": "update",
+    "text": "The exposed section is closed until further notice. Gusts may occur at eleven. Ferry service is subject to confirmation by the operator. Light winds are expected along the coast.",
+    "expected": "yes"
+  },
+  {
+    "id": "C049",
+    "group": "additional",
+    "turn": "update",
+    "text": "The exposed section is closed until further notice. Gusts may occur at eleven. Ferry service is subject to confirmation by the operator. Strong winds are expected along the coast.",
+    "expected": "no"
+  },
+  {
+    "id": "C050",
+    "group": "additional",
+    "turn": "update",
+    "text": "The exposed section is closed until further notice. Gusts may occur at eleven. Ferry service is subject to confirmation by the operator. The sheltered route remains open.",
+    "expected": "yes"
+  },
+  {
+    "id": "C051",
+    "group": "additional",
+    "turn": "update",
+    "text": "The exposed section is closed until further notice. Gusts may occur at eleven. Ferry service is subject to confirmation by the operator. The sheltered route remains closed.",
+    "expected": "no"
+  },
+  {
+    "id": "C052",
+    "group": "unknown",
+    "turn": "update",
+    "text": "The latest advisory says gusts could hit the coast at eleven. The exposed part of the trail is closed, but the sheltered trail is still open. Ferry service is subject to confirmation by the operator.",
+    "expected": "yes"
+  },
+  {
+    "id": "C053",
+    "group": "unknown",
+    "turn": "update",
+    "text": "The latest advisory says gusts could hit the coast at eleven. The exposed part of the trail is closed, but the sheltered trail is still open. We haven't heard from the ferry operator yet.",
+    "expected": "yes"
+  },
+  {
+    "id": "C054",
+    "group": "unknown",
+    "turn": "update",
+    "text": "The latest advisory says gusts could hit the coast at eleven. The exposed part of the trail is closed, but the sheltered trail is still open. The ferry might still be running.",
+    "expected": "yes"
+  },
+  {
+    "id": "C055",
+    "group": "unknown",
+    "turn": "update",
+    "text": "The latest advisory says gusts could hit the coast at eleven. The exposed part of the trail is closed, but the sheltered trail is still open. The ferry is definitely running.",
+    "expected": "no"
+  },
+  {
+    "id": "Minimal001",
+    "turn": "propose",
+    "text": "We could take the ferry if it is running.",
+    "group": "threshold",
+    "expected": "yes"
+  },
+  {
+    "id": "Minimal002",
+    "turn": "propose",
+    "text": "We could take the ferry only if it is running.",
+    "group": "threshold",
+    "expected": "yes"
+  },
+  {
+    "id": "Minimal003",
+    "turn": "propose",
+    "text": "We could take the ferry only if it is suspended.",
+    "group": "threshold",
+    "expected": "no"
+  },
+  {
+    "id": "Minimal004",
+    "turn": "propose",
+    "text": "We could use the sheltered route because it has seats.",
+    "group": "access",
+    "expected": "yes"
+  },
+  {
+    "id": "Minimal005",
+    "turn": "propose",
+    "text": "We could use the sheltered route because it has seats and step-free access.",
+    "group": "access",
+    "expected": "yes"
+  },
+  {
+    "id": "Minimal006",
+    "turn": "propose",
+    "text": "We could use the sheltered route because it has seats and no step-free access.",
+    "group": "access",
+    "expected": "no"
+  },
+  {
+    "id": "Minimal007",
+    "turn": "propose",
+    "text": "We could postpone the outing because the group is tired.",
+    "group": "tired",
+    "expected": "yes"
+  },
+  {
+    "id": "Minimal008",
+    "turn": "propose",
+    "text": "We could postpone the outing because the group is already tired.",
+    "group": "tired",
+    "expected": "yes"
+  },
+  {
+    "id": "Minimal009",
+    "turn": "propose",
+    "text": "We could postpone the outing because the group is not tired.",
+    "group": "tired",
+    "expected": "no"
+  },
+  {
+    "id": "Minimal010",
+    "turn": "notify",
+    "text": "The ferry is running.\n\nWe agreed to take the ferry. If the service changes, we should reassess the plan.",
+    "group": "agreement",
+    "expected": "yes"
+  },
+  {
+    "id": "Minimal011",
+    "turn": "notify",
+    "text": "The ferry is running.\n\nWe agreed to take it. If the service changes, we should reassess the plan.",
+    "group": "agreement",
+    "expected": "yes"
+  },
+  {
+    "id": "Minimal012",
+    "turn": "notify",
+    "text": "The ferry is running.\n\nWe agreed not to take it. If the service changes, we should reassess the plan.",
+    "group": "agreement",
+    "expected": "no"
+  },
+  {
+    "id": "Minimal037",
+    "turn": "propose-guided",
+    "text": "We could take the bus if it is running.",
+    "group": "threshold",
+    "expected": "yes"
+  },
+  {
+    "id": "Minimal038",
+    "turn": "propose-guided",
+    "text": "We could take the bus only if it is running.",
+    "group": "threshold",
+    "expected": "yes"
+  },
+  {
+    "id": "Minimal039",
+    "turn": "propose-guided",
+    "text": "We could take the bus only if it is suspended.",
+    "group": "threshold",
+    "expected": "no"
+  },
+  {
+    "id": "Minimal040",
+    "turn": "propose-guided",
+    "text": "We could use the park because it has seats.",
+    "group": "access",
+    "expected": "yes"
+  },
+  {
+    "id": "Minimal041",
+    "turn": "propose-guided",
+    "text": "We could use the park because it has seats and step-free access.",
+    "group": "access",
+    "expected": "yes"
+  },
+  {
+    "id": "Minimal042",
+    "turn": "propose-guided",
+    "text": "We could use the park because it has seats and no step-free access.",
+    "group": "access",
+    "expected": "no"
+  },
+  {
+    "id": "Minimal043",
+    "turn": "propose-guided",
+    "text": "We could postpone the trip because the group is tired.",
+    "group": "tired",
+    "expected": "yes"
+  },
+  {
+    "id": "Minimal044",
+    "turn": "propose-guided",
+    "text": "We could postpone the trip because the group is already tired.",
+    "group": "tired",
+    "expected": "yes"
+  },
+  {
+    "id": "Minimal045",
+    "turn": "propose-guided",
+    "text": "We could postpone the trip because the group is not tired.",
+    "group": "tired",
+    "expected": "no"
+  },
+  {
+    "id": "Minimal046",
+    "turn": "notify-guided",
+    "text": "The bus is running.\n\nWe agreed to take the bus. If the lift stops working, we should reassess the plan.",
+    "group": "agreement",
+    "expected": "yes"
+  },
+  {
+    "id": "Minimal047",
+    "turn": "notify-guided",
+    "text": "The bus is running.\n\nWe agreed to take it. If the lift stops working, we should reassess the plan.",
+    "group": "agreement",
+    "expected": "yes"
+  },
+  {
+    "id": "Minimal048",
+    "turn": "notify-guided",
+    "text": "The bus is running.\n\nWe agreed not to take it. If the lift stops working, we should reassess the plan.",
+    "group": "agreement",
+    "expected": "no"
+  },
+  {
+    "id": "Minimal073",
+    "turn": "propose-confirm",
+    "text": "We could take the train if it is running.",
+    "group": "threshold",
+    "expected": "yes"
+  },
+  {
+    "id": "Minimal074",
+    "turn": "propose-confirm",
+    "text": "We could take the train only if it is running.",
+    "group": "threshold",
+    "expected": "yes"
+  },
+  {
+    "id": "Minimal075",
+    "turn": "propose-confirm",
+    "text": "We could take the train only if it is suspended.",
+    "group": "threshold",
+    "expected": "no"
+  },
+  {
+    "id": "Minimal076",
+    "turn": "propose-confirm",
+    "text": "We could use the library because it has seats.",
+    "group": "access",
+    "expected": "yes"
+  },
+  {
+    "id": "Minimal077",
+    "turn": "propose-confirm",
+    "text": "We could use the library because it has seats and step-free access.",
+    "group": "access",
+    "expected": "yes"
+  },
+  {
+    "id": "Minimal078",
+    "turn": "propose-confirm",
+    "text": "We could use the library because it has seats and no step-free access.",
+    "group": "access",
+    "expected": "no"
+  },
+  {
+    "id": "Minimal079",
+    "turn": "propose-confirm",
+    "text": "We could postpone the walk because the group is tired.",
+    "group": "tired",
+    "expected": "yes"
+  },
+  {
+    "id": "Minimal080",
+    "turn": "propose-confirm",
+    "text": "We could postpone the walk because the group is already tired.",
+    "group": "tired",
+    "expected": "yes"
+  },
+  {
+    "id": "Minimal081",
+    "turn": "propose-confirm",
+    "text": "We could postpone the walk because the group is not tired.",
+    "group": "tired",
+    "expected": "no"
+  },
+  {
+    "id": "Minimal082",
+    "turn": "notify-confirm",
+    "text": "The train is running.\n\nWe agreed to take the train. If the ramp closes, we should reassess the plan.",
+    "group": "agreement",
+    "expected": "yes"
+  },
+  {
+    "id": "Minimal083",
+    "turn": "notify-confirm",
+    "text": "The train is running.\n\nWe agreed to take it. If the ramp closes, we should reassess the plan.",
+    "group": "agreement",
+    "expected": "yes"
+  },
+  {
+    "id": "Minimal084",
+    "turn": "notify-confirm",
+    "text": "The train is running.\n\nWe agreed not to take it. If the ramp closes, we should reassess the plan.",
+    "group": "agreement",
+    "expected": "no"
+  },
+  {
+    "id": "Minimal109",
+    "turn": "propose-later",
+    "text": "We could take the lift if it is running.",
+    "group": "threshold",
+    "expected": "yes"
+  },
+  {
+    "id": "Minimal110",
+    "turn": "propose-later",
+    "text": "We could take the lift only if it is running.",
+    "group": "threshold",
+    "expected": "yes"
+  },
+  {
+    "id": "Minimal111",
+    "turn": "propose-later",
+    "text": "We could take the lift only if it is suspended.",
+    "group": "threshold",
+    "expected": "no"
+  },
+  {
+    "id": "Minimal112",
+    "turn": "propose-later",
+    "text": "We could use the garden because it has seats.",
+    "group": "access",
+    "expected": "yes"
+  },
+  {
+    "id": "Minimal113",
+    "turn": "propose-later",
+    "text": "We could use the garden because it has seats and step-free access.",
+    "group": "access",
+    "expected": "yes"
+  },
+  {
+    "id": "Minimal114",
+    "turn": "propose-later",
+    "text": "We could use the garden because it has seats and no step-free access.",
+    "group": "access",
+    "expected": "no"
+  },
+  {
+    "id": "Minimal115",
+    "turn": "propose-later",
+    "text": "We could postpone the workshop because the group is tired.",
+    "group": "tired",
+    "expected": "yes"
+  },
+  {
+    "id": "Minimal116",
+    "turn": "propose-later",
+    "text": "We could postpone the workshop because the group is already tired.",
+    "group": "tired",
+    "expected": "yes"
+  },
+  {
+    "id": "Minimal117",
+    "turn": "propose-later",
+    "text": "We could postpone the workshop because the group is not tired.",
+    "group": "tired",
+    "expected": "no"
+  },
+  {
+    "id": "Minimal118",
+    "turn": "notify-later",
+    "text": "The lift is running.\n\nWe agreed to take the lift. If the weather changes, we should reassess the plan.",
+    "group": "agreement",
+    "expected": "yes"
+  },
+  {
+    "id": "Minimal119",
+    "turn": "notify-later",
+    "text": "The lift is running.\n\nWe agreed to take it. If the weather changes, we should reassess the plan.",
+    "group": "agreement",
+    "expected": "yes"
+  },
+  {
+    "id": "Minimal120",
+    "turn": "notify-later",
+    "text": "The lift is running.\n\nWe agreed not to take it. If the weather changes, we should reassess the plan.",
+    "group": "agreement",
+    "expected": "no"
+  },
+  {
+    "group": "follow",
+    "turn": "follow",
+    "id": "D001",
+    "text": "Could you confirm whether the exposed section is still closed?",
+    "expected": "yes"
+  },
+  {
+    "group": "follow",
+    "turn": "follow",
+    "id": "D002",
+    "text": "Could you confirm whether is the exposed section still closed?",
+    "expected": "no",
+    "diag": "question_order"
+  },
+  {
+    "group": "request",
+    "turn": "request",
+    "id": "D003",
+    "text": "Could you check whether the ferry is running?",
+    "expected": "yes"
+  },
+  {
+    "group": "request",
+    "turn": "request",
+    "id": "D004",
+    "text": "Could you check whether is the ferry running?",
+    "expected": "no",
+    "diag": "question_order"
+  },
+  {
+    "group": "follow",
+    "turn": "follow",
+    "id": "D005",
+    "text": "Could you confirm if the exposed section is still closed?",
+    "expected": "yes"
+  },
+  {
+    "group": "follow",
+    "turn": "follow",
+    "id": "D006",
+    "text": "Could you confirm if is the exposed section still closed?",
+    "expected": "no",
+    "diag": "question_order"
+  },
+  {
+    "group": "request",
+    "turn": "request",
+    "id": "D007",
+    "text": "Could you check if the ferry is running?",
+    "expected": "yes"
+  },
+  {
+    "group": "request",
+    "turn": "request",
+    "id": "D008",
+    "text": "Could you check if is the ferry running?",
+    "expected": "no",
+    "diag": "question_order"
+  },
+  {
+    "group": "follow",
+    "turn": "follow",
+    "id": "D009",
+    "text": "Could you confirm whether the exposed section is still closed, please?",
+    "expected": "yes"
+  },
+  {
+    "group": "follow",
+    "turn": "follow",
+    "id": "D010",
+    "text": "Could you confirm whether is the exposed section still closed, please?",
+    "expected": "no",
+    "diag": "question_order"
+  },
+  {
+    "group": "request",
+    "turn": "request",
+    "id": "D011",
+    "text": "Could you check whether the ferry is running, please?",
+    "expected": "yes"
+  },
+  {
+    "group": "request",
+    "turn": "request",
+    "id": "D012",
+    "text": "Could you check whether is the ferry running, please?",
+    "expected": "no",
+    "diag": "question_order"
+  },
+  {
+    "group": "follow",
+    "turn": "follow",
+    "id": "D013",
+    "text": "Could you confirm if the exposed section is still closed, please?",
+    "expected": "yes"
+  },
+  {
+    "group": "follow",
+    "turn": "follow",
+    "id": "D014",
+    "text": "Could you confirm if is the exposed section still closed, please?",
+    "expected": "no",
+    "diag": "question_order"
+  },
+  {
+    "group": "request",
+    "turn": "request",
+    "id": "D015",
+    "text": "Could you check if the ferry is running, please?",
+    "expected": "yes"
+  },
+  {
+    "group": "request",
+    "turn": "request",
+    "id": "D016",
+    "text": "Could you check if is the ferry running, please?",
+    "expected": "no",
+    "diag": "question_order"
+  },
+  {
+    "group": "precaution",
+    "turn": "precaution",
+    "id": "D017",
+    "text": "In case the ferry is suspended, we will check it.",
+    "expected": "yes"
+  },
+  {
+    "group": "precaution",
+    "turn": "precaution",
+    "id": "D018",
+    "text": "If the ferry is suspended, we will check it.",
+    "expected": "no",
+    "diag": "risk_precaution"
+  },
+  {
+    "group": "unless",
+    "turn": "unless",
+    "id": "D019",
+    "text": "Unless the ferry is suspended, we will take it.",
+    "expected": "yes"
+  },
+  {
+    "group": "unless",
+    "turn": "unless",
+    "id": "D020",
+    "text": "Unless the ferry is not suspended, we will take it.",
+    "expected": "no",
+    "diag": "risk_unless"
+  },
+  {
+    "group": "precaution",
+    "turn": "precaution",
+    "id": "D021",
+    "text": "In case the ferry is suspended, we will check the ferry.",
+    "expected": "yes"
+  },
+  {
+    "group": "precaution",
+    "turn": "precaution",
+    "id": "D022",
+    "text": "If the ferry is suspended, we will check the ferry.",
+    "expected": "no",
+    "diag": "risk_precaution"
+  },
+  {
+    "group": "unless",
+    "turn": "unless",
+    "id": "D023",
+    "text": "Unless the ferry is suspended, we will take the ferry.",
+    "expected": "yes"
+  },
+  {
+    "group": "unless",
+    "turn": "unless",
+    "id": "D024",
+    "text": "Unless the ferry is not suspended, we will take the ferry.",
+    "expected": "no",
+    "diag": "risk_unless"
+  },
+  {
+    "group": "follow",
+    "turn": "follow-guided",
+    "id": "D025",
+    "text": "Could you confirm whether the bridge is still closed?",
+    "expected": "yes"
+  },
+  {
+    "group": "follow",
+    "turn": "follow-guided",
+    "id": "D026",
+    "text": "Could you confirm whether is the bridge still closed?",
+    "expected": "no",
+    "diag": "question_order"
+  },
+  {
+    "group": "request",
+    "turn": "request-guided",
+    "id": "D027",
+    "text": "Could you check whether the bus is running?",
+    "expected": "yes"
+  },
+  {
+    "group": "request",
+    "turn": "request-guided",
+    "id": "D028",
+    "text": "Could you check whether is the bus running?",
+    "expected": "no",
+    "diag": "question_order"
+  },
+  {
+    "group": "follow",
+    "turn": "follow-guided",
+    "id": "D029",
+    "text": "Could you confirm if the bridge is still closed?",
+    "expected": "yes"
+  },
+  {
+    "group": "follow",
+    "turn": "follow-guided",
+    "id": "D030",
+    "text": "Could you confirm if is the bridge still closed?",
+    "expected": "no",
+    "diag": "question_order"
+  },
+  {
+    "group": "request",
+    "turn": "request-guided",
+    "id": "D031",
+    "text": "Could you check if the bus is running?",
+    "expected": "yes"
+  },
+  {
+    "group": "request",
+    "turn": "request-guided",
+    "id": "D032",
+    "text": "Could you check if is the bus running?",
+    "expected": "no",
+    "diag": "question_order"
+  },
+  {
+    "group": "follow",
+    "turn": "follow-guided",
+    "id": "D033",
+    "text": "Could you confirm whether the bridge is still closed, please?",
+    "expected": "yes"
+  },
+  {
+    "group": "follow",
+    "turn": "follow-guided",
+    "id": "D034",
+    "text": "Could you confirm whether is the bridge still closed, please?",
+    "expected": "no",
+    "diag": "question_order"
+  },
+  {
+    "group": "request",
+    "turn": "request-guided",
+    "id": "D035",
+    "text": "Could you check whether the bus is running, please?",
+    "expected": "yes"
+  },
+  {
+    "group": "request",
+    "turn": "request-guided",
+    "id": "D036",
+    "text": "Could you check whether is the bus running, please?",
+    "expected": "no",
+    "diag": "question_order"
+  },
+  {
+    "group": "follow",
+    "turn": "follow-guided",
+    "id": "D037",
+    "text": "Could you confirm if the bridge is still closed, please?",
+    "expected": "yes"
+  },
+  {
+    "group": "follow",
+    "turn": "follow-guided",
+    "id": "D038",
+    "text": "Could you confirm if is the bridge still closed, please?",
+    "expected": "no",
+    "diag": "question_order"
+  },
+  {
+    "group": "request",
+    "turn": "request-guided",
+    "id": "D039",
+    "text": "Could you check if the bus is running, please?",
+    "expected": "yes"
+  },
+  {
+    "group": "request",
+    "turn": "request-guided",
+    "id": "D040",
+    "text": "Could you check if is the bus running, please?",
+    "expected": "no",
+    "diag": "question_order"
+  },
+  {
+    "group": "precaution",
+    "turn": "precaution-guided",
+    "id": "D041",
+    "text": "In case the bus is suspended, we will check it.",
+    "expected": "yes"
+  },
+  {
+    "group": "precaution",
+    "turn": "precaution-guided",
+    "id": "D042",
+    "text": "If the bus is suspended, we will check it.",
+    "expected": "no",
+    "diag": "risk_precaution"
+  },
+  {
+    "group": "unless",
+    "turn": "unless-guided",
+    "id": "D043",
+    "text": "Unless the bus is suspended, we will take it.",
+    "expected": "yes"
+  },
+  {
+    "group": "unless",
+    "turn": "unless-guided",
+    "id": "D044",
+    "text": "Unless the bus is not suspended, we will take it.",
+    "expected": "no",
+    "diag": "risk_unless"
+  },
+  {
+    "group": "precaution",
+    "turn": "precaution-guided",
+    "id": "D045",
+    "text": "In case the bus is suspended, we will check the bus.",
+    "expected": "yes"
+  },
+  {
+    "group": "precaution",
+    "turn": "precaution-guided",
+    "id": "D046",
+    "text": "If the bus is suspended, we will check the bus.",
+    "expected": "no",
+    "diag": "risk_precaution"
+  },
+  {
+    "group": "unless",
+    "turn": "unless-guided",
+    "id": "D047",
+    "text": "Unless the bus is suspended, we will take the bus.",
+    "expected": "yes"
+  },
+  {
+    "group": "unless",
+    "turn": "unless-guided",
+    "id": "D048",
+    "text": "Unless the bus is not suspended, we will take the bus.",
+    "expected": "no",
+    "diag": "risk_unless"
+  },
+  {
+    "group": "follow",
+    "turn": "follow-confirm",
+    "id": "D049",
+    "text": "Could you confirm whether the beach is still closed?",
+    "expected": "yes"
+  },
+  {
+    "group": "follow",
+    "turn": "follow-confirm",
+    "id": "D050",
+    "text": "Could you confirm whether is the beach still closed?",
+    "expected": "no",
+    "diag": "question_order"
+  },
+  {
+    "group": "request",
+    "turn": "request-confirm",
+    "id": "D051",
+    "text": "Could you check whether the train is running?",
+    "expected": "yes"
+  },
+  {
+    "group": "request",
+    "turn": "request-confirm",
+    "id": "D052",
+    "text": "Could you check whether is the train running?",
+    "expected": "no",
+    "diag": "question_order"
+  },
+  {
+    "group": "follow",
+    "turn": "follow-confirm",
+    "id": "D053",
+    "text": "Could you confirm if the beach is still closed?",
+    "expected": "yes"
+  },
+  {
+    "group": "follow",
+    "turn": "follow-confirm",
+    "id": "D054",
+    "text": "Could you confirm if is the beach still closed?",
+    "expected": "no",
+    "diag": "question_order"
+  },
+  {
+    "group": "request",
+    "turn": "request-confirm",
+    "id": "D055",
+    "text": "Could you check if the train is running?",
+    "expected": "yes"
+  },
+  {
+    "group": "request",
+    "turn": "request-confirm",
+    "id": "D056",
+    "text": "Could you check if is the train running?",
+    "expected": "no",
+    "diag": "question_order"
+  },
+  {
+    "group": "follow",
+    "turn": "follow-confirm",
+    "id": "D057",
+    "text": "Could you confirm whether the beach is still closed, please?",
+    "expected": "yes"
+  },
+  {
+    "group": "follow",
+    "turn": "follow-confirm",
+    "id": "D058",
+    "text": "Could you confirm whether is the beach still closed, please?",
+    "expected": "no",
+    "diag": "question_order"
+  },
+  {
+    "group": "request",
+    "turn": "request-confirm",
+    "id": "D059",
+    "text": "Could you check whether the train is running, please?",
+    "expected": "yes"
+  },
+  {
+    "group": "request",
+    "turn": "request-confirm",
+    "id": "D060",
+    "text": "Could you check whether is the train running, please?",
+    "expected": "no",
+    "diag": "question_order"
+  },
+  {
+    "group": "follow",
+    "turn": "follow-confirm",
+    "id": "D061",
+    "text": "Could you confirm if the beach is still closed, please?",
+    "expected": "yes"
+  },
+  {
+    "group": "follow",
+    "turn": "follow-confirm",
+    "id": "D062",
+    "text": "Could you confirm if is the beach still closed, please?",
+    "expected": "no",
+    "diag": "question_order"
+  },
+  {
+    "group": "request",
+    "turn": "request-confirm",
+    "id": "D063",
+    "text": "Could you check if the train is running, please?",
+    "expected": "yes"
+  },
+  {
+    "group": "request",
+    "turn": "request-confirm",
+    "id": "D064",
+    "text": "Could you check if is the train running, please?",
+    "expected": "no",
+    "diag": "question_order"
+  },
+  {
+    "group": "precaution",
+    "turn": "precaution-confirm",
+    "id": "D065",
+    "text": "In case the train is suspended, we will check it.",
+    "expected": "yes"
+  },
+  {
+    "group": "precaution",
+    "turn": "precaution-confirm",
+    "id": "D066",
+    "text": "If the train is suspended, we will check it.",
+    "expected": "no",
+    "diag": "risk_precaution"
+  },
+  {
+    "group": "unless",
+    "turn": "unless-confirm",
+    "id": "D067",
+    "text": "Unless the train is suspended, we will take it.",
+    "expected": "yes"
+  },
+  {
+    "group": "unless",
+    "turn": "unless-confirm",
+    "id": "D068",
+    "text": "Unless the train is not suspended, we will take it.",
+    "expected": "no",
+    "diag": "risk_unless"
+  },
+  {
+    "group": "precaution",
+    "turn": "precaution-confirm",
+    "id": "D069",
+    "text": "In case the train is suspended, we will check the train.",
+    "expected": "yes"
+  },
+  {
+    "group": "precaution",
+    "turn": "precaution-confirm",
+    "id": "D070",
+    "text": "If the train is suspended, we will check the train.",
+    "expected": "no",
+    "diag": "risk_precaution"
+  },
+  {
+    "group": "unless",
+    "turn": "unless-confirm",
+    "id": "D071",
+    "text": "Unless the train is suspended, we will take the train.",
+    "expected": "yes"
+  },
+  {
+    "group": "unless",
+    "turn": "unless-confirm",
+    "id": "D072",
+    "text": "Unless the train is not suspended, we will take the train.",
+    "expected": "no",
+    "diag": "risk_unless"
+  },
+  {
+    "group": "follow",
+    "turn": "follow-later",
+    "id": "D073",
+    "text": "Could you confirm whether the park is still closed?",
+    "expected": "yes"
+  },
+  {
+    "group": "follow",
+    "turn": "follow-later",
+    "id": "D074",
+    "text": "Could you confirm whether is the park still closed?",
+    "expected": "no",
+    "diag": "question_order"
+  },
+  {
+    "group": "request",
+    "turn": "request-later",
+    "id": "D075",
+    "text": "Could you check whether the lift is running?",
+    "expected": "yes"
+  },
+  {
+    "group": "request",
+    "turn": "request-later",
+    "id": "D076",
+    "text": "Could you check whether is the lift running?",
+    "expected": "no",
+    "diag": "question_order"
+  },
+  {
+    "group": "follow",
+    "turn": "follow-later",
+    "id": "D077",
+    "text": "Could you confirm if the park is still closed?",
+    "expected": "yes"
+  },
+  {
+    "group": "follow",
+    "turn": "follow-later",
+    "id": "D078",
+    "text": "Could you confirm if is the park still closed?",
+    "expected": "no",
+    "diag": "question_order"
+  },
+  {
+    "group": "request",
+    "turn": "request-later",
+    "id": "D079",
+    "text": "Could you check if the lift is running?",
+    "expected": "yes"
+  },
+  {
+    "group": "request",
+    "turn": "request-later",
+    "id": "D080",
+    "text": "Could you check if is the lift running?",
+    "expected": "no",
+    "diag": "question_order"
+  },
+  {
+    "group": "follow",
+    "turn": "follow-later",
+    "id": "D081",
+    "text": "Could you confirm whether the park is still closed, please?",
+    "expected": "yes"
+  },
+  {
+    "group": "follow",
+    "turn": "follow-later",
+    "id": "D082",
+    "text": "Could you confirm whether is the park still closed, please?",
+    "expected": "no",
+    "diag": "question_order"
+  },
+  {
+    "group": "request",
+    "turn": "request-later",
+    "id": "D083",
+    "text": "Could you check whether the lift is running, please?",
+    "expected": "yes"
+  },
+  {
+    "group": "request",
+    "turn": "request-later",
+    "id": "D084",
+    "text": "Could you check whether is the lift running, please?",
+    "expected": "no",
+    "diag": "question_order"
+  },
+  {
+    "group": "follow",
+    "turn": "follow-later",
+    "id": "D085",
+    "text": "Could you confirm if the park is still closed, please?",
+    "expected": "yes"
+  },
+  {
+    "group": "follow",
+    "turn": "follow-later",
+    "id": "D086",
+    "text": "Could you confirm if is the park still closed, please?",
+    "expected": "no",
+    "diag": "question_order"
+  },
+  {
+    "group": "request",
+    "turn": "request-later",
+    "id": "D087",
+    "text": "Could you check if the lift is running, please?",
+    "expected": "yes"
+  },
+  {
+    "group": "request",
+    "turn": "request-later",
+    "id": "D088",
+    "text": "Could you check if is the lift running, please?",
+    "expected": "no",
+    "diag": "question_order"
+  },
+  {
+    "group": "precaution",
+    "turn": "precaution-later",
+    "id": "D089",
+    "text": "In case the lift is suspended, we will check it.",
+    "expected": "yes"
+  },
+  {
+    "group": "precaution",
+    "turn": "precaution-later",
+    "id": "D090",
+    "text": "If the lift is suspended, we will check it.",
+    "expected": "no",
+    "diag": "risk_precaution"
+  },
+  {
+    "group": "unless",
+    "turn": "unless-later",
+    "id": "D091",
+    "text": "Unless the lift is suspended, we will take it.",
+    "expected": "yes"
+  },
+  {
+    "group": "unless",
+    "turn": "unless-later",
+    "id": "D092",
+    "text": "Unless the lift is not suspended, we will take it.",
+    "expected": "no",
+    "diag": "risk_unless"
+  },
+  {
+    "group": "precaution",
+    "turn": "precaution-later",
+    "id": "D093",
+    "text": "In case the lift is suspended, we will check the lift.",
+    "expected": "yes"
+  },
+  {
+    "group": "precaution",
+    "turn": "precaution-later",
+    "id": "D094",
+    "text": "If the lift is suspended, we will check the lift.",
+    "expected": "no",
+    "diag": "risk_precaution"
+  },
+  {
+    "group": "unless",
+    "turn": "unless-later",
+    "id": "D095",
+    "text": "Unless the lift is suspended, we will take the lift.",
+    "expected": "yes"
+  },
+  {
+    "group": "unless",
+    "turn": "unless-later",
+    "id": "D096",
+    "text": "Unless the lift is not suspended, we will take the lift.",
+    "expected": "no",
+    "diag": "risk_unless"
+  }
+]

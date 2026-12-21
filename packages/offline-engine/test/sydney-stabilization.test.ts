@@ -403,7 +403,7 @@ function replayReports(
     else blocked++;
     if ((verdict.outcome === 'target') !== good) errors.push(id + ' ' + verdict.outcome);
     if (checkDimensions && good) {
-      const form = /^(?:follow|unless|precaution|first|defend)(?:-|$)/.test(turn);
+      const form = /^(?:follow|unless|precaution|first|defend|request)(?:-|$)/.test(turn);
       const dimensions = verdict.targets?.map((t) => t.dimension).sort();
       if (verdict.outcome === 'target')
         assert.deepEqual(dimensions, form ? ['grammar_production', 'writing'] : ['writing'], id);
@@ -502,4 +502,14 @@ test('A contradictory detail or unusable proposal affects only writing after a c
     assert.equal(unknown.outcome, 'ungradable');
     assert.deepEqual(unknown.targets, []);
   }
+});
+
+test('Core 27 review preserves 199 pairs, 54 diagnoses and 146 Story and Study decisions', () => {
+  replayReports(
+    './sydney-core27-review.json',
+    'a853d466a89dff5b3baa37e602784b9cd99d34498692c3ff586617dabe595a06',
+    199,
+    [116, 83, 54, 88, 58],
+    true,
+  );
 });
