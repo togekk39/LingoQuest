@@ -134,6 +134,7 @@ import {
   exactRpgReferences,
   formalDefinitions,
   formalTeachingKeys,
+  preparationId,
   recordReviewInstruction,
   reviewPrerequisites,
   reviewedHomeInstruction,
@@ -2377,7 +2378,11 @@ export class OfflineEngine {
             const instruction = adventurePrerequisites(step)?.instruction;
             if (!instruction) return false;
             recordUnifiedEvidence(state.unifiedLearning, {
-              id: `rpg-instruction:${activeChapter.id}:${token}:prepare`,
+              id: preparationId(
+                state.unifiedLearning,
+                `rpg-instruction:${activeChapter.id}:${token}:prepare`,
+                adventure.version,
+              ),
               source,
               materialId: step.lessonId ?? travelLesson.id,
               exerciseId: step.exercise.id,

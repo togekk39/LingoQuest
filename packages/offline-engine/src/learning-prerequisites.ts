@@ -367,6 +367,13 @@ export function reviewPrerequisites(
   };
 }
 
+// One draft can need new instruction after an upgrade. Keep the first receipt and deduplicate each revision.
+// Un borrador puede requerir otra explicación tras actualizar. Conserva el primer registro y evita duplicados por revisión.
+export function preparationId(state: UnifiedLearningState, id: string, version: string) {
+  const first = state.evidence.find((event) => event.id === id);
+  return first && first.materialVersion !== version ? `${id}:${version}` : id;
+}
+
 export function recordReviewInstruction(
   state: UnifiedLearningState,
   lesson: CourseLesson,
@@ -378,7 +385,7 @@ export function recordReviewInstruction(
   authoredTargets?: readonly UnifiedEvidenceTarget[],
 ) {
   return recordUnifiedEvidence(state, {
-    id: `review-teaching:${id}`,
+    id: preparationId(state, `review-teaching:${id}`, version),
     source: 'review',
     materialId: lesson.id,
     exerciseId: exercise.id,
