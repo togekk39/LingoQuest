@@ -590,3 +590,18 @@ npm run voices:verify
 npm run packs:chapters -- --verify
 npm run sydney:verify
 ```
+
+### Sydney · Catalog v51
+
+Use Phase 5D-5A.12 code with the published packs through v50 from `c6cfd911`. Reference 19 stays fixed. Voice 13 adds Core 30 compatibility and reuses all Voice 12 chunks.
+
+```sh
+CHAPTER_PACK_REVISION=30 npm run packs:chapters -- --chapter=australia --core-only
+npx tsx scripts/publish-compatible-voice.ts australia 30 13
+npm run voices:audit
+npx tsx scripts/sydney-validation.ts
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+npm run sydney:verify
+```

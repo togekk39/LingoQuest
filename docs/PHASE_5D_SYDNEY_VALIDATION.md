@@ -1,8 +1,30 @@
-# Sydney · Phase 5D-5A.11 review
+# Sydney · Phase 5D-5A.12 review
 
-[Español (Latinoamérica)](PHASE_5D_SYDNEY_VALIDATION.es-419.md) · [Roadmap](PHASE_5D_ROADMAP.md) · [Publication](CHAPTER_PACKS.md#sydney--catalog-v50)
+[Español (Latinoamérica)](PHASE_5D_SYDNEY_VALIDATION.es-419.md) · [Roadmap](PHASE_5D_ROADMAP.md) · [Publication](CHAPTER_PACKS.md#sydney--catalog-v51)
 
 Sydney is the first B2 adventure and candidate chapter 16. Fifteen chapters have independent acceptance through [Tokyo #49](https://github.com/togekk39/LingoQuest/pull/49). Main at `ef619b4a6a2664101441774f1da578708a724597` contains accepted head `214a783955d0f340e5e8fd252237745f39e1f4e8`. The route retains 20 destinations, 24 units and 83 lessons. The six B2 units span 21 lessons. Wellington, Nairobi, Cape Town and Antarctica remain pending. Antarctica owns the independent B2 exit.
+
+## Phase 5D-5A.12 verification
+
+[Core 29](https://github.com/togekk39/LingoQuest/commit/c6cfd911) reproduced five blockers. [The regression commit](https://github.com/togekk39/LingoQuest/commit/6e63408) fixes the inputs before [the implementation](https://github.com/togekk39/LingoQuest/commit/898da6b). Run the [303 contrasts](../packages/offline-engine/test/sydney-core29-review.json) with the Sydney stabilization tests. The 165 main inputs run in both Story and Study. The rest exercise guided practice, confirmation and later review.
+
+| Check                   | Core 29 | Core 30 |
+| ----------------------- | ------- | ------- |
+| Valid answers accepted  | 99/152  | 152/152 |
+| Invalid answers blocked | 151/151 | 151/151 |
+| Expected diagnoses      | 69/79   | 79/79   |
+| Valid advances          | 96/172  | 172/172 |
+| Invalid advances        | 0/158   | 0/158   |
+
+1. [Saved confirmations](../packages/offline-engine/test/sydney-core29-history.json) can originate with a Core 24 failure and guided work on 24 or 25. A verified duplicate from 27 with a matching hinted draft retains zero independent successes and pending `risk_location`. The unassisted control keeps one. Two imports preserve the original text, token, attempts and XP. An unfinished Core 29 contrast stays editable. A previously rejected correct contrast reopens for resubmission without retroactive credit.
+2. Reopening visible listening feedback renews the transcript receipt. The offline browser checks a verbatim copy after reopening at 25 hours. Listening stays independent and copied writing receives `answer_shown`. Background reads and playback alone do not renew exposure. Historical displays without receipts cannot be reconstructed.
+3. The fallback condition uses the same named services and negative predicates as the standalone conditional. The confirmed sailing carries through the concession.
+4. Place qualifiers stay with the correct subject in comparisons and concessions. Either fact can introduce a fronted _whereas_ clause. Defenses retain the duration of a confirmed closure. The pack reader allows up to 128 alternatives per slot to keep existing branch and recording indices stable.
+5. Workshop proposals retain the booking deadline. Capacity contrasts support _holds_ and _can take_. A wrong quantity still triggers `risk_access`.
+
+All 7,118 existing comparisons and 30 controls across Mexico, Lisbon, London, Tokyo and Sydney kept their results. Eight additional fronted contrasts changed from ungradable to target against both earlier Sydney baselines. The 24 route simulations advanced 864 times and blocked 336 invalid choices. The historical validator returned zero mismatches over 1,322 cases and 830 transitions.
+
+Catalog v51 retains the 12 chunks and 425 distinct recordings for 662 playback requirements. If distribution pauses, keep new installations on v50, retain Core 30 readers and drafts and ship any correction forward. Physical Android checks, human listening and independent acceptance remain pending. Wellington stays on hold.
 
 ## Phase 5D-5A.11 verification
 

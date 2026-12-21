@@ -590,3 +590,18 @@ npm run voices:verify
 npm run packs:chapters -- --verify
 npm run sydney:verify
 ```
+
+### Sídney · Catálogo v51
+
+Usa el código de la fase 5D-5A.12 con los paquetes publicados hasta v50 de `c6cfd911`. La referencia sigue en 19. La Voz 13 agrega compatibilidad con el núcleo 30 y reutiliza todos los bloques de la Voz 12.
+
+```sh
+CHAPTER_PACK_REVISION=30 npm run packs:chapters -- --chapter=australia --core-only
+npx tsx scripts/publish-compatible-voice.ts australia 30 13
+npm run voices:audit
+npx tsx scripts/sydney-validation.ts
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+npm run sydney:verify
+```

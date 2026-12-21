@@ -1,8 +1,30 @@
-# Sídney · Revisión de la fase 5D-5A.11
+# Sídney · Revisión de la fase 5D-5A.12
 
-[English](PHASE_5D_SYDNEY_VALIDATION.md) · [Hoja de ruta](PHASE_5D_ROADMAP.es-419.md) · [Publicación](CHAPTER_PACKS.es-419.md#sídney--catálogo-v50)
+[English](PHASE_5D_SYDNEY_VALIDATION.md) · [Hoja de ruta](PHASE_5D_ROADMAP.es-419.md) · [Publicación](CHAPTER_PACKS.es-419.md#sídney--catálogo-v51)
 
 Sídney es la primera aventura de B2 y la propuesta para el capítulo 16. Se aceptaron de forma independiente quince capítulos hasta [Tokio #49](https://github.com/togekk39/LingoQuest/pull/49). El commit `ef619b4a6a2664101441774f1da578708a724597` de main incluye la versión aceptada `214a783955d0f340e5e8fd252237745f39e1f4e8`. La ruta conserva 20 destinos, 24 unidades y 83 lecciones. Las seis unidades de B2 abarcan 21 lecciones. Quedan pendientes Wellington, Nairobi, Ciudad del Cabo y la Antártida. La evaluación final independiente de B2 corresponde a la Antártida.
+
+## Verificación de la fase 5D-5A.12
+
+El [núcleo 29](https://github.com/togekk39/LingoQuest/commit/c6cfd911) reprodujo cinco defectos. El [commit de pruebas](https://github.com/togekk39/LingoQuest/commit/6e63408) fija los casos antes de [la implementación](https://github.com/togekk39/LingoQuest/commit/898da6b). Ejecuta los [303 contrastes](../packages/offline-engine/test/sydney-core29-review.json) con las pruebas de estabilización de Sídney. Los 165 casos principales se ejecutan en Historia y Estudio. Los demás cubren la práctica guiada, la confirmación y el repaso posterior.
+
+| Comprobación                    | Núcleo 29 | Núcleo 30 |
+| ------------------------------- | --------- | --------- |
+| Respuestas válidas aceptadas    | 99/152    | 152/152   |
+| Respuestas inválidas bloqueadas | 151/151   | 151/151   |
+| Diagnósticos esperados          | 69/79     | 79/79     |
+| Avances válidos                 | 96/172    | 172/172   |
+| Avances inválidos               | 0/158     | 0/158     |
+
+1. Las [confirmaciones guardadas](../packages/offline-engine/test/sydney-core29-history.json) pueden partir de un error en el núcleo 24 y práctica guiada en el 24 o el 25. Si se verifica una copia del 27 con el mismo borrador con pista, se mantienen cero aciertos independientes y queda pendiente `risk_location`. El control sin ayuda conserva un acierto. Dos importaciones conservan el texto, el identificador, los intentos y la experiencia. Un contraste incompleto del núcleo 29 sigue editable. Una respuesta correcta rechazada se puede volver a enviar sin recibir crédito retroactivo.
+2. Al reabrir los comentarios visibles de comprensión auditiva, se registra de nuevo la transcripción. El navegador sin conexión comprueba una copia literal al volver después de 25 horas. La escucha conserva su independencia y la copia recibe `answer_shown`. Consultar en segundo plano o reproducir solo el audio no renueva la exposición. No se pueden reconstruir visualizaciones anteriores sin registro.
+3. La condición del plan alternativo usa los mismos nombres de servicios y predicados negativos que el condicional independiente. La concesión conserva la salida confirmada.
+4. Los lugares se vinculan con su sujeto en comparaciones y concesiones. Cualquiera de los hechos puede iniciar una cláusula con _whereas_. La defensa conserva la duración del cierre confirmado. El lector admite hasta 128 alternativas por segmento para conservar los índices de las decisiones y grabaciones.
+5. Las propuestas para el taller conservan el plazo de reserva. Los contrastes de cupo admiten _holds_ y _can take_. Una cantidad incorrecta sigue generando `risk_access`.
+
+Las 7118 comparaciones previas y los 30 controles de México, Lisboa, Londres, Tokio y Sídney conservaron sus resultados. Ocho contrastes nuevos con _whereas_ al principio pasaron de no evaluables a válidos frente a ambas versiones anteriores de Sídney. Las 24 simulaciones avanzaron 864 veces y bloquearon 336 decisiones incorrectas. El validador histórico no encontró discrepancias en 1322 casos y 830 transiciones.
+
+El catálogo v51 conserva los 12 bloques y las 425 grabaciones para 662 solicitudes. Si se pausa la distribución, mantén las instalaciones nuevas en v50, conserva los lectores del núcleo 30 y los borradores y publica las correcciones en una revisión posterior. Quedan pendientes las pruebas en un dispositivo Android físico, la escucha humana y la aceptación independiente. Wellington sigue en pausa.
 
 ## Verificación de la fase 5D-5A.11
 
