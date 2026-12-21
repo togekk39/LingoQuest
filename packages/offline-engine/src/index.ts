@@ -2432,7 +2432,14 @@ export class OfflineEngine {
       const item = adventure?.exercises.get(current.stepId);
       // Save the new exposure after grading. Playback itself never implies visible feedback.
       // Registra la exposición después de evaluar. Escuchar no implica haber visto el texto.
+      // Reopening a visible checkpoint is a new exposure. Background reads never count.
+      // Reabrir una actividad visible vuelve a mostrar el texto. Las consultas de fondo no cuentan.
+      const entering =
+        current.token !== previousToken ||
+        (input.action === 'start' && input.missionId === current.missionId) ||
+        (input.action === 'prepare' && input.token === current.token);
       if (
+        (entering && (current.result || current.transcript) && item?.step.transcript) ||
         (revealTranscript && current.transcript) ||
         (showTranscript && current.result && current.token === previousToken)
       )
@@ -2443,9 +2450,7 @@ export class OfflineEngine {
       if (
         item?.chapterId === 'australia' &&
         item.step.exercise.passage &&
-        (current.token !== previousToken ||
-          (input.action === 'start' && input.missionId === current.missionId) ||
-          (input.action === 'prepare' && input.token === current.token)) &&
+        entering &&
         adventurePrerequisites(item.step)?.missing.length === 0
       )
         recordSydneyExposure(state.unifiedLearning, item, source, current.token, now, 'reading');

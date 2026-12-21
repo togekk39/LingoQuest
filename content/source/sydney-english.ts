@@ -102,18 +102,20 @@ const attribution = (sources: string[], confirmed = false) => [
 ];
 // Keep each location attached to its own fact, even when the report changes order.
 // Cada lugar se vincula con su dato aunque se cambie el orden del informe.
+const coastalPlaces = ['at Bondi', 'in Bondi', 'on the Bondi coast'];
 const location = (i: number, ferry = false): Frame =>
   i
     ? []
-    : [
-        [
-          '',
-          'in Sydney',
-          ...(ferry
-            ? ['at Circular Quay', 'from Circular Quay']
-            : ['at Bondi', 'in Bondi', 'on the Bondi coast']),
-        ],
-      ];
+    : [['', 'in Sydney', ...(ferry ? ['at Circular Quay', 'from Circular Quay'] : coastalPlaces)]];
+// Attach each place to its own subject before clauses change order.
+// Vincula el lugar con su sujeto antes de cambiar el orden de las cláusulas.
+const coastalSubjects = (i: number, subjects: string[]) =>
+  i
+    ? subjects
+    : subjects.flatMap((subject) => [
+        subject,
+        ...coastalPlaces.map((place) => subject + ' ' + place),
+      ]);
 const closureFact = (i: number): Frame => [attribution(report(i), true), closed(i), ...location(i)];
 const forecasts = (i: number) =>
   ['could', 'may', 'might'].flatMap((m) =>
@@ -356,7 +358,7 @@ export const although = write(
   concession,
   ['risk_double'],
   (i) => {
-    const a = currentStatus(open(i), 'open');
+    const a = currentStatus(coastalSubjects(i, open(i)), 'open');
     const b = [people[i] + ' is already tired', people[i] + ' is tired'];
     return message(
       'Usa although para reconocer que ' +
@@ -384,8 +386,8 @@ export const whereas = write(
   concession,
   [],
   (i) => {
-    const a = currentStatus(open(i), 'open'),
-      b = currentStatus(exposed(i), 'closed');
+    const a = currentStatus(coastalSubjects(i, open(i)), 'open'),
+      b = currentStatus(coastalSubjects(i, exposed(i)), 'closed');
     const both = (word: string): Frame[] => [
       [a.map((s) => cap(s) + ','), b.map((s) => word + ' ' + s + '.')],
       [b.map((s) => cap(s) + ','), a.map((s) => word + ' ' + s + '.')],
@@ -396,7 +398,16 @@ export const whereas = write(
         ' está abierto y ' +
         locations[i] +
         ' está cerrado.',
-      both('whereas'),
+      [
+        ...both('whereas'),
+        ...[
+          [a, b],
+          [b, a],
+        ].map(([left, right]) => [
+          left.map((s) => 'Whereas ' + s + ','),
+          right.map((s) => s + '.'),
+        ]),
+      ],
       undefined,
       [...both('but'), ...both('while')],
     );
@@ -417,7 +428,7 @@ export const even = write(
       'the weather improves',
     ][i];
     const outcome = [
-      ...exposed(i).flatMap((p) => [
+      ...coastalSubjects(i, exposed(i)).flatMap((p) => [
         p + ' is still closed',
         p + ' remains closed',
         p + ' will stay closed',
@@ -509,9 +520,9 @@ const contingencies = (i: number) =>
     ...['is suspended', 'stops running'].flatMap((status) =>
       serviceStatus(i, status).filter((s) => !s.includes('harbour')),
     ),
-    ...['the service', service[i], 'it'].flatMap((subject) =>
-      ['running', 'operating'].map((verb) => subject + ' is not ' + verb),
-    ),
+    ...stopped(i).filter((s) => s.includes(' is not ') && !s.includes('harbour')),
+    'it is not running',
+    'it is not operating',
   ].map((clause) => 'if ' + clause);
 const delay = (i: number) => ['we will postpone ', 'we will put off '].map((p) => p + trips[i]);
 function conditional(intro: string, conditions: string[], actions: string[]): Frame[] {
@@ -807,6 +818,8 @@ const reason = (i: number) => {
     ...limits,
     ...currentStatus(['the south entrance'], 'closed'),
     ...limits.map((s) => s + '. ' + cap(south)),
+    ...limits.map((s) => s + ' until further notice'),
+    ...currentStatus(coastalSubjects(i, exposed(i)), 'closed').filter((s) => !limits.includes(s)),
   ];
 };
 const fallbackPlans = (i: number) =>
@@ -833,7 +846,7 @@ export const defend = write(
           : ' Si decidiste aplazar, reconoce el cielo despejado y recuerda el cierre del tramo expuesto o de la entrada sur.'),
       [
         [
-          serviceSubjects(i).flatMap((v) => [
+          confirmedServices(i).flatMap((v) => [
             'Although ' + v + ' is running,',
             'Although ' + v + ' is operating,',
           ]),
@@ -841,7 +854,7 @@ export const defend = write(
         ],
         [
           fallbackPlans(i).map(cap),
-          serviceSubjects(i).flatMap((v) => [
+          confirmedServices(i).flatMap((v) => [
             'although ' + v + ' is running.',
             'although ' + v + ' is operating.',
           ]),
@@ -1016,6 +1029,7 @@ const together = [
   'so the group can stay together.',
   'so the whole group can stay together.',
 ];
+const bookingDeadlines = (i: number) => (i ? [''] : ['', ' by noon', ' before noon']);
 export const move = write(
   'event',
   'move',
@@ -1032,7 +1046,7 @@ export const move = write(
         [
           ['We could book', 'We could use'].flatMap((action) =>
             ['two', 'both'].flatMap((count) =>
-              (!i && action === 'We could book' ? ['', ' by noon', ' before noon'] : ['']).map(
+              (action === 'We could book' ? bookingDeadlines(i) : ['']).map(
                 (deadline) =>
                   action + ' the ' + rooms[i] + ' for ' + count + ' sessions' + deadline + '.',
               ),
@@ -1068,7 +1082,7 @@ const preference = (i: number) => [
 ];
 const limitsPerSession = (i: number) => {
   const capacity = ['twelve', 'ten', 'eight', 'six'][i];
-  return ['only holds', 'holds only', 'holds'].flatMap((verb) =>
+  return ['only holds', 'holds only', 'holds', 'can take only', 'can only take'].flatMap((verb) =>
     (verb === 'holds' ? [' per session'] : ['', ' per session']).map(
       (scope) => 'the ' + rooms[i] + ' ' + verb + ' ' + capacity + ' people' + scope,
     ),
@@ -1127,7 +1141,7 @@ export const amend = write(
       [
         [
           ['I suggest booking', 'I would suggest booking'],
-          ['the ' + spaces[i]],
+          bookingDeadlines(i).map((deadline) => 'the ' + spaces[i] + deadline),
           ['holds', 'can take'].flatMap((verb) =>
             ['', 'all '].flatMap((quantity) =>
               [' people', ''].flatMap((noun) =>

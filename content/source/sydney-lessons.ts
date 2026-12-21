@@ -414,14 +414,19 @@ export const missionId = (scene: Scene) => 'sydney-' + scene;
 
 export const vocabularyFor = (scene: Scene) => unit(topics[scene][0]).vocabulary;
 type Page = [string, string, Pair[]];
+const coastExample: Pair = [
+  'The morning forecast says winds should stay strong along the coast.',
+  'Según el pronóstico matutino, el viento debería seguir fuerte en la costa.',
+];
+const suspensionExample: Pair = [
+  'The ferry service is suspended until further notice.',
+  'El servicio de ferry está suspendido hasta nuevo aviso.',
+];
 const weather: Page = [
   'Del pronóstico al aviso',
   'Should también señala lo que se espera. Fíjate en la hora de emisión y en la zona. Una previsión general puede coexistir con una restricción local.',
   [
-    [
-      'The morning forecast says winds should stay strong along the coast.',
-      'Según el pronóstico matutino, el viento debería seguir fuerte en la costa.',
-    ],
+    coastExample,
     [
       'At ten there could be strong gusts near the bay.',
       'A las diez podría haber ráfagas fuertes cerca de la bahía.',
@@ -448,10 +453,7 @@ const weather: Page = [
       'We need to confirm whether the ferry is operating.',
       'Hay que confirmar si el ferry está en servicio.',
     ],
-    [
-      'The ferry service is suspended until further notice.',
-      'El servicio de ferry está suspendido hasta nuevo aviso.',
-    ],
+    suspensionExample,
   ],
 ];
 const guideExample: Pair = [
@@ -677,6 +679,7 @@ const pages: Record<Scene, Page[]> = {
           'Entiendo tu punto, pero preferiría un asiento.',
         ],
         remainingSeats,
+        coastExample,
       ],
     ],
   ],
@@ -702,7 +705,7 @@ const pages: Record<Scene, Page[]> = {
       ],
     ],
   ],
-  decision: [travel, decide],
+  decision: [travel, [decide[0], decide[1], [...decide[2], suspensionExample]]],
   event: [meeting, decide],
 };
 

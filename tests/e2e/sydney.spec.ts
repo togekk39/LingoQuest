@@ -57,9 +57,10 @@ for (const [core, voice, version] of [
   [26, 9, 47],
   [27, 10, 48],
   [28, 11, 49],
+  [29, 12, 50],
 ])
   test(
-    'Sydney retains ' + core + '/' + voice + ' on interruption, then verifies 29/12 offline',
+    'Sydney retains ' + core + '/' + voice + ' on interruption, then verifies 30/13 offline',
     async ({ page, request, context }) => {
       test.setTimeout(240_000);
       const old = await chapterRelease(id, request, '/chapter-packs/catalog-v' + version + '.json');
@@ -122,7 +123,7 @@ for (const [core, voice, version] of [
       await play();
       await context.unroute('**' + manifest);
       await context.setOffline(false);
-      const corePath = '**/chapter-packs/29/australia.json';
+      const corePath = '**/chapter-packs/30/australia.json';
       await context.route(corePath, (r) =>
         r.fulfill({
           body: JSON.stringify({ ...current.pack, revision: 17 }),
@@ -130,7 +131,7 @@ for (const [core, voice, version] of [
         }),
       );
       const corrupt = page.waitForResponse(
-        (r) => new URL(r.url()).pathname === '/chapter-packs/29/australia.json',
+        (r) => new URL(r.url()).pathname === '/chapter-packs/30/australia.json',
       );
       await page.reload();
       await corrupt;
@@ -163,7 +164,7 @@ for (const [core, voice, version] of [
       await page.reload();
       await expect
         .poll(installation, { timeout: initialChapterTimeout })
-        .toEqual({ core: 29, voice: 12 });
+        .toEqual({ core: 30, voice: 13 });
       await readyOfflineShell(page, context);
       await page.reload();
       await chapter(page);
@@ -261,7 +262,7 @@ test('Sydney retains an unfinished writing response across grammar practice and 
   await context.unroute(catalog);
   await context.setOffline(false);
   await page.reload();
-  await expect.poll(install, { timeout: initialChapterTimeout }).toEqual({ core: 29, voice: 12 });
+  await expect.poll(install, { timeout: initialChapterTimeout }).toEqual({ core: 30, voice: 13 });
   await readyOfflineShell(page, context);
   for (let restart = 0; restart < 2; restart++) {
     await page.reload();
@@ -579,7 +580,7 @@ async function answer(
         assetId: asset.assetId,
         digest: asset.asset.sha256,
         mode: assisted ? 'supported' : 'independent',
-        revision: 12,
+        revision: 13,
       });
     }
   }

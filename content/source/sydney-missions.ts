@@ -54,7 +54,7 @@ function journal(scene: Scene, key: string, prompt: string, feedback: string, mo
 const final = 'recommend-risk';
 export const sydneyChapter: TravelChapter = {
   id: 'australia',
-  revision: 29,
+  revision: 30,
   studySnapshots: true,
   riskSources,
   title: 'Una decisión junto al mar',

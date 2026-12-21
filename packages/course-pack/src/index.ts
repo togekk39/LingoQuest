@@ -128,7 +128,9 @@ const reasonFact = z.object({ id: z.string().min(1).max(80), text: answerText })
 const messageFrames = z
   .array(
     z
-      .array(z.array(framePhrase).min(1).max(80))
+      // Keep each decision branch in a single frame, including both clause orders.
+      // Mantén cada opción en un solo marco con ambos órdenes de cláusulas.
+      .array(z.array(framePhrase).min(1).max(128))
       .min(1)
       // Three sourced facts with a place each, plus four detail boundaries.
       // Tres datos con fuente y lugar, más cuatro límites para los detalles.

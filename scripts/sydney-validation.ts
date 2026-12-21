@@ -37,7 +37,7 @@ function checked(path: string, metadata: { sha256: string; sizeBytes: number }) 
   return bytes;
 }
 const prior = parseChapterPack(checked('19/australia.json', old).toString(), 'australia');
-const pack = parseChapterPack(read(packs + '29/australia.json'), 'australia');
+const pack = parseChapterPack(read(packs + '30/australia.json'), 'australia');
 assert.equal(pack.referenceRevision, 19);
 for (const key of ['lesson', 'unit', 'additionalLessons'] as const)
   assert.deepEqual(pack[key], prior[key]);
@@ -475,19 +475,29 @@ console.log({
   mismatches: mismatches.length,
 });
 
-const { australia: current, ...after } = catalog(50);
+const { australia: current, ...after } = catalog(51);
 assert.deepEqual(before, after);
 assert.deepEqual(
   [old.revision, old.voicePack.revision, current.revision, current.voicePack.revision],
-  [19, 2, 29, 12],
+  [19, 2, 30, 13],
 );
-checked('29/australia.json', current);
+checked('30/australia.json', current);
 checked(voiceManifestPath(current.voicePack), current.voicePack);
 const manifest = (entry: typeof current) =>
   parseVoicePackManifest(read(packs + voiceManifestPath(entry.voicePack)), entry.voicePack);
 const priorVoice = manifest(old),
   voice = manifest(current);
-assert.deepEqual(voice.compatibleChapters.australia, [19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]);
+assert.deepEqual(
+  voice.compatibleChapters.australia,
+  [19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30],
+);
+const release50 = catalog(50).australia;
+checked('29/australia.json', release50);
+checked(voiceManifestPath(release50.voicePack), release50.voicePack);
+const voice12 = manifest(release50);
+assert.deepEqual(voice.assets, voice12.assets);
+assert.deepEqual(voice.chunks, voice12.chunks);
+assert.deepEqual(voice.aliases, voice12.aliases);
 const priorSydney = catalog(49).australia;
 checked('28/australia.json', priorSydney);
 checked(voiceManifestPath(priorSydney.voicePack), priorSydney.voicePack);
@@ -537,7 +547,7 @@ const keys = header.split('\t');
 const requests = data
   .filter((s) => s.startsWith('australia\t'))
   .map((s) => Object.fromEntries(s.split('\t').map((v, i) => [keys[i], v])));
-assert.equal(requests.length, 660);
+assert.equal(requests.length, 662);
 assert.equal(requests.filter((r) => r.formal_assessment === 'true').length, 28);
 for (const r of requests) {
   assert.equal(r.current_system_independent, 'true');

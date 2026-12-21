@@ -31,7 +31,7 @@ const read = (path: string) => readFileSync(new URL(path, root), 'utf8');
 const bundle = JSON.parse(read('../../src/content/bundled-course.json'));
 const content = { ...bundle.payload, courseVersion: bundle.manifest.version } as CourseData;
 
-const pack = parseChapterPack(read('29/australia.json'), 'australia');
+const pack = parseChapterPack(read('30/australia.json'), 'australia');
 const sources = pack.story!.chapter.riskSources!;
 const story = pack.story!;
 const missions = story.chapter.missions as unknown as TravelMission[];
@@ -593,7 +593,7 @@ test('Sydney Core 20 corrects only traceable receipts and keeps the unfinished S
   assert.equal(view.active?.retry, true);
   assert.notEqual(view.active?.token, pending.event.id);
   assert.deepEqual(view.active?.answer, answer);
-  assert.equal(view.active?.contentRevision, 29);
+  assert.equal(view.active?.contentRevision, 30);
   assert.deepEqual(view.risk, saved.risk);
   assert.equal(view.active?.prerequisiteInstruction, undefined);
   assert.deepEqual(corrected.attempts, snapshot.attempts);
@@ -830,7 +830,7 @@ test('Sydney upgrades Core 20 and 21 without inventing passes, changing answers 
   d.restart(pack);
   const view = await d.study();
   const updated = d.state();
-  assert.equal(view.active?.contentRevision, 29);
+  assert.equal(view.active?.contentRevision, 30);
   assert.deepEqual(view.active?.answer, answer);
   assert.notEqual(view.active?.token, at(6));
   assert.equal(view.active?.retry, true);
@@ -2703,7 +2703,11 @@ test('Core 24 failures retain assistance through all intermediate releases and r
         );
         assert.equal(mastery.independentSuccesses, hinted ? 0 : 1);
         assert.deepEqual(mastery.pendingErrors, hinted ? ['risk_location'] : []);
-        const draft = state.travelReviewCheckpoints![key];
+        const matches = Object.values(state.travelReviewCheckpoints!).filter(
+          (q) => q.token === checkpoints[key].token,
+        );
+        assert.equal(matches.length, 1);
+        const draft = matches[0];
         assert.equal(draft.token, checkpoints[key].token);
         assert.deepEqual(draft.answer, checkpoints[key].answer);
         assert.equal(draft.hint, checkpoints[key].hint);
@@ -2712,4 +2716,58 @@ test('Core 24 failures retain assistance through all intermediate releases and r
       }
       assert.deepEqual(d.state().unifiedLearning, stable.unifiedLearning);
     }
+});
+
+test('Core 29 preserves an unfinished contrast and reopens a rejected one without retroactive credit', async () => {
+  const old = parseChapterPack(read('29/australia.json'), 'australia');
+  const d = device(old);
+  await play(
+    d,
+    old.story!.chapter.missions[2] as unknown as TravelMission,
+    'study',
+    false,
+    'sydney-whereas',
+  );
+  const before = d.state(),
+    view = await d.study(),
+    token = view.active!.token;
+  for (const submitted of [false, true]) {
+    d.restart(old, before);
+    const answer = {
+      text: submitted
+        ? 'The exposed section at Bondi is closed, whereas the sheltered trail is open.'
+        : 'The exposed section at Bondi  \r\n',
+    };
+    if (submitted) {
+      const rejected = await d.study({ action: 'answer', token, answer });
+      assert.equal(rejected.active?.result?.outcome, 'ungradable');
+    } else await d.study({ action: 'draft', token, answer });
+    const saved = d.state(),
+      backup = await d.engine.request('/v1/me/export');
+    d.restart(pack);
+    for (let i = 0; i < 3; i++) {
+      if (i) await d.engine.request('/v1/me/import', { backup });
+      const resumed = await d.study();
+      assert.equal(resumed.active?.stepId, 'sydney-whereas');
+      assert.deepEqual(resumed.active?.answer, answer);
+      assert.equal(resumed.active.result, undefined);
+      assert.deepEqual(resumed.risk, view.risk);
+      const after = d.state();
+      assert.deepEqual(after.attempts, saved.attempts);
+      assert.equal(after.xp, saved.xp);
+      assert.equal(
+        getUnifiedMastery(after.unifiedLearning, task('whereas').exercise.skillId, 'writing')
+          .independentSuccesses,
+        0,
+      );
+      if (submitted) {
+        assert.equal(resumed.active.retry, true);
+        assert.notEqual(resumed.active.token, token);
+        assert.deepEqual(
+          eventFor(d, token),
+          saved.unifiedLearning.evidence.find((e) => e.id === token),
+        );
+      }
+    }
+  }
 });
