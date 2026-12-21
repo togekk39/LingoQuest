@@ -4,11 +4,11 @@ import {
   hasSydneyCorrections,
   migrateSydneyEvidence,
   copiedSydneyExample,
-  recordSydneyTranscript,
+  recordSydneyExposure,
   requiresIndirectOrder,
 } from './sydney-history';
 import { riskModelIndex } from './risk';
-import { assessRisk, riskQuestionForm, indirectQuestion } from './risk-assessment';
+import { assessRisk, riskQuestionForm, riskCorrection, indirectQuestion } from './risk-assessment';
 import { assessGallery } from './gallery-assessment';
 import { assessTimeline } from './timeline-assessment';
 import { assessBriefing } from './briefing-assessment';
@@ -1952,9 +1952,7 @@ export class OfflineEngine {
       state.reviewRewards.push(evidenceKey);
     }
     const errorFeedback =
-      errorType &&
-      ((errorType === 'question_order' && riskQuestionForm(exercise.id)?.feedback) ||
-        learningErrorFeedback[errorType]);
+      errorType && (riskCorrection(exercise.id, errorType) ?? learningErrorFeedback[errorType]);
     const result: AttemptResult = {
       correct,
       outcome,
@@ -2276,6 +2274,7 @@ export class OfflineEngine {
         )
           return;
       }
+      const previousToken = travel.active?.token;
       const revealTranscript = input.action === 'transcript' && !travel.active?.transcript;
       updateTravel(
         travel,
@@ -2399,14 +2398,21 @@ export class OfflineEngine {
         studySnapshot,
       );
       const current = travel.active;
-      if (revealTranscript && current?.transcript && current.stepId)
-        recordSydneyTranscript(
-          state.unifiedLearning,
-          adventure?.exercises.get(current.stepId),
-          source,
-          current.token,
-          now,
-        );
+      if (!current?.stepId || current.finished || current.result) return;
+      const item = adventure?.exercises.get(current.stepId);
+      if (revealTranscript && current.transcript)
+        recordSydneyExposure(state.unifiedLearning, item, source, current.token, now, 'transcript');
+      // Only enter a reading when the exercise is visible, never on a background state query.
+      // Registra la lectura solo al mostrar el ejercicio, nunca al consultar el estado en segundo plano.
+      if (
+        item?.chapterId === 'australia' &&
+        item.step.exercise.passage &&
+        (current.token !== previousToken ||
+          (input.action === 'start' && input.missionId === current.missionId) ||
+          (input.action === 'prepare' && input.token === current.token)) &&
+        adventurePrerequisites(item.step)?.missing.length === 0
+      )
+        recordSydneyExposure(state.unifiedLearning, item, source, current.token, now, 'reading');
     };
     if (route.startsWith('/v1/auth/') || route.startsWith('/v1/sync/'))
       throw new LocalError(
@@ -3072,6 +3078,22 @@ export class OfflineEngine {
         const instruction = prerequisites?.instruction;
         const unavailable =
           material && (!prerequisites || (prerequisites.missing.length && !instruction));
+        if (
+          !waiting &&
+          !instruction &&
+          !unavailable &&
+          !saved.result &&
+          exercise.passage &&
+          (update?.token !== saved.token || update.action === 'prepare')
+        )
+          recordSydneyExposure(
+            state.unifiedLearning,
+            authored,
+            saved.reason === 'remediation' ? 'remediation' : 'review',
+            saved.token,
+            now,
+            'reading',
+          );
         const guidedSuccess =
           saved.remediation?.phase === 'support' &&
           !!saved.result?.correct &&
@@ -3163,7 +3185,8 @@ export class OfflineEngine {
           transcriptText: step?.transcript,
           explanation:
             saved.remediation?.phase === 'support'
-              ? (formHint ?? learningErrorFeedback[saved.remediation.error])
+              ? (riskCorrection(exercise.id, saved.remediation.error) ??
+                learningErrorFeedback[saved.remediation.error])
               : undefined,
           ...(waiting && { waitingForConfirmation: true }),
           ...(guidedSuccess && { guidedSuccess: true }),
@@ -3285,12 +3308,13 @@ export class OfflineEngine {
               previous.hint = true;
             if (update.action === 'transcript' && step?.transcript && !previous.transcript) {
               previous.transcript = true;
-              recordSydneyTranscript(
+              recordSydneyExposure(
                 state.unifiedLearning,
                 savedAuthored,
                 previous.reason === 'remediation' ? 'remediation' : 'review',
                 previous.token,
                 now,
+                'transcript',
               );
             }
             if (update.action === 'listenWithHelp' && step?.audio) previous.guidedListening = true;

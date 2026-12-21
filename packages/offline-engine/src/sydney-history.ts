@@ -3,6 +3,7 @@ import {
   exercisePhraseKey,
   feedbackExample,
   judgeAnswer,
+  matchMessageFrame,
 } from '@lingoquest/contracts';
 import { sha256Hex } from '@lingoquest/course-pack';
 import type { OfflineState } from './index';
@@ -27,37 +28,39 @@ export function requiresIndirectOrder(
   return !!mastery.errorCounts.question_order;
 }
 
-// A transcript can be read without submitting. Keep one reveal per checkpoint, with no score.
-// Se puede leer una transcripción sin responder. Guarda una vista por intento, sin puntuarla.
-export function recordSydneyTranscript(
+// A displayed text is evidence of exposure even if the learner never answers.
+// Un texto visible cuenta como exposición aunque el estudiante nunca responda.
+export function recordSydneyExposure(
   learning: OfflineState['unifiedLearning'],
   item: ChapterPractice | undefined,
   source: LearningEvidence['source'],
   token: string,
   now: number,
+  kind: 'transcript' | 'reading',
 ) {
   if (item?.chapterId !== 'australia' || !item.reviewedDigest) return;
   const { step } = item;
-  if (!step.transcript || !step.lessonId) return;
+  const shown = kind === 'transcript' ? step.transcript : step.exercise.passage;
+  if (!shown || !step.lessonId) return;
   recordUnifiedEvidence(learning, {
-    id: 'sydney-transcript:' + token,
+    id: kind === 'reading' ? 'sydney-reading:' + token + ':' + now : 'sydney-transcript:' + token,
     source,
     materialId: step.lessonId,
     materialVersion: item.version,
     exerciseId: step.id,
     contextId: step.id,
     timestamp: now,
-    modelShownDigest: sha256Hex(step.transcript),
+    modelShownDigest: sha256Hex(shown),
     format: step.exercise.type,
     activity: 'introduced',
-    aids: ['transcript'],
+    aids: kind === 'transcript' ? ['transcript'] : [],
     retry: false,
     independent: false,
     targets: [],
   });
 }
 
-const sydneyVersion = /^australia:(20|21|22|23|24|25|26|27)$/;
+const sydneyVersion = /^australia:(20|21|22|23|24|25|26|27|28)$/;
 function recentTranscript(e: LearningEvidence, step: TravelExerciseStep, now: number) {
   return (
     e.activity === 'introduced' &&
@@ -87,6 +90,30 @@ export function copiedSydneyExample(
   if (!step.exercise.projectEnglish || !text) return false;
   const key = (s: string) => exercisePhraseKey(step.exercise, s).replace(/ \?$/, '');
   const actual = key(text);
+  // Read complete claims from this stage's frames. Reports mark boundaries explicitly
+  // to keep locations attached. Other frames end each sentence with punctuation.
+  // Toma datos completos de los modelos de esta etapa. Los informes marcan los límites
+  // para conservar los lugares. Otros modelos cierran cada oración con puntuación.
+  const completeClaim = (part: string) => {
+    const { messageFrames, messageDetails, acceptedAnswers } = step.exercise;
+    for (const frame of messageFrames?.slice(0, acceptedAnswers.length) ?? []) {
+      let start = 0;
+      for (const [i, slot] of frame.entries()) {
+        const boundary = messageDetails
+          ? slot.length === 1 && slot[0] === ''
+          : slot.every((phrase) => /[.!?]$/.test(phrase));
+        if (!boundary) continue;
+        const end = messageDetails ? i : i + 1;
+        if (
+          end > start &&
+          matchMessageFrame(part, [frame.slice(start, end)], key, false, messageDetails)
+        )
+          return true;
+        start = i + 1;
+      }
+    }
+    return false;
+  };
   // A copied answer still counts as shown when surrounded by other facts. Ignore incidental overlap.
   // Una respuesta copiada sigue contando como vista entre otros datos. Se omiten coincidencias parciales.
   const copied = (source?: string) =>
@@ -97,14 +124,7 @@ export function copiedSydneyExample(
         if (!part) return false;
         if (part === actual) return true;
         if (!(' ' + actual + ' ').includes(' ' + part + ' ')) return false;
-        const objectives =
-          step.id === 'sydney-update'
-            ? ['sydney-closure', 'sydney-gusts', 'sydney-unknown']
-            : [step.id];
-        return objectives.some((id) => {
-          const objective = id === step.id ? step : exercises.get(id)?.step;
-          return objective && judgeAnswer(objective.exercise, { text: sentence }) === 'target';
-        });
+        return completeClaim(part);
       }));
   return prior.some((e, index) => {
     if (!sydneyVersion.test(e.materialVersion) || e.timestamp > now) return false;
@@ -116,29 +136,48 @@ export function copiedSydneyExample(
     if (e.contextId !== e.exerciseId) return false;
     const source = exercises.get(e.exerciseId);
     if (!source?.reviewedDigest || source.step.lessonId !== e.materialId) return false;
-    if (e.activity === 'introduced')
+    if (e.activity === 'introduced') {
+      const passage = source.step.exercise.passage;
+      if (passage && e.id.startsWith('sydney-reading:'))
+        return recent && e.modelShownDigest === sha256Hex(passage) && copied(passage);
       return recentTranscript(e, source.step, now) && copied(source.step.transcript);
+    }
     if (e.activity !== 'answer') return false;
     if (
       e.modelShownAt !== undefined &&
       e.modelShownAt >= e.timestamp &&
       e.modelShownAt <= now &&
-      now - e.modelShownAt < 86_400_000 &&
-      (e.source === 'story' || e.source === 'study') &&
-      source.step.riskTurn
+      now - e.modelShownAt < 86_400_000
     ) {
-      const models = source.step.exercise.acceptedAnswers;
-      if (e.modelShownDigest) {
-        if (models.some((m) => sha256Hex(m) === e.modelShownDigest && copied(m))) return true;
-      } else if (
-        /^australia:(20|21|22|23)$/.test(e.materialVersion) &&
-        ['closure', 'gusts', 'unknown'].includes(source.step.riskTurn)
-      ) {
-        // Only these prior fixed models have a verified fallback across the supported reports.
-        // Solo estos modelos fijos anteriores tienen un ejemplo predeterminado verificado.
-        const receipt = verifiedAttempt(e, attempts);
-        const model = receipt && (receipt.result.acceptedAnswer ?? models[0]);
-        if (model && models.includes(model) && copied(model)) return true;
+      if (e.source === 'review' || e.source === 'remediation') {
+        // Review feedback can select a different model for the requested construction.
+        // El repaso puede mostrar otro modelo según la construcción solicitada.
+        const receipt = verifiedAttempt(
+          e.previousIdentity ? { ...e, error: e.previousIdentity.error } : e,
+          attempts,
+        );
+        const model = receipt && feedbackExample(receipt.result);
+        if (
+          model &&
+          e.modelShownDigest === sha256Hex(model) &&
+          copied(model) &&
+          judgeAnswer(source.step.exercise, { text: model }) === 'target'
+        )
+          return true;
+      } else if ((e.source === 'story' || e.source === 'study') && source.step.riskTurn) {
+        const models = source.step.exercise.acceptedAnswers;
+        if (e.modelShownDigest) {
+          if (models.some((m) => sha256Hex(m) === e.modelShownDigest && copied(m))) return true;
+        } else if (
+          /^australia:(20|21|22|23)$/.test(e.materialVersion) &&
+          ['closure', 'gusts', 'unknown'].includes(source.step.riskTurn)
+        ) {
+          // Only these prior fixed models have a verified fallback across the supported reports.
+          // Solo estos modelos fijos anteriores tienen un ejemplo predeterminado verificado.
+          const receipt = verifiedAttempt(e, attempts);
+          const model = receipt && (receipt.result.acceptedAnswer ?? models[0]);
+          if (model && models.includes(model) && copied(model)) return true;
+        }
       }
     }
     if (!recent) return false;
@@ -207,7 +246,7 @@ function verifiedAttempt(event: LearningEvidence, attempts: OfflineState['attemp
 
 function candidate(event: LearningEvidence) {
   return (
-    /^australia:(20|21|22|23|24|25|26)$/.test(event.materialVersion) &&
+    /^australia:(20|21|22|23|24|25|26|27)$/.test(event.materialVersion) &&
     event.activity === 'answer' &&
     event.format === 'short_text' &&
     ['story', 'study', 'review', 'remediation'].includes(event.source) &&
@@ -221,12 +260,15 @@ function candidate(event: LearningEvidence) {
       event.outcome === 'context_mismatch' &&
       !event.error &&
       !event.targets.length) ||
-      (!event.previousIdentity &&
+      ((!event.previousIdentity ||
+        (event.previousIdentity.error === 'risk_location' && event.error === 'risk_location')) &&
         !event.languageOutcome &&
         ((event.outcome === 'target' && !event.error) ||
           (event.outcome === 'ungradable' && !event.error) ||
           (event.outcome === 'context_mismatch' &&
-            (event.error === 'risk_status' || event.error === 'risk_location')) ||
+            (event.error === 'risk_status' ||
+              event.error === 'risk_location' ||
+              event.error === 'risk_source')) ||
           (event.outcome === 'incorrect' && event.error === 'risk_first'))))
   );
 }
@@ -245,6 +287,64 @@ export function hasSydneyCorrections(state: OfflineState) {
   );
 }
 
+// Core 26 converted some open repairs to practice. A restored diagnosis needs its original draft.
+// El núcleo 26 convirtió algunas correcciones en prácticas. Un diagnóstico recuperado necesita su borrador.
+function restoreLocationRepair(state: OfflineState, slot: string, item: ChapterPractice) {
+  const checkpoints = state.travelReviewCheckpoints!;
+  const saved = checkpoints[slot];
+  const error = 'risk_location';
+  const { skillId, learning } = item.step.exercise;
+  if (
+    !saved.retry ||
+    saved.reason !== 'practice' ||
+    saved.reviewKey !== 'writing:' + skillId ||
+    !learning?.remediates?.includes(error)
+  )
+    return;
+  const mastery = getUnifiedMastery(state.unifiedLearning, skillId, 'writing');
+  if (!mastery.pendingErrors.includes(error)) return;
+  const failure = [...state.unifiedLearning.evidence]
+    .reverse()
+    .find(
+      (e) => e.error === error && e.targets.some((t) => unifiedMasteryKey(t) === saved.reviewKey),
+    );
+  if (
+    failure?.previousIdentity?.error !== error ||
+    failure.materialId !== saved.lessonId ||
+    !verifiedAttempt(failure, state.attempts)
+  )
+    return;
+  const phase = mastery.remediationSupport[error] ? 'confirmation' : 'support';
+  if (!!learning.guided !== (phase === 'support')) return;
+  const destination = 'remediation:' + saved.reviewKey;
+  const current = checkpoints[destination];
+  if (current) {
+    // Core 27 may have opened a second copy. Never replace a submission or a newer edit.
+    // El núcleo 27 pudo abrir otra copia. Conserva los envíos y las ediciones posteriores.
+    if (
+      current.result ||
+      current.exerciseId !== saved.exerciseId ||
+      current.remediation?.phase !== phase ||
+      current.remediation.error !== error
+    )
+      return;
+    if (current.answer.text) {
+      if (saved.hint) current.hint = true;
+      if (saved.prerequisite) current.prerequisite = saved.prerequisite;
+      return;
+    }
+    if (current.hint) saved.hint = true;
+    if (current.prerequisite) saved.prerequisite = current.prerequisite;
+  }
+  saved.reason = 'remediation';
+  saved.remediation = { phase, error };
+  // A fresh confirmation had no retry flag until it was parked as practice.
+  // Una comprobación nueva no tenía marca de reintento antes de guardarse como práctica.
+  if (phase === 'confirmation') delete saved.retry;
+  checkpoints[destination] = saved;
+  delete checkpoints[slot];
+}
+
 // A corrected penalty can leave a guided draft behind, even if the prompt did not change.
 // Al corregir una penalización puede quedar un borrador guiado aunque la consigna no haya cambiado.
 function restoreSydneyDrafts(state: OfflineState, exercises: ReadonlyMap<string, ChapterPractice>) {
@@ -257,7 +357,7 @@ function restoreSydneyDrafts(state: OfflineState, exercises: ReadonlyMap<string,
     const item = exercises.get(saved.exerciseId);
     if (
       !item ||
-      !/^australia:(23|24|25|26|27)$/.test(item.version) ||
+      !/^australia:(23|24|25|26|27|28)$/.test(item.version) ||
       !item.reviewedDigest ||
       saved.lessonId !== item.step.lessonId
     )
@@ -282,6 +382,10 @@ function restoreSydneyDrafts(state: OfflineState, exercises: ReadonlyMap<string,
     if (unfinished) {
       saved.assessmentDigest = item.reviewedDigest;
       saved.reviewKey = reviewKey;
+      if (slot === 'sydney-draft:' + saved.token && !saved.remediation) {
+        restoreLocationRepair(state, slot, item);
+        continue;
+      }
       if (slot && reviewKey !== oldKey && slot.endsWith(':' + oldKey)) {
         const destination = slot.slice(0, -oldKey.length) + reviewKey;
         key = Object.hasOwn(checkpoints, destination) ? 'sydney-draft:' + saved.token : destination;
@@ -337,7 +441,7 @@ export function migrateSydneyEvidence(
     const item = exercises.get(event.exerciseId);
     if (
       !item?.reviewedDigest ||
-      !/^australia:(21|22|23|24|25|26|27)$/.test(item.version) ||
+      !/^australia:(21|22|23|24|25|26|27|28)$/.test(item.version) ||
       Number(item.version.split(':')[1]) <= Number(event.materialVersion.split(':')[1]) ||
       item.step.lessonId !== event.materialId ||
       !item.step.exercise.projectEnglish ||
@@ -349,9 +453,9 @@ export function migrateSydneyEvidence(
     // Restore only the original diagnosis confirmed by both the receipt and the new grader.
     // Solo se recupera el diagnóstico original que confirman el registro y el nuevo evaluador.
     const original = event.previousIdentity;
-    if (original) {
+    if (original && !event.error) {
       if (
-        item.version !== 'australia:27' ||
+        !/^australia:(27|28)$/.test(item.version) ||
         !item.step.exercise.messageDetails ||
         original.targets.length !== 1 ||
         original.targets[0].targetId !== item.step.exercise.skillId ||
@@ -466,7 +570,7 @@ export function migrateSydneyEvidence(
           : event.targets[0].dimension !== 'writing' || verdict.outcome !== 'target')
       )
         continue;
-      event.previousIdentity = previousIdentity;
+      event.previousIdentity ??= previousIdentity;
       event.targets = [];
       delete event.error;
       event.errors = [];

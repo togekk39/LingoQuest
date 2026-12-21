@@ -55,9 +55,10 @@ for (const [core, voice, version] of [
   [24, 7, 45],
   [25, 8, 46],
   [26, 9, 47],
+  [27, 10, 48],
 ])
   test(
-    'Sydney retains ' + core + '/' + voice + ' on interruption, then verifies 27/10 offline',
+    'Sydney retains ' + core + '/' + voice + ' on interruption, then verifies 28/11 offline',
     async ({ page, request, context }) => {
       test.setTimeout(240_000);
       const old = await chapterRelease(id, request, '/chapter-packs/catalog-v' + version + '.json');
@@ -120,7 +121,7 @@ for (const [core, voice, version] of [
       await play();
       await context.unroute('**' + manifest);
       await context.setOffline(false);
-      const corePath = '**/chapter-packs/27/australia.json';
+      const corePath = '**/chapter-packs/28/australia.json';
       await context.route(corePath, (r) =>
         r.fulfill({
           body: JSON.stringify({ ...current.pack, revision: 17 }),
@@ -128,7 +129,7 @@ for (const [core, voice, version] of [
         }),
       );
       const corrupt = page.waitForResponse(
-        (r) => new URL(r.url()).pathname === '/chapter-packs/27/australia.json',
+        (r) => new URL(r.url()).pathname === '/chapter-packs/28/australia.json',
       );
       await page.reload();
       await corrupt;
@@ -161,7 +162,7 @@ for (const [core, voice, version] of [
       await page.reload();
       await expect
         .poll(installation, { timeout: initialChapterTimeout })
-        .toEqual({ core: 27, voice: 10 });
+        .toEqual({ core: 28, voice: 11 });
       await readyOfflineShell(page, context);
       await page.reload();
       await chapter(page);
@@ -245,7 +246,7 @@ test('Sydney retains an unfinished writing response across grammar practice and 
   await context.unroute(catalog);
   await context.setOffline(false);
   await page.reload();
-  await expect.poll(install, { timeout: initialChapterTimeout }).toEqual({ core: 27, voice: 10 });
+  await expect.poll(install, { timeout: initialChapterTimeout }).toEqual({ core: 28, voice: 11 });
   await readyOfflineShell(page, context);
   for (let restart = 0; restart < 2; restart++) {
     await page.reload();
@@ -561,7 +562,7 @@ async function answer(
         assetId: asset.assetId,
         digest: asset.asset.sha256,
         mode: assisted ? 'supported' : 'independent',
-        revision: 10,
+        revision: 11,
       });
     }
   }
@@ -1286,4 +1287,131 @@ test('Sydney delayed Writing verifies a direct question without verifying indire
     transfer: 'verified',
   });
   expect(getUnifiedMastery(record, targetId, 'grammar_production')).toMatchObject(grammar);
+});
+
+test('Sydney accepts the taught contrast and a polite indirect question in Study', async ({
+  page,
+  context,
+  request,
+}) => {
+  test.setTimeout(240_000);
+  const { pack } = await chapterRelease(id, request);
+  const missions = pack.story!.chapter.missions as unknown as TravelMission[];
+  const example = 'The exposed section has been closed, whereas the sheltered path is open.';
+  const lesson = missions[1].steps.find((s) => s.id === 'sydney-notice-teach-3');
+  expect(lesson).toMatchObject({
+    examples: expect.arrayContaining([expect.objectContaining({ en: example })]),
+  });
+  const mission = missions[2];
+  const task = (name: string) => mission.steps.find((s) => s.id === 'sydney-' + name) as Exercise;
+  await openStudyTask(page, context, mission, 'follow');
+  await answer(
+    page,
+    task('follow'),
+    'study',
+    undefined,
+    'Could you confirm whether the exposed section is still closed, please?',
+  );
+  await answer(page, task('although'), 'study');
+  await answer(page, task('whereas'), 'study', undefined, example, false, false, true);
+  await expect(page.getByTestId('exercise-sydney-even')).toBeVisible();
+  await page.reload();
+  await page.getByRole('tab', exact('Aprender')).click();
+  expect((await progress(page))!.study!.risk!.history.at(-1)).toMatchObject({
+    turn: 'whereas',
+    answer: example,
+  });
+});
+
+test('Sydney accepts the guide and preserves Quick Review assistance across writing skills', async ({
+  page,
+  context,
+  request,
+}) => {
+  test.setTimeout(300_000);
+  const { pack } = await chapterRelease(id, request);
+  const mission = pack.story!.chapter.missions[1] as unknown as TravelMission;
+  const task = (name: string) => mission.steps.find((s) => s.id === 'sydney-' + name) as Exercise;
+  await openStudyTask(page, context, mission, 'closure');
+  const feedback = page.getByTestId('answer-feedback');
+  await submitSydneyText(page, 'closure', 'The exposed section might be closed.');
+  await click(page, 'Intentar otra vez');
+  await expect(feedback).toBeHidden();
+  await answer(
+    page,
+    task('closure'),
+    'study',
+    undefined,
+    'At Bondi, the current advisory says the exposed section is closed.',
+    true,
+  );
+  await answer(
+    page,
+    task('gusts'),
+    'study',
+    undefined,
+    'The guide says gusts could occur at eleven.',
+  );
+  await answer(page, task('unknown'), 'study', undefined, 'The ferry may be operating.');
+  await submitSydneyText(
+    page,
+    'update',
+    'The exposed section might be closed. There could be gusts at eleven. The ferry might still be running.',
+  );
+  await close(page);
+  const guided = async (skill: string, response: string) => {
+    await page.reload();
+    await page.getByRole('tab', exact('Aprender')).click();
+    await click(page, 'Mis habilidades');
+    await page
+      .getByTestId('learning-review-writing:pattern.sydney.' + skill)
+      .getByRole('button', { name: /^Abrir repaso rápido:/ })
+      .click();
+    await submitSydneyText(page, skill + '-guided', response);
+    await click(page, 'Probar otra escena');
+    await expect(field(page, 'sydney-' + skill + '-confirm')).toBeEditable();
+  };
+  await guided(
+    'update',
+    'The bridge is closed. There could be gusts at ten. The bus might still be running.',
+  );
+  await submitSydneyText(
+    page,
+    'update-confirm',
+    'The beach might be closed. There could be gusts at two. The train might still be running.',
+  );
+  const quote = 'The beach is closed.';
+  const shown = quote + ' There could be gusts at two. The train might still be running.';
+  await expect(feedback).toContainText('Una respuesta posible: ' + shown);
+  await click(page, 'Volver al viaje');
+  await guided('closure', 'The bridge is closed.');
+  await submitSydneyText(page, 'closure-confirm', quote);
+  await page.reload();
+  await page.getByRole('tab', exact('Aprender')).click();
+  const record = (await state(page)).unifiedLearning;
+  expect(
+    record.evidence.find(
+      (e) => e.exerciseId === 'sydney-update-confirm' && e.activity === 'answer',
+    ),
+  ).toMatchObject({
+    modelShownDigest: sha256Hex(shown),
+    source: 'remediation',
+  });
+  expect(
+    record.evidence.find(
+      (e) => e.exerciseId === 'sydney-closure-confirm' && e.activity === 'answer',
+    ),
+  ).toMatchObject({
+    outcome: 'target',
+    aids: ['answer_shown'],
+    independent: false,
+  });
+  expect(getUnifiedMastery(record, 'pattern.sydney.closure', 'writing')).toMatchObject({
+    pendingErrors: ['risk_probability'],
+    independentSuccesses: 0,
+  });
+  expect(getUnifiedMastery(record, 'pattern.sydney.gusts', 'writing')).toMatchObject({
+    pendingErrors: [],
+    independentSuccesses: 1,
+  });
 });
