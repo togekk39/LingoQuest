@@ -454,6 +454,22 @@ const weather: Page = [
     ],
   ],
 ];
+const guideExample: Pair = [
+  'The guide suggests an alternative route because the bridge is closed.',
+  'La guía sugiere otra ruta porque el puente está cerrado.',
+];
+const politeCheck: Pair = [
+  'Could you check the ten o’clock ferry, please?',
+  '¿Podrías consultar el ferry de las diez?',
+];
+const contrastClosure: Pair = [
+  'The exposed section has been closed, whereas the sheltered path is open.',
+  'Han cerrado el tramo expuesto, mientras que el camino resguardado está abierto.',
+];
+const continuingStatus: Pair = [
+  'The current notice remains in effect on the coastal route.',
+  'El aviso vigente sigue en efecto en la ruta costera.',
+];
 const travel: Page = [
   'Acceso y estado del servicio',
   'Step-free significa que no se necesitan escaleras. Un servicio sin confirmar todavía podría funcionar. Una suspensión sí expresa que no funciona. It retoma el último medio de transporte mencionado.',
@@ -482,10 +498,7 @@ const travel: Page = [
       'The bus is available, but the train is subject to confirmation.',
       'El autobús está disponible, pero falta confirmar el tren.',
     ],
-    [
-      'The guide suggests an alternative route because the bridge is closed.',
-      'La guía sugiere otra ruta porque el puente está cerrado.',
-    ],
+    guideExample,
     [
       'The sky looks clear, but the closure still applies.',
       'El cielo parece despejado, pero el cierre sigue vigente.',
@@ -617,10 +630,7 @@ const pages: Record<Scene, Page[]> = {
           'There might be gusts at noon. Gusts may occur after two.',
           'Podría haber ráfagas al mediodía. Quizá se produzcan después de las dos.',
         ],
-        [
-          'The exposed section has been closed, whereas the sheltered path is open.',
-          'Han cerrado el tramo expuesto, mientras que el camino resguardado está abierto.',
-        ],
+        contrastClosure,
         [
           'The morning bulletin covers the whole area. The new notice only covers the beach.',
           'El boletín de la mañana abarca toda la zona. El aviso nuevo solo abarca la playa.',
@@ -679,10 +689,7 @@ const pages: Record<Scene, Page[]> = {
           'We will leave unless the crossing is suspended.',
           'Saldremos a menos que se suspenda la travesía.',
         ],
-        [
-          'Could you check the ten o’clock ferry, please?',
-          '¿Podrías consultar el ferry de las diez?',
-        ],
+        politeCheck,
         [
           'The eleven o’clock train is not running. The noon bus is unconfirmed.',
           'El tren de las once no funciona. El autobús del mediodía está sin confirmar.',
@@ -695,10 +702,7 @@ const pages: Record<Scene, Page[]> = {
 };
 
 const noticeWords: Pair[] = [
-  [
-    'The current notice remains in effect on the coastal route.',
-    'El aviso vigente sigue en efecto en la ruta costera.',
-  ],
+  continuingStatus,
   [
     "We haven't heard from the operator yet. The lift is subject to confirmation.",
     'Aún no recibimos noticias del operador. Falta confirmar el ascensor.',
@@ -796,7 +800,7 @@ const refresh: Record<Scene, Pair[]> = {
       'Se reportó lluvia cerca de la playa. Podrían registrarse ráfagas en el puente dos horas después.',
     ],
   ],
-  notice: noticeWords,
+  notice: [...noticeWords, guideExample],
   views: [
     ...sites,
     [
@@ -819,6 +823,9 @@ const refresh: Record<Scene, Pair[]> = {
       'Unless the guide calls, we will meet in the park.',
       'A menos que llame la guía, nos reuniremos en el parque.',
     ],
+    politeCheck,
+    continuingStatus,
+    contrastClosure,
   ],
   options: [
     ...sites,
@@ -884,6 +891,8 @@ const refresh: Record<Scene, Pair[]> = {
       'Our recommendation must take accessibility into account.',
       'Nuestra recomendación debe tomar en cuenta la accesibilidad.',
     ],
+    continuingStatus,
+    contrastClosure,
   ],
   event: [
     [

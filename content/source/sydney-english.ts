@@ -44,7 +44,12 @@ const open = (i: number) =>
     ? [routes[i]]
     : [routes[0], 'the sheltered route', 'the sheltered path', 'the sheltered part of the trail'];
 const currentStatus = (subjects: string[], status: 'open' | 'closed') =>
-  subjects.flatMap((p) => [p + ' is ' + status, p + ' is still ' + status]);
+  subjects.flatMap((p) => [
+    p + ' is ' + status,
+    p + ' is still ' + status,
+    p + ' remains ' + status,
+    ...(status === 'closed' ? [p + ' has been closed'] : []),
+  ]);
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 const pair = (a: string[], b: string[]): Frame[] => [
   [a, b],
@@ -76,20 +81,18 @@ function replies(
   }));
 }
 const closed = (i: number) =>
-  exposed(i).flatMap((p) =>
-    ['is closed', 'has been closed'].flatMap((status) =>
-      (i ? [''] : ['', ' until further notice']).map(
-        (duration) => cap(p) + ' ' + status + duration + '.',
-      ),
-    ),
+  currentStatus(exposed(i), 'closed').flatMap((claim) =>
+    (i ? [''] : ['', ' until further notice']).map((duration) => cap(claim) + duration + '.'),
   );
+// The guide relays the park advisory. Only the main scene has that named source.
+// La guía transmite el aviso del parque. Solo la escena principal tiene esa fuente.
 const report = (i: number) => [
-  notices[i],
-  ...(i ? [] : ['the latest advisory', 'the current advisory']),
+  ...['', 'latest ', 'current '].map((kind) => 'the ' + kind + notices[i].slice(4)),
+  ...(i ? [] : ['the guide']),
 ];
-const attribution = (i: number, confirmed = false) => [
+const attribution = (sources: string[], confirmed = false) => [
   '',
-  ...report(i).flatMap((n) => [
+  ...sources.flatMap((n) => [
     cap(n) + ' says',
     cap(n) + ' says that',
     ...(confirmed ? [cap(n) + ' confirms that'] : []),
@@ -109,14 +112,14 @@ const location = (i: number, ferry = false): Frame =>
             : ['at Bondi', 'in Bondi', 'on the Bondi coast']),
         ],
       ];
-const closureFact = (i: number): Frame => [attribution(i, true), closed(i), ...location(i)];
+const closureFact = (i: number): Frame => [attribution(report(i), true), closed(i), ...location(i)];
 const forecasts = (i: number) =>
   ['could', 'may', 'might'].flatMap((m) =>
     ['There ' + m + ' be gusts', 'Gusts ' + m + ' occur', 'Gusts ' + m + ' hit the coast'].flatMap(
       (s) => [s + ' at ' + hours[i] + '.', 'At ' + hours[i] + ', ' + s.toLowerCase() + '.'],
     ),
   );
-const forecastFact = (i: number): Frame => [attribution(i), forecasts(i), ...location(i)];
+const forecastFact = (i: number): Frame => [attribution(report(i)), forecasts(i), ...location(i)];
 const awaitingConfirmation = (i: number) =>
   [
     'the service',
@@ -145,6 +148,9 @@ const uncertain = (i: number) =>
     ])
     .concat(
       awaitingConfirmation(i),
+      vehicle(i)
+        .filter((v) => !v.includes('harbour'))
+        .map((v) => 'We have not heard from ' + v + ' operator yet.'),
       i
         ? []
         : [
@@ -154,10 +160,26 @@ const uncertain = (i: number) =>
           ],
     );
 const pendingFact = (i: number): Frame => [uncertain(i), ...location(i, true)];
-const sheltered = [
-  ...currentStatus(open(0), 'open'),
-  ...open(0).map((p) => p + ' remains open'),
-].map((claim) => cap(claim) + '.');
+// The general forecast covers wind and showers. The advisory repeats only the showers.
+// El pronóstico general cubre viento y chubascos. El aviso solo repite los chubascos.
+const forecastSources = ['the radio', 'the forecast'];
+const localDetails: Frame[] = [
+  [
+    [...attribution(report(0), true), 'but', 'whereas'],
+    currentStatus(open(0), 'open').map((claim) => cap(claim) + '.'),
+    ...location(0),
+  ],
+  [
+    attribution([...forecastSources, ...report(0)]),
+    ['Showers are likely after noon.', 'Showers are still likely after noon.'],
+    ...location(0),
+  ],
+  [
+    attribution(forecastSources),
+    ['Light winds are expected along the coast.', 'Along the coast, winds should stay light.'],
+    ...location(0),
+  ],
+];
 // Supporting facts keep their own places and sources at any clause boundary.
 // Cada dato de apoyo conserva su lugar y su fuente en cualquier límite de cláusula.
 function withDetails(i: number, blocks: Frame[]) {
@@ -168,7 +190,7 @@ function withDetails(i: number, blocks: Frame[]) {
 function reportMessage(i: number, details: Frame[], ...args: Parameters<typeof message>) {
   return {
     ...message(...args),
-    ...(!i && { details: [[['', 'but'], sheltered, ...location(i)], ...details] }),
+    ...(!i && { details: [...localDetails, ...details] }),
   };
 }
 const facts: LearningError[] = [
@@ -271,6 +293,13 @@ export const update = write(
       ],
     ),
 );
+// Keep the whole question available as a model with or without a polite ending.
+// Conserva la pregunta completa como modelo con o sin la fórmula de cortesía final.
+const question = (forms: string[]): Frame => [forms, ['', 'please?']];
+const confirmations = (claim: string, requests: string[]) =>
+  requests.flatMap((request) =>
+    ['whether', 'if'].map((link) => [request, link, claim].join(' ') + '?'),
+  );
 export const follow = write(
   'views',
   'follow',
@@ -279,18 +308,23 @@ export const follow = write(
   ['risk_scope', 'risk_status'],
   ['question_order'],
   (i) =>
-    one(
+    message(
       'Pregunta si ' +
         locations[i] +
         ' sigue cerrado. Puedes hacer una pregunta directa o pedir confirmación.',
-      exposed(i).flatMap((p) => [
-        'Is ' + p + ' still closed?',
-        ...['Can you', 'Could you'].flatMap((request) =>
-          ['confirm', 'tell me'].flatMap((verb) =>
-            ['whether', 'if'].map((link) => [request, verb, link, p, 'is still closed?'].join(' ')),
-          ),
+      [
+        question(
+          exposed(i).flatMap((p) => [
+            'Is ' + p + ' still closed?',
+            ...confirmations(p + ' is still closed', [
+              'Can you confirm',
+              'Can you tell me',
+              'Could you confirm',
+              'Could you tell me',
+            ]),
+          ]),
         ),
-      ]),
+      ],
     ),
 );
 follow.storyReply = {
@@ -376,7 +410,10 @@ export const even = write(
       'the wind changes',
       'the weather improves',
     ][i];
-    const outcome = [...exposed(i).map((p) => p + ' is still closed'), 'the closure still applies'];
+    const outcome = [
+      ...exposed(i).flatMap((p) => [p + ' is still closed', p + ' remains closed']),
+      'the closure still applies',
+    ];
     return message(
       'Usa even if con «' +
         condition +
@@ -390,6 +427,18 @@ export const even = write(
     );
   },
 );
+const fatigue = [
+  'the group is tired',
+  'we are tired',
+  'the group is already tired',
+  'we are already tired',
+];
+const fatigueReasons = fatigue.map((fact) => 'because ' + fact + '.');
+const amenities = ['seats', 'step-free access'];
+const accessReasons = amenities.flatMap((feature, index) => [
+  'because it has ' + feature + '.',
+  'because it has ' + feature + ' and ' + amenities[1 - index] + '.',
+]);
 export const propose = write(
   'options',
   'propose',
@@ -412,21 +461,14 @@ export const propose = write(
       [
         [
           ['We could take', 'We could use'],
-          vehicle(i),
+          serviceSubjects(i),
+          ['if', 'only if'],
           ['is running', 'is operating', 'is confirmed'].flatMap((status) =>
-            serviceStatus(i, status, "it's").map((clause) => 'if ' + clause + '.'),
+            serviceStatus(i, status, "it's").map((clause) => clause + '.'),
           ),
         ],
-        [
-          ['We could use', 'We could take'],
-          i ? [a] : open(i),
-          ['because it has seats.', 'because it has step-free access.'],
-        ],
-        [
-          ['We could postpone', 'We could put off'],
-          [trips[i]],
-          ['because the group is tired.', 'because we are tired.'],
-        ],
+        [['We could use', 'We could take'], i ? [a] : open(i), accessReasons],
+        [['We could postpone', 'We could put off'], [trips[i]], fatigueReasons],
       ],
     );
   },
@@ -524,6 +566,26 @@ export const second = write(
     );
   },
 );
+// Bind each action to its condition before changing order. If one clause uses
+// “it”, the other must identify the vehicle, never another bare pronoun.
+// Vincula cada acción a su condición antes de invertir el orden. Si una cláusula
+// usa «it», la otra debe nombrar el vehículo, sin repetir el pronombre.
+function serviceConditional(i: number, link: 'unless' | 'in case' | 'if'): Frame[] {
+  const check = link === 'in case';
+  const status = link === 'if' ? 'is not suspended' : 'is suspended';
+  const subjects = serviceStatus(i, status, check ? 'it' : 'name');
+  const objects = check ? serviceSubjects(i) : vehicle(i);
+  const action = check ? 'we will check ' : 'we will take ';
+  const clauses = subjects.flatMap((subject) => {
+    const namesVehicle = vehicle(i).some((name) => subject.startsWith(name + ' '));
+    const choices = namesVehicle ? [...objects, 'it'] : objects;
+    return choices.map((object) => [link + ' ' + subject, action + object]);
+  });
+  return [
+    [clauses.map(([c, a]) => cap(c) + ', ' + a + '.')],
+    [clauses.map(([c, a]) => cap(a) + ' ' + c + '.')],
+  ];
+}
 export const unless = write(
   'change',
   'unless',
@@ -531,18 +593,15 @@ export const unless = write(
   'Mantén la excepción. Sin servicio no se puede hacer el viaje.',
   ['risk_unless', 'risk_reverse', 'risk_scope'],
   ['risk_first'],
-  (i) => {
-    const v = vehicle(i),
-      actions = v.map((s) => 'we will take ' + s);
-    return message(
+  (i) =>
+    message(
       'Ya se confirmó ' +
         serviceEs[i] +
         ' en este ensayo. Di que lo tomarán a menos que suspendan el servicio. Usa unless y will.',
-      conditional('unless', serviceStatus(i, 'is suspended'), actions),
+      serviceConditional(i, 'unless'),
       undefined,
-      conditional('if', serviceStatus(i, 'is not suspended'), actions),
-    );
-  },
+      serviceConditional(i, 'if'),
+    ),
 );
 export const precaution = write(
   'change',
@@ -554,11 +613,7 @@ export const precaution = write(
   (i) =>
     message(
       'Verificarán el servicio de ' + serviceEs[i] + ' por si está suspendido. Usa in case y will.',
-      conditional(
-        'in case',
-        serviceStatus(i, 'is suspended', 'it'),
-        vehicle(i).flatMap((s) => ['we will check ' + s, 'we will check ' + s + ' service']),
-      ),
+      serviceConditional(i, 'in case'),
     ),
 );
 export const request = write(
@@ -689,15 +744,7 @@ export const revise = write(
             ? ['because it has room for the group.']
             : ['because it has seats.', 'because we can rest on board.'],
         ],
-        [
-          ...propose,
-          later(i),
-          [
-            'because the group is tired.',
-            'because we are tired.',
-            'because the group is already tired.',
-          ],
-        ],
+        [...propose, later(i), fatigueReasons],
       ],
     );
   },
@@ -720,7 +767,10 @@ const objections = [
 ];
 const reason = (i: number) => {
   const south = 'the south entrance is closed';
-  const limits = exposed(i).flatMap((p) => [p + ' is still closed', p + ' is closed']);
+  const limits = [
+    ...exposed(i).map((p) => p + ' is still closed'),
+    ...currentStatus(exposed(i), 'closed').filter((s) => !s.endsWith(' is still closed')),
+  ];
   return [...limits, south, ...limits.map((s) => s + '. ' + cap(south))];
 };
 const fallbackPlans = (i: number) =>
@@ -820,10 +870,10 @@ export const notify = write(
     for (const [why, what] of [
       [
         serviceSubjects(i).flatMap((v) => [cap(v) + ' is running.', cap(v) + ' is operating.']),
-        vehicle(i).map((v) => 'We agreed to take ' + v + '.'),
+        [...vehicle(i), 'it'].map((v) => 'We agreed to take ' + v + '.'),
       ],
       [
-        ['The group is tired.', 'We are tired.'],
+        fatigue.map((fact) => cap(fact) + '.'),
         ['We agreed to postpone ' + trips[i] + '.', 'We agreed to put off ' + trips[i] + '.'],
       ],
     ]) {
@@ -878,14 +928,14 @@ export const askRoom = write(
         ][i] +
         '.',
       [
-        [['Does the ' + rooms[i] + ' have ' + equipment[i] + '?']],
-        [
-          [
-            'Could you confirm whether the ' + rooms[i] + ' has ' + equipment[i] + '?',
-            'Can you confirm whether the ' + rooms[i] + ' has ' + equipment[i] + '?',
-            (i === 2 ? 'Are there ' : 'Is there ') + equipment[i] + ' in the ' + rooms[i] + '?',
-          ],
-        ],
+        question(['Does the ' + rooms[i] + ' have ' + equipment[i] + '?']),
+        question([
+          ...confirmations('the ' + rooms[i] + ' has ' + equipment[i], [
+            'Could you confirm',
+            'Can you confirm',
+          ]),
+          (i === 2 ? 'Are there ' : 'Is there ') + equipment[i] + ' in the ' + rooms[i] + '?',
+        ]),
       ],
     ),
   }),

@@ -6,7 +6,7 @@ import { parseChapterPack } from '@lingoquest/course-pack';
 import type { TravelExerciseStep, TravelStep } from '../src/travel-content';
 import { assessRisk } from '../src/risk-assessment';
 
-const url = new URL('../../../apps/mobile/public/chapter-packs/27/australia.json', import.meta.url);
+const url = new URL('../../../apps/mobile/public/chapter-packs/28/australia.json', import.meta.url);
 const { story } = parseChapterPack(readFileSync(url, 'utf8'), 'australia');
 const steps = new Map(
   ([...story!.chapter.missions.flatMap((m) => m.steps), ...story!.practice] as TravelStep[])

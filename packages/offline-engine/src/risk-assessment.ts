@@ -23,6 +23,8 @@ const repairs: Repair[] = [
   ],
   ['risk_status', /\b(remains|is still) (?:closed|open)\b/, '$1 open', '$1 closed'],
   ['risk_alternative', /\b(is|'s) suspended\b/, '$1 running'],
+  ['risk_time', /\bbefore noon\b/, 'after noon'],
+  ['risk_status', /\bstrong winds\b/, 'light winds'],
   ['risk_double', /\bbut /, ''],
   ['risk_first', /\bwill (?:be|is) (suspended|running|not running|not operating)\b/, 'is $1'],
   ['risk_first', /\bif (the \w+) will (change|close|stop)\b/, 'if $1 $2s'],
@@ -45,6 +47,7 @@ const repairs: Repair[] = [
     '$1 $2 is',
   ],
   ['question_order', /\bdoes (the \w+) has\b/, 'does $1 have'],
+  ['question_order', /\b(if|whether) does (the \w+) have\b/, '$1 $2 has'],
   [
     'risk_source',
     /\b(?:sam|luz|mia|leo|the operator|the radio|the guide|the forecast) (says|confirms)\b/,
@@ -66,7 +69,7 @@ const repairs: Repair[] = [
   ['risk_probability', /\bthere (?:will|will definitely|must) be gusts\b/, 'there might be gusts'],
   [
     'risk_status',
-    /\b(?:is (?:probably )?open|is crowded|is safe|is not closed|has been opened|is closed)\b/,
+    /\b(?:is (?:probably )?open|is crowded|is safe|is not closed|has been (?:opened|closed)|is closed)\b/,
     'is closed',
     'is open',
   ],
@@ -163,6 +166,21 @@ export function riskQuestionForm(id: string) {
       };
   }
 }
+// Keep the modal and connector of the requested construction in feedback and guided practice.
+// Conserva el modal y el conector solicitados tanto en la corrección como en la práctica guiada.
+export function riskCorrection(id: string, error: LearningError) {
+  if (error === 'question_order') return riskQuestionForm(id)?.feedback;
+  if (error !== 'risk_first') return;
+  switch (id.replace(/-(guided|confirm|later)$/, '')) {
+    case 'sydney-trigger':
+      return 'Para esta condición futura usa el presente después de if y conserva we should en la recomendación.';
+    case 'sydney-unless':
+      return 'Para esta condición futura usa el presente después de unless y will en la consecuencia.';
+    case 'sydney-precaution':
+      return 'Usa el presente después de in case y will para la medida de precaución.';
+  }
+}
+
 export function riskFailure(
   step: TravelExerciseStep,
   answer: Answer,

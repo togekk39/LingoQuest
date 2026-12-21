@@ -559,6 +559,14 @@ function answerKey(exercise: Equivalence, text: string, normalize: (phrase: stri
   );
 }
 
+function optionalPlaces(slot?: string[]) {
+  return slot?.[0] === '' &&
+    slot.length > 1 &&
+    slot.slice(1).every((p) => /^(at|from|in|on) /i.test(p))
+    ? slot.slice(1)
+    : undefined;
+}
+
 // An adjacent optional place can also follow the subject or precede a final time.
 // El lugar opcional contiguo también puede seguir al sujeto o preceder a la hora final.
 function locatedPhrases(phrase: string, places: string[]) {
@@ -590,21 +598,11 @@ export function matchMessageFrame(
   function consume(frame: string[][], remaining: Set<string>) {
     for (let i = 0; i < frame.length; i++) {
       const alternatives = frame[i];
-      const following = frame[i + 1];
-      const placeSlot =
-        details &&
-        following?.[0] === '' &&
-        following.length > 1 &&
-        following.slice(1).every((p) => /^(at|from|in|on) /i.test(p))
-          ? following
-          : undefined;
+      const placeSlot = details ? optionalPlaces(frame[i + 1]) : undefined;
       if (placeSlot) i++;
       // Generate a placement only for phrases present in this answer. The full fact must still match.
       // Solo se generan posiciones de los lugares presentes. Todavía debe coincidir el dato completo.
-      const places = placeSlot
-        ?.slice(1)
-        .map(norm)
-        .filter((place) => key.includes(place));
+      const places = placeSlot?.map(norm).filter((place) => key.includes(place));
 
       const next = new Set<string>();
       for (const phrase of alternatives) {
@@ -657,7 +655,23 @@ export function matchMessageFrame(
     const paths = new Map<number, Set<string>>([[0, initial]]);
     const complete = (fact: string[][], suffixes: Set<string>) => {
       const next = new Set<string>();
-      for (const rest of consume(fact, suffixes)) next.add(rest.replace(/^\. ?/, ''));
+      const add = (remaining: Set<string>) => {
+        for (const rest of remaining) next.add(rest.replace(/^\. ?/, ''));
+      };
+      add(consume(fact, suffixes));
+      // A fronted place can precede the attribution. Consume it only once in this fact.
+      // El lugar inicial puede preceder a la fuente. Se consume solo una vez en este dato.
+      const places = fact.length === 3 && fact[0][0] === '' && optionalPlaces(fact[2]);
+      if (places) {
+        const afterPlace = new Set<string>();
+        for (const place of places) {
+          const prefix = norm(place) + ' ';
+          for (const rest of suffixes) {
+            if (rest.startsWith(prefix)) afterPlace.add(rest.slice(prefix.length));
+          }
+        }
+        if (afterPlace.size) add(consume([fact[0].slice(1), fact[1]], afterPlace));
+      }
       return next;
     };
     let start = 0;

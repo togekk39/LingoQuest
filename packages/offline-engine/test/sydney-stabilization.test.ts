@@ -513,3 +513,58 @@ test('Core 27 review preserves 199 pairs, 54 diagnoses and 146 Story and Study d
     true,
   );
 });
+
+test('A service pronoun needs a named antecedent, and both clauses must use the same service', () => {
+  for (const [suffix, vehicle, other] of [
+    ['', 'ferry', 'bus'],
+    ['-guided', 'bus', 'train'],
+    ['-confirm', 'train', 'lift'],
+    ['-later', 'lift', 'ferry'],
+  ]) {
+    const named = 'the ' + vehicle;
+    for (const [turn, text, valid] of [
+      ['unless', 'Unless it is suspended, we will take it.', false],
+      ['unless', 'We will take it unless ' + named + ' is suspended.', true],
+      ['unless', 'Unless the ' + other + ' is suspended, we will take it.', false],
+      ['precaution', "We will check it in case it's suspended.", false],
+      ['precaution', 'We will check it in case ' + named + ' service is suspended.', true],
+      ['precaution', 'In case ' + named + ' is suspended, we will check the ' + other + '.', false],
+      ['propose', 'We could take it only if it is running.', false],
+      ['propose', 'We could take ' + named + ' only if the ' + other + ' is running.', false],
+    ] as const) {
+      const verdict = assessRisk(items.get('sydney-' + turn + suffix)!, { text });
+      assert.equal(verdict.outcome === 'target', valid, text);
+    }
+  }
+  for (const text of [
+    'It is running.\n\nWe agreed to take it. If the service changes, we should reassess the plan.',
+    'The ferry is running.\n\nWe agreed to take it. If the bus service changes, we should reassess the plan.',
+    'The ferry is running.\n\nWe agreed to take it. If the service changes, we should not reassess the plan.',
+  ]) {
+    assert.notEqual(assessRisk(items.get('sydney-notify')!, { text }).outcome, 'target', text);
+  }
+});
+
+test('A polite ending preserves the requested form and the boundary of the question', () => {
+  const step = items.get('sydney-askRoom')!;
+  const polite = assessRisk(step, { text: 'Can you confirm if the hall has a ramp, please?' });
+  assert.equal(polite.outcome, 'target');
+  assert.deepEqual(
+    polite.targets?.map((t) => t.dimension),
+    ['writing'],
+  );
+  for (const text of [
+    'Can you confirm whether the library has a ramp, please?',
+    'Can you confirm whether the hall has no ramp, please?',
+    'Can you confirm whether the hall? has a ramp, please?',
+  ])
+    assert.notEqual(assessRisk(step, { text }).outcome, 'target', text);
+  const inverted = assessRisk(step, {
+    text: 'Can you confirm if does the hall have a ramp, please?',
+  });
+  assert.equal(inverted.error, 'question_order');
+  assert.deepEqual(
+    inverted.targets?.map((t) => t.dimension),
+    ['grammar_production'],
+  );
+});
