@@ -565,15 +565,18 @@ export function TravelFlow({
   function saveDraft(next: ExerciseAnswer) {
     const token = current.token;
     writes.current = writes.current
-      .then(() =>
-        api<TravelState>(travelPath, {
+      .then(() => {
+        // Each edit is a full snapshot. Skip superseded edits still waiting to start.
+        // Cada edición contiene el borrador completo. Omite las ediciones pendientes ya reemplazadas.
+        if (next !== latestDraft.current) return;
+        return api<TravelState>(travelPath, {
           action: 'draft',
           token,
           answer: next,
-        } satisfies TravelOperation),
-      )
+        } satisfies TravelOperation);
+      })
       .then((travel) => {
-        if (travel.active?.token === token && !travel.active.result) {
+        if (travel?.active?.token === token && !travel.active.result) {
           savedDraft.current = travel.active.answer;
           setError('');
         }

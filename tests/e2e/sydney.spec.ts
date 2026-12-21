@@ -178,6 +178,15 @@ for (const [core, voice, version] of [
     },
   );
 
+// Closing Quick Review persists the dismissal before the feedback screen exits.
+// Al cerrar Repaso rápido se guarda el cierre antes de salir de la pantalla de comentarios.
+async function dismissReview(page: Page) {
+  const feedback = page.getByTestId('answer-feedback');
+  await expect(feedback).toBeVisible();
+  await click(page, 'Volver al viaje');
+  await expect(feedback).toBeHidden();
+}
+
 async function openStudyTask(
   page: Page,
   context: BrowserContext,
@@ -246,7 +255,7 @@ test('Sydney retains an unfinished writing response across grammar practice and 
   await grammar.fill('If the train is suspended, we will postpone the walk.');
   await click(page, 'Comprobar respuesta');
   await expect(page.getByTestId('answer-feedback')).toBeVisible();
-  await click(page, 'Volver al viaje');
+  await dismissReview(page);
   await page.reload();
   await expect(await review('writing')).toHaveValue(draft);
   await context.unroute(catalog);
@@ -349,7 +358,9 @@ for (const [task, missionIndex, error, bad, support, one, two, confirmation] of 
           pendingErrors: [error],
           independentSuccesses: 0,
         });
-        await click(page, 'Volver al viaje');
+        await dismissReview(page);
+        const saved = ((await state(page)) as OfflineState).travelReviewCheckpoints;
+        expect(saved?.['remediation:grammar_production:' + target]).toBeUndefined();
       }
       await open(true);
       await expect(page.getByText('Comprobación pendiente', { exact: true })).toBeVisible();
@@ -502,7 +513,7 @@ for (const [name, target, error, response, explanation, guided, confirm, later, 
             { targetId: target, dimension: 'grammar_production' },
           ],
         });
-      await click(page, 'Volver al viaje');
+      await dismissReview(page);
       await page.clock.setFixedTime(events[1].timestamp + 8 * 86400000);
       await page.reload();
       await page.getByRole('tab', exact('Aprender')).click();
@@ -806,16 +817,18 @@ for (const reverse of [false, true]) {
             await expect(board).toContainText(reverse ? 'sky is clear' : 'ferry stops');
           if (step.id === 'sydney-decision-journal-free') {
             const input = field(page, step.id);
-            await input.fill(
+            const opening =
               'The park says the south entrance will close. The whole group needs seats and a short walk.\n\n' +
-                (reverse
-                  ? 'Although the sky is clear, I recommend postponing our outing. The eleven o’clock ferry is suspended.'
-                  : 'Although we wanted to walk, I recommend taking the ferry. The operator confirmed the ten o’clock sailing.'),
-            );
+              (reverse
+                ? 'Although the sky is clear, I recommend postponing our outing. The eleven o’clock ferry is suspended.'
+                : 'Although we wanted to walk, I recommend taking the ferry. The operator confirmed the ten o’clock sailing.');
+            const ending = 'We could meet inside if the plan changes.';
+            await input.fill(opening);
             await input.press('Enter');
             await input.press('Enter');
-            await input.pressSequentially('We could meet inside if the plan changes.');
+            await input.pressSequentially(ending);
             text = await input.inputValue();
+            expect(text).toBe(opening + '\n\n' + ending);
             expect(text.split('\n\n')).toHaveLength(3);
             await expect
               .poll(async () => (await progress(page))?.travel.active?.answer.text)
@@ -1395,7 +1408,7 @@ test('Sydney accepts the guide and preserves Quick Review assistance across writ
   const quote = 'The beach is closed.';
   const shown = quote + ' There could be gusts at two. The train might still be running.';
   await expect(feedback).toContainText('Una respuesta posible: ' + shown);
-  await click(page, 'Volver al viaje');
+  await dismissReview(page);
   await guided('closure', 'The bridge is closed.');
   await submitSydneyText(page, 'closure-confirm', quote);
   await page.reload();
