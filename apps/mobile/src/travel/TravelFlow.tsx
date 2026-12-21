@@ -674,7 +674,14 @@ export function TravelFlow({
     if (!canSubmit || current.finished || current.result || actionInFlight.current) return;
     Keyboard.dismiss();
     stop();
-    void act({ action: 'answer', token: current.token, answer: latestDraft.current });
+    void act({
+      action: 'answer',
+      token: current.token,
+      answer: latestDraft.current,
+      ...(step.type === 'exercise' &&
+        step.audio &&
+        step.transcript && { showTranscriptOnFeedback: true }),
+    });
   }
   const footer = current.finished ? (
     <Action

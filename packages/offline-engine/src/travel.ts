@@ -336,7 +336,14 @@ const operationSchema = z.discriminatedUnion('action', [
       translationShown: z.boolean().optional(),
     })
     .strict(),
-  z.object({ action: z.literal('answer'), token: z.string(), answer: answerSchema }).strict(),
+  z
+    .object({
+      action: z.literal('answer'),
+      token: z.string(),
+      answer: answerSchema,
+      showTranscriptOnFeedback: z.boolean().optional(),
+    })
+    .strict(),
   z
     .object({ action: z.literal('speak'), token: z.string(), practice: speechPracticeSchema })
     .strict(),

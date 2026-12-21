@@ -31,7 +31,7 @@ const read = (path: string) => readFileSync(new URL(path, root), 'utf8');
 const bundle = JSON.parse(read('../../src/content/bundled-course.json'));
 const content = { ...bundle.payload, courseVersion: bundle.manifest.version } as CourseData;
 
-const pack = parseChapterPack(read('28/australia.json'), 'australia');
+const pack = parseChapterPack(read('29/australia.json'), 'australia');
 const sources = pack.story!.chapter.riskSources!;
 const story = pack.story!;
 const missions = story.chapter.missions as unknown as TravelMission[];
@@ -593,7 +593,7 @@ test('Sydney Core 20 corrects only traceable receipts and keeps the unfinished S
   assert.equal(view.active?.retry, true);
   assert.notEqual(view.active?.token, pending.event.id);
   assert.deepEqual(view.active?.answer, answer);
-  assert.equal(view.active?.contentRevision, 28);
+  assert.equal(view.active?.contentRevision, 29);
   assert.deepEqual(view.risk, saved.risk);
   assert.equal(view.active?.prerequisiteInstruction, undefined);
   assert.deepEqual(corrected.attempts, snapshot.attempts);
@@ -830,7 +830,7 @@ test('Sydney upgrades Core 20 and 21 without inventing passes, changing answers 
   d.restart(pack);
   const view = await d.study();
   const updated = d.state();
-  assert.equal(view.active?.contentRevision, 28);
+  assert.equal(view.active?.contentRevision, 29);
   assert.deepEqual(view.active?.answer, answer);
   assert.notEqual(view.active?.token, at(6));
   assert.equal(view.active?.retry, true);
@@ -2274,6 +2274,25 @@ test('Sydney trigger corrections retain should in the decision and the guided re
   await play(d, missions[5], 'study', false, 'sydney-trigger');
   const token = (await d.study()).active!.token;
   const before = (await d.study()).risk;
+  const original = d.state();
+  const named = await d.study({
+    action: 'answer',
+    token,
+    answer: { text: 'We should reassess the plan if the harbor ferry service will change.' },
+  });
+  assert.equal(named.active?.result?.errorType, 'risk_first');
+  assert.deepEqual(named.risk, before);
+  assert.deepEqual(
+    getUnifiedMastery(d.state().unifiedLearning, 'pattern.sydney.trigger', 'grammar_production')
+      .pendingErrors,
+    ['risk_first'],
+  );
+  const repair = await d.engine.request<QuickReviewState>(
+    '/v1/reviews/quick?source=unified&chapter=australia&target=grammar_production:pattern.sydney.trigger',
+  );
+  assert.equal(repair.exerciseId, 'sydney-trigger-guided');
+  assert.match(repair.explanation!, /we should/i);
+  d.restart(pack, original);
   const failed = await d.study({
     action: 'answer',
     token,
@@ -2483,7 +2502,9 @@ for (const mode of ['Study', 'Quick Review'] as const)
           (e) => e.exerciseId === exerciseId && e.format === 'instruction',
         );
 
-    for (const version of [parseChapterPack(read('27/australia.json'), 'australia'), pack]) {
+    for (const version of [27, 28].map((n) =>
+      parseChapterPack(read(n + '/australia.json'), 'australia'),
+    )) {
       d.restart(version);
       const pending = await resume();
       assert.equal(pending.token, token);
@@ -2503,6 +2524,11 @@ for (const mode of ['Study', 'Quick Review'] as const)
       assert.deepEqual(d.state().attempts, before.attempts);
       assert.equal(d.state().xp, before.xp);
     }
+    d.restart(pack);
+    const current = await resume();
+    assert.equal(current.token, token);
+    assert.deepEqual(current.answer, answer);
+    assert.equal(current.prerequisiteInstruction, undefined);
     const seen = preparations();
     assert.deepEqual(
       seen.map((e) => e.materialVersion),

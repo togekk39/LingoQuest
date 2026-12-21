@@ -120,7 +120,9 @@ export function QuickReview({
       const next = await api<QuickReviewResponse | null>(path, {
         action,
         token: review.token,
-        ...(action === 'answer' ? { answer } : {}),
+        ...(action === 'answer'
+          ? { answer, ...(review.transcriptText && { showTranscriptOnFeedback: true }) }
+          : {}),
         ...(playback && { playback }),
       });
       if (

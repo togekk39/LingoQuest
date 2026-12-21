@@ -62,7 +62,7 @@ export function recordSydneyExposure(
   });
 }
 
-const sydneyVersion = /^australia:(20|21|22|23|24|25|26|27|28)$/;
+const sydneyVersion = /^australia:(20|21|22|23|24|25|26|27|28|29)$/;
 function recentTranscript(e: LearningEvidence, step: TravelExerciseStep, now: number) {
   return (
     e.activity === 'introduced' &&
@@ -96,8 +96,14 @@ export function copiedSydneyExample(
   // to keep locations attached. Other frames end each sentence with punctuation.
   // Toma datos completos de los modelos de esta etapa. Los informes marcan los límites
   // para conservar los lugares. Otros modelos cierran cada oración con puntuación.
-  const completeClaim = (part: string) => {
+  const completeClaim = (part: string, includeDetails: boolean) => {
     const { messageFrames, messageDetails, acceptedAnswers } = step.exercise;
+    if (
+      includeDetails &&
+      messageDetails &&
+      matchMessageFrame(part, messageDetails, key, false, messageDetails)
+    )
+      return true;
     for (const frame of messageFrames?.slice(0, acceptedAnswers.length) ?? []) {
       let start = 0;
       for (const [i, slot] of frame.entries()) {
@@ -118,7 +124,7 @@ export function copiedSydneyExample(
   };
   // A copied answer still counts as shown when surrounded by other facts. Ignore incidental overlap.
   // Una respuesta copiada sigue contando como vista entre otros datos. Se omiten coincidencias parciales.
-  const copied = (source?: string) =>
+  const copied = (source?: string, includeDetails = true) =>
     !!source &&
     (key(source) === actual ||
       source.split(/[.!?]\s+|\n+/).some((sentence) => {
@@ -126,14 +132,19 @@ export function copiedSydneyExample(
         if (!part) return false;
         if (part === actual) return true;
         if (!(' ' + actual + ' ').includes(' ' + part + ' ')) return false;
-        return completeClaim(part);
+        return completeClaim(part, includeDetails);
       }));
   return prior.some((e, index) => {
     if (!sydneyVersion.test(e.materialVersion) || e.timestamp > now) return false;
     const recent = now - e.timestamp < 86_400_000;
+    // A vocabulary refresher is a model for the requested claim. Source texts also provide
+    // optional supporting facts that can be quoted verbatim.
+    // El repaso de vocabulario sirve de modelo para el dato solicitado. Los textos fuente
+    // también aportan datos opcionales que se pueden citar literalmente.
     if (e.activity === 'introduced' && e.format === 'instruction')
       return (
-        recent && e.teaches?.some(({ id, form }) => id.startsWith('lex.sydney-') && copied(form))
+        recent &&
+        e.teaches?.some(({ id, form }) => id.startsWith('lex.sydney-') && copied(form, false))
       );
     if (e.contextId !== e.exerciseId) return false;
     const source = exercises.get(e.exerciseId);
@@ -295,13 +306,13 @@ export function canResubmitSydneyReport(
 
 function candidate(event: LearningEvidence) {
   return (
-    /^australia:(20|21|22|23|24|25|26|27)$/.test(event.materialVersion) &&
+    /^australia:(20|21|22|23|24|25|26|27|28)$/.test(event.materialVersion) &&
     event.activity === 'answer' &&
     event.format === 'short_text' &&
     ['story', 'study', 'review', 'remediation'].includes(event.source) &&
     event.contextId === event.exerciseId &&
     !event.practiceKey &&
-    /^sydney-(closure|unknown|gusts|update|although|whereas|follow|notify|first|propose|request|dispatch|defend|trigger|askRoom|capacity|objection|announce|precaution|unless)(-(guided|confirm|later))?$/.test(
+    /^sydney-(closure|unknown|gusts|update|although|whereas|even|follow|notify|first|propose|request|dispatch|revise|defend|trigger|askRoom|capacity|move|objection|amend|announce|precaution|unless)(-(guided|confirm|later))?$/.test(
       event.exerciseId,
     ) &&
     ((event.previousIdentity?.error === 'risk_location' &&
@@ -333,6 +344,64 @@ export function hasSydneyCorrections(state: OfflineState) {
       state.unifiedLearning.evidence.some(
         (event) => event.exerciseId.startsWith('sydney-') && event.previousIdentity?.error,
       ))
+  );
+}
+
+// A parked hint belongs only to the first duplicate after the restored failure and its guided repair.
+// Una pista guardada solo corresponde a la primera copia tras el error recuperado y su práctica guiada.
+function hintedDuplicate(state: OfflineState, index: number, item: ChapterPractice) {
+  const history = state.unifiedLearning.evidence;
+  const event = history[index];
+  const error = 'risk_location';
+  const reviewKey = 'writing:' + item.step.exercise.skillId;
+  if (
+    item.version !== 'australia:29' ||
+    event.materialVersion !== 'australia:27' ||
+    event.source !== 'remediation' ||
+    event.retry ||
+    !event.exerciseId.endsWith('-confirm') ||
+    event.remediates?.length !== 1 ||
+    event.remediates[0] !== error ||
+    !item.step.exercise.learning?.remediates?.includes(error)
+  )
+    return false;
+  const parked = Object.entries(state.travelReviewCheckpoints ?? {}).some(
+    ([slot, q]) =>
+      slot === 'sydney-draft:' + q.token &&
+      q.token !== event.id &&
+      q.hint &&
+      q.retry &&
+      q.reason === 'practice' &&
+      q.answer.text &&
+      !q.result &&
+      !q.remediation &&
+      q.exerciseId === event.exerciseId &&
+      q.lessonId === event.materialId &&
+      q.reviewKey === reviewKey,
+  );
+  if (!parked) return false;
+  const [failure, guided] = history
+    .slice(0, index)
+    .filter(
+      (e) => e.activity === 'answer' && e.targets.some((t) => unifiedMasteryKey(t) === reviewKey),
+    )
+    .slice(-2);
+  return !!(
+    failure?.error === error &&
+    failure.previousIdentity?.error === error &&
+    failure.materialId === event.materialId &&
+    failure.materialVersion === 'australia:25' &&
+    guided?.materialId === event.materialId &&
+    guided.materialVersion === 'australia:25' &&
+    failure.timestamp <= guided.timestamp &&
+    guided.timestamp <= event.timestamp &&
+    guided.exerciseId === event.exerciseId.replace(/-confirm$/, '-guided') &&
+    guided.source === 'remediation' &&
+    guided.outcome === 'target' &&
+    guided.remediates?.includes(error) &&
+    guided.aids.includes('guided') &&
+    verifiedAttempt(failure, state.attempts) &&
+    verifiedAttempt(guided, state.attempts)
   );
 }
 
@@ -406,7 +475,7 @@ function restoreSydneyDrafts(state: OfflineState, exercises: ReadonlyMap<string,
     const item = exercises.get(saved.exerciseId);
     if (
       !item ||
-      !/^australia:(23|24|25|26|27|28)$/.test(item.version) ||
+      !/^australia:(23|24|25|26|27|28|29)$/.test(item.version) ||
       !item.reviewedDigest ||
       saved.lessonId !== item.step.lessonId
     )
@@ -490,7 +559,7 @@ export function migrateSydneyEvidence(
     const item = exercises.get(event.exerciseId);
     if (
       !item?.reviewedDigest ||
-      !/^australia:(21|22|23|24|25|26|27|28)$/.test(item.version) ||
+      !/^australia:(21|22|23|24|25|26|27|28|29)$/.test(item.version) ||
       Number(item.version.split(':')[1]) <= Number(event.materialVersion.split(':')[1]) ||
       item.step.lessonId !== event.materialId ||
       !item.step.exercise.projectEnglish ||
@@ -504,7 +573,7 @@ export function migrateSydneyEvidence(
     const original = event.previousIdentity;
     if (original && !event.error) {
       if (
-        !/^australia:(27|28)$/.test(item.version) ||
+        !/^australia:(27|28|29)$/.test(item.version) ||
         !item.step.exercise.messageDetails ||
         original.targets.length !== 1 ||
         original.targets[0].targetId !== item.step.exercise.skillId ||
@@ -595,17 +664,21 @@ export function migrateSydneyEvidence(
           exercises,
           state.attempts,
         );
+      const hinted = event.independent && !event.aids.length && hintedDuplicate(state, index, item);
       if (
         !copied &&
+        !hinted &&
         targets.length === event.targets.length &&
         originalId === item.step.exercise.skillId
       )
         continue;
       event.previousIdentity = previousIdentity;
       event.targets = targets;
-      if (copied) {
+      if (copied || hinted) {
         event.independent = false;
-        event.aids = ['answer_shown'];
+        event.aids = [];
+        if (hinted) event.aids.push('hint');
+        if (copied) event.aids.push('answer_shown');
       }
       continue;
     }

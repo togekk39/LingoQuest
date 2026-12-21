@@ -2290,6 +2290,12 @@ export class OfflineEngine {
           return;
       }
       const previousToken = travel.active?.token;
+      const showTranscript =
+        input.action === 'answer' &&
+        input.showTranscriptOnFeedback &&
+        previousToken === input.token &&
+        !travel.active?.result &&
+        !travel.active?.transcript;
       const revealTranscript = input.action === 'transcript' && !travel.active?.transcript;
       updateTravel(
         travel,
@@ -2422,10 +2428,16 @@ export class OfflineEngine {
         studySnapshot,
       );
       const current = travel.active;
-      if (!current?.stepId || current.finished || current.result) return;
+      if (!current?.stepId || current.finished) return;
       const item = adventure?.exercises.get(current.stepId);
-      if (revealTranscript && current.transcript)
+      // Save the new exposure after grading. Playback itself never implies visible feedback.
+      // Registra la exposición después de evaluar. Escuchar no implica haber visto el texto.
+      if (
+        (revealTranscript && current.transcript) ||
+        (showTranscript && current.result && current.token === previousToken)
+      )
         recordSydneyExposure(state.unifiedLearning, item, source, current.token, now, 'transcript');
+      if (current.result) return;
       // Only enter a reading when the exercise is visible, never on a background state query.
       // Registra la lectura solo al mostrar el ejercicio, nunca al consultar el estado en segundo plano.
       if (
@@ -2832,7 +2844,12 @@ export class OfflineEngine {
                   })
                   .strict(),
                 z
-                  .object({ action: z.literal('answer'), token: z.string(), answer: answerSchema })
+                  .object({
+                    action: z.literal('answer'),
+                    token: z.string(),
+                    answer: answerSchema,
+                    showTranscriptOnFeedback: z.boolean().optional(),
+                  })
                   .strict(),
                 z
                   .object({
@@ -3458,6 +3475,15 @@ export class OfflineEngine {
                     }),
                 },
               );
+              if (update.showTranscriptOnFeedback && step?.transcript && !previous.transcript)
+                recordSydneyExposure(
+                  state.unifiedLearning,
+                  savedAuthored,
+                  previous.reason === 'remediation' ? 'remediation' : 'review',
+                  previous.token,
+                  now,
+                  'transcript',
+                );
               previous.answer = update.answer;
               const progress = adventure ? journey() : state;
               if (
