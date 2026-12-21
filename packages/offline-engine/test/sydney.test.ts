@@ -2285,3 +2285,140 @@ test('Sydney trigger corrections retain should in the decision and the guided re
   assert.equal(right.guidedSuccess, true);
   assert.equal(eventFor(d, guided.token).independent, false);
 });
+
+// Offline Study and Quick Review receipts from Cores 25, 26 and 27, including the duplicate blank checkpoint.
+// Registros sin conexión de Estudio y Repaso rápido de los núcleos 25, 26 y 27, incluida la copia en blanco.
+type SydneyRepairDraft = NonNullable<OfflineState['travelQuickReview']>;
+const stagedHistory: {
+  reports: Record<
+    'guide' | 'location' | 'legitimate' | 'feedback' | 'copied',
+    (typeof frozen)[number]
+  >;
+  core25: (typeof frozen)[number];
+  core26: (typeof frozen)[number];
+  core27: (typeof frozen)[number];
+  guided: (typeof frozen)[number];
+} & Record<
+  'support' | 'confirmation',
+  Record<'live' | 'parked' | 'replacement', SydneyRepairDraft>
+> = JSON.parse(readFileSync(new URL('./sydney-core27-history.json', import.meta.url), 'utf8'));
+
+test('Core 27 removes only proven report penalties and copied confirmation credit on upgrade', async () => {
+  const d = device();
+  await d.study();
+  const { guide, location, legitimate, feedback, copied } = stagedHistory.reports;
+  const start = d.state();
+  for (const proof of ['intact', 'missing', 'mismatch'] as const) {
+    const initial = structuredClone(start);
+    const rows = [guide, proof === 'intact' ? location : legitimate, feedback, copied];
+    for (const { event, attempt } of rows) {
+      initial.unifiedLearning.evidence.push(structuredClone(event));
+      initial.attempts[event.id] = structuredClone(attempt);
+    }
+    if (proof === 'missing') {
+      delete initial.attempts[guide.event.id];
+      delete initial.attempts[feedback.event.id];
+    }
+    if (proof === 'mismatch') {
+      initial.attempts[guide.event.id].fingerprint = location.attempt.fingerprint;
+      initial.attempts[feedback.event.id].result.acceptedAnswer = 'The bridge is closed.';
+    }
+    d.restart(pack, initial);
+    await d.study();
+    const stable = d.state();
+    const backup = await d.engine.request('/v1/me/export');
+    for (let n = 0; n < 2; n++) await d.engine.request('/v1/me/import', { backup });
+    d.restart();
+    await d.study();
+    assert.deepEqual(d.state().attempts, initial.attempts);
+    assert.equal(d.state().xp, initial.xp);
+    assert.deepEqual(d.state().unifiedLearning.evidence, stable.unifiedLearning.evidence);
+    if (proof !== 'intact') {
+      assert.deepEqual(stable.unifiedLearning.evidence, initial.unifiedLearning.evidence);
+      continue;
+    }
+    for (const { event } of [guide, location]) {
+      const receipt = eventFor(d, event.id);
+      assert.equal(receipt.previousIdentity?.error, event.error);
+      assert.equal(receipt.languageOutcome, 'ungradable');
+      assert.deepEqual(receipt.targets, []);
+    }
+    const revised = eventFor(d, copied.event.id);
+    assert.equal(revised.previousIdentity?.independent, true);
+    assert.equal(revised.independent, false);
+    assert.deepEqual(revised.aids, ['answer_shown']);
+    const writing = getUnifiedMastery(stable.unifiedLearning, 'pattern.sydney.closure', 'writing');
+    assert.equal(writing.independentSuccesses, 0);
+    assert.deepEqual(writing.pendingErrors, []);
+  }
+});
+
+test('A staged location repair recovers its real guided or confirmation draft and hint across imports', async () => {
+  const d = device();
+  await play(d, missions[1], 'study', false, 'sydney-closure');
+  const start = d.state();
+  const reviewKey = 'writing:pattern.sydney.closure';
+  const review = (op?: unknown) =>
+    d.engine.request<QuickReviewState>(
+      '/v1/reviews/quick?source=unified&chapter=australia&target=' + reviewKey,
+      op,
+    );
+  for (const phase of ['support', 'confirmation'] as const) {
+    const { live, parked, replacement } = stagedHistory[phase];
+    for (const core of ['core25', 'core26', 'core27'] as const) {
+      const initial = structuredClone(start);
+      const rows = [
+        stagedHistory[core],
+        ...(phase === 'confirmation' ? [stagedHistory.guided] : []),
+      ];
+      for (const { event, attempt } of rows) {
+        initial.unifiedLearning.evidence.push(event);
+        initial.attempts[event.id] = attempt;
+      }
+      initial.travelReviewCheckpoints =
+        core === 'core25'
+          ? { ['remediation:' + reviewKey]: live }
+          : {
+              ['sydney-draft:' + parked.token]: parked,
+              ...(core === 'core27' && { ['remediation:' + reviewKey]: replacement }),
+            };
+      d.restart(pack, initial);
+      await d.study();
+      const saved = await review();
+      assert.deepEqual(
+        [saved.exerciseId, saved.token, saved.answer, saved.hint, saved.remediation],
+        [live.exerciseId, live.token, live.answer, true, live.remediation],
+        core + ' ' + phase,
+      );
+      const backup = await d.engine.request('/v1/me/export');
+      for (let n = 0; n < 2; n++) await d.engine.request('/v1/me/import', { backup });
+      d.restart();
+      await d.study();
+      assert.deepEqual(await review(), saved);
+      const state = d.state();
+      assert.deepEqual(state.attempts, initial.attempts);
+      assert.equal(state.xp, initial.xp);
+      assert.deepEqual(
+        state.chapterProgress!.australia.study!.risk,
+        initial.chapterProgress!.australia.study!.risk,
+      );
+      assert.deepEqual(Object.keys(state.travelReviewCheckpoints!), ['remediation:' + reviewKey]);
+      const result = await review({
+        action: 'answer',
+        token: saved.token,
+        answer: { text: saved.answer.text + 'closed.' },
+      });
+      assert.equal(result.result?.outcome, 'target');
+      const receipt = eventFor(d, saved.token);
+      assert.equal(receipt.independent, false);
+      assert.ok(receipt.aids.includes('hint'));
+      const writing = getUnifiedMastery(
+        d.state().unifiedLearning,
+        'pattern.sydney.closure',
+        'writing',
+      );
+      assert.equal(writing.independentSuccesses, 0);
+      assert.deepEqual(writing.pendingErrors, ['risk_location']);
+    }
+  }
+});
