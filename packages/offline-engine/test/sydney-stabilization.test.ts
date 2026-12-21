@@ -403,7 +403,9 @@ function replayReports(
     else blocked++;
     if ((verdict.outcome === 'target') !== good) errors.push(id + ' ' + verdict.outcome);
     if (checkDimensions && good) {
-      const form = /^(?:follow|unless|precaution|first|defend|request)(?:-|$)/.test(turn);
+      const form =
+        /^(?:follow|unless|precaution|first|defend)(?:-|$)/.test(turn) ||
+        (/^request(?:-|$)/.test(turn) && /\bis running\b/i.test(text));
       const dimensions = verdict.targets?.map((t) => t.dimension).sort();
       if (verdict.outcome === 'target')
         assert.deepEqual(dimensions, form ? ['grammar_production', 'writing'] : ['writing'], id);
@@ -567,4 +569,34 @@ test('A polite ending preserves the requested form and the boundary of the quest
     inverted.targets?.map((t) => t.dimension),
     ['grammar_production'],
   );
+});
+
+test('Reported closures keep their source with or without that in isolation and in a full report', () => {
+  for (const [stage, source, place, rest] of [
+    [
+      '',
+      'advisory',
+      'exposed section',
+      'Gusts may occur at eleven. The ferry might still be running.',
+    ],
+    ['-guided', 'notice', 'bridge', 'Gusts may occur at ten. The bus might still be running.'],
+    ['-confirm', 'bulletin', 'beach', 'Gusts may occur at two. The train has not been confirmed.'],
+    ['-later', 'report', 'park', 'Gusts may occur at noon. The lift might still be running.'],
+  ]) {
+    for (const name of ['closure', 'update']) {
+      const step = items.get('sydney-' + name + stage)!;
+      const ending = name === 'closure' ? '' : ' ' + rest;
+      for (const link of [' that', '']) {
+        const text =
+          'The ' + source + ' confirms' + link + ' the ' + place + ' is closed.' + ending;
+        assert.equal(assessRisk(step, { text }).outcome, 'target', text);
+        for (const wrong of [
+          text.replace(source, 'radio'),
+          text.replace('is closed', 'is open'),
+          text.replace('the ' + place + ' is', 'is'),
+        ])
+          assert.notEqual(assessRisk(step, { text: wrong }).outcome, 'target', wrong);
+      }
+    }
+  }
 });

@@ -439,3 +439,43 @@ test('A fronted place qualifies one attributed claim, including when it is a sup
   ])
     assert.notEqual(judgeAnswer(exercise, { text }), 'target', text);
 });
+
+test('An attribution can omit the complementizer before a complete statement', () => {
+  const exercise: AnswerKey & { type: ExerciseType } = {
+    ...key('short_text', 'The gallery is closed.'),
+    projectEnglish: true,
+    messageFrames: [
+      [
+        [''],
+        ['', 'The curator confirms that'],
+        ['The gallery is closed.'],
+        ['', 'at the museum'],
+        [''],
+      ],
+    ],
+    messageDetails: [
+      [['', 'The guide says that'], ['The tour is running.'], ['', 'at the castle']],
+    ],
+  };
+  for (const text of [
+    'The curator confirms that the gallery is closed.',
+    'The curator confirms the gallery is closed.',
+    'At the museum, the curator confirms the gallery is closed. The guide says the tour is running.',
+  ])
+    assert.equal(judgeAnswer(exercise, { text }), 'target', text);
+  for (const text of [
+    'The curator confirms is closed.',
+    'The curator confirms that that the gallery is closed.',
+    'The curator confirms. The gallery is closed.',
+    'The guide confirms the gallery is closed.',
+    'The curator confirms the gallery is not closed.',
+    'The curator confirms the gallery is closed. The guide says the tour is canceled.',
+  ])
+    assert.notEqual(judgeAnswer(exercise, { text }), 'target', text);
+  const demonstrative = {
+    ...exercise,
+    messageFrames: [[['We need that'], ['ticket.']]],
+    messageDetails: undefined,
+  };
+  assert.notEqual(judgeAnswer(demonstrative, { text: 'We need ticket.' }), 'target');
+});
