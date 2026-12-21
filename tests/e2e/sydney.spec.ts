@@ -169,7 +169,11 @@ for (const [core, voice, version] of [
       await page.reload();
       await chapter(page);
       await expect(page.getByRole('button', exact(adventure))).toBeVisible();
-      if (core >= 20) {
+      if (core === 29) {
+        expect(current.voices.chunks).toEqual(old.voices.chunks);
+        expect(current.voices.assets).toEqual(old.voices.assets);
+        expect(fetchedChunks).toEqual([]);
+      } else if (core >= 20) {
         expect(current.voices.chunks!.slice(0, -1)).toEqual(old.voices.chunks);
         expect(fetchedChunks).toEqual([paths.at(-1)]);
       } else expect(fetchedChunks.length).toBeGreaterThan(0);
