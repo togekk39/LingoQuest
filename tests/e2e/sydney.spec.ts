@@ -1442,138 +1442,101 @@ test('Sydney accepts the guide and preserves Quick Review assistance across writ
   });
 });
 
-test('Sydney automatic listening feedback and quoted reading details affect later writing only', async ({
-  page,
-  context,
-  request,
-}) => {
-  test.setTimeout(240000);
-  const { pack } = await chapterRelease(id, request);
-  const mission = pack.story!.chapter.missions[1] as unknown as TravelMission;
-  const get = (name: string) => mission.steps.find((s) => s.id === 'sydney-' + name) as Exercise;
-  const listening = get('advisory-listen');
-  await openStudyTask(page, context, mission, 'advisory-listen');
-  const token = (await progress(page))!.study!.active!.token;
-  const transcript = page.getByText(listening.transcript!, { exact: true });
-  await expect(transcript).toHaveCount(0);
-  await click(page, listening.listeningButton!);
-  await expect
-    .poll(async () => (await progress(page))!.study!.active!.listening?.activityId, {
-      timeout: 70000,
-    })
-    .toBe(listening.id);
-  await expect(transcript).toHaveCount(0);
-  const option = listening.exercise.options!.find(
-    (o) => o.id === listening.exercise.correctOptionId,
-  )!;
-  await page
-    .getByTestId('exercise-' + listening.id)
-    .getByRole('radio', exact(option.text))
-    .click();
-  await click(page, 'Comprobar respuesta');
-  await expect(transcript).toBeVisible();
-  await click(page, 'Seguir la historia');
-  await answer(page, get('compare-read'), 'study');
-  const quote = 'Ferry service is subject to confirmation by the operator.';
-  expect(get('compare-read').exercise.passage).toContain(quote);
-  await answer(
-    page,
-    get('closure'),
-    'study',
-    undefined,
-    'The exposed section at Bondi remains closed. ' + quote,
-    false,
-    false,
-    true,
+for (const reopen of [false, true])
+  test(
+    reopen
+      ? 'Reopening saved Sydney feedback after a day renews visible transcript assistance'
+      : 'Sydney automatic listening feedback and quoted reading details affect later writing only',
+    async ({ page, context, request }) => {
+      test.setTimeout(240000);
+      const { pack } = await chapterRelease(id, request);
+      const mission = pack.story!.chapter.missions[1] as unknown as TravelMission;
+      const get = (name: string) =>
+        mission.steps.find((s) => s.id === 'sydney-' + name) as Exercise;
+      const listening = get('advisory-listen');
+      await openStudyTask(page, context, mission, 'advisory-listen');
+      const token = (await progress(page))!.study!.active!.token;
+      const transcript = page.getByText(listening.transcript!, { exact: true });
+      await expect(transcript).toHaveCount(0);
+      await click(page, listening.listeningButton!);
+      await expect
+        .poll(async () => (await progress(page))!.study!.active!.listening?.activityId, {
+          timeout: 70000,
+        })
+        .toBe(listening.id);
+      await expect(transcript).toHaveCount(0);
+      const option = listening.exercise.options!.find(
+        (o) => o.id === listening.exercise.correctOptionId,
+      )!;
+      await page
+        .getByTestId('exercise-' + listening.id)
+        .getByRole('radio', exact(option.text))
+        .click();
+      await click(page, 'Comprobar respuesta');
+      await expect(transcript).toBeVisible();
+      if (reopen) {
+        const first = (await state(page)).unifiedLearning.evidence.find((e) => e.id === token)!;
+        await close(page);
+        await expect(transcript).toBeHidden();
+        await page.clock.setFixedTime(first.timestamp + 25 * 3600000);
+        await page.reload();
+        await page.getByRole('tab', exact('Aprender')).click();
+        await click(page, 'Cursos A1–A2');
+        await click(page, 'Practicar las misiones de Sídney');
+        await click(page, 'Practicar las misiones');
+        await click(page, mission.title);
+        await expect(transcript).toBeVisible();
+        expect((await progress(page))!.study!.active!.token).toBe(token);
+        const exposures = (await state(page)).unifiedLearning.evidence.filter(
+          (e) =>
+            e.exerciseId === listening.id &&
+            e.activity === 'introduced' &&
+            e.aids.includes('transcript'),
+        );
+        expect(exposures.some((e) => e.timestamp <= first.timestamp + 60000)).toBe(true);
+        expect(exposures.some((e) => e.timestamp >= first.timestamp + 25 * 3600000)).toBe(true);
+      }
+      await click(page, 'Seguir la historia');
+      await answer(page, get('compare-read'), 'study');
+      if (reopen) {
+        await answer(
+          page,
+          get('closure'),
+          'study',
+          undefined,
+          'At Bondi, the exposed section remains closed.',
+        );
+      } else {
+        const quote = 'Ferry service is subject to confirmation by the operator.';
+        expect(get('compare-read').exercise.passage).toContain(quote);
+        await answer(
+          page,
+          get('closure'),
+          'study',
+          undefined,
+          'The exposed section at Bondi remains closed. ' + quote,
+          false,
+          false,
+          true,
+        );
+      }
+      await submitSydneyText(page, 'gusts', listening.transcript!.split('. ')[0] + '.');
+      await page.reload();
+      await page.getByRole('tab', exact('Aprender')).click();
+      const record = (await state(page)).unifiedLearning;
+      expect(record.evidence.find((e) => e.id === token)).toMatchObject({
+        outcome: 'target',
+        independent: true,
+        aids: [],
+      });
+      for (const turn of reopen ? ['gusts'] : ['closure', 'gusts']) {
+        expect(
+          record.evidence.find((e) => e.exerciseId === 'sydney-' + turn && e.activity === 'answer'),
+        ).toMatchObject({ outcome: 'target', independent: false, aids: ['answer_shown'] });
+        expect(getUnifiedMastery(record, 'pattern.sydney.' + turn, 'writing')).toMatchObject({
+          independentSuccesses: 0,
+          pendingErrors: [],
+        });
+      }
+    },
   );
-  await submitSydneyText(page, 'gusts', listening.transcript!.split('. ')[0] + '.');
-  await page.reload();
-  await page.getByRole('tab', exact('Aprender')).click();
-  const record = (await state(page)).unifiedLearning;
-  expect(record.evidence.find((e) => e.id === token)).toMatchObject({
-    outcome: 'target',
-    independent: true,
-    aids: [],
-  });
-  for (const turn of ['closure', 'gusts']) {
-    expect(
-      record.evidence.find((e) => e.exerciseId === 'sydney-' + turn && e.activity === 'answer'),
-    ).toMatchObject({ outcome: 'target', independent: false, aids: ['answer_shown'] });
-    expect(getUnifiedMastery(record, 'pattern.sydney.' + turn, 'writing')).toMatchObject({
-      independentSuccesses: 0,
-      pendingErrors: [],
-    });
-  }
-});
-
-test('Reopening saved Sydney feedback after a day renews visible transcript assistance', async ({
-  page,
-  context,
-  request,
-}) => {
-  test.setTimeout(240000);
-  const { pack } = await chapterRelease(id, request);
-  const mission = pack.story!.chapter.missions[1] as unknown as TravelMission;
-  const get = (name: string) => mission.steps.find((s) => s.id === 'sydney-' + name) as Exercise;
-  const listening = get('advisory-listen');
-  await openStudyTask(page, context, mission, 'advisory-listen');
-  const token = (await progress(page))!.study!.active!.token;
-  const transcript = page.getByText(listening.transcript!, { exact: true });
-  await expect(transcript).toHaveCount(0);
-  await click(page, listening.listeningButton!);
-  await expect
-    .poll(async () => (await progress(page))!.study!.active!.listening?.activityId, {
-      timeout: 70000,
-    })
-    .toBe(listening.id);
-  await expect(transcript).toHaveCount(0);
-  const option = listening.exercise.options!.find(
-    (o) => o.id === listening.exercise.correctOptionId,
-  )!;
-  await page
-    .getByTestId('exercise-' + listening.id)
-    .getByRole('radio', exact(option.text))
-    .click();
-  await click(page, 'Comprobar respuesta');
-  await expect(transcript).toBeVisible();
-
-  const first = (await state(page)).unifiedLearning.evidence.find((e) => e.id === token)!;
-  await close(page);
-  await expect(transcript).toBeHidden();
-  await page.clock.setFixedTime(first.timestamp + 25 * 3600000);
-  await page.reload();
-  await page.getByRole('tab', exact('Aprender')).click();
-  await click(page, 'Cursos A1–A2');
-  await click(page, 'Practicar las misiones de Sídney');
-  await click(page, 'Practicar las misiones');
-  await click(page, mission.title);
-  await expect(transcript).toBeVisible();
-  expect((await progress(page))!.study!.active!.token).toBe(token);
-  await click(page, 'Seguir la historia');
-  await answer(page, get('compare-read'), 'study');
-  await answer(
-    page,
-    get('closure'),
-    'study',
-    undefined,
-    'At Bondi, the exposed section remains closed.',
-  );
-  await submitSydneyText(page, 'gusts', listening.transcript!.split('. ')[0] + '.');
-  await page.reload();
-  await page.getByRole('tab', exact('Aprender')).click();
-  const record = (await state(page)).unifiedLearning;
-  expect(record.evidence.find((e) => e.id === token)).toMatchObject({
-    outcome: 'target',
-    independent: true,
-    aids: [],
-  });
-  for (const turn of ['gusts']) {
-    expect(
-      record.evidence.find((e) => e.exerciseId === 'sydney-' + turn && e.activity === 'answer'),
-    ).toMatchObject({ outcome: 'target', independent: false, aids: ['answer_shown'] });
-    expect(getUnifiedMastery(record, 'pattern.sydney.' + turn, 'writing')).toMatchObject({
-      independentSuccesses: 0,
-      pendingErrors: [],
-    });
-  }
-});
