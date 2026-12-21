@@ -200,6 +200,9 @@ async function openStudyTask(
     if (step.type !== 'exercise') throw Error(step.id);
     await answer(page, step, 'study');
   }
+  const target = 'sydney-' + name;
+  await expect(page.getByTestId('exercise-' + target)).toBeVisible();
+  await expect.poll(async () => (await progress(page))?.study?.active?.stepId).toBe(target);
 }
 
 test('Sydney retains an unfinished writing response across grammar practice and an offline upgrade', async ({
@@ -1085,6 +1088,12 @@ for (const [name, text, accept] of [
     const current = (await progress(page))!.study!;
     const record = (await state(page)).unifiedLearning;
     const receipt = record.evidence.find((e) => e.id === before.active!.token)!;
+    expect(receipt).toMatchObject({
+      exerciseId: 'sydney-closure',
+      source: 'study',
+      activity: 'answer',
+    });
+    expect(current.active?.answer.text).toBe(text);
     expect(receipt.outcome).toBe(accept ? 'target' : 'context_mismatch');
     if (accept) {
       expect(receipt.independent).toBe(false);
