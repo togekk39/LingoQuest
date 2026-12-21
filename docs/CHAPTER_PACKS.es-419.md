@@ -559,3 +559,18 @@ npm run voices:verify
 npm run packs:chapters -- --verify
 npm run sydney:verify
 ```
+
+### Sídney · Catálogo v49
+
+El commit `9793dcbd` reproduce v48. Usa la fase 5D-5A.10 y los archivos publicados hasta v48 para crear v49. Solo cambia la entrada de Australia. El núcleo 28 conserva la ficha 19. Voz 11 reutiliza los 11 bloques en los núcleos 19 a 28. Conserva todos los archivos anteriores. Consulta la [verificación](PHASE_5D_SYDNEY_VALIDATION.es-419.md).
+
+```sh
+CHAPTER_PACK_REVISION=28 npm run packs:chapters -- --chapter=australia --core-only
+npx tsx scripts/publish-compatible-voice.ts australia 28 11
+npm run voices:audit
+npx tsx scripts/sydney-validation.ts
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+npm run sydney:verify
+```

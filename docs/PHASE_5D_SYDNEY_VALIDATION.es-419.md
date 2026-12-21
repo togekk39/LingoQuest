@@ -1,8 +1,32 @@
-# Sídney · Revisión de la fase 5D-5A.9
+# Sídney · Revisión de la fase 5D-5A.10
 
-[English](PHASE_5D_SYDNEY_VALIDATION.md) · [Hoja de ruta](PHASE_5D_ROADMAP.es-419.md) · [Publicación](CHAPTER_PACKS.es-419.md#sídney--catálogo-v48)
+[English](PHASE_5D_SYDNEY_VALIDATION.md) · [Hoja de ruta](PHASE_5D_ROADMAP.es-419.md) · [Publicación](CHAPTER_PACKS.es-419.md#sídney--catálogo-v49)
 
 Sídney es la primera aventura de B2 y la propuesta para el capítulo 16. Se aceptaron de forma independiente quince capítulos hasta [Tokio #49](https://github.com/togekk39/LingoQuest/pull/49). El commit `ef619b4a6a2664101441774f1da578708a724597` de main incluye la versión aceptada `214a783955d0f340e5e8fd252237745f39e1f4e8`. La ruta conserva 20 destinos, 24 unidades y 83 lecciones. Las seis unidades de B2 abarcan 21 lecciones. Quedan pendientes Wellington, Nairobi, Ciudad del Cabo y la Antártida. La evaluación final independiente de B2 corresponde a la Antártida.
+
+## Verificación de la fase 5D-5A.10
+
+El [núcleo 27](https://github.com/togekk39/LingoQuest/commit/9793dcbd) reprodujo los cinco problemas. El [primer commit de pruebas](https://github.com/togekk39/LingoQuest/commit/d0c54b9) fija [199 textos distintos](../packages/offline-engine/test/sydney-core27-review.json). El [segundo](https://github.com/togekk39/LingoQuest/commit/5cdfb2c) conserva [los registros y borradores históricos](../packages/offline-engine/test/sydney-core27-history.json). La [prueba](../packages/offline-engine/test/sydney-stabilization.test.ts) comprueba la huella de los datos, los resultados y las dimensiones. Repite 73 pares principales por separado en Historia y Estudio. Los otros 126 cubren la práctica guiada, la confirmación y el repaso posterior.
+
+| Comprobación              | Núcleo 27 | Núcleo 28 |
+| ------------------------- | --------: | --------: |
+| Pares válidos aceptados   |    68/116 |   116/116 |
+| Pares inválidos detenidos |     83/83 |     83/83 |
+| Diagnósticos esperados    |     38/54 |     54/54 |
+| Avances válidos           |     52/88 |     88/88 |
+| Avances inválidos         |      0/58 |      0/58 |
+
+1. El informe perdía el lugar cuando este aparecía antes de la fuente (C031). El [evaluador compartido](../packages/contracts/src/answer-grading.ts) ahora reconoce el lugar una sola vez dentro del mismo dato. Un [ejemplo de museo](../packages/offline-engine/test/answer-grading.test.ts) comprueba esa regla fuera de Sídney. Las [estructuras de Sídney](../content/source/sydney-english.ts) vinculan a la guía, la radio, el pronóstico y el aviso local con los datos que cada fuente puede respaldar (C025, C044, C053).
+2. Algunas expresiones enseñadas funcionaban por separado y fallaban al combinarse. Las estructuras de estado, servicio y condición conservan la pasiva en presente perfecto (C003), una condición explícita, ambos requisitos de acceso, el cansancio y un antecedente para «it» (Minimal002, Minimal005, Minimal008, Minimal011). Las [lecciones](../content/source/sydney-lessons.ts) reutilizan seis ejemplos grabados en tres fichas de repaso. Se conservan los 162 identificadores de evaluación, las respuestas modelo y las réplicas asociadas.
+3. Una lectura inconclusa, una condición copiada dentro del mensaje final y los comentarios reutilizados entre un dato y un informe podían otorgar crédito independiente. El [registro de exposición](../packages/offline-engine/src/sydney-history.ts) guarda las lecturas visibles antes del envío, verifica los comentarios con los registros guardados y reconoce enunciados completos entre modos. Una cita correcta permite avanzar con ayuda. Una redacción propia sigue siendo independiente. Las consultas en segundo plano respetan el vencimiento de 24 horas.
+4. Una corrección de ubicación podía dejar un borrador guiado o de confirmación en la práctica tras una actualización por etapas. Las [pruebas de restauración](../packages/offline-engine/test/sydney.test.ts) comprueban el error pendiente, el intento guardado y la etapa antes de mover el borrador. Una edición más reciente queda activa y se conserva el texto original. Las pistas se mantienen. Las importaciones repetidas conservan los intentos y la XP. Solo se corrigen los errores o el crédito excesivo que se pueden demostrar. Un borrador anterior nunca otorga un acierto.
+5. Las fórmulas de cortesía y las condiciones en orden inverso seguían vías distintas para el reconocimiento y la corrección (D009, D017, D019). Las mismas estructuras ahora admiten ambos órdenes y rechazan un servicio equivocado o un pronombre sin referente. Los [comentarios](../packages/offline-engine/src/risk-assessment.ts) conservan «should» en la recomendación, incluso en la práctica guiada. Las [pruebas en el navegador](../tests/e2e/sydney.spec.ts) cubren texto copiado, respuestas guardadas y actualizaciones interrumpidas.
+
+En una actualización del núcleo 20 al 27 y luego al 28, la preparación anterior bloqueaba la nueva explicación de cortesía. [El identificador del registro](../packages/offline-engine/src/learning-prerequisites.ts) distingue ahora la revisión del material cuando se vuelve a preparar el mismo borrador. Las dos [pruebas por etapas](https://github.com/togekk39/LingoQuest/commit/28d67b7) conservan el texto, el identificador del intento y las dos explicaciones en Estudio y Repaso rápido. Repetir la preparación y la importación no duplica los registros. La respuesta posterior sigue contando como guiada.
+
+Los 385 pares y las 434 transiciones anteriores siguen cumpliendo las expectativas. Hay casos comunes entre las pruebas. En Ciudad de México, Lisboa, Londres, Tokio y Sídney, los 4 117 resultados de la muestra y los 30 controles conservaron el resultado, el diagnóstico, los objetivos y el índice de la réplica. La exposición histórica sin registros verificables sigue sin conocerse. Quedan pendientes las pruebas en un dispositivo Android físico, la escucha humana y la aceptación independiente.
+
+Si hay que pausar la distribución, mantén las instalaciones nuevas en el catálogo 48. Conserva los lectores del núcleo 28 y los registros en los dispositivos actualizados. Publica cualquier reversión en una revisión posterior y vuelve a comprobar la exportación, la restauración repetida y el reinicio sin conexión.
 
 ## Verificación de la fase 5D-5A.9
 
@@ -212,11 +236,11 @@ Las [pruebas del motor](../packages/offline-engine/test/sydney.test.ts) revisan 
 
 | Archivo                   |     Bytes | SHA-256                                                            |
 | ------------------------- | --------: | ------------------------------------------------------------------ |
-| `catalog-v48.json`        |     7 747 | `47a37d61298a37ca81edbad93a2fb5d00cd17ad6395210c94b8bf212aee67c90` |
-| `27/australia.json`       | 1 482 319 | `587ed82e047a204c12d69de65c2ddfe68a2d5428033b7a212e978cb872fea888` |
-| `voice/australia/10.json` |   326 466 | `4e265ee446048350b4fd66a79865813868202c8de7045eb04b3a8496c86a8efe` |
+| `catalog-v49.json`        |     7 747 | `6814513c6c5d567dcf7fb273ecadf73f5de052f463274e684d1208803bd26065` |
+| `28/australia.json`       | 1 558 799 | `7386abf6433e964f0e1c82f918e7c4f74864e3e3999caa63f920bf30514e9ab3` |
+| `voice/australia/11.json` |   326 470 | `de5a6ec8f9c1687ac9c7f723b2e6771bba6ffc6617db118a158440f15e253259` |
 
-Todas las demás entradas coinciden con v47. Voz 10 admite los núcleos 19 a 27. Las 651 solicitudes, incluidas 28 de evaluación, se resuelven localmente. Se conservan las 426 identidades y los 424 archivos de Voz 9 en 11 bloques con 9 556 992 bytes de audio. Una descarga nueva ocupa 11 365 777 bytes. La actualización desde el núcleo 26 con Voz 9 ocupa 1 808 785 bytes y reutiliza todo el audio, sin contar el catálogo ni el transporte.
+Todas las demás entradas coinciden con v48. Voz 11 admite los núcleos 19 a 28. Las 657 solicitudes, incluidas 28 de evaluación, se resuelven localmente. Se conservan las 426 identidades y los 424 archivos de Voz 10 en 11 bloques con 9 556 992 bytes de audio. Una instalación nueva descarga 11 442 261 bytes. La actualización desde el núcleo 27 con Voz 10 descarga 1 885 269 bytes y reutiliza todo el audio. Las cifras excluyen el catálogo y los datos de transporte.
 
 La versión fijada de Kokoro mantiene las voces en inglés británico de la guía y la radio, y en inglés estadounidense del narrador, Sam y Luz. Las comprobaciones automáticas cubren fonemas, MP3 de 24 kHz y 48 kbps, duración, pico, RMS, huellas, alias y reproducción sin la voz del sistema. La señal nueva más larga dura 26,28 segundos. Todas las velocidades usan la misma grabación. Queda pendiente la escucha humana.
 
@@ -247,7 +271,7 @@ npm run build:apk
 ```
 
 - [ ] Repite ambas rutas móviles completas en 390 × 844 y 360 × 740. Revisa ambos órdenes de consulta, la afirmación infundada, la corrección guiada, la reproducción sin conexión, el memorando restaurado, el taller y la invitación guardada. Prueba aparte la tercera respuesta del operador.
-- [ ] Revisa la ficha archivada de v13 y las actualizaciones desde Núcleo 19 con Voz 2, Núcleo 20 con Voz 3, Núcleo 21 con Voz 4, Núcleo 22 con Voz 5, Núcleo 23 con Voz 6, Núcleo 24 con Voz 7, Núcleo 25 con Voz 8 y Núcleo 26 con Voz 9. Interrumpe la instalación, altera el núcleo y el último bloque, comprueba la reproducción y el registro anteriores y vuelve a intentarlo. Verifica la invitación de Tokio y los registros previos de Singapur, Toronto y Tokio al restaurar el respaldo.
+- [ ] Revisa la ficha archivada de v13 y las actualizaciones desde Núcleo 19 con Voz 2, Núcleo 20 con Voz 3, Núcleo 21 con Voz 4, Núcleo 22 con Voz 5, Núcleo 23 con Voz 6, Núcleo 24 con Voz 7, Núcleo 25 con Voz 8, Núcleo 26 con Voz 9 y Núcleo 27 con Voz 10. Interrumpe la instalación, altera el núcleo y el último bloque, comprueba la reproducción y el registro anteriores y vuelve a intentarlo. Verifica la invitación de Tokio y los registros previos de Singapur, Toronto y Tokio al restaurar el respaldo.
 - [ ] Escucha cada fila del inventario con altavoces y audífonos. Revisa Bondi, Sydney, Circular Quay, las consonantes finales de _gusts_, las contracciones, la acentuación, la continuidad de voces, el ritmo, las pausas y el tono en cada velocidad.
 - [ ] En un teléfono Android ARM, prueba el paso a segundo plano, el almacenamiento limitado, el reinicio sin conexión, el espacio del teclado, los borradores largos, el desplazamiento, las etiquetas del lector de pantalla, la omisión del habla y el audio sin voz del sistema.
 - [ ] Revisa de forma independiente la autoridad de las fuentes, ambas decisiones justificables, las alternativas accesibles, los comentarios y la calidad oral y escrita sin observar. Registra por separado la aceptación.
