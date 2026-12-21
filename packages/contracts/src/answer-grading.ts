@@ -611,6 +611,17 @@ export function matchMessageFrame(
           continue;
         }
         const part = norm(phrase);
+        // Only a reporting verb introducing an authored statement can drop “that”.
+        // Solo se puede omitir «that» tras un verbo que introduce un enunciado previsto.
+        if (
+          phrase.endsWith(' that') &&
+          /\b(?:says|confirms) that$/i.test(phrase) &&
+          frame[i + 1]?.every((clause) => /^[A-Z].*\.$/.test(clause))
+        ) {
+          const prefix = norm(phrase.slice(0, -5)) + ' ';
+          for (const rest of remaining)
+            if (rest.startsWith(prefix)) next.add(rest.slice(prefix.length));
+        }
         for (const rest of remaining) {
           if (optionalQuestions && part.includes(' ?')) {
             // Only the authored question boundary may omit a question mark.

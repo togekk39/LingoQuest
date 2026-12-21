@@ -24,6 +24,8 @@ Sydney is the first B2 adventure and candidate chapter 16. Fifteen chapters have
 
 On a Core 20 → 27 → 28 upgrade, an earlier prerequisite receipt blocked the new lesson on polite requests. [Preparation IDs](../packages/offline-engine/src/learning-prerequisites.ts) now distinguish material revisions when the same draft needs another lesson. Both [staged tests](https://github.com/togekk39/LingoQuest/commit/28d67b7) retain the exact text, token and two distinct lessons in Study and Quick Review. Repeated preparation and import keep one receipt per revision. The submitted answer remains guided.
 
+A further Quick Review check found that “The bulletin confirms the beach is closed” required “that”. The matcher now accepts its omission after “says” or “confirms” before an authored statement. Source, subject, negation and contradiction checks remain in place across all four stages. Attributing a copied claim still counts as assistance. For service requests, “is operating” earns writing credit. The grammar exercise also requires “is running”.
+
 The previous 385 pairs and 434 transitions still match expectations. These suites overlap. Across Mexico City, Lisbon, London, Tokyo and Sydney, all 4,117 sampled results and 30 controls retained their verdict, diagnosis, targets and reply index. Historical exposure without a verifiable receipt remains unknown. Physical Android use, human listening and independent acceptance remain pending.
 
 If distribution must pause, hold new installs at catalog 48. Keep Core 28 readers and saved evidence on upgraded devices. Ship any rollback as a forward revision and recheck export, repeated restore and offline restart.

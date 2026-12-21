@@ -2226,6 +2226,8 @@ test('Sydney quick review keeps reused feedback assisted in both directions betw
     for (const [fact, independent] of [
       [closure, false],
       ['The beach has been closed.', true],
+      ['The bulletin confirms the beach is closed.', false],
+      ['The bulletin confirms the beach has been closed.', true],
     ] as const) {
       d.restart(pack, snapshot);
       const text = fact + (to === 'update' ? otherFacts : '');
