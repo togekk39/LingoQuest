@@ -2662,3 +2662,54 @@ test('A complete copied supporting sentence counts as exposure in any position',
     assert.deepEqual(event.aids, copied ? ['answer_shown'] : []);
   }
 });
+
+test('Core 24 failures retain assistance through all intermediate releases and repeated imports', async () => {
+  const fixtures: {
+    events: typeof history28.events;
+    checkpoints: NonNullable<OfflineState['travelReviewCheckpoints']>;
+  }[] = JSON.parse(readFileSync(new URL('./sydney-core29-history.json', import.meta.url), 'utf8'));
+  assert.equal(fixtures.length, 2);
+  const d = device();
+  await d.study();
+  const start = d.state();
+  for (const fixture of fixtures)
+    for (const hinted of [true, false]) {
+      const initial = structuredClone(start);
+      const { events, checkpoints } = structuredClone(fixture);
+      for (const { event, attempt } of events) {
+        initial.unifiedLearning.evidence.push(event);
+        initial.attempts[event.id] = attempt;
+      }
+      const key = Object.keys(checkpoints).find((k) => k.startsWith('sydney-draft:'))!;
+      assert.ok(checkpoints[key].hint);
+      if (!hinted) delete checkpoints[key].hint;
+      initial.travelReviewCheckpoints = checkpoints;
+      d.restart(pack, initial);
+      await d.study();
+      const stable = d.state();
+      const backup = await d.engine.request('/v1/me/export');
+      for (let i = 0; i < 2; i++) await d.engine.request('/v1/me/import', { backup });
+      d.restart();
+      await d.study();
+      for (const state of [stable, d.state()]) {
+        const event = state.unifiedLearning.evidence.find((e) => e.id === events[2].event.id)!;
+        assert.equal(event.independent, !hinted);
+        assert.deepEqual(event.aids, hinted ? ['hint'] : []);
+        if (hinted) assert.equal(event.previousIdentity?.independent, true);
+        const mastery = getUnifiedMastery(
+          state.unifiedLearning,
+          'pattern.sydney.closure',
+          'writing',
+        );
+        assert.equal(mastery.independentSuccesses, hinted ? 0 : 1);
+        assert.deepEqual(mastery.pendingErrors, hinted ? ['risk_location'] : []);
+        const draft = state.travelReviewCheckpoints![key];
+        assert.equal(draft.token, checkpoints[key].token);
+        assert.deepEqual(draft.answer, checkpoints[key].answer);
+        assert.equal(draft.hint, checkpoints[key].hint);
+        assert.deepEqual(state.attempts, initial.attempts);
+        assert.equal(state.xp, initial.xp);
+      }
+      assert.deepEqual(d.state().unifiedLearning, stable.unifiedLearning);
+    }
+});

@@ -670,3 +670,12 @@ test('Polite questions preserve the operator source, sailing, service and assess
     );
   }
 });
+
+test('Core 29 review preserves 303 inputs, 79 diagnoses and 330 Story and Study decisions', () => {
+  replayReports(
+    './sydney-core29-review.json',
+    'fcdfcfc516dabfb082deda12eb780b08d496412b8c8c8a638b1c931a6a572bdd',
+    303,
+    [152, 151, 79, 172, 158],
+  );
+});
