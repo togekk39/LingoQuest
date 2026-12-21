@@ -31,7 +31,7 @@ const read = (path: string) => readFileSync(new URL(path, root), 'utf8');
 const bundle = JSON.parse(read('../../src/content/bundled-course.json'));
 const content = { ...bundle.payload, courseVersion: bundle.manifest.version } as CourseData;
 
-const pack = parseChapterPack(read('27/australia.json'), 'australia');
+const pack = parseChapterPack(read('28/australia.json'), 'australia');
 const sources = pack.story!.chapter.riskSources!;
 const story = pack.story!;
 const missions = story.chapter.missions as unknown as TravelMission[];
@@ -593,7 +593,7 @@ test('Sydney Core 20 corrects only traceable receipts and keeps the unfinished S
   assert.equal(view.active?.retry, true);
   assert.notEqual(view.active?.token, pending.event.id);
   assert.deepEqual(view.active?.answer, answer);
-  assert.equal(view.active?.contentRevision, 27);
+  assert.equal(view.active?.contentRevision, 28);
   assert.deepEqual(view.risk, saved.risk);
   assert.deepEqual(corrected.attempts, snapshot.attempts);
   assert.equal(corrected.xp, snapshot.xp);
@@ -811,7 +811,7 @@ test('Sydney upgrades Core 20 and 21 without inventing passes, changing answers 
   d.restart(pack);
   const view = await d.study();
   const updated = d.state();
-  assert.equal(view.active?.contentRevision, 27);
+  assert.equal(view.active?.contentRevision, 28);
   assert.deepEqual(view.active?.answer, answer);
   assert.notEqual(view.active?.token, at(6));
   assert.equal(view.active?.retry, true);
@@ -2131,7 +2131,12 @@ test('Sydney records the reading before submission and keeps the other mode inde
   await submit('The exposed section at Bondi is closed.', true);
   d.restart(pack, snapshot);
   d.tick();
+  assert.equal((await d.study()).active?.stepId, reading.stepId);
   await submit(quote, true);
+  d.restart(pack, snapshot);
+  const resumed = await d.study({ action: 'start', missionId: missions[1].id });
+  assert.equal(resumed.active?.stepId, reading.stepId);
+  await submit(quote, false);
 });
 
 test('Sydney distinguishes a copied trigger inside the handover from a new review condition', async () => {
@@ -2149,7 +2154,7 @@ test('Sydney distinguishes a copied trigger inside the handover from a new revie
     if (independent && condition === shown) d.tick();
     d.restart(pack, snapshot);
     const token = (await d.study()).active!.token;
-    const text = 'The ferry is running.\n\nWe agreed to take the ferry. ' + condition;
+    const text: string = 'The ferry is running.\n\nWe agreed to take the ferry. ' + condition;
     const result = await d.study({ action: 'answer', token, answer: { text } });
     assert.equal(result.active?.result?.outcome, 'target');
     assert.equal(result.risk?.handover, text);
@@ -2422,3 +2427,75 @@ test('A staged location repair recovers its real guided or confirmation draft an
     }
   }
 });
+
+for (const mode of ['Study', 'Quick Review'] as const)
+  test('Sydney resumes one draft through two prerequisite updates in ' + mode, async () => {
+    const d = device(draft);
+    const old = draft.story!.chapter.missions[2] as unknown as TravelMission;
+    await play(d, old, 'study', false, 'sydney-follow');
+    const quick = mode === 'Quick Review';
+    if (quick) {
+      const failed = await d.study({
+        action: 'answer',
+        token: (await d.study()).active!.token,
+        answer: { text: 'Could you tell me whether is the exposed section still closed?' },
+      });
+      assert.equal(failed.active?.result?.errorType, 'question_order');
+    }
+    const resume = async (op?: TravelOperation) =>
+      quick
+        ? d.engine.request<QuickReviewState>(
+            '/v1/reviews/quick?source=unified&chapter=australia&target=grammar_production:pattern.sydney.follow',
+            op,
+          )
+        : (await d.study(op)).active!;
+    const { token } = await resume();
+    const subject = quick ? 'the bridge' : 'the exposed section';
+    const answer = { text: 'Could you confirm whether ' + subject + '\t' };
+    await resume({ action: 'draft', token, answer });
+    const before = d.state();
+    const exerciseId = quick ? 'sydney-follow-guided' : 'sydney-follow';
+    const preparations = () =>
+      d
+        .state()
+        .unifiedLearning.evidence.filter(
+          (e) => e.exerciseId === exerciseId && e.format === 'instruction',
+        );
+
+    for (const version of [parseChapterPack(read('27/australia.json'), 'australia'), pack]) {
+      d.restart(version);
+      const pending = await resume();
+      assert.equal(pending.token, token);
+      assert.deepEqual(pending.answer, answer);
+      assert.ok(pending.prerequisiteInstruction);
+      const prepared = await resume({ action: 'prepare', token });
+      assert.equal(prepared.prerequisiteInstruction, undefined, 'Core ' + version.revision);
+      await resume({ action: 'prepare', token });
+      const backup = await d.engine.request('/v1/me/export');
+      for (let i = 0; i < 2; i++) await d.engine.request('/v1/me/import', { backup });
+      d.restart();
+      const saved = await resume();
+      assert.equal(saved.token, token);
+      assert.deepEqual(saved.answer, answer);
+      assert.equal(saved.prerequisiteInstruction, undefined);
+      assert.equal(saved.result, undefined);
+      assert.deepEqual(d.state().attempts, before.attempts);
+      assert.equal(d.state().xp, before.xp);
+    }
+    const seen = preparations();
+    assert.deepEqual(
+      seen.map((e) => e.materialVersion),
+      ['australia:27', 'australia:28'],
+    );
+    assert.equal(seen[0].teaches?.[0].id, 'pattern.sydney.follow');
+    assert.match(seen[1].teaches?.[0].form ?? '', /please/);
+    const submitted = await resume({
+      action: 'answer',
+      token,
+      answer: { text: answer.text + 'is still closed?' },
+    });
+    assert.equal(submitted.result?.outcome, 'target');
+    assert.equal(eventFor(d, token).independent, false);
+    assert.ok(eventFor(d, token).aids.includes('guided'));
+    if (quick) assertIndirectPending(d, 0);
+  });
