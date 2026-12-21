@@ -1,6 +1,7 @@
 import { hasTokyoCorrections, migrateTokyoEvidence } from './tokyo-core7';
 import { hasSingaporeCorrections, migrateSingaporeEvidence } from './singapore-core7';
 import {
+  canResubmitSydneyReport,
   hasSydneyCorrections,
   migrateSydneyEvidence,
   copiedSydneyExample,
@@ -2087,7 +2088,11 @@ export class OfflineEngine {
     const homeVersion = `home:${chapter.revision}`;
     const auditedExercise = (step: TravelExerciseStep) =>
       !isHomeChapter || !!step.lessonId || !!activeChapter.reviewedHomeCore;
-    const adventurePrerequisites = (step: TravelExerciseStep) => {
+    const adventurePrerequisites = (
+      step: TravelExerciseStep,
+      checkpoint?: TravelState['active'],
+      text = checkpoint?.answer.text,
+    ) => {
       if (!adventure) return;
       if (activeChapter.reviewedHomeCore && !step.lessonId) {
         const requires = reviewedHomeRequirements(step);
@@ -2103,7 +2108,7 @@ export class OfflineEngine {
       }
       const reviewed = adventure.exercises.get(step.exercise.id);
       if (!reviewed?.reviewedDigest) return;
-      return reviewPrerequisites(
+      const prerequisites = reviewPrerequisites(
         reviewContent,
         reviewed.lesson,
         step.exercise,
@@ -2111,6 +2116,15 @@ export class OfflineEngine {
         adventure.definitions,
         step.requires,
       );
+      if (
+        prerequisites?.missing.length &&
+        activeChapter.id === 'australia' &&
+        checkpoint &&
+        text === checkpoint.answer.text &&
+        canResubmitSydneyReport(state, step, checkpoint, prerequisites.missing)
+      )
+        return { missing: [] };
+      return prerequisites;
     };
     const canSkipKnown = (step: TravelExerciseStep) =>
       !step.scenarioTurn &&
@@ -2160,7 +2174,7 @@ export class OfflineEngine {
       const mission = activeChapter.missions.find(({ id }) => id === current.missionId);
       const step = mission?.steps[current.step];
       if (step?.type !== 'exercise' || !auditedExercise(step)) return travel;
-      const prerequisites = adventurePrerequisites(step);
+      const prerequisites = adventurePrerequisites(step, current);
       if (prerequisites?.missing.length === 0)
         return (mission?.optional || (step.skipWhenMastered && step.exercise.learning?.guided)) &&
           canSkipKnown(step)
@@ -2372,7 +2386,12 @@ export class OfflineEngine {
         adventure && {
           appliesToTeaching: (step) => !isHomeChapter || !!step.instruction,
           allow: (step) =>
-            !auditedExercise(step) || adventurePrerequisites(step)?.missing.length === 0,
+            !auditedExercise(step) ||
+            adventurePrerequisites(
+              step,
+              travel.active,
+              input.action === 'answer' ? (input.answer.text ?? '') : travel.active?.answer.text,
+            )?.missing.length === 0,
           canSkipKnown,
           prepare: (step, token) => {
             const instruction = adventurePrerequisites(step)?.instruction;

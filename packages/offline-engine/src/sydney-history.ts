@@ -14,7 +14,9 @@ import {
   type LearningEvidence,
 } from './learning-evidence';
 import type { ChapterPractice } from './learning-persistence';
+import type { TeachingReference } from './learning-prerequisites';
 import { assessRisk, riskQuestionForm } from './risk-assessment';
+import type { TravelCheckpoint } from './travel';
 import type { TravelExerciseStep } from './travel-content';
 
 // Confirmation clears the pending error. Transfer still requires the construction that was repaired.
@@ -242,6 +244,53 @@ function verifiedAttempt(event: LearningEvidence, attempts: OfflineState['attemp
   } catch {
     return;
   }
+}
+
+// A corrected report can be resubmitted verbatim without learning an unused optional attribution.
+// Se puede reenviar el informe corregido sin estudiar una atribución opcional que no se usó.
+export function canResubmitSydneyReport(
+  state: OfflineState,
+  step: TravelExerciseStep,
+  checkpoint: TravelCheckpoint,
+  missing: readonly TeachingReference[],
+) {
+  const text = checkpoint.answer.text;
+  if (
+    !checkpoint.retry ||
+    !text ||
+    !step.exercise.messageDetails ||
+    step.id !== checkpoint.stepId ||
+    !/^syd\d+-[a-f0-9]{64}$/.test(checkpoint.token) ||
+    !missing.every((ref) => ref.id.startsWith('lex.') && ref.form)
+  )
+    return false;
+  const words = (s: string) => s.toLowerCase().match(/[a-z]+/g) ?? [];
+  const learned = new Set(
+    step.requires
+      ?.filter((ref) => ref.id.startsWith('lex.') && !missing.includes(ref))
+      .flatMap((ref) => words(ref.form ?? '')),
+  );
+  const required = new Set(words(text));
+  if (missing.some((ref) => words(ref.form!).some((w) => required.has(w) && !learned.has(w))))
+    return false;
+  return state.unifiedLearning.evidence.some((event) => {
+    if (
+      event.exerciseId !== step.id ||
+      event.materialId !== step.lessonId ||
+      !sydneyVersion.test(event.materialVersion) ||
+      !event.previousIdentity ||
+      event.languageOutcome !== 'ungradable' ||
+      event.error
+    )
+      return false;
+    const receipt = verifiedAttempt(
+      { ...event, error: event.previousIdentity.error },
+      state.attempts,
+    );
+    return (
+      receipt?.text === text && checkpoint.token.endsWith('-' + sha256Hex(receipt.fingerprint))
+    );
+  });
 }
 
 function candidate(event: LearningEvidence) {

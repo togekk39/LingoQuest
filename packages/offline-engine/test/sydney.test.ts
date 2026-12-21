@@ -595,6 +595,7 @@ test('Sydney Core 20 corrects only traceable receipts and keeps the unfinished S
   assert.deepEqual(view.active?.answer, answer);
   assert.equal(view.active?.contentRevision, 28);
   assert.deepEqual(view.risk, saved.risk);
+  assert.equal(view.active?.prerequisiteInstruction, undefined);
   assert.deepEqual(corrected.attempts, snapshot.attempts);
   assert.equal(corrected.xp, snapshot.xp);
   assert.deepEqual(
@@ -637,6 +638,24 @@ test('Sydney Core 20 corrects only traceable receipts and keeps the unfinished S
     assert.deepEqual(d.state().attempts, snapshot.attempts);
     assert.deepEqual(d.state().unifiedLearning, corrected.unifiedLearning);
   }
+  const unmatched = structuredClone(corrected);
+  unmatched.chapterProgress!.australia.study!.active!.token += '-other';
+  d.restart(pack, unmatched);
+  assert.ok((await d.study()).active?.prerequisiteInstruction);
+  d.restart(pack, corrected);
+  const edited = { text: 'The guide says gusts could occur at eleven.' };
+  const token = view.active!.token;
+  assert.equal(
+    (await d.study({ action: 'answer', token, answer: edited })).active?.result,
+    undefined,
+  );
+  const edit = await d.study({ action: 'draft', token, answer: edited });
+  assert.deepEqual(edit.active?.answer, edited);
+  assert.match(edit.active?.prerequisiteInstruction?.sections[0].title ?? '', /guide/);
+  const prepared = await d.study({ action: 'prepare', token });
+  assert.equal(prepared.active?.prerequisiteInstruction, undefined);
+  assert.deepEqual(prepared.active?.answer, edited);
+  d.restart(pack, corrected);
   const next = await d.study({ action: 'answer', token: view.active!.token, answer });
   assert.equal(next.active?.result?.outcome, 'target');
   assert.equal(next.risk?.history.at(-1)?.answer, answer.text);
