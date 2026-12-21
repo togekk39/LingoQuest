@@ -1,5 +1,15 @@
 import { hasTokyoCorrections, migrateTokyoEvidence } from './tokyo-core7';
 import { hasSingaporeCorrections, migrateSingaporeEvidence } from './singapore-core7';
+import {
+  canResubmitSydneyReport,
+  hasSydneyCorrections,
+  migrateSydneyEvidence,
+  copiedSydneyExample,
+  recordSydneyExposure,
+  requiresIndirectOrder,
+} from './sydney-history';
+import { riskModelIndex } from './risk';
+import { assessRisk, riskQuestionForm, riskCorrection, indirectQuestion } from './risk-assessment';
 import { assessGallery } from './gallery-assessment';
 import { assessTimeline } from './timeline-assessment';
 import { assessBriefing } from './briefing-assessment';
@@ -32,6 +42,7 @@ export {
 import { foundationPath } from './foundation-path';
 import { z, ZodError } from 'zod';
 import {
+  sha256Hex,
   chapterMaterialRevision,
   type ChapterPack,
   type RpgAdventureAudit,
@@ -42,6 +53,8 @@ import {
   challengeQuestionCount,
   challengeRequiredUnit,
   equivalentAnswerText,
+  exercisePhraseKey,
+  feedbackExample,
   judgeAnswer,
   learningErrorSchema,
   matchesIntroductionName,
@@ -82,6 +95,7 @@ import {
   cairoSingaporeHandoff,
   singaporeTokyoHandoff,
   tokyoSydneyHandoff,
+  sydneyWellingtonHandoff,
   salvadorLisbonHandoff,
 } from './travel-route';
 import {
@@ -121,6 +135,7 @@ import {
   exactRpgReferences,
   formalDefinitions,
   formalTeachingKeys,
+  preparationId,
   recordReviewInstruction,
   reviewPrerequisites,
   reviewedHomeInstruction,
@@ -139,10 +154,11 @@ import { revisedHongKongReview } from './hong-kong-review-revision';
 import {
   emptyUnifiedLearning,
   getUnifiedMastery,
-  gradableReviewAnswer,
+  recentReviewExposure,
   learningEvidenceOutcome,
   masteryAtLeast,
   recordUnifiedEvidence,
+  unifiedMasteryKey,
   unifiedLearningSchema,
   unifiedReviewQueue,
   type LearningEvidence,
@@ -211,6 +227,7 @@ import {
   PARIS_TRAVEL_TRACK,
   CAIRO_TRAVEL_TRACK,
   TOKYO_TRAVEL_TRACK,
+  SYDNEY_TRAVEL_TRACK,
   SINGAPORE_TRAVEL_TRACK,
   HONG_KONG_TRAVEL_TRACK,
   MIAMI_TRAVEL_TRACK,
@@ -272,6 +289,7 @@ export {
   istanbulCairoHandoff,
   cairoSingaporeHandoff,
   tokyoSydneyHandoff,
+  sydneyWellingtonHandoff,
   singaporeTokyoHandoff,
   type Destination,
   type HomeCountry,
@@ -1079,6 +1097,12 @@ const quickCheckpointSchema = z
   })
   .strict();
 type QuickCheckpoint = z.infer<typeof quickCheckpointSchema>;
+function reviewQuestionForm(saved: QuickCheckpoint) {
+  return saved.reviewKey?.startsWith('grammar_production:') ||
+    saved.remediation?.error === 'question_order'
+    ? riskQuestionForm(saved.exerciseId)
+    : undefined;
+}
 export type QuickReviewState = QuickCheckpoint & {
   listeningItem?: Omit<ListeningItem, 'attemptScope'>;
   chapterId?: string;
@@ -1457,6 +1481,12 @@ export class OfflineEngine {
             hasTokyoCorrections(state)
           )
             ids.add('tokyo');
+          if (
+            verb === 'GET' &&
+            ['/v1/me', '/v1/me/progress', '/v1/me/export'].includes(route) &&
+            hasSydneyCorrections(state)
+          )
+            ids.add('australia');
           const adventures = new Map<string, InstalledAdventure>();
           const home =
             !requested &&
@@ -1485,6 +1515,8 @@ export class OfflineEngine {
           const singapore = adventures.get('singapore');
           if (singapore?.version === 'singapore:8' && hasSingaporeCorrections(state))
             migrateSingaporeEvidence(state, singapore.exercises);
+          const sydney = adventures.get('australia');
+          if (sydney && hasSydneyCorrections(state)) migrateSydneyEvidence(state, sydney.exercises);
           const tokyo = adventures.get('tokyo');
           if (tokyo?.version === 'tokyo:8' && hasTokyoCorrections(state))
             migrateTokyoEvidence(state, tokyo.exercises);
@@ -1539,6 +1571,8 @@ export class OfflineEngine {
       assistedListening?: true;
       listeningPrompt?: string;
       authored?: ChapterPractice;
+      sources?: ReadonlyMap<string, ChapterPractice>;
+      questionForm?: ReturnType<typeof riskQuestionForm>;
       scenarioVerdict?: ScenarioVerdict;
     } = {},
   ) {
@@ -1565,6 +1599,7 @@ export class OfflineEngine {
     const scenarioVerdict: ScenarioVerdict | undefined =
       context.scenarioVerdict ??
       (context.authored?.step.scenarioTurn ||
+      context.authored?.step.riskTurn ||
       context.authored?.step.galleryTurn ||
       context.authored?.step.followupTurn ||
       context.authored?.step.briefingTurn ||
@@ -1575,19 +1610,21 @@ export class OfflineEngine {
             outcome: 'ungradable' as const,
             feedbackEs: 'Abre el encuentro para continuar esta conversación.',
           }
-        : context.authored && exercise.projectEnglish
-          ? assessGallery(context.authored.step, parsed.answer)
-          : context.authored && exercise.timelineEnglish
-            ? assessTimeline(context.authored.step, parsed.answer)
-            : context.authored && exercise.briefingEnglish
-              ? assessBriefing(context.authored.step, parsed.answer)
-              : context.authored && exercise.lodgingEnglish
-                ? assessLodging(context.authored.step, parsed.answer)
-                : context.authored && exercise.museumEnglish
-                  ? assessMuseum(context.authored.step, parsed.answer)
-                  : context.authored && exercise.transportForms
-                    ? assessTransport(context.authored.step, parsed.answer)
-                    : undefined);
+        : context.authored && exercise.id.startsWith('sydney-') && !exercise.ungradable
+          ? assessRisk(context.authored.step, parsed.answer, context.questionForm)
+          : context.authored && exercise.projectEnglish
+            ? assessGallery(context.authored.step, parsed.answer)
+            : context.authored && exercise.timelineEnglish
+              ? assessTimeline(context.authored.step, parsed.answer)
+              : context.authored && exercise.briefingEnglish
+                ? assessBriefing(context.authored.step, parsed.answer)
+                : context.authored && exercise.lodgingEnglish
+                  ? assessLodging(context.authored.step, parsed.answer)
+                  : context.authored && exercise.museumEnglish
+                    ? assessMuseum(context.authored.step, parsed.answer)
+                    : context.authored && exercise.transportForms
+                      ? assessTransport(context.authored.step, parsed.answer)
+                      : undefined);
     const outcome = scenarioVerdict?.outcome ?? judgeAnswer(exercise, parsed.answer, playerName);
     const needsStatement =
       !scenarioVerdict &&
@@ -1660,6 +1697,21 @@ export class OfflineEngine {
       ...(context.aids ?? []),
     ]);
     if (parsed.hintUsed && !supports.size) supports.add('hint');
+    if (
+      context.authored?.chapterId === 'australia' &&
+      context.sources &&
+      !supports.has('transcript') &&
+      (outcome === 'target' || outcome === 'communication_only') &&
+      copiedSydneyExample(
+        state.unifiedLearning.evidence,
+        context.authored.step,
+        parsed.answer.text,
+        now,
+        context.sources,
+        state.attempts,
+      )
+    )
+      supports.add('answer_shown');
     if (learning?.guided) supports.add('guided');
     const retry = !!context.retry || supports.has('retry');
     if (retry) supports.add('retry');
@@ -1693,6 +1745,13 @@ export class OfflineEngine {
           : context.authored?.step.targets
             ? rpgAnswerTargets(context.authored.step, parsed.answer, outcome, errorType)
             : exerciseEvidenceTargets(exercise, lesson.id, parsed.answer);
+    // A direct question can earn writing credit throughout indirect-question repair and transfer.
+    // La pregunta directa puede valer en escritura durante la corrección y la transferencia de la indirecta.
+    const writingOnly =
+      correct &&
+      context.authored &&
+      requiresIndirectOrder(state.unifiedLearning, context.authored.step) &&
+      !indirectQuestion(exercisePhraseKey(exercise, parsed.answer.text ?? ''));
     const actualAlternative =
       !exercise.transportForms &&
       !exercise.projectEnglish &&
@@ -1728,7 +1787,9 @@ export class OfflineEngine {
       aids: [...supports],
       retry,
       independent: !supports.size,
-      targets: [...evidencedTargets],
+      targets: writingOnly
+        ? evidencedTargets.filter((t) => t.dimension !== 'grammar_production')
+        : [...evidencedTargets],
       error: evidenceOutcome === 'ungradable' ? undefined : errorType,
       errors: checksErrors,
       remediates: context.remediates ?? learning?.remediates,
@@ -1739,6 +1800,18 @@ export class OfflineEngine {
         listeningPrompt: context.listening ? undefined : context.listeningPrompt,
       }),
     });
+    const finish = (result: AttemptResult) => {
+      const example = feedbackExample(result);
+      if (example && context.authored?.chapterId === 'australia' && exercise.projectEnglish) {
+        const receipt = state.unifiedLearning.evidence.at(-1);
+        if (receipt?.id === parsed.clientAttemptId) {
+          receipt.modelShownAt = now;
+          receipt.modelShownDigest = sha256Hex(example);
+        }
+      }
+      set(state.attempts, parsed.clientAttemptId, { fingerprint, result });
+      return result;
+    };
     const identityFeedback = `Usa tu propio nombre para presentarte: ${playerName}.`;
     const model =
       scenarioVerdict && !exercise.projectEnglish && !exercise.timelineEnglish
@@ -1749,7 +1822,7 @@ export class OfflineEngine {
             ? playerName
               ? spellingModel(playerName)
               : exercise.spelling.model
-            : displayedAnswer(exercise);
+            : (scenarioVerdict?.model ?? displayedAnswer(exercise));
     let visited = own(state.visitedExercises, lesson.id);
     if (!visited) {
       visited = [];
@@ -1790,8 +1863,7 @@ export class OfflineEngine {
         xpAwarded: 0,
         pending: false,
       };
-      set(state.attempts, parsed.clientAttemptId, { fingerprint, result });
-      return result;
+      return finish(result);
     }
     let unassisted = !parsed.hintUsed;
     if (learning && learning.skill !== 'speaking' && countLegacy) {
@@ -1881,6 +1953,8 @@ export class OfflineEngine {
       mastery.nextReviewAt = new Date(now + interval * dayMs).toISOString();
       state.reviewRewards.push(evidenceKey);
     }
+    const errorFeedback =
+      errorType && (riskCorrection(exercise.id, errorType) ?? learningErrorFeedback[errorType]);
     const result: AttemptResult = {
       correct,
       outcome,
@@ -1891,14 +1965,13 @@ export class OfflineEngine {
           ? (scenarioVerdict?.feedbackEs ??
             exercise.contextMismatch?.feedbackEs ??
             exercise.feedbackEs)
-          : `${correct ? '¡Muy bien!' : 'Buen intento. Puedes volver a intentarlo.'}${errorType ? ` ${learningErrorFeedback[errorType]}` : ''} ${scenarioVerdict?.feedbackEs ?? exercise.feedbackEs}`,
+          : `${correct ? '¡Muy bien!' : 'Buen intento. Puedes volver a intentarlo.'}${errorFeedback ? ` ${errorFeedback}` : ''} ${scenarioVerdict?.feedbackEs ?? exercise.feedbackEs}`,
       acceptedAnswer: model,
       errorType,
       xpAwarded,
       pending: false,
     };
-    set(state.attempts, parsed.clientAttemptId, { fingerprint, result });
-    return result;
+    return finish(result);
   }
   private async dispatch(
     state: OfflineState,
@@ -2015,7 +2088,11 @@ export class OfflineEngine {
     const homeVersion = `home:${chapter.revision}`;
     const auditedExercise = (step: TravelExerciseStep) =>
       !isHomeChapter || !!step.lessonId || !!activeChapter.reviewedHomeCore;
-    const adventurePrerequisites = (step: TravelExerciseStep) => {
+    const adventurePrerequisites = (
+      step: TravelExerciseStep,
+      checkpoint?: TravelState['active'],
+      text = checkpoint?.answer.text,
+    ) => {
       if (!adventure) return;
       if (activeChapter.reviewedHomeCore && !step.lessonId) {
         const requires = reviewedHomeRequirements(step);
@@ -2031,7 +2108,7 @@ export class OfflineEngine {
       }
       const reviewed = adventure.exercises.get(step.exercise.id);
       if (!reviewed?.reviewedDigest) return;
-      return reviewPrerequisites(
+      const prerequisites = reviewPrerequisites(
         reviewContent,
         reviewed.lesson,
         step.exercise,
@@ -2039,6 +2116,15 @@ export class OfflineEngine {
         adventure.definitions,
         step.requires,
       );
+      if (
+        prerequisites?.missing.length &&
+        activeChapter.id === 'australia' &&
+        checkpoint &&
+        text === checkpoint.answer.text &&
+        canResubmitSydneyReport(state, step, checkpoint, prerequisites.missing)
+      )
+        return { missing: [] };
+      return prerequisites;
     };
     const canSkipKnown = (step: TravelExerciseStep) =>
       !step.scenarioTurn &&
@@ -2053,6 +2139,24 @@ export class OfflineEngine {
         );
       });
     const travelView = (travel: TravelState): TravelState => {
+      if (travel.active && travel.risk) {
+        const { result, stepId } = travel.active;
+        const step = stepId && adventure?.exercises.get(stepId)?.step;
+        // Use the recording for the learner's last agreement or revised event decision.
+        // Se usa la grabación del último acuerdo o del plan actualizado para el evento.
+        const riskModel =
+          stepId === 'sydney-absent-speak' && travel.risk.agreed === 'ferry'
+            ? adventure?.exercises.get('sydney-notify')?.step.exercise.acceptedAnswers[
+                riskModelIndex(travel.risk, 'notify')
+              ]
+            : stepId === 'sydney-event-speak' && travel.risk.eventFinal === 'postpone'
+              ? adventure?.exercises.get('sydney-amend')?.step.exercise.acceptedAnswers[1]
+              : result && step && step.riskTurn && step.exercise.projectEnglish
+                ? (result.acceptedAnswer ??
+                  step.exercise.acceptedAnswers[riskModelIndex(travel.risk, step.riskTurn)])
+                : undefined;
+        travel = { ...travel, active: { ...travel.active, risk: travel.risk, riskModel } };
+      }
       if (travel.active && travel.gallery)
         travel = { ...travel, active: { ...travel.active, gallery: travel.gallery } };
       if (travel.active && travel.followup)
@@ -2070,7 +2174,7 @@ export class OfflineEngine {
       const mission = activeChapter.missions.find(({ id }) => id === current.missionId);
       const step = mission?.steps[current.step];
       if (step?.type !== 'exercise' || !auditedExercise(step)) return travel;
-      const prerequisites = adventurePrerequisites(step);
+      const prerequisites = adventurePrerequisites(step, current);
       if (prerequisites?.missing.length === 0)
         return (mission?.optional || (step.skipWhenMastered && step.exercise.learning?.guided)) &&
           canSkipKnown(step)
@@ -2148,6 +2252,24 @@ export class OfflineEngine {
       studySnapshot = false,
     ) => {
       const input = parseTravelOperation(operation);
+      if (input.action === 'revealModel') {
+        const current = travel.active;
+        const model = travelView(travel).active?.riskModel;
+        if (!current?.result || current.finished || current.token !== input.token || !model) return;
+        const receipt = state.unifiedLearning.evidence.find(
+          (e) =>
+            e.id === input.token &&
+            e.activity === 'answer' &&
+            e.source === source &&
+            e.exerciseId === current.stepId,
+        );
+        if (receipt) {
+          receipt.modelShownAt = now;
+          receipt.modelShownDigest = sha256Hex(model);
+          current.answerShown = true;
+        }
+        return;
+      }
       if (input.action === 'listened') {
         const current = travel.active;
         if (!current || current.token !== input.token || current.result || current.finished) return;
@@ -2167,6 +2289,14 @@ export class OfflineEngine {
         )
           return;
       }
+      const previousToken = travel.active?.token;
+      const showTranscript =
+        input.action === 'answer' &&
+        input.showTranscriptOnFeedback &&
+        previousToken === input.token &&
+        !travel.active?.result &&
+        !travel.active?.transcript;
+      const revealTranscript = input.action === 'transcript' && !travel.active?.transcript;
       updateTravel(
         travel,
         input,
@@ -2193,6 +2323,7 @@ export class OfflineEngine {
             source,
             contentVersion: adventure?.version ?? homeVersion,
             authored,
+            sources: adventure?.exercises,
             retry: conditions.retry,
             listening: conditions.listening,
             assistedListening: conditions.assistedListening,
@@ -2261,13 +2392,22 @@ export class OfflineEngine {
         adventure && {
           appliesToTeaching: (step) => !isHomeChapter || !!step.instruction,
           allow: (step) =>
-            !auditedExercise(step) || adventurePrerequisites(step)?.missing.length === 0,
+            !auditedExercise(step) ||
+            adventurePrerequisites(
+              step,
+              travel.active,
+              input.action === 'answer' ? (input.answer.text ?? '') : travel.active?.answer.text,
+            )?.missing.length === 0,
           canSkipKnown,
           prepare: (step, token) => {
             const instruction = adventurePrerequisites(step)?.instruction;
             if (!instruction) return false;
             recordUnifiedEvidence(state.unifiedLearning, {
-              id: `rpg-instruction:${activeChapter.id}:${token}:prepare`,
+              id: preparationId(
+                state.unifiedLearning,
+                `rpg-instruction:${activeChapter.id}:${token}:prepare`,
+                adventure.version,
+              ),
               source,
               materialId: step.lessonId ?? travelLesson.id,
               exerciseId: step.exercise.id,
@@ -2287,6 +2427,33 @@ export class OfflineEngine {
         },
         studySnapshot,
       );
+      const current = travel.active;
+      if (!current?.stepId || current.finished) return;
+      const item = adventure?.exercises.get(current.stepId);
+      // Save the new exposure after grading. Playback itself never implies visible feedback.
+      // Registra la exposición después de evaluar. Escuchar no implica haber visto el texto.
+      // Reopening a visible checkpoint is a new exposure. Background reads never count.
+      // Reabrir una actividad visible vuelve a mostrar el texto. Las consultas de fondo no cuentan.
+      const entering =
+        current.token !== previousToken ||
+        (input.action === 'start' && input.missionId === current.missionId) ||
+        (input.action === 'prepare' && input.token === current.token);
+      if (
+        (entering && (current.result || current.transcript) && item?.step.transcript) ||
+        (revealTranscript && current.transcript) ||
+        (showTranscript && current.result && current.token === previousToken)
+      )
+        recordSydneyExposure(state.unifiedLearning, item, source, current.token, now, 'transcript');
+      if (current.result) return;
+      // Only enter a reading when the exercise is visible, never on a background state query.
+      // Registra la lectura solo al mostrar el ejercicio, nunca al consultar el estado en segundo plano.
+      if (
+        item?.chapterId === 'australia' &&
+        item.step.exercise.passage &&
+        entering &&
+        adventurePrerequisites(item.step)?.missing.length === 0
+      )
+        recordSydneyExposure(state.unifiedLearning, item, source, current.token, now, 'reading');
     };
     if (route.startsWith('/v1/auth/') || route.startsWith('/v1/sync/'))
       throw new LocalError(
@@ -2412,6 +2579,7 @@ export class OfflineEngine {
         cairoSingaporeHandoff,
         singaporeTokyoHandoff,
         tokyoSydneyHandoff,
+        sydneyWellingtonHandoff,
       ].find(
         ({ destinationId }) =>
           destinationId === activeChapter.id &&
@@ -2628,6 +2796,14 @@ export class OfflineEngine {
       const result = own(state.attempts, saved.eventId)?.result;
       return done({ saved, result });
     }
+    const recentExercises = () =>
+      new Set(
+        state.unifiedLearning.evidence.flatMap((event) =>
+          recentReviewExposure(event, now, adventureExercises.get(event.exerciseId)?.version)
+            ? [event.exerciseId]
+            : [],
+        ),
+      );
     if (route === '/v1/reviews/quick') {
       const travelOnly = params.get('source') === 'travel';
       const courseOnly = params.get('source') === 'course';
@@ -2673,7 +2849,12 @@ export class OfflineEngine {
                   })
                   .strict(),
                 z
-                  .object({ action: z.literal('answer'), token: z.string(), answer: answerSchema })
+                  .object({
+                    action: z.literal('answer'),
+                    token: z.string(),
+                    answer: answerSchema,
+                    showTranscriptOnFeedback: z.boolean().optional(),
+                  })
                   .strict(),
                 z
                   .object({
@@ -2743,6 +2924,7 @@ export class OfflineEngine {
             this.options.resolveListeningRecording,
           )
         : undefined;
+      const recent = recentExercises();
       let cachedPlans: ReturnType<typeof unifiedReviewPlans> | undefined;
       const plans = () =>
         (cachedPlans ??= unifiedReviewPlans(
@@ -2753,22 +2935,12 @@ export class OfflineEngine {
           mission,
           missionTargets,
           chapterPractice.flatMap(({ definitions }) => definitions ?? []),
-        ));
-      let recent: Set<string> | undefined;
-      const recentExercises = () =>
-        (recent ??= new Set(
-          state.unifiedLearning.evidence.flatMap((event) =>
-            gradableReviewAnswer(event, adventureExercises.get(event.exerciseId)?.version) &&
-            event.timestamp <= now &&
-            now - event.timestamp < dayMs
-              ? [event.exerciseId]
-              : [],
-          ),
+          recent,
         ));
       const planFor = (key?: string) => plans().find(({ row }) => row.key === key);
       const nextRemediation = (key?: string, error?: LearningError) => {
         const plan = planFor(key);
-        return plan && planRemediation(plan, recentExercises(), error);
+        return plan && planRemediation(plan, recent, error);
       };
       const confirmationPlan = (saved: QuickCheckpoint) => {
         if (!mayNeedListeningConfirmation || !saved.reviewKey) return;
@@ -2786,7 +2958,7 @@ export class OfflineEngine {
             item.exerciseId === saved.exerciseId &&
             (!remediation ||
               (canConfirmRemediation(plan, item, remediation.error) &&
-                (saved.result || !recentExercises().has(item.exerciseId)))),
+                (saved.result || !recent.has(item.exerciseId)))),
         );
       };
       const nextForSaved = (saved: QuickCheckpoint) => {
@@ -2806,9 +2978,12 @@ export class OfflineEngine {
             { key: undefined, saved: state.travelQuickReview },
           ]
             .filter(
-              ({ saved }) =>
-                saved?.remediation &&
-                saved.reviewKey &&
+              ({ key, saved }) =>
+                saved?.reviewKey &&
+                (saved.remediation ||
+                  (target &&
+                    key?.startsWith('sydney-draft:') &&
+                    !planFor(saved.reviewKey)?.mastery.pendingErrors.length)) &&
                 (!chapterScoped || adventureExercises.has(saved.exerciseId)) &&
                 (!target || saved.reviewKey === target) &&
                 (!missionTargets ||
@@ -2949,6 +3124,22 @@ export class OfflineEngine {
         const instruction = prerequisites?.instruction;
         const unavailable =
           material && (!prerequisites || (prerequisites.missing.length && !instruction));
+        if (
+          !waiting &&
+          !instruction &&
+          !unavailable &&
+          !saved.result &&
+          exercise.passage &&
+          (update?.token !== saved.token || update.action === 'prepare')
+        )
+          recordSydneyExposure(
+            state.unifiedLearning,
+            authored,
+            saved.reason === 'remediation' ? 'remediation' : 'review',
+            saved.token,
+            now,
+            'reading',
+          );
         const guidedSuccess =
           saved.remediation?.phase === 'support' &&
           !!saved.result?.correct &&
@@ -2957,8 +3148,33 @@ export class OfflineEngine {
               event.id === saved.token &&
               learningEvidenceOutcome(event) === 'target' &&
               event.aids.includes('guided') &&
-              event.remediates?.includes(saved.remediation!.error),
+              event.remediates?.includes(saved.remediation!.error) &&
+              (!saved.reviewKey ||
+                event.targets.some((t) => unifiedMasteryKey(t) === saved.reviewKey)),
           );
+        // Writing credit alone cannot confirm the requested grammar, even on a later review.
+        // El crédito de escritura no confirma la gramática solicitada, ni en un repaso posterior.
+        const form = reviewQuestionForm(saved);
+        const formHint = form?.feedback;
+        const requestedForm =
+          (form?.indirectOnly || saved.remediation?.phase !== 'support') && form?.prompt;
+        const basePrompt = exercise.promptEs.replace(
+          'la playa sigue cerrado',
+          'la playa sigue cerrada',
+        );
+        const prompt = form?.indirectOnly
+          ? basePrompt.replace(' Puedes hacer una pregunta directa o pedir confirmación.', '')
+          : basePrompt;
+        const missingForm =
+          formHint &&
+          saved.result?.correct &&
+          (saved.remediation?.phase === 'support'
+            ? !guidedSuccess
+            : state.unifiedLearning.evidence.some(
+                (event) =>
+                  event.id === saved.token &&
+                  !event.targets.some((t) => unifiedMasteryKey(t) === saved.reviewKey),
+              ));
         const normalListeningSuggested =
           step?.audio &&
           (authored?.step.targets ?? exerciseEvidenceTargets(exercise, saved.lessonId)).some(
@@ -2982,6 +3198,21 @@ export class OfflineEngine {
         return {
           ...saved,
           chapterId: authored?.chapterId,
+          ...(missingForm &&
+            saved.result && {
+              result: {
+                ...saved.result,
+                correct: false,
+                outcome: 'communication_only' as const,
+                communicationOnly: true,
+                feedbackEs:
+                  'Tu pregunta se entiende. ' +
+                  (saved.remediation?.phase === 'support'
+                    ? 'Practica ahora la estructura del repaso. '
+                    : 'Aún falta comprobar la estructura en otra pregunta. ') +
+                  formHint,
+              },
+            }),
           ...(normalListeningSuggested && { normalListeningSuggested: true }),
           ...(listeningConfirmation && { listeningConfirmation: true }),
           exercise: publicExercise(
@@ -2990,9 +3221,9 @@ export class OfflineEngine {
                   ...exercise,
                   promptEs: `«${word.en}» significa «${word.es}». ${exercise.promptEs}`,
                 }
-              : exercise,
+              : { ...exercise, promptEs: requestedForm ? prompt + ' ' + requestedForm : prompt },
           ),
-          situation: step?.situation ?? archivedStep?.situation,
+          situation: form?.indirectOnly ? undefined : (step?.situation ?? archivedStep?.situation),
           hintText: step?.hint ?? archivedStep?.hint,
           audio: step?.audio,
           listeningItem: reviewListeningItem(saved, exercise.id),
@@ -3000,7 +3231,8 @@ export class OfflineEngine {
           transcriptText: step?.transcript,
           explanation:
             saved.remediation?.phase === 'support'
-              ? learningErrorFeedback[saved.remediation.error]
+              ? (riskCorrection(exercise.id, saved.remediation.error) ??
+                learningErrorFeedback[saved.remediation.error])
               : undefined,
           ...(waiting && { waitingForConfirmation: true }),
           ...(guidedSuccess && { guidedSuccess: true }),
@@ -3120,7 +3352,17 @@ export class OfflineEngine {
               (step?.hint || archivedTravelReviewStep(state, existing.id)?.hint)
             )
               previous.hint = true;
-            if (update.action === 'transcript' && step?.transcript) previous.transcript = true;
+            if (update.action === 'transcript' && step?.transcript && !previous.transcript) {
+              previous.transcript = true;
+              recordSydneyExposure(
+                state.unifiedLearning,
+                savedAuthored,
+                previous.reason === 'remediation' ? 'remediation' : 'review',
+                previous.token,
+                now,
+                'transcript',
+              );
+            }
             if (update.action === 'listenWithHelp' && step?.audio) previous.guidedListening = true;
             if (update.action === 'listened') {
               const item = reviewListeningItem(previous, existing.id);
@@ -3201,11 +3443,14 @@ export class OfflineEngine {
                 undefined,
                 {
                   source: previous.reason === 'remediation' ? 'remediation' : 'review',
+                  questionForm: reviewQuestionForm(previous),
                   listening: previous.listening,
                   assistedListening: previous.guidedListening,
                   listeningPrompt: step?.audio,
                   ...(savedAuthored && {
                     authored: savedAuthored,
+                    sources:
+                      adventures.get(savedAuthored.chapterId)?.exercises ?? adventureExercises,
                     contentVersion: savedAuthored.version,
                   }),
                   ...(previous.prerequisite && { aids: ['guided'] }),
@@ -3235,6 +3480,15 @@ export class OfflineEngine {
                     }),
                 },
               );
+              if (update.showTranscriptOnFeedback && step?.transcript && !previous.transcript)
+                recordSydneyExposure(
+                  state.unifiedLearning,
+                  savedAuthored,
+                  previous.reason === 'remediation' ? 'remediation' : 'review',
+                  previous.token,
+                  now,
+                  'transcript',
+                );
               previous.answer = update.answer;
               const progress = adventure ? journey() : state;
               if (
@@ -3295,7 +3549,7 @@ export class OfflineEngine {
         for (const plan of availablePlans) {
           if (target && plan.row.key !== target) continue;
           if (plan.mastery.pendingErrors.length) {
-            const next = planRemediation(plan, recentExercises());
+            const next = planRemediation(plan, recent);
             if (next && next.phase !== 'waiting') return createRemediation(next, plan.row.key);
           } else if (plan.candidates.length) {
             const [candidate] = plan.candidates;
@@ -3321,8 +3575,8 @@ export class OfflineEngine {
           availablePlans.some(
             (plan) =>
               (!target || plan.row.key === target) &&
-              plan.mastery.pendingListeningConfirmation &&
-              planRemediation(plan, recentExercises())?.phase === 'waiting',
+              (plan.mastery.pendingListeningConfirmation || plan.row.waitingForConfirmation) &&
+              planRemediation(plan, recent)?.phase === 'waiting',
           )
         )
           return waitingView();
@@ -3427,6 +3681,12 @@ export class OfflineEngine {
         );
         if (singapore?.version === 'singapore:8')
           migrateSingaporeEvidence(next, singapore.exercises);
+      }
+      if (hasSydneyCorrections(next)) {
+        const sydney = installedAdventure(
+          (await this.options.getChapterCards?.('australia')) ?? null,
+        );
+        if (sydney) migrateSydneyEvidence(next, sydney.exercises);
       }
       if (hasTokyoCorrections(next)) {
         const tokyo = installedAdventure((await this.options.getChapterCards?.('tokyo')) ?? null);
@@ -3618,6 +3878,7 @@ export class OfflineEngine {
           undefined,
           undefined,
           chapterPractice.flatMap(({ definitions }) => definitions ?? []),
+          recentExercises(),
         )
           .map(({ row }) => row)
           .filter(
@@ -3891,7 +4152,8 @@ export class OfflineEngine {
                 id === PARIS_TRAVEL_TRACK ||
                 id === CAIRO_TRAVEL_TRACK ||
                 id === SINGAPORE_TRAVEL_TRACK ||
-                id === TOKYO_TRAVEL_TRACK;
+                id === TOKYO_TRAVEL_TRACK ||
+                id === SYDNEY_TRAVEL_TRACK;
               return [
                 {
                   id,
@@ -3997,6 +4259,7 @@ export class OfflineEngine {
               PARIS_TRAVEL_TRACK,
               CAIRO_TRAVEL_TRACK,
               TOKYO_TRAVEL_TRACK,
+              SYDNEY_TRAVEL_TRACK,
               SINGAPORE_TRAVEL_TRACK,
             ]),
           ),
@@ -4162,3 +4425,5 @@ export class OfflineEngine {
     );
   }
 }
+
+export { riskNotebook, currentRiskSources } from './risk';

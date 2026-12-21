@@ -1,0 +1,3482 @@
+[
+  {
+    "id": "R001",
+    "turn": "update",
+    "text": "Gusts may occur at eleven. The exposed section is closed until further notice. The sheltered route remains open. Ferry service is subject to confirmation by the operator.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R002",
+    "turn": "update",
+    "text": "Gusts may occur at ten. The exposed section is closed until further notice. The sheltered route remains open. Ferry service is subject to confirmation by the operator.",
+    "expected": "no",
+    "diag": "risk_time"
+  },
+  {
+    "id": "R003",
+    "turn": "update",
+    "text": "The latest advisory says gusts could hit the coast at eleven. The exposed part of the trail is closed, but the sheltered trail is still open. Showers are still likely after noon. We haven't heard from the ferry operator yet.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R004",
+    "turn": "update",
+    "text": "The latest advisory says gusts could hit the coast at ten. The exposed part of the trail is closed, but the sheltered trail is still open. Showers are still likely after noon. We haven't heard from the ferry operator yet.",
+    "expected": "no",
+    "diag": "risk_time"
+  },
+  {
+    "id": "R005",
+    "turn": "update",
+    "text": "Gusts may occur at eleven. The exposed part of the trail is closed, but the sheltered trail is still open. Ferry service is subject to confirmation by the operator.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R006",
+    "turn": "update",
+    "text": "Gusts may occur at ten. The exposed part of the trail is closed, but the sheltered trail is still open. Ferry service is subject to confirmation by the operator.",
+    "expected": "no",
+    "diag": "risk_time"
+  },
+  {
+    "id": "R007",
+    "turn": "update",
+    "text": "The exposed section is closed until further notice. Gusts may occur at eleven. We haven't heard from the ferry operator yet.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R008",
+    "turn": "update",
+    "text": "The exposed section is closed until further notice. Gusts may occur at ten. We haven't heard from the ferry operator yet.",
+    "expected": "no",
+    "diag": "risk_time"
+  },
+  {
+    "id": "R009",
+    "turn": "update",
+    "text": "The exposed section is closed until further notice. Gusts may occur at eleven. Ferry service is subject to confirmation by the operator.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R010",
+    "turn": "update",
+    "text": "The exposed section is closed until further notice. Gusts may occur at ten. Ferry service is subject to confirmation by the operator.",
+    "expected": "no",
+    "diag": "risk_time"
+  },
+  {
+    "id": "R011",
+    "turn": "update",
+    "text": "The latest advisory says gusts could hit the coast at eleven. The exposed section is closed until further notice. We haven't heard from the ferry operator yet.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R012",
+    "turn": "update",
+    "text": "The latest advisory says gusts could hit the coast at ten. The exposed section is closed until further notice. We haven't heard from the ferry operator yet.",
+    "expected": "no",
+    "diag": "risk_time"
+  },
+  {
+    "id": "R013",
+    "turn": "update",
+    "text": "Gusts may occur at eleven. The sheltered route remains open. The exposed section is closed until further notice. Ferry service is subject to confirmation by the operator.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R014",
+    "turn": "update",
+    "text": "Gusts may occur at ten. The sheltered route remains open. The exposed section is closed until further notice. Ferry service is subject to confirmation by the operator.",
+    "expected": "no",
+    "diag": "risk_time"
+  },
+  {
+    "id": "R015",
+    "turn": "update",
+    "text": "Ferry service is subject to confirmation by the operator. The exposed section is closed until further notice. The sheltered route remains open. Gusts may occur at eleven.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R016",
+    "turn": "update",
+    "text": "Ferry service is subject to confirmation by the operator. The exposed section is closed until further notice. The sheltered route remains open. Gusts may occur at ten.",
+    "expected": "no",
+    "diag": "risk_time"
+  },
+  {
+    "id": "R017",
+    "turn": "update",
+    "text": "The latest advisory says gusts could hit the coast at eleven. The exposed section is closed until further notice. The sheltered route remains open. Ferry service is subject to confirmation by the operator.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R018",
+    "turn": "update",
+    "text": "The latest advisory says gusts could hit the coast at ten. The exposed section is closed until further notice. The sheltered route remains open. Ferry service is subject to confirmation by the operator.",
+    "expected": "no",
+    "diag": "risk_time"
+  },
+  {
+    "id": "R019",
+    "turn": "closure",
+    "text": "The advisory says the exposed section is closed until further notice.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R020",
+    "turn": "closure",
+    "text": "The radio says the exposed section is closed until further notice.",
+    "expected": "no",
+    "diag": "risk_source"
+  },
+  {
+    "id": "R021",
+    "turn": "update",
+    "text": "The advisory says that the exposed section is closed until further notice. Gusts may occur at eleven. Ferry service is subject to confirmation by the operator.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R022",
+    "turn": "update",
+    "text": "The radio says that the exposed section is closed until further notice. Gusts may occur at eleven. Ferry service is subject to confirmation by the operator.",
+    "expected": "no",
+    "diag": "risk_source"
+  },
+  {
+    "id": "R023",
+    "turn": "gusts",
+    "text": "The advisory says gusts may occur at eleven.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R024",
+    "turn": "gusts",
+    "text": "The radio says gusts may occur at eleven.",
+    "expected": "no",
+    "diag": "risk_source"
+  },
+  {
+    "id": "R025",
+    "turn": "update",
+    "text": "The exposed section is closed until further notice. The advisory says that gusts may occur at eleven. Ferry service is subject to confirmation by the operator.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R026",
+    "turn": "update",
+    "text": "The exposed section is closed until further notice. The radio says that gusts may occur at eleven. Ferry service is subject to confirmation by the operator.",
+    "expected": "no",
+    "diag": "risk_source"
+  },
+  {
+    "id": "R027",
+    "turn": "unknown",
+    "text": "The advisory says ferry service is subject to confirmation by the operator.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R028",
+    "turn": "unknown",
+    "text": "The radio says ferry service is subject to confirmation by the operator.",
+    "expected": "no",
+    "diag": "risk_source"
+  },
+  {
+    "id": "R029",
+    "turn": "update",
+    "text": "The exposed section is closed until further notice. Gusts may occur at eleven. The advisory says that ferry service is subject to confirmation by the operator.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R030",
+    "turn": "update",
+    "text": "The exposed section is closed until further notice. Gusts may occur at eleven. The radio says that ferry service is subject to confirmation by the operator.",
+    "expected": "no",
+    "diag": "risk_source"
+  },
+  {
+    "id": "R031",
+    "turn": "closure",
+    "text": "The latest advisory says the exposed section is closed until further notice.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R033",
+    "turn": "update",
+    "text": "The latest advisory says that the exposed section is closed until further notice. Gusts may occur at eleven. Ferry service is subject to confirmation by the operator.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R035",
+    "turn": "gusts",
+    "text": "The latest advisory says gusts may occur at eleven.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R037",
+    "turn": "update",
+    "text": "The exposed section is closed until further notice. The latest advisory says that gusts may occur at eleven. Ferry service is subject to confirmation by the operator.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R039",
+    "turn": "unknown",
+    "text": "The latest advisory says ferry service is subject to confirmation by the operator.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R041",
+    "turn": "update",
+    "text": "The exposed section is closed until further notice. Gusts may occur at eleven. The latest advisory says that ferry service is subject to confirmation by the operator.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R043",
+    "turn": "closure",
+    "text": "The current advisory says the exposed section is closed until further notice.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R045",
+    "turn": "update",
+    "text": "The current advisory says that the exposed section is closed until further notice. Gusts may occur at eleven. Ferry service is subject to confirmation by the operator.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R047",
+    "turn": "gusts",
+    "text": "The current advisory says gusts may occur at eleven.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R049",
+    "turn": "update",
+    "text": "The exposed section is closed until further notice. The current advisory says that gusts may occur at eleven. Ferry service is subject to confirmation by the operator.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R051",
+    "turn": "unknown",
+    "text": "The current advisory says ferry service is subject to confirmation by the operator.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R053",
+    "turn": "update",
+    "text": "The exposed section is closed until further notice. Gusts may occur at eleven. The current advisory says that ferry service is subject to confirmation by the operator.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R055",
+    "turn": "closure",
+    "text": "The guide says the exposed section is closed until further notice.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R057",
+    "turn": "update",
+    "text": "The guide says that the exposed section is closed until further notice. Gusts may occur at eleven. Ferry service is subject to confirmation by the operator.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R059",
+    "turn": "gusts",
+    "text": "The guide says gusts may occur at eleven.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R061",
+    "turn": "update",
+    "text": "The exposed section is closed until further notice. The guide says that gusts may occur at eleven. Ferry service is subject to confirmation by the operator.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R063",
+    "turn": "unknown",
+    "text": "The guide says ferry service is subject to confirmation by the operator.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R065",
+    "turn": "update",
+    "text": "The exposed section is closed until further notice. Gusts may occur at eleven. The guide says that ferry service is subject to confirmation by the operator.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R067",
+    "turn": "closure",
+    "text": "The park advisory says the exposed section is closed until further notice.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R069",
+    "turn": "gusts",
+    "text": "The park advisory says gusts may occur at eleven.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R071",
+    "turn": "unknown",
+    "text": "The park advisory says ferry service is subject to confirmation by the operator.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R073",
+    "turn": "closure",
+    "text": "The latest park advisory says the exposed section is closed until further notice.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R075",
+    "turn": "gusts",
+    "text": "The latest park advisory says gusts may occur at eleven.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R077",
+    "turn": "unknown",
+    "text": "The latest park advisory says ferry service is subject to confirmation by the operator.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R079",
+    "turn": "gusts",
+    "text": "At Bondi, the guide says that gusts may occur at eleven.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R080",
+    "turn": "gusts",
+    "text": "At Circular Quay, the guide says that gusts may occur at eleven.",
+    "expected": "no",
+    "diag": "risk_location"
+  },
+  {
+    "id": "R081",
+    "turn": "update",
+    "text": "Ferry service is subject to confirmation by the operator.\n\nAt Bondi, the guide says that gusts may occur at eleven. The exposed section is closed until further notice.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R082",
+    "turn": "update",
+    "text": "Ferry service is subject to confirmation by the operator.\n\nAt Circular Quay, the guide says that gusts may occur at eleven. The exposed section is closed until further notice.",
+    "expected": "no",
+    "diag": "risk_location"
+  },
+  {
+    "id": "R083",
+    "turn": "gusts",
+    "text": "At Bondi, the guide says gusts may occur at eleven.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R084",
+    "turn": "gusts",
+    "text": "At Circular Quay, the guide says gusts may occur at eleven.",
+    "expected": "no",
+    "diag": "risk_location"
+  },
+  {
+    "id": "R085",
+    "turn": "update",
+    "text": "Ferry service is subject to confirmation by the operator.\n\nAt Bondi, the guide says gusts may occur at eleven. The exposed section is closed until further notice.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R086",
+    "turn": "update",
+    "text": "Ferry service is subject to confirmation by the operator.\n\nAt Circular Quay, the guide says gusts may occur at eleven. The exposed section is closed until further notice.",
+    "expected": "no",
+    "diag": "risk_location"
+  },
+  {
+    "id": "R087",
+    "turn": "gusts",
+    "text": "The guide says gusts may occur at Bondi at eleven.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R088",
+    "turn": "gusts",
+    "text": "The guide says gusts may occur at Circular Quay at eleven.",
+    "expected": "no",
+    "diag": "risk_location"
+  },
+  {
+    "id": "R089",
+    "turn": "update",
+    "text": "Ferry service is subject to confirmation by the operator.\n\nThe guide says gusts may occur at Bondi at eleven. The exposed section is closed until further notice.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R090",
+    "turn": "update",
+    "text": "Ferry service is subject to confirmation by the operator.\n\nThe guide says gusts may occur at Circular Quay at eleven. The exposed section is closed until further notice.",
+    "expected": "no",
+    "diag": "risk_location"
+  },
+  {
+    "id": "R091",
+    "turn": "gusts",
+    "text": "The guide says gusts at Bondi may occur at eleven.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R092",
+    "turn": "gusts",
+    "text": "The guide says gusts at Circular Quay may occur at eleven.",
+    "expected": "no",
+    "diag": "risk_location"
+  },
+  {
+    "id": "R093",
+    "turn": "update",
+    "text": "Ferry service is subject to confirmation by the operator.\n\nThe guide says gusts at Bondi may occur at eleven. The exposed section is closed until further notice.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R094",
+    "turn": "update",
+    "text": "Ferry service is subject to confirmation by the operator.\n\nThe guide says gusts at Circular Quay may occur at eleven. The exposed section is closed until further notice.",
+    "expected": "no",
+    "diag": "risk_location"
+  },
+  {
+    "id": "R095",
+    "turn": "gusts",
+    "text": "The guide says gusts may occur at eleven at Bondi.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R096",
+    "turn": "gusts",
+    "text": "The guide says gusts may occur at eleven at Circular Quay.",
+    "expected": "no",
+    "diag": "risk_location"
+  },
+  {
+    "id": "R097",
+    "turn": "update",
+    "text": "Ferry service is subject to confirmation by the operator.\n\nThe guide says gusts may occur at eleven at Bondi. The exposed section is closed until further notice.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R098",
+    "turn": "update",
+    "text": "Ferry service is subject to confirmation by the operator.\n\nThe guide says gusts may occur at eleven at Circular Quay. The exposed section is closed until further notice.",
+    "expected": "no",
+    "diag": "risk_location"
+  },
+  {
+    "id": "R099",
+    "turn": "closure",
+    "text": "At Bondi, the guide confirms the exposed section is closed until further notice.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R100",
+    "turn": "closure",
+    "text": "At Circular Quay, the guide confirms the exposed section is closed until further notice.",
+    "expected": "no",
+    "diag": "risk_location"
+  },
+  {
+    "id": "R101",
+    "turn": "update",
+    "text": "Gusts may occur at eleven. At Bondi, the guide confirms the exposed section is closed until further notice.\r\n\r\nFerry service is subject to confirmation by the operator.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R102",
+    "turn": "update",
+    "text": "Gusts may occur at eleven. At Circular Quay, the guide confirms the exposed section is closed until further notice.\r\n\r\nFerry service is subject to confirmation by the operator.",
+    "expected": "no",
+    "diag": "risk_location"
+  },
+  {
+    "id": "R103",
+    "turn": "closure",
+    "text": "The guide confirms the exposed section at Bondi is closed.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R104",
+    "turn": "closure",
+    "text": "The guide confirms the exposed section at Circular Quay is closed.",
+    "expected": "no",
+    "diag": "risk_location"
+  },
+  {
+    "id": "R105",
+    "turn": "update",
+    "text": "Gusts may occur at eleven. The guide confirms the exposed section at Bondi is closed.\r\n\r\nFerry service is subject to confirmation by the operator.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R106",
+    "turn": "update",
+    "text": "Gusts may occur at eleven. The guide confirms the exposed section at Circular Quay is closed.\r\n\r\nFerry service is subject to confirmation by the operator.",
+    "expected": "no",
+    "diag": "risk_location"
+  },
+  {
+    "id": "R107",
+    "turn": "closure",
+    "text": "The latest advisory confirms that the exposed section is closed at Bondi until further notice.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R108",
+    "turn": "closure",
+    "text": "The latest advisory confirms that the exposed section is closed at Circular Quay until further notice.",
+    "expected": "no",
+    "diag": "risk_location"
+  },
+  {
+    "id": "R109",
+    "turn": "update",
+    "text": "Gusts may occur at eleven. The latest advisory confirms that the exposed section is closed at Bondi until further notice.\r\n\r\nFerry service is subject to confirmation by the operator.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R110",
+    "turn": "update",
+    "text": "Gusts may occur at eleven. The latest advisory confirms that the exposed section is closed at Circular Quay until further notice.\r\n\r\nFerry service is subject to confirmation by the operator.",
+    "expected": "no",
+    "diag": "risk_location"
+  },
+  {
+    "id": "R111",
+    "turn": "closure",
+    "text": "The exposed part of the trail at Bondi has been closed.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R112",
+    "turn": "closure",
+    "text": "The exposed part of the trail at Circular Quay has been closed.",
+    "expected": "no",
+    "diag": "risk_location"
+  },
+  {
+    "id": "R113",
+    "turn": "update",
+    "text": "Gusts may occur at eleven. The exposed part of the trail at Bondi has been closed.\r\n\r\nFerry service is subject to confirmation by the operator.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R114",
+    "turn": "update",
+    "text": "Gusts may occur at eleven. The exposed part of the trail at Circular Quay has been closed.\r\n\r\nFerry service is subject to confirmation by the operator.",
+    "expected": "no",
+    "diag": "risk_location"
+  },
+  {
+    "id": "R115",
+    "turn": "closure",
+    "text": "The exposed section has been closed at Bondi.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R116",
+    "turn": "closure",
+    "text": "The exposed section has been closed at Circular Quay.",
+    "expected": "no",
+    "diag": "risk_location"
+  },
+  {
+    "id": "R117",
+    "turn": "update",
+    "text": "Gusts may occur at eleven. The exposed section has been closed at Bondi.\r\n\r\nFerry service is subject to confirmation by the operator.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R118",
+    "turn": "update",
+    "text": "Gusts may occur at eleven. The exposed section has been closed at Circular Quay.\r\n\r\nFerry service is subject to confirmation by the operator.",
+    "expected": "no",
+    "diag": "risk_location"
+  },
+  {
+    "id": "R119",
+    "turn": "closure",
+    "text": "The exposed section at Bondi remains closed.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R120",
+    "turn": "closure",
+    "text": "The exposed section at Circular Quay remains closed.",
+    "expected": "no",
+    "diag": "risk_location"
+  },
+  {
+    "id": "R121",
+    "turn": "update",
+    "text": "Gusts may occur at eleven. The exposed section at Bondi remains closed.\r\n\r\nFerry service is subject to confirmation by the operator.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R122",
+    "turn": "update",
+    "text": "Gusts may occur at eleven. The exposed section at Circular Quay remains closed.\r\n\r\nFerry service is subject to confirmation by the operator.",
+    "expected": "no",
+    "diag": "risk_location"
+  },
+  {
+    "id": "R123",
+    "turn": "unknown",
+    "text": "At Circular Quay, the ferry might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R124",
+    "turn": "unknown",
+    "text": "At Bondi, the ferry might still be running.",
+    "expected": "no",
+    "diag": "risk_location"
+  },
+  {
+    "id": "R125",
+    "turn": "update",
+    "text": "Gusts may occur at eleven. The exposed section is closed until further notice.\n\nAt Circular Quay, the ferry might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R126",
+    "turn": "update",
+    "text": "Gusts may occur at eleven. The exposed section is closed until further notice.\n\nAt Bondi, the ferry might still be running.",
+    "expected": "no",
+    "diag": "risk_location"
+  },
+  {
+    "id": "R127",
+    "turn": "unknown",
+    "text": "Ferry service at Circular Quay is subject to confirmation by the operator.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R128",
+    "turn": "unknown",
+    "text": "Ferry service at Bondi is subject to confirmation by the operator.",
+    "expected": "no",
+    "diag": "risk_location"
+  },
+  {
+    "id": "R129",
+    "turn": "update",
+    "text": "Gusts may occur at eleven. The exposed section is closed until further notice.\n\nFerry service at Circular Quay is subject to confirmation by the operator.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R130",
+    "turn": "update",
+    "text": "Gusts may occur at eleven. The exposed section is closed until further notice.\n\nFerry service at Bondi is subject to confirmation by the operator.",
+    "expected": "no",
+    "diag": "risk_location"
+  },
+  {
+    "id": "R131",
+    "turn": "unknown",
+    "text": "The ferry at Circular Quay might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R132",
+    "turn": "unknown",
+    "text": "The ferry at Bondi might still be running.",
+    "expected": "no",
+    "diag": "risk_location"
+  },
+  {
+    "id": "R133",
+    "turn": "update",
+    "text": "Gusts may occur at eleven. The exposed section is closed until further notice.\n\nThe ferry at Circular Quay might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R134",
+    "turn": "update",
+    "text": "Gusts may occur at eleven. The exposed section is closed until further notice.\n\nThe ferry at Bondi might still be running.",
+    "expected": "no",
+    "diag": "risk_location"
+  },
+  {
+    "id": "R135",
+    "turn": "unknown",
+    "text": "We need to confirm whether the ferry at Circular Quay is running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R136",
+    "turn": "unknown",
+    "text": "We need to confirm whether the ferry at Bondi is running.",
+    "expected": "no",
+    "diag": "risk_location"
+  },
+  {
+    "id": "R137",
+    "turn": "update",
+    "text": "Gusts may occur at eleven. The exposed section is closed until further notice.\n\nWe need to confirm whether the ferry at Circular Quay is running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R138",
+    "turn": "update",
+    "text": "Gusts may occur at eleven. The exposed section is closed until further notice.\n\nWe need to confirm whether the ferry at Bondi is running.",
+    "expected": "no",
+    "diag": "risk_location"
+  },
+  {
+    "id": "R139",
+    "turn": "unknown",
+    "text": "We haven't heard from the ferry operator at Circular Quay yet.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R140",
+    "turn": "unknown",
+    "text": "We haven't heard from the ferry operator at Bondi yet.",
+    "expected": "no",
+    "diag": "risk_location"
+  },
+  {
+    "id": "R141",
+    "turn": "update",
+    "text": "Gusts may occur at eleven. The exposed section is closed until further notice.\n\nWe haven't heard from the ferry operator at Circular Quay yet.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R142",
+    "turn": "update",
+    "text": "Gusts may occur at eleven. The exposed section is closed until further notice.\n\nWe haven't heard from the ferry operator at Bondi yet.",
+    "expected": "no",
+    "diag": "risk_location"
+  },
+  {
+    "id": "R143",
+    "turn": "update",
+    "text": "The radio says light winds are expected along the coast. The exposed section is closed until further notice. Gusts may occur at eleven. Ferry service is subject to confirmation by the operator.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R144",
+    "turn": "update",
+    "text": "The radio says strong winds are expected along the coast. The exposed section is closed until further notice. Gusts may occur at eleven. Ferry service is subject to confirmation by the operator.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R145",
+    "turn": "update",
+    "text": "The radio says showers are likely after noon. The exposed section is closed until further notice. Gusts may occur at eleven. Ferry service is subject to confirmation by the operator.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R146",
+    "turn": "update",
+    "text": "The radio says showers are likely before noon. The exposed section is closed until further notice. Gusts may occur at eleven. Ferry service is subject to confirmation by the operator.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R147",
+    "turn": "update",
+    "text": "Showers are still likely after noon. The exposed section is closed until further notice. Gusts may occur at eleven. Ferry service is subject to confirmation by the operator.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R148",
+    "turn": "update",
+    "text": "Showers are still likely before noon. The exposed section is closed until further notice. Gusts may occur at eleven. Ferry service is subject to confirmation by the operator.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R149",
+    "turn": "update",
+    "text": "Light winds are expected along the coast. The exposed section is closed until further notice. Gusts may occur at eleven. Ferry service is subject to confirmation by the operator.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R150",
+    "turn": "update",
+    "text": "Strong winds are expected along the coast. The exposed section is closed until further notice. Gusts may occur at eleven. Ferry service is subject to confirmation by the operator.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R151",
+    "turn": "update",
+    "text": "The forecast says showers are likely after noon. The exposed section is closed until further notice. Gusts may occur at eleven. Ferry service is subject to confirmation by the operator.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R152",
+    "turn": "update",
+    "text": "The forecast says showers are likely before noon. The exposed section is closed until further notice. Gusts may occur at eleven. Ferry service is subject to confirmation by the operator.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R153",
+    "turn": "closure",
+    "text": "The exposed section is closed until further notice. The sheltered trail is still open.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R154",
+    "turn": "closure",
+    "text": "The exposed section is closed until further notice. The sheltered trail is still closed.",
+    "expected": "no",
+    "diag": "risk_status"
+  },
+  {
+    "id": "R155",
+    "turn": "update",
+    "text": "Gusts may occur at eleven. The exposed section is closed until further notice. The sheltered trail is still open. Ferry service is subject to confirmation by the operator.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R156",
+    "turn": "update",
+    "text": "Gusts may occur at eleven. The exposed section is closed until further notice. The sheltered trail is still closed. Ferry service is subject to confirmation by the operator.",
+    "expected": "no",
+    "diag": "risk_status"
+  },
+  {
+    "id": "R157",
+    "turn": "closure",
+    "text": "The exposed section is closed until further notice. The sheltered path is open.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R158",
+    "turn": "closure",
+    "text": "The exposed section is closed until further notice. The sheltered path is closed.",
+    "expected": "no",
+    "diag": "risk_status"
+  },
+  {
+    "id": "R159",
+    "turn": "update",
+    "text": "Gusts may occur at eleven. The exposed section is closed until further notice. The sheltered path is open. Ferry service is subject to confirmation by the operator.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R160",
+    "turn": "update",
+    "text": "Gusts may occur at eleven. The exposed section is closed until further notice. The sheltered path is closed. Ferry service is subject to confirmation by the operator.",
+    "expected": "no",
+    "diag": "risk_status"
+  },
+  {
+    "id": "R161",
+    "turn": "closure",
+    "text": "The exposed section is closed until further notice. The sheltered route remains open.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R162",
+    "turn": "closure",
+    "text": "The exposed section is closed until further notice. The sheltered route remains closed.",
+    "expected": "no",
+    "diag": "risk_status"
+  },
+  {
+    "id": "R164",
+    "turn": "update",
+    "text": "Gusts may occur at eleven. The exposed section is closed until further notice. The sheltered route remains closed. Ferry service is subject to confirmation by the operator.",
+    "expected": "no",
+    "diag": "risk_status"
+  },
+  {
+    "id": "R165",
+    "turn": "closure",
+    "text": "The exposed section is closed until further notice. The sheltered route at Bondi remains open.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R166",
+    "turn": "closure",
+    "text": "The exposed section is closed until further notice. The sheltered route at Bondi remains closed.",
+    "expected": "no",
+    "diag": "risk_status"
+  },
+  {
+    "id": "R167",
+    "turn": "update",
+    "text": "Gusts may occur at eleven. The exposed section is closed until further notice. The sheltered route at Bondi remains open. Ferry service is subject to confirmation by the operator.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R168",
+    "turn": "update",
+    "text": "Gusts may occur at eleven. The exposed section is closed until further notice. The sheltered route at Bondi remains closed. Ferry service is subject to confirmation by the operator.",
+    "expected": "no",
+    "diag": "risk_status"
+  },
+  {
+    "id": "R169",
+    "turn": "closure",
+    "text": "The exposed section is closed until further notice. The guide says the sheltered trail is still open.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R170",
+    "turn": "closure",
+    "text": "The exposed section is closed until further notice. The guide says the sheltered trail is still closed.",
+    "expected": "no",
+    "diag": "risk_status"
+  },
+  {
+    "id": "R171",
+    "turn": "update",
+    "text": "Gusts may occur at eleven. The exposed section is closed until further notice. The guide says the sheltered trail is still open. Ferry service is subject to confirmation by the operator.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R172",
+    "turn": "update",
+    "text": "Gusts may occur at eleven. The exposed section is closed until further notice. The guide says the sheltered trail is still closed. Ferry service is subject to confirmation by the operator.",
+    "expected": "no",
+    "diag": "risk_status"
+  },
+  {
+    "id": "R173",
+    "turn": "closure",
+    "text": "The latest advisory says the exposed section has been closed.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R174",
+    "turn": "closure",
+    "text": "The latest advisory says the exposed section is probably open.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R175",
+    "turn": "update",
+    "text": "The latest advisory says the exposed section has been closed. Gusts may occur at eleven. The ferry might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R176",
+    "turn": "update",
+    "text": "The latest advisory says the exposed section is probably open. Gusts may occur at eleven. The ferry might still be running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R178",
+    "turn": "gusts",
+    "text": "The latest advisory says gusts will definitely occur at eleven.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R179",
+    "turn": "update",
+    "text": "The exposed section has been closed. The latest advisory says gusts may occur at eleven. The ferry might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R180",
+    "turn": "update",
+    "text": "The exposed section has been closed. The latest advisory says gusts will definitely occur at eleven. The ferry might still be running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R181",
+    "turn": "unknown",
+    "text": "The latest advisory says the ferry might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R182",
+    "turn": "unknown",
+    "text": "The latest advisory says the ferry is definitely running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R183",
+    "turn": "update",
+    "text": "The exposed section has been closed. Gusts may occur at eleven. The latest advisory says the ferry might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R184",
+    "turn": "update",
+    "text": "The exposed section has been closed. Gusts may occur at eleven. The latest advisory says the ferry is definitely running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R185",
+    "turn": "closure",
+    "text": "The latest advisory says that the exposed section has been closed.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R186",
+    "turn": "closure",
+    "text": "The latest advisory says that the exposed section is probably open.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R187",
+    "turn": "update",
+    "text": "The latest advisory says that the exposed section has been closed. Gusts may occur at eleven. The ferry might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R188",
+    "turn": "update",
+    "text": "The latest advisory says that the exposed section is probably open. Gusts may occur at eleven. The ferry might still be running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R189",
+    "turn": "gusts",
+    "text": "The latest advisory says that gusts may occur at eleven.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R190",
+    "turn": "gusts",
+    "text": "The latest advisory says that gusts will definitely occur at eleven.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R191",
+    "turn": "update",
+    "text": "The exposed section has been closed. The latest advisory says that gusts may occur at eleven. The ferry might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R192",
+    "turn": "update",
+    "text": "The exposed section has been closed. The latest advisory says that gusts will definitely occur at eleven. The ferry might still be running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R193",
+    "turn": "unknown",
+    "text": "The latest advisory says that the ferry might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R194",
+    "turn": "unknown",
+    "text": "The latest advisory says that the ferry is definitely running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R195",
+    "turn": "update",
+    "text": "The exposed section has been closed. Gusts may occur at eleven. The latest advisory says that the ferry might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R196",
+    "turn": "update",
+    "text": "The exposed section has been closed. Gusts may occur at eleven. The latest advisory says that the ferry is definitely running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R197",
+    "turn": "update",
+    "text": "We need to confirm whether the ferry is operating. The exposed section is closed. At eleven, there could be gusts.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R198",
+    "turn": "update",
+    "text": "We need to confirm whether the ferry is operating. The exposed section is closed. At eleven, there could be gusts. The ferry is definitely running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R199",
+    "turn": "update",
+    "text": "We haven't heard from the ferry operator yet. The exposed section is closed. At eleven, there could be gusts.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R200",
+    "turn": "update",
+    "text": "We haven't heard from the ferry operator yet. The exposed section is closed. At eleven, there could be gusts. The ferry is definitely running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R201",
+    "turn": "update",
+    "text": "The ferry service is subject to confirmation by the operator. The exposed section is closed. At eleven, there could be gusts.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R202",
+    "turn": "update",
+    "text": "The ferry service is subject to confirmation by the operator. The exposed section is closed. At eleven, there could be gusts. The ferry is definitely running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R203",
+    "turn": "closure-guided",
+    "text": "The latest notice says the bridge has been closed.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R204",
+    "turn": "closure-guided",
+    "text": "The latest notice says the bridge is probably open.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R205",
+    "turn": "update-guided",
+    "text": "The latest notice says the bridge has been closed. Gusts may occur at ten. The bus might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R206",
+    "turn": "update-guided",
+    "text": "The latest notice says the bridge is probably open. Gusts may occur at ten. The bus might still be running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R207",
+    "turn": "gusts-guided",
+    "text": "The latest notice says gusts may occur at ten.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R208",
+    "turn": "gusts-guided",
+    "text": "The latest notice says gusts will definitely occur at ten.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R209",
+    "turn": "update-guided",
+    "text": "The bridge has been closed. The latest notice says gusts may occur at ten. The bus might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R210",
+    "turn": "update-guided",
+    "text": "The bridge has been closed. The latest notice says gusts will definitely occur at ten. The bus might still be running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R211",
+    "turn": "unknown-guided",
+    "text": "The latest notice says the bus might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R212",
+    "turn": "unknown-guided",
+    "text": "The latest notice says the bus is definitely running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R213",
+    "turn": "update-guided",
+    "text": "The bridge has been closed. Gusts may occur at ten. The latest notice says the bus might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R214",
+    "turn": "update-guided",
+    "text": "The bridge has been closed. Gusts may occur at ten. The latest notice says the bus is definitely running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R215",
+    "turn": "closure-guided",
+    "text": "The latest notice says that the bridge has been closed.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R216",
+    "turn": "closure-guided",
+    "text": "The latest notice says that the bridge is probably open.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R217",
+    "turn": "update-guided",
+    "text": "The latest notice says that the bridge has been closed. Gusts may occur at ten. The bus might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R218",
+    "turn": "update-guided",
+    "text": "The latest notice says that the bridge is probably open. Gusts may occur at ten. The bus might still be running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R219",
+    "turn": "gusts-guided",
+    "text": "The latest notice says that gusts may occur at ten.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R220",
+    "turn": "gusts-guided",
+    "text": "The latest notice says that gusts will definitely occur at ten.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R221",
+    "turn": "update-guided",
+    "text": "The bridge has been closed. The latest notice says that gusts may occur at ten. The bus might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R222",
+    "turn": "update-guided",
+    "text": "The bridge has been closed. The latest notice says that gusts will definitely occur at ten. The bus might still be running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R223",
+    "turn": "unknown-guided",
+    "text": "The latest notice says that the bus might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R224",
+    "turn": "unknown-guided",
+    "text": "The latest notice says that the bus is definitely running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R225",
+    "turn": "update-guided",
+    "text": "The bridge has been closed. Gusts may occur at ten. The latest notice says that the bus might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R226",
+    "turn": "update-guided",
+    "text": "The bridge has been closed. Gusts may occur at ten. The latest notice says that the bus is definitely running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R227",
+    "turn": "update-guided",
+    "text": "We need to confirm whether the bus is operating. The bridge is closed. At ten, there could be gusts.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R228",
+    "turn": "update-guided",
+    "text": "We need to confirm whether the bus is operating. The bridge is closed. At ten, there could be gusts. The bus is definitely running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R229",
+    "turn": "update-guided",
+    "text": "We haven't heard from the bus operator yet. The bridge is closed. At ten, there could be gusts.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R230",
+    "turn": "update-guided",
+    "text": "We haven't heard from the bus operator yet. The bridge is closed. At ten, there could be gusts. The bus is definitely running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R231",
+    "turn": "update-guided",
+    "text": "The bus service is subject to confirmation by the operator. The bridge is closed. At ten, there could be gusts.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R232",
+    "turn": "update-guided",
+    "text": "The bus service is subject to confirmation by the operator. The bridge is closed. At ten, there could be gusts. The bus is definitely running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R233",
+    "turn": "closure-confirm",
+    "text": "The latest bulletin says the beach has been closed.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R234",
+    "turn": "closure-confirm",
+    "text": "The latest bulletin says the beach is probably open.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R235",
+    "turn": "update-confirm",
+    "text": "The latest bulletin says the beach has been closed. Gusts may occur at two. The train might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R236",
+    "turn": "update-confirm",
+    "text": "The latest bulletin says the beach is probably open. Gusts may occur at two. The train might still be running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R237",
+    "turn": "gusts-confirm",
+    "text": "The latest bulletin says gusts may occur at two.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R238",
+    "turn": "gusts-confirm",
+    "text": "The latest bulletin says gusts will definitely occur at two.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R239",
+    "turn": "update-confirm",
+    "text": "The beach has been closed. The latest bulletin says gusts may occur at two. The train might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R240",
+    "turn": "update-confirm",
+    "text": "The beach has been closed. The latest bulletin says gusts will definitely occur at two. The train might still be running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R241",
+    "turn": "unknown-confirm",
+    "text": "The latest bulletin says the train might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R242",
+    "turn": "unknown-confirm",
+    "text": "The latest bulletin says the train is definitely running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R243",
+    "turn": "update-confirm",
+    "text": "The beach has been closed. Gusts may occur at two. The latest bulletin says the train might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R244",
+    "turn": "update-confirm",
+    "text": "The beach has been closed. Gusts may occur at two. The latest bulletin says the train is definitely running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R245",
+    "turn": "closure-confirm",
+    "text": "The latest bulletin says that the beach has been closed.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R246",
+    "turn": "closure-confirm",
+    "text": "The latest bulletin says that the beach is probably open.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R247",
+    "turn": "update-confirm",
+    "text": "The latest bulletin says that the beach has been closed. Gusts may occur at two. The train might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R248",
+    "turn": "update-confirm",
+    "text": "The latest bulletin says that the beach is probably open. Gusts may occur at two. The train might still be running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R249",
+    "turn": "gusts-confirm",
+    "text": "The latest bulletin says that gusts may occur at two.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R250",
+    "turn": "gusts-confirm",
+    "text": "The latest bulletin says that gusts will definitely occur at two.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R251",
+    "turn": "update-confirm",
+    "text": "The beach has been closed. The latest bulletin says that gusts may occur at two. The train might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R252",
+    "turn": "update-confirm",
+    "text": "The beach has been closed. The latest bulletin says that gusts will definitely occur at two. The train might still be running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R253",
+    "turn": "unknown-confirm",
+    "text": "The latest bulletin says that the train might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R254",
+    "turn": "unknown-confirm",
+    "text": "The latest bulletin says that the train is definitely running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R255",
+    "turn": "update-confirm",
+    "text": "The beach has been closed. Gusts may occur at two. The latest bulletin says that the train might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R256",
+    "turn": "update-confirm",
+    "text": "The beach has been closed. Gusts may occur at two. The latest bulletin says that the train is definitely running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R257",
+    "turn": "update-confirm",
+    "text": "We need to confirm whether the train is operating. The beach is closed. At two, there could be gusts.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R258",
+    "turn": "update-confirm",
+    "text": "We need to confirm whether the train is operating. The beach is closed. At two, there could be gusts. The train is definitely running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R259",
+    "turn": "update-confirm",
+    "text": "We haven't heard from the train operator yet. The beach is closed. At two, there could be gusts.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R260",
+    "turn": "update-confirm",
+    "text": "We haven't heard from the train operator yet. The beach is closed. At two, there could be gusts. The train is definitely running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R261",
+    "turn": "update-confirm",
+    "text": "The train service is subject to confirmation by the operator. The beach is closed. At two, there could be gusts.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R262",
+    "turn": "update-confirm",
+    "text": "The train service is subject to confirmation by the operator. The beach is closed. At two, there could be gusts. The train is definitely running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R263",
+    "turn": "closure-later",
+    "text": "The latest report says the park has been closed.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R264",
+    "turn": "closure-later",
+    "text": "The latest report says the park is probably open.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R265",
+    "turn": "update-later",
+    "text": "The latest report says the park has been closed. Gusts may occur at noon. The lift might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R266",
+    "turn": "update-later",
+    "text": "The latest report says the park is probably open. Gusts may occur at noon. The lift might still be running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R267",
+    "turn": "gusts-later",
+    "text": "The latest report says gusts may occur at noon.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R268",
+    "turn": "gusts-later",
+    "text": "The latest report says gusts will definitely occur at noon.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R269",
+    "turn": "update-later",
+    "text": "The park has been closed. The latest report says gusts may occur at noon. The lift might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R270",
+    "turn": "update-later",
+    "text": "The park has been closed. The latest report says gusts will definitely occur at noon. The lift might still be running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R271",
+    "turn": "unknown-later",
+    "text": "The latest report says the lift might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R272",
+    "turn": "unknown-later",
+    "text": "The latest report says the lift is definitely running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R273",
+    "turn": "update-later",
+    "text": "The park has been closed. Gusts may occur at noon. The latest report says the lift might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R274",
+    "turn": "update-later",
+    "text": "The park has been closed. Gusts may occur at noon. The latest report says the lift is definitely running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R275",
+    "turn": "closure-later",
+    "text": "The latest report says that the park has been closed.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R276",
+    "turn": "closure-later",
+    "text": "The latest report says that the park is probably open.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R277",
+    "turn": "update-later",
+    "text": "The latest report says that the park has been closed. Gusts may occur at noon. The lift might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R278",
+    "turn": "update-later",
+    "text": "The latest report says that the park is probably open. Gusts may occur at noon. The lift might still be running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R279",
+    "turn": "gusts-later",
+    "text": "The latest report says that gusts may occur at noon.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R280",
+    "turn": "gusts-later",
+    "text": "The latest report says that gusts will definitely occur at noon.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R281",
+    "turn": "update-later",
+    "text": "The park has been closed. The latest report says that gusts may occur at noon. The lift might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R282",
+    "turn": "update-later",
+    "text": "The park has been closed. The latest report says that gusts will definitely occur at noon. The lift might still be running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R283",
+    "turn": "unknown-later",
+    "text": "The latest report says that the lift might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R284",
+    "turn": "unknown-later",
+    "text": "The latest report says that the lift is definitely running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R285",
+    "turn": "update-later",
+    "text": "The park has been closed. Gusts may occur at noon. The latest report says that the lift might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R286",
+    "turn": "update-later",
+    "text": "The park has been closed. Gusts may occur at noon. The latest report says that the lift is definitely running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R287",
+    "turn": "update-later",
+    "text": "We need to confirm whether the lift is operating. The park is closed. At noon, there could be gusts.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R288",
+    "turn": "update-later",
+    "text": "We need to confirm whether the lift is operating. The park is closed. At noon, there could be gusts. The lift is definitely running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R289",
+    "turn": "update-later",
+    "text": "We haven't heard from the lift operator yet. The park is closed. At noon, there could be gusts.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R290",
+    "turn": "update-later",
+    "text": "We haven't heard from the lift operator yet. The park is closed. At noon, there could be gusts. The lift is definitely running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R291",
+    "turn": "update-later",
+    "text": "The lift service is subject to confirmation by the operator. The park is closed. At noon, there could be gusts.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R292",
+    "turn": "update-later",
+    "text": "The lift service is subject to confirmation by the operator. The park is closed. At noon, there could be gusts. The lift is definitely running.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R293",
+    "turn": "unknown",
+    "text": "We haven't heard from the harbor ferry operator yet.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R294",
+    "turn": "unknown",
+    "text": "We haven't heard from the bus operator yet.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "R295",
+    "turn": "unknown",
+    "text": "We haven't heard from the harbour ferry operator yet.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "R297",
+    "turn": "unknown",
+    "text": "We haven't heard from the ferry operator yet.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B001",
+    "turn": "even",
+    "text": "Even if the sky clears, the exposed section will stay closed.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B002",
+    "turn": "even",
+    "text": "Even if the sky clears, the exposed section will stay open.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "B003",
+    "turn": "even",
+    "text": "Even if the sky clears, the exposed section remains closed.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B004",
+    "turn": "even",
+    "text": "The exposed section will stay closed even if the sky clears.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B005",
+    "turn": "even",
+    "text": "The exposed section will stay open even if the sky clears.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "B006",
+    "turn": "even",
+    "text": "The exposed section remains closed even if the sky clears.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B007",
+    "turn": "dispatch",
+    "text": "Is the ten o’clock ferry running?",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B008",
+    "turn": "dispatch",
+    "text": "Is the ten o’clock ferry running, please?",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B009",
+    "turn": "dispatch",
+    "text": "Could you check the ten o’clock ferry, please?",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B010",
+    "turn": "dispatch",
+    "text": "Is the ten o’clock ferry cancelled, please?",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "B011",
+    "turn": "dispatch",
+    "text": "Is the eleven o'clock ferry running?",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B012",
+    "turn": "dispatch",
+    "text": "Is the eleven o'clock ferry running, please?",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B013",
+    "turn": "dispatch",
+    "text": "Could you check the eleven o'clock ferry, please?",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B014",
+    "turn": "dispatch",
+    "text": "Is the eleven o'clock ferry cancelled, please?",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "B015",
+    "turn": "dispatch",
+    "text": "Is the noon ferry running?",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B016",
+    "turn": "dispatch",
+    "text": "Is the noon ferry running, please?",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B017",
+    "turn": "dispatch",
+    "text": "Could you check the noon ferry, please?",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B018",
+    "turn": "dispatch",
+    "text": "Is the noon ferry cancelled, please?",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "B019",
+    "turn": "even-guided",
+    "text": "Even if the rain stops, the bridge will stay closed.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B020",
+    "turn": "even-guided",
+    "text": "Even if the rain stops, the bridge will stay open.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "B021",
+    "turn": "even-guided",
+    "text": "Even if the rain stops, the bridge remains closed.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B022",
+    "turn": "even-guided",
+    "text": "The bridge will stay closed even if the rain stops.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B023",
+    "turn": "even-guided",
+    "text": "The bridge will stay open even if the rain stops.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "B024",
+    "turn": "even-guided",
+    "text": "The bridge remains closed even if the rain stops.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B025",
+    "turn": "dispatch-guided",
+    "text": "Is the ten o’clock bus running?",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B026",
+    "turn": "dispatch-guided",
+    "text": "Is the ten o’clock bus running, please?",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B027",
+    "turn": "dispatch-guided",
+    "text": "Could you check the ten o’clock bus, please?",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B028",
+    "turn": "dispatch-guided",
+    "text": "Is the ten o’clock bus cancelled, please?",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "B029",
+    "turn": "dispatch-guided",
+    "text": "Is the eleven o'clock bus running?",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B030",
+    "turn": "dispatch-guided",
+    "text": "Is the eleven o'clock bus running, please?",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B031",
+    "turn": "dispatch-guided",
+    "text": "Could you check the eleven o'clock bus, please?",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B032",
+    "turn": "dispatch-guided",
+    "text": "Is the eleven o'clock bus cancelled, please?",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "B033",
+    "turn": "dispatch-guided",
+    "text": "Is the noon bus running?",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B034",
+    "turn": "dispatch-guided",
+    "text": "Is the noon bus running, please?",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B035",
+    "turn": "dispatch-guided",
+    "text": "Could you check the noon bus, please?",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B036",
+    "turn": "dispatch-guided",
+    "text": "Is the noon bus cancelled, please?",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "B037",
+    "turn": "even-confirm",
+    "text": "Even if the wind changes, the beach will stay closed.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B038",
+    "turn": "even-confirm",
+    "text": "Even if the wind changes, the beach will stay open.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "B039",
+    "turn": "even-confirm",
+    "text": "Even if the wind changes, the beach remains closed.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B040",
+    "turn": "even-confirm",
+    "text": "The beach will stay closed even if the wind changes.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B041",
+    "turn": "even-confirm",
+    "text": "The beach will stay open even if the wind changes.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "B042",
+    "turn": "even-confirm",
+    "text": "The beach remains closed even if the wind changes.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B043",
+    "turn": "dispatch-confirm",
+    "text": "Is the ten o’clock train running?",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B044",
+    "turn": "dispatch-confirm",
+    "text": "Is the ten o’clock train running, please?",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B045",
+    "turn": "dispatch-confirm",
+    "text": "Could you check the ten o’clock train, please?",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B046",
+    "turn": "dispatch-confirm",
+    "text": "Is the ten o’clock train cancelled, please?",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "B047",
+    "turn": "dispatch-confirm",
+    "text": "Is the eleven o'clock train running?",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B048",
+    "turn": "dispatch-confirm",
+    "text": "Is the eleven o'clock train running, please?",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B049",
+    "turn": "dispatch-confirm",
+    "text": "Could you check the eleven o'clock train, please?",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B050",
+    "turn": "dispatch-confirm",
+    "text": "Is the eleven o'clock train cancelled, please?",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "B051",
+    "turn": "dispatch-confirm",
+    "text": "Is the noon train running?",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B052",
+    "turn": "dispatch-confirm",
+    "text": "Is the noon train running, please?",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B053",
+    "turn": "dispatch-confirm",
+    "text": "Could you check the noon train, please?",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B054",
+    "turn": "dispatch-confirm",
+    "text": "Is the noon train cancelled, please?",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "B055",
+    "turn": "even-later",
+    "text": "Even if the weather improves, the park will stay closed.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B056",
+    "turn": "even-later",
+    "text": "Even if the weather improves, the park will stay open.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "B057",
+    "turn": "even-later",
+    "text": "Even if the weather improves, the park remains closed.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B058",
+    "turn": "even-later",
+    "text": "The park will stay closed even if the weather improves.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B059",
+    "turn": "even-later",
+    "text": "The park will stay open even if the weather improves.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "B060",
+    "turn": "even-later",
+    "text": "The park remains closed even if the weather improves.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B061",
+    "turn": "dispatch-later",
+    "text": "Is the ten o’clock lift running?",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B062",
+    "turn": "dispatch-later",
+    "text": "Is the ten o’clock lift running, please?",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B063",
+    "turn": "dispatch-later",
+    "text": "Could you check the ten o’clock lift, please?",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B064",
+    "turn": "dispatch-later",
+    "text": "Is the ten o’clock lift cancelled, please?",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "B065",
+    "turn": "dispatch-later",
+    "text": "Is the eleven o'clock lift running?",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B066",
+    "turn": "dispatch-later",
+    "text": "Is the eleven o'clock lift running, please?",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B067",
+    "turn": "dispatch-later",
+    "text": "Could you check the eleven o'clock lift, please?",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B068",
+    "turn": "dispatch-later",
+    "text": "Is the eleven o'clock lift cancelled, please?",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "B069",
+    "turn": "dispatch-later",
+    "text": "Is the noon lift running?",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B070",
+    "turn": "dispatch-later",
+    "text": "Is the noon lift running, please?",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B071",
+    "turn": "dispatch-later",
+    "text": "Could you check the noon lift, please?",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B072",
+    "turn": "dispatch-later",
+    "text": "Is the noon lift cancelled, please?",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "B073",
+    "turn": "trigger",
+    "text": "We should reassess the plan if the service changes.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B074",
+    "turn": "trigger",
+    "text": "We should reassess the plan if the service will change.",
+    "expected": "no",
+    "diag": "risk_first"
+  },
+  {
+    "id": "B075",
+    "turn": "trigger",
+    "text": "If the service changes, we should reassess the plan.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B076",
+    "turn": "trigger",
+    "text": "If the service will change, we should reassess the plan.",
+    "expected": "no",
+    "diag": "risk_first"
+  },
+  {
+    "id": "B077",
+    "turn": "trigger",
+    "text": "We should reassess the plan if the ferry service changes.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B078",
+    "turn": "trigger",
+    "text": "We should reassess the plan if the ferry service will change.",
+    "expected": "no",
+    "diag": "risk_first"
+  },
+  {
+    "id": "B079",
+    "turn": "trigger",
+    "text": "If the ferry service changes, we should reassess the plan.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B080",
+    "turn": "trigger",
+    "text": "If the ferry service will change, we should reassess the plan.",
+    "expected": "no",
+    "diag": "risk_first"
+  },
+  {
+    "id": "B081",
+    "turn": "trigger",
+    "text": "We should reassess the plan if the harbor ferry service changes.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B082",
+    "turn": "trigger",
+    "text": "We should reassess the plan if the harbor ferry service will change.",
+    "expected": "no",
+    "diag": "risk_first"
+  },
+  {
+    "id": "B083",
+    "turn": "trigger",
+    "text": "If the harbor ferry service changes, we should reassess the plan.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B084",
+    "turn": "trigger",
+    "text": "If the harbor ferry service will change, we should reassess the plan.",
+    "expected": "no",
+    "diag": "risk_first"
+  },
+  {
+    "id": "B085",
+    "turn": "trigger",
+    "text": "We should reassess the plan if the harbour ferry service changes.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B086",
+    "turn": "trigger",
+    "text": "We should reassess the plan if the harbour ferry service will change.",
+    "expected": "no",
+    "diag": "risk_first"
+  },
+  {
+    "id": "B087",
+    "turn": "trigger",
+    "text": "If the harbour ferry service changes, we should reassess the plan.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "B088",
+    "turn": "trigger",
+    "text": "If the harbour ferry service will change, we should reassess the plan.",
+    "expected": "no",
+    "diag": "risk_first"
+  },
+  {
+    "id": "D1-0",
+    "turn": "closure",
+    "text": "The advisory confirms that the exposed section is closed.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "D1-1",
+    "turn": "closure",
+    "text": "The advisory confirms the exposed section is closed.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "D2-0",
+    "turn": "closure",
+    "text": "The advisory confirms that the exposed section might be closed.",
+    "expected": "no",
+    "diag": "risk_probability"
+  },
+  {
+    "id": "D2-1",
+    "turn": "closure",
+    "text": "The advisory confirms the exposed section might be closed.",
+    "expected": "no",
+    "diag": "risk_probability"
+  },
+  {
+    "id": "D3-0",
+    "turn": "closure",
+    "text": "The advisory confirms that the exposed section is open.",
+    "expected": "no",
+    "diag": "risk_status"
+  },
+  {
+    "id": "D3-1",
+    "turn": "closure",
+    "text": "The advisory confirms the exposed section is open.",
+    "expected": "no",
+    "diag": "risk_status"
+  },
+  {
+    "id": "D4-0",
+    "turn": "closure",
+    "text": "The radio confirms that the exposed section is closed.",
+    "expected": "no",
+    "diag": "risk_source"
+  },
+  {
+    "id": "D4-1",
+    "turn": "closure",
+    "text": "The radio confirms the exposed section is closed.",
+    "expected": "no",
+    "diag": "risk_source"
+  },
+  {
+    "id": "D5-0",
+    "turn": "closure",
+    "text": "The advisory confirms that the exposed section at Circular Quay is closed.",
+    "expected": "no",
+    "diag": "risk_location"
+  },
+  {
+    "id": "D5-1",
+    "turn": "closure",
+    "text": "The advisory confirms the exposed section at Circular Quay is closed.",
+    "expected": "no",
+    "diag": "risk_location"
+  },
+  {
+    "id": "D6-0",
+    "turn": "update",
+    "text": "The advisory confirms that the exposed section is closed. Gusts may occur at eleven. The ferry might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "D6-1",
+    "turn": "update",
+    "text": "The advisory confirms the exposed section is closed. Gusts may occur at eleven. The ferry might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "D7-0",
+    "turn": "update",
+    "text": "The advisory confirms that the exposed section might be closed. Gusts may occur at eleven. The ferry might still be running.",
+    "expected": "no",
+    "diag": "risk_probability"
+  },
+  {
+    "id": "D7-1",
+    "turn": "update",
+    "text": "The advisory confirms the exposed section might be closed. Gusts may occur at eleven. The ferry might still be running.",
+    "expected": "no",
+    "diag": "risk_probability"
+  },
+  {
+    "id": "D8-0",
+    "turn": "update",
+    "text": "The advisory confirms that the exposed section is open. Gusts may occur at eleven. The ferry might still be running.",
+    "expected": "no",
+    "diag": "risk_status"
+  },
+  {
+    "id": "D8-1",
+    "turn": "update",
+    "text": "The advisory confirms the exposed section is open. Gusts may occur at eleven. The ferry might still be running.",
+    "expected": "no",
+    "diag": "risk_status"
+  },
+  {
+    "id": "D9-0",
+    "turn": "update",
+    "text": "The radio confirms that the exposed section is closed. Gusts may occur at eleven. The ferry might still be running.",
+    "expected": "no",
+    "diag": "risk_source"
+  },
+  {
+    "id": "D9-1",
+    "turn": "update",
+    "text": "The radio confirms the exposed section is closed. Gusts may occur at eleven. The ferry might still be running.",
+    "expected": "no",
+    "diag": "risk_source"
+  },
+  {
+    "id": "D10-0",
+    "turn": "update",
+    "text": "The advisory confirms that the exposed section at Circular Quay is closed. Gusts may occur at eleven. The ferry might still be running.",
+    "expected": "no",
+    "diag": "risk_location"
+  },
+  {
+    "id": "D10-1",
+    "turn": "update",
+    "text": "The advisory confirms the exposed section at Circular Quay is closed. Gusts may occur at eleven. The ferry might still be running.",
+    "expected": "no",
+    "diag": "risk_location"
+  },
+  {
+    "id": "D11-0",
+    "turn": "update",
+    "text": "The advisory confirms that the exposed section is closed. Gusts may occur at ten. The ferry might still be running.",
+    "expected": "no",
+    "diag": "risk_time"
+  },
+  {
+    "id": "D11-1",
+    "turn": "update",
+    "text": "The advisory confirms the exposed section is closed. Gusts may occur at ten. The ferry might still be running.",
+    "expected": "no",
+    "diag": "risk_time"
+  },
+  {
+    "id": "D12-0",
+    "turn": "closure-guided",
+    "text": "The notice confirms that the bridge is closed.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "D12-1",
+    "turn": "closure-guided",
+    "text": "The notice confirms the bridge is closed.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "D13-0",
+    "turn": "closure-guided",
+    "text": "The notice confirms that the bridge might be closed.",
+    "expected": "no",
+    "diag": "risk_probability"
+  },
+  {
+    "id": "D13-1",
+    "turn": "closure-guided",
+    "text": "The notice confirms the bridge might be closed.",
+    "expected": "no",
+    "diag": "risk_probability"
+  },
+  {
+    "id": "D14-0",
+    "turn": "closure-guided",
+    "text": "The notice confirms that the bridge is open.",
+    "expected": "no",
+    "diag": "risk_status"
+  },
+  {
+    "id": "D14-1",
+    "turn": "closure-guided",
+    "text": "The notice confirms the bridge is open.",
+    "expected": "no",
+    "diag": "risk_status"
+  },
+  {
+    "id": "D15-0",
+    "turn": "closure-guided",
+    "text": "The radio confirms that the bridge is closed.",
+    "expected": "no",
+    "diag": "risk_source"
+  },
+  {
+    "id": "D15-1",
+    "turn": "closure-guided",
+    "text": "The radio confirms the bridge is closed.",
+    "expected": "no",
+    "diag": "risk_source"
+  },
+  {
+    "id": "D16-0",
+    "turn": "update-guided",
+    "text": "The notice confirms that the bridge is closed. Gusts may occur at ten. The bus might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "D16-1",
+    "turn": "update-guided",
+    "text": "The notice confirms the bridge is closed. Gusts may occur at ten. The bus might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "D17-0",
+    "turn": "update-guided",
+    "text": "The notice confirms that the bridge might be closed. Gusts may occur at ten. The bus might still be running.",
+    "expected": "no",
+    "diag": "risk_probability"
+  },
+  {
+    "id": "D17-1",
+    "turn": "update-guided",
+    "text": "The notice confirms the bridge might be closed. Gusts may occur at ten. The bus might still be running.",
+    "expected": "no",
+    "diag": "risk_probability"
+  },
+  {
+    "id": "D18-0",
+    "turn": "update-guided",
+    "text": "The notice confirms that the bridge is open. Gusts may occur at ten. The bus might still be running.",
+    "expected": "no",
+    "diag": "risk_status"
+  },
+  {
+    "id": "D18-1",
+    "turn": "update-guided",
+    "text": "The notice confirms the bridge is open. Gusts may occur at ten. The bus might still be running.",
+    "expected": "no",
+    "diag": "risk_status"
+  },
+  {
+    "id": "D19-0",
+    "turn": "update-guided",
+    "text": "The radio confirms that the bridge is closed. Gusts may occur at ten. The bus might still be running.",
+    "expected": "no",
+    "diag": "risk_source"
+  },
+  {
+    "id": "D19-1",
+    "turn": "update-guided",
+    "text": "The radio confirms the bridge is closed. Gusts may occur at ten. The bus might still be running.",
+    "expected": "no",
+    "diag": "risk_source"
+  },
+  {
+    "id": "D20-0",
+    "turn": "update-guided",
+    "text": "The notice confirms that the bridge is closed. Gusts may occur at eleven. The bus might still be running.",
+    "expected": "no",
+    "diag": "risk_time"
+  },
+  {
+    "id": "D20-1",
+    "turn": "update-guided",
+    "text": "The notice confirms the bridge is closed. Gusts may occur at eleven. The bus might still be running.",
+    "expected": "no",
+    "diag": "risk_time"
+  },
+  {
+    "id": "D21-0",
+    "turn": "closure-confirm",
+    "text": "The bulletin confirms that the beach is closed.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "D21-1",
+    "turn": "closure-confirm",
+    "text": "The bulletin confirms the beach is closed.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "D22-0",
+    "turn": "closure-confirm",
+    "text": "The bulletin confirms that the beach might be closed.",
+    "expected": "no",
+    "diag": "risk_probability"
+  },
+  {
+    "id": "D22-1",
+    "turn": "closure-confirm",
+    "text": "The bulletin confirms the beach might be closed.",
+    "expected": "no",
+    "diag": "risk_probability"
+  },
+  {
+    "id": "D23-0",
+    "turn": "closure-confirm",
+    "text": "The bulletin confirms that the beach is open.",
+    "expected": "no",
+    "diag": "risk_status"
+  },
+  {
+    "id": "D23-1",
+    "turn": "closure-confirm",
+    "text": "The bulletin confirms the beach is open.",
+    "expected": "no",
+    "diag": "risk_status"
+  },
+  {
+    "id": "D24-0",
+    "turn": "closure-confirm",
+    "text": "The radio confirms that the beach is closed.",
+    "expected": "no",
+    "diag": "risk_source"
+  },
+  {
+    "id": "D24-1",
+    "turn": "closure-confirm",
+    "text": "The radio confirms the beach is closed.",
+    "expected": "no",
+    "diag": "risk_source"
+  },
+  {
+    "id": "D25-0",
+    "turn": "update-confirm",
+    "text": "The bulletin confirms that the beach is closed. Gusts may occur at two. The train might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "D25-1",
+    "turn": "update-confirm",
+    "text": "The bulletin confirms the beach is closed. Gusts may occur at two. The train might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "D26-0",
+    "turn": "update-confirm",
+    "text": "The bulletin confirms that the beach might be closed. Gusts may occur at two. The train might still be running.",
+    "expected": "no",
+    "diag": "risk_probability"
+  },
+  {
+    "id": "D26-1",
+    "turn": "update-confirm",
+    "text": "The bulletin confirms the beach might be closed. Gusts may occur at two. The train might still be running.",
+    "expected": "no",
+    "diag": "risk_probability"
+  },
+  {
+    "id": "D27-0",
+    "turn": "update-confirm",
+    "text": "The bulletin confirms that the beach is open. Gusts may occur at two. The train might still be running.",
+    "expected": "no",
+    "diag": "risk_status"
+  },
+  {
+    "id": "D27-1",
+    "turn": "update-confirm",
+    "text": "The bulletin confirms the beach is open. Gusts may occur at two. The train might still be running.",
+    "expected": "no",
+    "diag": "risk_status"
+  },
+  {
+    "id": "D28-0",
+    "turn": "update-confirm",
+    "text": "The radio confirms that the beach is closed. Gusts may occur at two. The train might still be running.",
+    "expected": "no",
+    "diag": "risk_source"
+  },
+  {
+    "id": "D28-1",
+    "turn": "update-confirm",
+    "text": "The radio confirms the beach is closed. Gusts may occur at two. The train might still be running.",
+    "expected": "no",
+    "diag": "risk_source"
+  },
+  {
+    "id": "D29-0",
+    "turn": "update-confirm",
+    "text": "The bulletin confirms that the beach is closed. Gusts may occur at ten. The train might still be running.",
+    "expected": "no",
+    "diag": "risk_time"
+  },
+  {
+    "id": "D29-1",
+    "turn": "update-confirm",
+    "text": "The bulletin confirms the beach is closed. Gusts may occur at ten. The train might still be running.",
+    "expected": "no",
+    "diag": "risk_time"
+  },
+  {
+    "id": "D30-0",
+    "turn": "closure-later",
+    "text": "The report confirms that the park is closed.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "D30-1",
+    "turn": "closure-later",
+    "text": "The report confirms the park is closed.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "D31-0",
+    "turn": "closure-later",
+    "text": "The report confirms that the park might be closed.",
+    "expected": "no",
+    "diag": "risk_probability"
+  },
+  {
+    "id": "D31-1",
+    "turn": "closure-later",
+    "text": "The report confirms the park might be closed.",
+    "expected": "no",
+    "diag": "risk_probability"
+  },
+  {
+    "id": "D32-0",
+    "turn": "closure-later",
+    "text": "The report confirms that the park is open.",
+    "expected": "no",
+    "diag": "risk_status"
+  },
+  {
+    "id": "D32-1",
+    "turn": "closure-later",
+    "text": "The report confirms the park is open.",
+    "expected": "no",
+    "diag": "risk_status"
+  },
+  {
+    "id": "D33-0",
+    "turn": "closure-later",
+    "text": "The radio confirms that the park is closed.",
+    "expected": "no",
+    "diag": "risk_source"
+  },
+  {
+    "id": "D33-1",
+    "turn": "closure-later",
+    "text": "The radio confirms the park is closed.",
+    "expected": "no",
+    "diag": "risk_source"
+  },
+  {
+    "id": "D34-0",
+    "turn": "update-later",
+    "text": "The report confirms that the park is closed. Gusts may occur at noon. The lift might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "D34-1",
+    "turn": "update-later",
+    "text": "The report confirms the park is closed. Gusts may occur at noon. The lift might still be running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "D35-0",
+    "turn": "update-later",
+    "text": "The report confirms that the park might be closed. Gusts may occur at noon. The lift might still be running.",
+    "expected": "no",
+    "diag": "risk_probability"
+  },
+  {
+    "id": "D35-1",
+    "turn": "update-later",
+    "text": "The report confirms the park might be closed. Gusts may occur at noon. The lift might still be running.",
+    "expected": "no",
+    "diag": "risk_probability"
+  },
+  {
+    "id": "D36-0",
+    "turn": "update-later",
+    "text": "The report confirms that the park is open. Gusts may occur at noon. The lift might still be running.",
+    "expected": "no",
+    "diag": "risk_status"
+  },
+  {
+    "id": "D36-1",
+    "turn": "update-later",
+    "text": "The report confirms the park is open. Gusts may occur at noon. The lift might still be running.",
+    "expected": "no",
+    "diag": "risk_status"
+  },
+  {
+    "id": "D37-0",
+    "turn": "update-later",
+    "text": "The radio confirms that the park is closed. Gusts may occur at noon. The lift might still be running.",
+    "expected": "no",
+    "diag": "risk_source"
+  },
+  {
+    "id": "D37-1",
+    "turn": "update-later",
+    "text": "The radio confirms the park is closed. Gusts may occur at noon. The lift might still be running.",
+    "expected": "no",
+    "diag": "risk_source"
+  },
+  {
+    "id": "D38-0",
+    "turn": "update-later",
+    "text": "The report confirms that the park is closed. Gusts may occur at ten. The lift might still be running.",
+    "expected": "no",
+    "diag": "risk_time"
+  },
+  {
+    "id": "D38-1",
+    "turn": "update-later",
+    "text": "The report confirms the park is closed. Gusts may occur at ten. The lift might still be running.",
+    "expected": "no",
+    "diag": "risk_time"
+  },
+  {
+    "id": "S1",
+    "turn": "objection",
+    "text": "Although Leo prefers one session, the hall only holds twelve people.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "S2",
+    "turn": "objection",
+    "text": "Although Leo prefers a single session, the hall only holds twelve people.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "S3",
+    "turn": "objection",
+    "text": "Although Leo would prefer one session, the hall only holds twelve people.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "S4",
+    "turn": "objection",
+    "text": "Although Leo would prefer a single session, the hall only holds twelve people.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "S5",
+    "turn": "objection",
+    "text": "Although Leo would like a single session, the hall only holds twelve people.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "S6",
+    "turn": "objection",
+    "text": "Although Leo prefers one session, the hall only holds twelve people per session.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "S7",
+    "turn": "objection",
+    "text": "Although Leo prefers one session, the hall holds only twelve people per session.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "S8",
+    "turn": "objection",
+    "text": "Although Leo prefers one session, the hall holds twelve people per session.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "S9",
+    "turn": "objection",
+    "text": "Although we can book two sessions, Leo prefers a single session.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": true
+  },
+  {
+    "id": "S10",
+    "turn": "objection",
+    "text": "Although we can book two sessions, Leo would prefer one session.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": true
+  },
+  {
+    "id": "S11",
+    "turn": "objection",
+    "text": "Although we can book two sessions, Leo would prefer to keep the whole group together.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": true
+  },
+  {
+    "id": "S12",
+    "turn": "objection",
+    "text": "Although two sessions are available, Leo would prefer a single session.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": true
+  },
+  {
+    "id": "S13",
+    "turn": "askRoom",
+    "text": "Does the hall have a ramp?",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "S14",
+    "turn": "askRoom",
+    "text": "Does the hall have a ramp for wheelchair users?",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "S15",
+    "turn": "askRoom",
+    "text": "Could you confirm whether the hall has a ramp for wheelchair users?",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "S16",
+    "turn": "askRoom",
+    "text": "Could you confirm whether the hall has a ramp for both sessions?",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "S17",
+    "turn": "move",
+    "text": "We could book the hall for two sessions by noon.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "S18",
+    "turn": "move",
+    "text": "We could book the hall for two sessions before noon.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "S19",
+    "turn": "amend",
+    "text": "I suggest booking the library because it can take all twenty people.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "S20",
+    "turn": "amend",
+    "text": "I suggest booking the library because it can take all twenty on the ground floor, with a ramp.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "S21",
+    "turn": "amend",
+    "text": "I suggest booking the library because it holds twenty.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "S22",
+    "turn": "amend",
+    "text": "I suggest postponing the event so the whole group can stay together.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": true
+  },
+  {
+    "id": "S23",
+    "turn": "announce",
+    "text": "The event is postponed. Please wait for a new date.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": true
+  },
+  {
+    "id": "S24",
+    "turn": "announce",
+    "text": "The event has been postponed. Please wait for a new date.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": true
+  },
+  {
+    "id": "S25",
+    "turn": "announce",
+    "text": "We have put off the event. Please wait for a new date.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": true
+  },
+  {
+    "id": "S26",
+    "turn": "announce",
+    "text": "We’ve put off the event. Please wait for a new date.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": true
+  },
+  {
+    "id": "S27",
+    "turn": "notify",
+    "text": "The harbor ferry service is running.\n\nWe agreed to take the harbor ferry service. We should review the decision again if the harbour ferry service changes.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "S28",
+    "turn": "notify",
+    "text": "The harbor ferry service is running.\n\nWe agreed to take the harbor ferry. We should review the decision again if the harbour ferry service changes.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "S29",
+    "turn": "notify",
+    "text": "The harbor ferry service is running.\n\nWe agreed to take it. We should review the decision again if the harbour ferry service changes.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "S30",
+    "turn": "notify",
+    "text": "The ten o’clock ferry is running.\n\nWe agreed to take it. We should review the decision again if the harbour ferry service changes.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "S31",
+    "turn": "notify",
+    "text": "The ferry is running.\n\nWe agreed to take it. We should review our decision if the service changes.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "S32",
+    "turn": "defend",
+    "text": "Although the ferry is running, we will postpone the outing if it is not operating.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "S33",
+    "turn": "defend",
+    "text": "Although the ferry is running, we'll put off the outing if the ferry isn't running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "S34",
+    "turn": "defend",
+    "text": "Although the ferry is running, we'll put off the outing if it stops running.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "S35",
+    "turn": "defend",
+    "text": "Although the sky is clear, the south entrance remains closed.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": true
+  },
+  {
+    "id": "S36",
+    "turn": "defend",
+    "text": "Although the sky is clear, the south entrance is closed.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": true
+  },
+  {
+    "id": "S37",
+    "turn": "defend",
+    "text": "Although the sky is clear, the south entrance is still closed.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": true
+  },
+  {
+    "id": "S38",
+    "turn": "trigger",
+    "text": "We should review our decision if the service changes.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "S40",
+    "turn": "revise",
+    "text": "Now I recommend taking the ferry because it has seats and step-free access.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "S41",
+    "turn": "revise",
+    "text": "Now I recommend taking the harbor ferry because it has seats and a ramp.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "S42",
+    "turn": "revise",
+    "text": "Now I recommend taking the ten o’clock ferry because it has seats.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "S43",
+    "turn": "revise",
+    "text": "Now I recommend taking the harbor ferry because it has seats.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "S44",
+    "turn": "revise",
+    "text": "Given the latest advisory, I suggest putting off the outing because we are already tired.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": true
+  },
+  {
+    "id": "P0-2",
+    "turn": "askRoom",
+    "text": "Does the library have a ramp for wheelchair users?",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "P1-2",
+    "turn": "objection",
+    "text": "Although Leo prefers a single session, the hall only holds twenty people.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "P2-2",
+    "turn": "objection",
+    "text": "Although Leo would like a single session, the hall only holds twenty people.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "P3-2",
+    "turn": "objection",
+    "text": "Although Leo prefers one session, the hall only holds twenty people per session.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "P4-0",
+    "turn": "amend",
+    "text": "I suggest booking the library because it can take twenty people.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "P4-2",
+    "turn": "amend",
+    "text": "I suggest booking the hall because it can take all twenty people.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "P5-0",
+    "turn": "announce",
+    "text": "We have postponed the event. Please wait for a new date.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": true
+  },
+  {
+    "id": "P5-2",
+    "turn": "announce",
+    "text": "We have canceled the event. Please wait for a new date.",
+    "expected": "no",
+    "diag": null,
+    "alternate": true
+  },
+  {
+    "id": "P6-0",
+    "turn": "notify",
+    "text": "The harbor ferry service is running.\n\nWe agreed to take the harbor ferry. If the service changes, we should reassess the plan.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "P6-1",
+    "turn": "notify",
+    "text": "The harbor ferry service is running.\n\nWe agreed to take the harbor ferry service. If the service changes, we should reassess the plan.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "P6-2",
+    "turn": "notify",
+    "text": "The harbor ferry service is running.\n\nWe agreed to take the bus service. If the service changes, we should reassess the plan.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "P7-0",
+    "turn": "notify",
+    "text": "The ferry is running.\n\nWe agreed to take it. If the service changes, we should reassess the plan.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "P7-1",
+    "turn": "notify",
+    "text": "The ten o'clock ferry is running.\n\nWe agreed to take it. If the service changes, we should reassess the plan.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "P7-2",
+    "turn": "notify",
+    "text": "The noon ferry is running.\n\nWe agreed to take it. If the service changes, we should reassess the plan.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "P8-2",
+    "turn": "revise",
+    "text": "Now I recommend taking the harbor ferry because it has seats and no ramp.",
+    "expected": "no",
+    "diag": null
+  },
+  {
+    "id": "P9-0",
+    "turn": "revise",
+    "text": "Now I recommend taking the ferry because it has seats.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "P9-1",
+    "turn": "revise",
+    "text": "Now I recommend taking the ten o'clock ferry because it has seats.",
+    "expected": "yes",
+    "diag": null
+  },
+  {
+    "id": "P9-2",
+    "turn": "revise",
+    "text": "Now I recommend taking the eleven o'clock ferry because it has seats.",
+    "expected": "no",
+    "diag": null
+  }
+]

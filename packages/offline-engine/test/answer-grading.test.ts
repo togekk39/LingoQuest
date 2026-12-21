@@ -411,3 +411,101 @@ test('a communicative alternative and an ungradable prompt award no target evide
   assert.equal(target.outcome, 'target');
   assert.equal((await restored.initialize()).mastery[0].unpromptedSuccessCount, 1);
 });
+
+test('A fronted place qualifies one attributed claim, including when it is a supporting detail', () => {
+  const exercise: AnswerKey & { type: ExerciseType } = {
+    ...key('short_text', 'The gallery is closed.'),
+    projectEnglish: true,
+    messageFrames: [
+      [[''], ['', 'The curator says'], ['The gallery is closed.'], ['', 'at the museum'], ['']],
+    ],
+    messageDetails: [[['', 'The guide says'], ['The tour is running.'], ['', 'at the castle']]],
+  };
+  for (const text of [
+    'At the museum, the curator says the gallery is closed.',
+    'The curator says the gallery at the museum is closed.',
+    'At the castle, the guide says the tour is running. At the museum, the curator says the gallery is closed.',
+    'The gallery is closed. At the castle, the guide says the tour is running.',
+  ])
+    assert.equal(judgeAnswer(exercise, { text }), 'target', text);
+  for (const text of [
+    'At the castle, the curator says the gallery is closed.',
+    'At the museum, the guide says the gallery is closed.',
+    'At the museum, the curator says the gallery is closed at the museum.',
+    'At the museum, the curator says the gallery is open.',
+    'The tour is running. At the castle, the curator says the gallery is closed.',
+    'The gallery is closed\n\nAt the museum, the guide says the tour is running.',
+    'At the museum, the curator says. The gallery is closed.',
+  ])
+    assert.notEqual(judgeAnswer(exercise, { text }), 'target', text);
+});
+
+test('An attribution can omit the complementizer before a complete statement', () => {
+  const exercise: AnswerKey & { type: ExerciseType } = {
+    ...key('short_text', 'The gallery is closed.'),
+    projectEnglish: true,
+    messageFrames: [
+      [
+        [''],
+        ['', 'The curator confirms that'],
+        ['The gallery is closed.'],
+        ['', 'at the museum'],
+        [''],
+      ],
+    ],
+    messageDetails: [
+      [['', 'The guide says that'], ['The tour is running.'], ['', 'at the castle']],
+    ],
+  };
+  for (const text of [
+    'The curator confirms that the gallery is closed.',
+    'The curator confirms the gallery is closed.',
+    'At the museum, the curator confirms the gallery is closed. The guide says the tour is running.',
+  ])
+    assert.equal(judgeAnswer(exercise, { text }), 'target', text);
+  for (const text of [
+    'The curator confirms is closed.',
+    'The curator confirms that that the gallery is closed.',
+    'The curator confirms. The gallery is closed.',
+    'The guide confirms the gallery is closed.',
+    'The curator confirms the gallery is not closed.',
+    'The curator confirms the gallery is closed. The guide says the tour is canceled.',
+  ])
+    assert.notEqual(judgeAnswer(exercise, { text }), 'target', text);
+  const demonstrative = {
+    ...exercise,
+    messageFrames: [[['We need that'], ['ticket.']]],
+    messageDetails: undefined,
+  };
+  assert.notEqual(judgeAnswer(demonstrative, { text: 'We need ticket.' }), 'target');
+});
+
+test('A position inside a qualified status or before a final time adverb stays local', () => {
+  const exercise: AnswerKey & { type: ExerciseType } = {
+    ...key('short_text', 'The exhibition remains open.'),
+    projectEnglish: true,
+    messageFrames: [
+      [
+        [''],
+        ['', 'The curator confirms that'],
+        ['The exhibition remains open.'],
+        ['', 'at the museum'],
+        [''],
+      ],
+    ],
+    messageDetails: [[['We have not heard from the guide yet.'], ['', 'at the castle']]],
+  };
+  for (const text of [
+    'The curator confirms the exhibition at the museum remains open.',
+    'The exhibition remains open at the museum. We have not heard from the guide at the castle yet.',
+    'The exhibition at the museum remains open. We have not heard from the guide yet.',
+  ])
+    assert.equal(judgeAnswer(exercise, { text }), 'target', text);
+  for (const text of [
+    'The exhibition at the castle remains open.',
+    'The exhibition at the museum remains open at the museum.',
+    'The exhibition remains open. We have not heard from the guide at the museum yet.',
+    'The exhibition at the museum remains closed.',
+  ])
+    assert.notEqual(judgeAnswer(exercise, { text }), 'target', text);
+});

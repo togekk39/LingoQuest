@@ -1,3 +1,11 @@
+import { sydneyChapter, sydneyPractice } from '../content/source/sydney-missions';
+import { sydneyAdventure } from '../content/source/sydney-story';
+import { sydneyDefinitions, units as sydneyUnits } from '../content/source/sydney-lessons';
+import {
+  challenges as sydneyChallenges,
+  dependencies as sydneyDependencies,
+} from '../content/source/sydney-challenges';
+import sydneyReview from '../content/source/sydney-rpg-review.json';
 import { tokyoChapter, tokyoPractice } from '../content/source/tokyo-missions';
 import { tokyoAdventure } from '../content/source/tokyo-story';
 import { tokyoDefinitions, units as tokyoUnits } from '../content/source/tokyo-lessons';
@@ -542,6 +550,25 @@ export const londonStory = {
   },
 };
 
+export const sydneyStory = {
+  chapter: sydneyChapter,
+  adventure: sydneyAdventure,
+  practice: sydneyPractice,
+  supportingLessons: sydneyUnits.map(({ lesson }) => lesson),
+  challenges: sydneyChallenges,
+  audit: {
+    teaching: sydneyReview.teaching,
+    assessments: sydneyReview.assessments,
+    definitions: sydneyDefinitions,
+    challenges: Object.fromEntries(
+      Object.entries(sydneyReview.challenges).map(([id, digest]) => [
+        id,
+        { digest, requires: sydneyDependencies[id] },
+      ]),
+    ),
+  },
+};
+
 export const tokyoStory = {
   chapter: tokyoChapter,
   adventure: tokyoAdventure,
@@ -638,6 +665,7 @@ export const parisStory = {
 };
 
 type AuthoredAdventure =
+  | typeof sydneyStory
   | typeof tokyoStory
   | typeof singaporeStory
   | typeof cairoStory
@@ -819,6 +847,16 @@ export const chapterAdventures = new Map<
       identityDeclarations: torontoDefinitions,
       properNames: ['Toronto', 'Canada', 'T', 'A', 'B', 'C', 'D'],
       phrases: adventurePhrases(torontoStory),
+    },
+  ],
+  [
+    sydneyChapter.id,
+    {
+      story: sydneyStory,
+      productionVoice: true,
+      identityDeclarations: sydneyDefinitions,
+      properNames: ['Sydney', 'Bondi', 'Circular Quay', 'Sam', 'Luz', 'May', 'Mia', 'Leo'],
+      phrases: adventurePhrases(sydneyStory),
     },
   ],
   [

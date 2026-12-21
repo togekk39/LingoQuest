@@ -96,6 +96,7 @@ test('the atlas and offline cards use the rebalanced route without promoting his
       name: 'Sídney',
       previous: 'Hobart',
       position: [151.2093, -33.8688],
+      storyRevision: 30,
     },
   ];
   const legacy: ChapterCatalog = await (
@@ -176,6 +177,46 @@ test('the atlas and offline cards use the rebalanced route without promoting his
       ).json();
       expect(chapterMaterialRevision(previousPack)).toBe(20);
       expect(previousPack.lesson).toEqual(revised.lesson);
+    }
+    if (id === 'australia') {
+      const previous: ChapterPack = await (
+        await request.get('/chapter-packs/23/australia.json')
+      ).json();
+      expect(previous.story?.chapter.revision).toBe(23);
+      expect(chapterMaterialRevision(revised)).toBe(30);
+      const core29: ChapterPack = await (
+        await request.get('/chapter-packs/29/australia.json')
+      ).json();
+      expect(chapterMaterialRevision(core29)).toBe(29);
+      expect(core29.lesson).toEqual(revised.lesson);
+      const core28: ChapterPack = await (
+        await request.get('/chapter-packs/28/australia.json')
+      ).json();
+      expect(chapterMaterialRevision(core28)).toBe(28);
+      expect(core28.lesson).toEqual(revised.lesson);
+      const core27: ChapterPack = await (
+        await request.get('/chapter-packs/27/australia.json')
+      ).json();
+      expect(chapterMaterialRevision(core27)).toBe(27);
+      expect(core27.lesson).toEqual(revised.lesson);
+      const core26: ChapterPack = await (
+        await request.get('/chapter-packs/26/australia.json')
+      ).json();
+      expect(chapterMaterialRevision(core26)).toBe(26);
+      expect(core26.lesson).toEqual(revised.lesson);
+      const last: ChapterPack = await (
+        await request.get('/chapter-packs/25/australia.json')
+      ).json();
+      expect(chapterMaterialRevision(last)).toBe(25);
+      expect(last.lesson).toEqual(revised.lesson);
+      const prior: ChapterPack = await (
+        await request.get('/chapter-packs/24/australia.json')
+      ).json();
+      expect(chapterMaterialRevision(prior)).toBe(24);
+      expect(prior.lesson).toEqual(revised.lesson);
+      expect(chapterReferenceRevision(previous)).toBe(19);
+      expect(chapterReferenceRevision(revised)).toBe(19);
+      expect(revised.lesson).toEqual(previous.lesson);
     }
     if (id === 'new-york') {
       expect(chapterMaterialRevision(revised)).toBe(23);

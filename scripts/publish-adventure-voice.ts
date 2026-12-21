@@ -1,3 +1,4 @@
+import { format } from 'prettier';
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -275,7 +276,10 @@ export async function publishAdventureVoice(
     manifest,
     retainPreviousCore ? previous.chunks : undefined,
   );
-  const body = json(manifest);
+  const body =
+    catalogVersion >= 41
+      ? await format(json(manifest), { filepath: 'manifest.json', printWidth: 100 })
+      : json(manifest);
   const reference: VoicePackReference = {
     id: chapterId,
     revision: voiceRevision,

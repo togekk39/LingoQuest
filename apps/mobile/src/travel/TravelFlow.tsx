@@ -16,6 +16,7 @@ import {
   View,
   type ImageSourcePropType,
 } from 'react-native';
+import { RiskBoard } from './RiskBoard';
 import { GalleryBoard } from './GalleryBoard';
 import { FollowupNotes } from './FollowupNotes';
 import { BriefingNotes } from './BriefingNotes';
@@ -322,14 +323,14 @@ export function TravelFlow({
     if (!embedded.translationsVisible) markTranslationShown();
     embedded.onToggleTranslation();
   }
+  const speakingReference = step.type === 'speak' ? (current.riskModel ?? step.phrase) : '';
   const speakingText =
     step.type === 'speak'
       ? personalResponse && playerName
         ? `${step.phrase} ${playerName}.`
-        : step.phrase
+        : speakingReference
       : '';
   const speakingTemplate = personalResponse && !playerName;
-  const speakingReference = step.type === 'speak' ? step.phrase : '';
   const openSpeech =
     step.type === 'speak' &&
     !step.response &&
@@ -398,9 +399,17 @@ export function TravelFlow({
     (embedded ||
       step.storyReplies ||
       scenarioTurn ||
-      (['new-york', 'toronto', 'london', 'paris', 'rome', 'cairo', 'singapore', 'tokyo'].includes(
-        chapter.id,
-      ) &&
+      ([
+        'new-york',
+        'toronto',
+        'london',
+        'paris',
+        'rome',
+        'cairo',
+        'singapore',
+        'tokyo',
+        'australia',
+      ].includes(chapter.id) &&
         step.storyReply))
       ? travelStoryReply(step, current)
       : undefined;
@@ -556,15 +565,18 @@ export function TravelFlow({
   function saveDraft(next: ExerciseAnswer) {
     const token = current.token;
     writes.current = writes.current
-      .then(() =>
-        api<TravelState>(travelPath, {
+      .then(() => {
+        // Each edit is a full snapshot. Skip superseded edits still waiting to start.
+        // Cada edición contiene el borrador completo. Omite las ediciones pendientes ya reemplazadas.
+        if (next !== latestDraft.current) return;
+        return api<TravelState>(travelPath, {
           action: 'draft',
           token,
           answer: next,
-        } satisfies TravelOperation),
-      )
+        } satisfies TravelOperation);
+      })
       .then((travel) => {
-        if (travel.active?.token === token && !travel.active.result) {
+        if (travel?.active?.token === token && !travel.active.result) {
           savedDraft.current = travel.active.answer;
           setError('');
         }
@@ -665,7 +677,14 @@ export function TravelFlow({
     if (!canSubmit || current.finished || current.result || actionInFlight.current) return;
     Keyboard.dismiss();
     stop();
-    void act({ action: 'answer', token: current.token, answer: latestDraft.current });
+    void act({
+      action: 'answer',
+      token: current.token,
+      answer: latestDraft.current,
+      ...(step.type === 'exercise' &&
+        step.audio &&
+        step.transcript && { showTranscriptOnFeedback: true }),
+    });
   }
   const footer = current.finished ? (
     <Action
@@ -788,15 +807,17 @@ export function TravelFlow({
         result={
           selfCheck
             ? { ...current.result, acceptedAnswer: step.exercise.acceptedAnswers[0] }
-            : tokenLabel
-              ? {
-                  ...current.result,
-                  acceptedAnswer: current.result.acceptedAnswer?.replace(
-                    '[tu nombre]',
-                    () => playerName!,
-                  ),
-                }
-              : current.result
+            : current.answerShown && current.riskModel
+              ? { ...current.result, acceptedAnswer: current.riskModel }
+              : tokenLabel
+                ? {
+                    ...current.result,
+                    acceptedAnswer: current.result.acceptedAnswer?.replace(
+                      '[tu nombre]',
+                      () => playerName!,
+                    ),
+                  }
+                : current.result
         }
         exercise={step.exercise}
         selfCheck={selfCheck}
@@ -806,20 +827,27 @@ export function TravelFlow({
             : current.answer
         }
       />
-      {(chapter.id === 'tokyo' || chapter.id === 'singapore') &&
+      {['tokyo', 'australia', 'singapore'].includes(chapter.id) &&
         (step.exercise.passage ||
-          step.exercise.projectEnglish ||
+          (step.exercise.projectEnglish && (!step.riskTurn || current.riskModel)) ||
           step.exercise.timelineEnglish ||
           step.exercise.ungradable) && (
           <Action
             journal
             secondary
-            onPress={() =>
-              void play(step.exercise.passage ?? step.exercise.acceptedAnswers[0], {
-                purpose: 'grammar-example',
-                characterId: 'narrator',
-              })
-            }
+            disabled={busy}
+            onPress={async () => {
+              const phrase =
+                step.exercise.passage ??
+                (step.riskTurn ? current.riskModel : step.exercise.acceptedAnswers[0]);
+              if (!phrase) return;
+              if (
+                current.riskModel &&
+                !(await act({ action: 'revealModel', token: current.token }))
+              )
+                return;
+              void play(phrase, { purpose: 'grammar-example', characterId: 'narrator' });
+            }}
           >
             {step.exercise.passage ? 'Escuchar la lectura' : 'Escuchar un modelo'}
           </Action>
@@ -890,6 +918,27 @@ export function TravelFlow({
           <Label style={{ flex: 1 }}>Retomamos donde lo dejaste. {mission.objective}</Label>
         </JournalLeaf>
       )}
+      {current.risk &&
+        !current.finished &&
+        !prerequisiteBlocked &&
+        step.type === 'exercise' &&
+        chapter.riskSources && (
+          <RiskBoard
+            sources={chapter.riskSources}
+            state={current.risk}
+            turn={step.riskTurn}
+            onSwitch={
+              !busy &&
+              !current.result &&
+              !current.hint &&
+              !current.retry &&
+              !current.prerequisitePrepared
+                ? (personId) =>
+                    void act({ action: 'scenarioSpeaker', token: current.token, personId })
+                : undefined
+            }
+          />
+        )}
       {current.gallery &&
         !current.finished &&
         !prerequisiteBlocked &&
@@ -1434,6 +1483,7 @@ export function TravelFlow({
                 step.speech ? !!step.speech.allowSystemRecognition : openSpeech || undefined
               }
               referenceText={speakingReference}
+              referencePurpose={current.riskModel ? 'grammar-example' : 'pronunciation'}
               evidenceScope={{
                 source: inline ? 'story' : 'study',
                 materialId: mission.id,
@@ -1446,7 +1496,11 @@ export function TravelFlow({
               }}
               onStopReference={stop}
               acceptedPhrases={step.acceptedPhrases}
-              exampleLabel={step.exampleLabel}
+              exampleLabel={
+                step.id === 'sydney-event-speak' && current.risk?.eventFinal === 'postpone'
+                  ? 'Cómo empezar a defender el aplazamiento'
+                  : step.exampleLabel
+              }
               matchesTranscript={
                 personalResponse
                   ? (text) => matchesPersonalIntroduction(text, playerName)
@@ -1464,7 +1518,7 @@ export function TravelFlow({
               feedback={
                 step.learning.conceptId === 'introduction'
                   ? (transcript) => introductionFeedback(transcript, playerName)
-                  : (transcript) => drillFeedback(transcript, step.phrase)
+                  : (transcript) => drillFeedback(transcript, speakingReference)
               }
             />
           </>
@@ -1476,7 +1530,9 @@ export function TravelFlow({
         <Text accessibilityRole="alert" style={f.quiet}>
           {speechMessage}
         </Text>
-      ) : inline && word && (chapter.followup || chapter.id === 'tokyo') ? (
+      ) : inline &&
+        word &&
+        (chapter.followup || chapter.id === 'tokyo' || chapter.id === 'australia') ? (
         <View accessible={false} style={{ height: f.quiet.lineHeight }} />
       ) : null}
     </>

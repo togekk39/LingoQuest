@@ -597,6 +597,7 @@ function verifyAdventure(
       'cairo',
       'singapore',
       'tokyo',
+      'australia',
     ].includes(pack.chapterId);
   const hongKongReviewEntries = new Map([
     [hongKongTargets.compare.id, 'hong-kong-compare'],
@@ -619,7 +620,7 @@ function verifyAdventure(
     priorTeaching: !isHome && independentEntries ? new Set() : priorTeaching,
     properNames,
     independentEntries,
-    ...(['toronto', 'london', 'paris', 'rome', 'cairo', 'singapore', 'tokyo'].includes(
+    ...(['toronto', 'london', 'paris', 'rome', 'cairo', 'singapore', 'tokyo', 'australia'].includes(
       pack.chapterId,
     ) && {
       practiceMission: (step: TravelExerciseStep) => {
@@ -887,7 +888,7 @@ async function verifyPublishedContent(
       }
       if (missionObjectives.length)
         assert.deepEqual(
-          (['london', 'paris', 'rome', 'cairo', 'singapore', 'tokyo'].includes(id)
+          (['london', 'paris', 'rome', 'cairo', 'singapore', 'tokyo', 'australia'].includes(id)
             ? [...new Set(missionObjectives)]
             : missionObjectives
           ).sort(),
@@ -1092,7 +1093,16 @@ async function main() {
     console.log('Planned focal entries / Entradas clave previstas:', focalEntries);
   }
   await verifyPrerequisiteAnnotations(plan);
-  for (const chapterId of ['toronto', 'london', 'paris', 'rome', 'cairo', 'singapore', 'tokyo']) {
+  for (const chapterId of [
+    'toronto',
+    'london',
+    'paris',
+    'rome',
+    'cairo',
+    'singapore',
+    'tokyo',
+    'australia',
+  ]) {
     const story = chapterAdventures.get(chapterId)!.story;
     assert.ok('supportingLessons' in story);
     for (const lesson of story.supportingLessons) {

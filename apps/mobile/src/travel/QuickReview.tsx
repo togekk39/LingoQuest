@@ -120,7 +120,9 @@ export function QuickReview({
       const next = await api<QuickReviewResponse | null>(path, {
         action,
         token: review.token,
-        ...(action === 'answer' ? { answer } : {}),
+        ...(action === 'answer'
+          ? { answer, ...(review.transcriptText && { showTranscriptOnFeedback: true }) }
+          : {}),
         ...(playback && { playback }),
       });
       if (
@@ -204,7 +206,9 @@ export function QuickReview({
         !waiting && review?.result && exercise ? (
           <>
             <AnswerFeedback result={review.result} exercise={exercise} answer={answer} />
-            {(voiceChapterId === 'singapore' || voiceChapterId === 'tokyo') &&
+            {(voiceChapterId === 'singapore' ||
+              voiceChapterId === 'tokyo' ||
+              voiceChapterId === 'australia') &&
               (exercise.passage || (!exercise.options && review.result.acceptedAnswer)) && (
                 <Action
                   journal

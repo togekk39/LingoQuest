@@ -124,9 +124,17 @@ export function matchProductionVoice(
   });
   const exactContext =
     recordingContext ??
-    (['new-york', 'toronto', 'london', 'paris', 'rome', 'cairo', 'singapore', 'tokyo'].includes(
-      chapterId,
-    ) && requirement.category === 'npc-reply'
+    ([
+      'new-york',
+      'toronto',
+      'london',
+      'paris',
+      'rome',
+      'cairo',
+      'singapore',
+      'tokyo',
+      'australia',
+    ].includes(chapterId) && requirement.category === 'npc-reply'
       ? context
       : undefined);
   if (match && (!exactContext || match.asset.context === exactContext)) return match;
@@ -320,7 +328,7 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
         recordingContext: voice.context,
       });
     }
-    if (chapterId === 'singapore' || chapterId === 'tokyo') {
+    if (['singapore', 'tokyo', 'australia'].includes(chapterId)) {
       for (const step of [
         ...story.chapter.missions.flatMap((m) => m.steps.filter((s) => s.type === 'exercise')),
         ...story.practice,
@@ -330,9 +338,49 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
           exercise.passage ??
           (exercise.timelineEnglish ||
           exercise.projectEnglish ||
-          (chapterId === 'tokyo' && exercise.ungradable)
+          (['tokyo', 'australia'].includes(chapterId) && exercise.ungradable)
             ? exercise.acceptedAnswers[0]
             : undefined);
+        if (
+          chapterId === 'australia' &&
+          step.riskTurn &&
+          [
+            'dispatch',
+            'propose',
+            'revise',
+            'defend',
+            'notify',
+            'move',
+            'objection',
+            'amend',
+            'announce',
+          ].includes(step.riskTurn)
+        )
+          for (const [index, alternative] of exercise.acceptedAnswers.slice(1).entries())
+            add(
+              step.id + '/alternative/' + index,
+              alternative,
+              'teaching',
+              'TravelFlow',
+              'authored-only',
+              { category: 'grammar-example' },
+            );
+        if (
+          chapterId === 'australia' &&
+          (step.id === 'sydney-notify' || step.id === 'sydney-amend')
+        )
+          add(
+            step.id === 'sydney-notify'
+              ? 'sydney-absent-speak/ferry'
+              : 'sydney-event-speak/postpone',
+            exercise.acceptedAnswers[step.id === 'sydney-notify' ? 0 : 1],
+            'teaching',
+            'TravelFlow',
+            'authored-only',
+            {
+              category: 'grammar-example',
+            },
+          );
         if (phrase)
           add(
             step.id + '/example',
@@ -410,6 +458,7 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
               'cairo',
               'singapore',
               'tokyo',
+              'australia',
             ].includes(chapterId)
           )
             assert.ok(recording, `Missing designated recording: ${chapterId}/${step.id}`);
@@ -431,6 +480,7 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
               'cairo',
               'singapore',
               'tokyo',
+              'australia',
             ].includes(chapterId) && {
               context: step.id,
             }),
@@ -448,6 +498,7 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
               'cairo',
               'singapore',
               'tokyo',
+              'australia',
             ].includes(chapterId) && {
               context: step.id,
             }),
@@ -479,6 +530,7 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
             'cairo',
             'singapore',
             'tokyo',
+            'australia',
           ].includes(chapterId)
         )
           assert.ok(recording, `Missing designated recording: ${chapterId}/${id}`);

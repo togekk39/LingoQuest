@@ -3,7 +3,12 @@ import React, { useEffect } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { chapter } from '@lingoquest/offline-engine';
 import type { CourseLesson } from '@lingoquest/course-pack';
-import type { Answer, AttemptResult, PublicExercise } from '@lingoquest/contracts';
+import {
+  feedbackExample,
+  type Answer,
+  type AttemptResult,
+  type PublicExercise,
+} from '@lingoquest/contracts';
 import { Lightbulb, Sparkles, Volume2 } from 'lucide-react-native';
 import { useFeatureStyles } from './FeatureUI';
 import { Celebration, MotionEntrance, MotionPressable } from '../motion';
@@ -307,6 +312,7 @@ export function AnswerFeedback({
   const { colors: palette, tone } = useTheme();
   const s = useStyles();
   const f = useFeatureStyles();
+  const example = feedbackExample(result);
   const feedbackTitle = selfCheck
     ? 'Revisa tu respuesta'
     : result.identityMismatch
@@ -371,14 +377,14 @@ export function AnswerFeedback({
             </Text>
           </View>
         )}
-        {result.acceptedAnswer && !result.correct && (
+        {example && (
           <Text style={s.accepted}>
             {selfCheck
               ? 'Modelo para comparar:'
               : result.communicationOnly
                 ? 'Ejemplo de la forma practicada:'
                 : 'Una respuesta posible:'}{' '}
-            {result.acceptedAnswer}
+            {example}
           </Text>
         )}
         <Text style={[f.body, { color: palette.ink }]}>{result.feedbackEs}</Text>

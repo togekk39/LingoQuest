@@ -438,3 +438,170 @@ npm run voices:verify
 npm run packs:chapters -- --verify
 npm run tokyo:verify
 ```
+
+### Sydney · Catalog v41
+
+Use the candidate code and pinned Kokoro environment in a staging tree with v40 as its last catalog. Keep Australia reference 19 and Voice 2 records. Render only requests without a compatible recording. For a split render, supply the candidate directories together to the publisher. See [Sydney validation](PHASE_5D_SYDNEY_VALIDATION.md).
+
+```sh
+CHAPTER_PACK_REVISION=20 npm run packs:chapters -- --chapter=australia --core-only
+npm run --silent voices:audit -- --requirements --staged-sydney=apps/mobile/public/chapter-packs/20/australia.json > work/sydney.json
+node -e "console.log(JSON.stringify(require('./work/sydney.json').filter(r=>!r.previousAssetSha256)))" > work/render-sydney.json
+python3 -B scripts/render-voice.py --models-dir work/models --requirements work/render-sydney.json --output work/sydney-candidates
+npx tsx scripts/publish-sydney-voice.ts work/sydney.json work/sydney-candidates
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+npm run sydney:verify
+```
+
+### Sydney · Catalog v42
+
+Use `e81794c2` to reproduce v41. For v42, stage the published assets through v41 with the Phase 5D-5A.1 code. The publisher checks all 649 requests before reusing the 11 audio chunks. Only the core, manifest and Australia catalog entry change. The reference card stays at revision 19. See [Sydney validation](PHASE_5D_SYDNEY_VALIDATION.md).
+
+```sh
+CHAPTER_PACK_REVISION=21 npm run packs:chapters -- --chapter=australia --core-only
+npx tsx scripts/publish-compatible-voice.ts australia 21 4
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+npm run sydney:verify
+```
+
+### Sydney · Catalog v43
+
+Use `85cd9cef` to reproduce v42. For v43, stage the published assets through v42 with the Phase 5D-5A.2 code. Core 22 keeps the revision 19 card. Voice 5 validates 650 requests and reuses the 11 Voice 4 chunks. The spoken ferry update uses the existing recording of the agreement. Only the Australia catalog entry changes. See [Sydney validation](PHASE_5D_SYDNEY_VALIDATION.md).
+
+```sh
+CHAPTER_PACK_REVISION=22 npm run packs:chapters -- --chapter=australia --core-only
+npx tsx scripts/publish-compatible-voice.ts australia 22 5
+npm run voices:audit
+npx tsx scripts/sydney-validation.ts
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+npm run sydney:verify
+```
+
+### Sydney · Catalog v44
+
+Use `cd308421` to reproduce v43. For v44, stage the published assets through v43 with the Phase 5D-5A.3 code. Core 23 keeps the revision 19 card. Voice 6 validates 651 requests and reuses all 11 Voice 5 chunks. The event speaking exercise uses the recorded postponement proposal when appropriate. Only the Australia catalog entry changes. See [Sydney validation](PHASE_5D_SYDNEY_VALIDATION.md).
+
+```sh
+CHAPTER_PACK_REVISION=23 npm run packs:chapters -- --chapter=australia --core-only
+npx tsx scripts/publish-compatible-voice.ts australia 23 6
+npm run voices:audit
+npx tsx scripts/sydney-validation.ts
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+npm run sydney:verify
+```
+
+### Sydney · Catalog v45
+
+Use `6205d607` to reproduce v44. For v45 stage the assets through v44 with Phase 5D-5A.5 code. Only Australia changes. Core 24 adds supporting clauses to answer frames. Voice 7 extends compatibility with identical audio files and aliases. Reference 19 remains the original card. Keep all earlier files. See [validation](PHASE_5D_SYDNEY_VALIDATION.md).
+
+```sh
+CHAPTER_PACK_REVISION=24 npm run packs:chapters -- --chapter=australia --core-only
+npx tsx scripts/publish-compatible-voice.ts australia 24 7
+npm run voices:audit
+npx tsx scripts/sydney-validation.ts
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+npm run sydney:verify
+```
+
+### Sydney · Catalog v46
+
+Commit `66224f62` reproduces v45. To build v46, use Phase 5D-5A.7 code with the published files through v45. Core 25 retains reference card 19. Voice 8 supports cores 19 through 25 using the same 11 audio chunks. Only the Australia entry changes. Keep all published versions. See [verification](PHASE_5D_SYDNEY_VALIDATION.md).
+
+```sh
+CHAPTER_PACK_REVISION=25 npm run packs:chapters -- --chapter=australia --core-only
+npx tsx scripts/publish-compatible-voice.ts australia 25 8
+npm run voices:audit
+npx tsx scripts/sydney-validation.ts
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+npm run sydney:verify
+```
+
+### Sydney · Catalog v47
+
+Commit `6ce89970` reproduces v46. Use Phase 5D-5A.8 with the published files through v46 to build v47. Only the Australia entry changes. Core 26 retains reference card 19. Voice 9 reuses all 11 chunks across cores 19 through 26. Keep all earlier files. See [verification](PHASE_5D_SYDNEY_VALIDATION.md).
+
+```sh
+CHAPTER_PACK_REVISION=26 npm run packs:chapters -- --chapter=australia --core-only
+npx tsx scripts/publish-compatible-voice.ts australia 26 9
+npm run voices:audit
+npx tsx scripts/sydney-validation.ts
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+npm run sydney:verify
+```
+
+### Sydney · Catalog v48
+
+Commit `606c7ef1` reproduces v47. Use Phase 5D-5A.9 with the published files through v47 to build v48. Only the Australia entry changes. Core 27 retains reference card 19. Voice 10 reuses all 11 chunks across cores 19 through 27. Keep all earlier files. See [verification](PHASE_5D_SYDNEY_VALIDATION.md).
+
+```sh
+CHAPTER_PACK_REVISION=27 npm run packs:chapters -- --chapter=australia --core-only
+npx tsx scripts/publish-compatible-voice.ts australia 27 10
+npm run voices:audit
+npx tsx scripts/sydney-validation.ts
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+npm run sydney:verify
+```
+
+### Sydney · Catalog v49
+
+Commit `9793dcbd` reproduces v48. Use Phase 5D-5A.10 with the published files through v48 to build v49. Only the Australia entry changes. Core 28 retains reference card 19. Voice 11 reuses all 11 chunks across cores 19 through 28. Keep all earlier files. See [verification](PHASE_5D_SYDNEY_VALIDATION.md).
+
+```sh
+CHAPTER_PACK_REVISION=28 npm run packs:chapters -- --chapter=australia --core-only
+npx tsx scripts/publish-compatible-voice.ts australia 28 11
+npm run voices:audit
+npx tsx scripts/sydney-validation.ts
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+npm run sydney:verify
+```
+
+### Sydney · Catalog v50
+
+Commit `f935df4b` reproduces v49. To generate v50, use Phase 5D-5A.11 code with published packs through v49 and the `PHASE_5D_SYDNEY_VOICE_QUALITY.json` report from that commit. Retain reference card 19 and all previous files. Set `MODELS` to the pinned production model directory and `CANDIDATES` to an empty directory. Voice 12 adds one grammar example and reuses all 11 Voice 11 chunks. Only the Australia entry changes. See [verification](PHASE_5D_SYDNEY_VALIDATION.md).
+
+```sh
+CHAPTER_PACK_REVISION=29 npm run packs:chapters -- --chapter=australia --core-only
+python3 -B scripts/render-voice.py --production --models-dir "$MODELS" --requirements content/voice/sydney-core29.json --output "$CANDIDATES"
+npx tsx scripts/publish-sydney-voice.ts --core29 content/voice/sydney-core29.json "$CANDIDATES"
+npm run voices:audit
+npx tsx scripts/sydney-validation.ts
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+npm run sydney:verify
+```
+
+### Sydney · Catalog v51
+
+Use Phase 5D-5A.12 code with the published packs through v50 from `c6cfd911`. Reference 19 stays fixed. Voice 13 adds Core 30 compatibility and reuses all Voice 12 chunks.
+
+```sh
+CHAPTER_PACK_REVISION=30 npm run packs:chapters -- --chapter=australia --core-only
+npx tsx scripts/publish-compatible-voice.ts australia 30 13
+npm run voices:audit
+npx tsx scripts/sydney-validation.ts
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+npm run sydney:verify
+```

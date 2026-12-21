@@ -1,3 +1,5 @@
+import { riskStateSchema, riskInquiries, type RiskState } from '@lingoquest/course-pack';
+import { beginRisk, evaluateRisk, isRiskInquiry, learnedRisk, riskModelIndex } from './risk';
 import { galleryStateSchema, galleryInquiries, type GalleryState } from '@lingoquest/course-pack';
 import { beginGallery, evaluateGallery, isGalleryInquiry, known } from './gallery';
 import { beginFollowup, evaluateFollowup, inquiry as followupInquiry, learned } from './followup';
@@ -140,10 +142,13 @@ const checkpointSchema = z
     retry: z.boolean().optional(),
     prerequisitePrepared: z.literal(true).optional(),
     result: savedResultSchema.optional(),
+    pausedRisk: riskStateSchema.optional(),
     pausedGallery: galleryStateSchema.optional(),
     pausedFollowup: followupStateSchema.optional(),
     inquiryDrafts: z
       .object({
+        map: draftAnswerSchema.optional(),
+        needs: draftAnswerSchema.optional(),
         board: draftAnswerSchema.optional(),
         absence: draftAnswerSchema.optional(),
         approval: draftAnswerSchema.optional(),
@@ -183,6 +188,7 @@ export const travelStateSchema = z
     planHistory: z.record(planScenarioStateSchema).optional(),
     preparationHistory: z.record(preparationScenarioStateSchema).optional(),
     agreements: z.record(serviceAgreementSchema).optional(),
+    risk: riskStateSchema.optional(),
     gallery: galleryStateSchema.optional(),
     followup: followupStateSchema.optional(),
     briefing: briefingStateSchema.optional(),
@@ -201,6 +207,8 @@ export type TravelState = z.infer<typeof travelStateSchema> & {
 };
 export type TravelCheckpoint = z.infer<typeof checkpointSchema> & {
   prerequisiteInstruction?: Pick<ReviewInstruction, 'sections'>;
+  risk?: RiskState;
+  riskModel?: string;
   gallery?: GalleryState;
   followup?: FollowupState;
   briefing?: BriefingState;
@@ -312,6 +320,7 @@ const operationSchema = z.discriminatedUnion('action', [
         'hint',
         'transcript',
         'listenWithHelp',
+        'revealModel',
         'retry',
         'dismiss',
         'prepare',
@@ -327,7 +336,14 @@ const operationSchema = z.discriminatedUnion('action', [
       translationShown: z.boolean().optional(),
     })
     .strict(),
-  z.object({ action: z.literal('answer'), token: z.string(), answer: answerSchema }).strict(),
+  z
+    .object({
+      action: z.literal('answer'),
+      token: z.string(),
+      answer: answerSchema,
+      showTranscriptOnFeedback: z.boolean().optional(),
+    })
+    .strict(),
   z
     .object({ action: z.literal('speak'), token: z.string(), practice: speechPracticeSchema })
     .strict(),
@@ -596,7 +612,7 @@ export function updateTravel(
       return;
     if (!canStartTravelMission(travel, input.missionId, chapter, studySnapshot)) return;
     if (
-      (chapter.id === 'tokyo' || chapter.followup) &&
+      (chapter.riskSources || chapter.id === 'tokyo' || chapter.followup) &&
       !studySnapshot &&
       travel.completed[input.missionId]
     )
@@ -604,25 +620,33 @@ export function updateTravel(
     const paused = (travel.paused ??= {});
     if (current && !current.finished && current.contentRevision === chapter.revision)
       paused[current.missionId] =
-        studySnapshot && chapter.id === 'tokyo' && travel.gallery
-          ? { ...current, pausedGallery: travel.gallery }
-          : studySnapshot && chapter.followup && travel.followup
-            ? { ...current, pausedFollowup: travel.followup }
-            : studySnapshot && chapter.briefing && travel.briefing
-              ? { ...current, pausedBriefing: travel.briefing }
-              : studySnapshot && chapter.lodging && travel.lodging
-                ? { ...current, pausedLodging: travel.lodging }
-                : studySnapshot && chapter.museum && travel.visit
-                  ? { ...current, pausedVisit: travel.visit }
-                  : studySnapshot && chapter.transport && travel.journey
-                    ? { ...current, pausedJourney: travel.journey }
-                    : current;
+        studySnapshot && chapter.riskSources && travel.risk
+          ? { ...current, pausedRisk: travel.risk }
+          : studySnapshot && chapter.id === 'tokyo' && travel.gallery
+            ? { ...current, pausedGallery: travel.gallery }
+            : studySnapshot && chapter.followup && travel.followup
+              ? { ...current, pausedFollowup: travel.followup }
+              : studySnapshot && chapter.briefing && travel.briefing
+                ? { ...current, pausedBriefing: travel.briefing }
+                : studySnapshot && chapter.lodging && travel.lodging
+                  ? { ...current, pausedLodging: travel.lodging }
+                  : studySnapshot && chapter.museum && travel.visit
+                    ? { ...current, pausedVisit: travel.visit }
+                    : studySnapshot && chapter.transport && travel.journey
+                      ? { ...current, pausedJourney: travel.journey }
+                      : current;
     const saved = paused[input.missionId];
     travel.active =
       saved?.contentRevision === chapter.revision
         ? saved
         : checkpoint(chapter, input.missionId, entry, id());
     const next = travel.active;
+    if (chapter.riskSources && mission) {
+      if (studySnapshot && next.pausedRisk) {
+        travel.risk = next.pausedRisk;
+        delete next.pausedRisk;
+      } else if (!saved) travel.risk = beginRisk(mission, travel.risk, studySnapshot);
+    }
     if (chapter.id === 'tokyo' && mission) {
       if (studySnapshot && next.pausedGallery) {
         travel.gallery = next.pausedGallery;
@@ -795,6 +819,30 @@ export function updateTravel(
       : undefined;
   const inquiry = step.type === 'exercise' && step.scenarioTurn?.action === 'inquire';
   if (input.action === 'scenarioSpeaker') {
+    if (step.type === 'exercise' && isRiskInquiry(step.riskTurn) && travel.risk) {
+      const turn = riskInquiries.find((t) => t === input.personId);
+      if (
+        !turn ||
+        turn === step.riskTurn ||
+        current.result ||
+        current.hint ||
+        current.retry ||
+        current.prerequisitePrepared ||
+        learnedRisk(travel.risk, turn)
+      )
+        return;
+      const destination = mission.steps.findIndex(
+        (s) => s.type === 'exercise' && s.riskTurn === turn,
+      );
+      const drafts = { ...current.inquiryDrafts, [step.riskTurn]: current.answer };
+      if (destination >= 0)
+        travel.active = {
+          ...checkpoint(chapter, mission.id, destination, id(), current),
+          inquiryDrafts: drafts,
+          answer: drafts[turn] ?? {},
+        };
+      return;
+    }
     if (step.type === 'exercise' && isGalleryInquiry(step.galleryTurn) && travel.gallery) {
       const turn = galleryInquiries.find((t) => t === input.personId);
       if (
@@ -882,6 +930,7 @@ export function updateTravel(
   const skipKnown =
     input.action === 'skipKnown' &&
     step.type === 'exercise' &&
+    !step.riskTurn &&
     !step.galleryTurn &&
     !step.followupTurn &&
     !step.scenarioTurn &&
@@ -935,6 +984,7 @@ export function updateTravel(
         !/\S[\s\S]*\n\s*\n[\s\S]*\S/.test(input.answer.text ?? '')
       )
         return;
+      if (chapter.riskSources && step.exercise.ungradable && !input.answer.text?.trim()) return;
       if (step.audio && !current.audioPlayed && !current.transcript) return;
       const aids: LearningAid[] = [];
       if (current.hint) aids.push('hint');
@@ -958,6 +1008,9 @@ export function updateTravel(
                 route?.travelers.find(({ id }) => !routeState?.known.includes(id))?.id,
             )
           : undefined;
+      const risk = step.riskTurn
+        ? evaluateRisk(travel.risk, chapter.riskSources ?? [], step, input.answer, studySnapshot)
+        : undefined;
       const gallery = step.galleryTurn
         ? evaluateGallery(travel.gallery, step, input.answer, studySnapshot)
         : undefined;
@@ -1003,6 +1056,16 @@ export function updateTravel(
           listeningPrompt: step.audio,
           referenceAnswer: !!current.answerShown,
           retry: !!(current.retry || current.identityRetry),
+          ...(risk && {
+            scenarioVerdict: {
+              ...risk.verdict,
+              model:
+                travel.risk && !step.exercise.options
+                  ? (risk.verdict.model ??
+                    step.exercise.acceptedAnswers[riskModelIndex(travel.risk, step.riskTurn)])
+                  : undefined,
+            },
+          }),
           ...(gallery && { scenarioVerdict: gallery.verdict }),
           ...(followup && { scenarioVerdict: followup.verdict }),
           ...(briefing && { scenarioVerdict: briefing.verdict }),
@@ -1030,6 +1093,9 @@ export function updateTravel(
         if (model) current.result.feedbackEs += ' ' + model;
       }
       current.answer = input.answer;
+      if (risk?.state && current.result.correct) travel.risk = risk.state;
+      if (chapter.riskSources && travel.risk && step.exercise.ungradable && input.answer.text)
+        travel.risk.writing[step.id] = input.answer.text;
       if (gallery?.state && current.result.correct) travel.gallery = gallery.state;
       if (followup?.state && current.result.correct) travel.followup = followup.state;
       if (briefing?.state && current.result.correct) travel.briefing = briefing.state;
@@ -1158,6 +1224,22 @@ export function updateTravel(
     return;
   }
   let next = current.step + 1;
+  if (step.type === 'exercise' && isRiskInquiry(step.riskTurn) && travel.risk) {
+    const state = travel.risk;
+    const turn = riskInquiries.find((t) => !learnedRisk(state, t)) ?? 'propose';
+    next = mission.steps.findIndex((s) => s.type === 'exercise' && s.riskTurn === turn);
+    if (next < 0) return;
+    if (isRiskInquiry(turn)) {
+      travel.active = {
+        ...checkpoint(chapter, mission.id, next, id(), current),
+        ...(current.inquiryDrafts && {
+          inquiryDrafts: current.inquiryDrafts,
+          answer: current.inquiryDrafts[turn] ?? {},
+        }),
+      };
+      return;
+    }
+  }
   if (step.type === 'exercise' && isGalleryInquiry(step.galleryTurn) && travel.gallery) {
     const state = travel.gallery;
     const turn = galleryInquiries.find((t) => !known(state, t)) ?? 'assign';

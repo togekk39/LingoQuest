@@ -8,7 +8,11 @@ export function message(
   partial?: Frame[],
   reversed: Frame[] = [],
 ) {
-  const model = (f: Frame) => f.map((slot) => slot[0]).join(' ');
+  const model = (f: Frame) =>
+    f
+      .map((slot) => slot[0])
+      .filter(Boolean)
+      .join(' ');
   const rejected = [...(mismatch ?? []), ...reversed.map(model)];
   return {
     prompt,

@@ -1,3 +1,5 @@
+import { riskSourcesSchema, riskTurnSchema } from './risk.ts';
+export * from './risk.ts';
 import { galleryTurnSchema } from './gallery.ts';
 export * from './gallery.ts';
 import { followupDefinitionSchema, followupTurnSchema } from './followup.ts';
@@ -118,7 +120,25 @@ const answerText = z
   .min(1)
   .max(2000)
   .refine((value) => value.trim().length > 0);
+const framePhrase = z
+  .string()
+  .max(2000)
+  .refine((value) => value === '' || value.trim().length > 0);
 const reasonFact = z.object({ id: z.string().min(1).max(80), text: answerText }).strict();
+const messageFrames = z
+  .array(
+    z
+      // Keep each decision branch in a single frame, including both clause orders.
+      // Mantén cada opción en un solo marco con ambos órdenes de cláusulas.
+      .array(z.array(framePhrase).min(1).max(128))
+      .min(1)
+      // Three sourced facts with a place each, plus four detail boundaries.
+      // Tres datos con fuente y lugar, más cuatro límites para los detalles.
+      .max(13)
+      .refine((frame) => frame.some((slot) => !slot.includes(''))),
+  )
+  .min(1)
+  .max(8);
 const alternateAnswerMetadata = {
   museumReasons: z
     .array(
@@ -151,11 +171,8 @@ const alternateAnswerMetadata = {
     })
     .strict()
     .optional(),
-  messageFrames: z
-    .array(z.array(z.array(answerText).min(1).max(20)).min(1).max(12))
-    .min(1)
-    .max(8)
-    .optional(),
+  messageFrames: messageFrames.optional(),
+  messageDetails: messageFrames.optional(),
   clockHours: z
     .array(z.number().int().min(0).max(23))
     .min(1)
@@ -252,7 +269,7 @@ export const lessonSchema = z
     estimatedMinutes: z.number().int().min(1).max(120),
     objectiveEs: text,
     contextEs: text,
-    cefr: z.enum(['A1', 'A2', 'B1']),
+    cefr: z.enum(['A1', 'A2', 'B1', 'B2']),
     order: z.number().int().min(1).max(1000),
     properNames: z.array(text).max(50).optional(),
     vocabulary: z.array(vocabularyItemSchema).min(1).max(15),
@@ -505,6 +522,7 @@ const storyStepSchema = z
     requiredReply: z.literal(true).optional(),
     skipWhenMastered: z.literal(true).optional(),
     storyReplies: travelStoryRepliesSchema.optional(),
+    riskTurn: riskTurnSchema.optional(),
     galleryTurn: galleryTurnSchema.optional(),
     followupTurn: followupTurnSchema.optional(),
     briefingTurn: briefingTurnSchema.optional(),
@@ -563,6 +581,7 @@ export const chapterPackSchema = z
             postcard: text,
             message: text,
             collectible: text,
+            riskSources: riskSourcesSchema.optional(),
             exitForms: exitFormsSchema.optional(),
             followup: followupDefinitionSchema.optional(),
             briefing: briefingDefinitionSchema.optional(),

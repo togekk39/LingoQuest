@@ -1,3 +1,4 @@
+import { legacyProjectPlace } from './legacy-sydney.ts';
 import { normalizeClockTimes, normalizeMinuteClocks } from './clock-times.ts';
 import type { Answer, AnswerOutcome, PublicExercise } from './index.ts';
 import { matchesIntroductionName, meetsIntroduction, readIntroduction } from './introduction.ts';
@@ -24,6 +25,7 @@ export interface AnswerKey {
   transportEnglish?: true;
   transportForms?: { bus?: 'replacement' | 'scheduled'; train?: true };
   messageFrames?: string[][][];
+  messageDetails?: string[][][];
   answerIntent?: 'statement';
   correctOptionId?: string;
   introduction?: { greetingRequired: boolean; model: string };
@@ -239,6 +241,7 @@ type Equivalence = Pick<
   | 'transportEnglish'
   | 'transportForms'
   | 'messageFrames'
+  | 'messageDetails'
 > &
   Partial<Pick<AnswerKey, 'acceptedAnswers' | 'communicationOnly'>>;
 
@@ -389,7 +392,18 @@ export function exercisePhraseKey(exercise: Equivalence, text: string) {
         : text;
   // A question mark may end only the reviewed question slot of a mixed message.
   // El signo de interrogación solo puede cerrar la pregunta revisada del mensaje mixto.
-  const normalize = (part: string) => expanded(normalizeAnswerText(part));
+  // A paragraph ends a claim just as a full stop does. Preserve line wrapping within it.
+  // Un párrafo cierra un dato igual que un punto. Se permiten saltos de línea internos.
+  const normalize = (part: string) => {
+    const bounded =
+      exercise.projectEnglish && exercise.messageDetails
+        ? part
+            .trim()
+            .replace(/\r\n?|\u2028/g, '\n')
+            .replace(/\n(?:[^\S\n]*\n)+|\u2029/g, '. ')
+        : part;
+    return expanded(normalizeAnswerText(bounded));
+  };
   const mixed = mixedIntent(exercise);
   let key = !timed
     ? ''
@@ -402,14 +416,20 @@ export function exercisePhraseKey(exercise: Equivalence, text: string) {
           .join(' ? ')
           .trim()
       : normalize(timed);
-  if (exercise.projectEnglish)
-    return key
-      .replace(/[.,!;]+/g, ' ')
+  if (exercise.projectEnglish) {
+    key = key
+      .replace(/\bharbour ferry\b/g, 'harbor ferry')
+      // Retain sentence breaks until the entire fact, including its qualifiers, has matched.
+      // Conserva los límites entre oraciones hasta verificar el dato y sus modificadores.
+      .replace(/[.!;]+/g, exercise.messageDetails ? ' . ' : ' ')
+      .replace(/,+/g, ' ')
       .replace(/\s+/g, ' ')
       .trim()
       .replace(/\b(could|can|may) (i|we|you) please /g, '$1 $2 ')
       .replace(/\b(sam|eva|haru|luz)'ll /g, '$1 will ')
       .replace(/\bcan not\b/g, 'cannot');
+    return exercise.messageDetails ? key : legacyProjectPlace(key, exercise.messageFrames);
+  }
   if (exercise.timelineEnglish)
     return key
       .replace(/[.,!;]+/g, ' ')
@@ -491,10 +511,32 @@ export function exercisePhraseKey(exercise: Equivalence, text: string) {
     .replace(/ +/g, ' ');
 }
 
+// Reuse normalized authored phrases only within this comparison, never across submissions.
+// Se reutilizan las frases normalizadas solo en esta comparación, nunca entre respuestas.
+export function createPhraseNormalizer(exercise: Equivalence) {
+  if (!exercise.messageDetails && !(exercise.projectEnglish && exercise.messageFrames))
+    return (phrase: string) => exercisePhraseKey(exercise, phrase);
+  const phrases = new Map<string, string>();
+  return (phrase: string) => {
+    const prior = phrases.get(phrase);
+    if (prior !== undefined) return prior;
+    const normalized = exercisePhraseKey(exercise, phrase);
+    phrases.set(phrase, normalized);
+    return normalized;
+  };
+}
+function comparisonKeys(exercise: Equivalence) {
+  const normalize = createPhraseNormalizer(exercise);
+  return (text: string) => answerKey(exercise, text, normalize);
+}
+
 // Match a complete sequence of clauses in one frame. Alternatives cannot cross branches.
 // Compara una secuencia completa de cláusulas. Las alternativas no se mezclan entre rutas.
 export function exerciseAnswerKey(exercise: Equivalence, text: string) {
-  const key = exercisePhraseKey(exercise, text);
+  return comparisonKeys(exercise)(text);
+}
+function answerKey(exercise: Equivalence, text: string, normalize: (phrase: string) => string) {
+  const key = normalize(text);
   const mixed = mixedIntent(exercise);
   const frames =
     exercise.messageFrames ??
@@ -505,7 +547,7 @@ export function exerciseAnswerKey(exercise: Equivalence, text: string) {
       : undefined);
   if (!key || !frames) return key;
   return (
-    matchMessageFrame(key, frames, (phrase) => exercisePhraseKey(exercise, phrase), mixed) ||
+    matchMessageFrame(key, frames, normalize, mixed, exercise.messageDetails) ||
     (exercise.projectEnglish ||
     exercise.timelineEnglish ||
     exercise.lodgingEnglish ||
@@ -517,22 +559,73 @@ export function exerciseAnswerKey(exercise: Equivalence, text: string) {
   );
 }
 
+function optionalPlaces(slot?: string[]) {
+  return slot?.[0] === '' &&
+    slot.length > 1 &&
+    slot.slice(1).every((p) => /^(at|from|in|on) /i.test(p))
+    ? slot.slice(1)
+    : undefined;
+}
+
+// An adjacent optional place can also follow the subject or precede a final time.
+// El lugar opcional contiguo también puede seguir al sujeto o preceder a la hora final.
+function locatedPhrases(phrase: string, places: string[]) {
+  const variants = [phrase];
+  const positions = [phrase.search(/ (?:at \w+$|until\b|yet$)/)];
+  if (!/^(?:at \w+ )?there /.test(phrase))
+    positions.push(phrase.search(/ (?:is|has|remains|may|might|could) /));
+  for (const place of places) {
+    if (!place) continue;
+    variants.push(phrase + ' ' + place, place + ' ' + phrase);
+    for (const at of positions) {
+      if (at > 0) variants.push(phrase.slice(0, at) + ' ' + place + phrase.slice(at));
+    }
+  }
+  return variants;
+}
+
+// A single empty slot is a boundary only for authors opting into complete details.
+// Un segmento vacío marca un límite solo cuando se admiten detalles completos.
+// Each detail consumes its own qualifiers and cannot recursively add more details.
+// Cada detalle consume sus propios modificadores y no admite anidamiento.
 export function matchMessageFrame(
   key: string,
   frames: string[][][],
-  normalize: (phrase: string) => string,
+  norm: (phrase: string) => string,
   optionalQuestions = false,
+  details?: string[][][],
 ) {
-  for (const [index, frame] of frames.entries()) {
-    let remaining = new Set([key]);
-    for (const alternatives of frame) {
+  function consume(frame: string[][], remaining: Set<string>) {
+    for (let i = 0; i < frame.length; i++) {
+      const alternatives = frame[i];
+      const placeSlot = details ? optionalPlaces(frame[i + 1]) : undefined;
+      if (placeSlot) i++;
+      // Generate a placement only for phrases present in this answer. The full fact must still match.
+      // Solo se generan posiciones de los lugares presentes. Todavía debe coincidir el dato completo.
+      const places = placeSlot?.map(norm).filter((place) => key.includes(place));
+
       const next = new Set<string>();
       for (const phrase of alternatives) {
-        const part = normalize(phrase);
+        if (phrase === '') {
+          for (const rest of remaining) next.add(rest);
+          continue;
+        }
+        const part = norm(phrase);
+        // Only a reporting verb introducing an authored statement can drop “that”.
+        // Solo se puede omitir «that» tras un verbo que introduce un enunciado previsto.
+        if (phrase.endsWith(' that') && /\b(?:says|confirms) that$/i.test(phrase)) {
+          const prefix = norm(phrase.slice(0, -5)) + ' ';
+          for (const rest of remaining)
+            if (
+              rest.startsWith(prefix) &&
+              frame[i + 1]?.every((clause) => /^[A-Z].*\.$/.test(clause))
+            )
+              next.add(rest.slice(prefix.length));
+        }
         for (const rest of remaining) {
           if (optionalQuestions && part.includes(' ?')) {
-            // Consume an explicit mark only at a model question boundary.
-            // Admite el signo explícito solo donde termina una pregunta del modelo.
+            // Only the authored question boundary may omit a question mark.
+            // Solo se puede omitir el signo en el límite de una pregunta prevista.
             const words = rest.split(' ');
             let at = 0;
             const matched = part.split(' ').every((word) => {
@@ -541,6 +634,17 @@ export function matchMessageFrame(
               return true;
             });
             if (matched) next.add(words.slice(at).join(' '));
+          } else if (places?.length) {
+            if (
+              rest !== part &&
+              !rest.startsWith(part.split(' ', 1)[0] + ' ') &&
+              !places.some((place) => place && rest.startsWith(place + ' '))
+            )
+              continue;
+            for (const variant of locatedPhrases(part, places)) {
+              if (rest === variant) next.add('');
+              else if (rest.startsWith(variant + ' ')) next.add(rest.slice(variant.length + 1));
+            }
           } else if (rest === part) next.add('');
           else if (rest.startsWith(part + ' ')) next.add(rest.slice(part.length + 1));
         }
@@ -548,14 +652,79 @@ export function matchMessageFrame(
       remaining = next;
       if (!remaining.size) break;
     }
-    if (remaining.has('')) return 'frame:' + index;
+    return remaining;
+  }
+
+  function matches(frame: string[][]) {
+    const initial = new Set([key]);
+    if (!details?.length) return consume(frame, initial).has('');
+
+    // Carry the used kinds across all boundaries. Each detail adds one bit, so a
+    // numeric pass visits every predecessor first. The pack limits this to eight kinds.
+    // Conserva los tipos usados en todos los límites. Cada dato agrega un bit, así que
+    // el orden numérico visita primero los predecesores. El paquete admite hasta ocho tipos.
+    const paths = new Map<number, Set<string>>([[0, initial]]);
+    const complete = (fact: string[][], suffixes: Set<string>) => {
+      const next = new Set<string>();
+      const add = (remaining: Set<string>) => {
+        for (const rest of remaining) next.add(rest.replace(/^\. ?/, ''));
+      };
+      add(consume(fact, suffixes));
+      // A fronted place can precede the attribution. Consume it only once in this fact.
+      // El lugar inicial puede preceder a la fuente. Se consume solo una vez en este dato.
+      const places = fact.length === 3 && fact[0][0] === '' && optionalPlaces(fact[2]);
+      if (places) {
+        const afterPlace = new Set<string>();
+        for (const place of places) {
+          const prefix = norm(place) + ' ';
+          for (const rest of suffixes) {
+            if (rest.startsWith(prefix)) afterPlace.add(rest.slice(prefix.length));
+          }
+        }
+        if (afterPlace.size) add(consume([fact[0].slice(1), fact[1]], afterPlace));
+      }
+      return next;
+    };
+    let start = 0;
+    for (let end = 0; end <= frame.length; end++) {
+      if (end < frame.length && !(frame[end].length === 1 && frame[end][0] === '')) continue;
+      if (end > start) {
+        const fact = frame.slice(start, end);
+        for (const [used, suffixes] of paths) {
+          const next = complete(fact, suffixes);
+          if (next.size) paths.set(used, next);
+          else paths.delete(used);
+        }
+        if (!paths.size) return false;
+      }
+      if (end === frame.length) break;
+      start = end + 1;
+      for (let used = 0; used < 1 << details.length; used++) {
+        const suffixes = paths.get(used);
+        if (!suffixes || (suffixes.size === 1 && suffixes.has(''))) continue;
+        for (const [index, detail] of details.entries()) {
+          const bit = 1 << index;
+          if (used & bit) continue;
+          const rest = complete(detail, suffixes);
+          if (!rest.size) continue;
+          const pending = paths.get(used | bit);
+          if (pending) for (const suffix of rest) pending.add(suffix);
+          else paths.set(used | bit, rest);
+        }
+      }
+    }
+    return Array.from(paths.values()).some((suffixes) => suffixes.has(''));
+  }
+  for (const [index, frame] of frames.entries()) {
+    if (matches(frame)) return 'frame:' + index;
   }
   return '';
 }
 
 export function equivalentExerciseAnswer(exercise: Equivalence, answer: string, model: string) {
-  const key = exerciseAnswerKey(exercise, answer);
-  return !!key && key === exerciseAnswerKey(exercise, model);
+  const keyOf = comparisonKeys(exercise);
+  const key = keyOf(answer);
+  return !!key && key === keyOf(model);
 }
 
 export function spellingModel(name: string) {
@@ -675,9 +844,9 @@ export function judgeAnswer(
   const normalized = mixed ? response.normalize('NFKC') : response;
   if (mixed && /¿(?!\s*(?:could|would|is there|when will)\b)/i.test(normalized))
     return 'ungradable';
-  const submitted = exerciseAnswerKey(exercise, response);
-  const matches = (model: string) =>
-    !!submitted && submitted === exerciseAnswerKey(exercise, model);
+  const keyOf = comparisonKeys(exercise);
+  const submitted = keyOf(response);
+  const matches = (model: string) => !!submitted && submitted === keyOf(model);
   if (exercise.acceptedAnswers.some(matches)) return 'target';
   if (exercise.communicationOnly?.answers.some(matches)) return 'communication_only';
   // A misplaced mark can explain a mismatch, but removing it cannot earn credit.

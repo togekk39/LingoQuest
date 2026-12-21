@@ -100,6 +100,7 @@ export type MenuScenarioState = z.infer<typeof menuScenarioStateSchema>;
 export type ScenarioState = z.infer<typeof scenarioStateSchema>;
 export type ScenarioReply = z.infer<typeof scenarioReplySchema>;
 export interface ScenarioVerdict {
+  model?: string;
   outcome: AnswerOutcome;
   evidenceContext?: string;
   feedbackEs?: string;

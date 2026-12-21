@@ -1,0 +1,535 @@
+{
+  "reports": {
+    "location": {
+      "event": {
+        "id": "phase9-27-000000192",
+        "source": "study",
+        "materialId": "lq-hobart-risk.certainty",
+        "exerciseId": "sydney-closure",
+        "materialVersion": "australia:27",
+        "timestamp": 1797084000000,
+        "contextId": "sydney-closure",
+        "format": "short_text",
+        "activity": "answer",
+        "outcome": "context_mismatch",
+        "aids": [],
+        "retry": false,
+        "independent": true,
+        "targets": [
+          {
+            "targetId": "pattern.sydney.closure",
+            "dimension": "writing"
+          }
+        ],
+        "error": "risk_location",
+        "errors": [
+          "risk_source",
+          "risk_scope",
+          "risk_probability",
+          "risk_time",
+          "risk_location",
+          "risk_status",
+          "risk_inference",
+          "risk_evidence"
+        ],
+        "transfer": false,
+        "modelShownAt": 1797084000000,
+        "modelShownDigest": "458fe14b66d297e17a587c2d95d9a09a96594fbea709038aa885ce1dc5b36409"
+      },
+      "attempt": {
+        "fingerprint": "{\"clientAttemptId\":\"phase9-27-000000192\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-closure\",\"answer\":{\"text\":\"At Bondi, the current advisory says the exposed section is closed.\"},\"hintUsed\":false}",
+        "result": {
+          "correct": false,
+          "outcome": "context_mismatch",
+          "feedbackEs": "Revisa el lugar al que se aplica el aviso. Precisa qué parte está cerrada. Puedes citar la fuente. El cierre ya está confirmado.",
+          "acceptedAnswer": "The exposed section is closed.",
+          "errorType": "risk_location",
+          "xpAwarded": 0,
+          "pending": false
+        }
+      }
+    },
+    "legitimate": {
+      "event": {
+        "id": "phase9-27-000000192",
+        "source": "study",
+        "materialId": "lq-hobart-risk.certainty",
+        "exerciseId": "sydney-closure",
+        "materialVersion": "australia:27",
+        "timestamp": 1797084000000,
+        "contextId": "sydney-closure",
+        "format": "short_text",
+        "activity": "answer",
+        "outcome": "context_mismatch",
+        "aids": [],
+        "retry": false,
+        "independent": true,
+        "targets": [
+          {
+            "targetId": "pattern.sydney.closure",
+            "dimension": "writing"
+          }
+        ],
+        "error": "risk_location",
+        "errors": [
+          "risk_source",
+          "risk_scope",
+          "risk_probability",
+          "risk_time",
+          "risk_location",
+          "risk_status",
+          "risk_inference",
+          "risk_evidence"
+        ],
+        "transfer": false,
+        "modelShownAt": 1797084000000,
+        "modelShownDigest": "458fe14b66d297e17a587c2d95d9a09a96594fbea709038aa885ce1dc5b36409"
+      },
+      "attempt": {
+        "fingerprint": "{\"clientAttemptId\":\"phase9-27-000000192\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-closure\",\"answer\":{\"text\":\"At Circular Quay, the current advisory says the exposed section is closed.\"},\"hintUsed\":false}",
+        "result": {
+          "correct": false,
+          "outcome": "context_mismatch",
+          "feedbackEs": "Revisa el lugar al que se aplica el aviso. Precisa qué parte está cerrada. Puedes citar la fuente. El cierre ya está confirmado.",
+          "acceptedAnswer": "The exposed section is closed.",
+          "errorType": "risk_location",
+          "xpAwarded": 0,
+          "pending": false
+        }
+      }
+    },
+    "guide": {
+      "event": {
+        "id": "phase9-27-000000293",
+        "source": "study",
+        "materialId": "lq-hobart-risk.certainty",
+        "exerciseId": "sydney-gusts",
+        "materialVersion": "australia:27",
+        "timestamp": 1797084000000,
+        "contextId": "sydney-gusts",
+        "format": "short_text",
+        "activity": "answer",
+        "outcome": "context_mismatch",
+        "aids": [],
+        "retry": false,
+        "independent": true,
+        "targets": [
+          {
+            "targetId": "pattern.sydney.gusts",
+            "dimension": "writing"
+          }
+        ],
+        "error": "risk_source",
+        "errors": [
+          "risk_source",
+          "risk_scope",
+          "risk_probability",
+          "risk_time",
+          "risk_location",
+          "risk_status",
+          "risk_inference",
+          "risk_evidence"
+        ],
+        "transfer": false,
+        "modelShownAt": 1797084000000,
+        "modelShownDigest": "cd99a04e7549bc194d6e7591c32f557db5112901979bb64b6d7945d334b9f961"
+      },
+      "attempt": {
+        "fingerprint": "{\"clientAttemptId\":\"phase9-27-000000293\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-gusts\",\"answer\":{\"text\":\"The guide says gusts could occur at eleven.\"},\"hintUsed\":false}",
+        "result": {
+          "correct": false,
+          "outcome": "context_mismatch",
+          "feedbackEs": "Comprueba quién dio el dato. Una opinión no sustituye el aviso de la fuente responsable. Mantén la hora y expresa posibilidad con may, might o could.",
+          "acceptedAnswer": "There could be gusts at eleven.",
+          "errorType": "risk_source",
+          "xpAwarded": 0,
+          "pending": false
+        }
+      }
+    },
+    "feedback": {
+      "event": {
+        "id": "phase9-27-000000398",
+        "source": "remediation",
+        "materialId": "lq-hobart-risk.certainty",
+        "exerciseId": "sydney-update-confirm",
+        "materialVersion": "australia:27",
+        "timestamp": 1797084000000,
+        "contextId": "sydney-update-confirm",
+        "format": "short_text",
+        "activity": "answer",
+        "outcome": "context_mismatch",
+        "aids": [],
+        "retry": false,
+        "independent": true,
+        "targets": [
+          {
+            "targetId": "pattern.sydney.update",
+            "dimension": "writing"
+          }
+        ],
+        "error": "risk_probability",
+        "errors": ["risk_probability"],
+        "remediates": ["risk_probability"],
+        "transfer": false,
+        "modelShownAt": 1797084000000,
+        "modelShownDigest": "112e128abcbc8b1007c3f870d1b7d03838c59a60e2735e3fbd1320ee58452c95"
+      },
+      "attempt": {
+        "fingerprint": "{\"clientAttemptId\":\"phase9-27-000000398\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-update-confirm\",\"answer\":{\"text\":\"The beach might be closed. There could be gusts at two. The train might still be running.\"},\"hintUsed\":false}",
+        "result": {
+          "correct": false,
+          "outcome": "context_mismatch",
+          "feedbackEs": "Distingue una posibilidad de un pronóstico probable y de un hecho confirmado. Reúne los tres datos en un mensaje. No presentes las ráfagas como seguras ni el servicio como cancelado.",
+          "acceptedAnswer": "The beach is closed. There could be gusts at two. The train might still be running.",
+          "errorType": "risk_probability",
+          "xpAwarded": 0,
+          "pending": false
+        }
+      }
+    },
+    "copied": {
+      "event": {
+        "id": "phase9-27-000000400",
+        "source": "remediation",
+        "materialId": "lq-hobart-risk.certainty",
+        "exerciseId": "sydney-closure-confirm",
+        "materialVersion": "australia:27",
+        "timestamp": 1797084300000,
+        "contextId": "sydney-closure-confirm",
+        "format": "short_text",
+        "activity": "answer",
+        "outcome": "target",
+        "aids": [],
+        "retry": false,
+        "independent": true,
+        "targets": [
+          {
+            "targetId": "pattern.sydney.closure",
+            "dimension": "writing"
+          }
+        ],
+        "errors": ["risk_probability"],
+        "remediates": ["risk_probability"],
+        "transfer": false
+      },
+      "attempt": {
+        "fingerprint": "{\"clientAttemptId\":\"phase9-27-000000400\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-closure-confirm\",\"answer\":{\"text\":\"The beach is closed.\"},\"hintUsed\":false}",
+        "result": {
+          "correct": true,
+          "outcome": "target",
+          "feedbackEs": "¡Muy bien! Precisa qué parte está cerrada. Puedes citar la fuente. El cierre ya está confirmado.",
+          "acceptedAnswer": "The beach is closed.",
+          "xpAwarded": 0,
+          "pending": false
+        }
+      }
+    }
+  },
+  "core25": {
+    "event": {
+      "id": "phase9-25-00000082",
+      "source": "study",
+      "materialId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-closure",
+      "materialVersion": "australia:25",
+      "timestamp": 1797084000000,
+      "contextId": "sydney-closure",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "context_mismatch",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.closure",
+          "dimension": "writing"
+        }
+      ],
+      "error": "risk_location",
+      "errors": [
+        "risk_source",
+        "risk_scope",
+        "risk_probability",
+        "risk_time",
+        "risk_location",
+        "risk_status",
+        "risk_inference",
+        "risk_evidence"
+      ],
+      "transfer": false,
+      "modelShownAt": 1797084000000,
+      "modelShownDigest": "458fe14b66d297e17a587c2d95d9a09a96594fbea709038aa885ce1dc5b36409"
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"phase9-25-00000082\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-closure\",\"answer\":{\"text\":\"The exposed section is closed at Circular Quay\\n\\nThe ferry might still be running. Gusts could occur at eleven.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "context_mismatch",
+        "feedbackEs": "Revisa el lugar al que se aplica el aviso. Precisa qué parte está cerrada. Puedes citar la fuente. El cierre ya está confirmado.",
+        "acceptedAnswer": "The exposed section is closed.",
+        "errorType": "risk_location",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  "guided": {
+    "event": {
+      "id": "phase9-25-00000083",
+      "source": "remediation",
+      "materialId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-closure-guided",
+      "materialVersion": "australia:25",
+      "timestamp": 1797084000000,
+      "contextId": "sydney-closure-guided",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "target",
+      "aids": ["guided", "answer_shown"],
+      "retry": false,
+      "independent": false,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.closure",
+          "dimension": "writing"
+        }
+      ],
+      "errors": ["risk_location"],
+      "remediates": ["risk_location"],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"phase9-25-00000083\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-closure-guided\",\"answer\":{\"text\":\"The bridge is closed.\"},\"hintUsed\":true}",
+      "result": {
+        "correct": true,
+        "outcome": "target",
+        "feedbackEs": "¡Muy bien! Precisa qué parte está cerrada. Puedes citar la fuente. El cierre ya está confirmado.",
+        "acceptedAnswer": "The bridge is closed.",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  "core26": {
+    "event": {
+      "id": "phase9-25-00000082",
+      "source": "study",
+      "materialId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-closure",
+      "materialVersion": "australia:25",
+      "timestamp": 1797084000000,
+      "contextId": "sydney-closure",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "context_mismatch",
+      "aids": [],
+      "retry": false,
+      "independent": false,
+      "targets": [],
+      "errors": [],
+      "transfer": false,
+      "modelShownAt": 1797084000000,
+      "modelShownDigest": "458fe14b66d297e17a587c2d95d9a09a96594fbea709038aa885ce1dc5b36409",
+      "previousIdentity": {
+        "targets": [
+          {
+            "targetId": "pattern.sydney.closure",
+            "dimension": "writing"
+          }
+        ],
+        "error": "risk_location",
+        "errors": [
+          "risk_source",
+          "risk_scope",
+          "risk_probability",
+          "risk_time",
+          "risk_location",
+          "risk_status",
+          "risk_inference",
+          "risk_evidence"
+        ],
+        "independent": true,
+        "aids": []
+      },
+      "languageOutcome": "ungradable"
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"phase9-25-00000082\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-closure\",\"answer\":{\"text\":\"The exposed section is closed at Circular Quay\\n\\nThe ferry might still be running. Gusts could occur at eleven.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "context_mismatch",
+        "feedbackEs": "Revisa el lugar al que se aplica el aviso. Precisa qué parte está cerrada. Puedes citar la fuente. El cierre ya está confirmado.",
+        "acceptedAnswer": "The exposed section is closed.",
+        "errorType": "risk_location",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  "core27": {
+    "event": {
+      "id": "phase9-25-00000082",
+      "source": "study",
+      "materialId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-closure",
+      "materialVersion": "australia:25",
+      "timestamp": 1797084000000,
+      "contextId": "sydney-closure",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "context_mismatch",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.closure",
+          "dimension": "writing"
+        }
+      ],
+      "errors": [
+        "risk_source",
+        "risk_scope",
+        "risk_probability",
+        "risk_time",
+        "risk_location",
+        "risk_status",
+        "risk_inference",
+        "risk_evidence"
+      ],
+      "transfer": false,
+      "modelShownAt": 1797084000000,
+      "modelShownDigest": "458fe14b66d297e17a587c2d95d9a09a96594fbea709038aa885ce1dc5b36409",
+      "previousIdentity": {
+        "targets": [
+          {
+            "targetId": "pattern.sydney.closure",
+            "dimension": "writing"
+          }
+        ],
+        "error": "risk_location",
+        "errors": [
+          "risk_source",
+          "risk_scope",
+          "risk_probability",
+          "risk_time",
+          "risk_location",
+          "risk_status",
+          "risk_inference",
+          "risk_evidence"
+        ],
+        "independent": true,
+        "aids": []
+      },
+      "error": "risk_location"
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"phase9-25-00000082\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-closure\",\"answer\":{\"text\":\"The exposed section is closed at Circular Quay\\n\\nThe ferry might still be running. Gusts could occur at eleven.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "context_mismatch",
+        "feedbackEs": "Revisa el lugar al que se aplica el aviso. Precisa qué parte está cerrada. Puedes citar la fuente. El cierre ya está confirmado.",
+        "acceptedAnswer": "The exposed section is closed.",
+        "errorType": "risk_location",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  "support": {
+    "live": {
+      "token": "phase9-25-00000083",
+      "lessonId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-closure-guided",
+      "answer": {
+        "text": "The bridge is "
+      },
+      "starter": false,
+      "reason": "remediation",
+      "reviewKey": "writing:pattern.sydney.closure",
+      "remediation": {
+        "phase": "support",
+        "error": "risk_location"
+      },
+      "assessmentDigest": "c38431a73272ecc1084ebfc624283c8fe67329a51cd301f0ff99488cdef00db5",
+      "hint": true
+    },
+    "parked": {
+      "token": "phase9-25-00000083",
+      "lessonId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-closure-guided",
+      "answer": {
+        "text": "The bridge is "
+      },
+      "starter": false,
+      "reason": "practice",
+      "reviewKey": "writing:pattern.sydney.closure",
+      "assessmentDigest": "c38431a73272ecc1084ebfc624283c8fe67329a51cd301f0ff99488cdef00db5",
+      "hint": true,
+      "retry": true
+    },
+    "replacement": {
+      "token": "phase9-27-00000084",
+      "lessonId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-closure-guided",
+      "answer": {},
+      "starter": false,
+      "reason": "remediation",
+      "reviewKey": "writing:pattern.sydney.closure",
+      "remediation": {
+        "phase": "support",
+        "error": "risk_location"
+      },
+      "assessmentDigest": "c38431a73272ecc1084ebfc624283c8fe67329a51cd301f0ff99488cdef00db5"
+    }
+  },
+  "confirmation": {
+    "live": {
+      "token": "phase9-25-00000084",
+      "lessonId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-closure-confirm",
+      "answer": {
+        "text": "The beach is "
+      },
+      "starter": false,
+      "reason": "remediation",
+      "reviewKey": "writing:pattern.sydney.closure",
+      "remediation": {
+        "phase": "confirmation",
+        "error": "risk_location"
+      },
+      "assessmentDigest": "52174387d3cc6728f2719bb560077eb28d4773e9f407ab820e246b79abcc69b1",
+      "hint": true
+    },
+    "parked": {
+      "token": "phase9-25-00000084",
+      "lessonId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-closure-confirm",
+      "answer": {
+        "text": "The beach is "
+      },
+      "starter": false,
+      "reason": "practice",
+      "reviewKey": "writing:pattern.sydney.closure",
+      "assessmentDigest": "52174387d3cc6728f2719bb560077eb28d4773e9f407ab820e246b79abcc69b1",
+      "hint": true,
+      "retry": true
+    },
+    "replacement": {
+      "token": "phase9-27-00000085",
+      "lessonId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-closure-confirm",
+      "answer": {},
+      "starter": false,
+      "reason": "remediation",
+      "reviewKey": "writing:pattern.sydney.closure",
+      "remediation": {
+        "phase": "confirmation",
+        "error": "risk_location"
+      },
+      "assessmentDigest": "52174387d3cc6728f2719bb560077eb28d4773e9f407ab820e246b79abcc69b1"
+    }
+  }
+}
