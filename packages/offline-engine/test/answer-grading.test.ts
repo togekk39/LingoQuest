@@ -479,3 +479,33 @@ test('An attribution can omit the complementizer before a complete statement', (
   };
   assert.notEqual(judgeAnswer(demonstrative, { text: 'We need ticket.' }), 'target');
 });
+
+test('A position inside a qualified status or before a final time adverb stays local', () => {
+  const exercise: AnswerKey & { type: ExerciseType } = {
+    ...key('short_text', 'The exhibition remains open.'),
+    projectEnglish: true,
+    messageFrames: [
+      [
+        [''],
+        ['', 'The curator confirms that'],
+        ['The exhibition remains open.'],
+        ['', 'at the museum'],
+        [''],
+      ],
+    ],
+    messageDetails: [[['We have not heard from the guide yet.'], ['', 'at the castle']]],
+  };
+  for (const text of [
+    'The curator confirms the exhibition at the museum remains open.',
+    'The exhibition remains open at the museum. We have not heard from the guide at the castle yet.',
+    'The exhibition at the museum remains open. We have not heard from the guide yet.',
+  ])
+    assert.equal(judgeAnswer(exercise, { text }), 'target', text);
+  for (const text of [
+    'The exhibition at the castle remains open.',
+    'The exhibition at the museum remains open at the museum.',
+    'The exhibition remains open. We have not heard from the guide at the museum yet.',
+    'The exhibition at the museum remains closed.',
+  ])
+    assert.notEqual(judgeAnswer(exercise, { text }), 'target', text);
+});

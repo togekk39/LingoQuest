@@ -2520,3 +2520,119 @@ for (const mode of ['Study', 'Quick Review'] as const)
     assert.ok(eventFor(d, token).aids.includes('guided'));
     if (quick) assertIndirectPending(d, 0);
   });
+
+// Captured offline, with the confirmation submitted before the Core 28 upgrade.
+// Registros sin conexión con la confirmación enviada antes de instalar el núcleo 28.
+const history28: {
+  events: typeof frozen;
+  draft: SydneyRepairDraft;
+  duplicate: SydneyRepairDraft;
+  upgraded: SydneyRepairDraft;
+  reading: (typeof frozen)[number]['event'];
+} & Record<'copy' | 'penalty' | 'genuine', (typeof frozen)[number]> = JSON.parse(
+  readFileSync(new URL('./sydney-core28-history.json', import.meta.url), 'utf8'),
+);
+
+test('Sydney keeps earned credit and restores only a proven hinted duplicate after submission', async () => {
+  const d = device();
+  await d.study();
+  const start = d.state();
+  const reviewKey = 'writing:pattern.sydney.closure';
+  for (const proof of ['submitted', 'dismissed', 'unassisted', 'missing', 'different'] as const) {
+    const initial = structuredClone(start);
+    const { events, draft, duplicate, upgraded } = structuredClone(history28);
+    const saved = proof === 'dismissed' ? upgraded : draft;
+    const receipt = events[2].event;
+    for (const { event, attempt } of events) {
+      initial.unifiedLearning.evidence.push(event);
+      initial.attempts[event.id] = attempt;
+    }
+    if (proof === 'unassisted') delete saved.hint;
+    if (proof === 'missing') delete initial.attempts[events[1].event.id];
+    if (proof === 'different') saved.reviewKey = 'writing:pattern.sydney.gusts';
+    initial.travelReviewCheckpoints = {
+      ['sydney-draft:' + saved.token]: saved,
+      ...(proof !== 'dismissed' && { ['remediation:' + reviewKey]: duplicate }),
+    };
+    d.restart(pack, initial);
+    await d.study();
+    const stable = d.state();
+    const corrected = proof === 'submitted' || proof === 'dismissed';
+    const event = eventFor(d, receipt.id);
+    assert.equal(event.independent, !corrected, proof);
+    if (corrected) {
+      assert.equal(event.previousIdentity?.independent, true);
+      assert.deepEqual(event.aids, ['hint']);
+      const draft = Object.values(stable.travelReviewCheckpoints!).find(
+        (c) => c.token === saved.token,
+      );
+      assert.deepEqual(draft?.answer, saved.answer);
+      assert.ok(draft?.hint);
+    } else assert.deepEqual(event, receipt);
+    const mastery = getUnifiedMastery(stable.unifiedLearning, 'pattern.sydney.closure', 'writing');
+    assert.equal(mastery.independentSuccesses, corrected ? 0 : 1, proof);
+    assert.deepEqual(mastery.pendingErrors, corrected ? ['risk_location'] : []);
+    const backup = await d.engine.request('/v1/me/export');
+    for (let i = 0; i < 2; i++) await d.engine.request('/v1/me/import', { backup });
+    d.restart();
+    await d.study();
+    assert.deepEqual(d.state().unifiedLearning, stable.unifiedLearning);
+    assert.deepEqual(d.state().travelReviewCheckpoints, stable.travelReviewCheckpoints);
+    assert.deepEqual(d.state().attempts, initial.attempts);
+    assert.equal(d.state().xp, initial.xp);
+  }
+});
+
+test('Core 28 receipts distinguish a false location penalty, wrong location and copied support', async () => {
+  const d = device();
+  await d.study();
+  const start = d.state();
+  for (const proof of ['penalty', 'genuine', 'copy', 'unseen'] as const) {
+    const initial = structuredClone(start);
+    const { event, attempt } = history28[proof === 'unseen' ? 'copy' : proof];
+    if (proof === 'copy') initial.unifiedLearning.evidence.push(history28.reading);
+    initial.unifiedLearning.evidence.push(event);
+    initial.attempts[event.id] = attempt;
+    d.restart(pack, initial);
+    await d.study();
+    const after = eventFor(d, event.id);
+    if (proof === 'penalty') {
+      assert.equal(after.error, undefined);
+      assert.equal(after.languageOutcome, 'ungradable');
+      assert.equal(after.previousIdentity?.error, 'risk_location');
+      assert.deepEqual(after.targets, []);
+    } else if (proof === 'copy') {
+      assert.equal(after.independent, false);
+      assert.deepEqual(after.aids, ['answer_shown']);
+    } else assert.deepEqual(after, event);
+    const backup = await d.engine.request('/v1/me/export');
+    for (let i = 0; i < 2; i++) await d.engine.request('/v1/me/import', { backup });
+    assert.deepEqual(eventFor(d, event.id), after);
+    assert.deepEqual(d.state().attempts, initial.attempts);
+    assert.equal(d.state().xp, initial.xp);
+  }
+});
+
+test('A complete copied supporting sentence counts as exposure in any position', async () => {
+  const d = device();
+  await play(d, missions[1], 'study', false, 'sydney-closure');
+  const before = d.state();
+  const claim = 'The exposed section at Bondi is closed.';
+  const ferry = 'Ferry service is subject to confirmation by the operator.';
+  const shelter = 'The sheltered route remains open.';
+  for (const [text, copied] of [
+    [claim, false],
+    [claim + ' ' + ferry, true],
+    [shelter + ' ' + claim, true],
+    [claim + '\n\n' + shelter + ' ' + ferry, true],
+    [claim + ' The sheltered path remains open.', false],
+  ] as const) {
+    d.restart(pack, before);
+    const token = (await d.study()).active!.token;
+    await d.study({ action: 'answer', token, answer: { text } });
+    const event = eventFor(d, token);
+    assert.equal(event.outcome, 'target');
+    assert.equal(event.independent, !copied, text);
+    assert.deepEqual(event.aids, copied ? ['answer_shown'] : []);
+  }
+});

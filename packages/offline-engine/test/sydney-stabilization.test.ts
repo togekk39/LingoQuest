@@ -234,7 +234,16 @@ assert.equal(
 assert.equal(new Set(list.map((row) => row.text)).size, 320);
 assert.equal(list.length, 624);
 const facts = story.chapter.riskSources!;
-function checkpoints(study: boolean) {
+function checkpoints(study: boolean, postpone = false) {
+  const alternate = new Map([
+    ['revise', 1],
+    ['defend', 2],
+    ['notify', 2],
+    ['move', 1],
+    ['objection', 1],
+    ['amend', 1],
+    ['announce', 1],
+  ]);
   let current: RiskState | undefined;
   const states = new Map<string, RiskState>();
   for (const m of missions) {
@@ -247,7 +256,9 @@ function checkpoints(study: boolean) {
         current,
         facts,
         s,
-        e.options ? { optionId: e.correctOptionId } : { text: e.acceptedAnswers[0] },
+        e.options
+          ? { optionId: e.correctOptionId }
+          : { text: e.acceptedAnswers[postpone ? (alternate.get(s.riskTurn) ?? 0) : 0] },
         study,
       );
       assert.ok(next.state, s.id);
@@ -380,6 +391,7 @@ function replayReports(
     text: string;
     expected: 'yes' | 'no';
     diag: string | null;
+    alternate?: boolean;
   }[] = JSON.parse(readFileSync(new URL(fixture, import.meta.url), 'utf8'));
   assert.equal(
     createHash('sha256')
@@ -394,7 +406,10 @@ function replayReports(
     advanced = 0,
     stopped = 0;
   const errors: string[] = [];
-  for (const { id, turn, text, expected, diag } of rows) {
+  const delayed = rows.some((r) => r.alternate)
+    ? [checkpoints(false, true), checkpoints(true, true)]
+    : [];
+  for (const { id, turn, text, expected, diag, alternate } of rows) {
     const step = items.get('sydney-' + turn)!;
     const answer = { text };
     const verdict = assessRisk(step, answer);
@@ -412,7 +427,7 @@ function replayReports(
     }
     if (diag) {
       diagnostics++;
-      const grammar = diag === 'question_order';
+      const grammar = diag === 'question_order' || diag === 'risk_first';
       if (
         verdict.error !== diag ||
         verdict.outcome !== (grammar ? 'incorrect' : 'context_mismatch') ||
@@ -422,7 +437,7 @@ function replayReports(
         errors.push(id + ' expected ' + diag + ', got ' + verdict.error);
     }
     if (!step.riskTurn) continue;
-    for (const [i, path] of paths.entries()) {
+    for (const [i, path] of (alternate ? delayed : paths).entries()) {
       const previous = path.get(step.id)!;
       const snapshot = structuredClone(previous);
       const next = evaluateRisk(previous, facts, step, answer, !!i);
@@ -599,4 +614,13 @@ test('Reported closures keep their source with or without that in isolation and 
       }
     }
   }
+});
+
+test('Core 28 review preserves 495 inputs, 125 diagnoses and 594 Story and Study decisions', () => {
+  replayReports(
+    './sydney-core28-review.json',
+    'd6aeca2a31aef51cb6f3a932ec19e9c7256a91adb0a740916d2c360f518a984f',
+    495,
+    [274, 221, 125, 356, 238],
+  );
 });
