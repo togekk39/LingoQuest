@@ -90,7 +90,7 @@ async function listen(page: Page, step: Exercise, voices: VoicePackManifest, ass
       assetId: asset.assetId,
       digest: asset.asset.sha256,
       mode: assisted ? 'supported' : 'independent',
-      revision: 3,
+      revision: 4,
     });
 }
 
@@ -144,7 +144,7 @@ for (const plan of ['A', 'B'] as const)
       await page.reload();
       await expect
         .poll(() => installedChapter(page, id), { timeout: initialChapterTimeout })
-        .toEqual({ core: 7, voice: 3 });
+        .toEqual({ core: 7, voice: 4 });
       await page.reload();
       await open(page);
       expect((await state(page)).unifiedLearning.evidence).toContainEqual(history);
@@ -152,7 +152,7 @@ for (const plan of ['A', 'B'] as const)
       await explore(page);
       await fromSydney(page);
     }
-    expect(await installedChapter(page, id)).toEqual({ core: 7, voice: 3 });
+    expect(await installedChapter(page, id)).toEqual({ core: 7, voice: 4 });
     await readyOfflineShell(page, context);
     await page.reload();
     await open(page);

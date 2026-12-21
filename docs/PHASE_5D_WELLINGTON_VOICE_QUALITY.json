@@ -4101,6 +4101,54 @@
       "voiceId": "af_heart",
       "status": "automated-verified",
       "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.assessment.4769e1bd2dc5965534e040b7b9f138f2": {
+      "normalizedText": "This is Sam. I counted two sets of footprints. I do not know what caused the delay.",
+      "phonemes": "ðɪs ɪz sˈæm. aɪ kˈaʊntᵻd tˈuː sˈɛts ʌv fˈʊtpɹɪnts. aɪ duːnˌɑːt nˈoʊ wʌt kˈɔːzd ðə dᵻlˈeɪ.",
+      "audio": {
+        "durationSeconds": 5.376,
+        "peakDbfs": -2.59,
+        "rmsDbfs": -23,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "68a8c253d9d9aff3f05b7cdd565840a005fc1fff7987bce1dc013464c15141a6",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.assessment.65f5175ccf3cd53c515cc25e516de5fe": {
+      "normalizedText": "This is Luz. I counted four sets of footprints. I do not know what caused the delay.",
+      "phonemes": "ðɪs ɪz luːs. aɪ kˈaʊntᵻd fˈɔːɹ sˈɛts ʌv fˈʊtpɹɪnts. aɪ duːnˌɑːt nˈoʊ wʌt kˈɔːzd ðə dᵻlˈeɪ.",
+      "audio": {
+        "durationSeconds": 5.088,
+        "peakDbfs": -3.02,
+        "rmsDbfs": -22.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "bea279ba57669888c1b9aa1e03d82aab7be3a69b18d619cd375abc03c850afc6",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.assessment.c7ae04ebf682edab555e9089641c2eb4": {
+      "normalizedText": "This is Sam. I counted three sets of footprints. I do not know what caused the delay.",
+      "phonemes": "ðɪs ɪz sˈæm. aɪ kˈaʊntᵻd θɹˈiː sˈɛts ʌv fˈʊtpɹɪnts. aɪ duːnˌɑːt nˈoʊ wʌt kˈɔːzd ðə dᵻlˈeɪ.",
+      "audio": {
+        "durationSeconds": 5.472,
+        "peakDbfs": -3.39,
+        "rmsDbfs": -22.54,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1099acf79fa2fa0f9b063dd8913ad8de9cfad2f4289a7e329af3de2cf37a30eb",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
     }
   },
   "exceptions": []

@@ -7,7 +7,7 @@
     "textOnlyChallengeItems": 124
   },
   "baselineCatalog": "catalog-v16.json",
-  "currentCatalog": "catalog-v52.json",
+  "currentCatalog": "catalog-v53.json",
   "scope": {
     "inventoryBasis": "playback occurrences by material, entry point, speaker, and text",
     "measuresAreStatic": true,
@@ -4779,16 +4779,16 @@
         "coreBytes": 819654,
         "embeddedClips": 0,
         "voiceAssets": 264,
-        "voiceAssetIdentities": 267,
-        "uniqueVoiceFiles": 263,
-        "deliveryChunks": 6,
-        "totalDownloadBytes": 6292062,
+        "voiceAssetIdentities": 270,
+        "uniqueVoiceFiles": 266,
+        "deliveryChunks": 7,
+        "totalDownloadBytes": 6389821,
         "voicePack": {
           "id": "new-zealand",
-          "revision": 3,
-          "sizeBytes": 200856,
-          "sha256": "8fd0002a2b72dd43825126472dccc60b56c6e9f0a08446b08a7ca4c503814ee0",
-          "totalAssetBytes": 5271552
+          "revision": 4,
+          "sizeBytes": 202999,
+          "sha256": "344ee270391a77cbd60bff493abf5c45578dfb2f7b724725fb0c7238f02f9586",
+          "totalAssetBytes": 5367168
         }
       },
       "kenya": {
