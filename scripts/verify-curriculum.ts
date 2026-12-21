@@ -598,6 +598,7 @@ function verifyAdventure(
       'singapore',
       'tokyo',
       'australia',
+      'new-zealand',
     ].includes(pack.chapterId);
   const hongKongReviewEntries = new Map([
     [hongKongTargets.compare.id, 'hong-kong-compare'],
@@ -620,9 +621,17 @@ function verifyAdventure(
     priorTeaching: !isHome && independentEntries ? new Set() : priorTeaching,
     properNames,
     independentEntries,
-    ...(['toronto', 'london', 'paris', 'rome', 'cairo', 'singapore', 'tokyo', 'australia'].includes(
-      pack.chapterId,
-    ) && {
+    ...([
+      'toronto',
+      'london',
+      'paris',
+      'rome',
+      'cairo',
+      'singapore',
+      'tokyo',
+      'australia',
+      'new-zealand',
+    ].includes(pack.chapterId) && {
       practiceMission: (step: TravelExerciseStep) => {
         assert.ok(step.reviewMissionId, step.id);
         return step.reviewMissionId;
@@ -888,7 +897,16 @@ async function verifyPublishedContent(
       }
       if (missionObjectives.length)
         assert.deepEqual(
-          (['london', 'paris', 'rome', 'cairo', 'singapore', 'tokyo', 'australia'].includes(id)
+          ([
+            'london',
+            'paris',
+            'rome',
+            'cairo',
+            'singapore',
+            'tokyo',
+            'australia',
+            'new-zealand',
+          ].includes(id)
             ? [...new Set(missionObjectives)]
             : missionObjectives
           ).sort(),
@@ -1102,6 +1120,7 @@ async function main() {
     'singapore',
     'tokyo',
     'australia',
+    'new-zealand',
   ]) {
     const story = chapterAdventures.get(chapterId)!.story;
     assert.ok('supportingLessons' in story);

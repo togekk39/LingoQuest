@@ -508,6 +508,7 @@ export function useVoicePlayback(chapterId = 'home', scope?: string | number) {
     play,
     playAssessment,
     playRecording,
+    pause: player.pause,
     stop,
     state,
     speed,

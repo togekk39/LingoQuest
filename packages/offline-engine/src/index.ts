@@ -5,9 +5,10 @@ import {
   hasSydneyCorrections,
   migrateSydneyEvidence,
   copiedSydneyExample,
-  recordSydneyExposure,
+  recordSourceExposure,
   requiresIndirectOrder,
 } from './sydney-history';
+import { assessWellington, exhibitionPlan, usedWellingtonModel } from './wellington';
 import { riskModelIndex } from './risk';
 import { assessRisk, riskQuestionForm, riskCorrection, indirectQuestion } from './risk-assessment';
 import { assessGallery } from './gallery-assessment';
@@ -96,6 +97,7 @@ import {
   singaporeTokyoHandoff,
   tokyoSydneyHandoff,
   sydneyWellingtonHandoff,
+  wellingtonNairobiHandoff,
   salvadorLisbonHandoff,
 } from './travel-route';
 import {
@@ -228,6 +230,7 @@ import {
   CAIRO_TRAVEL_TRACK,
   TOKYO_TRAVEL_TRACK,
   SYDNEY_TRAVEL_TRACK,
+  WELLINGTON_TRAVEL_TRACK,
   SINGAPORE_TRAVEL_TRACK,
   HONG_KONG_TRAVEL_TRACK,
   MIAMI_TRAVEL_TRACK,
@@ -290,6 +293,7 @@ export {
   cairoSingaporeHandoff,
   tokyoSydneyHandoff,
   sydneyWellingtonHandoff,
+  wellingtonNairobiHandoff,
   singaporeTokyoHandoff,
   type Destination,
   type HomeCountry,
@@ -1610,21 +1614,23 @@ export class OfflineEngine {
             outcome: 'ungradable' as const,
             feedbackEs: 'Abre el encuentro para continuar esta conversación.',
           }
-        : context.authored && exercise.id.startsWith('sydney-') && !exercise.ungradable
-          ? assessRisk(context.authored.step, parsed.answer, context.questionForm)
-          : context.authored && exercise.projectEnglish
-            ? assessGallery(context.authored.step, parsed.answer)
-            : context.authored && exercise.timelineEnglish
-              ? assessTimeline(context.authored.step, parsed.answer)
-              : context.authored && exercise.briefingEnglish
-                ? assessBriefing(context.authored.step, parsed.answer)
-                : context.authored && exercise.lodgingEnglish
-                  ? assessLodging(context.authored.step, parsed.answer)
-                  : context.authored && exercise.museumEnglish
-                    ? assessMuseum(context.authored.step, parsed.answer)
-                    : context.authored && exercise.transportForms
-                      ? assessTransport(context.authored.step, parsed.answer)
-                      : undefined);
+        : context.authored?.chapterId === 'new-zealand' && exercise.projectEnglish
+          ? assessWellington(context.authored.step, parsed.answer)
+          : context.authored && exercise.id.startsWith('sydney-') && !exercise.ungradable
+            ? assessRisk(context.authored.step, parsed.answer, context.questionForm)
+            : context.authored && exercise.projectEnglish
+              ? assessGallery(context.authored.step, parsed.answer)
+              : context.authored && exercise.timelineEnglish
+                ? assessTimeline(context.authored.step, parsed.answer)
+                : context.authored && exercise.briefingEnglish
+                  ? assessBriefing(context.authored.step, parsed.answer)
+                  : context.authored && exercise.lodgingEnglish
+                    ? assessLodging(context.authored.step, parsed.answer)
+                    : context.authored && exercise.museumEnglish
+                      ? assessMuseum(context.authored.step, parsed.answer)
+                      : context.authored && exercise.transportForms
+                        ? assessTransport(context.authored.step, parsed.answer)
+                        : undefined);
     const outcome = scenarioVerdict?.outcome ?? judgeAnswer(exercise, parsed.answer, playerName);
     const needsStatement =
       !scenarioVerdict &&
@@ -1709,6 +1715,18 @@ export class OfflineEngine {
         now,
         context.sources,
         state.attempts,
+      )
+    )
+      supports.add('answer_shown');
+    if (
+      context.authored?.chapterId === 'new-zealand' &&
+      (outcome === 'target' || outcome === 'communication_only') &&
+      !supports.has('transcript') &&
+      usedWellingtonModel(
+        state.unifiedLearning.evidence,
+        context.authored.step,
+        parsed.answer.text,
+        now,
       )
     )
       supports.add('answer_shown');
@@ -1802,7 +1820,12 @@ export class OfflineEngine {
     });
     const finish = (result: AttemptResult) => {
       const example = feedbackExample(result);
-      if (example && context.authored?.chapterId === 'australia' && exercise.projectEnglish) {
+      if (
+        example &&
+        (context.authored?.chapterId === 'australia' ||
+          context.authored?.chapterId === 'new-zealand') &&
+        exercise.projectEnglish
+      ) {
         const receipt = state.unifiedLearning.evidence.at(-1);
         if (receipt?.id === parsed.clientAttemptId) {
           receipt.modelShownAt = now;
@@ -1849,6 +1872,9 @@ export class OfflineEngine {
         correct: false,
         outcome,
         ...(communicates ? { communicationOnly: true, acceptedAnswer: model } : {}),
+        ...(outcome === 'ungradable' &&
+          context.authored?.chapterId === 'new-zealand' &&
+          exercise.projectEnglish && { acceptedAnswer: model }),
         ...(identityMismatch ? { identityMismatch: true, acceptedAnswer: model } : {}),
         feedbackEs: identityMismatch
           ? identityFeedback
@@ -2139,6 +2165,11 @@ export class OfflineEngine {
         );
       });
     const travelView = (travel: TravelState): TravelState => {
+      if (travel.active?.missionId === 'wellington-exhibition')
+        travel = {
+          ...travel,
+          active: { ...travel.active, exhibitionPlan: exhibitionPlan(travel) },
+        };
       if (travel.active && travel.risk) {
         const { result, stepId } = travel.active;
         const step = stepId && adventure?.exercises.get(stepId)?.step;
@@ -2443,7 +2474,7 @@ export class OfflineEngine {
         (revealTranscript && current.transcript) ||
         (showTranscript && current.result && current.token === previousToken)
       )
-        recordSydneyExposure(state.unifiedLearning, item, source, current.token, now, 'transcript');
+        recordSourceExposure(state.unifiedLearning, item, source, current.token, now, 'transcript');
       if (current.result) return;
       // Only enter a reading when the exercise is visible, never on a background state query.
       // Registra la lectura solo al mostrar el ejercicio, nunca al consultar el estado en segundo plano.
@@ -2453,7 +2484,7 @@ export class OfflineEngine {
         entering &&
         adventurePrerequisites(item.step)?.missing.length === 0
       )
-        recordSydneyExposure(state.unifiedLearning, item, source, current.token, now, 'reading');
+        recordSourceExposure(state.unifiedLearning, item, source, current.token, now, 'reading');
     };
     if (route.startsWith('/v1/auth/') || route.startsWith('/v1/sync/'))
       throw new LocalError(
@@ -2580,6 +2611,7 @@ export class OfflineEngine {
         singaporeTokyoHandoff,
         tokyoSydneyHandoff,
         sydneyWellingtonHandoff,
+        wellingtonNairobiHandoff,
       ].find(
         ({ destinationId }) =>
           destinationId === activeChapter.id &&
@@ -3132,7 +3164,7 @@ export class OfflineEngine {
           exercise.passage &&
           (update?.token !== saved.token || update.action === 'prepare')
         )
-          recordSydneyExposure(
+          recordSourceExposure(
             state.unifiedLearning,
             authored,
             saved.reason === 'remediation' ? 'remediation' : 'review',
@@ -3354,7 +3386,7 @@ export class OfflineEngine {
               previous.hint = true;
             if (update.action === 'transcript' && step?.transcript && !previous.transcript) {
               previous.transcript = true;
-              recordSydneyExposure(
+              recordSourceExposure(
                 state.unifiedLearning,
                 savedAuthored,
                 previous.reason === 'remediation' ? 'remediation' : 'review',
@@ -3481,7 +3513,7 @@ export class OfflineEngine {
                 },
               );
               if (update.showTranscriptOnFeedback && step?.transcript && !previous.transcript)
-                recordSydneyExposure(
+                recordSourceExposure(
                   state.unifiedLearning,
                   savedAuthored,
                   previous.reason === 'remediation' ? 'remediation' : 'review',
@@ -4153,7 +4185,8 @@ export class OfflineEngine {
                 id === CAIRO_TRAVEL_TRACK ||
                 id === SINGAPORE_TRAVEL_TRACK ||
                 id === TOKYO_TRAVEL_TRACK ||
-                id === SYDNEY_TRAVEL_TRACK;
+                id === SYDNEY_TRAVEL_TRACK ||
+                id === WELLINGTON_TRAVEL_TRACK;
               return [
                 {
                   id,
@@ -4260,6 +4293,7 @@ export class OfflineEngine {
               CAIRO_TRAVEL_TRACK,
               TOKYO_TRAVEL_TRACK,
               SYDNEY_TRAVEL_TRACK,
+              WELLINGTON_TRAVEL_TRACK,
               SINGAPORE_TRAVEL_TRACK,
             ]),
           ),

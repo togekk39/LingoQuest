@@ -1,0 +1,4107 @@
+{
+  "schemaVersion": 1,
+  "profileVersion": "kokoro-production-v1",
+  "rendererVersion": "v1",
+  "model": {
+    "engine": "kokoro-onnx",
+    "runtimeVersion": "0.5.0",
+    "modelId": "kokoro-82m",
+    "modelVersion": "1.0-int8",
+    "licenseReference": "kokoro-v1.0",
+    "files": [
+      {
+        "path": "kokoro-v1.0.int8.onnx",
+        "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.int8.onnx",
+        "sha256": "6e742170d309016e5891a994e1ce1559c702a2ccd0075e67ef7157974f6406cb"
+      },
+      {
+        "path": "voices-v1.0.bin",
+        "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin",
+        "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"
+      }
+    ]
+  },
+  "quality": {
+    "voice.narrator.us.v1.vocabulary-example.b42958e5231e04feba3a97f70e972455": {
+      "normalizedText": "We met at the lookout.",
+      "phonemes": "wiː mˈɛt æt ðə lˈʊkaʊt.",
+      "audio": {
+        "durationSeconds": 1.272,
+        "peakDbfs": -9.91,
+        "rmsDbfs": -23,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2be8381c52ac93e8adc05027ecc8940bc8b081b77eb40c9d169ae800cfd8aa79",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.34a910a4bc60394d5b1e7618fbc0bb87": {
+      "normalizedText": "I found a wrapper by the rope.",
+      "phonemes": "aɪ fˈaʊnd ɐ ɹˈæpɚ baɪ ðə ɹˈoʊp.",
+      "audio": {
+        "durationSeconds": 1.512,
+        "peakDbfs": -6.45,
+        "rmsDbfs": -22.9,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "47f121025315a576018a24cacad004059d087bcc5772ca65a77a738daf82513d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.4c7d13dac2080031c17d5f9c69f3f628": {
+      "normalizedText": "We need more evidence.",
+      "phonemes": "wiː nˈiːd mˈɔːɹ ˈɛvɪdəns.",
+      "audio": {
+        "durationSeconds": 1.392,
+        "peakDbfs": -3.06,
+        "rmsDbfs": -22.93,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ca2be50cca7cc501d657d651052c842d534d3dfc7b3f91e018d7536660ef98f4",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.e7203e5fcba82555c0ccdce6b4da8f2d": {
+      "normalizedText": "By the time I got there, the walk had started.",
+      "phonemes": "baɪ ðə tˈaɪm aɪ ɡɑːt ðˈɛɹ, ðə wˈɔːk hæd stˈɑːɹɾᵻd.",
+      "audio": {
+        "durationSeconds": 2.496,
+        "peakDbfs": -7.96,
+        "rmsDbfs": -22.63,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f11e7810514161c4560e6eca77877a439d9a2c3891b588f695f89f4a188d0760",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.c5c9dd2e8c853e5f59fddb9eef1053d1": {
+      "normalizedText": "Check the route beforehand.",
+      "phonemes": "tʃˈɛk ðə ɹˈaʊt bᵻfˈɔːɹhænd.",
+      "audio": {
+        "durationSeconds": 1.464,
+        "peakDbfs": -6.68,
+        "rmsDbfs": -22.88,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1558788554fddd93a1a672c649a0139485873bdae324b8e60ac3675fc98319e0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.7b898ce81cc893fa4df7b8034ba4425e": {
+      "normalizedText": "First, check the log.",
+      "phonemes": "fˈɜːst, tʃˈɛk ðə lˈɔɡ.",
+      "audio": {
+        "durationSeconds": 1.368,
+        "peakDbfs": -7.45,
+        "rmsDbfs": -22.93,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "85c7b60b8706441d2bd80a1f05f59d6b352e3225f88ff0266c75af84182ad64c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.2cf1aa08f905b9faf898019f56d2a961": {
+      "normalizedText": "Who wrote the report?",
+      "phonemes": "hˌuː ɹˈoʊt ðə ɹᵻpˈɔːɹt?",
+      "audio": {
+        "durationSeconds": 1.272,
+        "peakDbfs": -7.76,
+        "rmsDbfs": -22.91,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "628096ad527c84e3b3ef23bfa4c15aa9790c96a0393ad0a74475ffc321f4a827",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.593f5e4e47226f07fb6b23d0d2c73648": {
+      "normalizedText": "Did you notice the sign?",
+      "phonemes": "dˈɪd juː nˈoʊɾɪs ðə sˈaɪn?",
+      "audio": {
+        "durationSeconds": 1.296,
+        "peakDbfs": -8.22,
+        "rmsDbfs": -22.97,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "588800b8ea6c3b3bc1a1b9a52f04ca419fef33ba10ed74896cbff5f6f58d22a3",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.1ae0524585422422f2a00b38f35b74ad": {
+      "normalizedText": "First I called. Then the team arrived.",
+      "phonemes": "fˈɜːst aɪ kˈɔːld. ðˈɛn ðə tˈiːm ɚɹˈaɪvd.",
+      "audio": {
+        "durationSeconds": 2.472,
+        "peakDbfs": -7.65,
+        "rmsDbfs": -22.72,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4a165312961a0075dee6e2d42cb3b045f26de08ec9f8c23f93e1c159ebe2667b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.8698e4e0870748dd48e3ca02b2c6e2f3": {
+      "normalizedText": "I had already sent the map before Luz arrived.",
+      "phonemes": "aɪ hæd ɔːlɹˌɛdi sˈɛnt ðə mˈæp bᵻfˈɔːɹ luːs ɚɹˈaɪvd.",
+      "audio": {
+        "durationSeconds": 2.592,
+        "peakDbfs": -2.69,
+        "rmsDbfs": -24.27,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d28a4abf95c0305ce50c25659e7fc16fe72d8ad94871850851f0703134796389",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.0dae99c2c62c82ccd53f84856db67131": {
+      "normalizedText": "Before Luz arrived, I had sent the map.",
+      "phonemes": "bᵻfˈɔːɹ luːs ɚɹˈaɪvd, aɪ hæd sˈɛnt ðə mˈæp.",
+      "audio": {
+        "durationSeconds": 2.352,
+        "peakDbfs": -2.46,
+        "rmsDbfs": -23.13,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "872820dded37e9a19176229c7e966f780fb983b4eca474518b1fb6bfb114e4ef",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.4bed2572de64760076d0213d6d9d69f3": {
+      "normalizedText": "By the time I arrived, they hadn't read the note yet.",
+      "phonemes": "baɪ ðə tˈaɪm aɪ ɚɹˈaɪvd, ðeɪ hˈædənt ɹˈɛd ðə nˈoʊt jˈɛt.",
+      "audio": {
+        "durationSeconds": 2.88,
+        "peakDbfs": -3.91,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "338d02bad85ced885cda2da7ea817a9ecedf548355289795f7ec58835093690b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.2b92782db28ced49fe1db91c14bbd35a": {
+      "normalizedText": "The team had left by the time I called.",
+      "phonemes": "ðə tˈiːm hæd lˈɛft baɪ ðə tˈaɪm aɪ kˈɔːld.",
+      "audio": {
+        "durationSeconds": 2.28,
+        "peakDbfs": -4.11,
+        "rmsDbfs": -22.69,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ae93167ac5b14e2fb0d3a3da83bbde482b6915cf761136a6fc80536d60604250",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.lesson-dialogue.51e37961eaf86760ea6d156e488deae6": {
+      "normalizedText": "What happened first?",
+      "phonemes": "wˌʌt hˈæpənd fˈɜːst?",
+      "audio": {
+        "durationSeconds": 1.296,
+        "peakDbfs": -5.31,
+        "rmsDbfs": -23,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6b4acde5967489ede8161dee7dfe767581b35fe6a357168317846ebf00bec139",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.lesson-dialogue.ed99743fdfaa0bb1f9a9a6e43f6c3f25": {
+      "normalizedText": "I'd sent the report beforehand.",
+      "phonemes": "aɪd sˈɛnt ðə ɹᵻpˈɔːɹt bᵻfˈɔːɹhænd.",
+      "audio": {
+        "durationSeconds": 1.632,
+        "peakDbfs": -4.85,
+        "rmsDbfs": -22.84,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f8e9f8082bc99fbea5913a9a4cc1a6396dfdf3aeccb3022059d1ee9d8fd54e7b",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.25a4c1cfe420fcb3c62a95966b671661": {
+      "normalizedText": "According to Luz, the path was clear.",
+      "phonemes": "ɐkˈɔːɹdɪŋ tuː luːs, ðə pˈæθ wʌz klˈɪɹ.",
+      "audio": {
+        "durationSeconds": 2.208,
+        "peakDbfs": -5.22,
+        "rmsDbfs": -22.77,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f2012741f6b676d98e218f048e83d21185631b3816990232918fb5820387cc49",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.960e8a66f72fa4edcd8ac2730495173d": {
+      "normalizedText": "Sam observed a change.",
+      "phonemes": "sˈæm əbzˈɜːvd ɐ tʃˈeɪndʒ.",
+      "audio": {
+        "durationSeconds": 1.488,
+        "peakDbfs": -8.11,
+        "rmsDbfs": -22.89,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "fbde099513c0bc6fa61edec713b364dd6a025d863e1e9ef7cf4312c2b46ae25b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.0f4c4410aff6ae07368411aa43c2e5e3": {
+      "normalizedText": "Luz reported that the path was open.",
+      "phonemes": "luːs ɹᵻpˈɔːɹɾᵻd ðætðə pˈæθ wʌz ˈoʊpən.",
+      "audio": {
+        "durationSeconds": 2.256,
+        "peakDbfs": -7.79,
+        "rmsDbfs": -22.74,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e47013aee864864e75d52518adbff154aa45ce9a0a47a611fd8637d892597b16",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.5242707df223a039bca316cd03ea60f2": {
+      "normalizedText": "A visitor claimed the gate was open.",
+      "phonemes": "ɐ vˈɪzɪɾɚ klˈeɪmd ðə ɡˈeɪt wʌz ˈoʊpən.",
+      "audio": {
+        "durationSeconds": 1.944,
+        "peakDbfs": -5.3,
+        "rmsDbfs": -22.75,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6c03c6dd4b6923c84cfd21d0e7c9fc3ca04994e7591d98f9ba08f9a000b11350",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.3ad75e33b24d65acb93ff77411aecf4e": {
+      "normalizedText": "She noted the time.",
+      "phonemes": "ʃiː nˈoʊɾᵻd ðə tˈaɪm.",
+      "audio": {
+        "durationSeconds": 1.2,
+        "peakDbfs": -8.89,
+        "rmsDbfs": -22.98,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7426af10a09a680f0485abbcc3fae24e0af1294e3d2aa06ae10e7beff8d0cb4b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.9b96a1bc2eced20217e79dd0cd5fb0d6": {
+      "normalizedText": "Please report any change.",
+      "phonemes": "plˈiːz ɹᵻpˈɔːɹt ˌɛni tʃˈeɪndʒ.",
+      "audio": {
+        "durationSeconds": 1.584,
+        "peakDbfs": -6.1,
+        "rmsDbfs": -22.86,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5d4745d396710fe8a9cfd6f1978b1927a82c95b837600c530b19a074af6da009",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.008baed335d229e8ee0ac5c4f8c902c6": {
+      "normalizedText": "As far as I know, nobody called.",
+      "phonemes": "æz fˈɑːɹ æz aɪ nˈoʊ, nˈoʊbɑːdi kˈɔːld.",
+      "audio": {
+        "durationSeconds": 1.968,
+        "peakDbfs": -2.98,
+        "rmsDbfs": -22.76,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "51733deef3da805c3ff52c19c62177d59e3eee9c4d3d88cd123fb27c913327dd",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.0e805a64c352e6da1ac00c499138ef96": {
+      "normalizedText": "Luz said that she had not seen the sign.",
+      "phonemes": "luːs sˈɛd ðæt ʃiː hæd nˌɑːt sˈiːn ðə sˈaɪn.",
+      "audio": {
+        "durationSeconds": 2.016,
+        "peakDbfs": -7.88,
+        "rmsDbfs": -22.72,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7ab0e189940834fe6349fc2a93a2c3c81275547fcd662fa9feae9549feef90aa",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.d5667bebedb65540ae253927070f2a75": {
+      "normalizedText": "Sam reported that he hadn't seen the map.",
+      "phonemes": "sˈæm ɹᵻpˈɔːɹɾᵻd ðæt hiː hˈædənt sˈiːn ðə mˈæp.",
+      "audio": {
+        "durationSeconds": 2.232,
+        "peakDbfs": -5.52,
+        "rmsDbfs": -22.76,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2eeed20d5d2ac7b1bf7c5023334a4f1de89e1e5e5db3b7daef6c251962eade2b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.338205a3b13c08b0c1be874441004021": {
+      "normalizedText": "He said that the group might be late.",
+      "phonemes": "hiː sˈɛd ðætðə ɡɹˈuːp mˌaɪt biː lˈeɪt.",
+      "audio": {
+        "durationSeconds": 1.776,
+        "peakDbfs": -7.67,
+        "rmsDbfs": -22.8,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "9dc7b4586f450b999cb209de5c811459c5c86c97221d8cdf6150377d7470f9ab",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.722d2e0bfea3442601998cedf59b434e": {
+      "normalizedText": "She said that the gate is still locked.",
+      "phonemes": "ʃiː sˈɛd ðætðə ɡˈeɪt ɪz stˈɪl lˈɑːkt.",
+      "audio": {
+        "durationSeconds": 1.896,
+        "peakDbfs": -6.21,
+        "rmsDbfs": -22.79,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "31103a411603f188b0f9457c2ba7a174f7f66e55ac21b4287baeb4d2afe48b96",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.268fe07ad5d13b3177479dc8937bc0ae": {
+      "normalizedText": "I asked if she had called the day before.",
+      "phonemes": "aɪ ˈæskt ɪf ʃiː hæd kˈɔːld ðə dˈeɪ bᵻfˈɔːɹ.",
+      "audio": {
+        "durationSeconds": 2.208,
+        "peakDbfs": -4.77,
+        "rmsDbfs": -22.73,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f0567819a5316249ed7bfff1dffbf21c77f18c03063f45549f6315073e2dc3c2",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.4ffdf9b2814956d5fab50b6cb6ab04df": {
+      "normalizedText": "Sam asked when the team arrived.",
+      "phonemes": "sˈæm ˈæskt wɛn ðə tˈiːm ɚɹˈaɪvd.",
+      "audio": {
+        "durationSeconds": 1.8,
+        "peakDbfs": -3.14,
+        "rmsDbfs": -22.8,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f4cddd8003fa99b457eb89216e373e1ca5271d24b30f83e65fbcdfa3d60ffb16",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.lesson-dialogue.dc21efa82b129c6ee4709b2ebd470e2a": {
+      "normalizedText": "Did she see it herself?",
+      "phonemes": "dˈɪd ʃiː sˈiː ɪt hɜːsˈɛlf?",
+      "audio": {
+        "durationSeconds": 1.344,
+        "peakDbfs": -3.72,
+        "rmsDbfs": -23,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5704b6be5bc2126b26770216113c76a3f374b0a1ec428d0af5937e7ec02b2e71",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.lesson-dialogue.b1fb56b51929719460e0f3f95fb2c8d4": {
+      "normalizedText": "She heard it from a visitor.",
+      "phonemes": "ʃiː hˈɜːd ɪt fɹʌm ɐ vˈɪzɪɾɚ.",
+      "audio": {
+        "durationSeconds": 1.296,
+        "peakDbfs": -9.4,
+        "rmsDbfs": -23.01,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b53e8cedc9335b61e8423265bd4b83bc8e564f6031d50d9c303bafdd01a4eff5",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.4f4949f4439db8e319bee5c4dc6714c7": {
+      "normalizedText": "The first count gives us a baseline.",
+      "phonemes": "ðə fˈɜːst kˈaʊnt ɡˈɪvz ˌʌs ɐ bˈeɪslaɪn.",
+      "audio": {
+        "durationSeconds": 2.04,
+        "peakDbfs": -6.14,
+        "rmsDbfs": -22.78,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "003a7e9fa50b4202f3bd7f4649b6562dbf5713f434fadb3b42c16d55c8c70a73",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.b1051b28b223848e95b4c7435940665d": {
+      "normalizedText": "Use the same method each week.",
+      "phonemes": "jˈuːs ðə sˈeɪm mˈɛθəd ˈiːtʃ wˈiːk.",
+      "audio": {
+        "durationSeconds": 1.944,
+        "peakDbfs": -3.92,
+        "rmsDbfs": -22.78,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "9d2a5317978908735cd4bd6f60b84277cf9fb782dc7150a3075a70cbcd7e800d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.187d97a3034d8a3b21b0b9fb98279ade": {
+      "normalizedText": "Our sample includes two groups.",
+      "phonemes": "ˌaʊɚ sˈæmpəl ɪŋklˈuːdz tˈuː ɡɹˈuːps.",
+      "audio": {
+        "durationSeconds": 1.824,
+        "peakDbfs": -4.95,
+        "rmsDbfs": -22.75,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "79632a4f4619ff0e4aa2ecffcf97e1cac3e536fe964f0256f9b9dc4060b30160",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.9e3382ea47475f311ec7fbb77d980e1f": {
+      "normalizedText": "The results are preliminary.",
+      "phonemes": "ðə ɹɪzˈʌlts ɑːɹ pɹɪlˈɪmɪnˌɛɹi.",
+      "audio": {
+        "durationSeconds": 1.488,
+        "peakDbfs": -6.24,
+        "rmsDbfs": -22.9,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "14cf8f241a39990c0378cd832fed9c1a6ef74bcb315f5b784e97fbd238a83265",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.ccc63946a8d5ee64a4fb5cebdfaa26b6": {
+      "normalizedText": "A single day cannot show a trend.",
+      "phonemes": "ɐ sˈɪŋɡəl dˈeɪ kænˈɑːt ʃˈoʊ ɐ tɹˈɛnd.",
+      "audio": {
+        "durationSeconds": 2.04,
+        "peakDbfs": -5.05,
+        "rmsDbfs": -22.75,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f34287b9568d5a1ad89e596f5f770b2a9a4ea3daf391e579f29c8f27dc7e5f64",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.9f853d58f28735078df64449852eb690": {
+      "normalizedText": "For example, we counted two bags.",
+      "phonemes": "fɔːɹ ɛɡzˈæmpəl, wiː kˈaʊntᵻd tˈuː bˈæɡz.",
+      "audio": {
+        "durationSeconds": 2.232,
+        "peakDbfs": -7.69,
+        "rmsDbfs": -22.67,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4ad1ff8a85319e2b2a2c2ada2cf76d19fa11aa3aeebc00c99f24fe466dcb1be8",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.30099ddeb59d1a708af6a4b188e8b182": {
+      "normalizedText": "By the way, the route has changed.",
+      "phonemes": "baɪ ðə wˈeɪ, ðə ɹˈaʊt hɐz tʃˈeɪndʒd.",
+      "audio": {
+        "durationSeconds": 1.896,
+        "peakDbfs": -7.47,
+        "rmsDbfs": -22.78,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0a6b28b08ba85330a97722e0ed0aae96115af826ae188e98006216cc154e6015",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.9adf6cd3be7f0e16c1be1a3e4111ffea": {
+      "normalizedText": "Back to the sample. We need another count.",
+      "phonemes": "bˈæk tə ðə sˈæmpəl. wiː nˈiːd ɐnˈʌðɚ kˈaʊnt.",
+      "audio": {
+        "durationSeconds": 2.304,
+        "peakDbfs": -7.56,
+        "rmsDbfs": -22.74,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1771ebe0e6f3a86093d9b4113f1450d0d4bc8c6229e92688314f4eec15d41987",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.560efd2976a2c385b8db08b36968eda6": {
+      "normalizedText": "Sam counted two sets of marks. The store will open at six. The reason is unknown.",
+      "phonemes": "sˈæm kˈaʊntᵻd tˈuː sˈɛts ʌv mˈɑːɹks. ðə stˈɔːɹ wɪl ˈoʊpən æt sˈɪks. ðə ɹˈiːzən ɪz ʌnnˈoʊn.",
+      "audio": {
+        "durationSeconds": 5.448,
+        "peakDbfs": -6.31,
+        "rmsDbfs": -22.54,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "dfa3f7dc1f1b27e57690b9668cdd21653e1f45166aac181b2af4c578a5d0f85b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.8030a28ab3de094b13905ab3a1760f73": {
+      "normalizedText": "We do not know what caused the change.",
+      "phonemes": "wiː duːnˌɑːt nˈoʊ wʌt kˈɔːzd ðə tʃˈeɪndʒ.",
+      "audio": {
+        "durationSeconds": 1.872,
+        "peakDbfs": -6.77,
+        "rmsDbfs": -22.84,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "66844953025e5025b20dff4d89bacb2b750a28c4a81481700c0c544ef7844f03",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.lesson-dialogue.6c03503d949d177da9de6a1257d3517f": {
+      "normalizedText": "Is one walk enough?",
+      "phonemes": "ɪz wˈʌn wˈɔːk ɪnˈʌf?",
+      "audio": {
+        "durationSeconds": 1.392,
+        "peakDbfs": -5.24,
+        "rmsDbfs": -22.96,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "930a949f995c5317e03a020785f75159cfc4bf1f11e3ca315a491fe7fcb1e140",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.lesson-dialogue.b183550513855ab6ded294f48fee7835": {
+      "normalizedText": "It only gives us a starting point.",
+      "phonemes": "ɪɾ ˈoʊnli ɡˈɪvz ˌʌs ɐ stˈɑːɹɾɪŋ pˈɔɪnt.",
+      "audio": {
+        "durationSeconds": 1.848,
+        "peakDbfs": -8.05,
+        "rmsDbfs": -22.83,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0fa15d908ea460da5018bb9a16b35a83d094d36686f651fce8a9816d03053214",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.715bfa7e580ef26b9d2fe2a4fe585dcd": {
+      "normalizedText": "Clear signage might help.",
+      "phonemes": "klˈɪɹ sˈaɪnɪdʒ mˌaɪt hˈɛlp.",
+      "audio": {
+        "durationSeconds": 1.416,
+        "peakDbfs": -7.74,
+        "rmsDbfs": -22.83,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f3ca72c960b4f689fe0d6f168a48c6f05894bca2e9bcd73170eab30768b79d07",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.1cf2f3745ed1c47606df61e10e79e687": {
+      "normalizedText": "Run a trial for a week.",
+      "phonemes": "ɹˈʌn ɐ tɹˈaɪəl fɚɹə wˈiːk.",
+      "audio": {
+        "durationSeconds": 1.416,
+        "peakDbfs": -8.05,
+        "rmsDbfs": -22.87,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a9ef0d0063d7812721f51662f8618c78612765797488623c429cd7d8599f1b05",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.dc5c1ebc9075ee8bbd05235e6cb7fe32": {
+      "normalizedText": "Use the count as an indicator.",
+      "phonemes": "jˈuːs ðə kˈaʊnt æz ɐn ˈɪndᵻkˌeɪɾɚ.",
+      "audio": {
+        "durationSeconds": 2.04,
+        "peakDbfs": -2.52,
+        "rmsDbfs": -22.81,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "87f9a88a4e68703b4e153dba56cf0fe388afdf6d97d1ec4f25573e29bd9e7e4f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.b75afe53b8b42c5d2f8b8d81991264bf": {
+      "normalizedText": "What outcome would count as success?",
+      "phonemes": "wˌʌt ˈaʊtkʌm wʊd kˈaʊnt æz səksˈɛs?",
+      "audio": {
+        "durationSeconds": 1.872,
+        "peakDbfs": -2.71,
+        "rmsDbfs": -22.77,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "dc15992de1049f3ca3dfbd337acc32268b29873818430583e902aa459d7a91cd",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.901260c20ef939942a5b448be632ccb6": {
+      "normalizedText": "Set a measurable goal.",
+      "phonemes": "sˈɛt ɐ mˈɛʒɚɹəbəl ɡˈoʊl.",
+      "audio": {
+        "durationSeconds": 1.344,
+        "peakDbfs": -8.41,
+        "rmsDbfs": -23.01,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "9bb09f842d9d9bda71306f715b91edaff83abbb5507cc578f3e0430f79b64729",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.7763322e12e54e0ae2ebce9a80d77898": {
+      "normalizedText": "Set a threshold before the trial.",
+      "phonemes": "sˈɛt ɐ θɹˈɛʃoʊld bᵻfˌɔːɹ ðə tɹˈaɪəl.",
+      "audio": {
+        "durationSeconds": 1.896,
+        "peakDbfs": -7.48,
+        "rmsDbfs": -22.82,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "198961884fc0c84355257c4ba33c119d2a9107c3b8d22972efc01426a87b7d59",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.dad9965652a74cc6fad85abfed260e0a": {
+      "normalizedText": "I recommend a walk because we can invite ten people.",
+      "phonemes": "aɪ ɹˌɛkəmˈɛnd ɐ wˈɔːk bɪkˈʌz wiː kæn ɪnvˈaɪt tˈɛn pˈiːpəl.",
+      "audio": {
+        "durationSeconds": 3.12,
+        "peakDbfs": -2.66,
+        "rmsDbfs": -22.85,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "73227482875045032709c4558c9d420ff1f8a07623d4724d62bbbf3657fa418e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.f7e4a58120f0e571b30755dd8bb64c37": {
+      "normalizedText": "Although space is limited, we can share photos.",
+      "phonemes": "ɔːlðˈoʊ spˈeɪs ɪz lˈɪmɪɾᵻd, wiː kæn ʃˈɛɹ fˈoʊɾoʊz.",
+      "audio": {
+        "durationSeconds": 2.952,
+        "peakDbfs": -5.76,
+        "rmsDbfs": -22.65,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "701223702970c328b677883e565d6db6eea79654b3479b981d4aa5798abc6e3a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.2a17bd80ec19d2f8a55b0aa4e870966e": {
+      "normalizedText": "A larger sign might help. A trial would enable us to compare counts.",
+      "phonemes": "ɐ lˈɑːɹdʒɚ sˈaɪn mˌaɪt hˈɛlp. ɐ tɹˈaɪəl wʊd ɛnˈeɪbəl ˌʌs tə kəmpˈɛɹ kˈaʊnts.",
+      "audio": {
+        "durationSeconds": 4.224,
+        "peakDbfs": -4.77,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3fe02e17c3b606edda3d8eaeceabc5e6567666a7f0037eb76e7a765e529b8425",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.60eb002ed7390c76ec57fa3a2a96a7de": {
+      "normalizedText": "We'll hold a meeting tomorrow at six.",
+      "phonemes": "wiːl hˈoʊld ɐ mˈiːɾɪŋ təmˈɑːɹoʊ æt sˈɪks.",
+      "audio": {
+        "durationSeconds": 2.088,
+        "peakDbfs": -7.7,
+        "rmsDbfs": -22.75,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e3a4d7d9fb018f25216f32b4fb810095a91c8b6d39f3300b033c1e06e94a15ea",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.27d28a0bce9f5651eef8984989606f9f": {
+      "normalizedText": "If the count stays above two next week, we will move the sign.",
+      "phonemes": "ɪf ðə kˈaʊnt stˈeɪz əbˌʌv tˈuː nˈɛkst wˈiːk, wiː wɪl mˈuːv ðə sˈaɪn.",
+      "audio": {
+        "durationSeconds": 3.432,
+        "peakDbfs": -7.89,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "99679681a936c767874e78691b756c71a9c6c71deaf0e665bb203893f98beb29",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.lesson-dialogue.017223495381ed8f88d5645c9f1e8c8e": {
+      "normalizedText": "How will we know if it works?",
+      "phonemes": "hˌaʊ wɪl wiː nˈoʊ ɪf ɪt wˈɜːks?",
+      "audio": {
+        "durationSeconds": 1.704,
+        "peakDbfs": -4.23,
+        "rmsDbfs": -22.84,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8689167fb479774c12c9557b65f58cc57b13b891aebc3e1771ba92a76872dfbe",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.lesson-dialogue.61088ff04197a232766857457cb36362": {
+      "normalizedText": "Count the marks again next week.",
+      "phonemes": "kˈaʊnt ðə mˈɑːɹks ɐɡˈɛn nˈɛkst wˈiːk.",
+      "audio": {
+        "durationSeconds": 1.632,
+        "peakDbfs": -9.08,
+        "rmsDbfs": -22.82,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c4329f979e585549ab515c705cc0e9c725e106aca751b66f106dad18da655712",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.87dfdde6cc0d30182c4ee8c8ac6b5d91": {
+      "normalizedText": "Luz arrived at nine. Sam had found a wrapper before she arrived.",
+      "phonemes": "luːs ɚɹˈaɪvd æt nˈaɪn. sˈæm hæd fˈaʊnd ɐ ɹˈæpɚ bᵻfˌɔːɹ ʃiː ɚɹˈaɪvd.",
+      "audio": {
+        "durationSeconds": 3.936,
+        "peakDbfs": -4.69,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4cdd307a097b8067e6c9a0a4ec2a7199bcd650164e546fca727b15e40b2de78e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.34693949dbc0f88321c52d4861463a63": {
+      "normalizedText": "C1 · Coordinator · eight ten · Dispatch log. I sent the instructions for the side entrance.\nD1 · Driver · eight thirty-five · Delivery log. I arrived at the original entrance. It was locked.\nT1 · Luz · eight fifty · Team log. We read the message. We do not know when it reached the team.",
+      "phonemes": "sˈiː wˈʌn koʊˈɔːɹdᵻnˌeɪɾɚɹ ˈeɪt tˈɛn dɪspˈætʃ lˈɔɡ. aɪ sˈɛnt ðɪ ɪnstɹˈʌkʃənz fɚðə sˈaɪd ˈɛntɹəns. dˈiː wˈʌn dɹˈaɪvɚɹ ˈeɪt θˈɜːɾifˈaɪv dᵻlˈɪvɚɹi lˈɔɡ. aɪ ɚɹˈaɪvd æt ðɪ ɚɹˈɪdʒɪnəl ˈɛntɹəns. ɪt wʌz lˈɑːkt. tˈiː wˈʌn luːs ˈeɪt fˈɪfti tˈiːm lˈɔɡ. wiː ɹˈiːd ðə mˈɛsɪdʒ. wiː duːnˌɑːt nˈoʊ wɛn ɪt ɹˈiːtʃt ðə tˈiːm.",
+      "audio": {
+        "durationSeconds": 19.128,
+        "peakDbfs": -3.35,
+        "rmsDbfs": -22.45,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ec3fe76c53ad15d0cfda89846db2ea2edcf4c2ddb634984f07a6661918dc3102",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.07c2f635b5cac1948c9a6da1629aab1b": {
+      "normalizedText": "S1 · Sam · nine · Interview. “I did not see the driver. The driver might have missed the message.”\nC2 · Coordinator · nine oh five · Dispatch review. “I can confirm the time I sent it. I cannot confirm delivery.”",
+      "phonemes": "ˈɛs wˈʌn sˈæm nˈaɪn ˈɪntɚvjˌuː. “aɪ dɪdnˌɑːt sˈiː ðə dɹˈaɪvɚ. ðə dɹˈaɪvɚ mˌaɪthɐv mˈɪst ðə mˈɛsɪdʒ.” sˈiː tˈuː koʊˈɔːɹdᵻnˌeɪɾɚ nˈaɪn ˈoʊ fˈaɪv dɪspˈætʃ ɹᵻvjˈuː. “aɪ kæn kənfˈɜːm ðə tˈaɪm aɪ sˈɛnt ɪt. aɪ kænˈɑːt kənfˈɜːm dᵻlˈɪvɚɹi.”",
+      "audio": {
+        "durationSeconds": 13.824,
+        "peakDbfs": -2.46,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3141795d132478b8bb6be9d7f92e25a330ac5b16a3116b8421f8f96a2a14f48e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.fb1237f221e0e95ea0d7ccfd7cb477f0": {
+      "normalizedText": "Sam counted two marks. One person can leave several marks.",
+      "phonemes": "sˈæm kˈaʊntᵻd tˈuː mˈɑːɹks. wˈʌn pˈɜːsən kæn lˈiːv sˈɛvɹəl mˈɑːɹks.",
+      "audio": {
+        "durationSeconds": 3.96,
+        "peakDbfs": -5.27,
+        "rmsDbfs": -22.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4feb8b1320e49217ebf2c0bae2e75a302cd220540a14deee04969ecd508f420f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.9c744cf327c00e03140b524868fcb6b0": {
+      "normalizedText": "V1 · Venue coordinator · nine thirty · Exhibition and field trial",
+      "phonemes": "vˈiː wˈʌn vˈɛnjuː koʊˈɔːɹdᵻnˌeɪɾɚ nˈaɪn θˈɜːɾi ɛksɪbˈɪʃən ænd fˈiːld tɹˈaɪəl",
+      "audio": {
+        "durationSeconds": 4.368,
+        "peakDbfs": -7.58,
+        "rmsDbfs": -22.59,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "afe1a9bb0e889181fc041a5380b61732560c7e14748374c2d405359927a650c8",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.ca8dbb962b529549986a7e5628563164": {
+      "normalizedText": "The hall will open at four today. We cannot open at two. The sign arrived at nine twenty. The driver reported a locked entrance. The dispatch log shows when the message was sent. Neither record shows who read it before the delivery attempt. We cannot assign blame.",
+      "phonemes": "ðə hˈɔːl wɪl ˈoʊpən æt fˈɔːɹ tədˈeɪ. wiː kænˈɑːt ˈoʊpən æt tˈuː. ðə sˈaɪn ɚɹˈaɪvd æt nˈaɪn twˈɛnti. ðə dɹˈaɪvɚ ɹᵻpˈɔːɹɾᵻd ɐ lˈɑːkt ˈɛntɹəns. ðə dɪspˈætʃ lˈɔɡ ʃˈoʊz wɛn ðə mˈɛsɪdʒ wʌz sˈɛnt. nˈiːðɚ ɹˈɛkɚd ʃˈoʊz hˌuː ɹˈiːd ɪt bᵻfˌɔːɹ ðə dᵻlˈɪvɚɹi ɐtˈɛmpt. wiː kænˈɑːt ɐsˈaɪn blˈeɪm.",
+      "audio": {
+        "durationSeconds": 17.232,
+        "peakDbfs": -5.89,
+        "rmsDbfs": -22.46,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5bbff8678f559a88935abde6aef7e03b060036490c0a41d63d41ac301f0a4fb8",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.a8802816f53251790fca2c75c4596485": {
+      "normalizedText": "A draft caption calls the marks evidence of three visitors. Replace it. The method counts sets of footprints, and one person can leave several sets. The photos give us a baseline. A change in the number of marks after a trial would be a preliminary finding. Rain or a change in the number of walks could affect that outcome.",
+      "phonemes": "ɐ dɹˈæft kˈæpʃən kˈɔːlz ðə mˈɑːɹks ˈɛvɪdəns ʌv θɹˈiː vˈɪzɪɾɚz. ɹᵻplˈeɪs ɪt. ðə mˈɛθəd kˈaʊnts sˈɛts ʌv fˈʊtpɹɪnts, ænd wˈʌn pˈɜːsən kæn lˈiːv sˈɛvɹəl sˈɛts. ðə fˈoʊɾoʊz ɡˈɪv ˌʌs ɐ bˈeɪslaɪn. ɐ tʃˈeɪndʒ ɪnðə nˈʌmbɚɹ ʌv mˈɑːɹks ˈæftɚɹ ɐ tɹˈaɪəl wʊd biː ɐ pɹɪlˈɪmɪnˌɛɹi fˈaɪndɪŋ. ɹˈeɪn ɔːɹ ɐ tʃˈeɪndʒ ɪnðə nˈʌmbɚɹ ʌv wˈɔːks kʊd ɐfˈɛkt ðæt ˈaʊtkʌm.",
+      "audio": {
+        "durationSeconds": 20.472,
+        "peakDbfs": -2.88,
+        "rmsDbfs": -22.44,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "be1a17d23648c6585de712bcd171e401e73ff2decf110a899de0bfa158069205",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.4f951c78fd4c3270add800e6de2be5e3": {
+      "normalizedText": "Keep the route and the length of each walk the same. Record the weather and count the marks after each walk. Compare the counts next week. A lower count might support a longer trial, but it would not prove that the sign alone made a difference.",
+      "phonemes": "kˈiːp ðə ɹˈaʊt ænd ðə lˈɛŋθ ʌv ˈiːtʃ wˈɔːk ðə sˈeɪm. ɹˈɛkɚd ðə wˈɛðɚ ænd kˈaʊnt ðə mˈɑːɹks ˈæftɚɹ ˈiːtʃ wˈɔːk. kəmpˈɛɹ ðə kˈaʊnts nˈɛkst wˈiːk. ɐ lˈoʊɚ kˈaʊnt mˌaɪt səpˈɔːɹt ɐ lˈɔŋɡɚ tɹˈaɪəl, bˌʌt ɪt wʊd nˌɑːt pɹˈuːv ðætðə sˈaɪn ɐlˈoʊn mˌeɪd ɐ dˈɪfɹəns.",
+      "audio": {
+        "durationSeconds": 14.448,
+        "peakDbfs": -3.67,
+        "rmsDbfs": -22.48,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "473c69831a30d073609a12ee2d7ca292d73ff640bd192aeed43e2f404738b15d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.1e966f4c224e0674472226efd96541c3": {
+      "normalizedText": "Count sets of footprints after each walk for a week. Compare the count with the baseline.",
+      "phonemes": "kˈaʊnt sˈɛts ʌv fˈʊtpɹɪnts ˈæftɚɹ ˈiːtʃ wˈɔːk fɚɹə wˈiːk. kəmpˈɛɹ ðə kˈaʊnt wɪððə bˈeɪslaɪn.",
+      "audio": {
+        "durationSeconds": 5.064,
+        "peakDbfs": -4.56,
+        "rmsDbfs": -22.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7e103eba7a946d2d57b85a03dc4e2633597588f5c0da0432cdffb5820be7f32c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.a5bfd0fd535b96f8dfc4e563fcaf78ee": {
+      "normalizedText": "P1 · Luz · nine forty · Booking options. A preview for twenty today at four would give us early feedback. A full opening for thirty tomorrow at ten would include the whole group. Some visitors leave tonight.",
+      "phonemes": "pˈiː wˈʌn luːs nˈaɪn fˈɔːɹɾi bˈʊkɪŋ ˈɑːpʃənz. ɐ pɹˈiːvjuː fɔːɹ twˈɛnti tədˈeɪ æt fˈɔːɹ wʊd ɡˈɪv ˌʌs ˈɜːli fˈiːdbæk. ɐ fˈʊl ˈoʊpənɪŋ fɔːɹ θˈɜːɾi təmˈɑːɹoʊ æt tˈɛn wʊd ɪŋklˈuːd ðə hˈoʊl ɡɹˈuːp. sˌʌm vˈɪzɪɾɚz lˈiːv tənˈaɪt.",
+      "audio": {
+        "durationSeconds": 13.152,
+        "peakDbfs": -3.99,
+        "rmsDbfs": -22.48,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "eff214258142e6a762551f2d8bc99b2a33188f865ec1b671d7478d0aa6fa3662",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.7d759fa6c9b785e68e2c91c3788d140d": {
+      "normalizedText": "Although space is limited, we can send photos.",
+      "phonemes": "ɔːlðˈoʊ spˈeɪs ɪz lˈɪmɪɾᵻd, wiː kæn sˈɛnd fˈoʊɾoʊz.",
+      "audio": {
+        "durationSeconds": 3.024,
+        "peakDbfs": -6.17,
+        "rmsDbfs": -22.66,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3b375ac1cc2af9cd075dd0311509781e8bd910e691af4fa0841a01cfc91a14a3",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.89400fad8848689f40a0327e1cee917e": {
+      "normalizedText": "Although some visitors leave tonight, we can send photos.",
+      "phonemes": "ɔːlðˈoʊ sˌʌm vˈɪzɪɾɚz lˈiːv tənˈaɪt, wiː kæn sˈɛnd fˈoʊɾoʊz.",
+      "audio": {
+        "durationSeconds": 3.408,
+        "peakDbfs": -7.45,
+        "rmsDbfs": -22.63,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "54cc1f5c2941fc5491501503251e1e172af5c2a60a850fdd293d5b38cd2b1a0a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.f01086271c94f7c45b665edd234ac43f": {
+      "normalizedText": "V2 · Venue coordinator · ten · Final limits. The preview today at four can now take only twelve. The full opening tomorrow at ten still has room for thirty. We can send photos to anyone who cannot come. Both days the hall closes at six.",
+      "phonemes": "vˈiː tˈuː vˈɛnjuː koʊˈɔːɹdᵻnˌeɪɾɚ tˈɛn fˈaɪnəl lˈɪmɪts. ðə pɹˈiːvjuː tədˈeɪ æt fˈɔːɹ kæn nˈaʊ tˈeɪk ˈoʊnli twˈɛlv. ðə fˈʊl ˈoʊpənɪŋ təmˈɑːɹoʊ æt tˈɛn stˈɪl hɐz ɹˈuːm fɔːɹ θˈɜːɾi. wiː kæn sˈɛnd fˈoʊɾoʊz tʊ ˈɛnɪwˌʌn hˌuː kænˈɑːt kˈʌm. bˈoʊθ dˈeɪz ðə hˈɔːl klˈoʊzᵻz æt sˈɪks.",
+      "audio": {
+        "durationSeconds": 16.416,
+        "peakDbfs": -4.57,
+        "rmsDbfs": -22.48,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "bf748180a85c221ba077164288fb3a7bb95785cfb5e22562c5a46288fd0a91a5",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.7b5d17947f1421044abb32084655be5b": {
+      "normalizedText": "The team counted four wrappers. A bin near the lookout might help.",
+      "phonemes": "ðə tˈiːm kˈaʊntᵻd fˈɔːɹ ɹˈæpɚz. ɐ bˈɪn nˌɪɹ ðə lˈʊkaʊt mˌaɪt hˈɛlp.",
+      "audio": {
+        "durationSeconds": 3.792,
+        "peakDbfs": -6.71,
+        "rmsDbfs": -22.59,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "9946c0bd7c1ffa8afaea003d0b20bdf659a215c8542a22128999432c1236956e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.fadfb2d203b6b7a04fc86b8165d50c87": {
+      "normalizedText": "R1 · Luz · eleven · Park log. I counted six wrappers near the lookout.\nR2 · Sam · eleven ten · Park log. The nearest bin is at the end of the path. I did not see who left the wrappers.",
+      "phonemes": "ˈɑːɹ wˈʌn luːs ᵻlˈɛvən pˈɑːɹk lˈɔɡ. aɪ kˈaʊntᵻd sˈɪks ɹˈæpɚz nˌɪɹ ðə lˈʊkaʊt. ˈɑːɹ tˈuː sˈæm ᵻlˈɛvən tˈɛn pˈɑːɹk lˈɔɡ. ðə nˌɪɹɪst bˈɪn ɪz æt ðɪ ˈɛnd ʌvðə pˈæθ. aɪ dɪdnˌɑːt sˈiː hˌuː lˈɛft ðə ɹˈæpɚz.",
+      "audio": {
+        "durationSeconds": 12.576,
+        "peakDbfs": -5.9,
+        "rmsDbfs": -22.48,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "41e835dae482847e5cfdf215ef97121832f601ca6290cd65e6dbdefa80a80f5c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.7984704ebbe2b172b1faab3f3919d81f": {
+      "normalizedText": "R1 · Luz · eleven · Six wrappers near the lookout. R2 · Sam · eleven ten · Nearest bin at the end of the path.",
+      "phonemes": "ˈɑːɹ wˈʌn luːs ᵻlˈɛvən sˈɪks ɹˈæpɚz nˌɪɹ ðə lˈʊkaʊt. ˈɑːɹ tˈuː sˈæm ᵻlˈɛvən tˈɛn nˌɪɹɪst bˈɪn æt ðɪ ˈɛnd ʌvðə pˈæθ.",
+      "audio": {
+        "durationSeconds": 7.152,
+        "peakDbfs": -4.18,
+        "rmsDbfs": -22.53,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1f5af66acea5a391e2cd363a09270f0d1ca2dbcaedd79193ca655915563af8e3",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.f0b98c7afbeb50c11ca23e3dceff1f83": {
+      "normalizedText": "I recommend a meeting because we can invite six people.",
+      "phonemes": "aɪ ɹˌɛkəmˈɛnd ɐ mˈiːɾɪŋ bɪkˈʌz wiː kæn ɪnvˈaɪt sˈɪks pˈiːpəl.",
+      "audio": {
+        "durationSeconds": 3.408,
+        "peakDbfs": -4.97,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "839f7db7e2d98c522cc64d967f9c8bb9f2b85ec31417171ab07396ee1ffacb5a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.957c3f9e636a0a8afd8c2fb13e2ab1ba": {
+      "normalizedText": "I recommend a trial because we can invite four people.",
+      "phonemes": "aɪ ɹˌɛkəmˈɛnd ɐ tɹˈaɪəl bɪkˈʌz wiː kæn ɪnvˈaɪt fˈɔːɹ pˈiːpəl.",
+      "audio": {
+        "durationSeconds": 3.288,
+        "peakDbfs": -3.32,
+        "rmsDbfs": -22.66,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4584402c63362c534f3577026a7e0ab5dc018a71a55e48674981c3089975815e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.d16d86a938446f016dd2c9696689174f": {
+      "normalizedText": "Count wrappers after each walk.",
+      "phonemes": "kˈaʊnt ɹˈæpɚz ˈæftɚɹ ˈiːtʃ wˈɔːk.",
+      "audio": {
+        "durationSeconds": 1.8,
+        "peakDbfs": -4.43,
+        "rmsDbfs": -22.8,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d5c9c43f9929a7b2d211449ff0d9b3ea397f93fe9e159932aac94d3ff2b40a36",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.07966c30b8cf6a49461fd7faa55ce9e2": {
+      "normalizedText": "We have one count. We need a baseline.",
+      "phonemes": "wiː hæv wˈʌn kˈaʊnt. wiː nˈiːd ɐ bˈeɪslaɪn.",
+      "audio": {
+        "durationSeconds": 2.328,
+        "peakDbfs": -6.4,
+        "rmsDbfs": -22.77,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d7dafc3785f7c60ae0ad32fcb08fd7f2f32d22ce5a6c6d638c433f3480130e10",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.6649588fcce1e816f5d339936df77109": {
+      "normalizedText": "The count went down from six to two.",
+      "phonemes": "ðə kˈaʊnt wɛnt dˌaʊn fɹʌm sˈɪks tə tˈuː.",
+      "audio": {
+        "durationSeconds": 2.04,
+        "peakDbfs": -5.81,
+        "rmsDbfs": -22.78,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7a20563b30bfe5ddc154b3a3313018be95f595e8aad9d5267d60660a74ffd96e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.60c266a31495698891ad54019da3f5ae": {
+      "normalizedText": "The team had read the note before Sam called.",
+      "phonemes": "ðə tˈiːm hæd ɹˈɛd ðə nˈoʊt bᵻfˌɔːɹ sˈæm kˈɔːld.",
+      "audio": {
+        "durationSeconds": 2.376,
+        "peakDbfs": -6.22,
+        "rmsDbfs": -22.74,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4f98e8902c7cea20f1e7fde1741fb8ab9d9d64410e3d1791d5820303fd489f33",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.8923a880e781411ddc6094be74c088ed": {
+      "normalizedText": "I sent the report at nine. The team read it at ten.",
+      "phonemes": "aɪ sˈɛnt ðə ɹᵻpˈɔːɹt æt nˈaɪn. ðə tˈiːm ɹˈiːd ɪɾ æt tˈɛn.",
+      "audio": {
+        "durationSeconds": 2.928,
+        "peakDbfs": -2.72,
+        "rmsDbfs": -22.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "29e68a1997146db625afcaa4872231e841dde8a17bd3de9e5d4bdfcb9532aedc",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.ed532b27ec2da34c1f4a71739d474814": {
+      "normalizedText": "Luz had sent the map. Sam had not read it yet.",
+      "phonemes": "luːs hæd sˈɛnt ðə mˈæp. sˈæm hæd nˌɑːt ɹˈɛd ɪt jˈɛt.",
+      "audio": {
+        "durationSeconds": 2.856,
+        "peakDbfs": -7.71,
+        "rmsDbfs": -22.65,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "fdaa9c94b0ff937314fe8872003acab02ac3be6ba94968147fd0cdec660da3cc",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.f94ada055ebd2443ad985b61603b7768": {
+      "normalizedText": "Sam had sent the map before the team arrived.",
+      "phonemes": "sˈæm hæd sˈɛnt ðə mˈæp bᵻfˌɔːɹ ðə tˈiːm ɚɹˈaɪvd.",
+      "audio": {
+        "durationSeconds": 2.592,
+        "peakDbfs": -8.09,
+        "rmsDbfs": -22.67,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8cea068a73a919e0110bfac3c8a42760728c06605a74fb82e9d33922b4cc2bf0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.a6f6254efd341798fd586e57acd33eb9": {
+      "normalizedText": "Luz had sent the note before the driver called.",
+      "phonemes": "luːs hæd sˈɛnt ðə nˈoʊt bᵻfˌɔːɹ ðə dɹˈaɪvɚ kˈɔːld.",
+      "audio": {
+        "durationSeconds": 2.592,
+        "peakDbfs": -8,
+        "rmsDbfs": -22.74,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "747ca511ee84f2adec78b3a5102f2c6d6bf5e0a5b0e3f51d26a551de5f50e008",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.1cbc28a46dc938f08e73bca5d6ad7e86": {
+      "normalizedText": "Sam had sent the report before the walk started.",
+      "phonemes": "sˈæm hæd sˈɛnt ðə ɹᵻpˈɔːɹt bᵻfˌɔːɹ ðə wˈɔːk stˈɑːɹɾᵻd.",
+      "audio": {
+        "durationSeconds": 2.784,
+        "peakDbfs": -8.15,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "19a622a42dbd2837822797fac5a9bf88e3149c18039635ae6382beb3de8a8103",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.60259abaf47e757cc975b4e705fb7688": {
+      "normalizedText": "Luz saw the driver. Sam heard about it.",
+      "phonemes": "luːs sˈɔː ðə dɹˈaɪvɚ. sˈæm hˈɜːd ɐbˈaʊt ɪt.",
+      "audio": {
+        "durationSeconds": 2.352,
+        "peakDbfs": -6.73,
+        "rmsDbfs": -22.74,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d769b6d5195f8b6e8831bd93c35d297ec19db66521fa7af6e228d30c196c3b95",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.f22d35b53968946d4a73c34620b8c285": {
+      "normalizedText": "Sam said that the driver might be late.",
+      "phonemes": "sˈæm sˈɛd ðætðə dɹˈaɪvɚ mˌaɪt biː lˈeɪt.",
+      "audio": {
+        "durationSeconds": 2.064,
+        "peakDbfs": -7.29,
+        "rmsDbfs": -22.73,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "39f50bbf06dc9ab9a4a1e397781b40307a5325e04403baedcb4af8f199911da0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.ae1c6909a8b299fae55f50a28639c19f": {
+      "normalizedText": "Luz reported that the team had not seen the sign.",
+      "phonemes": "luːs ɹᵻpˈɔːɹɾᵻd ðætðə tˈiːm hæd nˌɑːt sˈiːn ðə sˈaɪn.",
+      "audio": {
+        "durationSeconds": 2.76,
+        "peakDbfs": -5.53,
+        "rmsDbfs": -22.69,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "949c0f01fc56f320dada586ec4c7c809f44c0ec525a2b4e51fd5b18986a1d395",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.c803e9fbc57e19315b444849747b3964": {
+      "normalizedText": "Luz said that she had not seen the gate.",
+      "phonemes": "luːs sˈɛd ðæt ʃiː hæd nˌɑːt sˈiːn ðə ɡˈeɪt.",
+      "audio": {
+        "durationSeconds": 1.992,
+        "peakDbfs": -6.86,
+        "rmsDbfs": -22.74,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f49b99915c927d8bae9834035908fbbd6c1aaa243b7c2869883df50b7e6fc5e0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.e9a73fb145b225b7e90905f73f3ab468": {
+      "normalizedText": "Sam said that he had not seen the sign.",
+      "phonemes": "sˈæm sˈɛd ðæt hiː hæd nˌɑːt sˈiːn ðə sˈaɪn.",
+      "audio": {
+        "durationSeconds": 2.136,
+        "peakDbfs": -6.9,
+        "rmsDbfs": -22.77,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8a6396f45e178a491e12ee2b99b17afaa8b343a963c5c648ab97e648886b11b7",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.e44d04ac5799d3422beaf0c386074516": {
+      "normalizedText": "Luz said that she had not seen the driver.",
+      "phonemes": "luːs sˈɛd ðæt ʃiː hæd nˌɑːt sˈiːn ðə dɹˈaɪvɚ.",
+      "audio": {
+        "durationSeconds": 2.184,
+        "peakDbfs": -8.45,
+        "rmsDbfs": -22.75,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8fa37f8c226e2bbbba5c0aaf1891e12d13fe623b371806d650e84f01e2a6cd78",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.60b704564c014d411740b4ad6230d7e4": {
+      "normalizedText": "Updated notice. The hall will open at six.",
+      "phonemes": "ʌpdˈeɪɾᵻd nˈoʊɾɪs. ðə hˈɔːl wɪl ˈoʊpən æt sˈɪks.",
+      "audio": {
+        "durationSeconds": 2.88,
+        "peakDbfs": -6.87,
+        "rmsDbfs": -22.68,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "45cba70d0fc5e6507fd9d5ddfdcf79c6f921c24c4119a72af0b5443b1a5695e1",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.03151c69cf01e08cff50b86b5a79a97e": {
+      "normalizedText": "Updated notice. The store will open at ten.",
+      "phonemes": "ʌpdˈeɪɾᵻd nˈoʊɾɪs. ðə stˈɔːɹ wɪl ˈoʊpən æt tˈɛn.",
+      "audio": {
+        "durationSeconds": 2.88,
+        "peakDbfs": -7.58,
+        "rmsDbfs": -22.64,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "02abc85cb62f26c1f23895fc2b59e2e5bf21cb7e737edc6799291237b0e8e309",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.f1d800c8ac76a9f758fba49bfeb747d5": {
+      "normalizedText": "Updated notice. The store will open at nine.",
+      "phonemes": "ʌpdˈeɪɾᵻd nˈoʊɾɪs. ðə stˈɔːɹ wɪl ˈoʊpən æt nˈaɪn.",
+      "audio": {
+        "durationSeconds": 2.928,
+        "peakDbfs": -7.07,
+        "rmsDbfs": -22.66,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "569ddc18149e0a327bdefc4af047a6a30f6fe2c6f9c2db148b6fe23157d4b2f9",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.1cee870dcaa16e52acf69749b462f724": {
+      "normalizedText": "Our method counts marks after each walk.",
+      "phonemes": "ˌaʊɚ mˈɛθəd kˈaʊnts mˈɑːɹks ˈæftɚɹ ˈiːtʃ wˈɔːk.",
+      "audio": {
+        "durationSeconds": 2.352,
+        "peakDbfs": -7.02,
+        "rmsDbfs": -22.73,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "920c4e8884ddd4d12f623e30709d3b45755758346c82d29bcd2c735129cce666",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.5a62e977081f7233523cede5e0a491d8": {
+      "normalizedText": "Rain could affect the count.",
+      "phonemes": "ɹˈeɪn kʊd ɐfˈɛkt ðə kˈaʊnt.",
+      "audio": {
+        "durationSeconds": 1.512,
+        "peakDbfs": -5.23,
+        "rmsDbfs": -22.91,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3f7e435236c6300fa56ebb776eef58bb3308001e96b83b5f7f084b534d628e62",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.dbfe132d96aa382b8d7f896c1b7541b7": {
+      "normalizedText": "One sample cannot establish a trend.",
+      "phonemes": "wˈʌn sˈæmpəl kænˈɑːt ɪstˈæblɪʃ ɐ tɹˈɛnd.",
+      "audio": {
+        "durationSeconds": 2.352,
+        "peakDbfs": -7.31,
+        "rmsDbfs": -22.72,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b3ac11eef12b7f00f786b3a4bbe3136c08ee39bb3c4bae9e02b4eb18fd0b439f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.challenge.f26eca02763df6bc506017d5c638d7bc": {
+      "normalizedText": "Luz had sent the note before Sam arrived.",
+      "phonemes": "luːs hæd sˈɛnt ðə nˈoʊt bᵻfˌɔːɹ sˈæm ɚɹˈaɪvd.",
+      "audio": {
+        "durationSeconds": 2.352,
+        "peakDbfs": -7,
+        "rmsDbfs": -22.71,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "bc56fcd9cb28b3f9e4f9b44642ee01d01ec2a4f28178b0dac811c6f23f929ea8",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.challenge.4042643146745cb7e0c564f3e2205c2e": {
+      "normalizedText": "Sam said that the driver might be late.",
+      "phonemes": "sˈæm sˈɛd ðætðə dɹˈaɪvɚ mˌaɪt biː lˈeɪt.",
+      "audio": {
+        "durationSeconds": 2.064,
+        "peakDbfs": -7.29,
+        "rmsDbfs": -22.73,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "39f50bbf06dc9ab9a4a1e397781b40307a5325e04403baedcb4af8f199911da0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.challenge.1681fc7713a3bad3412da65b3c128f9f": {
+      "normalizedText": "Our sample is small. We cannot establish a trend.",
+      "phonemes": "ˌaʊɚ sˈæmpəl ɪz smˈɔːl. wiː kænˈɑːt ɪstˈæblɪʃ ɐ tɹˈɛnd.",
+      "audio": {
+        "durationSeconds": 3,
+        "peakDbfs": -5.6,
+        "rmsDbfs": -22.67,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8a130bd8b8864b7dffe2c2f0090a7fab5698ccf607388116b72db67c81204670",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.challenge.51fda63166b3019fc129d8073b444b8f": {
+      "normalizedText": "Although space is limited, we can share photos.",
+      "phonemes": "ɔːlðˈoʊ spˈeɪs ɪz lˈɪmɪɾᵻd, wiː kæn ʃˈɛɹ fˈoʊɾoʊz.",
+      "audio": {
+        "durationSeconds": 2.952,
+        "peakDbfs": -5.76,
+        "rmsDbfs": -22.65,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "701223702970c328b677883e565d6db6eea79654b3479b981d4aa5798abc6e3a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.challenge.cd329d57ed9c87936051afe2451b90b3": {
+      "normalizedText": "A bin near the lookout might help.",
+      "phonemes": "ɐ bˈɪn nˌɪɹ ðə lˈʊkaʊt mˌaɪt hˈɛlp.",
+      "audio": {
+        "durationSeconds": 1.776,
+        "peakDbfs": -7.14,
+        "rmsDbfs": -22.8,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "dd5ef9bd4a71159aa21fa0a257d1909099a113799e16a4ddc8d7e081a9cf15f6",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.story-dialogue.0775c20b85cfc9cb6adaf3b9869fea81": {
+      "normalizedText": "Can you help us with the exhibition?",
+      "phonemes": "kæn juː hˈɛlp ˌʌs wɪððɪ ɛksɪbˈɪʃən?",
+      "audio": {
+        "durationSeconds": 1.872,
+        "peakDbfs": -2.75,
+        "rmsDbfs": -22.77,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "9c0d3fd08b404ec58375cb8ae9c565f951e5ac7f631518fe5ac439b11270bcf9",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.story-dialogue.068901f9bfc70fcf999c38bb97755184": {
+      "normalizedText": "Which record came first?",
+      "phonemes": "wˌɪtʃ ɹᵻkˈɔːɹd kˈeɪm fˈɜːst?",
+      "audio": {
+        "durationSeconds": 1.416,
+        "peakDbfs": -6.14,
+        "rmsDbfs": -22.84,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a30b279c4d7880e036c056637d3d463722c4fcf1a4ab9cfa15af41bfdee109e0",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.story-dialogue.5f4ce44376242f13d0918a2cb9a797a7": {
+      "normalizedText": "I can tell you what I heard.",
+      "phonemes": "aɪ kæn tˈɛl juː wʌt aɪ hˈɜːd.",
+      "audio": {
+        "durationSeconds": 1.536,
+        "peakDbfs": -5.64,
+        "rmsDbfs": -22.82,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "fe6bf8626a14e2fb3036f02264d7d4ef32276459caff142685346ffcdb530da0",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.story-dialogue.6543295b70d71d4e891e6ca9bf4f1455": {
+      "normalizedText": "Take a few notes as you listen.",
+      "phonemes": "tˈeɪk ɐ fjˈuː nˈoʊts æz juː lˈɪsən.",
+      "audio": {
+        "durationSeconds": 1.584,
+        "peakDbfs": -8.95,
+        "rmsDbfs": -22.9,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7ffbffc51dac5906da67d126a44de5e407b90c8b1de7bc93d129798c9515a4f2",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.story-dialogue.124df177d902b95344cfd0cc53abe90c": {
+      "normalizedText": "When should we invite everyone?",
+      "phonemes": "wˌɛn ʃˌʊd wiː ɪnvˈaɪt ˈɛvɹɪwˌʌn?",
+      "audio": {
+        "durationSeconds": 1.656,
+        "peakDbfs": -3.92,
+        "rmsDbfs": -22.87,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7104b59bdabc7d51faf13c5950c1bfe2031ba4c7cb64c8f30f43eb6a2428cb96",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.story-dialogue.89195aa0ba4a3ead3ddddb12f626a5ac": {
+      "normalizedText": "Could we try this at the park?",
+      "phonemes": "kʊd wiː tɹˈaɪ ðɪs æt ðə pˈɑːɹk?",
+      "audio": {
+        "durationSeconds": 1.464,
+        "peakDbfs": -6.38,
+        "rmsDbfs": -22.86,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3b74df8e6b6e202f773a677f0aefb5adb2a8108623ae1d45a5a847335174ab88",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.story-dialogue.4d235000f417a381cc585aae80a0cc4a": {
+      "normalizedText": "A community team in Nairobi has invited us to help plan their next event!",
+      "phonemes": "ɐ kəmjˈuːnᵻɾi tˈiːm ɪn naɪɹˈoʊbi hɐz ɪnvˈaɪɾᵻd ˌʌs tə hˈɛlp plˈæn ðɛɹ nˈɛkst ᵻvˈɛnt!",
+      "audio": {
+        "durationSeconds": 4.92,
+        "peakDbfs": -2.96,
+        "rmsDbfs": -22.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "66ec36841d9af83c0cc5924af37568fcdf388f59e807254c35e3e81accca5a87",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.94dccd466a40e300e4a922f4f5538612": {
+      "normalizedText": "lookout",
+      "phonemes": "lˈʊkaʊt",
+      "audio": {
+        "durationSeconds": 0.816,
+        "peakDbfs": -9.16,
+        "rmsDbfs": -23.35,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7279e5199f163f0aaad2052ce310d70ab6987dd72ad3ac6eea379b2f15f17879",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.6e0b639584a3fbd3e8305ed03f841d4e": {
+      "normalizedText": "wrapper",
+      "phonemes": "ɹˈæpɚ",
+      "audio": {
+        "durationSeconds": 0.72,
+        "peakDbfs": -8.93,
+        "rmsDbfs": -23.4,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1d8adb522a05958ba7e08e5e119f2bd6410c275ffd1912cdbe7625b13b0619df",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.01e2b8e7122088a3493462dfafe25011": {
+      "normalizedText": "evidence",
+      "phonemes": "ˈɛvɪdəns",
+      "audio": {
+        "durationSeconds": 0.768,
+        "peakDbfs": -6.38,
+        "rmsDbfs": -23.37,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "43ef77a512b3a537c748a5284087f57e89c6e0c5ec85269afd26d5ecae295502",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.411bf83ba47fc928eeb092cc99c57c86": {
+      "normalizedText": "by the time",
+      "phonemes": "baɪ ðə tˈaɪm",
+      "audio": {
+        "durationSeconds": 0.864,
+        "peakDbfs": -5.92,
+        "rmsDbfs": -23.2,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6cab310a210ce731177edba41378d08ff4b8b2da2607139ca74c53e2ab9aba6a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.a5d3024ac35e86fae31aca5e69887352": {
+      "normalizedText": "beforehand",
+      "phonemes": "bᵻfˈɔːɹhænd",
+      "audio": {
+        "durationSeconds": 0.84,
+        "peakDbfs": -9.65,
+        "rmsDbfs": -23.25,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4f1217c622452496259fd7863a71d1ff1d6c48573bac45ce003d6aa79afb4826",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.dd8c20c6414c9c836e6374ce0c314f5c": {
+      "normalizedText": "first",
+      "phonemes": "fˈɜːst",
+      "audio": {
+        "durationSeconds": 0.672,
+        "peakDbfs": -7.2,
+        "rmsDbfs": -23.53,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "fa73b1b66d725e73a75dae857275f9026025559cc13ccbaf44f0b9ae4a1f1ac1",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.dce78add645f4301974aeada90763b24": {
+      "normalizedText": "report",
+      "phonemes": "ɹᵻpˈɔːɹt",
+      "audio": {
+        "durationSeconds": 0.792,
+        "peakDbfs": -8.66,
+        "rmsDbfs": -23.41,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f29e5ffdc4c6ac4ede6b450fd794343cdc051e74c8ef56a2561a6e49df9dcf7b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.e366bcf6d92ff4d88d5dbe6398161c91": {
+      "normalizedText": "notice",
+      "phonemes": "nˈoʊɾɪs",
+      "audio": {
+        "durationSeconds": 0.744,
+        "peakDbfs": -9.8,
+        "rmsDbfs": -23.44,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "776e54d397726978d8fe3b94061ba3467e20aa43f0c3ea7c31e5e76153632620",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.lesson-dialogue.586a91805cc907773d68ea3015e36d3f": {
+      "normalizedText": "We need your help at the lookout.",
+      "phonemes": "wiː nˈiːd jʊɹ hˈɛlp æt ðə lˈʊkaʊt.",
+      "audio": {
+        "durationSeconds": 1.656,
+        "peakDbfs": -5.25,
+        "rmsDbfs": -22.87,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "337c3475e0dfe628588eb140f45c0989ba1bf8163530a2208265d2353b4c4982",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.57810c7fb052034d6f8085249e147988": {
+      "normalizedText": "She found a wrapper at nine.",
+      "phonemes": "ʃiː fˈaʊnd ɐ ɹˈæpɚɹ æt nˈaɪn.",
+      "audio": {
+        "durationSeconds": 1.488,
+        "peakDbfs": -8.13,
+        "rmsDbfs": -22.86,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "461a12ee2667c4174d7edb43b634d248ca5fb9c29e6375bbb2765c51628ce821",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.e9b0d61fc66ef878a0f3e20f98651e2a": {
+      "normalizedText": "He noticed it after I took a photo.",
+      "phonemes": "hiː nˈoʊɾɪst ɪɾ ˈæftɚɹ aɪ tˈʊk ɐ fˈoʊɾoʊ.",
+      "audio": {
+        "durationSeconds": 2.112,
+        "peakDbfs": -5.19,
+        "rmsDbfs": -22.7,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5bfd6a0f17b6cbbdcd363bf598bcf903287a046080afc17ca494d27de35f4103",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.a69b08169081481f07b5e27fd006a86f": {
+      "normalizedText": "We had taken a photo before the walk started.",
+      "phonemes": "wiː hæd tˈeɪkən ɐ fˈoʊɾoʊ bᵻfˌɔːɹ ðə wˈɔːk stˈɑːɹɾᵻd.",
+      "audio": {
+        "durationSeconds": 2.592,
+        "peakDbfs": -8.1,
+        "rmsDbfs": -22.67,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "04974008476969a1ced47f98f6936c2c8bb8207420a2416c80e6a655e1d9a5fd",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.be21542fd1812b9b8fc12abf85b15271": {
+      "normalizedText": "I had not called yet.",
+      "phonemes": "aɪ hæd nˌɑːt kˈɔːld jˈɛt.",
+      "audio": {
+        "durationSeconds": 1.344,
+        "peakDbfs": -5.15,
+        "rmsDbfs": -22.89,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "67258c947f42ab996bc6191a8ea9abf1561110357a2cc0086d8eded5c812cafd",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.assessment.30dc25e2a91139aaa2ba77567396fa0e": {
+      "normalizedText": "I noticed a wrapper at the lookout. Luz had already taken a photo by then. The team arrived after I found it.",
+      "phonemes": "aɪ nˈoʊɾɪst ɐ ɹˈæpɚɹ æt ðə lˈʊkaʊt. luːs hæd ɔːlɹˌɛdi tˈeɪkən ɐ fˈoʊɾoʊ baɪ ðˈɛn. ðə tˈiːm ɚɹˈaɪvd ˈæftɚɹ aɪ fˈaʊnd ɪt.",
+      "audio": {
+        "durationSeconds": 7.176,
+        "peakDbfs": -2.15,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f439fff0f53a16fba9d4ebc9a0726d7bb7a919057dcf3c47d40797447d981290",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.pronunciation.7a1fa0aeab35a2d880ab8e32593d61b8": {
+      "normalizedText": "Luz had taken a photo before Sam noticed the wrapper. We do not know who left it.",
+      "phonemes": "luːs hæd tˈeɪkən ɐ fˈoʊɾoʊ bᵻfˌɔːɹ sˈæm nˈoʊɾɪst ðə ɹˈæpɚ. wiː duːnˌɑːt nˈoʊ hˌuː lˈɛft ɪt.",
+      "audio": {
+        "durationSeconds": 4.488,
+        "peakDbfs": -5.31,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "600f7545c3cfe112576934b44caa8f06a622f1c580fc0ec7251b3e06ddf21b5c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.lesson-dialogue.cfe8a997084411b1ba79f052777cdef8": {
+      "normalizedText": "Can you put these notes in order?",
+      "phonemes": "kæn juː pˌʊt ðiːz nˈoʊts ɪn ˈɔːɹdɚ?",
+      "audio": {
+        "durationSeconds": 1.536,
+        "peakDbfs": -8.95,
+        "rmsDbfs": -22.93,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "9572537b791b10eac303ee514a76803189af157c0369a7fe01b7f90f9e0cbd55",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.844e549684a264879ece51de669dc292": {
+      "normalizedText": "The coordinator sent a message with instructions for the side entrance.",
+      "phonemes": "ðə koʊˈɔːɹdᵻnˌeɪɾɚ sˈɛnt ɐ mˈɛsɪdʒ wɪð ɪnstɹˈʌkʃənz fɚðə sˈaɪd ˈɛntɹəns.",
+      "audio": {
+        "durationSeconds": 4.104,
+        "peakDbfs": -6.45,
+        "rmsDbfs": -22.64,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "874020f63e6dc18fb3889d26472ccac0a8b496ef150136813357f2fa59f67ee7",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.1ef4beb09e05ae0b4147ed2136660f85": {
+      "normalizedText": "The driver arrived at the original entrance. It was locked.",
+      "phonemes": "ðə dɹˈaɪvɚɹ ɚɹˈaɪvd æt ðɪ ɚɹˈɪdʒɪnəl ˈɛntɹəns. ɪt wʌz lˈɑːkt.",
+      "audio": {
+        "durationSeconds": 3.6,
+        "peakDbfs": -5.38,
+        "rmsDbfs": -22.64,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c8e638253d0597de2857e1c7668ca3a3a61540dcf63c8d303481d16634c96bc9",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.491f70ddd7af46b05bd76a8df3e50b89": {
+      "normalizedText": "Check the dispatch log against the delivery log.",
+      "phonemes": "tʃˈɛk ðə dɪspˈætʃ lˈɔɡ ɐɡˈɛnst ðə dᵻlˈɪvɚɹi lˈɔɡ.",
+      "audio": {
+        "durationSeconds": 2.664,
+        "peakDbfs": -6.56,
+        "rmsDbfs": -22.67,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "61375f2f8fafb2276eb1d2b34df77f72832174b73c2c4f823777fdb9327d47b6",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.9a9cd37b0bb6c494e2bbe00c1c09d811": {
+      "normalizedText": "We do not know when the note reached the team.",
+      "phonemes": "wiː duːnˌɑːt nˈoʊ wɛn ðə nˈoʊt ɹˈiːtʃt ðə tˈiːm.",
+      "audio": {
+        "durationSeconds": 2.064,
+        "peakDbfs": -6.62,
+        "rmsDbfs": -22.74,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "239abfeca12436128204e6a79005fa3a143793b2ad73360d496291d7951880d1",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.0911ed25c1612938ad71456155861476": {
+      "normalizedText": "Did they read it?",
+      "phonemes": "dˈɪd ðeɪ ɹˈiːd ɪt?",
+      "audio": {
+        "durationSeconds": 1.08,
+        "peakDbfs": -8.41,
+        "rmsDbfs": -23.03,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2e04dd61aa37b02222645fed3f8759676fcbfa4fd2eec7fcb79a6c3b7c9618ce",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.772cf2b863581013e9a98c4bc051e436": {
+      "normalizedText": "The walk started at eight ten.",
+      "phonemes": "ðə wˈɔːk stˈɑːɹɾᵻd æɾ ˈeɪt tˈɛn.",
+      "audio": {
+        "durationSeconds": 1.704,
+        "peakDbfs": -7.09,
+        "rmsDbfs": -22.82,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "96407501ce5541dde6fc91111176a3b5e531f5c1a5dd8000a4d15bea9a1129c6",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.c88995bbc5ad8b1bfd9ab8f715329e1f": {
+      "normalizedText": "It was nine thirty-five, not ten fifty.",
+      "phonemes": "ɪt wʌz nˈaɪn θˈɜːɾifˈaɪv, nˌɑːt tˈɛn fˈɪfti.",
+      "audio": {
+        "durationSeconds": 2.568,
+        "peakDbfs": -5.77,
+        "rmsDbfs": -22.7,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "536a3e28dc0bcef0c91cc2cd46b087a87fe77e109555d846588a852b6d488f14",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.dad2144bff045089da300def70d214e5": {
+      "normalizedText": "Has the team called yet?",
+      "phonemes": "hɐz ðə tˈiːm kˈɔːld jˈɛt?",
+      "audio": {
+        "durationSeconds": 1.488,
+        "peakDbfs": -7.37,
+        "rmsDbfs": -22.93,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ff604fb43c36de309718b3ac00347d0805a6003f79f990ca812cb723a1c512cb",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.ab635dc0a0ccbc19b5eace8b89fe7652": {
+      "normalizedText": "according to",
+      "phonemes": "ɐkˈɔːɹdɪŋ tuː",
+      "audio": {
+        "durationSeconds": 0.96,
+        "peakDbfs": -5.06,
+        "rmsDbfs": -23.19,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e0e9bc2bbb4ecae0a6bae43f449515157ae9c4ec4d16e5a807826c9d83a61629",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.a5f6b5fde35d2a08c3e27357ac4141ad": {
+      "normalizedText": "observed",
+      "phonemes": "əbzˈɜːvd",
+      "audio": {
+        "durationSeconds": 0.816,
+        "peakDbfs": -6.17,
+        "rmsDbfs": -23.44,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "dea5149abd9efa12b5c361ae05dfc29ac6155188817a6c29179cec968579f055",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.ce042c05d14df1ff98ce262b34916400": {
+      "normalizedText": "reported that",
+      "phonemes": "ɹᵻpˈɔːɹɾᵻd ðˈæt",
+      "audio": {
+        "durationSeconds": 1.032,
+        "peakDbfs": -8.14,
+        "rmsDbfs": -23.14,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4f7a9e6848731b1572c052dbfe0e56685b8a12aff8462369974f7f2981f173de",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.d6d815c1000f1391af2df17810afa30e": {
+      "normalizedText": "claimed",
+      "phonemes": "klˈeɪmd",
+      "audio": {
+        "durationSeconds": 0.672,
+        "peakDbfs": -8.46,
+        "rmsDbfs": -23.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b2f9a9471eb58b56eea8ae2ec938930a11cc243c927f346c91561b55f5e6359d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.35614f7157b1d4e925169bfb52f00f43": {
+      "normalizedText": "noted",
+      "phonemes": "nˈoʊɾᵻd",
+      "audio": {
+        "durationSeconds": 0.72,
+        "peakDbfs": -10.29,
+        "rmsDbfs": -23.52,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "85335a2b180c73931be0ee63960b37269da6bb6e67be150d92693db12a426ed2",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.77f8408533ae26958cc8ae6312ac1247": {
+      "normalizedText": "report",
+      "phonemes": "ɹᵻpˈɔːɹt",
+      "audio": {
+        "durationSeconds": 0.792,
+        "peakDbfs": -8.66,
+        "rmsDbfs": -23.41,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f29e5ffdc4c6ac4ede6b450fd794343cdc051e74c8ef56a2561a6e49df9dcf7b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.da3d0739c075bacb2cd9769dc97e2166": {
+      "normalizedText": "as far as I know",
+      "phonemes": "æz fˈɑːɹ æz aɪ nˈoʊ",
+      "audio": {
+        "durationSeconds": 1.176,
+        "peakDbfs": -8.37,
+        "rmsDbfs": -22.99,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4290b3bf445fb6d9e9aeaed39aa83b5b5db5ee91de0a0a620fc715778f6aaf04",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.lesson-dialogue.89382ad5abcb3710df782af8d2b3a4df": {
+      "normalizedText": "I heard about the delay.",
+      "phonemes": "aɪ hˈɜːd ɐbˌaʊt ðə dᵻlˈeɪ.",
+      "audio": {
+        "durationSeconds": 1.416,
+        "peakDbfs": -5.73,
+        "rmsDbfs": -22.89,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "cb0c0449cc0fc6316ccdea63cd4a5aa7c56c0a51ef6247172797fce339ff3143",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.407ad9051b5dcf5d923095ed53a89472": {
+      "normalizedText": "In the interview, I explained what I saw and heard.",
+      "phonemes": "ɪnðɪ ˈɪntɚvjˌuː, aɪ ɛksplˈeɪnd wʌt aɪ sˈɔː ænd hˈɜːd.",
+      "audio": {
+        "durationSeconds": 2.88,
+        "peakDbfs": -4.17,
+        "rmsDbfs": -22.64,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "88421a13627718e3321591699c5467f9211341bd54027cdcb175991a4fd48e53",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.83170501522f85f45bb4186597b66670": {
+      "normalizedText": "Review the time before you confirm delivery.",
+      "phonemes": "ɹᵻvjˈuː ðə tˈaɪm bᵻfˌɔːɹ juː kənfˈɜːm dᵻlˈɪvɚɹi.",
+      "audio": {
+        "durationSeconds": 2.52,
+        "peakDbfs": -4.25,
+        "rmsDbfs": -22.7,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5a1f844d47f14135c645198d01d7f709c0f9dd6bf53ad8191f3da2e9154f0393",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.a72744bce532e8dbc13f2a9e911cf26a": {
+      "normalizedText": "I can confirm the time, but I cannot confirm the cause.",
+      "phonemes": "aɪ kæn kənfˈɜːm ðə tˈaɪm, bˌʌt aɪ kænˈɑːt kənfˈɜːm ðə kˈɔːz.",
+      "audio": {
+        "durationSeconds": 3.384,
+        "peakDbfs": -6.35,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8d5b90df08b95a3fa9bd54200865f9ed4eb9bd972319b2c3a9ffe0656affcb63",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.c983610b39cdf5b9344bc2b2281e6565": {
+      "normalizedText": "He confirmed the time, so we told the driver.",
+      "phonemes": "hiː kənfˈɜːmd ðə tˈaɪm, sˌoʊ wiː tˈoʊld ðə dɹˈaɪvɚ.",
+      "audio": {
+        "durationSeconds": 2.712,
+        "peakDbfs": -6.48,
+        "rmsDbfs": -22.68,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "83ae878b2b37a4bc55b6fe78e120a9161f51bd9ea5934d24612679e406ae5ca7",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.07a17bca4d49cf5b749b5399d8abaf86": {
+      "normalizedText": "I think they might have missed the message.",
+      "phonemes": "aɪ θˈɪŋk ðeɪ mˌaɪthɐv mˈɪst ðə mˈɛsɪdʒ.",
+      "audio": {
+        "durationSeconds": 1.824,
+        "peakDbfs": -4.18,
+        "rmsDbfs": -22.74,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2cec886ed9ffdc65897c1ff38cc3a16e9b72de25bdfacb02b64c8345fe8f89f4",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.454de4d57d703164f7e0e833bcb8000a": {
+      "normalizedText": "His explanation was only a possibility.",
+      "phonemes": "hɪz ɛksplɐnˈeɪʃən wʌz ˈoʊnli ɐ pˌɑːsəbˈɪlᵻɾi.",
+      "audio": {
+        "durationSeconds": 2.688,
+        "peakDbfs": -4.03,
+        "rmsDbfs": -22.68,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e9d134028ee567c31a92fb0fc34f78bb9fc5f86358f0cda6880732a8605a900d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.8385e1012f247c67cc648272aea0a123": {
+      "normalizedText": "She could have heard about them.",
+      "phonemes": "ʃiː kˌʊdɐv hˈɜːd ɐbˈaʊt ðˌɛm.",
+      "audio": {
+        "durationSeconds": 1.368,
+        "peakDbfs": -6.58,
+        "rmsDbfs": -22.85,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5ad76eef51c94fc753a170251f6d27ab5e1b5c7492d844852b4add35eff51aed",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.ae97c97b74d390e19e8a7ea360e214ee": {
+      "normalizedText": "Did you see the gate?",
+      "phonemes": "dˈɪd juː sˈiː ðə ɡˈeɪt?",
+      "audio": {
+        "durationSeconds": 1.224,
+        "peakDbfs": -8.51,
+        "rmsDbfs": -23.06,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "fce64ee69763d2dc13b8e20fc100af0443c67c96313d71f2b1819f85823ce84e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.assessment.a4d73d8c4a917c17d71ba223a5baecc8": {
+      "normalizedText": "I asked the coordinator if she had sent the instructions. She said she had. I think the driver might have missed them, but I did not see the driver.",
+      "phonemes": "aɪ ˈæskt ðə koʊˈɔːɹdᵻnˌeɪɾɚ ɪf ʃiː hæd sˈɛnt ðɪ ɪnstɹˈʌkʃənz. ʃiː sˈɛd ʃiː hˌæd. aɪ θˈɪŋk ðə dɹˈaɪvɚ mˌaɪthɐv mˈɪst ðˌɛm, bˌʌt aɪ dɪdnˌɑːt sˈiː ðə dɹˈaɪvɚ.",
+      "audio": {
+        "durationSeconds": 8.952,
+        "peakDbfs": -2.68,
+        "rmsDbfs": -22.49,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0f5ba9ce7ad132bde2cd37a1e0a87e24bd70bc9e96a83280192cfaeac5d44015",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.pronunciation.3f6c289d83e5c81f8696fc095639bb86": {
+      "normalizedText": "According to the coordinator, she sent the instructions. Sam thought the driver might have missed them. Only the coordinator can confirm the dispatch.",
+      "phonemes": "ɐkˈɔːɹdɪŋ tə ðə koʊˈɔːɹdᵻnˌeɪɾɚ, ʃiː sˈɛnt ðɪ ɪnstɹˈʌkʃənz. sˈæm θˈɔːt ðə dɹˈaɪvɚ mˌaɪthɐv mˈɪst ðˌɛm. ˈoʊnli ðə koʊˈɔːɹdᵻnˌeɪɾɚ kæn kənfˈɜːm ðə dɪspˈætʃ.",
+      "audio": {
+        "durationSeconds": 8.856,
+        "peakDbfs": -6.09,
+        "rmsDbfs": -22.5,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a1384fec36de5b907496f44b6f57c204246c58aab6a8377c5e29e98593f3a9a0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.6f1b4f2af3c666e6851b94d2aee171b6": {
+      "normalizedText": "baseline",
+      "phonemes": "bˈeɪslaɪn",
+      "audio": {
+        "durationSeconds": 0.864,
+        "peakDbfs": -6.88,
+        "rmsDbfs": -23.28,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "95a8ef56e89739a7a8f483c21c43a9dbb72489a39faebe286ba51e8a2d0e81d0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.05e64ea55f6f3bda6db86d3555269f85": {
+      "normalizedText": "method",
+      "phonemes": "mˈɛθəd",
+      "audio": {
+        "durationSeconds": 0.696,
+        "peakDbfs": -8.57,
+        "rmsDbfs": -23.43,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5dc66e5c7e2ead8c73932dec7af975ced0d601443e5eb0204e1791fbab0391d4",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.649c4b584fb4f7eae7262514f31ec295": {
+      "normalizedText": "sample",
+      "phonemes": "sˈæmpəl",
+      "audio": {
+        "durationSeconds": 0.72,
+        "peakDbfs": -8.99,
+        "rmsDbfs": -23.5,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3822026ce140868d2142a3e86cb9c539f9f8ee4faea0150f9b96b3a2bfcfdb1b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.96ced4fe840b61b6e565c5221efeeb0a": {
+      "normalizedText": "preliminary",
+      "phonemes": "pɹɪlˈɪmɪnˌɛɹi",
+      "audio": {
+        "durationSeconds": 0.888,
+        "peakDbfs": -9.66,
+        "rmsDbfs": -23.23,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c85781912f760c0ff4cdb9029ce5cb73408d7ba8584b2e2e12f9ff8aec5d0f98",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.a8969b63d3d0340d8c5db907a89d68fd": {
+      "normalizedText": "trend",
+      "phonemes": "tɹˈɛnd",
+      "audio": {
+        "durationSeconds": 0.696,
+        "peakDbfs": -8.92,
+        "rmsDbfs": -23.39,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a86d8c992a15b6cbebf789ada4d90dd449a3df5e835a6b7cb9687c3ac62b5c5c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.lesson-dialogue.79980a062ed7d5b5808261b9d3e77f66": {
+      "normalizedText": "Can you check my notes against the update?",
+      "phonemes": "kæn juː tʃˈɛk maɪ nˈoʊts ɐɡˈɛnst ðɪ ˈʌpdeɪt?",
+      "audio": {
+        "durationSeconds": 2.136,
+        "peakDbfs": -7.46,
+        "rmsDbfs": -22.71,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d1ba04452a7a3e771719838267f24f10fbb675d07f2c6a76ba1686e866354177",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.eb54f173feb3013ece76a32b54ea50c4": {
+      "normalizedText": "Count sets of footprints after each walk for a week.",
+      "phonemes": "kˈaʊnt sˈɛts ʌv fˈʊtpɹɪnts ˈæftɚɹ ˈiːtʃ wˈɔːk fɚɹə wˈiːk.",
+      "audio": {
+        "durationSeconds": 2.904,
+        "peakDbfs": -4.25,
+        "rmsDbfs": -22.65,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "986d1ccb082b0a40e6b85fdd43eb95ab5d9f74fbbfb6aa88589629e1df6560e6",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.daa5360363106727777e433a2ae96a27": {
+      "normalizedText": "Compare the photos with the baseline.",
+      "phonemes": "kəmpˈɛɹ ðə fˈoʊɾoʊz wɪððə bˈeɪslaɪn.",
+      "audio": {
+        "durationSeconds": 2.04,
+        "peakDbfs": -7,
+        "rmsDbfs": -22.75,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c307411c06f8f215b745d58b9324038f11015ef94694b6311a81e173826d2d56",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.1a32fefcaffec84174c5fd5670154082": {
+      "normalizedText": "Rain could affect the outcome of the trial.",
+      "phonemes": "ɹˈeɪn kʊd ɐfˈɛkt ðɪ ˈaʊtkʌm ʌvðə tɹˈaɪəl.",
+      "audio": {
+        "durationSeconds": 2.256,
+        "peakDbfs": -5.93,
+        "rmsDbfs": -22.75,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e9facfc446f187ca7e61eac5fcfac73d9658fa349cce582da3440aa6ac8b77bb",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.922bb52d3f36fa77c6193775b8736d8e": {
+      "normalizedText": "The venue coordinator moved the opening to four today.",
+      "phonemes": "ðə vˈɛnjuː koʊˈɔːɹdᵻnˌeɪɾɚ mˈuːvd ðɪ ˈoʊpənɪŋ tə fˈɔːɹ tədˈeɪ.",
+      "audio": {
+        "durationSeconds": 3.24,
+        "peakDbfs": -5.98,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "fab74e6afdd5b132ea8a428235343f9c8a5f07d01a0cdcb739a9d75db0d040d9",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.9444cd1834554f663887a44a67e28bc4": {
+      "normalizedText": "The exhibition hall has room for twenty people.",
+      "phonemes": "ðɪ ɛksɪbˈɪʃən hˈɔːl hɐz ɹˈuːm fɔːɹ twˈɛnti pˈiːpəl.",
+      "audio": {
+        "durationSeconds": 2.76,
+        "peakDbfs": -6.47,
+        "rmsDbfs": -22.68,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d7f9f05c961e566634cc75b859688585d5435929290e1036b009fba19dc74a00",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.12d985a1286ac18bc1d7ecde6a7b4904": {
+      "normalizedText": "We can send photos to anyone who cannot come.",
+      "phonemes": "wiː kæn sˈɛnd fˈoʊɾoʊz tʊ ˈɛnɪwˌʌn hˌuː kænˈɑːt kˈʌm.",
+      "audio": {
+        "durationSeconds": 2.688,
+        "peakDbfs": -5.78,
+        "rmsDbfs": -22.65,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b6c5c8e121a6bfcf56cecaa7bedd921cf4e1e347348b22649ae38cbc1e9d8214",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.2af601c34e65af499d7e4a73ad2af143": {
+      "normalizedText": "The cause of the delay is still unknown.",
+      "phonemes": "ðə kˈɔːz ʌvðə dᵻlˈeɪ ɪz stˈɪl ʌnnˈoʊn.",
+      "audio": {
+        "durationSeconds": 1.992,
+        "peakDbfs": -6.76,
+        "rmsDbfs": -22.76,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6570a4586518ab0004cd516c7792e51111dc8fb0b5c07cf8e185e9207b349bba",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.d29476f8c2f1cb94f6056f7b5de20b56": {
+      "normalizedText": "It's nine fifteen. Let's meet at the lookout before the exhibition.",
+      "phonemes": "ɪts nˈaɪn fˈɪftiːn. lˈɛts mˈiːt æt ðə lˈʊkaʊt bᵻfˌɔːɹ ðɪ ɛksɪbˈɪʃən.",
+      "audio": {
+        "durationSeconds": 3.96,
+        "peakDbfs": -6.06,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6b52a309ddf5e58c472b3c4d013ea579561ea23ab7fe48491af5e9924392e064",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.be3ac20a24b1ef288238d2bcc15c0865": {
+      "normalizedText": "What do our field notes really tell us?",
+      "phonemes": "wˌʌt dˈuː ˌaʊɚ fˈiːld nˈoʊts ɹˈiəli tˈɛl ˌʌs?",
+      "audio": {
+        "durationSeconds": 1.992,
+        "peakDbfs": -6.63,
+        "rmsDbfs": -22.81,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0b62ade9985db68b98a95cd74aebd82c63ac7c8295c9c73c9983e2baaa8dc5e3",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.5cc95d9087c4fceb8ed48acb64ecfc26": {
+      "normalizedText": "This simple question could help us decide what to try next.",
+      "phonemes": "ðɪs sˈɪmpəl kwˈɛstʃən kʊd hˈɛlp ˌʌs dᵻsˈaɪd wʌt tə tɹˈaɪ nˈɛkst.",
+      "audio": {
+        "durationSeconds": 3.624,
+        "peakDbfs": -5.22,
+        "rmsDbfs": -22.59,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d289f99114da9a30747d4733d7cd4117a3985b66cc0d4329e0d512b3bdd3433a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.11b9ef1cc9902dec657376ebe57710a0": {
+      "normalizedText": "Would clearer signage at the fork help visitors stay on the path?",
+      "phonemes": "wʊd klˈɪɹɚ sˈaɪnɪdʒ æt ðə fˈɔːɹk hˈɛlp vˈɪzɪɾɚz stˈeɪ ɔnðə pˈæθ?",
+      "audio": {
+        "durationSeconds": 3.264,
+        "peakDbfs": -7.63,
+        "rmsDbfs": -22.59,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6057acc001780a4d089a054c6182b2f8f29b166d2b19a7349d0c0f78ddb2e64d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.ee633a15d0349ad2ffcaa548122de956": {
+      "normalizedText": "I think there's a difference between a good idea and something that works.",
+      "phonemes": "aɪ θˈɪŋk ðɛɹz ɐ dˈɪfɹəns bᵻtwˌiːn ɐ ɡˈʊd aɪdˈiə ænd sˈʌmθɪŋ ðæt wˈɜːks.",
+      "audio": {
+        "durationSeconds": 3.864,
+        "peakDbfs": -6.02,
+        "rmsDbfs": -22.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "36522b37b89d3e3129aabac78927b87d3b1890a2e99b66a279c8b4e2f005e633",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.72df494c263cb13a9ae7df497ed308ed": {
+      "normalizedText": "Is a longer trial worth our time?",
+      "phonemes": "ɪz ɐ lˈɔŋɡɚ tɹˈaɪəl wˈɜːθ ˌaʊɚ tˈaɪm?",
+      "audio": {
+        "durationSeconds": 1.944,
+        "peakDbfs": -5.05,
+        "rmsDbfs": -22.8,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4b3d634367ca9bdc644134df4607033c0ea960bad19ac6e9074e2f21f52b8ac5",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.236e055657ed6a4d87221f62d9811efb": {
+      "normalizedText": "Let me start with a photo I took this morning.",
+      "phonemes": "lˈɛt mˌiː stˈɑːɹt wɪð ɐ fˈoʊɾoʊ aɪ tˈʊk ðɪs mˈɔːɹnɪŋ.",
+      "audio": {
+        "durationSeconds": 2.4,
+        "peakDbfs": -5.72,
+        "rmsDbfs": -22.66,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ceac76e8a3fce7e0c0c95adf428e5a5bb144b54b5a223040d29337a9fab438ed",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.f590cf4e1d7e7b6b95d64c8e870b9f10": {
+      "normalizedText": "The first group arrived and then went beyond the rope.",
+      "phonemes": "ðə fˈɜːst ɡɹˈuːp ɚɹˈaɪvd ænd ðˈɛn wɛnt bᵻjˌɔnd ðə ɹˈoʊp.",
+      "audio": {
+        "durationSeconds": 2.88,
+        "peakDbfs": -6.38,
+        "rmsDbfs": -22.68,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2a2170191d55f7ce3fc6e13477a0533a81257fbd46912806af4581196f23ef2e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.ba0b1c087feed3a7391c1ff9d90ab996": {
+      "normalizedText": "We saw marks in the sand at the same spot.",
+      "phonemes": "wiː sˈɔː mˈɑːɹks ɪnðə sˈænd æt ðə sˈeɪm spˈɑːt.",
+      "audio": {
+        "durationSeconds": 2.352,
+        "peakDbfs": -6.8,
+        "rmsDbfs": -22.72,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4987af69258d5ebd6cc39467b9705d7ddbca5a0ae2b05a55bd6c8fe2aa77df44",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.037fe9d78c2dce17613bc1eadff5ea04": {
+      "normalizedText": "One person can leave several marks.",
+      "phonemes": "wˈʌn pˈɜːsən kæn lˈiːv sˈɛvɹəl mˈɑːɹks.",
+      "audio": {
+        "durationSeconds": 2.28,
+        "peakDbfs": -5.48,
+        "rmsDbfs": -22.75,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "fab5bf0759ef34363124d8903a47f0bd382cd3adb4ad7e18f1cac512d8a6f85f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.5c7f3276ffcac8d918a09c0c4a43500d": {
+      "normalizedText": "That gave me an example, but it doesn't give us proof.",
+      "phonemes": "ðæt ɡˈeɪv mˌiː ɐn ɛɡzˈæmpəl, bˌʌt ɪt dˈʌzənt ɡˈɪv ˌʌs pɹˈuːf.",
+      "audio": {
+        "durationSeconds": 2.928,
+        "peakDbfs": -5.62,
+        "rmsDbfs": -22.69,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "41d164ced5d74deff27f0421515d3a9a5397c1281d409f1e8b60748b05a41648",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.ccb27a9b3e565f7d34090c34036a740d": {
+      "normalizedText": "Here's another comment from a visitor about her walk.",
+      "phonemes": "hˈɪɹz ɐnˈʌðɚ kˈɑːmɛnt fɹʌm ɐ vˈɪzɪɾɚɹ ɐbˌaʊt hɜː wˈɔːk.",
+      "audio": {
+        "durationSeconds": 2.76,
+        "peakDbfs": -6.3,
+        "rmsDbfs": -22.69,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "92c2d82210ad95c2e721be1467663839deffe19878165640e29b2bcf8a991965",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.431ba2bd3ca70858c85d5e2126ebfabb": {
+      "normalizedText": "She told me she hadn't noticed the sign until she was on her way back.",
+      "phonemes": "ʃiː tˈoʊld mˌiː ʃiː hˈædənt nˈoʊɾɪst ðə sˈaɪn ʌntˈɪl ʃiː wʌz ˌɔn hɜː wˈeɪ bˈæk.",
+      "audio": {
+        "durationSeconds": 3.648,
+        "peakDbfs": -4.91,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "bfaec7e3e31f7a00ba54a849d6492c12293152fd849eb91963444084026a8eb5",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.e30c0530bdc1a3135c1e80de9d92aee5": {
+      "normalizedText": "She never said she crossed the rope.",
+      "phonemes": "ʃiː nˈɛvɚ sˈɛd ʃiː kɹˈɔst ðə ɹˈoʊp.",
+      "audio": {
+        "durationSeconds": 1.728,
+        "peakDbfs": -7.92,
+        "rmsDbfs": -22.85,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2da55331f22f12ee4262e2845ef3d9f0ae4d1f3dd984354025a65f3712e74cd7",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.db673933b373606cefc649b9b5194507": {
+      "normalizedText": "A small sample can't establish a trend.",
+      "phonemes": "ɐ smˈɔːl sˈæmpəl kˈænt ɪstˈæblɪʃ ɐ tɹˈɛnd.",
+      "audio": {
+        "durationSeconds": 2.472,
+        "peakDbfs": -6.86,
+        "rmsDbfs": -22.68,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0222fd3b8610cf62b10d918e33c873ac5eafdd8751dc49fa4e98d8df382ba68e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.8daf473b6389993bacbef5b5e0315d84": {
+      "normalizedText": "I'd call that finding preliminary.",
+      "phonemes": "aɪd kˈɔːl ðæt fˈaɪndɪŋ pɹɪlˈɪmɪnˌɛɹi.",
+      "audio": {
+        "durationSeconds": 1.92,
+        "peakDbfs": -5.67,
+        "rmsDbfs": -22.82,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a4a348af97591226edbadb95d2a905844f18b0db6e5b72da8cc6f65e8336de7e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.0109ce6585f04df116e4495c26f0d136": {
+      "normalizedText": "Compare walks under similar conditions.",
+      "phonemes": "kəmpˈɛɹ wˈɔːks ˌʌndɚ sˈɪmɪlɚ kəndˈɪʃənz.",
+      "audio": {
+        "durationSeconds": 2.208,
+        "peakDbfs": -8.82,
+        "rmsDbfs": -22.71,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7386ad207a302d7901dcd35c277bf56d9c2fe29a54bdb9568331f936a54ca3fd",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.be93747a32eff733e400deeb7c25e6c2": {
+      "normalizedText": "Keep the length of the route the same.",
+      "phonemes": "kˈiːp ðə lˈɛŋθ ʌvðə ɹˈaʊt ðə sˈeɪm.",
+      "audio": {
+        "durationSeconds": 1.872,
+        "peakDbfs": -7.93,
+        "rmsDbfs": -22.76,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "85795bdb862320ec1f20f361799649795b45217decf58ea0122e7667f0044e1e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.60bf34ff4fee4e80e0ec7f07f1b82640": {
+      "normalizedText": "Record the weather before you move the sign.",
+      "phonemes": "ɹˈɛkɚd ðə wˈɛðɚ bᵻfˌɔːɹ juː mˈuːv ðə sˈaɪn.",
+      "audio": {
+        "durationSeconds": 2.352,
+        "peakDbfs": -6.23,
+        "rmsDbfs": -22.7,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "425696a1a3feda1eee3e62c42652ea1ecd893d90a8a3fe2c3ade457016663132",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.65e216a858406c1936c3638f02605609": {
+      "normalizedText": "The driver thinks we may have missed part of the delivery.",
+      "phonemes": "ðə dɹˈaɪvɚ θˈɪŋks wiː mˌeɪhɐv mˈɪst pˈɑːɹt ʌvðə dᵻlˈɪvɚɹi.",
+      "audio": {
+        "durationSeconds": 3,
+        "peakDbfs": -6.8,
+        "rmsDbfs": -22.63,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1d419329bc902451e00ea95faa81c60dabd1d41ebe18b397227bed1fd1ee2588",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.87c0ad36f589579779b8b5857d504431": {
+      "normalizedText": "We're waiting for a second witness.",
+      "phonemes": "wɪɹ wˈeɪɾɪŋ fɚɹə sˈɛkənd wˈɪtnəs.",
+      "audio": {
+        "durationSeconds": 1.848,
+        "peakDbfs": -6.61,
+        "rmsDbfs": -22.8,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "86fc424509dfed6e0f472c10ba13c7d8dfbdcb667a2dcb28c8c7c940f0d7442a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.4d1e07c1396aa00bcaf8b05c787c06d5": {
+      "normalizedText": "I heard that too, but it came from the same group.",
+      "phonemes": "aɪ hˈɜːd ðæt tˈuː, bˌʌt ɪt kˈeɪm fɹʌmðə sˈeɪm ɡɹˈuːp.",
+      "audio": {
+        "durationSeconds": 2.832,
+        "peakDbfs": -4.96,
+        "rmsDbfs": -22.71,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "45b25712d0b5de379ca71c58802d785bafc7285ad02ba119efbef87c893f5b78",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.d96be30ad23b0d35c1c655bec33cbb57": {
+      "normalizedText": "If we change both, we won't know which change made a difference.",
+      "phonemes": "ɪf wiː tʃˈeɪndʒ bˈoʊθ, wiː woʊnt nˈoʊ wˌɪtʃ tʃˈeɪndʒ mˌeɪd ɐ dˈɪfɹəns.",
+      "audio": {
+        "durationSeconds": 3.384,
+        "peakDbfs": -6.29,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0a3885bbb7bb29418699bb6091b4e30f0df6657ea41d0b73c43ed00a1c0a1fac",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.b366e66e6da16ef338bafdf798e46789": {
+      "normalizedText": "We don't know who read the message when it arrived.",
+      "phonemes": "wiː dˈoʊnt nˈoʊ hˌuː ɹˈiːd ðə mˈɛsɪdʒ wɛn ɪɾ ɚɹˈaɪvd.",
+      "audio": {
+        "durationSeconds": 2.712,
+        "peakDbfs": -7.35,
+        "rmsDbfs": -22.67,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "186bcc129f48b7c92ca122f5e108ae131ff97c0acd045d8a1615201f0b6c08c2",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.1573e8bf9155c59f83e00513b8967b02": {
+      "normalizedText": "The dispatch log shows when the note was sent.",
+      "phonemes": "ðə dɪspˈætʃ lˈɔɡ ʃˈoʊz wɛn ðə nˈoʊt wʌz sˈɛnt.",
+      "audio": {
+        "durationSeconds": 2.352,
+        "peakDbfs": -5.62,
+        "rmsDbfs": -22.7,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2ab26fa816abe13db679f9e0d7278e9a4c69e29216ce5a7d2ab3699e94e26b72",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.a4cb3999fc29420228e724a5ceb6d00a": {
+      "normalizedText": "The entrance was locked before the delivery attempt.",
+      "phonemes": "ðɪ ˈɛntɹəns wʌz lˈɑːkt bᵻfˌɔːɹ ðə dᵻlˈɪvɚɹi ɐtˈɛmpt.",
+      "audio": {
+        "durationSeconds": 2.76,
+        "peakDbfs": -3.04,
+        "rmsDbfs": -22.71,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8afe7d64c3097f9c07135b2610efe497d1e5fe85050b82e667d3967025ed8614",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.0a93ba3ac67b50e4c659cf28d194b585": {
+      "normalizedText": "Neither record lets us assign blame.",
+      "phonemes": "nˈiːðɚ ɹˈɛkɚd lˈɛts ˌʌs ɐsˈaɪn blˈeɪm.",
+      "audio": {
+        "durationSeconds": 2.4,
+        "peakDbfs": -5.36,
+        "rmsDbfs": -22.73,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "38ec41b2c1ee0e1174b4bd11612445b8c7d2a510a48906039fdbb19c7c2c9350",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.cdcd8cecfd9065eb987b6241fd5385e9": {
+      "normalizedText": "Replace the draft caption if it calls the result final.",
+      "phonemes": "ɹᵻplˈeɪs ðə dɹˈæft kˈæpʃən ɪf ɪt kˈɔːlz ðə ɹɪzˈʌlt fˈaɪnəl.",
+      "audio": {
+        "durationSeconds": 3.288,
+        "peakDbfs": -5.68,
+        "rmsDbfs": -22.64,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0c29fe50b632fda8cb300b7b357b5e0431404e93e74cff5409981ee7d76b5277",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.aaca31edbe9c9f09590a10d0d6ef29ca": {
+      "normalizedText": "The view from the new path suggests a problem.",
+      "phonemes": "ðə vjˈuː fɹʌmðə nˈuː pˈæθ sədʒˈɛsts ɐ pɹˈɑːbləm.",
+      "audio": {
+        "durationSeconds": 2.568,
+        "peakDbfs": -5.33,
+        "rmsDbfs": -22.7,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "379da3403bf0f02467bc14d89ff75c7b3b59a2204bd90d4ee75c0a94fa260cac",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.4c2f89dfe17d63dc67466fab5af3e840": {
+      "normalizedText": "We should check whether the number goes down.",
+      "phonemes": "wiː ʃˌʊd tʃˈɛk wˈɛðɚ ðə nˈʌmbɚ ɡoʊz dˈaʊn.",
+      "audio": {
+        "durationSeconds": 2.088,
+        "peakDbfs": -8.27,
+        "rmsDbfs": -22.68,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3c8acf491c276e0fce7135ce5b7fb1436cbb34de1ee00ff801817ed6465e044f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.0977e7d1cde1e9bcfd0aca4df3fa9726": {
+      "normalizedText": "A lower count might support my recommendation.",
+      "phonemes": "ɐ lˈoʊɚ kˈaʊnt mˌaɪt səpˈɔːɹt maɪ ɹˌɛkəmɛndˈeɪʃən.",
+      "audio": {
+        "durationSeconds": 2.856,
+        "peakDbfs": -6.38,
+        "rmsDbfs": -22.66,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "12ec0814ac455d493b4096068d277254273c5eb788f49a40f8a713eb11c10f14",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.c8884aae2ce0f4a1c899eb4cc51bb4eb": {
+      "normalizedText": "But the counts alone cannot prove it.",
+      "phonemes": "bˌʌt ðə kˈaʊnts ɐlˈoʊn kænˈɑːt pɹˈuːv ɪt.",
+      "audio": {
+        "durationSeconds": 2.016,
+        "peakDbfs": -5.16,
+        "rmsDbfs": -22.83,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3550433775c47e1fd258aa7edb812ded6a4aa96624d8d0a0eb9b7ae64eabc607",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.8ba76ae77c9492fdf8194e112e9e813c": {
+      "normalizedText": "Can you see what the first count gives us?",
+      "phonemes": "kæn juː sˈiː wʌt ðə fˈɜːst kˈaʊnt ɡˈɪvz ˌʌs?",
+      "audio": {
+        "durationSeconds": 2.064,
+        "peakDbfs": -7.1,
+        "rmsDbfs": -22.7,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3e9b85ac43cd0779b71c967c0e33244bcde85d050064407ca302acfb8e43e9be",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.4472bfb1ae050fb2af6ece0d7cab950e": {
+      "normalizedText": "The method counts marks, not visitors.",
+      "phonemes": "ðə mˈɛθəd kˈaʊnts mˈɑːɹks, nˌɑːt vˈɪzɪɾɚz.",
+      "audio": {
+        "durationSeconds": 2.424,
+        "peakDbfs": -6.99,
+        "rmsDbfs": -22.71,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f6e159c031c53e2abf9c7eddbf381980eed3c798b80b59a31d2c98184a164fe2",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.a8cbb6b7bacd60b8fae477046f05228d": {
+      "normalizedText": "Please check the updated notice or the written update.",
+      "phonemes": "plˈiːz tʃˈɛk ðɪ ʌpdˈeɪɾᵻd nˈoʊɾɪs ɔːɹ ðə ɹˈɪʔn ˈʌpdeɪt.",
+      "audio": {
+        "durationSeconds": 3.048,
+        "peakDbfs": -6.29,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6c4935383aeaead33b3dd50e8db62e0d501b45973b4cf1415e41d8ce56d67d54",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.48b81e39c219ff9a9b618450500a9cb5": {
+      "normalizedText": "I haven't heard whether we can open as planned.",
+      "phonemes": "aɪ hˈævənt hˈɜːd wˈɛðɚ wiː kæn ˈoʊpən æz plˈænd.",
+      "audio": {
+        "durationSeconds": 2.376,
+        "peakDbfs": -4.67,
+        "rmsDbfs": -22.74,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "071a329ffe90c3dd1af3e2c9c1662825b59a51f5ec6f35de520416702935ef87",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.155a01d92edfa7bb3076833cf129ec74": {
+      "normalizedText": "I'd like to show you the photos at ten.",
+      "phonemes": "aɪd lˈaɪk tə ʃˈoʊ juː ðə fˈoʊɾoʊz æt tˈɛn.",
+      "audio": {
+        "durationSeconds": 1.944,
+        "peakDbfs": -3.86,
+        "rmsDbfs": -22.75,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "929f57102224321e3f6adfd52b86bf7f2259d933dcfdad5146a4edc0f4a3e0f4",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.31c0c279080d2be356fec0d723be7864": {
+      "normalizedText": "They proposed a trial, so remember to invite the team.",
+      "phonemes": "ðeɪ pɹəpˈoʊzd ɐ tɹˈaɪəl, sˌoʊ ɹᵻmˈɛmbɚ tʊ ɪnvˈaɪt ðə tˈiːm.",
+      "audio": {
+        "durationSeconds": 3.288,
+        "peakDbfs": -7.1,
+        "rmsDbfs": -22.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b476d43f30c98c8ec8cea1064f40e49930d3646df3e960bbbc26044765f508b4",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.3b6b6feb97647d009e1b30de02775527": {
+      "normalizedText": "These three reports suggest a change might be useful.",
+      "phonemes": "ðiːz θɹˈiː ɹᵻpˈɔːɹts sədʒˈɛst ɐ tʃˈeɪndʒ mˌaɪt biː jˈuːsfəl.",
+      "audio": {
+        "durationSeconds": 3.216,
+        "peakDbfs": -4.21,
+        "rmsDbfs": -22.66,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "9294a0e3ecdf3ff9eddfa77140e90e7406443b20a38993629d64f405fec99b2e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.cd411f0a216db78eb470af60c421aad8": {
+      "normalizedText": "A lower count may look like good news.",
+      "phonemes": "ɐ lˈoʊɚ kˈaʊnt mˈeɪ lˈʊk lˈaɪk ɡˈʊd nˈuːz.",
+      "audio": {
+        "durationSeconds": 2.256,
+        "peakDbfs": -6.36,
+        "rmsDbfs": -22.68,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "35a93b2de0d7a9afb0e83c6028f083b81674f803b1dbb76ea89e4ebd5df7174e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.b0964687afa10b5b5570f2e6a9e36027": {
+      "normalizedText": "We had no rain at all last week.",
+      "phonemes": "wiː hæd nˈoʊ ɹˈeɪn æɾ ˈɔːl lˈæst wˈiːk.",
+      "audio": {
+        "durationSeconds": 1.968,
+        "peakDbfs": -6.35,
+        "rmsDbfs": -22.81,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ad0f6ca17a95ebcba7010f39f3e5ca33213c377e78a3a7782382b3a09b9640e5",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.eeba7150efa060f419f71c952e3f006c": {
+      "normalizedText": "One more thing. Can you explain the last line?",
+      "phonemes": "wˈʌn mˈɔːɹ θˈɪŋ. kæn juː ɛksplˈeɪn ðə lˈæst lˈaɪn?",
+      "audio": {
+        "durationSeconds": 2.712,
+        "peakDbfs": -7.75,
+        "rmsDbfs": -22.68,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "751640441da1cdb0a60e2d8ad4e75cd51fb9cbf559c220ae581ec193d3c30cbc",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.assessment.26a8d020f7873ad38202150b264836af": {
+      "normalizedText": "This is Luz at the lookout. It's nine fifteen. Before we open the exhibition, we need to decide what our field notes really tell us. Our question is simple. Would clearer signage at the fork help visitors stay on the path? I think a trial is worth our time. But there's a difference between a reason to try something and evidence that it works.",
+      "phonemes": "ðɪs ɪz luːs æt ðə lˈʊkaʊt. ɪts nˈaɪn fˈɪftiːn. bᵻfˌɔːɹ wiː ˈoʊpən ðɪ ɛksɪbˈɪʃən, wiː nˈiːd tə dᵻsˈaɪd wʌt ˌaʊɚ fˈiːld nˈoʊts ɹˈiəli tˈɛl ˌʌs. ˌaʊɚ kwˈɛstʃən ɪz sˈɪmpəl. wʊd klˈɪɹɚ sˈaɪnɪdʒ æt ðə fˈɔːɹk hˈɛlp vˈɪzɪɾɚz stˈeɪ ɔnðə pˈæθ? aɪ θˈɪŋk ɐ tɹˈaɪəl ɪz wˈɜːθ ˌaʊɚ tˈaɪm. bˌʌt ðɛɹz ɐ dˈɪfɹəns bᵻtwˌiːn ɐ ɹˈiːzən tə tɹˈaɪ sˈʌmθɪŋ ænd ˈɛvɪdəns ðˌɐɾɪt wˈɜːks.",
+      "audio": {
+        "durationSeconds": 19.824,
+        "peakDbfs": -3.55,
+        "rmsDbfs": -22.47,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0f9483e3d8c2f376b445365251108ec54fcb408fad7930aef8a3b24c0c9a0f1f",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.assessment.d30adad566c7ce88b5324909b73f9dcc": {
+      "normalizedText": "Let me start with our method. We took a photo of the sand beyond the rope before the first group arrived. That gave us a baseline. Then we went back to the same spot after each walk. For example, this morning I counted three sets of footprints. That gives us a count of marks in the sand. It doesn't give us a count of people.",
+      "phonemes": "lˈɛt mˌiː stˈɑːɹt wɪð ˌaʊɚ mˈɛθəd. wiː tˈʊk ɐ fˈoʊɾoʊ ʌvðə sˈænd bᵻjˌɔnd ðə ɹˈoʊp bᵻfˌɔːɹ ðə fˈɜːst ɡɹˈuːp ɚɹˈaɪvd. ðæt ɡˈeɪv ˌʌs ɐ bˈeɪslaɪn. ðˈɛn wiː wɛnt bˈæk tə ðə sˈeɪm spˈɑːt ˈæftɚɹ ˈiːtʃ wˈɔːk. fɔːɹ ɛɡzˈæmpəl, ðɪs mˈɔːɹnɪŋ aɪ kˈaʊntᵻd θɹˈiː sˈɛts ʌv fˈʊtpɹɪnts. ðæt ɡˈɪvz ˌʌs ɐ kˈaʊnt ʌv mˈɑːɹks ɪnðə sˈænd. ɪt dˈʌzənt ɡˈɪv ˌʌs ɐ kˈaʊnt ʌv pˈiːpəl.",
+      "audio": {
+        "durationSeconds": 18.72,
+        "peakDbfs": -5.39,
+        "rmsDbfs": -22.47,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6caae101b146b4710073065289bc12eeaa77463b6c92ce3a6b1b7499a6c25033",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.assessment.9e19c2b14301e656adcf6ccb7cb936d4": {
+      "normalizedText": "Here's another example. A visitor told me she hadn't noticed the sign until she was on her way back. That suggests we should check the view from the new path. But she never said she crossed the rope. Our sample is small, and one comment can't establish a trend. I'd call the finding preliminary. We still need to compare several walks under similar conditions.",
+      "phonemes": "hˈɪɹz ɐnˈʌðɚɹ ɛɡzˈæmpəl. ɐ vˈɪzɪɾɚ tˈoʊld mˌiː ʃiː hˈædənt nˈoʊɾɪst ðə sˈaɪn ʌntˈɪl ʃiː wʌz ˌɔn hɜː wˈeɪ bˈæk. ðæt sədʒˈɛsts wiː ʃˌʊd tʃˈɛk ðə vjˈuː fɹʌmðə nˈuː pˈæθ. bˌʌt ʃiː nˈɛvɚ sˈɛd ʃiː kɹˈɔst ðə ɹˈoʊp. ˌaʊɚ sˈæmpəl ɪz smˈɔːl, ænd wˈʌn kˈɑːmɛnt kˈænt ɪstˈæblɪʃ ɐ tɹˈɛnd. aɪd kˈɔːl ðə fˈaɪndɪŋ pɹɪlˈɪmɪnˌɛɹi. wiː stˈɪl nˈiːd tə kəmpˈɛɹ sˈɛvɹəl wˈɔːks ˌʌndɚ sˈɪmɪlɚ kəndˈɪʃənz.",
+      "audio": {
+        "durationSeconds": 21.048,
+        "peakDbfs": -3.43,
+        "rmsDbfs": -22.46,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0a173a5913e153b70db5ea37deaa791be545aff350d73c9f3593d21f9c658af4",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.assessment.3a7fd81d98c91ef98e0f877c614520ab": {
+      "normalizedText": "By the way, the new sign is part of the delivery we're waiting for. Sam thinks the driver may have missed a message. I heard that too, but it came from Sam, so we don't have a second witness. Back to the trial. If we move the sign and change the route at the same time, we won't know which change made a difference.",
+      "phonemes": "baɪ ðə wˈeɪ, ðə nˈuː sˈaɪn ɪz pˈɑːɹt ʌvðə dᵻlˈɪvɚɹi wɪɹ wˈeɪɾɪŋ fɔːɹ. sˈæm θˈɪŋks ðə dɹˈaɪvɚ mˌeɪhɐv mˈɪst ɐ mˈɛsɪdʒ. aɪ hˈɜːd ðæt tˈuː, bˌʌt ɪt kˈeɪm fɹʌm sˈæm, sˌoʊ wiː dˈoʊnt hæv ɐ sˈɛkənd wˈɪtnəs. bˈæk tə ðə tɹˈaɪəl. ɪf wiː mˈuːv ðə sˈaɪn ænd tʃˈeɪndʒ ðə ɹˈaʊt æt ðə sˈeɪm tˈaɪm, wiː woʊnt nˈoʊ wˌɪtʃ tʃˈeɪndʒ mˌeɪd ɐ dˈɪfɹəns.",
+      "audio": {
+        "durationSeconds": 17.856,
+        "peakDbfs": -3.83,
+        "rmsDbfs": -22.48,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1f3fe2003d350a11b4c06a284164042134d57736bc79a79e3e891e7cdb19550f",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.assessment.5c75a40d2d534e84853b22b21a06962f": {
+      "normalizedText": "Think about the weather, for example. Rain could change the count after a walk. If the number of marks goes down, that might look like good news. But what if we had rain after each walk this week and no rain at all when we took the first photo? The weather alone could explain a lower count.",
+      "phonemes": "θˈɪŋk ɐbˌaʊt ðə wˈɛðɚ, fɔːɹ ɛɡzˈæmpəl. ɹˈeɪn kʊd tʃˈeɪndʒ ðə kˈaʊnt ˈæftɚɹ ɐ wˈɔːk. ɪf ðə nˈʌmbɚɹ ʌv mˈɑːɹks ɡoʊz dˈaʊn, ðæt mˌaɪt lˈʊk lˈaɪk ɡˈʊd nˈuːz. bˌʌt wʌt ɪf wiː hæd ɹˈeɪn ˈæftɚɹ ˈiːtʃ wˈɔːk ðɪs wˈiːk ænd nˈoʊ ɹˈeɪn æɾ ˈɔːl wɛn wiː tˈʊk ðə fˈɜːst fˈoʊɾoʊ? ðə wˈɛðɚɹ ɐlˈoʊn kʊd ɛksplˈeɪn ɐ lˈoʊɚ kˈaʊnt.",
+      "audio": {
+        "durationSeconds": 17.208,
+        "peakDbfs": -5.31,
+        "rmsDbfs": -22.48,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3c03c9068f736e4a6b2951887ceaf01460529fe0ce427dd3e448a62855d9c7e4",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.assessment.51608b1e1d0d9381aeb626526a4f4698": {
+      "normalizedText": "One more thing about the photos. I saw the draft caption for the exhibition. It calls the marks proof that three visitors crossed the rope. I'd replace that line with a question. What do the marks really show? Let the visitors compare the photos and tell us what the evidence can and cannot establish.",
+      "phonemes": "wˈʌn mˈɔːɹ θˈɪŋ ɐbˌaʊt ðə fˈoʊɾoʊz. aɪ sˈɔː ðə dɹˈæft kˈæpʃən fɚðɪ ɛksɪbˈɪʃən. ɪt kˈɔːlz ðə mˈɑːɹks pɹˈuːf ðæt θɹˈiː vˈɪzɪɾɚz kɹˈɔst ðə ɹˈoʊp. aɪd ɹᵻplˈeɪs ðæt lˈaɪn wɪð ɐ kwˈɛstʃən. wˌʌt dˈuː ðə mˈɑːɹks ɹˈiəli ʃˈoʊ? lˈɛt ðə vˈɪzɪɾɚz kəmpˈɛɹ ðə fˈoʊɾoʊz ænd tˈɛl ˌʌs wʌt ðɪ ˈɛvɪdəns kæn ænd kænˈɑːt ɪstˈæblɪʃ.",
+      "audio": {
+        "durationSeconds": 17.736,
+        "peakDbfs": -5.04,
+        "rmsDbfs": -22.48,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "90e17274e3d6c499267b051fdcd667f53353767ee60085db46007ac0d6383e50",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.assessment.4d71d8c5b3dec321e3cd42d5f029271c": {
+      "normalizedText": "So here's my recommendation. Keep the route the same and count footprints after each walk for a week. I counted three sets today. Let's see whether that number goes down. I'd like to show the photos at two, as planned, but I haven't heard from the venue. Please check the written update before you invite anyone. And remember, the cause of the delay is still unknown.",
+      "phonemes": "sˌoʊ hˈɪɹz maɪ ɹˌɛkəmɛndˈeɪʃən. kˈiːp ðə ɹˈaʊt ðə sˈeɪm ænd kˈaʊnt fˈʊtpɹɪnts ˈæftɚɹ ˈiːtʃ wˈɔːk fɚɹə wˈiːk. aɪ kˈaʊntᵻd θɹˈiː sˈɛts tədˈeɪ. lˈɛts sˈiː wˈɛðɚ ðæt nˈʌmbɚ ɡoʊz dˈaʊn. aɪd lˈaɪk tə ʃˈoʊ ðə fˈoʊɾoʊz æt tˈuː, æz plˈænd, bˌʌt aɪ hˈævənt hˈɜːd fɹʌmðə vˈɛnjuː. plˈiːz tʃˈɛk ðə ɹˈɪʔn ˈʌpdeɪt bᵻfˌɔːɹ juː ɪnvˈaɪt ˈɛnɪwˌʌn. ænd ɹᵻmˈɛmbɚ, ðə kˈɔːz ʌvðə dᵻlˈeɪ ɪz stˈɪl ʌnnˈoʊn.",
+      "audio": {
+        "durationSeconds": 22.056,
+        "peakDbfs": -3.62,
+        "rmsDbfs": -22.47,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f8cb6ed4f7e1ef4c87ce04c12f54dc84bebc26c32f7788250c644e0c078284df",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.pronunciation.7d63d026da0b5afedb2632d8bc2a8e5a": {
+      "normalizedText": "Luz wants to test the sign. Did you mean three people or three sets of footprints?",
+      "phonemes": "luːs wˈɔnts tə tˈɛst ðə sˈaɪn. dˈɪd juː mˈiːn θɹˈiː pˈiːpəl ɔːɹ θɹˈiː sˈɛts ʌv fˈʊtpɹɪnts?",
+      "audio": {
+        "durationSeconds": 4.536,
+        "peakDbfs": -6.22,
+        "rmsDbfs": -22.59,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "63a98121717b3db54b6f3287778efc464a7da23511f2e838383fbbfa6f2db501",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.62c5fb364c0eff97c2c82f8d6fe4f616": {
+      "normalizedText": "signage",
+      "phonemes": "sˈaɪnɪdʒ",
+      "audio": {
+        "durationSeconds": 0.72,
+        "peakDbfs": -6.01,
+        "rmsDbfs": -23.36,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "fd6c187e6b86fcf9859607abe1477a66e84aae462393ce3c85c16151af739c80",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.1f8aa0a5d1d640aa79c267153ff77ea2": {
+      "normalizedText": "trial",
+      "phonemes": "tɹˈaɪəl",
+      "audio": {
+        "durationSeconds": 0.696,
+        "peakDbfs": -9.33,
+        "rmsDbfs": -23.4,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "21d065648f70c590c4895c85f51680a986387953bd18c902ebbc558f7d81033a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.0c62aadba4612c20719c9bb78a41b1a0": {
+      "normalizedText": "indicator",
+      "phonemes": "ˈɪndᵻkˌeɪɾɚ",
+      "audio": {
+        "durationSeconds": 0.888,
+        "peakDbfs": -9.6,
+        "rmsDbfs": -23.21,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "65195c7d62d9d51b6b44ffa1505aa3838cb0e61799bbfa931470d750101013ec",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.82678b87b2f8e48b69ee757b40c8bd31": {
+      "normalizedText": "outcome",
+      "phonemes": "ˈaʊtkʌm",
+      "audio": {
+        "durationSeconds": 0.744,
+        "peakDbfs": -4.32,
+        "rmsDbfs": -23.37,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d28ab1866becc56dc74207b4c970f420e62f78fd9e1138092e6669af1c3efb53",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.b84f409503299ff17b0240b054091823": {
+      "normalizedText": "measurable",
+      "phonemes": "mˈɛʒɚɹəbəl",
+      "audio": {
+        "durationSeconds": 0.84,
+        "peakDbfs": -9.46,
+        "rmsDbfs": -23.26,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "224f48c0abc7925c2f1764c6b34242e983ec4725be3ea7f46a0349c12e609b09",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.9d678f2b0498b83d15e834f006aa61aa": {
+      "normalizedText": "threshold",
+      "phonemes": "θɹˈɛʃoʊld",
+      "audio": {
+        "durationSeconds": 0.816,
+        "peakDbfs": -6.18,
+        "rmsDbfs": -23.3,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "9f334727b44f31723fe836dfb969f6de6a8d8e9fd30a298f730651e914b4242e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.lesson-dialogue.070f1f526e0b0bd8941774cb927c210b": {
+      "normalizedText": "Which plan would you recommend?",
+      "phonemes": "wˌɪtʃ plˈæn wʊd juː ɹˌɛkəmˈɛnd?",
+      "audio": {
+        "durationSeconds": 1.632,
+        "peakDbfs": -5.69,
+        "rmsDbfs": -22.88,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1a35e86b5f37b2a8fd0576a1f31466eb63922c3aa769d2b32f30725ec7fe889c",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.91d52d53be4297868545068ca1d9b505": {
+      "normalizedText": "Check the booking options before you confirm the final limits.",
+      "phonemes": "tʃˈɛk ðə bˈʊkɪŋ ˈɑːpʃənz bᵻfˌɔːɹ juː kənfˈɜːm ðə fˈaɪnəl lˈɪmɪts.",
+      "audio": {
+        "durationSeconds": 3.48,
+        "peakDbfs": -6.49,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0289ac46493b02be1631a343fd8a78fdf6fe133b2685cca52871d5a417741865",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.b49e9a8ca2a377c19b352e732c5b908d": {
+      "normalizedText": "A preview would give us early feedback.",
+      "phonemes": "ɐ pɹˈiːvjuː wʊd ɡˈɪv ˌʌs ˈɜːli fˈiːdbæk.",
+      "audio": {
+        "durationSeconds": 2.016,
+        "peakDbfs": -2.19,
+        "rmsDbfs": -23.05,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3b649b90a64d26d0e837fbc655082006d9d301d9df53cad613a1003f8c188751",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.48504da43e2c23d39a58cd6a67156ba0": {
+      "normalizedText": "A full opening would include the whole group.",
+      "phonemes": "ɐ fˈʊl ˈoʊpənɪŋ wʊd ɪŋklˈuːd ðə hˈoʊl ɡɹˈuːp.",
+      "audio": {
+        "durationSeconds": 2.448,
+        "peakDbfs": -3.64,
+        "rmsDbfs": -22.72,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2c197446c848d1f83084e91af6c8112a8355059d745146782d8245fb385bc398",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.54b54f5a01d8310c55a4b539ee26499e": {
+      "normalizedText": "We can now take only twelve people.",
+      "phonemes": "wiː kæn nˈaʊ tˈeɪk ˈoʊnli twˈɛlv pˈiːpəl.",
+      "audio": {
+        "durationSeconds": 2.064,
+        "peakDbfs": -5.2,
+        "rmsDbfs": -22.75,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "667c37ca71b67e5640da3c2cb23ae898357f0b3ce071aef5fd982b4196eaf7a7",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.ad8cb3c0f0b3ad8d9908f7639638a0e8": {
+      "normalizedText": "Some visitors leave tonight, but thirty can come tomorrow.",
+      "phonemes": "sˌʌm vˈɪzɪɾɚz lˈiːv tənˈaɪt, bˌʌt θˈɜːɾi kæn kˈʌm təmˈɑːɹoʊ.",
+      "audio": {
+        "durationSeconds": 3.192,
+        "peakDbfs": -6.44,
+        "rmsDbfs": -22.66,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8a866a649329ab8506ba01bea09075d1ebccb4ee3ecd4f0a5642b83513058d26",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.e966300e40916a4812c4a791aa6b070f": {
+      "normalizedText": "The hall closes at six both days.",
+      "phonemes": "ðə hˈɔːl klˈoʊzᵻz æt sˈɪks bˈoʊθ dˈeɪz.",
+      "audio": {
+        "durationSeconds": 2.16,
+        "peakDbfs": -5.68,
+        "rmsDbfs": -22.77,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8e9071195ca278e240bca394e5ef712f93e5cddb4ba68420a9597d31aaed02fb",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.f9e7c59594fae859cf6aec5f5738e65e": {
+      "normalizedText": "If the count stays high, try a new sign at the fork.",
+      "phonemes": "ɪf ðə kˈaʊnt stˈeɪz hˈaɪ, tɹˈaɪ ɐ nˈuː sˈaɪn æt ðə fˈɔːɹk.",
+      "audio": {
+        "durationSeconds": 3,
+        "peakDbfs": -4.79,
+        "rmsDbfs": -22.63,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "637f538b3db03fe98c1f70365da2c353ccb0b6ef7efe302032530ce54af3071f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.d33d2acea28db34a32ac17b081827169": {
+      "normalizedText": "The logs show a change in the time.",
+      "phonemes": "ðə lˈɔɡz ʃˈoʊ ɐ tʃˈeɪndʒ ɪnðə tˈaɪm.",
+      "audio": {
+        "durationSeconds": 1.8,
+        "peakDbfs": -9.11,
+        "rmsDbfs": -22.77,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "03538c26c1aa6f9b51cd8cf8ffa7351b77d9b287369c9ca573d3770c6e3d9997",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.assessment.8dad9ce2507c9c203061b524fdb0b699": {
+      "normalizedText": "New signage might help. Although rain could affect the count, a trial would enable us to compare sets of footprints after each walk.",
+      "phonemes": "nˈuː sˈaɪnɪdʒ mˌaɪt hˈɛlp. ɔːlðˈoʊ ɹˈeɪn kʊd ɐfˈɛkt ðə kˈaʊnt, ɐ tɹˈaɪəl wʊd ɛnˈeɪbəl ˌʌs tə kəmpˈɛɹ sˈɛts ʌv fˈʊtpɹɪnts ˈæftɚɹ ˈiːtʃ wˈɔːk.",
+      "audio": {
+        "durationSeconds": 8.304,
+        "peakDbfs": -3.2,
+        "rmsDbfs": -22.5,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "bfe1c3663a39bd050fdab849a692ee1de995ed10c0ef02a7573cf613f9caa24b",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.npc-reply.622a69597e6ad9ab679369817c581b2a": {
+      "normalizedText": "A preview today? Some people will have to wait outside.",
+      "phonemes": "ɐ pɹˈiːvjuː tədˈeɪ? sˌʌm pˈiːpəl wɪl hæv tə wˈeɪt aʊtsˈaɪd.",
+      "audio": {
+        "durationSeconds": 3.576,
+        "peakDbfs": -2.35,
+        "rmsDbfs": -23.79,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f3cfbf073dd6a40e1c01dd6e980343cdfcd16ec32a6ea94e941d8fd02b7ec7da",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.npc-reply.657d789955d85a49cb316e28e6a6e476": {
+      "normalizedText": "Tomorrow? Some visitors leave tonight.",
+      "phonemes": "təmˈɑːɹoʊ? sˌʌm vˈɪzɪɾɚz lˈiːv tənˈaɪt.",
+      "audio": {
+        "durationSeconds": 2.16,
+        "peakDbfs": -2.62,
+        "rmsDbfs": -22.72,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "9416a9f2606bf3d60cd061532756d3b6734e61bde662becdd9a93a7b2a2dd63a",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.lesson-dialogue.fd2ea0949610b1e29be4addcac6abb6e": {
+      "normalizedText": "Please check the final limits before you decide.",
+      "phonemes": "plˈiːz tʃˈɛk ðə fˈaɪnəl lˈɪmɪts bᵻfˌɔːɹ juː dᵻsˈaɪd.",
+      "audio": {
+        "durationSeconds": 2.76,
+        "peakDbfs": -6.75,
+        "rmsDbfs": -22.7,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f5672a1c8913106be0a3d50aed3b7652865fb489679a25f7d697dbf9a4847e65",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.npc-reply.fad0882e93bc8b5527777da39c4edd94": {
+      "normalizedText": "I will save twelve places for the preview today at four.",
+      "phonemes": "aɪ wɪl sˈeɪv twˈɛlv plˈeɪsᵻz fɚðə pɹˈiːvjuː tədˈeɪ æt fˈɔːɹ.",
+      "audio": {
+        "durationSeconds": 3,
+        "peakDbfs": -3.69,
+        "rmsDbfs": -22.7,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a3b0541dad53f01860a6056dd93186586a95a00b8b4fd3e5e10cb0c43ce6b2bd",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.npc-reply.cbb01d072d81ac8c88b64f54d62de464": {
+      "normalizedText": "I will save thirty places for the full opening tomorrow at ten.",
+      "phonemes": "aɪ wɪl sˈeɪv θˈɜːɾi plˈeɪsᵻz fɚðə fˈʊl ˈoʊpənɪŋ təmˈɑːɹoʊ æt tˈɛn.",
+      "audio": {
+        "durationSeconds": 3.504,
+        "peakDbfs": -3.75,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4dea9420717a1eb3793ccedda35d4c12e957b70d1e24a597275319cc432bc22d",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.pronunciation.e58f802aac62e5ad2f25db0fd13c8385": {
+      "normalizedText": "We will hold a preview today at four for twelve people. Although space is limited, we can send photos.",
+      "phonemes": "wiː wɪl hˈoʊld ɐ pɹˈiːvjuː tədˈeɪ æt fˈɔːɹ fɔːɹ twˈɛlv pˈiːpəl. ɔːlðˈoʊ spˈeɪs ɪz lˈɪmɪɾᵻd, wiː kæn sˈɛnd fˈoʊɾoʊz.",
+      "audio": {
+        "durationSeconds": 6.288,
+        "peakDbfs": -3.85,
+        "rmsDbfs": -22.52,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "76873eada049b4efd40410b645876eabd9ae56d92e3b2ec371bae38abc1f488b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.pronunciation.e45d4c18b7e97d6cfcd40c246758f897": {
+      "normalizedText": "We will hold a full opening tomorrow at ten for thirty people. Although some visitors leave tonight, we can send photos.",
+      "phonemes": "wiː wɪl hˈoʊld ɐ fˈʊl ˈoʊpənɪŋ təmˈɑːɹoʊ æt tˈɛn fɔːɹ θˈɜːɾi pˈiːpəl. ɔːlðˈoʊ sˌʌm vˈɪzɪɾɚz lˈiːv tənˈaɪt, wiː kæn sˈɛnd fˈoʊɾoʊz.",
+      "audio": {
+        "durationSeconds": 7.392,
+        "peakDbfs": -4.7,
+        "rmsDbfs": -22.51,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6a88a943bd2c85a5a0d652d3aa1deeb4b15da019319ccfb1d60570b26aba12e2",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.lesson-dialogue.f06212047c2d7609333685bec3411242": {
+      "normalizedText": "What should we measure here?",
+      "phonemes": "wˌʌt ʃˌʊd wiː mˈɛʒɚ hˈɪɹ?",
+      "audio": {
+        "durationSeconds": 1.104,
+        "peakDbfs": -6.98,
+        "rmsDbfs": -23,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "72643609b714e29aa85a7b0970a32ef9e6b76f13b5e4176c806e0729ba769bc3",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.e923cafdab1785e8fd2d65a768a75787": {
+      "normalizedText": "The team counted four wrappers near the lookout.",
+      "phonemes": "ðə tˈiːm kˈaʊntᵻd fˈɔːɹ ɹˈæpɚz nˌɪɹ ðə lˈʊkaʊt.",
+      "audio": {
+        "durationSeconds": 2.448,
+        "peakDbfs": -7.46,
+        "rmsDbfs": -22.7,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "202342197af845264a30bdd878e2340cdb9f05c8c3878c2e3436ed442a9b5992",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.24025ba4d015ebe04128b196f97a4f75": {
+      "normalizedText": "The park log lists the nearest bin at the end of the path.",
+      "phonemes": "ðə pˈɑːɹk lˈɔɡ lˈɪsts ðə nˌɪɹɪst bˈɪn æt ðɪ ˈɛnd ʌvðə pˈæθ.",
+      "audio": {
+        "durationSeconds": 3.168,
+        "peakDbfs": -5.01,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "bd9c9a9e9e8812fd2e81653554213f7b5f7e3cad084b61b8f30a80c234d7d445",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.ded0ec088317f4d0a863e83fc919097e": {
+      "normalizedText": "She noted that moving it might help.",
+      "phonemes": "ʃiː nˈoʊɾᵻd ðæt mˈuːvɪŋ ɪt mˌaɪt hˈɛlp.",
+      "audio": {
+        "durationSeconds": 1.944,
+        "peakDbfs": -8.21,
+        "rmsDbfs": -22.79,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f75ff863fba057d8cfda6807fda7776d3eb83a464dac633fe610facf60ce0ee2",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.1aeee56bac15893ee9ff66be6010214e": {
+      "normalizedText": "We did not see who left them.",
+      "phonemes": "wiː dɪdnˌɑːt sˈiː hˌuː lˈɛft ðˌɛm.",
+      "audio": {
+        "durationSeconds": 1.512,
+        "peakDbfs": -6.58,
+        "rmsDbfs": -22.83,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3e96cafa2e99c8cfb3e15d6ea440b005d7519bc438ddd1e8ba5cfe0deec05004",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.f0980967b03976a4736c0172807fc75a": {
+      "normalizedText": "We do not know where the bin was.",
+      "phonemes": "wiː duːnˌɑːt nˈoʊ wˌɛɹ ðə bˈɪn wʌz.",
+      "audio": {
+        "durationSeconds": 1.632,
+        "peakDbfs": -8.18,
+        "rmsDbfs": -22.8,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "343c8ccff34e602b3c353d4543939e5daf15215b3712227874bb90efcfc13f02",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.af96b5b7a90ad913d71f4e8f57a0664c": {
+      "normalizedText": "We have one count and need a baseline.",
+      "phonemes": "wiː hæv wˈʌn kˈaʊnt ænd nˈiːd ɐ bˈeɪslaɪn.",
+      "audio": {
+        "durationSeconds": 2.184,
+        "peakDbfs": -5.92,
+        "rmsDbfs": -22.76,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3e1669ba1d86b3cb6649baa9df65460778ea83e0d4fe5159bdc410ba3b3226b4",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.bfda2c88560d3e47d01b54eb45def900": {
+      "normalizedText": "Count again after each walk and aim for fewer than three.",
+      "phonemes": "kˈaʊnt ɐɡˈɛn ˈæftɚɹ ˈiːtʃ wˈɔːk ænd ˈeɪm fɔːɹ fjˈuːɚ ðɐn θɹˈiː.",
+      "audio": {
+        "durationSeconds": 3.264,
+        "peakDbfs": -5.33,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0fc91ca33732ea3ce452564015174c5329d565901dfe233a1b4a16743d3ee48d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.cf68f1aa8f0e225b0ac374aec3b10f1a": {
+      "normalizedText": "A bin helps if people can see it.",
+      "phonemes": "ɐ bˈɪn hˈɛlps ɪf pˈiːpəl kæn sˈiː ɪt.",
+      "audio": {
+        "durationSeconds": 1.968,
+        "peakDbfs": -4.98,
+        "rmsDbfs": -22.8,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6563403cb26e8edf336838c16f0bd7fd49a5b7229dbbf4fed2762539fe9c1555",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.5b2ae06065e05fd08f77b8d9cfdd3a9f": {
+      "normalizedText": "A new sign might help.",
+      "phonemes": "ɐ nˈuː sˈaɪn mˌaɪt hˈɛlp.",
+      "audio": {
+        "durationSeconds": 1.296,
+        "peakDbfs": -7.91,
+        "rmsDbfs": -22.9,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ad99bf95cde258064ca895d9c6844cc2e8104c58e8eb4b10fc57058db88accad",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.6def61e250af7157a0e03ee238a64dee": {
+      "normalizedText": "A trial would enable us to compare counts.",
+      "phonemes": "ɐ tɹˈaɪəl wʊd ɛnˈeɪbəl ˌʌs tə kəmpˈɛɹ kˈaʊnts.",
+      "audio": {
+        "durationSeconds": 2.4,
+        "peakDbfs": -6.79,
+        "rmsDbfs": -22.72,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "675b831761c8ec0d6a62198a2da6126c40322d2fb67e79807bae5c9653db6d09",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.27acc241e8cd71e9bcd355ae627bdc28": {
+      "normalizedText": "Although space is limited, we can share photos.",
+      "phonemes": "ɔːlðˈoʊ spˈeɪs ɪz lˈɪmɪɾᵻd, wiː kæn ʃˈɛɹ fˈoʊɾoʊz.",
+      "audio": {
+        "durationSeconds": 2.952,
+        "peakDbfs": -5.76,
+        "rmsDbfs": -22.65,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "701223702970c328b677883e565d6db6eea79654b3479b981d4aa5798abc6e3a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.7db6991ef48f7c71fd97d2cea658e311": {
+      "normalizedText": "I had sent the map before I called.",
+      "phonemes": "aɪ hæd sˈɛnt ðə mˈæp bᵻfˌɔːɹ aɪ kˈɔːld.",
+      "audio": {
+        "durationSeconds": 2.04,
+        "peakDbfs": -3.82,
+        "rmsDbfs": -22.75,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "11844a94c969c402b1117ee936d1030d791244de9e3058496b670ba9540d5eb8",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.16560ae808daece0bd784a99676afc3e": {
+      "normalizedText": "The team had arrived before I took a photo. Then the walk started.",
+      "phonemes": "ðə tˈiːm hæd ɚɹˈaɪvd bᵻfˌɔːɹ aɪ tˈʊk ɐ fˈoʊɾoʊ. ðˈɛn ðə wˈɔːk stˈɑːɹɾᵻd.",
+      "audio": {
+        "durationSeconds": 3.888,
+        "peakDbfs": -7.78,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "72be37f097c13c0c5d8617e5913d3f16a56aa8415eb2df163e1bb647083e139e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.ff33806dacdb468268b7e7b2c5f7ca40": {
+      "normalizedText": "By the time Luz arrived, Sam had sent the report. He had not called yet.",
+      "phonemes": "baɪ ðə tˈaɪm luːs ɚɹˈaɪvd, sˈæm hæd sˈɛnt ðə ɹᵻpˈɔːɹt. hiː hæd nˌɑːt kˈɔːld jˈɛt.",
+      "audio": {
+        "durationSeconds": 4.464,
+        "peakDbfs": -6.84,
+        "rmsDbfs": -22.54,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b73d40c572b58effbc52d3fbe24e2a5964cad75a299e2f01d4fd94a3dc379f99",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.40a10e9740488fa80634c8753cde683e": {
+      "normalizedText": "Luz saw the entrance. Sam did not see it.",
+      "phonemes": "luːs sˈɔː ðɪ ˈɛntɹəns. sˈæm dɪdnˌɑːt sˈiː ɪt.",
+      "audio": {
+        "durationSeconds": 2.544,
+        "peakDbfs": -6,
+        "rmsDbfs": -22.67,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "358f86350f452b7731ed4fe48b649930ef3c921ea212792886e9a3874ced57f6",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.285a5b8db1e3dbdc662f4c7df423e645": {
+      "normalizedText": "Sam confirmed the time he sent the message. He could not confirm delivery.",
+      "phonemes": "sˈæm kənfˈɜːmd ðə tˈaɪm hiː sˈɛnt ðə mˈɛsɪdʒ. hiː kʊd nˌɑːt kənfˈɜːm dᵻlˈɪvɚɹi.",
+      "audio": {
+        "durationSeconds": 4.512,
+        "peakDbfs": -6.35,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "79837370a27cc5c3e0f31475625f4141639dd02d8bb37a657e91dfd012383fa1",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.5b94f97f0a0bf0d2298a78d8da9dfdcb": {
+      "normalizedText": "I saw the sign when the team arrived. The driver might have missed the message.",
+      "phonemes": "aɪ sˈɔː ðə sˈaɪn wɛn ðə tˈiːm ɚɹˈaɪvd. ðə dɹˈaɪvɚ mˌaɪthɐv mˈɪst ðə mˈɛsɪdʒ.",
+      "audio": {
+        "durationSeconds": 4.056,
+        "peakDbfs": -6.1,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f57f8e32c3c09908e06859f12132917b55a41b8977f3d64079cba8256e1e2f2c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.80dfaf5fc97b51c1a3702ff3e1f7e9d3": {
+      "normalizedText": "This is Sam. I counted two sets of footprints. I do not know what caused the delay.",
+      "phonemes": "ðɪs ɪz sˈæm. aɪ kˈaʊntᵻd tˈuː sˈɛts ʌv fˈʊtpɹɪnts. aɪ duːnˌɑːt nˈoʊ wʌt kˈɔːzd ðə dᵻlˈeɪ.",
+      "audio": {
+        "durationSeconds": 5.112,
+        "peakDbfs": -4.32,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e7254f4aec91fdd70d613a7c1c59b4e416e0831dbbdf92fa2eca92fcba28aad0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.80d16f46e9fae7b8fdfe2504b49d0080": {
+      "normalizedText": "This is Luz. I counted four sets of footprints. I do not know what caused the delay.",
+      "phonemes": "ðɪs ɪz luːs. aɪ kˈaʊntᵻd fˈɔːɹ sˈɛts ʌv fˈʊtpɹɪnts. aɪ duːnˌɑːt nˈoʊ wʌt kˈɔːzd ðə dᵻlˈeɪ.",
+      "audio": {
+        "durationSeconds": 5.184,
+        "peakDbfs": -2.02,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "87a6b3d20ca8e169bc25443a1abfca2d0ca37e2ca0a31e0b48b2d812c5bb8ceb",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.ae757f107ea3a70db674fa9555f59f29": {
+      "normalizedText": "This is Sam. I counted three sets of footprints. I do not know what caused the delay.",
+      "phonemes": "ðɪs ɪz sˈæm. aɪ kˈaʊntᵻd θɹˈiː sˈɛts ʌv fˈʊtpɹɪnts. aɪ duːnˌɑːt nˈoʊ wʌt kˈɔːzd ðə dᵻlˈeɪ.",
+      "audio": {
+        "durationSeconds": 5.184,
+        "peakDbfs": -4.48,
+        "rmsDbfs": -22.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e13be86ca2b5499561adcc25be8bdd5db9183143ac4b48e94a3007104aec370a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    }
+  },
+  "exceptions": []
+}

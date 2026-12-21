@@ -8,6 +8,7 @@ export function useClipPlayer() {
   const player = useAudioPlayer(null);
   const current = useRef<AbortController | null>(null);
 
+  const pause = useRef<((value: boolean) => void) | undefined>(undefined);
   const controller = useMemo(() => {
     const stop = (reset = false) => {
       const playback = current.current;
@@ -17,6 +18,9 @@ export function useClipPlayer() {
     };
     return {
       stop,
+      pause(value: boolean) {
+        pause.current?.(value);
+      },
       async play(
         clip: number | string,
         rate: number,
@@ -32,10 +36,15 @@ export function useClipPlayer() {
         };
         signal.addEventListener('abort', cancel, { once: true });
         try {
-          return await playPracticeClip(player, clip, rate, playback.signal, onRate);
+          return await playPracticeClip(player, clip, rate, playback.signal, onRate, (toggle) => {
+            pause.current = toggle;
+          });
         } finally {
           signal.removeEventListener('abort', cancel);
-          if (current.current === playback) current.current = null;
+          if (current.current === playback) {
+            current.current = null;
+            pause.current = undefined;
+          }
         }
       },
     };

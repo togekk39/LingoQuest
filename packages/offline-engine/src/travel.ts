@@ -1,4 +1,5 @@
 import { riskStateSchema, riskInquiries, type RiskState } from '@lingoquest/course-pack';
+import { assessWellington, exhibitionPlan } from './wellington';
 import { beginRisk, evaluateRisk, isRiskInquiry, learnedRisk, riskModelIndex } from './risk';
 import { galleryStateSchema, galleryInquiries, type GalleryState } from '@lingoquest/course-pack';
 import { beginGallery, evaluateGallery, isGalleryInquiry, known } from './gallery';
@@ -92,6 +93,7 @@ const countrySchema = z.custom<HomeCountry>(
   (code) => typeof code === 'string' && Object.hasOwn(homeCountries, code),
 );
 const serviceAgreementSchema = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('exhibition'), plan: z.enum(['A', 'B']) }).strict(),
   z
     .object({
       kind: z.literal('invitation'),
@@ -188,6 +190,7 @@ export const travelStateSchema = z
     planHistory: z.record(planScenarioStateSchema).optional(),
     preparationHistory: z.record(preparationScenarioStateSchema).optional(),
     agreements: z.record(serviceAgreementSchema).optional(),
+    fieldNotes: z.record(z.string().max(2000)).optional(),
     risk: riskStateSchema.optional(),
     gallery: galleryStateSchema.optional(),
     followup: followupStateSchema.optional(),
@@ -209,6 +212,7 @@ export type TravelCheckpoint = z.infer<typeof checkpointSchema> & {
   prerequisiteInstruction?: Pick<ReviewInstruction, 'sections'>;
   risk?: RiskState;
   riskModel?: string;
+  exhibitionPlan?: 'A' | 'B';
   gallery?: GalleryState;
   followup?: FollowupState;
   briefing?: BriefingState;
@@ -980,11 +984,17 @@ export function updateTravel(
     }
     if (input.action === 'answer' && !current.result) {
       if (
-        step.id === 'tokyo-progress-journal-free' &&
+        (step.id === 'tokyo-progress-journal-free' ||
+          step.id === 'wellington-exhibition-journal-free') &&
         !/\S[\s\S]*\n\s*\n[\s\S]*\S/.test(input.answer.text ?? '')
       )
         return;
-      if (chapter.riskSources && step.exercise.ungradable && !input.answer.text?.trim()) return;
+      if (
+        (chapter.riskSources || chapter.id === 'new-zealand') &&
+        step.exercise.ungradable &&
+        !input.answer.text?.trim()
+      )
+        return;
       if (step.audio && !current.audioPlayed && !current.transcript) return;
       const aids: LearningAid[] = [];
       if (current.hint) aids.push('hint');
@@ -1056,6 +1066,10 @@ export function updateTravel(
           listeningPrompt: step.audio,
           referenceAnswer: !!current.answerShown,
           retry: !!(current.retry || current.identityRetry),
+          ...(chapter.id === 'new-zealand' &&
+            step.exercise.projectEnglish && {
+              scenarioVerdict: assessWellington(step, input.answer, exhibitionPlan(travel)),
+            }),
           ...(risk && {
             scenarioVerdict: {
               ...risk.verdict,
@@ -1093,6 +1107,8 @@ export function updateTravel(
         if (model) current.result.feedbackEs += ' ' + model;
       }
       current.answer = input.answer;
+      if (chapter.id === 'new-zealand' && step.exercise.ungradable && input.answer.text)
+        (travel.fieldNotes ??= {})[step.id] = input.answer.text;
       if (risk?.state && current.result.correct) travel.risk = risk.state;
       if (chapter.riskSources && travel.risk && step.exercise.ungradable && input.answer.text)
         travel.risk.writing[step.id] = input.answer.text;
@@ -1302,6 +1318,12 @@ export function updateTravel(
     )
       current.scenario = advancePreparationTurn(preparationState, true);
     travel.active = checkpoint(chapter, mission.id, next, id(), current);
+    if (
+      nextStep.type === 'exercise' &&
+      nextStep.exercise.ungradable &&
+      travel.fieldNotes?.[nextStep.id]
+    )
+      travel.active.answer = { text: travel.fieldNotes[nextStep.id] };
     return;
   }
   const date = new Date(now).toISOString();

@@ -887,7 +887,7 @@ for (const reverse of [false, true]) {
       await choice(page, 'close');
       await page.getByTestId('story-handoff-new-zealand').click();
       await expect(page.getByTestId('chapter-lesson-new-zealand')).toBeVisible();
-      await expect(page.getByRole('button', exact(adventure))).toHaveCount(0);
+      await expect(page.getByRole('button', exact(adventure))).toBeVisible();
       await close(page);
       const backup = await backupRoundTrip(page);
       expect(backup.chapterProgress?.australia.travel.risk).toEqual(saved.travel.risk);

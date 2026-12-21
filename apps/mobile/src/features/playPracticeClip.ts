@@ -12,6 +12,7 @@ export function playPracticeClip(
   rate: number,
   signal: AbortSignal,
   onRate?: (rate: number) => void,
+  control?: (pause: (value: boolean) => void) => void,
 ): Promise<boolean> {
   if (signal.aborted) return Promise.resolve(false);
 
@@ -61,6 +62,16 @@ export function playPracticeClip(
       player.shouldCorrectPitch = true;
       player.setPlaybackRate(rate, 'high');
       player.play();
+      control?.((paused) => {
+        if (settled || signal.aborted) return;
+        try {
+          watchdog.pause(paused);
+          if (paused) player.pause();
+          else player.play();
+        } catch (error) {
+          fail(error);
+        }
+      });
     } catch (error) {
       fail(error);
     }
