@@ -574,3 +574,19 @@ npm run voices:verify
 npm run packs:chapters -- --verify
 npm run sydney:verify
 ```
+
+### Sídney · Catálogo v50
+
+El commit `f935df4b` reproduce v49. Para generar v50, usa el código de la fase 5D-5A.11 con los paquetes publicados hasta v49 y el informe `PHASE_5D_SYDNEY_VOICE_QUALITY.json` de ese commit. Conserva la ficha 19 y los archivos anteriores. Define `MODELS` con la ruta de los modelos de producción fijados y `CANDIDATES` con un directorio vacío. Voz 12 agrega un ejemplo de gramática y reutiliza los 11 bloques de Voz 11. Solo cambia la entrada de Australia. Consulta la [verificación](PHASE_5D_SYDNEY_VALIDATION.es-419.md).
+
+```sh
+CHAPTER_PACK_REVISION=29 npm run packs:chapters -- --chapter=australia --core-only
+python3 -B scripts/render-voice.py --production --models-dir "$MODELS" --requirements content/voice/sydney-core29.json --output "$CANDIDATES"
+npx tsx scripts/publish-sydney-voice.ts --core29 content/voice/sydney-core29.json "$CANDIDATES"
+npm run voices:audit
+npx tsx scripts/sydney-validation.ts
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+npm run sydney:verify
+```
