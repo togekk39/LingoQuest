@@ -624,3 +624,49 @@ test('Core 28 review preserves 495 inputs, 125 diagnoses and 594 Story and Study
     [274, 221, 125, 356, 238],
   );
 });
+
+test('Polite questions preserve the operator source, sailing, service and assessed form', () => {
+  const dispatch = items.get('sydney-dispatch')!;
+  for (const [i, [sailing, time, service]] of [
+    ['ten', "ten o'clock", 'running'],
+    ['eleven', "eleven o'clock", 'suspended'],
+    ['noon', 'noon', 'unknown'],
+  ].entries()) {
+    for (const [text, grammar] of [
+      [`Is the ${time} ferry running, please?`, true],
+      [`Could you check the ${time} ferry, please?`, false],
+    ] as const) {
+      for (const [mode, path] of paths.entries()) {
+        const { state, verdict } = evaluateRisk(
+          path.get(dispatch.id)!,
+          facts,
+          dispatch,
+          { text },
+          !!mode,
+        );
+        assert.equal(state?.sailing, sailing, text);
+        assert.equal(state?.service, service, text);
+        assert.deepEqual(state?.history.at(-1)?.sources, [sailing], text);
+        assert.equal(state?.history.at(-1)?.reply, dispatch.storyReplies![i].line.en, text);
+        assert.deepEqual(
+          verdict.targets?.map((t) => t.dimension).sort(),
+          grammar ? ['grammar_production', 'writing'] : ['writing'],
+          text,
+        );
+      }
+    }
+  }
+  const room = items.get('sydney-askRoom')!;
+  for (const [text, dimensions] of [
+    ['Does the hall have a ramp for wheelchair users?', ['grammar_production', 'writing']],
+    ['Could you confirm whether the hall has a ramp for wheelchair users?', ['writing']],
+  ] as const) {
+    assert.deepEqual(
+      assessRisk(room, { text })
+        .targets?.map((t) => t.dimension)
+        .sort(),
+      dimensions,
+      text,
+    );
+  }
+});

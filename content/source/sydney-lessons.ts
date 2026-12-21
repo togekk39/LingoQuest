@@ -470,6 +470,10 @@ const continuingStatus: Pair = [
   'The current notice remains in effect on the coastal route.',
   'El aviso vigente sigue en efecto en la ruta costera.',
 ];
+const remainingSeats: Pair = [
+  'Some people are putting off the walk. The only seats that remain are too far away.',
+  'Algunas personas están aplazando la caminata. Los únicos asientos que quedan están demasiado lejos.',
+];
 const travel: Page = [
   'Acceso y estado del servicio',
   'Step-free significa que no se necesitan escaleras. Un servicio sin confirmar todavía podría funcionar. Una suspensión sí expresa que no funciona. It retoma el último medio de transporte mencionado.',
@@ -672,6 +676,7 @@ const pages: Record<Scene, Page[]> = {
           "I see your point, but I'd prefer a seat.",
           'Entiendo tu punto, pero preferiría un asiento.',
         ],
+        remainingSeats,
       ],
     ],
   ],
@@ -873,10 +878,7 @@ const refresh: Record<Scene, Pair[]> = {
       'Now I suggest using the east gate. A ramp is required at the west gate.',
       'Ahora sugiero usar el acceso este. Hace falta una rampa en el oeste.',
     ],
-    [
-      'Some people are putting off the walk. The only seats that remain are too far away.',
-      'Algunas personas están aplazando la caminata. Los únicos asientos que quedan están demasiado lejos.',
-    ],
+    remainingSeats,
     [
       'The lift will stop at noon. We are reassessing the plan.',
       'El ascensor dejará de funcionar al mediodía. Estamos volviendo a evaluar el plan.',
@@ -893,6 +895,7 @@ const refresh: Record<Scene, Pair[]> = {
     ],
     continuingStatus,
     contrastClosure,
+    politeCheck,
   ],
   event: [
     [
@@ -938,6 +941,10 @@ const refresh: Record<Scene, Pair[]> = {
     [
       'The event is postponed. Please check with us first. Rain is likely.',
       'Se aplaza el evento. Consúltanos primero. Es probable que llueva.',
+    ],
+    [
+      'We would like to invite all twelve students to the workshop.',
+      'Nos gustaría invitar a los doce estudiantes al taller.',
     ],
   ],
 };

@@ -130,7 +130,9 @@ const messageFrames = z
     z
       .array(z.array(framePhrase).min(1).max(80))
       .min(1)
-      .max(12)
+      // Three sourced facts with a place each, plus four detail boundaries.
+      // Tres datos con fuente y lugar, más cuatro límites para los detalles.
+      .max(13)
       .refine((frame) => frame.some((slot) => !slot.includes(''))),
   )
   .min(1)

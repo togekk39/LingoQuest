@@ -290,6 +290,21 @@ async function verifyVoiceCarryForward(
     ...oldCompatibility,
     [id]: [...oldCompatibility[id], current.chapters[id].revision],
   });
+  if (id === 'australia' && current.chapters[id].revision === 29) {
+    // Verify the entire prior payload after accounting for the one new teaching recording.
+    // Verifica todo el contenido anterior después de apartar la única grabación didáctica nueva.
+    const clip = 'We would like to invite all twelve students to the workshop.';
+    const key = media.aliases[id][clip];
+    const asset = media.assets[key];
+    assert.equal(asset.text, clip);
+    assert.equal(asset.characterId, 'narrator');
+    assert.equal(asset.purpose, 'grammar-example');
+    const chunk = media.chunks!.pop()!;
+    assert.equal(chunk.sha256, asset.sha256);
+    assert.equal(chunk.sizeBytes, asset.sizeBytes);
+    delete media.assets[key];
+    delete media.aliases[id][clip];
+  }
   assert.deepEqual(media, oldMedia, `${id}: changed existing recordings or download chunks`);
 }
 
@@ -349,7 +364,7 @@ async function main() {
     for (let version = catalogVersion - 1; version >= 1; version--) {
       const earlier = version === catalogVersion - 1 ? previousCatalog : await readCatalog(version);
       await verifyCatalog(earlier, false);
-      if (version >= 20 && version <= 48) {
+      if (version >= 20 && version <= 49) {
         const updated =
           version >= 40
             ? 'australia'
@@ -378,7 +393,7 @@ async function main() {
               `${id}: changed in v${version + 1}`,
             );
       }
-      if (version >= 41 && version <= 48)
+      if (version >= 41 && version <= 49)
         await verifyVoiceCarryForward('australia', earlier, later);
       if (version === 39) await verifyVoiceCarryForward('tokyo', earlier, later);
       if (version === 37) await verifyVoiceCarryForward('singapore', earlier, later);

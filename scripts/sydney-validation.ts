@@ -37,7 +37,7 @@ function checked(path: string, metadata: { sha256: string; sizeBytes: number }) 
   return bytes;
 }
 const prior = parseChapterPack(checked('19/australia.json', old).toString(), 'australia');
-const pack = parseChapterPack(read(packs + '28/australia.json'), 'australia');
+const pack = parseChapterPack(read(packs + '29/australia.json'), 'australia');
 assert.equal(pack.referenceRevision, 19);
 for (const key of ['lesson', 'unit', 'additionalLessons'] as const)
   assert.deepEqual(pack[key], prior[key]);
@@ -475,34 +475,47 @@ console.log({
   mismatches: mismatches.length,
 });
 
-const { australia: current, ...after } = catalog(49);
+const { australia: current, ...after } = catalog(50);
 assert.deepEqual(before, after);
 assert.deepEqual(
   [old.revision, old.voicePack.revision, current.revision, current.voicePack.revision],
-  [19, 2, 28, 11],
+  [19, 2, 29, 12],
 );
-checked('28/australia.json', current);
+checked('29/australia.json', current);
 checked(voiceManifestPath(current.voicePack), current.voicePack);
 const manifest = (entry: typeof current) =>
   parseVoicePackManifest(read(packs + voiceManifestPath(entry.voicePack)), entry.voicePack);
 const priorVoice = manifest(old),
   voice = manifest(current);
-assert.deepEqual(voice.compatibleChapters.australia, [19, 20, 21, 22, 23, 24, 25, 26, 27, 28]);
+assert.deepEqual(voice.compatibleChapters.australia, [19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]);
+const priorSydney = catalog(49).australia;
+checked('28/australia.json', priorSydney);
+checked(voiceManifestPath(priorSydney.voicePack), priorSydney.voicePack);
+const voice11 = manifest(priorSydney);
+const clip = 'We would like to invite all twelve students to the workshop.';
+const added = voice.aliases.australia[clip];
+const sample = voice.assets[added];
+assert.equal(sample.text, clip);
+assert.equal(sample.sha256, 'f8a7ddf3273a17ea8bbd56884b3d74af3a483cd99a65e0118e7af7cf81c50e06');
+assert.deepEqual(voice.assets, { ...voice11.assets, [added]: sample });
+assert.deepEqual(voice.aliases.australia, { ...voice11.aliases.australia, [clip]: added });
+assert.deepEqual(voice.chunks!.slice(0, -1), voice11.chunks);
+assert.equal(voice.chunks!.at(-1)!.sha256, sample.sha256);
 for (const version of [42, 43, 44, 45, 46, 47, 48]) {
   const previousRelease = catalog(version).australia;
   checked(previousRelease.revision + '/australia.json', previousRelease);
   checked(voiceManifestPath(previousRelease.voicePack), previousRelease.voicePack);
   const previousVoice = manifest(previousRelease);
-  assert.deepEqual(voice.assets, previousVoice.assets);
-  assert.deepEqual(voice.chunks, previousVoice.chunks);
-  assert.deepEqual(voice.aliases, previousVoice.aliases);
+  assert.deepEqual(voice11.assets, previousVoice.assets);
+  assert.deepEqual(voice11.chunks, previousVoice.chunks);
+  assert.deepEqual(voice11.aliases, previousVoice.aliases);
 }
 const draft = catalog(41).australia;
 checked('20/australia.json', draft);
 const draftVoice = manifest(draft);
-assert.deepEqual(voice.assets, draftVoice.assets);
-assert.deepEqual(voice.chunks, draftVoice.chunks);
-assert.deepEqual(voice.aliases, draftVoice.aliases);
+assert.deepEqual(voice11.assets, draftVoice.assets);
+assert.deepEqual(voice11.chunks, draftVoice.chunks);
+assert.deepEqual(voice11.aliases, draftVoice.aliases);
 for (const [id, asset] of Object.entries(priorVoice.assets))
   assert.deepEqual(voice.assets[id], asset);
 for (const [key, id] of Object.entries(priorVoice.aliases.australia))
@@ -524,7 +537,7 @@ const keys = header.split('\t');
 const requests = data
   .filter((s) => s.startsWith('australia\t'))
   .map((s) => Object.fromEntries(s.split('\t').map((v, i) => [keys[i], v])));
-assert.equal(requests.length, 657);
+assert.equal(requests.length, 660);
 assert.equal(requests.filter((r) => r.formal_assessment === 'true').length, 28);
 for (const r of requests) {
   assert.equal(r.current_system_independent, 'true');

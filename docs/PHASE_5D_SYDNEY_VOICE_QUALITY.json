@@ -6613,6 +6613,22 @@
       "voiceId": "af_heart",
       "status": "automated-verified",
       "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.3b7b3f98cf975d2400f38bc19eda591e": {
+      "normalizedText": "We would like to invite all twelve students to the workshop.",
+      "phonemes": "wiː wʊd lˈaɪk tʊ ɪnvˈaɪt ˈɔːl twˈɛlv stˈuːdənts tə ðə wˈɜːkʃɑːp.",
+      "audio": {
+        "durationSeconds": 3.024,
+        "peakDbfs": -4.44,
+        "rmsDbfs": -22.63,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f8a7ddf3273a17ea8bbd56884b3d74af3a483cd99a65e0118e7af7cf81c50e06",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
     }
   },
   "exceptions": []

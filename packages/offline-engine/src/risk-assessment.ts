@@ -27,7 +27,7 @@ const repairs: Repair[] = [
   ['risk_status', /\bstrong winds\b/, 'light winds'],
   ['risk_double', /\bbut /, ''],
   ['risk_first', /\bwill (?:be|is) (suspended|running|not running|not operating)\b/, 'is $1'],
-  ['risk_first', /\bif (the \w+) will (change|close|stop)\b/, 'if $1 $2s'],
+  ['risk_first', /\bif (the (?:\w+ ){0,3}\w+) will (change|close|stop)\b/, 'if $1 $2s'],
   ['risk_first', /\bwe (would |will to )?(postpone|put off|take|check)\b/, 'we will $2'],
   ['risk_would', /\bwould to /, 'would '],
   ['risk_second', /\bif i (am|would be|will be) organizing/, 'if i were organizing'],
@@ -201,12 +201,11 @@ export function riskFailure(
 function diagnose(step: TravelExerciseStep, key: string): LearningError | undefined {
   const ex = step.exercise;
   const norm = createPhraseNormalizer(ex);
-  const frames =
-    ex.messageFrames
-      ?.slice(0, ex.acceptedAnswers.length)
-      .map((f) => f.map((slot) => slot.map(norm))) ?? [];
-  const details = ex.messageDetails?.map((f) => f.map((slot) => slot.map(norm)));
-  const matches = (text: string) => !!matchMessageFrame(text, frames, (x) => x, true, details);
+  // Keep authored sentence boundaries for the same attribution rules as grading.
+  // Conserva los límites originales para aplicar las mismas reglas de atribución al evaluar.
+  const frames = ex.messageFrames?.slice(0, ex.acceptedAnswers.length) ?? [];
+  const matches = (text: string) =>
+    !!matchMessageFrame(text, frames, norm, true, ex.messageDetails);
   const tests = (e: LearningError) => !!step.errorTargets?.[e];
   if (
     tests('risk_first') &&
@@ -222,7 +221,7 @@ function diagnose(step: TravelExerciseStep, key: string): LearningError | undefi
     return 'risk_double';
   const proposals = frames.filter((f) => f.length === 4 && tests('risk_recommend'));
   const compact = (text: string) =>
-    proposals.some((f) => matchMessageFrame(text, [f.slice(1, 3)], (x) => x, true));
+    proposals.some((f) => matchMessageFrame(text, [f.slice(1, 3)], norm, true));
   if (compact(key)) return 'risk_evidence';
   if (
     step.id === 'sydney-revise' &&
@@ -242,7 +241,7 @@ function diagnose(step: TravelExerciseStep, key: string): LearningError | undefi
             ],
           ],
         ],
-        (x) => x,
+        norm,
         true,
       ),
     )
@@ -259,7 +258,7 @@ function diagnose(step: TravelExerciseStep, key: string): LearningError | undefi
   // Se cambia un servicio por otro de la tarea y se exige que coincida todo el mensaje.
   if (key.includes(' service') && (tests('risk_scope') || tests('risk_alternative'))) {
     const service = /\bthe (?:(?:harbor )?ferry|bus|train|lift) service\b/g;
-    const choices = new Set(frames.flat(2).flatMap((phrase) => phrase.match(service) ?? []));
+    const choices = new Set(frames.flat(2).flatMap((phrase) => norm(phrase).match(service) ?? []));
     for (const m of key.matchAll(service)) {
       if (choices.has(m[0])) continue;
       for (const subject of choices) {
@@ -323,15 +322,16 @@ function diagnose(step: TravelExerciseStep, key: string): LearningError | undefi
       if (frame[n].includes('')) continue;
       const start = frame[n - 1]?.includes('') ? n - 1 : n;
       const rest = [...frame.slice(0, start), ...frame.slice(n + 1)];
-      if (!matchMessageFrame(key, [rest], (x) => x, true, details)) continue;
+      if (!matchMessageFrame(key, [rest], norm, true, ex.messageDetails)) continue;
       if (tests('risk_counter') && n === 0) return 'risk_counter';
-      if (tests('risk_trigger') && (n >= 2 || frame[n][0].startsWith('if '))) return 'risk_trigger';
+      if (tests('risk_trigger') && (n >= 2 || norm(frame[n][0]).startsWith('if ')))
+        return 'risk_trigger';
       if (tests('risk_evidence')) return 'risk_evidence';
     }
     if (
       tests('risk_trigger') &&
       frame.length === 4 &&
-      matchMessageFrame(key, [frame.slice(0, 2)], (x) => x, true)
+      matchMessageFrame(key, [frame.slice(0, 2)], norm, true)
     )
       return 'risk_trigger';
   }

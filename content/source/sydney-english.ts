@@ -88,7 +88,9 @@ const closed = (i: number) =>
 // La guía transmite el aviso del parque. Solo la escena principal tiene esa fuente.
 const report = (i: number) => [
   ...['', 'latest ', 'current '].map((kind) => 'the ' + kind + notices[i].slice(4)),
-  ...(i ? [] : ['the guide']),
+  ...(i
+    ? []
+    : ['the guide', 'the park advisory', 'the latest park advisory', 'the current park advisory']),
 ];
 const attribution = (sources: string[], confirmed = false) => [
   '',
@@ -159,7 +161,11 @@ const uncertain = (i: number) =>
             'We need to confirm whether the service is operating.',
           ],
     );
-const pendingFact = (i: number): Frame => [uncertain(i), ...location(i, true)];
+const pendingFact = (i: number): Frame => [
+  attribution(report(i)),
+  uncertain(i),
+  ...location(i, true),
+];
 // The general forecast covers wind and showers. The advisory repeats only the showers.
 // El pronóstico general cubre viento y chubascos. El aviso solo repite los chubascos.
 const forecastSources = ['the radio', 'the forecast'];
@@ -411,7 +417,12 @@ export const even = write(
       'the weather improves',
     ][i];
     const outcome = [
-      ...exposed(i).flatMap((p) => [p + ' is still closed', p + ' remains closed']),
+      ...exposed(i).flatMap((p) => [
+        p + ' is still closed',
+        p + ' remains closed',
+        p + ' will stay closed',
+        p + ' will remain closed',
+      ]),
       'the closure still applies',
     ];
     return message(
@@ -494,9 +505,14 @@ const stopped = (i: number) =>
     v + ' is not operating',
   ]);
 const contingencies = (i: number) =>
-  ['is suspended', 'stops running'].flatMap((status) =>
-    serviceStatus(i, status).map((clause) => 'if ' + clause),
-  );
+  [
+    ...['is suspended', 'stops running'].flatMap((status) =>
+      serviceStatus(i, status).filter((s) => !s.includes('harbour')),
+    ),
+    ...['the service', service[i], 'it'].flatMap((subject) =>
+      ['running', 'operating'].map((verb) => subject + ' is not ' + verb),
+    ),
+  ].map((clause) => 'if ' + clause);
 const delay = (i: number) => ['we will postpone ', 'we will put off '].map((p) => p + trips[i]);
 function conditional(intro: string, conditions: string[], actions: string[]): Frame[] {
   return [
@@ -668,7 +684,7 @@ export const dispatch = write(
           [t],
           vehicle(i).flatMap((s) => [s.slice(4) + '?', s.slice(4) + ', please?']),
         ],
-        [['Is the'], [t], vehicle(i).map((s) => s.slice(4) + ' running?')],
+        [['Is the'], [t], ...question(vehicle(i).map((s) => s.slice(4) + ' running?'))],
       ]),
     ),
   }),
@@ -707,7 +723,14 @@ const recommendations: LearningError[] = [
 ];
 const openings = ['I would recommend', 'I recommend', 'I would suggest', 'I suggest'];
 const later = (i: number) => ['postponing ' + trips[i], 'putting off ' + trips[i]];
-const alternatives = (i: number) => vehicle(i).flatMap((v) => ['taking ' + v, 'using ' + v]);
+// Only the operator's confirmed sailing can be named in the final recommendation and handover.
+// Solo se puede nombrar la salida confirmada por el operador en la recomendación y el informe final.
+const confirmedServices = (i: number) => [
+  ...serviceSubjects(i),
+  ...(!i ? serviceSubjects(i).map((name) => name.replace(/^the /, "the ten o'clock ")) : []),
+];
+const alternatives = (i: number) =>
+  confirmedServices(i).flatMap((v) => ['taking ' + v, 'using ' + v]);
 export const revise = write(
   'decision',
   'revise',
@@ -742,7 +765,16 @@ export const revise = write(
           alternatives(i),
           i === 3
             ? ['because it has room for the group.']
-            : ['because it has seats.', 'because we can rest on board.'],
+            : [
+                'because it has seats.',
+                'because we can rest on board.',
+                ...(!i
+                  ? ['step-free access', 'a ramp'].flatMap((feature) => [
+                      'because it has seats and ' + feature + '.',
+                      'because it has ' + feature + ' and seats.',
+                    ])
+                  : []),
+              ],
         ],
         [...propose, later(i), fatigueReasons],
       ],
@@ -771,7 +803,11 @@ const reason = (i: number) => {
     ...exposed(i).map((p) => p + ' is still closed'),
     ...currentStatus(exposed(i), 'closed').filter((s) => !s.endsWith(' is still closed')),
   ];
-  return [...limits, south, ...limits.map((s) => s + '. ' + cap(south))];
+  return [
+    ...limits,
+    ...currentStatus(['the south entrance'], 'closed'),
+    ...limits.map((s) => s + '. ' + cap(south)),
+  ];
 };
 const fallbackPlans = (i: number) =>
   delay(i).flatMap((action) =>
@@ -829,6 +865,8 @@ const checks = [
   'we should reassess the plan',
   'we should review the decision again',
   'we should reassess our decision',
+  'we should review our decision',
+  'we should review our decision again',
 ];
 export const trigger = write(
   'decision',
@@ -869,8 +907,8 @@ export const notify = write(
     const forms: Frame[] = [];
     for (const [why, what] of [
       [
-        serviceSubjects(i).flatMap((v) => [cap(v) + ' is running.', cap(v) + ' is operating.']),
-        [...vehicle(i), 'it'].map((v) => 'We agreed to take ' + v + '.'),
+        confirmedServices(i).flatMap((v) => [cap(v) + ' is running.', cap(v) + ' is operating.']),
+        [...confirmedServices(i), 'it'].map((v) => 'We agreed to take ' + v + '.'),
       ],
       [
         fatigue.map((fact) => cap(fact) + '.'),
@@ -909,6 +947,10 @@ notify.storyReply = {
 };
 const rooms = ['hall', 'studio', 'library', 'school'];
 const equipment = ['a ramp', 'a lift', 'seats', 'a ground floor entrance'];
+const accessQuestions = (i: number) =>
+  (i ? [''] : ['', ' for wheelchair users', ' for both sessions']).map(
+    (scope) => equipment[i] + scope,
+  );
 export const askRoom = write(
   'event',
   'askRoom',
@@ -928,14 +970,18 @@ export const askRoom = write(
         ][i] +
         '.',
       [
-        question(['Does the ' + rooms[i] + ' have ' + equipment[i] + '?']),
-        question([
-          ...confirmations('the ' + rooms[i] + ' has ' + equipment[i], [
-            'Could you confirm',
-            'Can you confirm',
+        question(
+          accessQuestions(i).map((feature) => 'Does the ' + rooms[i] + ' have ' + feature + '?'),
+        ),
+        question(
+          accessQuestions(i).flatMap((feature) => [
+            ...confirmations('the ' + rooms[i] + ' has ' + feature, [
+              'Could you confirm',
+              'Can you confirm',
+            ]),
+            (i === 2 ? 'Are there ' : 'Is there ') + feature + ' in the ' + rooms[i] + '?',
           ]),
-          (i === 2 ? 'Are there ' : 'Is there ') + equipment[i] + ' in the ' + rooms[i] + '?',
-        ]),
+        ),
       ],
     ),
   }),
@@ -965,6 +1011,11 @@ export const capacity = write(
       ),
     ),
 );
+const together = [
+  'so everyone can attend together.',
+  'so the group can stay together.',
+  'so the whole group can stay together.',
+];
 export const move = write(
   'event',
   'move',
@@ -979,14 +1030,16 @@ export const move = write(
         ' para dos turnos o aplazar el evento para que todos asistan juntos. Usa We could.',
       [
         [
-          ['We could book', 'We could use'],
-          ['the ' + rooms[i]],
-          ['for two sessions.', 'for both sessions.'],
+          ['We could book', 'We could use'].flatMap((action) =>
+            ['two', 'both'].flatMap((count) =>
+              (!i && action === 'We could book' ? ['', ' by noon', ' before noon'] : ['']).map(
+                (deadline) =>
+                  action + ' the ' + rooms[i] + ' for ' + count + ' sessions' + deadline + '.',
+              ),
+            ),
+          ),
         ],
-        [
-          ['We could postpone the event', 'We could put off the event'],
-          ['so everyone can attend together.', 'so the group can stay together.'],
-        ],
+        [['We could postpone the event', 'We could put off the event'], together],
       ],
     ),
 );
@@ -1007,7 +1060,20 @@ function concessionOrders(given: string[], main: string[]): Frame {
     ),
   ];
 }
-const preference = ['Leo prefers one session', 'Leo would prefer a single session'];
+const preference = (i: number) => [
+  ...['prefers', 'would prefer', 'would like'].flatMap((verb) =>
+    ['one session', 'a single session'].map((choice) => 'Leo ' + verb + ' ' + choice),
+  ),
+  ...(!i ? ['Leo would prefer to keep the whole group together'] : []),
+];
+const limitsPerSession = (i: number) => {
+  const capacity = ['twelve', 'ten', 'eight', 'six'][i];
+  return ['only holds', 'holds only', 'holds'].flatMap((verb) =>
+    (verb === 'holds' ? [' per session'] : ['', ' per session']).map(
+      (scope) => 'the ' + rooms[i] + ' ' + verb + ' ' + capacity + ' people' + scope,
+    ),
+  );
+};
 export const objection = write(
   'event',
   'objection',
@@ -1023,24 +1089,12 @@ export const objection = write(
         '.' +
         (i ? '' : ' Si aplazaste, reconoce que hay dos turnos pero Leo prefiere uno.'),
       [
-        concessionOrders(
-          preference,
-          ['only holds', 'holds only'].map(
-            (verb) =>
-              'the ' +
-              rooms[i] +
-              ' ' +
-              verb +
-              ' ' +
-              ['twelve', 'ten', 'eight', 'six'][i] +
-              ' people',
-          ),
-        ),
+        concessionOrders(preference(i), limitsPerSession(i)),
         ...(!i
           ? [
               concessionOrders(
                 ['two sessions are available', 'we can book two sessions'],
-                preference,
+                preference(i),
               ),
             ]
           : []),
@@ -1074,10 +1128,16 @@ export const amend = write(
         [
           ['I suggest booking', 'I would suggest booking'],
           ['the ' + spaces[i]],
-          [
-            'because it holds ' + numbers[i] + ' people.',
-            'because it can take ' + numbers[i] + ' people.',
-          ],
+          ['holds', 'can take'].flatMap((verb) =>
+            ['', 'all '].flatMap((quantity) =>
+              [' people', ''].flatMap((noun) =>
+                (i ? [''] : ['', ' on the ground floor', ' on the ground floor, with a ramp']).map(
+                  (access) =>
+                    'because it ' + verb + ' ' + quantity + numbers[i] + noun + access + '.',
+                ),
+              ),
+            ),
+          ),
         ],
         [
           [
@@ -1086,7 +1146,7 @@ export const amend = write(
             'I would suggest postponing the event',
             'I suggest putting off the event',
           ],
-          ['so everyone can attend together.', 'so the group can stay together.'],
+          together,
         ],
       ],
     ),
@@ -1122,6 +1182,8 @@ export const announce = write(
                   'The event is postponed.',
                   'We have postponed the event.',
                   'The event has been postponed.',
+                  'We have put off the event.',
+                  'The event has been put off.',
                 ],
                 ['Please wait for a new date.'],
               ],

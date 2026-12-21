@@ -571,9 +571,9 @@ function optionalPlaces(slot?: string[]) {
 // El lugar opcional contiguo también puede seguir al sujeto o preceder a la hora final.
 function locatedPhrases(phrase: string, places: string[]) {
   const variants = [phrase];
-  const positions = [phrase.search(/ (?:at \w+$|until\b)/)];
+  const positions = [phrase.search(/ (?:at \w+$|until\b|yet$)/)];
   if (!/^(?:at \w+ )?there /.test(phrase))
-    positions.push(phrase.search(/ (?:is|has|may|might|could) /));
+    positions.push(phrase.search(/ (?:is|has|remains|may|might|could) /));
   for (const place of places) {
     if (!place) continue;
     variants.push(phrase + ' ' + place, place + ' ' + phrase);
@@ -613,14 +613,14 @@ export function matchMessageFrame(
         const part = norm(phrase);
         // Only a reporting verb introducing an authored statement can drop “that”.
         // Solo se puede omitir «that» tras un verbo que introduce un enunciado previsto.
-        if (
-          phrase.endsWith(' that') &&
-          /\b(?:says|confirms) that$/i.test(phrase) &&
-          frame[i + 1]?.every((clause) => /^[A-Z].*\.$/.test(clause))
-        ) {
+        if (phrase.endsWith(' that') && /\b(?:says|confirms) that$/i.test(phrase)) {
           const prefix = norm(phrase.slice(0, -5)) + ' ';
           for (const rest of remaining)
-            if (rest.startsWith(prefix)) next.add(rest.slice(prefix.length));
+            if (
+              rest.startsWith(prefix) &&
+              frame[i + 1]?.every((clause) => /^[A-Z].*\.$/.test(clause))
+            )
+              next.add(rest.slice(prefix.length));
         }
         for (const rest of remaining) {
           if (optionalQuestions && part.includes(' ?')) {

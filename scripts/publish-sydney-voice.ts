@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { publishAdventureVoice } from './publish-adventure-voice';
 
-const [, , inventory, ...directories] = process.argv;
+const refresh = process.argv[2] === '--core29';
+const [inventory, ...directories] = process.argv.slice(refresh ? 3 : 2);
 assert.ok(
   inventory && directories.length,
   'Provide the Sydney inventory and candidate directories.',
@@ -9,9 +10,10 @@ assert.ok(
 void publishAdventureVoice(
   {
     chapterId: 'australia',
-    coreRevision: 20,
-    voiceRevision: 3,
-    catalogVersion: 41,
+    coreRevision: refresh ? 29 : 20,
+    voiceRevision: refresh ? 12 : 3,
+    catalogVersion: refresh ? 50 : 41,
+    extendQualityReport: refresh,
     qualityFile: 'PHASE_5D_SYDNEY_VOICE_QUALITY.json',
     priorQualityFiles: [
       'PHASE_5D_TOKYO_VOICE_QUALITY.json',
