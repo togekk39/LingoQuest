@@ -869,16 +869,20 @@ export function ChallengesScreen({
                     ? 'ESCUCHA O LEE EL AVISO'
                     : 'LEE CON ATENCIÓN'}
                 </SmallLabel>
-                {/^(singapore|tokyo|sydney|wellington|nairobi)-reading-/.test(run.question.id) ? (
+                {/^(singapore|tokyo|sydney|wellington|nairobi|cape)-reading-/.test(
+                  run.question.id,
+                ) ? (
                   <ChallengeReading
                     chapterId={
                       run.question.id.startsWith('sydney-')
                         ? 'australia'
-                        : run.question.id.startsWith('nairobi-')
-                          ? 'kenya'
-                          : run.question.id.startsWith('wellington-')
-                            ? 'new-zealand'
-                            : run.question.id.split('-')[0]
+                        : run.question.id.startsWith('cape-')
+                          ? 'south-africa'
+                          : run.question.id.startsWith('nairobi-')
+                            ? 'kenya'
+                            : run.question.id.startsWith('wellington-')
+                              ? 'new-zealand'
+                              : run.question.id.split('-')[0]
                     }
                     key={run.question.id}
                     phrase={run.question.passage}

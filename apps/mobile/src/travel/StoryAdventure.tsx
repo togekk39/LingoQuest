@@ -36,6 +36,7 @@ import {
   sydneyWellingtonHandoff,
   wellingtonNairobiHandoff,
   nairobiCapeTownHandoff,
+  capeTownAntarcticaHandoff,
   singaporeTokyoHandoff,
   lisbonMiamiHandoff,
   miamiHongKongHandoff,
@@ -225,6 +226,7 @@ export function StoryAdventure({
     sydneyWellingtonHandoff,
     wellingtonNairobiHandoff,
     nairobiCapeTownHandoff,
+    capeTownAntarcticaHandoff,
     singaporeTokyoHandoff,
   ].find(
     ({ sourceId, postcardId }) =>

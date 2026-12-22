@@ -1,3 +1,4 @@
+import { assessCapeTown, sourceNotebook } from './cape-town';
 import { riskStateSchema, riskInquiries, type RiskState } from '@lingoquest/course-pack';
 import { assessNairobi, deskCoverage } from './nairobi';
 import { assessWellington, exhibitionPlan } from './wellington';
@@ -94,6 +95,7 @@ const countrySchema = z.custom<HomeCountry>(
   (code) => typeof code === 'string' && Object.hasOwn(homeCountries, code),
 );
 const serviceAgreementSchema = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('publication'), plan: z.enum(['A', 'B']) }).strict(),
   z
     .object({
       kind: z.literal('consultation'),
@@ -160,6 +162,7 @@ const checkpointSchema = z
     retry: z.boolean().optional(),
     prerequisitePrepared: z.literal(true).optional(),
     result: savedResultSchema.optional(),
+    notebook: sourceNotebook.optional(),
     pausedRisk: riskStateSchema.optional(),
     pausedGallery: galleryStateSchema.optional(),
     pausedFollowup: followupStateSchema.optional(),
@@ -583,6 +586,7 @@ function checkpoint(
     hint: false,
     transcript: false,
     finished: false,
+    ...(previous?.notebook && { notebook: previous.notebook }),
     ...(scenario && { scenario }),
     ...(previous?.scenarioSpeaker && { scenarioSpeaker: previous.scenarioSpeaker }),
     ...(draft && !resumeDraft && { scenarioDraft: draft }),
@@ -662,6 +666,34 @@ export function updateTravel(
         ? saved
         : checkpoint(chapter, input.missionId, entry, id());
     const next = travel.active;
+    if (chapter.id === 'south-africa' && !next.notebook) {
+      next.notebook = {};
+      if (next.missionId === 'cape-edition') {
+        const savedPlan = travel.agreements?.['cape-desk'];
+        const prior = savedPlan?.kind === 'publication' && travel.completed['cape-desk'];
+        const plan = prior ? savedPlan.plan : 'B';
+        const steps = chapter.missions.find((m) => m.id === 'cape-desk')?.steps;
+        const decision = steps?.find((step) => step.id === 'cape-decide');
+        const response = steps?.find((step) => step.id === 'cape-rebut');
+        if (
+          (prior || studySnapshot) &&
+          decision?.type === 'exercise' &&
+          response?.type === 'exercise'
+        ) {
+          const index = Number(plan === 'B');
+          const notes = prior ? travel.fieldNotes : undefined;
+          next.notebook = {
+            verified: true,
+            publication: {
+              plan,
+              message: notes?.['cape-decide'] ?? decision.exercise.acceptedAnswers[index],
+              objection: decision.storyReplies![index].line.en,
+              response: notes?.['cape-rebut'] ?? response.exercise.acceptedAnswers[index],
+            },
+          };
+        }
+      }
+    }
     if (chapter.riskSources && mission) {
       if (studySnapshot && next.pausedRisk) {
         travel.risk = next.pausedRisk;
@@ -1003,12 +1035,16 @@ export function updateTravel(
       if (
         (step.id === 'tokyo-progress-journal-free' ||
           step.id === 'wellington-exhibition-journal-free' ||
-          step.id === 'nairobi-agreement-journal-free') &&
+          step.id === 'nairobi-agreement-journal-free' ||
+          step.id === 'cape-edition-journal-free') &&
         !/\S[\s\S]*\n\s*\n[\s\S]*\S/.test(input.answer.text ?? '')
       )
         return;
       if (
-        (chapter.riskSources || chapter.id === 'new-zealand' || chapter.id === 'kenya') &&
+        (chapter.riskSources ||
+          chapter.id === 'new-zealand' ||
+          chapter.id === 'kenya' ||
+          chapter.id === 'south-africa') &&
         step.exercise.ungradable &&
         !input.answer.text?.trim()
       )
@@ -1084,6 +1120,10 @@ export function updateTravel(
           listeningPrompt: step.audio,
           referenceAnswer: !!current.answerShown,
           retry: !!(current.retry || current.identityRetry),
+          ...(chapter.id === 'south-africa' &&
+            step.exercise.projectEnglish && {
+              scenarioVerdict: assessCapeTown(step, input.answer, current.notebook),
+            }),
           ...(chapter.id === 'kenya' &&
             step.exercise.projectEnglish && {
               scenarioVerdict: assessNairobi(step, input.answer, deskCoverage(travel)),
@@ -1130,7 +1170,7 @@ export function updateTravel(
       }
       current.answer = input.answer;
       if (
-        (chapter.id === 'new-zealand' || chapter.id === 'kenya') &&
+        (chapter.id === 'new-zealand' || chapter.id === 'kenya' || chapter.id === 'south-africa') &&
         step.exercise.ungradable &&
         input.answer.text
       )
@@ -1150,6 +1190,22 @@ export function updateTravel(
       )
         current.scenario = evaluation.state;
       if (evaluation?.reply) current.scenarioReply = evaluation.reply;
+      if (current.notebook && current.result.correct && input.answer.text) {
+        const reply = travelStoryReply(step, current);
+        const notes = (travel.fieldNotes ??= {});
+        notes[step.id] = input.answer.text;
+        if (reply) notes[step.id + '-reply'] = reply.line.en;
+        if (reply?.speaker === 'Lebo' || reply?.speaker === 'Sofia')
+          current.notebook[step.id === 'cape-ask' ? 'first' : 'second'] = reply.speaker;
+        if (step.id === 'cape-decide' && reply)
+          current.notebook.publication = {
+            plan: reply.speaker === 'Sam' ? 'A' : 'B',
+            message: input.answer.text,
+            objection: reply.line.en,
+          };
+        if (step.id === 'cape-rebut' && current.notebook.publication)
+          current.notebook.publication.response = input.answer.text;
+      }
       if (current.result.correct && step.agreements && input.answer.text) {
         const text = input.answer.text;
         const matches = step.agreements.filter(({ answers }) =>
@@ -1166,6 +1222,7 @@ export function updateTravel(
     ) {
       travel.active = {
         ...checkpoint(chapter, mission.id, current.step, id(), current),
+        ...(current.notebook && current.answer.text && { answer: current.answer }),
         hint: current.result.identityMismatch ? current.hint : true,
         retry: current.result.identityMismatch ? current.retry : true,
         ...(current.inquiryDrafts && { inquiryDrafts: current.inquiryDrafts }),

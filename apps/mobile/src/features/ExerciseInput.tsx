@@ -296,7 +296,7 @@ export function ExerciseInput({
             placeholderTextColor="#91A09B"
             value={answer.text ?? ''}
             onSubmit={
-              /^(tokyo|sydney|wellington|nairobi)-/.test(exercise.id) ? undefined : onSubmit
+              /^(tokyo|sydney|wellington|nairobi|cape)-/.test(exercise.id) ? undefined : onSubmit
             }
             onChangeText={(text) => {
               setAnswer({ text });
@@ -309,7 +309,7 @@ export function ExerciseInput({
             multiline
             scrollEnabled
           />
-          {/^(sydney|wellington|nairobi)-/.test(exercise.id) &&
+          {/^(sydney|wellington|nairobi|cape)-/.test(exercise.id) &&
             exercise.id.endsWith('-journal-free') && (
               <Text style={f.quiet}>
                 {(answer.text ?? '').length} de 2000 caracteres · sin puntaje
