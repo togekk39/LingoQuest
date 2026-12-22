@@ -54,6 +54,7 @@ const coreRpg = [
   'tokyo',
   'australia',
   'new-zealand',
+  'kenya',
 ];
 const hash = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
 const neural = new Set(['piper', 'piper-tts', 'kokoro', 'kokoro-onnx']);
@@ -240,6 +241,7 @@ function materialRevision(pack: ChapterPack, requirement: VoiceRequirement) {
       'tokyo',
       'australia',
       'new-zealand',
+      'kenya',
     ].includes(pack.chapterId) &&
     pack.story &&
     requirement.entry === 'LessonReference'
@@ -283,6 +285,15 @@ function resolve(
   const production = manifest?.profileVersion === PRODUCTION_VOICE_PROFILE_VERSION;
   const independent = !isBaseline && !!manifest;
   const recordingContext = production && !historical ? requirement.recordingContext : undefined;
+  // A card dialogue can become a new listening task. It had no assessment key in the card-only edition.
+  // Un diálogo de la tarjeta puede ser una nueva tarea auditiva. Antes no tenía clave de evaluación.
+  const newListening =
+    assessment &&
+    requirement.recordingContext &&
+    !pack.story &&
+    pack.lesson.dialogue.some((line) => line.en === text) &&
+    !Object.hasOwn(pack.audio, assessmentVoiceKey(text)) &&
+    ![pack.lesson, ...pack.additionalLessons].some((card) => card.question.listening?.en === text);
   const key =
     assessment && independent && !recordingContext
       ? assessmentVoiceKey(text)
@@ -304,7 +315,7 @@ function resolve(
       (dynamic && findVoiceAsset(manifest, chapterId, { phrase: text }));
     if (match) asset = { id: match.assetId, ...match.asset, source: 'voice-pack' };
   }
-  if (!asset && !manifest) {
+  if (!asset && !manifest && !newListening) {
     const legacyKey = key && Object.hasOwn(pack.audio, key) ? key : text;
     if (Object.hasOwn(pack.audio, legacyKey))
       asset = sources.embedded(pack.audio[legacyKey], legacyKey);
@@ -404,6 +415,7 @@ async function main() {
   const isBaseline = process.argv.includes('--baseline');
   const requirementsOnly = process.argv.includes('--requirements');
   const stagingOptions = [
+    { option: '--staged-nairobi=', chapterId: 'kenya', priorCatalog: 'catalog-v53.json' },
     { option: '--staged-wellington=', chapterId: 'new-zealand', priorCatalog: 'catalog-v51.json' },
     { option: '--staged-sydney=', chapterId: 'australia', priorCatalog: 'catalog-v40.json' },
     { option: '--staged-tokyo=', chapterId: 'tokyo', priorCatalog: 'catalog-v38.json' },
@@ -485,6 +497,7 @@ async function main() {
       tokyo: 'TOKYO',
       australia: 'SYDNEY',
       'new-zealand': 'WELLINGTON',
+      kenya: 'NAIROBI',
     };
     for (const [id, reportName] of [
       ...Object.entries(chapterQualityReports),
@@ -506,6 +519,7 @@ async function main() {
             'tokyo',
             'australia',
             'new-zealand',
+            'kenya',
           ].includes(id)
             ? 3
             : 4)

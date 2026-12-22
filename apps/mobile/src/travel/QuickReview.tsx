@@ -215,13 +215,14 @@ export function QuickReview({
             {(voiceChapterId === 'singapore' ||
               voiceChapterId === 'tokyo' ||
               voiceChapterId === 'australia' ||
-              voiceChapterId === 'new-zealand') &&
+              voiceChapterId === 'new-zealand' ||
+              voiceChapterId === 'kenya') &&
               (exercise.passage || (!exercise.options && review.result.acceptedAnswer)) && (
                 <Action
                   journal
                   secondary
                   onPress={() =>
-                    voiceChapterId === 'new-zealand'
+                    voiceChapterId === 'new-zealand' || voiceChapterId === 'kenya'
                       ? void playSequence(
                           (exercise.passage ?? review.result!.acceptedAnswer!).split('\n\n'),
                           undefined,
@@ -287,7 +288,8 @@ export function QuickReview({
               {audio && (
                 <ListeningPlaybackControls
                   pause={
-                    voiceChapterId === 'new-zealand' && voiceState.status === 'playing'
+                    (voiceChapterId === 'new-zealand' || voiceChapterId === 'kenya') &&
+                    voiceState.status === 'playing'
                       ? pause
                       : undefined
                   }

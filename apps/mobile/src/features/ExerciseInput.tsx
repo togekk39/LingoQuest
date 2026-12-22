@@ -295,7 +295,9 @@ export function ExerciseInput({
             placeholder="Escribe tu respuesta en inglés…"
             placeholderTextColor="#91A09B"
             value={answer.text ?? ''}
-            onSubmit={/^(tokyo|sydney|wellington)-/.test(exercise.id) ? undefined : onSubmit}
+            onSubmit={
+              /^(tokyo|sydney|wellington|nairobi)-/.test(exercise.id) ? undefined : onSubmit
+            }
             onChangeText={(text) => {
               setAnswer({ text });
               revealFocusedInput();
@@ -307,11 +309,12 @@ export function ExerciseInput({
             multiline
             scrollEnabled
           />
-          {/^(sydney|wellington)-/.test(exercise.id) && exercise.id.endsWith('-journal-free') && (
-            <Text style={f.quiet}>
-              {(answer.text ?? '').length} de 2000 caracteres · sin puntaje
-            </Text>
-          )}
+          {/^(sydney|wellington|nairobi)-/.test(exercise.id) &&
+            exercise.id.endsWith('-journal-free') && (
+              <Text style={f.quiet}>
+                {(answer.text ?? '').length} de 2000 caracteres · sin puntaje
+              </Text>
+            )}
           {!inline && (
             <View style={[f.row, { marginTop: 10 }]}>
               <CornerDownLeft size={13} color={palette.muted} />

@@ -244,6 +244,12 @@ export function TextbookFlow({
               Practicar las misiones de Wellington
             </Button>
           </JournalLeaf>
+          <JournalLeaf style={{ gap: 8 }}>
+            <Label>B2 · Turnos, plazos y acuerdos</Label>
+            <Button variant="secondary" icon={BookOpen} onPress={() => onPracticeChapter('kenya')}>
+              Practicar las misiones de Nairobi
+            </Button>
+          </JournalLeaf>
           {catalog.placementAvailable && (
             <Button variant="ghost" onPress={() => setPlacement(true)}>
               Encuentra tu punto de partida

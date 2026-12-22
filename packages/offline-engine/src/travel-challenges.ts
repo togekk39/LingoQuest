@@ -5,6 +5,7 @@ export { travelChallengePools } from './home-content';
 
 export const HOME_TRAVEL_TRACK = 'home_journey';
 export const MIAMI_TRAVEL_TRACK = 'miami_journey';
+export const NAIROBI_TRAVEL_TRACK = 'nairobi_journey';
 export const WELLINGTON_TRAVEL_TRACK = 'wellington_journey';
 export const SYDNEY_TRAVEL_TRACK = 'sydney_journey';
 export const TOKYO_TRAVEL_TRACK = 'tokyo_journey';
@@ -64,6 +65,14 @@ const adventureChallengeCourse = (nameEs: string): CourseData => ({
 });
 
 export const adventureChallengeTracks = [
+  {
+    id: NAIROBI_TRAVEL_TRACK,
+    chapterId: 'kenya',
+    unitId: 'lq-nairobi-agreements',
+    titleEs: 'Desafíos de Nairobi',
+    descriptionEs: 'Aclara turnos, confirma responsables y negocia un relevo.',
+    course: adventureChallengeCourse('Acuerdos de la jornada'),
+  },
   {
     id: WELLINGTON_TRAVEL_TRACK,
     chapterId: 'new-zealand',

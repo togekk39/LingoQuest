@@ -105,6 +105,13 @@ const storyImages = new Map<string, Record<string, URL>>([
     },
   ],
   [
+    'kenya',
+    {
+      'portrait-sam': new URL('journal/story-sam-portrait.png', mobileAssets),
+      'portrait-luz': new URL('journal/story-luz-portrait.png', mobileAssets),
+    },
+  ],
+  [
     'new-zealand',
     {
       'portrait-sam': new URL('journal/story-sam-portrait.png', mobileAssets),

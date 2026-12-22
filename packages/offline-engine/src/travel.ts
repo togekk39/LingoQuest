@@ -1,4 +1,5 @@
 import { riskStateSchema, riskInquiries, type RiskState } from '@lingoquest/course-pack';
+import { assessNairobi, deskCoverage } from './nairobi';
 import { assessWellington, exhibitionPlan } from './wellington';
 import { beginRisk, evaluateRisk, isRiskInquiry, learnedRisk, riskModelIndex } from './risk';
 import { galleryStateSchema, galleryInquiries, type GalleryState } from '@lingoquest/course-pack';
@@ -93,6 +94,21 @@ const countrySchema = z.custom<HomeCountry>(
   (code) => typeof code === 'string' && Object.hasOwn(homeCountries, code),
 );
 const serviceAgreementSchema = z.discriminatedUnion('kind', [
+  z
+    .object({
+      kind: z.literal('consultation'),
+      update: z.literal('June 11'),
+      asked: z.enum(['Amina', 'both']),
+    })
+    .strict(),
+  z
+    .object({
+      kind: z.literal('coverage'),
+      update: z.literal('June 11'),
+      plan: z.enum(['A', 'B']),
+      status: z.enum(['proposed', 'offered', 'confirmed', 'final']),
+    })
+    .strict(),
   z.object({ kind: z.literal('exhibition'), plan: z.enum(['A', 'B']) }).strict(),
   z
     .object({
@@ -212,6 +228,7 @@ export type TravelCheckpoint = z.infer<typeof checkpointSchema> & {
   prerequisiteInstruction?: Pick<ReviewInstruction, 'sections'>;
   risk?: RiskState;
   riskModel?: string;
+  deskCoverage?: ReturnType<typeof deskCoverage>;
   exhibitionPlan?: 'A' | 'B';
   gallery?: GalleryState;
   followup?: FollowupState;
@@ -985,12 +1002,13 @@ export function updateTravel(
     if (input.action === 'answer' && !current.result) {
       if (
         (step.id === 'tokyo-progress-journal-free' ||
-          step.id === 'wellington-exhibition-journal-free') &&
+          step.id === 'wellington-exhibition-journal-free' ||
+          step.id === 'nairobi-agreement-journal-free') &&
         !/\S[\s\S]*\n\s*\n[\s\S]*\S/.test(input.answer.text ?? '')
       )
         return;
       if (
-        (chapter.riskSources || chapter.id === 'new-zealand') &&
+        (chapter.riskSources || chapter.id === 'new-zealand' || chapter.id === 'kenya') &&
         step.exercise.ungradable &&
         !input.answer.text?.trim()
       )
@@ -1066,6 +1084,10 @@ export function updateTravel(
           listeningPrompt: step.audio,
           referenceAnswer: !!current.answerShown,
           retry: !!(current.retry || current.identityRetry),
+          ...(chapter.id === 'kenya' &&
+            step.exercise.projectEnglish && {
+              scenarioVerdict: assessNairobi(step, input.answer, deskCoverage(travel)),
+            }),
           ...(chapter.id === 'new-zealand' &&
             step.exercise.projectEnglish && {
               scenarioVerdict: assessWellington(step, input.answer, exhibitionPlan(travel)),
@@ -1107,7 +1129,11 @@ export function updateTravel(
         if (model) current.result.feedbackEs += ' ' + model;
       }
       current.answer = input.answer;
-      if (chapter.id === 'new-zealand' && step.exercise.ungradable && input.answer.text)
+      if (
+        (chapter.id === 'new-zealand' || chapter.id === 'kenya') &&
+        step.exercise.ungradable &&
+        input.answer.text
+      )
         (travel.fieldNotes ??= {})[step.id] = input.answer.text;
       if (risk?.state && current.result.correct) travel.risk = risk.state;
       if (chapter.riskSources && travel.risk && step.exercise.ungradable && input.answer.text)

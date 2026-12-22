@@ -8,6 +8,7 @@ import {
   recordSourceExposure,
   requiresIndirectOrder,
 } from './sydney-history';
+import { assessNairobi, deskCoverage, nairobiCorrection } from './nairobi';
 import { assessWellington, exhibitionPlan, usedWellingtonModel } from './wellington';
 import { riskModelIndex } from './risk';
 import { assessRisk, riskQuestionForm, riskCorrection, indirectQuestion } from './risk-assessment';
@@ -98,6 +99,7 @@ import {
   tokyoSydneyHandoff,
   sydneyWellingtonHandoff,
   wellingtonNairobiHandoff,
+  nairobiCapeTownHandoff,
   salvadorLisbonHandoff,
 } from './travel-route';
 import {
@@ -231,6 +233,7 @@ import {
   TOKYO_TRAVEL_TRACK,
   SYDNEY_TRAVEL_TRACK,
   WELLINGTON_TRAVEL_TRACK,
+  NAIROBI_TRAVEL_TRACK,
   SINGAPORE_TRAVEL_TRACK,
   HONG_KONG_TRAVEL_TRACK,
   MIAMI_TRAVEL_TRACK,
@@ -294,6 +297,7 @@ export {
   tokyoSydneyHandoff,
   sydneyWellingtonHandoff,
   wellingtonNairobiHandoff,
+  nairobiCapeTownHandoff,
   singaporeTokyoHandoff,
   type Destination,
   type HomeCountry,
@@ -1614,23 +1618,25 @@ export class OfflineEngine {
             outcome: 'ungradable' as const,
             feedbackEs: 'Abre el encuentro para continuar esta conversación.',
           }
-        : context.authored?.chapterId === 'new-zealand' && exercise.projectEnglish
-          ? assessWellington(context.authored.step, parsed.answer)
-          : context.authored && exercise.id.startsWith('sydney-') && !exercise.ungradable
-            ? assessRisk(context.authored.step, parsed.answer, context.questionForm)
-            : context.authored && exercise.projectEnglish
-              ? assessGallery(context.authored.step, parsed.answer)
-              : context.authored && exercise.timelineEnglish
-                ? assessTimeline(context.authored.step, parsed.answer)
-                : context.authored && exercise.briefingEnglish
-                  ? assessBriefing(context.authored.step, parsed.answer)
-                  : context.authored && exercise.lodgingEnglish
-                    ? assessLodging(context.authored.step, parsed.answer)
-                    : context.authored && exercise.museumEnglish
-                      ? assessMuseum(context.authored.step, parsed.answer)
-                      : context.authored && exercise.transportForms
-                        ? assessTransport(context.authored.step, parsed.answer)
-                        : undefined);
+        : context.authored?.chapterId === 'kenya' && exercise.projectEnglish
+          ? assessNairobi(context.authored.step, parsed.answer)
+          : context.authored?.chapterId === 'new-zealand' && exercise.projectEnglish
+            ? assessWellington(context.authored.step, parsed.answer)
+            : context.authored && exercise.id.startsWith('sydney-') && !exercise.ungradable
+              ? assessRisk(context.authored.step, parsed.answer, context.questionForm)
+              : context.authored && exercise.projectEnglish
+                ? assessGallery(context.authored.step, parsed.answer)
+                : context.authored && exercise.timelineEnglish
+                  ? assessTimeline(context.authored.step, parsed.answer)
+                  : context.authored && exercise.briefingEnglish
+                    ? assessBriefing(context.authored.step, parsed.answer)
+                    : context.authored && exercise.lodgingEnglish
+                      ? assessLodging(context.authored.step, parsed.answer)
+                      : context.authored && exercise.museumEnglish
+                        ? assessMuseum(context.authored.step, parsed.answer)
+                        : context.authored && exercise.transportForms
+                          ? assessTransport(context.authored.step, parsed.answer)
+                          : undefined);
     const outcome = scenarioVerdict?.outcome ?? judgeAnswer(exercise, parsed.answer, playerName);
     const needsStatement =
       !scenarioVerdict &&
@@ -1719,7 +1725,7 @@ export class OfflineEngine {
     )
       supports.add('answer_shown');
     if (
-      context.authored?.chapterId === 'new-zealand' &&
+      (context.authored?.chapterId === 'new-zealand' || context.authored?.chapterId === 'kenya') &&
       (outcome === 'target' || outcome === 'communication_only') &&
       !supports.has('transcript') &&
       usedWellingtonModel(
@@ -1823,7 +1829,8 @@ export class OfflineEngine {
       if (
         example &&
         (context.authored?.chapterId === 'australia' ||
-          context.authored?.chapterId === 'new-zealand') &&
+          context.authored?.chapterId === 'new-zealand' ||
+          context.authored?.chapterId === 'kenya') &&
         exercise.projectEnglish
       ) {
         const receipt = state.unifiedLearning.evidence.at(-1);
@@ -1873,7 +1880,8 @@ export class OfflineEngine {
         outcome,
         ...(communicates ? { communicationOnly: true, acceptedAnswer: model } : {}),
         ...(outcome === 'ungradable' &&
-          context.authored?.chapterId === 'new-zealand' &&
+          (context.authored?.chapterId === 'new-zealand' ||
+            context.authored?.chapterId === 'kenya') &&
           exercise.projectEnglish && { acceptedAnswer: model }),
         ...(identityMismatch ? { identityMismatch: true, acceptedAnswer: model } : {}),
         feedbackEs: identityMismatch
@@ -1980,7 +1988,10 @@ export class OfflineEngine {
       state.reviewRewards.push(evidenceKey);
     }
     const errorFeedback =
-      errorType && (riskCorrection(exercise.id, errorType) ?? learningErrorFeedback[errorType]);
+      errorType &&
+      (nairobiCorrection(exercise.id, errorType) ??
+        riskCorrection(exercise.id, errorType) ??
+        learningErrorFeedback[errorType]);
     const result: AttemptResult = {
       correct,
       outcome,
@@ -2165,6 +2176,8 @@ export class OfflineEngine {
         );
       });
     const travelView = (travel: TravelState): TravelState => {
+      if (travel.active?.missionId === 'nairobi-agreement')
+        travel = { ...travel, active: { ...travel.active, deskCoverage: deskCoverage(travel) } };
       if (travel.active?.missionId === 'wellington-exhibition')
         travel = {
           ...travel,
@@ -2612,6 +2625,7 @@ export class OfflineEngine {
         tokyoSydneyHandoff,
         sydneyWellingtonHandoff,
         wellingtonNairobiHandoff,
+        nairobiCapeTownHandoff,
       ].find(
         ({ destinationId }) =>
           destinationId === activeChapter.id &&
@@ -3263,7 +3277,8 @@ export class OfflineEngine {
           transcriptText: step?.transcript,
           explanation:
             saved.remediation?.phase === 'support'
-              ? (riskCorrection(exercise.id, saved.remediation.error) ??
+              ? (nairobiCorrection(exercise.id, saved.remediation.error) ??
+                riskCorrection(exercise.id, saved.remediation.error) ??
                 learningErrorFeedback[saved.remediation.error])
               : undefined,
           ...(waiting && { waitingForConfirmation: true }),
@@ -4186,7 +4201,8 @@ export class OfflineEngine {
                 id === SINGAPORE_TRAVEL_TRACK ||
                 id === TOKYO_TRAVEL_TRACK ||
                 id === SYDNEY_TRAVEL_TRACK ||
-                id === WELLINGTON_TRAVEL_TRACK;
+                id === WELLINGTON_TRAVEL_TRACK ||
+                id === NAIROBI_TRAVEL_TRACK;
               return [
                 {
                   id,
@@ -4294,6 +4310,7 @@ export class OfflineEngine {
               TOKYO_TRAVEL_TRACK,
               SYDNEY_TRAVEL_TRACK,
               WELLINGTON_TRAVEL_TRACK,
+              NAIROBI_TRAVEL_TRACK,
               SINGAPORE_TRAVEL_TRACK,
             ]),
           ),
