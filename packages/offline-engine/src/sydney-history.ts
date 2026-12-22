@@ -40,14 +40,23 @@ export function recordSourceExposure(
   now: number,
   kind: 'transcript' | 'reading',
 ) {
-  if (!item?.reviewedDigest || (item.chapterId !== 'australia' && item.chapterId !== 'new-zealand'))
+  if (!item?.reviewedDigest || !['australia', 'new-zealand', 'kenya'].includes(item.chapterId))
     return;
   const { step } = item;
   const shown = kind === 'transcript' ? step.transcript : step.exercise.passage;
   if (!shown || !step.lessonId) return;
   recordUnifiedEvidence(learning, {
     id:
-      (item.chapterId === 'australia' ? 'sydney-' : 'wellington-') + kind + ':' + token + ':' + now,
+      (item.chapterId === 'australia'
+        ? 'sydney-'
+        : item.chapterId === 'kenya'
+          ? 'nairobi-'
+          : 'wellington-') +
+      kind +
+      ':' +
+      token +
+      ':' +
+      now,
     source,
     materialId: step.lessonId,
     materialVersion: item.version,

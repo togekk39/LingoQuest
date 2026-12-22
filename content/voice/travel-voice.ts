@@ -82,7 +82,23 @@ const wellingtonReviewSpeakers: Readonly<Record<string, string>> = {
   'wellington-synthesis-later': 'sam',
 };
 
+const nairobiSpeakers: Readonly<Record<string, string>> = {
+  'nairobi-meeting-listen': 'kenya.wanjiku',
+  'nairobi-david-listen': 'kenya.david',
+  'nairobi-amina-listen': 'kenya.amina',
+  'nairobi-decision-listen': 'kenya.wanjiku',
+  'nairobi-minutes-listen': 'kenya.wanjiku',
+  'nairobi-hesitation-listen': 'kenya.amina',
+  'nairobi-needs-listen': 'luz',
+};
+
 export function travelListeningVoice(chapterId: string, activityId: string) {
+  if (chapterId === 'kenya' && activityId.startsWith('nairobi-')) {
+    const characterId =
+      nairobiSpeakers[activityId] ??
+      (/-(guided|confirm|later)$/.test(activityId) ? 'narrator' : undefined);
+    if (characterId) return { characterId, context: chapterId + '/' + activityId + '@voice-1' };
+  }
   if (chapterId === 'new-zealand' && activityId.startsWith('wellington-')) {
     const main = !/-(guided|confirm|later)$/.test(activityId);
     return {

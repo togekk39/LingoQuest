@@ -1,3 +1,14 @@
+import { nairobiChapter, nairobiPractice } from '../content/source/nairobi-missions';
+import { nairobiAdventure } from '../content/source/nairobi-story';
+import {
+  definitionsForReview as nairobiDefinitions,
+  units as nairobiUnits,
+} from '../content/source/nairobi-lessons';
+import {
+  challenges as nairobiChallenges,
+  dependencies as nairobiDependencies,
+} from '../content/source/nairobi-challenges';
+import nairobiReview from '../content/source/nairobi-rpg-review.json';
 import { wellingtonChapter, wellingtonPractice } from '../content/source/wellington-missions';
 import { wellingtonAdventure } from '../content/source/wellington-story';
 import {
@@ -561,6 +572,25 @@ export const londonStory = {
   },
 };
 
+export const nairobiStory = {
+  chapter: nairobiChapter,
+  adventure: nairobiAdventure,
+  practice: nairobiPractice,
+  supportingLessons: nairobiUnits.map(({ lesson }) => lesson),
+  challenges: nairobiChallenges,
+  audit: {
+    teaching: nairobiReview.teaching,
+    assessments: nairobiReview.assessments,
+    definitions: nairobiDefinitions,
+    challenges: Object.fromEntries(
+      Object.entries(nairobiReview.challenges).map(([id, digest]) => [
+        id,
+        { digest, requires: nairobiDependencies[id] },
+      ]),
+    ),
+  },
+};
+
 export const wellingtonStory = {
   chapter: wellingtonChapter,
   adventure: wellingtonAdventure,
@@ -695,6 +725,7 @@ export const parisStory = {
 };
 
 type AuthoredAdventure =
+  | typeof nairobiStory
   | typeof wellingtonStory
   | typeof sydneyStory
   | typeof tokyoStory
@@ -878,6 +909,16 @@ export const chapterAdventures = new Map<
       identityDeclarations: torontoDefinitions,
       properNames: ['Toronto', 'Canada', 'T', 'A', 'B', 'C', 'D'],
       phrases: adventurePhrases(torontoStory),
+    },
+  ],
+  [
+    nairobiChapter.id,
+    {
+      story: nairobiStory,
+      productionVoice: true,
+      identityDeclarations: nairobiDefinitions,
+      properNames: ['Nairobi', 'Wellington', 'Cape Town', 'June', 'A', 'B'],
+      phrases: adventurePhrases(nairobiStory),
     },
   ],
   [

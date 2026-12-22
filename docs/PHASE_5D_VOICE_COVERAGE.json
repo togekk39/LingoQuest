@@ -7,7 +7,7 @@
     "textOnlyChallengeItems": 124
   },
   "baselineCatalog": "catalog-v16.json",
-  "currentCatalog": "catalog-v53.json",
+  "currentCatalog": "catalog-v54.json",
   "scope": {
     "inventoryBasis": "playback occurrences by material, entry point, speaker, and text",
     "measuresAreStatic": true,
@@ -25,76 +25,76 @@
   },
   "overall": {
     "baseline": {
-      "required": 9158,
+      "required": 9498,
       "resourceCoverage": {
-        "numerator": 4932,
-        "denominator": 9158
+        "numerator": 4941,
+        "denominator": 9498
       },
       "neuralCoverage": {
         "numerator": 653,
-        "denominator": 9158
+        "denominator": 9498
       },
       "roleMatchedNeuralCoverage": {
         "numerator": 0,
-        "denominator": 9158
+        "denominator": 9498
       },
       "defaultPackagedPlayback": {
-        "numerator": 3307,
-        "denominator": 9158
+        "numerator": 3316,
+        "denominator": 9498
       },
       "dynamicPlayable": {
         "numerator": 695,
-        "denominator": 929
+        "denominator": 937
       },
       "independentOfSystemTts": {
-        "numerator": 3307,
-        "denominator": 9158
+        "numerator": 3316,
+        "denominator": 9498
       },
       "formalListeningCoverage": {
         "numerator": 277,
-        "denominator": 551
+        "denominator": 570
       },
       "approvedProductionOrHistorical": {
         "numerator": 284,
-        "denominator": 9158
+        "denominator": 9498
       },
       "preservedHistoricalListening": 284,
-      "legacySystemFirst": 2438,
-      "missing": 4226
+      "legacySystemFirst": 2516,
+      "missing": 4557
     },
     "current": {
-      "required": 9158,
+      "required": 9498,
       "resourceCoverage": {
-        "numerator": 9158,
-        "denominator": 9158
+        "numerator": 9498,
+        "denominator": 9498
       },
       "neuralCoverage": {
-        "numerator": 8892,
-        "denominator": 9158
+        "numerator": 9232,
+        "denominator": 9498
       },
       "roleMatchedNeuralCoverage": {
-        "numerator": 8892,
-        "denominator": 9158
+        "numerator": 9232,
+        "denominator": 9498
       },
       "defaultPackagedPlayback": {
-        "numerator": 9158,
-        "denominator": 9158
+        "numerator": 9498,
+        "denominator": 9498
       },
       "dynamicPlayable": {
-        "numerator": 929,
-        "denominator": 929
+        "numerator": 937,
+        "denominator": 937
       },
       "independentOfSystemTts": {
-        "numerator": 9158,
-        "denominator": 9158
+        "numerator": 9498,
+        "denominator": 9498
       },
       "formalListeningCoverage": {
-        "numerator": 551,
-        "denominator": 551
+        "numerator": 570,
+        "denominator": 570
       },
       "approvedProductionOrHistorical": {
-        "numerator": 9158,
-        "denominator": 9158
+        "numerator": 9498,
+        "denominator": 9498
       },
       "preservedHistoricalListening": 284,
       "legacySystemFirst": 0,
@@ -103,76 +103,76 @@
   },
   "rpg": {
     "baseline": {
-      "required": 9129,
+      "required": 9478,
       "resourceCoverage": {
-        "numerator": 4903,
-        "denominator": 9129
+        "numerator": 4921,
+        "denominator": 9478
       },
       "neuralCoverage": {
         "numerator": 653,
-        "denominator": 9129
+        "denominator": 9478
       },
       "roleMatchedNeuralCoverage": {
         "numerator": 0,
-        "denominator": 9129
+        "denominator": 9478
       },
       "defaultPackagedPlayback": {
-        "numerator": 3278,
-        "denominator": 9129
+        "numerator": 3296,
+        "denominator": 9478
       },
       "dynamicPlayable": {
         "numerator": 695,
-        "denominator": 929
+        "denominator": 937
       },
       "independentOfSystemTts": {
-        "numerator": 3278,
-        "denominator": 9129
+        "numerator": 3296,
+        "denominator": 9478
       },
       "formalListeningCoverage": {
         "numerator": 277,
-        "denominator": 551
+        "denominator": 570
       },
       "approvedProductionOrHistorical": {
         "numerator": 284,
-        "denominator": 9129
+        "denominator": 9478
       },
       "preservedHistoricalListening": 284,
-      "legacySystemFirst": 2438,
-      "missing": 4226
+      "legacySystemFirst": 2516,
+      "missing": 4557
     },
     "current": {
-      "required": 9129,
+      "required": 9478,
       "resourceCoverage": {
-        "numerator": 9129,
-        "denominator": 9129
+        "numerator": 9478,
+        "denominator": 9478
       },
       "neuralCoverage": {
-        "numerator": 8863,
-        "denominator": 9129
+        "numerator": 9212,
+        "denominator": 9478
       },
       "roleMatchedNeuralCoverage": {
-        "numerator": 8863,
-        "denominator": 9129
+        "numerator": 9212,
+        "denominator": 9478
       },
       "defaultPackagedPlayback": {
-        "numerator": 9129,
-        "denominator": 9129
+        "numerator": 9478,
+        "denominator": 9478
       },
       "dynamicPlayable": {
-        "numerator": 929,
-        "denominator": 929
+        "numerator": 937,
+        "denominator": 937
       },
       "independentOfSystemTts": {
-        "numerator": 9129,
-        "denominator": 9129
+        "numerator": 9478,
+        "denominator": 9478
       },
       "formalListeningCoverage": {
-        "numerator": 551,
-        "denominator": 551
+        "numerator": 570,
+        "denominator": 570
       },
       "approvedProductionOrHistorical": {
-        "numerator": 9129,
-        "denominator": 9129
+        "numerator": 9478,
+        "denominator": 9478
       },
       "preservedHistoricalListening": 284,
       "legacySystemFirst": 0,
@@ -728,76 +728,76 @@
     },
     "kenya": {
       "baseline": {
-        "required": 9,
+        "required": 349,
         "resourceCoverage": {
-          "numerator": 9,
-          "denominator": 9
+          "numerator": 18,
+          "denominator": 349
         },
         "neuralCoverage": {
           "numerator": 0,
-          "denominator": 9
+          "denominator": 349
         },
         "roleMatchedNeuralCoverage": {
           "numerator": 0,
-          "denominator": 9
+          "denominator": 349
         },
         "defaultPackagedPlayback": {
-          "numerator": 9,
-          "denominator": 9
+          "numerator": 18,
+          "denominator": 349
         },
         "dynamicPlayable": {
           "numerator": 0,
-          "denominator": 0
+          "denominator": 8
         },
         "independentOfSystemTts": {
-          "numerator": 9,
-          "denominator": 9
+          "numerator": 18,
+          "denominator": 349
         },
         "formalListeningCoverage": {
           "numerator": 0,
-          "denominator": 0
+          "denominator": 19
         },
         "approvedProductionOrHistorical": {
           "numerator": 0,
-          "denominator": 9
+          "denominator": 349
         },
         "preservedHistoricalListening": 0,
-        "legacySystemFirst": 0,
-        "missing": 0
+        "legacySystemFirst": 78,
+        "missing": 331
       },
       "current": {
-        "required": 9,
+        "required": 349,
         "resourceCoverage": {
-          "numerator": 9,
-          "denominator": 9
+          "numerator": 349,
+          "denominator": 349
         },
         "neuralCoverage": {
-          "numerator": 9,
-          "denominator": 9
+          "numerator": 349,
+          "denominator": 349
         },
         "roleMatchedNeuralCoverage": {
-          "numerator": 9,
-          "denominator": 9
+          "numerator": 349,
+          "denominator": 349
         },
         "defaultPackagedPlayback": {
-          "numerator": 9,
-          "denominator": 9
+          "numerator": 349,
+          "denominator": 349
         },
         "dynamicPlayable": {
-          "numerator": 0,
-          "denominator": 0
+          "numerator": 8,
+          "denominator": 8
         },
         "independentOfSystemTts": {
-          "numerator": 9,
-          "denominator": 9
+          "numerator": 349,
+          "denominator": 349
         },
         "formalListeningCoverage": {
-          "numerator": 0,
-          "denominator": 0
+          "numerator": 19,
+          "denominator": 19
         },
         "approvedProductionOrHistorical": {
-          "numerator": 9,
-          "denominator": 9
+          "numerator": 349,
+          "denominator": 349
         },
         "preservedHistoricalListening": 0,
         "legacySystemFirst": 0,
@@ -1744,22 +1744,22 @@
   "byCategory": {
     "assessment": {
       "baseline": {
-        "required": 147,
+        "required": 154,
         "resourceCoverage": {
           "numerator": 66,
-          "denominator": 147
+          "denominator": 154
         },
         "neuralCoverage": {
           "numerator": 0,
-          "denominator": 147
+          "denominator": 154
         },
         "roleMatchedNeuralCoverage": {
           "numerator": 0,
-          "denominator": 147
+          "denominator": 154
         },
         "defaultPackagedPlayback": {
           "numerator": 59,
-          "denominator": 147
+          "denominator": 154
         },
         "dynamicPlayable": {
           "numerator": 0,
@@ -1767,53 +1767,53 @@
         },
         "independentOfSystemTts": {
           "numerator": 59,
-          "denominator": 147
+          "denominator": 154
         },
         "formalListeningCoverage": {
           "numerator": 59,
-          "denominator": 147
+          "denominator": 154
         },
         "approvedProductionOrHistorical": {
           "numerator": 66,
-          "denominator": 147
+          "denominator": 154
         },
         "preservedHistoricalListening": 66,
         "legacySystemFirst": 7,
-        "missing": 81
+        "missing": 88
       },
       "current": {
-        "required": 147,
+        "required": 154,
         "resourceCoverage": {
-          "numerator": 147,
-          "denominator": 147
+          "numerator": 154,
+          "denominator": 154
         },
         "neuralCoverage": {
-          "numerator": 98,
-          "denominator": 147
+          "numerator": 105,
+          "denominator": 154
         },
         "roleMatchedNeuralCoverage": {
-          "numerator": 98,
-          "denominator": 147
+          "numerator": 105,
+          "denominator": 154
         },
         "defaultPackagedPlayback": {
-          "numerator": 147,
-          "denominator": 147
+          "numerator": 154,
+          "denominator": 154
         },
         "dynamicPlayable": {
           "numerator": 0,
           "denominator": 0
         },
         "independentOfSystemTts": {
-          "numerator": 147,
-          "denominator": 147
+          "numerator": 154,
+          "denominator": 154
         },
         "formalListeningCoverage": {
-          "numerator": 147,
-          "denominator": 147
+          "numerator": 154,
+          "denominator": 154
         },
         "approvedProductionOrHistorical": {
-          "numerator": 147,
-          "denominator": 147
+          "numerator": 154,
+          "denominator": 154
         },
         "preservedHistoricalListening": 66,
         "legacySystemFirst": 0,
@@ -1822,22 +1822,22 @@
     },
     "challenge": {
       "baseline": {
-        "required": 20,
+        "required": 25,
         "resourceCoverage": {
           "numerator": 0,
-          "denominator": 20
+          "denominator": 25
         },
         "neuralCoverage": {
           "numerator": 0,
-          "denominator": 20
+          "denominator": 25
         },
         "roleMatchedNeuralCoverage": {
           "numerator": 0,
-          "denominator": 20
+          "denominator": 25
         },
         "defaultPackagedPlayback": {
           "numerator": 0,
-          "denominator": 20
+          "denominator": 25
         },
         "dynamicPlayable": {
           "numerator": 0,
@@ -1845,7 +1845,7 @@
         },
         "independentOfSystemTts": {
           "numerator": 0,
-          "denominator": 20
+          "denominator": 25
         },
         "formalListeningCoverage": {
           "numerator": 0,
@@ -1853,45 +1853,45 @@
         },
         "approvedProductionOrHistorical": {
           "numerator": 0,
-          "denominator": 20
+          "denominator": 25
         },
         "preservedHistoricalListening": 0,
         "legacySystemFirst": 0,
-        "missing": 20
+        "missing": 25
       },
       "current": {
-        "required": 20,
+        "required": 25,
         "resourceCoverage": {
-          "numerator": 20,
-          "denominator": 20
+          "numerator": 25,
+          "denominator": 25
         },
         "neuralCoverage": {
-          "numerator": 20,
-          "denominator": 20
+          "numerator": 25,
+          "denominator": 25
         },
         "roleMatchedNeuralCoverage": {
-          "numerator": 20,
-          "denominator": 20
+          "numerator": 25,
+          "denominator": 25
         },
         "defaultPackagedPlayback": {
-          "numerator": 20,
-          "denominator": 20
+          "numerator": 25,
+          "denominator": 25
         },
         "dynamicPlayable": {
           "numerator": 0,
           "denominator": 0
         },
         "independentOfSystemTts": {
-          "numerator": 20,
-          "denominator": 20
+          "numerator": 25,
+          "denominator": 25
         },
         "formalListeningCoverage": {
           "numerator": 0,
           "denominator": 0
         },
         "approvedProductionOrHistorical": {
-          "numerator": 20,
-          "denominator": 20
+          "numerator": 25,
+          "denominator": 25
         },
         "preservedHistoricalListening": 0,
         "legacySystemFirst": 0,
@@ -1978,22 +1978,22 @@
     },
     "fixed-npc-dialogue": {
       "baseline": {
-        "required": 177,
+        "required": 190,
         "resourceCoverage": {
           "numerator": 37,
-          "denominator": 177
+          "denominator": 190
         },
         "neuralCoverage": {
           "numerator": 0,
-          "denominator": 177
+          "denominator": 190
         },
         "roleMatchedNeuralCoverage": {
           "numerator": 0,
-          "denominator": 177
+          "denominator": 190
         },
         "defaultPackagedPlayback": {
           "numerator": 6,
-          "denominator": 177
+          "denominator": 190
         },
         "dynamicPlayable": {
           "numerator": 0,
@@ -2001,7 +2001,7 @@
         },
         "independentOfSystemTts": {
           "numerator": 6,
-          "denominator": 177
+          "denominator": 190
         },
         "formalListeningCoverage": {
           "numerator": 0,
@@ -2009,45 +2009,45 @@
         },
         "approvedProductionOrHistorical": {
           "numerator": 0,
-          "denominator": 177
+          "denominator": 190
         },
         "preservedHistoricalListening": 0,
-        "legacySystemFirst": 104,
-        "missing": 140
+        "legacySystemFirst": 111,
+        "missing": 153
       },
       "current": {
-        "required": 177,
+        "required": 190,
         "resourceCoverage": {
-          "numerator": 177,
-          "denominator": 177
+          "numerator": 190,
+          "denominator": 190
         },
         "neuralCoverage": {
-          "numerator": 177,
-          "denominator": 177
+          "numerator": 190,
+          "denominator": 190
         },
         "roleMatchedNeuralCoverage": {
-          "numerator": 177,
-          "denominator": 177
+          "numerator": 190,
+          "denominator": 190
         },
         "defaultPackagedPlayback": {
-          "numerator": 177,
-          "denominator": 177
+          "numerator": 190,
+          "denominator": 190
         },
         "dynamicPlayable": {
           "numerator": 0,
           "denominator": 0
         },
         "independentOfSystemTts": {
-          "numerator": 177,
-          "denominator": 177
+          "numerator": 190,
+          "denominator": 190
         },
         "formalListeningCoverage": {
           "numerator": 0,
           "denominator": 0
         },
         "approvedProductionOrHistorical": {
-          "numerator": 177,
-          "denominator": 177
+          "numerator": 190,
+          "denominator": 190
         },
         "preservedHistoricalListening": 0,
         "legacySystemFirst": 0,
@@ -2056,22 +2056,22 @@
     },
     "grammar-example": {
       "baseline": {
-        "required": 2921,
+        "required": 3071,
         "resourceCoverage": {
           "numerator": 896,
-          "denominator": 2921
+          "denominator": 3071
         },
         "neuralCoverage": {
           "numerator": 0,
-          "denominator": 2921
+          "denominator": 3071
         },
         "roleMatchedNeuralCoverage": {
           "numerator": 0,
-          "denominator": 2921
+          "denominator": 3071
         },
         "defaultPackagedPlayback": {
           "numerator": 653,
-          "denominator": 2921
+          "denominator": 3071
         },
         "dynamicPlayable": {
           "numerator": 0,
@@ -2079,7 +2079,7 @@
         },
         "independentOfSystemTts": {
           "numerator": 653,
-          "denominator": 2921
+          "denominator": 3071
         },
         "formalListeningCoverage": {
           "numerator": 0,
@@ -2087,45 +2087,45 @@
         },
         "approvedProductionOrHistorical": {
           "numerator": 0,
-          "denominator": 2921
+          "denominator": 3071
         },
         "preservedHistoricalListening": 0,
-        "legacySystemFirst": 450,
-        "missing": 2025
+        "legacySystemFirst": 470,
+        "missing": 2175
       },
       "current": {
-        "required": 2921,
+        "required": 3071,
         "resourceCoverage": {
-          "numerator": 2921,
-          "denominator": 2921
+          "numerator": 3071,
+          "denominator": 3071
         },
         "neuralCoverage": {
-          "numerator": 2921,
-          "denominator": 2921
+          "numerator": 3071,
+          "denominator": 3071
         },
         "roleMatchedNeuralCoverage": {
-          "numerator": 2921,
-          "denominator": 2921
+          "numerator": 3071,
+          "denominator": 3071
         },
         "defaultPackagedPlayback": {
-          "numerator": 2921,
-          "denominator": 2921
+          "numerator": 3071,
+          "denominator": 3071
         },
         "dynamicPlayable": {
           "numerator": 0,
           "denominator": 0
         },
         "independentOfSystemTts": {
-          "numerator": 2921,
-          "denominator": 2921
+          "numerator": 3071,
+          "denominator": 3071
         },
         "formalListeningCoverage": {
           "numerator": 0,
           "denominator": 0
         },
         "approvedProductionOrHistorical": {
-          "numerator": 2921,
-          "denominator": 2921
+          "numerator": 3071,
+          "denominator": 3071
         },
         "preservedHistoricalListening": 0,
         "legacySystemFirst": 0,
@@ -2212,22 +2212,22 @@
     },
     "lesson-dialogue": {
       "baseline": {
-        "required": 389,
+        "required": 397,
         "resourceCoverage": {
           "numerator": 323,
-          "denominator": 389
+          "denominator": 397
         },
         "neuralCoverage": {
           "numerator": 0,
-          "denominator": 389
+          "denominator": 397
         },
         "roleMatchedNeuralCoverage": {
           "numerator": 0,
-          "denominator": 389
+          "denominator": 397
         },
         "defaultPackagedPlayback": {
           "numerator": 103,
-          "denominator": 389
+          "denominator": 397
         },
         "dynamicPlayable": {
           "numerator": 0,
@@ -2235,7 +2235,7 @@
         },
         "independentOfSystemTts": {
           "numerator": 103,
-          "denominator": 389
+          "denominator": 397
         },
         "formalListeningCoverage": {
           "numerator": 0,
@@ -2243,45 +2243,45 @@
         },
         "approvedProductionOrHistorical": {
           "numerator": 0,
-          "denominator": 389
+          "denominator": 397
         },
         "preservedHistoricalListening": 0,
-        "legacySystemFirst": 286,
-        "missing": 66
+        "legacySystemFirst": 294,
+        "missing": 74
       },
       "current": {
-        "required": 389,
+        "required": 397,
         "resourceCoverage": {
-          "numerator": 389,
-          "denominator": 389
+          "numerator": 397,
+          "denominator": 397
         },
         "neuralCoverage": {
-          "numerator": 389,
-          "denominator": 389
+          "numerator": 397,
+          "denominator": 397
         },
         "roleMatchedNeuralCoverage": {
-          "numerator": 389,
-          "denominator": 389
+          "numerator": 397,
+          "denominator": 397
         },
         "defaultPackagedPlayback": {
-          "numerator": 389,
-          "denominator": 389
+          "numerator": 397,
+          "denominator": 397
         },
         "dynamicPlayable": {
           "numerator": 0,
           "denominator": 0
         },
         "independentOfSystemTts": {
-          "numerator": 389,
-          "denominator": 389
+          "numerator": 397,
+          "denominator": 397
         },
         "formalListeningCoverage": {
           "numerator": 0,
           "denominator": 0
         },
         "approvedProductionOrHistorical": {
-          "numerator": 389,
-          "denominator": 389
+          "numerator": 397,
+          "denominator": 397
         },
         "preservedHistoricalListening": 0,
         "legacySystemFirst": 0,
@@ -2290,30 +2290,30 @@
     },
     "npc-reply": {
       "baseline": {
-        "required": 929,
+        "required": 937,
         "resourceCoverage": {
           "numerator": 695,
-          "denominator": 929
+          "denominator": 937
         },
         "neuralCoverage": {
           "numerator": 653,
-          "denominator": 929
+          "denominator": 937
         },
         "roleMatchedNeuralCoverage": {
           "numerator": 0,
-          "denominator": 929
+          "denominator": 937
         },
         "defaultPackagedPlayback": {
           "numerator": 695,
-          "denominator": 929
+          "denominator": 937
         },
         "dynamicPlayable": {
           "numerator": 695,
-          "denominator": 929
+          "denominator": 937
         },
         "independentOfSystemTts": {
           "numerator": 695,
-          "denominator": 929
+          "denominator": 937
         },
         "formalListeningCoverage": {
           "numerator": 0,
@@ -2321,45 +2321,45 @@
         },
         "approvedProductionOrHistorical": {
           "numerator": 0,
-          "denominator": 929
+          "denominator": 937
         },
         "preservedHistoricalListening": 0,
-        "legacySystemFirst": 125,
-        "missing": 234
+        "legacySystemFirst": 133,
+        "missing": 242
       },
       "current": {
-        "required": 929,
+        "required": 937,
         "resourceCoverage": {
-          "numerator": 929,
-          "denominator": 929
+          "numerator": 937,
+          "denominator": 937
         },
         "neuralCoverage": {
-          "numerator": 929,
-          "denominator": 929
+          "numerator": 937,
+          "denominator": 937
         },
         "roleMatchedNeuralCoverage": {
-          "numerator": 929,
-          "denominator": 929
+          "numerator": 937,
+          "denominator": 937
         },
         "defaultPackagedPlayback": {
-          "numerator": 929,
-          "denominator": 929
+          "numerator": 937,
+          "denominator": 937
         },
         "dynamicPlayable": {
-          "numerator": 929,
-          "denominator": 929
+          "numerator": 937,
+          "denominator": 937
         },
         "independentOfSystemTts": {
-          "numerator": 929,
-          "denominator": 929
+          "numerator": 937,
+          "denominator": 937
         },
         "formalListeningCoverage": {
           "numerator": 0,
           "denominator": 0
         },
         "approvedProductionOrHistorical": {
-          "numerator": 929,
-          "denominator": 929
+          "numerator": 937,
+          "denominator": 937
         },
         "preservedHistoricalListening": 0,
         "legacySystemFirst": 0,
@@ -2368,22 +2368,22 @@
     },
     "pronunciation": {
       "baseline": {
-        "required": 201,
+        "required": 207,
         "resourceCoverage": {
           "numerator": 102,
-          "denominator": 201
+          "denominator": 207
         },
         "neuralCoverage": {
           "numerator": 0,
-          "denominator": 201
+          "denominator": 207
         },
         "roleMatchedNeuralCoverage": {
           "numerator": 0,
-          "denominator": 201
+          "denominator": 207
         },
         "defaultPackagedPlayback": {
           "numerator": 57,
-          "denominator": 201
+          "denominator": 207
         },
         "dynamicPlayable": {
           "numerator": 0,
@@ -2391,7 +2391,7 @@
         },
         "independentOfSystemTts": {
           "numerator": 57,
-          "denominator": 201
+          "denominator": 207
         },
         "formalListeningCoverage": {
           "numerator": 0,
@@ -2399,45 +2399,45 @@
         },
         "approvedProductionOrHistorical": {
           "numerator": 0,
-          "denominator": 201
+          "denominator": 207
         },
         "preservedHistoricalListening": 0,
         "legacySystemFirst": 85,
-        "missing": 99
+        "missing": 105
       },
       "current": {
-        "required": 201,
+        "required": 207,
         "resourceCoverage": {
-          "numerator": 201,
-          "denominator": 201
+          "numerator": 207,
+          "denominator": 207
         },
         "neuralCoverage": {
-          "numerator": 201,
-          "denominator": 201
+          "numerator": 207,
+          "denominator": 207
         },
         "roleMatchedNeuralCoverage": {
-          "numerator": 201,
-          "denominator": 201
+          "numerator": 207,
+          "denominator": 207
         },
         "defaultPackagedPlayback": {
-          "numerator": 201,
-          "denominator": 201
+          "numerator": 207,
+          "denominator": 207
         },
         "dynamicPlayable": {
           "numerator": 0,
           "denominator": 0
         },
         "independentOfSystemTts": {
-          "numerator": 201,
-          "denominator": 201
+          "numerator": 207,
+          "denominator": 207
         },
         "formalListeningCoverage": {
           "numerator": 0,
           "denominator": 0
         },
         "approvedProductionOrHistorical": {
-          "numerator": 201,
-          "denominator": 201
+          "numerator": 207,
+          "denominator": 207
         },
         "preservedHistoricalListening": 0,
         "legacySystemFirst": 0,
@@ -2524,22 +2524,22 @@
     },
     "repair": {
       "baseline": {
-        "required": 48,
+        "required": 51,
         "resourceCoverage": {
           "numerator": 15,
-          "denominator": 48
+          "denominator": 51
         },
         "neuralCoverage": {
           "numerator": 0,
-          "denominator": 48
+          "denominator": 51
         },
         "roleMatchedNeuralCoverage": {
           "numerator": 0,
-          "denominator": 48
+          "denominator": 51
         },
         "defaultPackagedPlayback": {
           "numerator": 0,
-          "denominator": 48
+          "denominator": 51
         },
         "dynamicPlayable": {
           "numerator": 0,
@@ -2547,7 +2547,7 @@
         },
         "independentOfSystemTts": {
           "numerator": 0,
-          "denominator": 48
+          "denominator": 51
         },
         "formalListeningCoverage": {
           "numerator": 0,
@@ -2555,45 +2555,45 @@
         },
         "approvedProductionOrHistorical": {
           "numerator": 0,
-          "denominator": 48
+          "denominator": 51
         },
         "preservedHistoricalListening": 0,
-        "legacySystemFirst": 48,
-        "missing": 33
+        "legacySystemFirst": 51,
+        "missing": 36
       },
       "current": {
-        "required": 48,
+        "required": 51,
         "resourceCoverage": {
-          "numerator": 48,
-          "denominator": 48
+          "numerator": 51,
+          "denominator": 51
         },
         "neuralCoverage": {
-          "numerator": 48,
-          "denominator": 48
+          "numerator": 51,
+          "denominator": 51
         },
         "roleMatchedNeuralCoverage": {
-          "numerator": 48,
-          "denominator": 48
+          "numerator": 51,
+          "denominator": 51
         },
         "defaultPackagedPlayback": {
-          "numerator": 48,
-          "denominator": 48
+          "numerator": 51,
+          "denominator": 51
         },
         "dynamicPlayable": {
           "numerator": 0,
           "denominator": 0
         },
         "independentOfSystemTts": {
-          "numerator": 48,
-          "denominator": 48
+          "numerator": 51,
+          "denominator": 51
         },
         "formalListeningCoverage": {
           "numerator": 0,
           "denominator": 0
         },
         "approvedProductionOrHistorical": {
-          "numerator": 48,
-          "denominator": 48
+          "numerator": 51,
+          "denominator": 51
         },
         "preservedHistoricalListening": 0,
         "legacySystemFirst": 0,
@@ -2602,22 +2602,22 @@
     },
     "review-listening": {
       "baseline": {
-        "required": 404,
+        "required": 416,
         "resourceCoverage": {
           "numerator": 218,
-          "denominator": 404
+          "denominator": 416
         },
         "neuralCoverage": {
           "numerator": 0,
-          "denominator": 404
+          "denominator": 416
         },
         "roleMatchedNeuralCoverage": {
           "numerator": 0,
-          "denominator": 404
+          "denominator": 416
         },
         "defaultPackagedPlayback": {
           "numerator": 218,
-          "denominator": 404
+          "denominator": 416
         },
         "dynamicPlayable": {
           "numerator": 0,
@@ -2625,53 +2625,53 @@
         },
         "independentOfSystemTts": {
           "numerator": 218,
-          "denominator": 404
+          "denominator": 416
         },
         "formalListeningCoverage": {
           "numerator": 218,
-          "denominator": 404
+          "denominator": 416
         },
         "approvedProductionOrHistorical": {
           "numerator": 218,
-          "denominator": 404
+          "denominator": 416
         },
         "preservedHistoricalListening": 218,
         "legacySystemFirst": 0,
-        "missing": 186
+        "missing": 198
       },
       "current": {
-        "required": 404,
+        "required": 416,
         "resourceCoverage": {
-          "numerator": 404,
-          "denominator": 404
+          "numerator": 416,
+          "denominator": 416
         },
         "neuralCoverage": {
-          "numerator": 187,
-          "denominator": 404
+          "numerator": 199,
+          "denominator": 416
         },
         "roleMatchedNeuralCoverage": {
-          "numerator": 187,
-          "denominator": 404
+          "numerator": 199,
+          "denominator": 416
         },
         "defaultPackagedPlayback": {
-          "numerator": 404,
-          "denominator": 404
+          "numerator": 416,
+          "denominator": 416
         },
         "dynamicPlayable": {
           "numerator": 0,
           "denominator": 0
         },
         "independentOfSystemTts": {
-          "numerator": 404,
-          "denominator": 404
+          "numerator": 416,
+          "denominator": 416
         },
         "formalListeningCoverage": {
-          "numerator": 404,
-          "denominator": 404
+          "numerator": 416,
+          "denominator": 416
         },
         "approvedProductionOrHistorical": {
-          "numerator": 404,
-          "denominator": 404
+          "numerator": 416,
+          "denominator": 416
         },
         "preservedHistoricalListening": 218,
         "legacySystemFirst": 0,
@@ -2992,30 +2992,30 @@
     },
     "vocabulary": {
       "baseline": {
-        "required": 1462,
+        "required": 1510,
         "resourceCoverage": {
-          "numerator": 953,
-          "denominator": 1462
+          "numerator": 962,
+          "denominator": 1510
         },
         "neuralCoverage": {
           "numerator": 0,
-          "denominator": 1462
+          "denominator": 1510
         },
         "roleMatchedNeuralCoverage": {
           "numerator": 0,
-          "denominator": 1462
+          "denominator": 1510
         },
         "defaultPackagedPlayback": {
-          "numerator": 586,
-          "denominator": 1462
+          "numerator": 595,
+          "denominator": 1510
         },
         "dynamicPlayable": {
           "numerator": 0,
           "denominator": 0
         },
         "independentOfSystemTts": {
-          "numerator": 586,
-          "denominator": 1462
+          "numerator": 595,
+          "denominator": 1510
         },
         "formalListeningCoverage": {
           "numerator": 0,
@@ -3023,45 +3023,45 @@
         },
         "approvedProductionOrHistorical": {
           "numerator": 0,
-          "denominator": 1462
+          "denominator": 1510
         },
         "preservedHistoricalListening": 0,
         "legacySystemFirst": 367,
-        "missing": 509
+        "missing": 548
       },
       "current": {
-        "required": 1462,
+        "required": 1510,
         "resourceCoverage": {
-          "numerator": 1462,
-          "denominator": 1462
+          "numerator": 1510,
+          "denominator": 1510
         },
         "neuralCoverage": {
-          "numerator": 1462,
-          "denominator": 1462
+          "numerator": 1510,
+          "denominator": 1510
         },
         "roleMatchedNeuralCoverage": {
-          "numerator": 1462,
-          "denominator": 1462
+          "numerator": 1510,
+          "denominator": 1510
         },
         "defaultPackagedPlayback": {
-          "numerator": 1462,
-          "denominator": 1462
+          "numerator": 1510,
+          "denominator": 1510
         },
         "dynamicPlayable": {
           "numerator": 0,
           "denominator": 0
         },
         "independentOfSystemTts": {
-          "numerator": 1462,
-          "denominator": 1462
+          "numerator": 1510,
+          "denominator": 1510
         },
         "formalListeningCoverage": {
           "numerator": 0,
           "denominator": 0
         },
         "approvedProductionOrHistorical": {
-          "numerator": 1462,
-          "denominator": 1462
+          "numerator": 1510,
+          "denominator": 1510
         },
         "preservedHistoricalListening": 0,
         "legacySystemFirst": 0,
@@ -3070,22 +3070,22 @@
     },
     "vocabulary-example": {
       "baseline": {
-        "required": 2048,
+        "required": 2128,
         "resourceCoverage": {
           "numerator": 1227,
-          "denominator": 2048
+          "denominator": 2128
         },
         "neuralCoverage": {
           "numerator": 0,
-          "denominator": 2048
+          "denominator": 2128
         },
         "roleMatchedNeuralCoverage": {
           "numerator": 0,
-          "denominator": 2048
+          "denominator": 2128
         },
         "defaultPackagedPlayback": {
           "numerator": 532,
-          "denominator": 2048
+          "denominator": 2128
         },
         "dynamicPlayable": {
           "numerator": 0,
@@ -3093,7 +3093,7 @@
         },
         "independentOfSystemTts": {
           "numerator": 532,
-          "denominator": 2048
+          "denominator": 2128
         },
         "formalListeningCoverage": {
           "numerator": 0,
@@ -3101,45 +3101,45 @@
         },
         "approvedProductionOrHistorical": {
           "numerator": 0,
-          "denominator": 2048
+          "denominator": 2128
         },
         "preservedHistoricalListening": 0,
-        "legacySystemFirst": 952,
-        "missing": 821
+        "legacySystemFirst": 984,
+        "missing": 901
       },
       "current": {
-        "required": 2048,
+        "required": 2128,
         "resourceCoverage": {
-          "numerator": 2048,
-          "denominator": 2048
+          "numerator": 2128,
+          "denominator": 2128
         },
         "neuralCoverage": {
-          "numerator": 2048,
-          "denominator": 2048
+          "numerator": 2128,
+          "denominator": 2128
         },
         "roleMatchedNeuralCoverage": {
-          "numerator": 2048,
-          "denominator": 2048
+          "numerator": 2128,
+          "denominator": 2128
         },
         "defaultPackagedPlayback": {
-          "numerator": 2048,
-          "denominator": 2048
+          "numerator": 2128,
+          "denominator": 2128
         },
         "dynamicPlayable": {
           "numerator": 0,
           "denominator": 0
         },
         "independentOfSystemTts": {
-          "numerator": 2048,
-          "denominator": 2048
+          "numerator": 2128,
+          "denominator": 2128
         },
         "formalListeningCoverage": {
           "numerator": 0,
           "denominator": 0
         },
         "approvedProductionOrHistorical": {
-          "numerator": 2048,
-          "denominator": 2048
+          "numerator": 2128,
+          "denominator": 2128
         },
         "preservedHistoricalListening": 0,
         "legacySystemFirst": 0,
@@ -3228,22 +3228,22 @@
     },
     "ChallengesScreen": {
       "baseline": {
-        "required": 20,
+        "required": 25,
         "resourceCoverage": {
           "numerator": 0,
-          "denominator": 20
+          "denominator": 25
         },
         "neuralCoverage": {
           "numerator": 0,
-          "denominator": 20
+          "denominator": 25
         },
         "roleMatchedNeuralCoverage": {
           "numerator": 0,
-          "denominator": 20
+          "denominator": 25
         },
         "defaultPackagedPlayback": {
           "numerator": 0,
-          "denominator": 20
+          "denominator": 25
         },
         "dynamicPlayable": {
           "numerator": 0,
@@ -3251,7 +3251,7 @@
         },
         "independentOfSystemTts": {
           "numerator": 0,
-          "denominator": 20
+          "denominator": 25
         },
         "formalListeningCoverage": {
           "numerator": 0,
@@ -3259,45 +3259,45 @@
         },
         "approvedProductionOrHistorical": {
           "numerator": 0,
-          "denominator": 20
+          "denominator": 25
         },
         "preservedHistoricalListening": 0,
         "legacySystemFirst": 0,
-        "missing": 20
+        "missing": 25
       },
       "current": {
-        "required": 20,
+        "required": 25,
         "resourceCoverage": {
-          "numerator": 20,
-          "denominator": 20
+          "numerator": 25,
+          "denominator": 25
         },
         "neuralCoverage": {
-          "numerator": 20,
-          "denominator": 20
+          "numerator": 25,
+          "denominator": 25
         },
         "roleMatchedNeuralCoverage": {
-          "numerator": 20,
-          "denominator": 20
+          "numerator": 25,
+          "denominator": 25
         },
         "defaultPackagedPlayback": {
-          "numerator": 20,
-          "denominator": 20
+          "numerator": 25,
+          "denominator": 25
         },
         "dynamicPlayable": {
           "numerator": 0,
           "denominator": 0
         },
         "independentOfSystemTts": {
-          "numerator": 20,
-          "denominator": 20
+          "numerator": 25,
+          "denominator": 25
         },
         "formalListeningCoverage": {
           "numerator": 0,
           "denominator": 0
         },
         "approvedProductionOrHistorical": {
-          "numerator": 20,
-          "denominator": 20
+          "numerator": 25,
+          "denominator": 25
         },
         "preservedHistoricalListening": 0,
         "legacySystemFirst": 0,
@@ -3462,22 +3462,22 @@
     },
     "LessonReference": {
       "baseline": {
-        "required": 1071,
+        "required": 1131,
         "resourceCoverage": {
           "numerator": 541,
-          "denominator": 1071
+          "denominator": 1131
         },
         "neuralCoverage": {
           "numerator": 0,
-          "denominator": 1071
+          "denominator": 1131
         },
         "roleMatchedNeuralCoverage": {
           "numerator": 0,
-          "denominator": 1071
+          "denominator": 1131
         },
         "defaultPackagedPlayback": {
           "numerator": 0,
-          "denominator": 1071
+          "denominator": 1131
         },
         "dynamicPlayable": {
           "numerator": 0,
@@ -3485,7 +3485,7 @@
         },
         "independentOfSystemTts": {
           "numerator": 0,
-          "denominator": 1071
+          "denominator": 1131
         },
         "formalListeningCoverage": {
           "numerator": 0,
@@ -3493,45 +3493,45 @@
         },
         "approvedProductionOrHistorical": {
           "numerator": 0,
-          "denominator": 1071
+          "denominator": 1131
         },
         "preservedHistoricalListening": 0,
-        "legacySystemFirst": 1071,
-        "missing": 530
+        "legacySystemFirst": 1131,
+        "missing": 590
       },
       "current": {
-        "required": 1071,
+        "required": 1131,
         "resourceCoverage": {
-          "numerator": 1071,
-          "denominator": 1071
+          "numerator": 1131,
+          "denominator": 1131
         },
         "neuralCoverage": {
-          "numerator": 1071,
-          "denominator": 1071
+          "numerator": 1131,
+          "denominator": 1131
         },
         "roleMatchedNeuralCoverage": {
-          "numerator": 1071,
-          "denominator": 1071
+          "numerator": 1131,
+          "denominator": 1131
         },
         "defaultPackagedPlayback": {
-          "numerator": 1071,
-          "denominator": 1071
+          "numerator": 1131,
+          "denominator": 1131
         },
         "dynamicPlayable": {
           "numerator": 0,
           "denominator": 0
         },
         "independentOfSystemTts": {
-          "numerator": 1071,
-          "denominator": 1071
+          "numerator": 1131,
+          "denominator": 1131
         },
         "formalListeningCoverage": {
           "numerator": 0,
           "denominator": 0
         },
         "approvedProductionOrHistorical": {
-          "numerator": 1071,
-          "denominator": 1071
+          "numerator": 1131,
+          "denominator": 1131
         },
         "preservedHistoricalListening": 0,
         "legacySystemFirst": 0,
@@ -3696,22 +3696,22 @@
     },
     "QuickReview": {
       "baseline": {
-        "required": 647,
+        "required": 683,
         "resourceCoverage": {
           "numerator": 218,
-          "denominator": 647
+          "denominator": 683
         },
         "neuralCoverage": {
           "numerator": 0,
-          "denominator": 647
+          "denominator": 683
         },
         "roleMatchedNeuralCoverage": {
           "numerator": 0,
-          "denominator": 647
+          "denominator": 683
         },
         "defaultPackagedPlayback": {
           "numerator": 218,
-          "denominator": 647
+          "denominator": 683
         },
         "dynamicPlayable": {
           "numerator": 0,
@@ -3719,53 +3719,53 @@
         },
         "independentOfSystemTts": {
           "numerator": 218,
-          "denominator": 647
+          "denominator": 683
         },
         "formalListeningCoverage": {
           "numerator": 218,
-          "denominator": 404
+          "denominator": 416
         },
         "approvedProductionOrHistorical": {
           "numerator": 218,
-          "denominator": 647
+          "denominator": 683
         },
         "preservedHistoricalListening": 218,
         "legacySystemFirst": 0,
-        "missing": 429
+        "missing": 465
       },
       "current": {
-        "required": 647,
+        "required": 683,
         "resourceCoverage": {
-          "numerator": 647,
-          "denominator": 647
+          "numerator": 683,
+          "denominator": 683
         },
         "neuralCoverage": {
-          "numerator": 430,
-          "denominator": 647
+          "numerator": 466,
+          "denominator": 683
         },
         "roleMatchedNeuralCoverage": {
-          "numerator": 430,
-          "denominator": 647
+          "numerator": 466,
+          "denominator": 683
         },
         "defaultPackagedPlayback": {
-          "numerator": 647,
-          "denominator": 647
+          "numerator": 683,
+          "denominator": 683
         },
         "dynamicPlayable": {
           "numerator": 0,
           "denominator": 0
         },
         "independentOfSystemTts": {
-          "numerator": 647,
-          "denominator": 647
+          "numerator": 683,
+          "denominator": 683
         },
         "formalListeningCoverage": {
-          "numerator": 404,
-          "denominator": 404
+          "numerator": 416,
+          "denominator": 416
         },
         "approvedProductionOrHistorical": {
-          "numerator": 647,
-          "denominator": 647
+          "numerator": 683,
+          "denominator": 683
         },
         "preservedHistoricalListening": 218,
         "legacySystemFirst": 0,
@@ -3852,22 +3852,22 @@
     },
     "StoryAdventure": {
       "baseline": {
-        "required": 149,
+        "required": 159,
         "resourceCoverage": {
           "numerator": 43,
-          "denominator": 149
+          "denominator": 159
         },
         "neuralCoverage": {
           "numerator": 0,
-          "denominator": 149
+          "denominator": 159
         },
         "roleMatchedNeuralCoverage": {
           "numerator": 0,
-          "denominator": 149
+          "denominator": 159
         },
         "defaultPackagedPlayback": {
           "numerator": 0,
-          "denominator": 149
+          "denominator": 159
         },
         "dynamicPlayable": {
           "numerator": 0,
@@ -3875,7 +3875,7 @@
         },
         "independentOfSystemTts": {
           "numerator": 0,
-          "denominator": 149
+          "denominator": 159
         },
         "formalListeningCoverage": {
           "numerator": 0,
@@ -3883,45 +3883,45 @@
         },
         "approvedProductionOrHistorical": {
           "numerator": 0,
-          "denominator": 149
+          "denominator": 159
         },
         "preservedHistoricalListening": 0,
-        "legacySystemFirst": 149,
-        "missing": 106
+        "legacySystemFirst": 159,
+        "missing": 116
       },
       "current": {
-        "required": 149,
+        "required": 159,
         "resourceCoverage": {
-          "numerator": 149,
-          "denominator": 149
+          "numerator": 159,
+          "denominator": 159
         },
         "neuralCoverage": {
-          "numerator": 149,
-          "denominator": 149
+          "numerator": 159,
+          "denominator": 159
         },
         "roleMatchedNeuralCoverage": {
-          "numerator": 149,
-          "denominator": 149
+          "numerator": 159,
+          "denominator": 159
         },
         "defaultPackagedPlayback": {
-          "numerator": 149,
-          "denominator": 149
+          "numerator": 159,
+          "denominator": 159
         },
         "dynamicPlayable": {
           "numerator": 0,
           "denominator": 0
         },
         "independentOfSystemTts": {
-          "numerator": 149,
-          "denominator": 149
+          "numerator": 159,
+          "denominator": 159
         },
         "formalListeningCoverage": {
           "numerator": 0,
           "denominator": 0
         },
         "approvedProductionOrHistorical": {
-          "numerator": 149,
-          "denominator": 149
+          "numerator": 159,
+          "denominator": 159
         },
         "preservedHistoricalListening": 0,
         "legacySystemFirst": 0,
@@ -3930,76 +3930,76 @@
     },
     "TravelFlow": {
       "baseline": {
-        "required": 5175,
+        "required": 5404,
         "resourceCoverage": {
-          "numerator": 2098,
-          "denominator": 5175
+          "numerator": 2107,
+          "denominator": 5404
         },
         "neuralCoverage": {
           "numerator": 653,
-          "denominator": 5175
+          "denominator": 5404
         },
         "roleMatchedNeuralCoverage": {
           "numerator": 0,
-          "denominator": 5175
+          "denominator": 5404
         },
         "defaultPackagedPlayback": {
-          "numerator": 1890,
-          "denominator": 5175
+          "numerator": 1899,
+          "denominator": 5404
         },
         "dynamicPlayable": {
           "numerator": 695,
-          "denominator": 929
+          "denominator": 937
         },
         "independentOfSystemTts": {
-          "numerator": 1890,
-          "denominator": 5175
+          "numerator": 1899,
+          "denominator": 5404
         },
         "formalListeningCoverage": {
           "numerator": 55,
-          "denominator": 131
+          "denominator": 138
         },
         "approvedProductionOrHistorical": {
           "numerator": 62,
-          "denominator": 5175
+          "denominator": 5404
         },
         "preservedHistoricalListening": 62,
-        "legacySystemFirst": 333,
-        "missing": 3077
+        "legacySystemFirst": 341,
+        "missing": 3297
       },
       "current": {
-        "required": 5175,
+        "required": 5404,
         "resourceCoverage": {
-          "numerator": 5175,
-          "denominator": 5175
+          "numerator": 5404,
+          "denominator": 5404
         },
         "neuralCoverage": {
-          "numerator": 5130,
-          "denominator": 5175
+          "numerator": 5359,
+          "denominator": 5404
         },
         "roleMatchedNeuralCoverage": {
-          "numerator": 5130,
-          "denominator": 5175
+          "numerator": 5359,
+          "denominator": 5404
         },
         "defaultPackagedPlayback": {
-          "numerator": 5175,
-          "denominator": 5175
+          "numerator": 5404,
+          "denominator": 5404
         },
         "dynamicPlayable": {
-          "numerator": 929,
-          "denominator": 929
+          "numerator": 937,
+          "denominator": 937
         },
         "independentOfSystemTts": {
-          "numerator": 5175,
-          "denominator": 5175
+          "numerator": 5404,
+          "denominator": 5404
         },
         "formalListeningCoverage": {
-          "numerator": 131,
-          "denominator": 131
+          "numerator": 138,
+          "denominator": 138
         },
         "approvedProductionOrHistorical": {
-          "numerator": 5175,
-          "denominator": 5175
+          "numerator": 5404,
+          "denominator": 5404
         },
         "preservedHistoricalListening": 62,
         "legacySystemFirst": 0,
@@ -4792,21 +4792,21 @@
         }
       },
       "kenya": {
-        "coreRevision": 6,
-        "materialRevision": 6,
-        "coreBytes": 376038,
-        "embeddedClips": 9,
-        "voiceAssets": 9,
-        "voiceAssetIdentities": 9,
-        "uniqueVoiceFiles": 9,
-        "deliveryChunks": 1,
-        "totalDownloadBytes": 592939,
+        "coreRevision": 7,
+        "materialRevision": 7,
+        "coreBytes": 755916,
+        "embeddedClips": 0,
+        "voiceAssets": 222,
+        "voiceAssetIdentities": 229,
+        "uniqueVoiceFiles": 216,
+        "deliveryChunks": 5,
+        "totalDownloadBytes": 4505786,
         "voicePack": {
           "id": "kenya",
-          "revision": 2,
-          "sizeBytes": 7237,
-          "sha256": "5b01b93d0fc4529c74d5e759e4c208151255858a37fd1bf7c74f2878f96d9106",
-          "totalAssetBytes": 209664
+          "revision": 3,
+          "sizeBytes": 166574,
+          "sha256": "379b84a842ffe3534a3deede7b7d7526ad8e6a41e57f5d17f88985a0b8862171",
+          "totalAssetBytes": 3583296
         }
       },
       "south-africa": {
