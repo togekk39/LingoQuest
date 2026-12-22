@@ -39,6 +39,8 @@ const receipt = async (p: Page, key: string) =>
   (await state(p)).unifiedLearning.evidence.findLast(
     (e) => e.activity === 'answer' && e.exerciseId === key,
   );
+const mediationWriting = async (p: Page) =>
+  getUnifiedMastery((await state(p)).unifiedLearning, 'lq-nairobi-agreements.mediate', 'writing');
 type Exercise = Extract<TravelStep, { type: 'exercise' }>;
 test.use({ viewport: { width: 390, height: 844 }, actionTimeout: 25000 });
 test.describe.configure({ mode: 'parallel', timeout: 600000 });
@@ -236,13 +238,32 @@ for (const plan of ['A', 'B'] as const)
           }
           text += ' If the sheet is missing or David is late, call Wanjiku.';
         }
+        const beforeProposal =
+          step.id === 'nairobi-choose' ? await mediationWriting(page) : undefined;
+        if (beforeProposal) await expect(item).toContainText(text.replace(/\.$/, ''));
         await respond(page, step, text);
-        expect(await receipt(page, step.id), step.id).toMatchObject({
+        const answer = await receipt(page, step.id);
+        expect(answer, step.id).toMatchObject({
           source: 'story',
           outcome: step.exercise.ungradable ? 'ungradable' : 'target',
         });
+        if (beforeProposal) {
+          expect(answer).toMatchObject({
+            independent: false,
+            aids: expect.arrayContaining(['answer_shown']),
+          });
+          expect(await mediationWriting(page)).toMatchObject({
+            assistedSuccesses: beforeProposal.assistedSuccesses + 1,
+            independentSuccesses: beforeProposal.independentSuccesses,
+          });
+          expect((await progress(page))?.travel.agreements?.[m.id]).toMatchObject({
+            kind: 'coverage',
+            status: 'proposed',
+            plan,
+          });
+        }
         if (step.audio && second)
-          expect(await receipt(page, step.id)).toMatchObject({
+          expect(answer).toMatchObject({
             independent: false,
             aids: expect.arrayContaining(['transcript']),
           });

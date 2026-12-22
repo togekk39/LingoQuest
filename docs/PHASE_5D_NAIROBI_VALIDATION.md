@@ -30,4 +30,4 @@ Local checks and targeted retests covered 24/24 probes and 3/3 journeys. `npm ru
 ## Corrective rounds
 
 1. Corrected the sender for the active response in P3. The preservation check pins both original files, the Core 1 English conversation and the complete Core 6 card with its prior Spanish edits. Both targeted retests passed without regenerating audio.
-2. Unused.
+2. NA-01. Core 7 displays both proposals in `nairobi-choose`. The engine now records `answer_shown`. The existing Story A and B journeys check that each choice saves its plan, triggers the corresponding spoken reply and adds one assisted writing success without increasing independent successes.

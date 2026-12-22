@@ -1709,6 +1709,10 @@ export class OfflineEngine {
       ...(context.aids ?? []),
     ]);
     if (parsed.hintUsed && !supports.size) supports.add('hint');
+    // Core 7 shows both complete proposals in the prompt, even on the first attempt.
+    // El núcleo 7 muestra ambas propuestas completas en la consigna desde el primer intento.
+    if (context.authored?.chapterId === 'kenya' && exercise.id === 'nairobi-choose')
+      supports.add('answer_shown');
     if (
       context.authored?.chapterId === 'australia' &&
       context.sources &&

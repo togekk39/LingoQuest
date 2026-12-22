@@ -30,4 +30,4 @@ Las comprobaciones locales y las repeticiones puntuales cubrieron 24/24 casos y 
 ## Rondas de corrección
 
 1. Se corrigió el remitente de la respuesta activa de P3. El control de conservación verifica los dos archivos originales, el diálogo en inglés del núcleo 1 y la ficha completa del núcleo 6, que ya tenía cambios en español. Ambas repeticiones pasaron sin regenerar audio.
-2. Sin usar.
+2. NA-01. El núcleo 7 muestra ambas propuestas en `nairobi-choose`. El motor ahora registra `answer_shown`. Los recorridos existentes de Historia A y B verifican que cada elección guarde el plan, active la respuesta oral correspondiente y sume un acierto de escritura con ayuda sin aumentar los aciertos independientes.
