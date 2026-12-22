@@ -39,10 +39,16 @@ export function QuickReview({
   const waiting = response?.waitingForConfirmation;
   const voiceChapterId =
     review?.listeningItem?.chapterId ?? review?.chapterId ?? chapterId ?? 'home';
-  const { play, playAssessment, stop, speechMessage, speed } = useChapterAudio(
-    voiceChapterId,
-    review?.token,
-  );
+  const {
+    play,
+    playSequence,
+    playAssessment,
+    pause,
+    stop,
+    speechMessage,
+    speed,
+    state: voiceState,
+  } = useChapterAudio(voiceChapterId, review?.token);
   const [answer, setAnswer] = useState<ExerciseAnswer>({});
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -208,16 +214,23 @@ export function QuickReview({
             <AnswerFeedback result={review.result} exercise={exercise} answer={answer} />
             {(voiceChapterId === 'singapore' ||
               voiceChapterId === 'tokyo' ||
-              voiceChapterId === 'australia') &&
+              voiceChapterId === 'australia' ||
+              voiceChapterId === 'new-zealand') &&
               (exercise.passage || (!exercise.options && review.result.acceptedAnswer)) && (
                 <Action
                   journal
                   secondary
                   onPress={() =>
-                    void play(exercise.passage ?? review.result!.acceptedAnswer!, {
-                      purpose: 'grammar-example',
-                      characterId: 'narrator',
-                    })
+                    voiceChapterId === 'new-zealand'
+                      ? void playSequence(
+                          (exercise.passage ?? review.result!.acceptedAnswer!).split('\n\n'),
+                          undefined,
+                          { purpose: 'grammar-example', characterId: 'narrator' },
+                        )
+                      : void play(exercise.passage ?? review.result!.acceptedAnswer!, {
+                          purpose: 'grammar-example',
+                          characterId: 'narrator',
+                        })
                   }
                 >
                   {exercise.passage ? 'Escuchar la lectura' : 'Escuchar un modelo'}
@@ -273,6 +286,11 @@ export function QuickReview({
               )}
               {audio && (
                 <ListeningPlaybackControls
+                  pause={
+                    voiceChapterId === 'new-zealand' && voiceState.status === 'playing'
+                      ? pause
+                      : undefined
+                  }
                   key={review.token}
                   label="Escuchar el mensaje"
                   speed={speed}

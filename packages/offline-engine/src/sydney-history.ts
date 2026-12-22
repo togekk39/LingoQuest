@@ -32,7 +32,7 @@ export function requiresIndirectOrder(
 
 // A displayed text is evidence of exposure even if the learner never answers.
 // Un texto visible cuenta como exposición aunque el estudiante nunca responda.
-export function recordSydneyExposure(
+export function recordSourceExposure(
   learning: OfflineState['unifiedLearning'],
   item: ChapterPractice | undefined,
   source: LearningEvidence['source'],
@@ -40,12 +40,14 @@ export function recordSydneyExposure(
   now: number,
   kind: 'transcript' | 'reading',
 ) {
-  if (item?.chapterId !== 'australia' || !item.reviewedDigest) return;
+  if (!item?.reviewedDigest || (item.chapterId !== 'australia' && item.chapterId !== 'new-zealand'))
+    return;
   const { step } = item;
   const shown = kind === 'transcript' ? step.transcript : step.exercise.passage;
   if (!shown || !step.lessonId) return;
   recordUnifiedEvidence(learning, {
-    id: 'sydney-' + kind + ':' + token + ':' + now,
+    id:
+      (item.chapterId === 'australia' ? 'sydney-' : 'wellington-') + kind + ':' + token + ':' + now,
     source,
     materialId: step.lessonId,
     materialVersion: item.version,

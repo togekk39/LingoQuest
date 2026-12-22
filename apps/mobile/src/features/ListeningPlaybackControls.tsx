@@ -15,6 +15,7 @@ export function ListeningPlaybackControls({
   label,
   speed,
   stop,
+  pause,
   listen,
   onStartSupport,
   onComplete,
@@ -26,6 +27,7 @@ export function ListeningPlaybackControls({
   label: string;
   speed: PlaybackSpeed;
   stop: () => void;
+  pause?: (value: boolean) => void;
   listen: (rate?: SupportedListeningRate) => Promise<AssessmentPlayback | undefined>;
   onStartSupport: () => boolean | Promise<boolean>;
   onComplete: (playback: AssessmentPlayback) => void;
@@ -38,6 +40,7 @@ export function ListeningPlaybackControls({
   const supported = !!alreadySupported || mode === 'supported';
   const [rate, setRate] = useState<SupportedListeningRate>();
   const helpRate = rate ?? slowerPlaybackRate(speed.rate);
+  const [paused, setPaused] = useState(false);
   const [playing, setPlaying] = useState(false);
   const request = useRef(0);
   useEffect(
@@ -48,6 +51,7 @@ export function ListeningPlaybackControls({
   );
   async function play(rate?: SupportedListeningRate) {
     const id = ++request.current;
+    setPaused(false);
     setPlaying(true);
     try {
       if (rate !== undefined && !alreadySupported && !(await onStartSupport())) return;
@@ -89,6 +93,17 @@ export function ListeningPlaybackControls({
           />
         ) : (
           <Label>1× · Velocidad normal</Label>
+        )}
+        {playing && pause && (
+          <Button
+            variant="ghost"
+            onPress={() => {
+              pause(!paused);
+              setPaused(!paused);
+            }}
+          >
+            {paused ? 'Reanudar el mensaje' : 'Pausar el mensaje'}
+          </Button>
         )}
         {playing && (
           <Button variant="ghost" icon={Square} onPress={cancel}>

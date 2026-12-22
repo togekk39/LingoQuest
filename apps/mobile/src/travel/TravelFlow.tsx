@@ -304,8 +304,17 @@ export function TravelFlow({
     </View>
   );
   const Section = inline ? StoryActivity : Notebook;
-  const { play, playSequence, playCues, playAssessment, stop, speechMessage, speed } =
-    useChapterAudio(chapter.id, `${current.token}:${current.word ?? 0}`);
+  const {
+    play,
+    playSequence,
+    playCues,
+    playAssessment,
+    pause,
+    stop,
+    speechMessage,
+    speed,
+    state: voiceState,
+  } = useChapterAudio(chapter.id, `${current.token}:${current.word ?? 0}`);
   const wordIndex = current.word ?? 0;
   const vocabulary = step.type === 'teach' ? travelStepVocabulary(mission, step) : [];
   const word = current.finished ? undefined : vocabulary[wordIndex];
@@ -323,7 +332,13 @@ export function TravelFlow({
     if (!embedded.translationsVisible) markTranslationShown();
     embedded.onToggleTranslation();
   }
-  const speakingReference = step.type === 'speak' ? (current.riskModel ?? step.phrase) : '';
+  const exhibition = step.id === 'wellington-exhibition-speak';
+  const speakingReference =
+    step.type === 'speak'
+      ? exhibition && current.exhibitionPlan === 'B'
+        ? step.acceptedPhrases![1]
+        : (current.riskModel ?? step.phrase)
+      : '';
   const speakingText =
     step.type === 'speak'
       ? personalResponse && playerName
@@ -409,6 +424,7 @@ export function TravelFlow({
         'singapore',
         'tokyo',
         'australia',
+        'new-zealand',
       ].includes(chapter.id) &&
         step.storyReply))
       ? travelStoryReply(step, current)
@@ -670,7 +686,7 @@ export function TravelFlow({
     step.type === 'exercise' &&
     (!personalSpelling || !!playerName) &&
     (!step.audio || current.audioPlayed || current.transcript) &&
-    (step.id !== 'tokyo-progress-journal-free' ||
+    (!['tokyo-progress-journal-free', 'wellington-exhibition-journal-free'].includes(step.id) ||
       /\S[\s\S]*\n\s*\n[\s\S]*\S/.test(answer.text ?? '')) &&
     hasAnswer(answer, step.exercise);
   function submitAnswer() {
@@ -827,7 +843,7 @@ export function TravelFlow({
             : current.answer
         }
       />
-      {['tokyo', 'australia', 'singapore'].includes(chapter.id) &&
+      {['tokyo', 'australia', 'singapore', 'new-zealand'].includes(chapter.id) &&
         (step.exercise.passage ||
           (step.exercise.projectEnglish && (!step.riskTurn || current.riskModel)) ||
           step.exercise.timelineEnglish ||
@@ -839,13 +855,24 @@ export function TravelFlow({
             onPress={async () => {
               const phrase =
                 step.exercise.passage ??
-                (step.riskTurn ? current.riskModel : step.exercise.acceptedAnswers[0]);
+                (step.riskTurn
+                  ? current.riskModel
+                  : step.id === 'wellington-objection' && current.exhibitionPlan === 'B'
+                    ? step.exercise.acceptedAnswers[1]
+                    : step.exercise.acceptedAnswers[0]);
               if (!phrase) return;
               if (
                 current.riskModel &&
                 !(await act({ action: 'revealModel', token: current.token }))
               )
                 return;
+              if (chapter.id === 'new-zealand') {
+                void playSequence(phrase.split('\n\n'), undefined, {
+                  purpose: 'grammar-example',
+                  characterId: 'narrator',
+                });
+                return;
+              }
               void play(phrase, { purpose: 'grammar-example', characterId: 'narrator' });
             }}
           >
@@ -916,6 +943,20 @@ export function TravelFlow({
         <JournalLeaf compact kind="notebook" style={s.recap}>
           <Compass size={19} color={C.teal} />
           <Label style={{ flex: 1 }}>Retomamos donde lo dejaste. {mission.objective}</Label>
+        </JournalLeaf>
+      )}
+      {current.exhibitionPlan && !current.finished && step.id !== 'wellington-choose' && (
+        <JournalLeaf compact kind="notebook" style={s.recap}>
+          <Label style={{ flex: 1 }}>
+            {current.exhibitionPlan === 'A'
+              ? 'Plan A · Adelanto hoy a las cuatro'
+              : 'Plan B · Apertura completa mañana a las diez'}
+            {step.id === 'wellington-objection'
+              ? current.exhibitionPlan === 'A'
+                ? ' · Falta espacio.'
+                : ' · Algunas personas se van esta noche.'
+              : ''}
+          </Label>
         </JournalLeaf>
       )}
       {current.risk &&
@@ -1400,6 +1441,11 @@ export function TravelFlow({
                       }
                       speed={speed}
                       stop={stop}
+                      pause={
+                        chapter.id === 'new-zealand' && voiceState.status === 'playing'
+                          ? pause
+                          : undefined
+                      }
                       listen={(rate) => listenExercise(step.audio!, rate)}
                       onStartSupport={() =>
                         current.result
@@ -1495,7 +1541,7 @@ export function TravelFlow({
                 else advance();
               }}
               onStopReference={stop}
-              acceptedPhrases={step.acceptedPhrases}
+              acceptedPhrases={exhibition ? [speakingReference] : step.acceptedPhrases}
               exampleLabel={
                 step.id === 'sydney-event-speak' && current.risk?.eventFinal === 'postpone'
                   ? 'Cómo empezar a defender el aplazamiento'
@@ -1532,7 +1578,10 @@ export function TravelFlow({
         </Text>
       ) : inline &&
         word &&
-        (chapter.followup || chapter.id === 'tokyo' || chapter.id === 'australia') ? (
+        (chapter.followup ||
+          chapter.id === 'tokyo' ||
+          chapter.id === 'australia' ||
+          chapter.id === 'new-zealand') ? (
         <View accessible={false} style={{ height: f.quiet.lineHeight }} />
       ) : null}
     </>

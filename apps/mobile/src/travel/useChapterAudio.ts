@@ -6,6 +6,7 @@ export function useChapterAudio(chapterId = 'home', scope?: string | number) {
   const {
     play: playCues,
     playAssessment,
+    pause,
     stop,
     speechMessage,
     state,
@@ -47,6 +48,7 @@ export function useChapterAudio(chapterId = 'home', scope?: string | number) {
     playAssessment,
     playSequence,
     playDialogueRequest,
+    pause,
     stop,
     speechMessage,
     state,

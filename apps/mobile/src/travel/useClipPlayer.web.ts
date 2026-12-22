@@ -6,6 +6,7 @@ const mp3DataPrefix = 'data:audio/mpeg;base64,';
 
 export function useClipPlayer() {
   const current = useRef<(() => void) | null>(null);
+  const pause = useRef<((value: boolean) => void) | undefined>(undefined);
   const prepared = useRef<HTMLAudioElement | null>(null);
   const player = useMemo(() => {
     const stop = (reset = false) => {
@@ -14,6 +15,9 @@ export function useClipPlayer() {
     };
     return {
       stop,
+      pause(value: boolean) {
+        pause.current?.(value);
+      },
       async play(
         clip: number | string,
         rate: number,
@@ -38,6 +42,7 @@ export function useClipPlayer() {
           const cleanup = (unload: boolean) => {
             if (current.current !== cancelled) return false;
             current.current = null;
+            pause.current = undefined;
             audio.removeEventListener('ended', ended);
             audio.removeEventListener('error', failed);
             audio.removeEventListener('durationchange', progress);
@@ -74,6 +79,11 @@ export function useClipPlayer() {
           );
           const progress = () => watchdog.observe(audio.currentTime, audio.duration);
           current.current = cancelled;
+          pause.current = (paused) => {
+            watchdog.pause(paused);
+            if (paused) audio.pause();
+            else void audio.play().catch(failed);
+          };
           audio.addEventListener('ended', ended);
           audio.addEventListener('error', failed);
           audio.addEventListener('durationchange', progress);
@@ -81,7 +91,10 @@ export function useClipPlayer() {
           progress();
           signal.addEventListener('abort', cancelled, { once: true });
           try {
-            void audio.play().catch(failed);
+            void audio.play().catch((error: unknown) => {
+              if (!audio.paused || !(error instanceof DOMException) || error.name !== 'AbortError')
+                failed(error);
+            });
           } catch (error) {
             failed(error);
           }

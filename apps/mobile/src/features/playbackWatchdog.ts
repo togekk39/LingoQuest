@@ -7,8 +7,18 @@ export function watchPlayback(rate: number, expired: () => void) {
   let deadline: ReturnType<typeof setTimeout> | undefined;
   let position = 0;
   let duration = 0;
+  let paused = false;
   return {
+    pause(value: boolean) {
+      if (value === paused) return;
+      paused = value;
+      clearTimeout(idle);
+      clearTimeout(deadline);
+      deadline = undefined;
+      if (!paused) idle = setTimeout(expired, START_TIMEOUT_MS);
+    },
     observe(currentTime: number, reportedDuration: number) {
+      if (paused) return;
       if (currentTime > position) {
         position = currentTime;
         clearTimeout(idle);

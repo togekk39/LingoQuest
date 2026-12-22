@@ -21,6 +21,7 @@ import {
 } from '@lingoquest/course-pack';
 import registry from '../content/voice/profiles.v1.json';
 import { getVoiceProfile } from '../content/voice/registry';
+import type { TravelExerciseStep } from '../packages/offline-engine/src/travel-content';
 import {
   buildVoiceChunks,
   checkSplitVoicePack,
@@ -49,6 +50,7 @@ type AdventureVoiceRelease = {
   priorQualityFiles?: string[];
   extendQualityReport?: boolean;
   retainPreviousCore?: boolean;
+  narratorCorrections?: Readonly<Record<string, string>>;
 };
 
 export async function publishAdventureVoice(
@@ -61,6 +63,7 @@ export async function publishAdventureVoice(
     priorQualityFiles = [],
     extendQualityReport = false,
     retainPreviousCore = false,
+    narratorCorrections,
   }: AdventureVoiceRelease,
   inventoryFile: string,
   candidateDirs: string[],
@@ -71,7 +74,10 @@ export async function publishAdventureVoice(
   const previousEntry = catalog.chapters[chapterId];
   const previousReference = previousEntry.voicePack;
   assert.ok(previousReference);
-  assert.ok(coreRevision > previousEntry.revision);
+  if (narratorCorrections) {
+    assert.ok(retainPreviousCore && extendQualityReport);
+    assert.equal(coreRevision, previousEntry.revision);
+  } else assert.ok(coreRevision > previousEntry.revision);
   assert.ok(voiceRevision > previousReference.revision);
   const previous = parseVoicePackManifest(
     await readFile(file(voiceManifestPath(previousReference)), 'utf8'),
@@ -118,6 +124,20 @@ export async function publishAdventureVoice(
   const optionalAliases = new Map<string, Set<string>>();
   const inventory = (await readJson(inventoryFile)) as VoiceRequest[];
   assert.ok(inventory.length && inventory.every((request) => request.chapterId === chapterId));
+  const correctedAliases = new Map<string, string>();
+  if (narratorCorrections) {
+    assert.deepEqual(
+      inventory.map(({ activityId }) => activityId).sort(),
+      Object.keys(narratorCorrections).sort(),
+    );
+    const practice = core.story.practice as TravelExerciseStep[];
+    for (const request of inventory) {
+      assert.equal(request.purpose, 'assessment');
+      assert.equal(request.characterId, narratorCorrections[request.activityId]);
+      const step = practice.find(({ id }) => id === request.activityId);
+      assert.equal(step?.audio, request.text);
+    }
+  }
   const { rendered } = await loadVoiceCandidates(candidateDirs);
 
   for (const request of inventory) {
@@ -210,7 +230,17 @@ export async function publishAdventureVoice(
     if (assessment) {
       assert.ok(recordingContext, activityId);
       const alias = assessmentRecordingKey(text, recordingContext);
-      if (aliases[alias]) assert.equal(aliases[alias], id, key);
+      if (narratorCorrections) {
+        // Keep the recording key so offline clients can use either manifest.
+        // Conserva la clave para que los dispositivos sin conexión puedan usar ambos manifiestos.
+        const old = previous.assets[previous.aliases[chapterId][alias]];
+        assert.equal(old?.characterId, 'narrator', key);
+        assert.equal(old.purpose, 'assessment', key);
+        assert.equal(old.context, recordingContext, key);
+        assert.equal(old.text, text, key);
+        assert.notEqual(old.sha256, asset.sha256, key);
+        correctedAliases.set(alias, id);
+      } else if (aliases[alias]) assert.equal(aliases[alias], id, key);
       aliases[alias] = id;
     } else {
       const alias = purpose === 'npc-reply' ? npcVoiceKey(text) : text;
@@ -263,9 +293,11 @@ export async function publishAdventureVoice(
     ...previous,
     revision: voiceRevision,
     compatibleChapters: {
-      [chapterId]: retainPreviousCore
-        ? [...previous.compatibleChapters[chapterId], coreRevision]
-        : [coreRevision],
+      [chapterId]: narratorCorrections
+        ? previous.compatibleChapters[chapterId]
+        : retainPreviousCore
+          ? [...previous.compatibleChapters[chapterId], coreRevision]
+          : [coreRevision],
     },
     assets,
     aliases: { [chapterId]: aliases },
@@ -291,6 +323,7 @@ export async function publishAdventureVoice(
     ),
   };
   parseVoicePackManifest(body, reference);
+  if (narratorCorrections) assert.equal(correctedAliases.size, inventory.length);
   await writeImmutable(file(voiceManifestPath(reference)), body);
   await checkSplitVoicePack(root, core, reference);
   if (retainPreviousCore) {
@@ -298,7 +331,7 @@ export async function publishAdventureVoice(
     for (const [id, asset] of Object.entries(previous.assets))
       assert.deepEqual(manifest.assets[id], asset, id);
     for (const [key, id] of Object.entries(previous.aliases[chapterId]))
-      assert.equal(manifest.aliases[chapterId][key], id, key);
+      assert.equal(manifest.aliases[chapterId][key], correctedAliases.get(key) ?? id, key);
   }
   const saveReport = extendQualityReport ? writeFile : writeImmutable;
   await saveReport(

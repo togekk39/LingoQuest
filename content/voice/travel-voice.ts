@@ -76,7 +76,24 @@ const hongKongListeningSpeakers: Readonly<Record<string, string>> = Object.fromE
   ),
 );
 
+const wellingtonReviewSpeakers: Readonly<Record<string, string>> = {
+  'wellington-synthesis-guided': 'sam',
+  'wellington-synthesis-confirm': 'luz',
+  'wellington-synthesis-later': 'sam',
+};
+
 export function travelListeningVoice(chapterId: string, activityId: string) {
+  if (chapterId === 'new-zealand' && activityId.startsWith('wellington-')) {
+    const main = !/-(guided|confirm|later)$/.test(activityId);
+    return {
+      characterId: !main
+        ? (wellingtonReviewSpeakers[activityId] ?? 'narrator')
+        : /^wellington-(part-|synthesis)/.test(activityId)
+          ? 'luz'
+          : 'sam',
+      context: chapterId + '/' + activityId + '@voice-1',
+    };
+  }
   if (
     chapterId === 'australia' &&
     /^sydney-.*-listen(?:-guided|-confirm|-later)?$/.test(activityId)

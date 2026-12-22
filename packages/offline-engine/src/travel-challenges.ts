@@ -5,6 +5,7 @@ export { travelChallengePools } from './home-content';
 
 export const HOME_TRAVEL_TRACK = 'home_journey';
 export const MIAMI_TRAVEL_TRACK = 'miami_journey';
+export const WELLINGTON_TRAVEL_TRACK = 'wellington_journey';
 export const SYDNEY_TRAVEL_TRACK = 'sydney_journey';
 export const TOKYO_TRAVEL_TRACK = 'tokyo_journey';
 export const SINGAPORE_TRAVEL_TRACK = 'singapore_journey';
@@ -63,6 +64,14 @@ const adventureChallengeCourse = (nameEs: string): CourseData => ({
 });
 
 export const adventureChallengeTracks = [
+  {
+    id: WELLINGTON_TRAVEL_TRACK,
+    chapterId: 'new-zealand',
+    unitId: 'lq-wellington-reporting',
+    titleEs: 'Desafíos de Wellington',
+    descriptionEs: 'Reconstruye hechos, atribuye testimonios y mide una mejora.',
+    course: adventureChallengeCourse('Registros de la costa'),
+  },
   {
     id: SYDNEY_TRAVEL_TRACK,
     chapterId: 'australia',

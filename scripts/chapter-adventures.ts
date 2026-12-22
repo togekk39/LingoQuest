@@ -1,3 +1,14 @@
+import { wellingtonChapter, wellingtonPractice } from '../content/source/wellington-missions';
+import { wellingtonAdventure } from '../content/source/wellington-story';
+import {
+  definitionsForReview as wellingtonDefinitions,
+  units as wellingtonUnits,
+} from '../content/source/wellington-lessons';
+import {
+  challenges as wellingtonChallenges,
+  dependencies as wellingtonDependencies,
+} from '../content/source/wellington-challenges';
+import wellingtonReview from '../content/source/wellington-rpg-review.json';
 import { sydneyChapter, sydneyPractice } from '../content/source/sydney-missions';
 import { sydneyAdventure } from '../content/source/sydney-story';
 import { sydneyDefinitions, units as sydneyUnits } from '../content/source/sydney-lessons';
@@ -550,6 +561,25 @@ export const londonStory = {
   },
 };
 
+export const wellingtonStory = {
+  chapter: wellingtonChapter,
+  adventure: wellingtonAdventure,
+  practice: wellingtonPractice,
+  supportingLessons: wellingtonUnits.map(({ lesson }) => lesson),
+  challenges: wellingtonChallenges,
+  audit: {
+    teaching: wellingtonReview.teaching,
+    assessments: wellingtonReview.assessments,
+    definitions: wellingtonDefinitions,
+    challenges: Object.fromEntries(
+      Object.entries(wellingtonReview.challenges).map(([id, digest]) => [
+        id,
+        { digest, requires: wellingtonDependencies[id] },
+      ]),
+    ),
+  },
+};
+
 export const sydneyStory = {
   chapter: sydneyChapter,
   adventure: sydneyAdventure,
@@ -665,6 +695,7 @@ export const parisStory = {
 };
 
 type AuthoredAdventure =
+  | typeof wellingtonStory
   | typeof sydneyStory
   | typeof tokyoStory
   | typeof singaporeStory
@@ -847,6 +878,28 @@ export const chapterAdventures = new Map<
       identityDeclarations: torontoDefinitions,
       properNames: ['Toronto', 'Canada', 'T', 'A', 'B', 'C', 'D'],
       phrases: adventurePhrases(torontoStory),
+    },
+  ],
+  [
+    wellingtonChapter.id,
+    {
+      story: wellingtonStory,
+      productionVoice: true,
+      identityDeclarations: wellingtonDefinitions,
+      properNames: [
+        'Wellington',
+        'Sam',
+        'Luz',
+        'Nairobi',
+        'C1',
+        'D1',
+        'T1',
+        'S1',
+        'V1',
+        'P1',
+        'R1',
+      ],
+      phrases: adventurePhrases(wellingtonStory),
     },
   ],
   [
