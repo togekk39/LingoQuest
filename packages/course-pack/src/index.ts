@@ -554,8 +554,8 @@ const storyStepSchema = z
         (!scenarioTurn || (!!requiredReply && !storyReplies))),
   );
 
-export { type ExitForm } from './band-exit.ts';
-import { exitFormsSchema } from './band-exit.ts';
+export { type ExitForm, type B2Form } from './band-exit.ts';
+import { exitFormsSchema, b2FormsSchema } from './band-exit.ts';
 export const chapterPackSchema = z
   .object({
     format: z.literal(CHAPTER_PACK_FORMAT),
@@ -583,6 +583,7 @@ export const chapterPackSchema = z
             collectible: text,
             riskSources: riskSourcesSchema.optional(),
             exitForms: exitFormsSchema.optional(),
+            b2Forms: b2FormsSchema.optional(),
             followup: followupDefinitionSchema.optional(),
             briefing: briefingDefinitionSchema.optional(),
             lodging: lodgingDefinitionSchema.optional(),

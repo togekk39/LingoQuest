@@ -90,6 +90,8 @@ export function assessmentPhrases(
     if (lesson.question.listening) phrases.add(lesson.question.listening.en);
   }
   for (const form of pack.story?.chapter.exitForms ?? []) phrases.add(form.audio);
+  for (const form of pack.story?.chapter.b2Forms ?? [])
+    for (const text of form.audio) phrases.add(text);
   const steps = [
     ...(pack.story?.chapter.missions.flatMap(({ steps }) => steps) ?? []),
     ...(pack.story?.practice ?? []),

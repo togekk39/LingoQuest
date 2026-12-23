@@ -143,6 +143,7 @@ export interface TravelChapter {
   transport?: import('@lingoquest/course-pack').TransportDefinition;
   riskSources?: import('@lingoquest/course-pack').RiskSource[];
   exitForms?: import('@lingoquest/course-pack').ExitForm[];
+  b2Forms?: import('@lingoquest/course-pack').B2Form[];
 }
 
 export { travelStepVocabulary } from './travel-vocabulary';

@@ -236,6 +236,7 @@ import {
   SYDNEY_TRAVEL_TRACK,
   WELLINGTON_TRAVEL_TRACK,
   NAIROBI_TRAVEL_TRACK,
+  ANTARCTICA_TRAVEL_TRACK,
   CAPE_TOWN_TRAVEL_TRACK,
   SINGAPORE_TRAVEL_TRACK,
   HONG_KONG_TRAVEL_TRACK,
@@ -606,6 +607,17 @@ function installedHomeAdventure() {
   return cachedHomeAdventure;
 }
 
+import { assessExpedition } from './antarctica';
+import { b2ExitSchema, b2Exit, mergeB2History } from './b2-exit';
+export {
+  b2Skills,
+  type B2View,
+  type B2Command,
+  type B2Review,
+  type B2Response,
+  type B2Skill,
+} from './b2-exit';
+export type { Expedition } from './antarctica';
 import { bandExitSchema, bandExit, mergeExitHistory } from './band-exit';
 export type { ExitView, ExitCommand, ExitResponse, Rating, Ratings } from './band-exit';
 const chapterProgressSchema = z
@@ -614,6 +626,7 @@ const chapterProgressSchema = z
     story: storyStateSchema.optional(),
     study: travelStateSchema.optional(),
     bandExit: bandExitSchema.optional(),
+    b2Exit: b2ExitSchema.optional(),
   })
   .strict();
 type ChapterProgress = z.infer<typeof chapterProgressSchema>;
@@ -991,6 +1004,10 @@ function progress(state: OfflineState, now: number): Progress {
     ).length,
     challengeProgress: state.challengeProgress,
     travelStamps,
+    ...(travelStamps.antarctica &&
+      state.chapterProgress?.antarctica?.travel.expedition?.outcome && {
+        antarcticaOutcome: state.chapterProgress.antarctica.travel.expedition.outcome,
+      }),
   };
 }
 function finish(state: OfflineState, run: StoredRun, now: number) {
@@ -1622,27 +1639,29 @@ export class OfflineEngine {
             outcome: 'ungradable' as const,
             feedbackEs: 'Abre el encuentro para continuar esta conversación.',
           }
-        : context.authored?.chapterId === 'south-africa' && exercise.projectEnglish
-          ? assessCapeTown(context.authored.step, parsed.answer)
-          : context.authored?.chapterId === 'kenya' && exercise.projectEnglish
-            ? assessNairobi(context.authored.step, parsed.answer)
-            : context.authored?.chapterId === 'new-zealand' && exercise.projectEnglish
-              ? assessWellington(context.authored.step, parsed.answer)
-              : context.authored && exercise.id.startsWith('sydney-') && !exercise.ungradable
-                ? assessRisk(context.authored.step, parsed.answer, context.questionForm)
-                : context.authored && exercise.projectEnglish
-                  ? assessGallery(context.authored.step, parsed.answer)
-                  : context.authored && exercise.timelineEnglish
-                    ? assessTimeline(context.authored.step, parsed.answer)
-                    : context.authored && exercise.briefingEnglish
-                      ? assessBriefing(context.authored.step, parsed.answer)
-                      : context.authored && exercise.lodgingEnglish
-                        ? assessLodging(context.authored.step, parsed.answer)
-                        : context.authored && exercise.museumEnglish
-                          ? assessMuseum(context.authored.step, parsed.answer)
-                          : context.authored && exercise.transportForms
-                            ? assessTransport(context.authored.step, parsed.answer)
-                            : undefined);
+        : context.authored?.chapterId === 'antarctica' && exercise.projectEnglish
+          ? assessExpedition(context.authored.step, parsed.answer)
+          : context.authored?.chapterId === 'south-africa' && exercise.projectEnglish
+            ? assessCapeTown(context.authored.step, parsed.answer)
+            : context.authored?.chapterId === 'kenya' && exercise.projectEnglish
+              ? assessNairobi(context.authored.step, parsed.answer)
+              : context.authored?.chapterId === 'new-zealand' && exercise.projectEnglish
+                ? assessWellington(context.authored.step, parsed.answer)
+                : context.authored && exercise.id.startsWith('sydney-') && !exercise.ungradable
+                  ? assessRisk(context.authored.step, parsed.answer, context.questionForm)
+                  : context.authored && exercise.projectEnglish
+                    ? assessGallery(context.authored.step, parsed.answer)
+                    : context.authored && exercise.timelineEnglish
+                      ? assessTimeline(context.authored.step, parsed.answer)
+                      : context.authored && exercise.briefingEnglish
+                        ? assessBriefing(context.authored.step, parsed.answer)
+                        : context.authored && exercise.lodgingEnglish
+                          ? assessLodging(context.authored.step, parsed.answer)
+                          : context.authored && exercise.museumEnglish
+                            ? assessMuseum(context.authored.step, parsed.answer)
+                            : context.authored && exercise.transportForms
+                              ? assessTransport(context.authored.step, parsed.answer)
+                              : undefined);
     const outcome = scenarioVerdict?.outcome ?? judgeAnswer(exercise, parsed.answer, playerName);
     const needsStatement =
       !scenarioVerdict &&
@@ -1737,7 +1756,8 @@ export class OfflineEngine {
     if (
       (context.authored?.chapterId === 'new-zealand' ||
         context.authored?.chapterId === 'kenya' ||
-        context.authored?.chapterId === 'south-africa') &&
+        context.authored?.chapterId === 'south-africa' ||
+        context.authored?.chapterId === 'antarctica') &&
       (outcome === 'target' || outcome === 'communication_only') &&
       !supports.has('transcript') &&
       usedWellingtonModel(
@@ -1749,7 +1769,8 @@ export class OfflineEngine {
     )
       supports.add('answer_shown');
     if (
-      context.authored?.chapterId === 'south-africa' &&
+      (context.authored?.chapterId === 'south-africa' ||
+        context.authored?.chapterId === 'antarctica') &&
       context.sources &&
       (outcome === 'target' || outcome === 'communication_only') &&
       copiedCapeSource(
@@ -1856,7 +1877,8 @@ export class OfflineEngine {
         (context.authored?.chapterId === 'australia' ||
           context.authored?.chapterId === 'new-zealand' ||
           context.authored?.chapterId === 'kenya' ||
-          context.authored?.chapterId === 'south-africa') &&
+          context.authored?.chapterId === 'south-africa' ||
+          context.authored?.chapterId === 'antarctica') &&
         exercise.projectEnglish
       ) {
         const receipt = state.unifiedLearning.evidence.at(-1);
@@ -1908,7 +1930,8 @@ export class OfflineEngine {
         ...(outcome === 'ungradable' &&
           (context.authored?.chapterId === 'new-zealand' ||
             context.authored?.chapterId === 'kenya' ||
-            context.authored?.chapterId === 'south-africa') &&
+            context.authored?.chapterId === 'south-africa' ||
+            context.authored?.chapterId === 'antarctica') &&
           exercise.projectEnglish && { acceptedAnswer: model }),
         ...(identityMismatch ? { identityMismatch: true, acceptedAnswer: model } : {}),
         feedbackEs: identityMismatch
@@ -2100,8 +2123,9 @@ export class OfflineEngine {
     if (route === '/v1/band-exit') {
       if (
         !adventure?.audit ||
-        !['toronto', 'tokyo'].includes(activeChapter.id) ||
-        !activeChapter.exitForms
+        !(activeChapter.id === 'antarctica'
+          ? activeChapter.b2Forms
+          : ['toronto', 'tokyo'].includes(activeChapter.id) && activeChapter.exitForms)
       )
         throw new LocalError('Descarga la aventura con la evaluación de salida.', 404);
       const progress = journey() as ChapterProgress;
@@ -2115,7 +2139,7 @@ export class OfflineEngine {
           e.timestamp <= now &&
           (e.source === 'story' || e.source === 'study'),
       );
-      const prepared = activeChapter.missions.every((m) =>
+      const taughtMissions = activeChapter.missions.filter((m) =>
         m.steps.every(
           (step) =>
             step.type !== 'teach' ||
@@ -2134,11 +2158,28 @@ export class OfflineEngine {
               )),
         ),
       );
+      const prepared = taughtMissions.length === activeChapter.missions.length;
+      if (activeChapter.id === 'antarctica' && activeChapter.b2Forms) {
+        return done({
+          taught: taughtMissions.length,
+          ...(await b2Exit(
+            (progress.b2Exit ??= { attempts: [] }),
+            activeChapter.b2Forms,
+            adventure.version,
+            prepared,
+            now,
+            this.id,
+            (item, proof) => this.verifyListeningPlayback(item, proof),
+            async (item, proof) => !!(await this.currentListeningPlayback(item, proof)),
+            method === 'POST' ? body : undefined,
+          )),
+        });
+      }
       const stateForExit = (progress.bandExit ??= { attempts: [] });
       return done(
         await bandExit(
           stateForExit,
-          activeChapter.exitForms,
+          activeChapter.exitForms!,
           adventure.version,
           prepared,
           now,
@@ -2519,7 +2560,9 @@ export class OfflineEngine {
       // Only enter a reading when the exercise is visible, never on a background state query.
       // Registra la lectura solo al mostrar el ejercicio, nunca al consultar el estado en segundo plano.
       if (
-        (item?.chapterId === 'australia' || item?.chapterId === 'south-africa') &&
+        (item?.chapterId === 'australia' ||
+          item?.chapterId === 'south-africa' ||
+          item?.chapterId === 'antarctica') &&
         item.step.exercise.passage &&
         entering &&
         adventurePrerequisites(item.step)?.missing.length === 0
@@ -2689,6 +2732,13 @@ export class OfflineEngine {
           travel.country ?? state.travel?.country,
           now,
         );
+      if (activeChapter.id === 'antarctica') {
+        const book = travel.expedition;
+        if (book?.outcome === 'visit' && book.update === 'cleared' && book.record)
+          story.events['ice-visit'] = true;
+        if (book?.outcome === 'onboard') story.events['ice-ship'] = true;
+        if (state.travel?.completed.hello) story.events['ice-origin'] = true;
+      }
       const before = story.encounterId;
       let launch = false;
       if (route === '/v1/story/encounter') {
@@ -2725,6 +2775,13 @@ export class OfflineEngine {
             await changeTravel(travel, { action: 'dismiss', token: travel.active.token }, 'story');
         }
       }
+      if (
+        activeChapter.id === 'antarctica' &&
+        story.events['ice-home'] &&
+        travel.expedition?.outcome &&
+        activeChapter.missions.every((m) => travel.completed[m.id])
+      )
+        travel.stamps.antarctica ??= new Date(now).toISOString();
       const view = readStory(definition, story, context());
       if (
         view.encounter &&
@@ -3776,10 +3833,11 @@ export class OfflineEngine {
         if (paris) migrateParisEvidence(next, paris.chapter, paris.exercises, this.id);
       }
       for (const [chapterId, local] of Object.entries(state.chapterProgress ?? {})) {
-        if (!local.bandExit) continue;
+        if (!local.bandExit && !local.b2Exit) continue;
         const chapters = (next.chapterProgress ??= {});
         const dest = own(chapters, chapterId) ?? { travel: emptyTravel() };
-        dest.bandExit = mergeExitHistory(local.bandExit, dest.bandExit, now);
+        if (local.b2Exit) dest.b2Exit = mergeB2History(local.b2Exit, dest.b2Exit, now);
+        if (local.bandExit) dest.bandExit = mergeExitHistory(local.bandExit, dest.bandExit, now);
         set(chapters, chapterId, dest);
       }
       const journeys = Object.values(next.chapterProgress ?? {}).flatMap(({ travel, study }) => [
@@ -4231,6 +4289,7 @@ export class OfflineEngine {
                 id === SYDNEY_TRAVEL_TRACK ||
                 id === WELLINGTON_TRAVEL_TRACK ||
                 id === NAIROBI_TRAVEL_TRACK ||
+                id === ANTARCTICA_TRAVEL_TRACK ||
                 id === CAPE_TOWN_TRAVEL_TRACK;
               return [
                 {
@@ -4340,6 +4399,7 @@ export class OfflineEngine {
               SYDNEY_TRAVEL_TRACK,
               WELLINGTON_TRAVEL_TRACK,
               NAIROBI_TRAVEL_TRACK,
+              ANTARCTICA_TRAVEL_TRACK,
               CAPE_TOWN_TRAVEL_TRACK,
               SINGAPORE_TRAVEL_TRACK,
             ]),

@@ -74,3 +74,39 @@ export const exitFormsSchema = z
       ] as const
     ).every((key) => new Set(forms.map((form) => JSON.stringify(form[key]))).size === forms.length);
   });
+
+const b2Grid = z
+  .array(question)
+  .length(5)
+  .refine(
+    (items) =>
+      items.filter((q) => q.critical).length === 1 &&
+      items.every((q) => new Set(q.options).size === 3),
+  );
+const b2Form = z
+  .object({
+    id: z.enum(['antarctica-exit-archive', 'antarctica-exit-exhibition']),
+    setting: text,
+    brief: text,
+    audio: z.array(text).length(6),
+    documents: z.array(text).length(2),
+    listening: b2Grid,
+    information: b2Grid,
+    writing: task,
+    explanation: task,
+    interaction: task,
+    partner: text,
+  })
+  .strict();
+export type B2Form = z.infer<typeof b2Form>;
+export const b2FormsSchema = z
+  .array(b2Form)
+  .length(2)
+  .refine(
+    ([a, b]) =>
+      a.id === 'antarctica-exit-archive' &&
+      b.id === 'antarctica-exit-exhibition' &&
+      new Set([...a.audio, ...b.audio]).size === 12 &&
+      new Set([...a.documents, ...b.documents]).size === 4 &&
+      a.partner !== b.partner,
+  );

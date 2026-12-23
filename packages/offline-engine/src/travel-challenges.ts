@@ -5,6 +5,7 @@ export { travelChallengePools } from './home-content';
 
 export const HOME_TRAVEL_TRACK = 'home_journey';
 export const MIAMI_TRAVEL_TRACK = 'miami_journey';
+export const ANTARCTICA_TRAVEL_TRACK = 'antarctica_journey';
 export const CAPE_TOWN_TRAVEL_TRACK = 'cape_town_journey';
 export const NAIROBI_TRAVEL_TRACK = 'nairobi_journey';
 export const WELLINGTON_TRAVEL_TRACK = 'wellington_journey';
@@ -66,6 +67,14 @@ const adventureChallengeCourse = (nameEs: string): CourseData => ({
 });
 
 export const adventureChallengeTracks = [
+  {
+    id: ANTARCTICA_TRAVEL_TRACK,
+    chapterId: 'antarctica',
+    unitId: 'lq-antarctica-capstone',
+    titleEs: 'Desafíos de la Antártida',
+    descriptionEs: 'Distingue permisos, condiciones y planes alternativos.',
+    course: adventureChallengeCourse('El último mensaje a casa'),
+  },
   {
     id: CAPE_TOWN_TRAVEL_TRACK,
     chapterId: 'south-africa',

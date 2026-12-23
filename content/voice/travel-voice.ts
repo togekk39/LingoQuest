@@ -93,6 +93,17 @@ const nairobiSpeakers: Readonly<Record<string, string>> = {
 };
 
 export function travelListeningVoice(chapterId: string, activityId: string) {
+  if (chapterId === 'antarctica' && activityId.startsWith('antarctica-')) {
+    const part = activityId.match(/-exit-[a-z]+-(\d)$/);
+    const characterId = part
+      ? ['narrator', 'luz', 'sam', 'luz', 'sam', 'narrator'][Number(part[1])]
+      : /-(field|request|dispatch)$/.test(activityId)
+        ? 'antarctica.inez'
+        : /-(delay|club)$/.test(activityId)
+          ? 'sam'
+          : 'luz';
+    return { characterId, context: chapterId + '/' + activityId + '@voice-1' };
+  }
   if (chapterId === 'south-africa' && activityId.startsWith('cape-')) {
     const speakers: Record<string, string> = {
       'cape-lebo-listen': 'south-africa.lebo',

@@ -362,6 +362,8 @@ const southAmericanHomes = new Set<HomeCountry>([
 export function TravelRoute({
   travel,
   selected,
+  stamps,
+  outcome,
   onSelect,
   onStart,
   onAdventure,
@@ -370,6 +372,8 @@ export function TravelRoute({
   onOpenChapter,
 }: {
   travel: TravelState;
+  stamps?: Progress['travelStamps'];
+  outcome?: Progress['antarcticaOutcome'];
   selected: Destination;
   onSelect: (id: string) => void;
   onStart: (id: string) => void;
@@ -408,6 +412,24 @@ export function TravelRoute({
           </Button>
         </View>
       </JournalSpread>
+      {stamps?.antarctica && (
+        <JournalLeaf style={{ gap: 8 }}>
+          <Label>Terminaste la aventura en la Antártida</Label>
+          {outcome && (
+            <Label>
+              {outcome === 'visit'
+                ? 'Desembarco autorizado al mediodía'
+                : 'Sesión a bordo al mediodía'}
+            </Label>
+          )}
+          <Heading>
+            {route.filter((r) => stamps[r.id]).length} de {route.length} destinos completados
+          </Heading>
+          <Button variant="secondary" onPress={() => onOpenChapter('antarctica')}>
+            Ver mi evaluación B2
+          </Button>
+        </JournalLeaf>
+      )}
       {world && (
         <JournalLeaf style={{ padding: 6 }}>
           <View style={s.world}>
@@ -567,11 +589,13 @@ export function TravelRoute({
                   {destination.id === 'home' ? homeName(travel) : destination.name}
                 </Text>
                 <Text style={s.muted}>
-                  {destination.id === 'home'
-                    ? travel.stamps.home
-                      ? 'Sello obtenido'
-                      : 'Capítulo disponible'
-                    : `Capítulo ${destination.band}`}
+                  {stamps?.[destination.id]
+                    ? 'Sello obtenido'
+                    : destination.id === 'home'
+                      ? travel.stamps.home
+                        ? 'Sello obtenido'
+                        : 'Capítulo disponible'
+                      : `Capítulo ${destination.band}`}
                 </Text>
               </View>
               <ChevronRight size={17} color={C.teal} />
@@ -691,7 +715,7 @@ export function Passport({
   const stamp = stamps.home;
   const earned = route.filter(({ id }) => stamps[id]);
   const latest = earned.at(-1);
-  const next = route[latest ? route.indexOf(latest) + 1 : 0];
+  const next = route[latest ? route.indexOf(latest) + 1 : 0] ?? route.find((r) => !stamps[r.id]);
   async function save() {
     if (saving) return;
     setSaving(true);

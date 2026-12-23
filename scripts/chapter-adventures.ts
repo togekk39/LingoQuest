@@ -1,3 +1,14 @@
+import { antarcticaChapter, antarcticaPractice } from '../content/source/antarctica-missions';
+import { antarcticaAdventure } from '../content/source/antarctica-story';
+import {
+  definitionsForReview as antarcticaDefinitions,
+  units as antarcticaUnits,
+} from '../content/source/antarctica-lessons';
+import {
+  challenges as antarcticaChallenges,
+  dependencies as antarcticaDependencies,
+} from '../content/source/antarctica-challenges';
+import antarcticaReview from '../content/source/antarctica-rpg-review.json';
 import { capeTownChapter, capeTownPractice } from '../content/source/cape-town-missions';
 import { capeTownAdventure } from '../content/source/cape-town-story';
 import {
@@ -583,6 +594,25 @@ export const londonStory = {
   },
 };
 
+export const antarcticaStory = {
+  chapter: antarcticaChapter,
+  adventure: antarcticaAdventure,
+  practice: antarcticaPractice,
+  supportingLessons: antarcticaUnits.map(({ lesson }) => lesson),
+  challenges: antarcticaChallenges,
+  audit: {
+    teaching: antarcticaReview.teaching,
+    assessments: antarcticaReview.assessments,
+    definitions: antarcticaDefinitions,
+    challenges: Object.fromEntries(
+      Object.entries(antarcticaReview.challenges).map(([id, digest]) => [
+        id,
+        { digest, requires: antarcticaDependencies[id] },
+      ]),
+    ),
+  },
+};
+
 export const capeTownStory = {
   chapter: capeTownChapter,
   adventure: capeTownAdventure,
@@ -755,6 +785,7 @@ export const parisStory = {
 };
 
 type AuthoredAdventure =
+  | typeof antarcticaStory
   | typeof capeTownStory
   | typeof nairobiStory
   | typeof wellingtonStory
@@ -940,6 +971,16 @@ export const chapterAdventures = new Map<
       identityDeclarations: torontoDefinitions,
       properNames: ['Toronto', 'Canada', 'T', 'A', 'B', 'C', 'D'],
       phrases: adventurePhrases(torontoStory),
+    },
+  ],
+  [
+    antarcticaChapter.id,
+    {
+      story: antarcticaStory,
+      productionVoice: true,
+      identityDeclarations: antarcticaDefinitions,
+      properNames: ['Ushuaia', 'Antarctica'],
+      phrases: adventurePhrases(antarcticaStory),
     },
   ],
   [

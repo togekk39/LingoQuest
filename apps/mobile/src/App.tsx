@@ -763,6 +763,10 @@ function AppContent({ onMotionPreference }: { onMotionPreference: (value: boolea
         onAction={actStory}
         onClose={() => {
           storySession.current++;
+          if (adventure.content?.chapter.id === 'antarctica') {
+            setTab('Mapa');
+            setDestination('antarctica');
+          }
           setAdventure(null);
           void refresh().catch((e) => setNotice(e.message));
         }}
@@ -1018,6 +1022,8 @@ function AppContent({ onMotionPreference }: { onMotionPreference: (value: boolea
             ) : tab === 'Mapa' ? (
               <TravelRoute
                 travel={travel}
+                stamps={progress?.travelStamps}
+                outcome={progress?.antarcticaOutcome}
                 selected={route.find((item) => item.id === destination) ?? route[0]}
                 onSelect={(id) => {
                   setDestination(id);

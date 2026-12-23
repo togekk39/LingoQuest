@@ -1,3 +1,4 @@
+import { expeditionSchema, iceSnapshot, assessExpedition, recordDecision } from './antarctica';
 import { assessCapeTown, sourceNotebook } from './cape-town';
 import { riskStateSchema, riskInquiries, type RiskState } from '@lingoquest/course-pack';
 import { assessNairobi, deskCoverage } from './nairobi';
@@ -163,6 +164,7 @@ const checkpointSchema = z
     prerequisitePrepared: z.literal(true).optional(),
     result: savedResultSchema.optional(),
     notebook: sourceNotebook.optional(),
+    expedition: expeditionSchema.optional(),
     pausedRisk: riskStateSchema.optional(),
     pausedGallery: galleryStateSchema.optional(),
     pausedFollowup: followupStateSchema.optional(),
@@ -209,6 +211,7 @@ export const travelStateSchema = z
     planHistory: z.record(planScenarioStateSchema).optional(),
     preparationHistory: z.record(preparationScenarioStateSchema).optional(),
     agreements: z.record(serviceAgreementSchema).optional(),
+    expedition: expeditionSchema.optional(),
     fieldNotes: z.record(z.string().max(2000)).optional(),
     risk: riskStateSchema.optional(),
     gallery: galleryStateSchema.optional(),
@@ -586,6 +589,7 @@ function checkpoint(
     hint: false,
     transcript: false,
     finished: false,
+    ...(previous?.expedition && { expedition: previous.expedition }),
     ...(previous?.notebook && { notebook: previous.notebook }),
     ...(scenario && { scenario }),
     ...(previous?.scenarioSpeaker && { scenarioSpeaker: previous.scenarioSpeaker }),
@@ -637,7 +641,10 @@ export function updateTravel(
       return;
     if (!canStartTravelMission(travel, input.missionId, chapter, studySnapshot)) return;
     if (
-      (chapter.riskSources || chapter.id === 'tokyo' || chapter.followup) &&
+      (chapter.riskSources ||
+        chapter.id === 'tokyo' ||
+        chapter.id === 'antarctica' ||
+        chapter.followup) &&
       !studySnapshot &&
       travel.completed[input.missionId]
     )
@@ -666,6 +673,8 @@ export function updateTravel(
         ? saved
         : checkpoint(chapter, input.missionId, entry, id());
     const next = travel.active;
+    if (chapter.id === 'antarctica' && !next.expedition)
+      next.expedition = studySnapshot ? iceSnapshot(next.missionId) : { ...travel.expedition };
     if (chapter.id === 'south-africa' && !next.notebook) {
       next.notebook = {};
       if (next.missionId === 'cape-edition') {
@@ -1036,7 +1045,8 @@ export function updateTravel(
         (step.id === 'tokyo-progress-journal-free' ||
           step.id === 'wellington-exhibition-journal-free' ||
           step.id === 'nairobi-agreement-journal-free' ||
-          step.id === 'cape-edition-journal-free') &&
+          step.id === 'cape-edition-journal-free' ||
+          step.id === 'antarctica-report-final-journal-free') &&
         !/\S[\s\S]*\n\s*\n[\s\S]*\S/.test(input.answer.text ?? '')
       )
         return;
@@ -1044,7 +1054,8 @@ export function updateTravel(
         (chapter.riskSources ||
           chapter.id === 'new-zealand' ||
           chapter.id === 'kenya' ||
-          chapter.id === 'south-africa') &&
+          chapter.id === 'south-africa' ||
+          chapter.id === 'antarctica') &&
         step.exercise.ungradable &&
         !input.answer.text?.trim()
       )
@@ -1120,6 +1131,10 @@ export function updateTravel(
           listeningPrompt: step.audio,
           referenceAnswer: !!current.answerShown,
           retry: !!(current.retry || current.identityRetry),
+          ...(chapter.id === 'antarctica' &&
+            step.exercise.projectEnglish && {
+              scenarioVerdict: assessExpedition(step, input.answer, current.expedition),
+            }),
           ...(chapter.id === 'south-africa' &&
             step.exercise.projectEnglish && {
               scenarioVerdict: assessCapeTown(step, input.answer, current.notebook),
@@ -1170,7 +1185,10 @@ export function updateTravel(
       }
       current.answer = input.answer;
       if (
-        (chapter.id === 'new-zealand' || chapter.id === 'kenya' || chapter.id === 'south-africa') &&
+        (chapter.id === 'new-zealand' ||
+          chapter.id === 'kenya' ||
+          chapter.id === 'south-africa' ||
+          chapter.id === 'antarctica') &&
         step.exercise.ungradable &&
         input.answer.text
       )
@@ -1190,6 +1208,14 @@ export function updateTravel(
       )
         current.scenario = evaluation.state;
       if (evaluation?.reply) current.scenarioReply = evaluation.reply;
+      if (current.expedition && input.answer.text) {
+        if (current.result.correct) recordDecision(current.expedition, step, input.answer.text);
+        if (step.id === 'antarctica-report-final-journal-free')
+          current.expedition.report = input.answer.text;
+        if (step.id === 'antarctica-audience-journal-free')
+          current.expedition.handover = input.answer.text;
+        if (!studySnapshot) travel.expedition = { ...current.expedition };
+      }
       if (current.notebook && current.result.correct && input.answer.text) {
         const reply = travelStoryReply(step, current);
         const notes = (travel.fieldNotes ??= {});
@@ -1222,7 +1248,8 @@ export function updateTravel(
     ) {
       travel.active = {
         ...checkpoint(chapter, mission.id, current.step, id(), current),
-        ...(current.notebook && current.answer.text && { answer: current.answer }),
+        ...((current.notebook || current.expedition) &&
+          current.answer.text && { answer: current.answer }),
         hint: current.result.identityMismatch ? current.hint : true,
         retry: current.result.identityMismatch ? current.retry : true,
         ...(current.inquiryDrafts && { inquiryDrafts: current.inquiryDrafts }),
@@ -1413,6 +1440,7 @@ export function updateTravel(
   travel.completed[mission.id] ??= date;
   if (
     !studySnapshot &&
+    chapter.id !== 'antarctica' &&
     chapter.missions.every(
       (item) =>
         item.optional || travel.completed[item.id] || travel.cleared?.some((id) => id === item.id),
