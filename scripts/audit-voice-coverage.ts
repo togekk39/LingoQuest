@@ -55,6 +55,7 @@ const coreRpg = [
   'australia',
   'new-zealand',
   'kenya',
+  'south-africa',
 ];
 const hash = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
 const neural = new Set(['piper', 'piper-tts', 'kokoro', 'kokoro-onnx']);
@@ -242,6 +243,7 @@ function materialRevision(pack: ChapterPack, requirement: VoiceRequirement) {
       'australia',
       'new-zealand',
       'kenya',
+      'south-africa',
     ].includes(pack.chapterId) &&
     pack.story &&
     requirement.entry === 'LessonReference'
@@ -415,6 +417,7 @@ async function main() {
   const isBaseline = process.argv.includes('--baseline');
   const requirementsOnly = process.argv.includes('--requirements');
   const stagingOptions = [
+    { option: '--staged-cape-town=', chapterId: 'south-africa', priorCatalog: 'catalog-v54.json' },
     { option: '--staged-nairobi=', chapterId: 'kenya', priorCatalog: 'catalog-v53.json' },
     { option: '--staged-wellington=', chapterId: 'new-zealand', priorCatalog: 'catalog-v51.json' },
     { option: '--staged-sydney=', chapterId: 'australia', priorCatalog: 'catalog-v40.json' },
@@ -498,6 +501,7 @@ async function main() {
       australia: 'SYDNEY',
       'new-zealand': 'WELLINGTON',
       kenya: 'NAIROBI',
+      'south-africa': 'CAPE_TOWN',
     };
     for (const [id, reportName] of [
       ...Object.entries(chapterQualityReports),
@@ -520,6 +524,7 @@ async function main() {
             'australia',
             'new-zealand',
             'kenya',
+            'south-africa',
           ].includes(id)
             ? 3
             : 4)

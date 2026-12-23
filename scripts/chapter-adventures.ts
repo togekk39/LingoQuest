@@ -1,3 +1,14 @@
+import { capeTownChapter, capeTownPractice } from '../content/source/cape-town-missions';
+import { capeTownAdventure } from '../content/source/cape-town-story';
+import {
+  definitionsForReview as capeTownDefinitions,
+  units as capeTownUnits,
+} from '../content/source/cape-town-lessons';
+import {
+  challenges as capeTownChallenges,
+  dependencies as capeTownDependencies,
+} from '../content/source/cape-town-challenges';
+import capeTownReview from '../content/source/cape-town-rpg-review.json';
 import { nairobiChapter, nairobiPractice } from '../content/source/nairobi-missions';
 import { nairobiAdventure } from '../content/source/nairobi-story';
 import {
@@ -572,6 +583,25 @@ export const londonStory = {
   },
 };
 
+export const capeTownStory = {
+  chapter: capeTownChapter,
+  adventure: capeTownAdventure,
+  practice: capeTownPractice,
+  supportingLessons: capeTownUnits.map(({ lesson }) => lesson),
+  challenges: capeTownChallenges,
+  audit: {
+    teaching: capeTownReview.teaching,
+    assessments: capeTownReview.assessments,
+    definitions: capeTownDefinitions,
+    challenges: Object.fromEntries(
+      Object.entries(capeTownReview.challenges).map(([id, digest]) => [
+        id,
+        { digest, requires: capeTownDependencies[id] },
+      ]),
+    ),
+  },
+};
+
 export const nairobiStory = {
   chapter: nairobiChapter,
   adventure: nairobiAdventure,
@@ -725,6 +755,7 @@ export const parisStory = {
 };
 
 type AuthoredAdventure =
+  | typeof capeTownStory
   | typeof nairobiStory
   | typeof wellingtonStory
   | typeof sydneyStory
@@ -909,6 +940,16 @@ export const chapterAdventures = new Map<
       identityDeclarations: torontoDefinitions,
       properNames: ['Toronto', 'Canada', 'T', 'A', 'B', 'C', 'D'],
       phrases: adventurePhrases(torontoStory),
+    },
+  ],
+  [
+    capeTownChapter.id,
+    {
+      story: capeTownStory,
+      productionVoice: true,
+      identityDeclarations: capeTownDefinitions,
+      properNames: ['Cape Town', 'Nairobi', 'Antarctica'],
+      phrases: adventurePhrases(capeTownStory),
     },
   ],
   [

@@ -136,6 +136,7 @@ export function matchProductionVoice(
       'australia',
       'new-zealand',
       'kenya',
+      'south-africa',
     ].includes(chapterId) && requirement.category === 'npc-reply'
       ? context
       : undefined);
@@ -330,7 +331,11 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
         recordingContext: voice.context,
       });
     }
-    if (['singapore', 'tokyo', 'australia', 'new-zealand', 'kenya'].includes(chapterId)) {
+    if (
+      ['singapore', 'tokyo', 'australia', 'new-zealand', 'kenya', 'south-africa'].includes(
+        chapterId,
+      )
+    ) {
       for (const step of [
         ...story.chapter.missions.flatMap((m) => m.steps.filter((s) => s.type === 'exercise')),
         ...story.practice,
@@ -340,7 +345,7 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
           exercise.passage ??
           (exercise.timelineEnglish ||
           exercise.projectEnglish ||
-          (['tokyo', 'australia', 'new-zealand', 'kenya'].includes(chapterId) &&
+          (['tokyo', 'australia', 'new-zealand', 'kenya', 'south-africa'].includes(chapterId) &&
             exercise.ungradable)
             ? exercise.acceptedAnswers[0]
             : undefined);
@@ -384,7 +389,10 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
               category: 'grammar-example',
             },
           );
-        if ((chapterId === 'new-zealand' || chapterId === 'kenya') && phrase) {
+        if (
+          (chapterId === 'new-zealand' || chapterId === 'kenya' || chapterId === 'south-africa') &&
+          phrase
+        ) {
           for (const [part, text] of phrase.split('\n\n').entries())
             add(
               step.id + '/example/' + part,
@@ -395,10 +403,19 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
               { category: 'grammar-example' },
             );
           if (
-            chapterId === 'kenya' &&
-            ['nairobi-confirm', 'nairobi-handover', 'nairobi-agreement-journal-free'].includes(
-              step.id,
-            )
+            (chapterId === 'south-africa' &&
+              [
+                'cape-ask',
+                'cape-again',
+                'cape-decide',
+                'cape-rebut',
+                'cape-release',
+                'cape-edition-journal-free',
+              ].includes(step.id)) ||
+            (chapterId === 'kenya' &&
+              ['nairobi-confirm', 'nairobi-handover', 'nairobi-agreement-journal-free'].includes(
+                step.id,
+              ))
           )
             for (const [part, text] of exercise.acceptedAnswers[1].split('\n\n').entries())
               add(
@@ -483,7 +500,12 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
             });
         if (step.type === 'speak') {
           add(step.id, step.phrase, 'pronunciation', 'TravelFlow', policy);
-          if ((chapterId === 'new-zealand' || chapterId === 'kenya') && step.acceptedPhrases)
+          if (
+            (chapterId === 'new-zealand' ||
+              chapterId === 'kenya' ||
+              chapterId === 'south-africa') &&
+            step.acceptedPhrases
+          )
             for (const alternative of step.acceptedPhrases.slice(1))
               add(step.id + '/alternative', alternative, 'pronunciation', 'TravelFlow', policy);
         }
@@ -503,6 +525,7 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
               'australia',
               'new-zealand',
               'kenya',
+              'south-africa',
             ].includes(chapterId)
           )
             assert.ok(recording, `Missing designated recording: ${chapterId}/${step.id}`);
@@ -527,6 +550,7 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
               'australia',
               'new-zealand',
               'kenya',
+              'south-africa',
             ].includes(chapterId) && {
               context: step.id,
             }),
@@ -547,6 +571,7 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
               'australia',
               'new-zealand',
               'kenya',
+              'south-africa',
             ].includes(chapterId) && {
               context: step.id,
             }),
@@ -581,6 +606,7 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
             'australia',
             'new-zealand',
             'kenya',
+            'south-africa',
           ].includes(chapterId)
         )
           assert.ok(recording, `Missing designated recording: ${chapterId}/${id}`);

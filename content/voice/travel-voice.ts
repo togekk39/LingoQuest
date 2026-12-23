@@ -93,6 +93,22 @@ const nairobiSpeakers: Readonly<Record<string, string>> = {
 };
 
 export function travelListeningVoice(chapterId: string, activityId: string) {
+  if (chapterId === 'south-africa' && activityId.startsWith('cape-')) {
+    const speakers: Record<string, string> = {
+      'cape-lebo-listen': 'south-africa.lebo',
+      'cape-sofia-listen': 'south-africa.sofia',
+      'cape-log-listen': 'south-africa.lebo',
+      'cape-advice-listen': 'south-africa.sofia',
+      'cape-connected-listen': 'sam',
+      'cape-editor-listen': 'sam',
+      'cape-explainer-listen': 'luz',
+      'cape-argument-listen': 'luz',
+    };
+    return {
+      characterId: speakers[activityId] ?? 'narrator',
+      context: chapterId + '/' + activityId + '@voice-1',
+    };
+  }
   if (chapterId === 'kenya' && activityId.startsWith('nairobi-')) {
     const characterId =
       nairobiSpeakers[activityId] ??

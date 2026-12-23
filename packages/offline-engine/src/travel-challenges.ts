@@ -5,6 +5,7 @@ export { travelChallengePools } from './home-content';
 
 export const HOME_TRAVEL_TRACK = 'home_journey';
 export const MIAMI_TRAVEL_TRACK = 'miami_journey';
+export const CAPE_TOWN_TRAVEL_TRACK = 'cape_town_journey';
 export const NAIROBI_TRAVEL_TRACK = 'nairobi_journey';
 export const WELLINGTON_TRAVEL_TRACK = 'wellington_journey';
 export const SYDNEY_TRAVEL_TRACK = 'sydney_journey';
@@ -65,6 +66,14 @@ const adventureChallengeCourse = (nameEs: string): CourseData => ({
 });
 
 export const adventureChallengeTracks = [
+  {
+    id: CAPE_TOWN_TRAVEL_TRACK,
+    chapterId: 'south-africa',
+    unitId: 'lq-cape-town-sources',
+    titleEs: 'Desafíos de Ciudad del Cabo',
+    descriptionEs: 'Contrasta versiones y defiende una decisión con evidencia.',
+    course: adventureChallengeCourse('Dos versiones de una salida'),
+  },
   {
     id: NAIROBI_TRAVEL_TRACK,
     chapterId: 'kenya',

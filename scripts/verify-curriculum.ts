@@ -600,6 +600,7 @@ function verifyAdventure(
       'australia',
       'new-zealand',
       'kenya',
+      'south-africa',
     ].includes(pack.chapterId);
   const hongKongReviewEntries = new Map([
     [hongKongTargets.compare.id, 'hong-kong-compare'],
@@ -633,6 +634,7 @@ function verifyAdventure(
       'australia',
       'new-zealand',
       'kenya',
+      'south-africa',
     ].includes(pack.chapterId) && {
       practiceMission: (step: TravelExerciseStep) => {
         assert.ok(step.reviewMissionId, step.id);
@@ -909,6 +911,7 @@ async function verifyPublishedContent(
             'australia',
             'new-zealand',
             'kenya',
+            'south-africa',
           ].includes(id)
             ? [...new Set(missionObjectives)]
             : missionObjectives
@@ -1125,6 +1128,7 @@ async function main() {
     'australia',
     'new-zealand',
     'kenya',
+    'south-africa',
   ]) {
     const story = chapterAdventures.get(chapterId)!.story;
     assert.ok('supportingLessons' in story);

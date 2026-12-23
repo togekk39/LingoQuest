@@ -1,3 +1,4 @@
+import { assessCapeTown, copiedCapeSource } from './cape-town';
 import { hasTokyoCorrections, migrateTokyoEvidence } from './tokyo-core7';
 import { hasSingaporeCorrections, migrateSingaporeEvidence } from './singapore-core7';
 import {
@@ -100,6 +101,7 @@ import {
   sydneyWellingtonHandoff,
   wellingtonNairobiHandoff,
   nairobiCapeTownHandoff,
+  capeTownAntarcticaHandoff,
   salvadorLisbonHandoff,
 } from './travel-route';
 import {
@@ -234,6 +236,7 @@ import {
   SYDNEY_TRAVEL_TRACK,
   WELLINGTON_TRAVEL_TRACK,
   NAIROBI_TRAVEL_TRACK,
+  CAPE_TOWN_TRAVEL_TRACK,
   SINGAPORE_TRAVEL_TRACK,
   HONG_KONG_TRAVEL_TRACK,
   MIAMI_TRAVEL_TRACK,
@@ -298,6 +301,7 @@ export {
   sydneyWellingtonHandoff,
   wellingtonNairobiHandoff,
   nairobiCapeTownHandoff,
+  capeTownAntarcticaHandoff,
   singaporeTokyoHandoff,
   type Destination,
   type HomeCountry,
@@ -1618,25 +1622,27 @@ export class OfflineEngine {
             outcome: 'ungradable' as const,
             feedbackEs: 'Abre el encuentro para continuar esta conversación.',
           }
-        : context.authored?.chapterId === 'kenya' && exercise.projectEnglish
-          ? assessNairobi(context.authored.step, parsed.answer)
-          : context.authored?.chapterId === 'new-zealand' && exercise.projectEnglish
-            ? assessWellington(context.authored.step, parsed.answer)
-            : context.authored && exercise.id.startsWith('sydney-') && !exercise.ungradable
-              ? assessRisk(context.authored.step, parsed.answer, context.questionForm)
-              : context.authored && exercise.projectEnglish
-                ? assessGallery(context.authored.step, parsed.answer)
-                : context.authored && exercise.timelineEnglish
-                  ? assessTimeline(context.authored.step, parsed.answer)
-                  : context.authored && exercise.briefingEnglish
-                    ? assessBriefing(context.authored.step, parsed.answer)
-                    : context.authored && exercise.lodgingEnglish
-                      ? assessLodging(context.authored.step, parsed.answer)
-                      : context.authored && exercise.museumEnglish
-                        ? assessMuseum(context.authored.step, parsed.answer)
-                        : context.authored && exercise.transportForms
-                          ? assessTransport(context.authored.step, parsed.answer)
-                          : undefined);
+        : context.authored?.chapterId === 'south-africa' && exercise.projectEnglish
+          ? assessCapeTown(context.authored.step, parsed.answer)
+          : context.authored?.chapterId === 'kenya' && exercise.projectEnglish
+            ? assessNairobi(context.authored.step, parsed.answer)
+            : context.authored?.chapterId === 'new-zealand' && exercise.projectEnglish
+              ? assessWellington(context.authored.step, parsed.answer)
+              : context.authored && exercise.id.startsWith('sydney-') && !exercise.ungradable
+                ? assessRisk(context.authored.step, parsed.answer, context.questionForm)
+                : context.authored && exercise.projectEnglish
+                  ? assessGallery(context.authored.step, parsed.answer)
+                  : context.authored && exercise.timelineEnglish
+                    ? assessTimeline(context.authored.step, parsed.answer)
+                    : context.authored && exercise.briefingEnglish
+                      ? assessBriefing(context.authored.step, parsed.answer)
+                      : context.authored && exercise.lodgingEnglish
+                        ? assessLodging(context.authored.step, parsed.answer)
+                        : context.authored && exercise.museumEnglish
+                          ? assessMuseum(context.authored.step, parsed.answer)
+                          : context.authored && exercise.transportForms
+                            ? assessTransport(context.authored.step, parsed.answer)
+                            : undefined);
     const outcome = scenarioVerdict?.outcome ?? judgeAnswer(exercise, parsed.answer, playerName);
     const needsStatement =
       !scenarioVerdict &&
@@ -1729,11 +1735,26 @@ export class OfflineEngine {
     )
       supports.add('answer_shown');
     if (
-      (context.authored?.chapterId === 'new-zealand' || context.authored?.chapterId === 'kenya') &&
+      (context.authored?.chapterId === 'new-zealand' ||
+        context.authored?.chapterId === 'kenya' ||
+        context.authored?.chapterId === 'south-africa') &&
       (outcome === 'target' || outcome === 'communication_only') &&
       !supports.has('transcript') &&
       usedWellingtonModel(
         state.unifiedLearning.evidence,
+        context.authored.step,
+        parsed.answer.text,
+        now,
+      )
+    )
+      supports.add('answer_shown');
+    if (
+      context.authored?.chapterId === 'south-africa' &&
+      context.sources &&
+      (outcome === 'target' || outcome === 'communication_only') &&
+      copiedCapeSource(
+        state.unifiedLearning.evidence,
+        context.sources,
         context.authored.step,
         parsed.answer.text,
         now,
@@ -1834,7 +1855,8 @@ export class OfflineEngine {
         example &&
         (context.authored?.chapterId === 'australia' ||
           context.authored?.chapterId === 'new-zealand' ||
-          context.authored?.chapterId === 'kenya') &&
+          context.authored?.chapterId === 'kenya' ||
+          context.authored?.chapterId === 'south-africa') &&
         exercise.projectEnglish
       ) {
         const receipt = state.unifiedLearning.evidence.at(-1);
@@ -1885,7 +1907,8 @@ export class OfflineEngine {
         ...(communicates ? { communicationOnly: true, acceptedAnswer: model } : {}),
         ...(outcome === 'ungradable' &&
           (context.authored?.chapterId === 'new-zealand' ||
-            context.authored?.chapterId === 'kenya') &&
+            context.authored?.chapterId === 'kenya' ||
+            context.authored?.chapterId === 'south-africa') &&
           exercise.projectEnglish && { acceptedAnswer: model }),
         ...(identityMismatch ? { identityMismatch: true, acceptedAnswer: model } : {}),
         feedbackEs: identityMismatch
@@ -2496,7 +2519,7 @@ export class OfflineEngine {
       // Only enter a reading when the exercise is visible, never on a background state query.
       // Registra la lectura solo al mostrar el ejercicio, nunca al consultar el estado en segundo plano.
       if (
-        item?.chapterId === 'australia' &&
+        (item?.chapterId === 'australia' || item?.chapterId === 'south-africa') &&
         item.step.exercise.passage &&
         entering &&
         adventurePrerequisites(item.step)?.missing.length === 0
@@ -2630,6 +2653,7 @@ export class OfflineEngine {
         sydneyWellingtonHandoff,
         wellingtonNairobiHandoff,
         nairobiCapeTownHandoff,
+        capeTownAntarcticaHandoff,
       ].find(
         ({ destinationId }) =>
           destinationId === activeChapter.id &&
@@ -4206,7 +4230,8 @@ export class OfflineEngine {
                 id === TOKYO_TRAVEL_TRACK ||
                 id === SYDNEY_TRAVEL_TRACK ||
                 id === WELLINGTON_TRAVEL_TRACK ||
-                id === NAIROBI_TRAVEL_TRACK;
+                id === NAIROBI_TRAVEL_TRACK ||
+                id === CAPE_TOWN_TRAVEL_TRACK;
               return [
                 {
                   id,
@@ -4315,6 +4340,7 @@ export class OfflineEngine {
               SYDNEY_TRAVEL_TRACK,
               WELLINGTON_TRAVEL_TRACK,
               NAIROBI_TRAVEL_TRACK,
+              CAPE_TOWN_TRAVEL_TRACK,
               SINGAPORE_TRAVEL_TRACK,
             ]),
           ),

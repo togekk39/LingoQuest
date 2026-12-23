@@ -16,6 +16,7 @@ import {
   View,
   type ImageSourcePropType,
 } from 'react-native';
+import { CapeTownNotebook } from './CapeTownNotebook';
 import { RiskBoard } from './RiskBoard';
 import { GalleryBoard } from './GalleryBoard';
 import { FollowupNotes } from './FollowupNotes';
@@ -335,14 +336,28 @@ export function TravelFlow({
   const exhibition = step.id === 'wellington-exhibition-speak';
   const coverage = current.deskCoverage;
   const deskOral = step.id === 'nairobi-agreement-speak';
-  const deskModel =
-    coverage?.plan === 'B' &&
-    ['nairobi-confirm', 'nairobi-handover', 'nairobi-agreement-journal-free'].includes(step.id)
+  const capeOral = step.id === 'cape-desk-speak' || step.id === 'cape-edition-speak';
+  const capeBranch = current.notebook?.publication?.plan === 'B';
+  const capeSecond =
+    step.id === 'cape-again'
+      ? current.notebook?.first === 'Lebo'
+      : step.id === 'cape-ask'
+        ? current.notebook?.first === 'Sofia'
+        : capeBranch &&
+          ['cape-decide', 'cape-rebut', 'cape-release', 'cape-edition-journal-free'].includes(
+            step.id,
+          );
+  const modelIndex = capeSecond
+    ? 1
+    : coverage?.plan === 'B' &&
+        ['nairobi-confirm', 'nairobi-handover', 'nairobi-agreement-journal-free'].includes(step.id)
       ? 1
       : 0;
   const speakingReference =
     step.type === 'speak'
-      ? (exhibition && current.exhibitionPlan === 'B') || (deskOral && coverage?.plan === 'B')
+      ? (capeOral && capeBranch) ||
+        (exhibition && current.exhibitionPlan === 'B') ||
+        (deskOral && coverage?.plan === 'B')
         ? step.acceptedPhrases![1]
         : (current.riskModel ?? step.phrase)
       : '';
@@ -433,6 +448,7 @@ export function TravelFlow({
         'australia',
         'new-zealand',
         'kenya',
+        'south-africa',
       ].includes(chapter.id) &&
         step.storyReply))
       ? travelStoryReply(step, current)
@@ -698,6 +714,7 @@ export function TravelFlow({
       'tokyo-progress-journal-free',
       'wellington-exhibition-journal-free',
       'nairobi-agreement-journal-free',
+      'cape-edition-journal-free',
     ].includes(step.id) ||
       /\S[\s\S]*\n\s*\n[\s\S]*\S/.test(answer.text ?? '')) &&
     hasAnswer(answer, step.exercise);
@@ -742,7 +759,7 @@ export function TravelFlow({
     current.result ? (
       <View style={{ gap: 8 }}>
         {!current.result.correct &&
-          !selfCheck &&
+          (!selfCheck || !!current.notebook) &&
           !(scenarioTurn && current.result.communicationOnly) && (
             <Action
               journal
@@ -750,7 +767,7 @@ export function TravelFlow({
               disabled={busy}
               onPress={() => void act({ action: 'retry', token: current.token })}
             >
-              Intentar otra vez
+              {selfCheck ? 'Editar mi texto' : 'Intentar otra vez'}
             </Action>
           )}
         {!current.result.identityMismatch &&
@@ -834,7 +851,7 @@ export function TravelFlow({
       <AnswerFeedback
         result={
           selfCheck
-            ? { ...current.result, acceptedAnswer: step.exercise.acceptedAnswers[deskModel] }
+            ? { ...current.result, acceptedAnswer: step.exercise.acceptedAnswers[modelIndex] }
             : current.answerShown && current.riskModel
               ? { ...current.result, acceptedAnswer: current.riskModel }
               : tokenLabel
@@ -855,7 +872,9 @@ export function TravelFlow({
             : current.answer
         }
       />
-      {['tokyo', 'australia', 'singapore', 'new-zealand', 'kenya'].includes(chapter.id) &&
+      {['tokyo', 'australia', 'singapore', 'new-zealand', 'kenya', 'south-africa'].includes(
+        chapter.id,
+      ) &&
         (step.exercise.passage ||
           (step.exercise.projectEnglish && (!step.riskTurn || current.riskModel)) ||
           step.exercise.timelineEnglish ||
@@ -871,14 +890,18 @@ export function TravelFlow({
                   ? current.riskModel
                   : step.id === 'wellington-objection' && current.exhibitionPlan === 'B'
                     ? step.exercise.acceptedAnswers[1]
-                    : step.exercise.acceptedAnswers[deskModel]);
+                    : step.exercise.acceptedAnswers[modelIndex]);
               if (!phrase) return;
               if (
                 current.riskModel &&
                 !(await act({ action: 'revealModel', token: current.token }))
               )
                 return;
-              if (chapter.id === 'new-zealand' || chapter.id === 'kenya') {
+              if (
+                chapter.id === 'new-zealand' ||
+                chapter.id === 'kenya' ||
+                chapter.id === 'south-africa'
+              ) {
                 void playSequence(phrase.split('\n\n'), undefined, {
                   purpose: 'grammar-example',
                   characterId: 'narrator',
@@ -957,6 +980,7 @@ export function TravelFlow({
           <Label style={{ flex: 1 }}>Retomamos donde lo dejaste. {mission.objective}</Label>
         </JournalLeaf>
       )}
+      {current.notebook && <CapeTownNotebook current={current} mission={mission} study={!inline} />}
       {coverage && !current.finished && step.id !== 'nairobi-choose' && (
         <JournalLeaf compact kind="notebook" style={s.recap}>
           <Label style={{ flex: 1 }}>
@@ -1469,7 +1493,9 @@ export function TravelFlow({
                       speed={speed}
                       stop={stop}
                       pause={
-                        (chapter.id === 'new-zealand' || chapter.id === 'kenya') &&
+                        (chapter.id === 'new-zealand' ||
+                          chapter.id === 'kenya' ||
+                          chapter.id === 'south-africa') &&
                         voiceState.status === 'playing'
                           ? pause
                           : undefined
@@ -1569,7 +1595,9 @@ export function TravelFlow({
                 else advance();
               }}
               onStopReference={stop}
-              acceptedPhrases={exhibition || deskOral ? [speakingReference] : step.acceptedPhrases}
+              acceptedPhrases={
+                exhibition || deskOral || capeOral ? [speakingReference] : step.acceptedPhrases
+              }
               exampleLabel={
                 step.id === 'sydney-event-speak' && current.risk?.eventFinal === 'postpone'
                   ? 'Cómo empezar a defender el aplazamiento'
@@ -1610,7 +1638,8 @@ export function TravelFlow({
           chapter.id === 'tokyo' ||
           chapter.id === 'australia' ||
           chapter.id === 'new-zealand' ||
-          chapter.id === 'kenya') ? (
+          chapter.id === 'kenya' ||
+          chapter.id === 'south-africa') ? (
         <View accessible={false} style={{ height: f.quiet.lineHeight }} />
       ) : null}
     </>

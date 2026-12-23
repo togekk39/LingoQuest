@@ -99,6 +99,12 @@ export const torontoLondonHandoff = {
   readEvent: 'toronto-london-invitation-read',
 };
 
+export const capeTownAntarcticaHandoff = {
+  sourceId: 'south-africa',
+  destinationId: 'antarctica',
+  postcardId: 'cape-antarctica-invitation',
+  readEvent: 'cape-antarctica-invitation-read',
+};
 export const nairobiCapeTownHandoff = {
   sourceId: 'kenya',
   destinationId: 'south-africa',
@@ -404,6 +410,7 @@ export const route: Destination[] = [
     goals: ['Distinguir hechos y opiniones', 'Sintetizar fuentes'],
     band: 'B2',
     position: [18, -34],
+    storyPublished: true,
   },
   {
     id: 'antarctica',

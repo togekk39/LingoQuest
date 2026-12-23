@@ -216,13 +216,16 @@ export function QuickReview({
               voiceChapterId === 'tokyo' ||
               voiceChapterId === 'australia' ||
               voiceChapterId === 'new-zealand' ||
-              voiceChapterId === 'kenya') &&
+              voiceChapterId === 'kenya' ||
+              voiceChapterId === 'south-africa') &&
               (exercise.passage || (!exercise.options && review.result.acceptedAnswer)) && (
                 <Action
                   journal
                   secondary
                   onPress={() =>
-                    voiceChapterId === 'new-zealand' || voiceChapterId === 'kenya'
+                    voiceChapterId === 'new-zealand' ||
+                    voiceChapterId === 'kenya' ||
+                    voiceChapterId === 'south-africa'
                       ? void playSequence(
                           (exercise.passage ?? review.result!.acceptedAnswer!).split('\n\n'),
                           undefined,
@@ -288,7 +291,9 @@ export function QuickReview({
               {audio && (
                 <ListeningPlaybackControls
                   pause={
-                    (voiceChapterId === 'new-zealand' || voiceChapterId === 'kenya') &&
+                    (voiceChapterId === 'new-zealand' ||
+                      voiceChapterId === 'kenya' ||
+                      voiceChapterId === 'south-africa') &&
                     voiceState.status === 'playing'
                       ? pause
                       : undefined

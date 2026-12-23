@@ -364,31 +364,33 @@ async function main() {
     for (let version = catalogVersion - 1; version >= 1; version--) {
       const earlier = version === catalogVersion - 1 ? previousCatalog : await readCatalog(version);
       await verifyCatalog(earlier, false);
-      if (version >= 20 && version <= 53) {
+      if (version >= 20 && version <= 55) {
         const updated =
-          version === 53
-            ? 'kenya'
-            : version >= 51
-              ? 'new-zealand'
-              : version >= 40
-                ? 'australia'
-                : version >= 38
-                  ? 'tokyo'
-                  : version >= 36
-                    ? 'singapore'
-                    : version >= 34
-                      ? 'cairo'
-                      : version >= 32
-                        ? 'rome'
-                        : version >= 30
-                          ? 'paris'
-                          : version >= 28
-                            ? 'london'
-                            : version >= 26
-                              ? 'toronto'
-                              : version >= 22
-                                ? 'new-york'
-                                : 'miami';
+          version >= 54
+            ? 'south-africa'
+            : version === 53
+              ? 'kenya'
+              : version >= 51
+                ? 'new-zealand'
+                : version >= 40
+                  ? 'australia'
+                  : version >= 38
+                    ? 'tokyo'
+                    : version >= 36
+                      ? 'singapore'
+                      : version >= 34
+                        ? 'cairo'
+                        : version >= 32
+                          ? 'rome'
+                          : version >= 30
+                            ? 'paris'
+                            : version >= 28
+                              ? 'london'
+                              : version >= 26
+                                ? 'toronto'
+                                : version >= 22
+                                  ? 'new-york'
+                                  : 'miami';
         for (const { id } of route)
           if (id !== updated)
             assert.deepEqual(
@@ -397,6 +399,7 @@ async function main() {
               `${id}: changed in v${version + 1}`,
             );
       }
+      if (version === 55) await verifyVoiceCarryForward('south-africa', earlier, later);
       if (version >= 41 && version <= 50)
         await verifyVoiceCarryForward('australia', earlier, later);
       if (version === 39) await verifyVoiceCarryForward('tokyo', earlier, later);
