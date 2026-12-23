@@ -12,6 +12,8 @@ Use **Ver mi evaluación B2** on the Antarctica card or in the finale. Exact tea
 4. Give a roughly two-minute oral recommendation with a tradeoff, past alternative and fallback. Planning and pauses are allowed. Use live observation without recording. After the initial proposal, hand the private view to the partner. Introduce the constraint, wait for clarification, negotiate and confirm responsibilities. Solo rehearsal leaves interaction pending.
 5. A trained observer records a code, essential conditions, sample and scores only for independently observed work. Finalize once. Unobserved, assisted or missing work stays pending. Pause before finalizing to arrange observation. Unconfirmed rubric entries are temporary. Deleting an attempt’s work removes local responses, observations and credit, preserving exposure. Protect exported backups separately. The device cannot verify observer identity, external help or clock accuracy.
 
+Restoring the same attempt keeps the newest compatible editable draft and combines assistance from both copies. Sealing, presenting the proposal and opening the partner view take precedence over an earlier stage. Deletion removes credit only for the selected attempt. If the alternate was already underway, it keeps its eligibility and is scored on its own evidence. Starting a new alternate still requires the seven-day wait and any outstanding practice.
+
 ## Restricted keys for developers
 
 Keep these out of learner instructions. Options are zero-based. Positions 1–5 follow the order above. An asterisk marks the critical item. The installed client contains the material and cannot provide high-stakes secrecy.

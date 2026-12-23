@@ -212,6 +212,16 @@ for (const ship of [false, true])
                 : 'The guide cleared the route on March seventh. We will visit at noon and keep the ship as a backup.');
           }
           await respond(page, s, text);
+          if (!ship && s.storyReplies) {
+            const evidence = (await state(page)).unifiedLearning.evidence.findLast(
+              (e) => e.exerciseId === s.exercise.id && e.activity === 'answer',
+            );
+            expect(evidence).toMatchObject({
+              outcome: 'target',
+              independent: false,
+              aids: expect.arrayContaining(['answer_shown']),
+            });
+          }
           if (s.id === 'antarctica-outcome') {
             const line = s.storyReplies![Number(ship)].line.en;
             const reply = page.getByTestId('travel-story-reply');
@@ -419,5 +429,12 @@ test('Antarctica · Study and independent exit offline', async ({ page, context,
   const after = (await progress(page))!;
   expect(after.b2Exit!.attempts).toHaveLength(2);
   expect(after.travel).toEqual(before);
+  await result.getByRole('button', exact('Borrar trabajo de este intento')).click();
+  await click(page, 'Confirmar borrado local');
+  await expect(result).toContainText('Trabajo eliminado');
+  await expect(result).toContainText('Lectura · Pendiente de revisión');
+  await expect(page.getByTestId('b2-result-1')).toContainText(
+    'Objetivo interno alcanzado en las cinco habilidades',
+  );
   expect(await system()).toBe(0);
 });

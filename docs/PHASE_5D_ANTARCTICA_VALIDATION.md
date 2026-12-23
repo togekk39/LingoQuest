@@ -20,7 +20,9 @@ Teaching uses 14 instruction steps and 49 exercises including 18 guided, confirm
 
 - Initial pass on `540fa71e` · 23/24. After the targeted repair **24/24 passed**. P1–4, B1–4, R1–4, C1–4, A1–4 and E1–4.
 - **3/3 passed on `540fa71e`** · A · 390 × 844, Cape Town, restored report and authorized visit with 19 prior stamps. B · 360 × 740, interrupted upgrade, pending route, onboard ending and replay. Study · offline isolation, saved draft, assisted listening and observed alternate after the delay.
-- Round 1 · A4 tried to set stamps on a missing optional Home record. Initialized the test fixture with the two required stops. A4 passed on its own with unchanged assertions. Curriculum verification passed for 24 units, 83 lessons and 20 stops. Reused the passing 23 probes and three journeys. Round 2 · unused. The limit spans all revisions.
+- Round 1 · A4 tried to set stamps on a missing optional Home record. Initialized the test fixture with the two required stops. A4 passed on its own with unchanged assertions. Curriculum verification passed for 24 units, 83 lessons and 20 stops. Reused the passing 23 probes and three journeys.
+- Round 2 of 2 · [PR #54](https://github.com/togekk39/LingoQuest/pull/54) raised three issues. E3 checks that a newer draft survives a restore with local assistance intact. The Study journey checks that erasing earlier work preserves the alternate result. Story A checks that displaying full answers for the plan, update and outcome records `answer_shown` even when the learner types. The budget remains 24 probes and three journeys across all revisions. Both corrective rounds are used.
+- The focused reruns passed for E3, E4, Story A and Study. The engine type check, lint on the changed engine files and the offline web build also passed.
 - [CI and development APK](https://github.com/togekk39/LingoQuest/actions?query=branch%3Acodex%2Fphase-5d-5e-antarctica) track the candidate. Physical Android listening, human language review, calibration, learner pilots and independent acceptance remain open. This evidence covers the chapter and exit.
 
 ## Asset reproduction

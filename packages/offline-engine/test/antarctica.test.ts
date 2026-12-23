@@ -17,7 +17,14 @@ import {
   type Expedition,
 } from '../src/antarctica';
 import { travelStateSchema } from '../src/travel';
-import { b2Exit, b2ExitSchema, b2Skills, type B2Review, type B2Command } from '../src/b2-exit';
+import {
+  b2Exit,
+  b2ExitSchema,
+  b2Skills,
+  mergeB2History,
+  type B2Review,
+  type B2Command,
+} from '../src/b2-exit';
 import { antarcticaProbes } from './antarctica-probes';
 const read = (path: string) =>
   readFileSync(new URL('../../../apps/mobile/' + path, import.meta.url), 'utf8');
@@ -132,6 +139,15 @@ async function assessment(id: string) {
     writing: 'Synthetic report for the board.',
     plan: 'Two sittings.',
   };
+  if (id === 'E3') {
+    const backup = b2ExitSchema.parse({
+      attempts: [],
+      active: { ...state.active, savedAt: ++now, response, assisted: [] },
+    });
+    state.active = mergeB2History(state, backup, now).active;
+    assert.deepEqual(state.active?.response, response);
+    assert.deepEqual(state.active?.assisted, ['listening']);
+  }
   await call({ action: 'seal', token, response });
   await call({ action: 'proposal', token });
   await call({ action: 'partner', token });

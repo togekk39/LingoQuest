@@ -104,10 +104,31 @@ const retired = (a: Draft, now: number): Attempt => ({
   practiced: [],
 });
 function erase(a: Attempt, now: number) {
-  a.deletedAt = now;
+  a.deletedAt = Math.min(a.deletedAt ?? now, now);
   a.recordings = [];
   a.response = { listening: Array(5).fill(-1), reading: Array(5).fill(-1), writing: '', plan: '' };
   delete a.review;
+}
+function draftStage(a: Draft) {
+  if (a.partnerAt !== undefined) return 3;
+  if (a.proposedAt !== undefined) return 2;
+  return a.sealedAt !== undefined ? 1 : 0;
+}
+function mergeDraft(local: Draft, restored: Draft): Draft {
+  const compatible =
+    local.formId === restored.formId &&
+    local.digest === restored.digest &&
+    local.version === restored.version &&
+    local.startedAt === restored.startedAt;
+  const newerResponse =
+    local.sealedAt === undefined &&
+    restored.sealedAt === undefined &&
+    restored.savedAt > local.savedAt;
+  const preferRestored = compatible && (draftStage(restored) > draftStage(local) || newerResponse);
+  return {
+    ...(preferRestored ? restored : local),
+    assisted: [...new Set([...local.assisted, ...restored.assisted])],
+  };
 }
 export function mergeB2History(local: State, restored: State | undefined, now: number): State {
   const attempts = new Map<string, Attempt>();
@@ -141,13 +162,7 @@ export function mergeB2History(local: State, restored: State | undefined, now: n
       attempts.set(a.token, retired(a, now));
       continue;
     }
-    const assisted = [...new Set([...active.assisted, ...a.assisted])];
-    if (
-      (a.sealedAt !== undefined && active.sealedAt === undefined) ||
-      (a.partnerAt !== undefined && active.partnerAt === undefined)
-    )
-      active = a;
-    active.assisted = assisted;
+    active = mergeDraft(active, a);
   }
   return { active, attempts: [...attempts.values()].sort((a, b) => a.startedAt - b.startedAt) };
 }
@@ -229,17 +244,25 @@ export async function b2Exit(
     const results = [];
     let due: number | undefined;
     let needs: B2Skill[] = [];
-    for (const a of state.attempts) {
+    for (const [i, a] of state.attempts.entries()) {
       const f = valid(a);
       const index = f ? forms.indexOf(f) : -1;
       const fresh = ![a.token, a.formId, a.digest].some((k) => seen.has(k));
       [a.token, a.formId, a.digest].forEach((k) => seen.add(k));
+      // Erasing earlier work cannot add practice requirements to an alternate already started.
+      // Borrar un trabajo anterior no agrega requisitos de práctica a una versión ya iniciada.
+      const previous = state.attempts[i - 1];
+      const erasedAfterStart =
+        previous?.deletedAt !== undefined &&
+        previous.deletedAt >= a.startedAt &&
+        previous.disposition === 'submitted' &&
+        matches(previous, forms[0]);
       const eligible =
         f &&
         fresh &&
         (index === 0
           ? due === undefined
-          : due !== undefined && a.startedAt >= due && !needs.length);
+          : due !== undefined && a.startedAt >= due && (!needs.length || erasedAfterStart));
       const scored = scoreB2(
         eligible ? a : { ...a, disposition: 'retired' },
         f ?? forms[0],

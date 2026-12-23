@@ -1062,6 +1062,9 @@ export function updateTravel(
         return;
       if (step.audio && !current.audioPlayed && !current.transcript) return;
       const aids: LearningAid[] = [];
+      // Expedition choices display complete answers even when the learner types a response.
+      // Las opciones de la expedición muestran respuestas completas aunque se escriba a mano.
+      if (current.expedition && step.storyReplies) aids.push('answer_shown');
       if (current.hint) aids.push('hint');
       if (current.transcript) aids.push('transcript');
       if (current.retry) aids.push('retry');
