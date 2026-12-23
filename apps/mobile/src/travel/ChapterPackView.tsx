@@ -28,6 +28,7 @@ import { chapterMediaUri } from '../lib/chapterStorage';
 import { useTheme } from '../theme';
 import { Button, Heading, Label } from '../ui';
 import { useChapterAudio } from './useChapterAudio';
+import { B2Exit } from './B2Exit';
 import { BandExit } from './BandExit';
 import { chapterReaderSections } from './chapterReaderSections';
 
@@ -376,6 +377,7 @@ export function ChapterPackView({
               {!!studyError && <ErrorCard message={studyError} />}
             </JournalLeaf>
           )}
+          {travelChapter?.b2Forms && <B2Exit forms={travelChapter.b2Forms} />}
           {travelChapter?.exitForms && (
             <BandExit
               key={travelChapter.id}

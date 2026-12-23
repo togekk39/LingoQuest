@@ -50,6 +50,7 @@ import {
 import { FlowFrame, InputViewportContext } from '../features/FeatureUI';
 import { slowerPlaybackRate } from '../features/tts/playbackRates';
 import { JournalLeaf, PaperGrain } from '../Journal';
+import { Epilogue } from './Antarctica';
 import { localSettings } from '../lib/api';
 import { useTheme } from '../theme';
 import { StoryPhrase, StorySpeaker } from './StoryDialogueAppearance';
@@ -531,6 +532,19 @@ export function StoryAdventure({
           speed={speed}
         />
       )}
+      {chapter.id === 'antarctica' &&
+        ['ice-memory', 'ice-thanks', 'ice-homecoming', 'antarctica-b2-check-finished'].includes(
+          dialogue.id,
+        ) && (
+          <Epilogue
+            key={dialogue.id}
+            scene={dialogue.id}
+            chapter={chapter}
+            back={() => void perform(onClose)}
+            review={() => void perform(() => onReview())}
+            open={(id) => void perform(() => onHandoff(id))}
+          />
+        )}
       {!!dialogue.tip && (
         <View style={s.tip}>
           <Lightbulb size={20} color={colors.accent} />

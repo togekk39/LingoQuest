@@ -217,7 +217,8 @@ export function QuickReview({
               voiceChapterId === 'australia' ||
               voiceChapterId === 'new-zealand' ||
               voiceChapterId === 'kenya' ||
-              voiceChapterId === 'south-africa') &&
+              voiceChapterId === 'south-africa' ||
+              voiceChapterId === 'antarctica') &&
               (exercise.passage || (!exercise.options && review.result.acceptedAnswer)) && (
                 <Action
                   journal
@@ -225,7 +226,8 @@ export function QuickReview({
                   onPress={() =>
                     voiceChapterId === 'new-zealand' ||
                     voiceChapterId === 'kenya' ||
-                    voiceChapterId === 'south-africa'
+                    voiceChapterId === 'south-africa' ||
+                    voiceChapterId === 'antarctica'
                       ? void playSequence(
                           (exercise.passage ?? review.result!.acceptedAnswer!).split('\n\n'),
                           undefined,
@@ -293,7 +295,8 @@ export function QuickReview({
                   pause={
                     (voiceChapterId === 'new-zealand' ||
                       voiceChapterId === 'kenya' ||
-                      voiceChapterId === 'south-africa') &&
+                      voiceChapterId === 'south-africa' ||
+                      voiceChapterId === 'antarctica') &&
                     voiceState.status === 'playing'
                       ? pause
                       : undefined

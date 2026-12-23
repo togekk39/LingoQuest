@@ -422,5 +422,6 @@ export const route: Destination[] = [
     goals: ['Interpretar un protocolo', 'Presentar un informe de viaje'],
     band: 'B2',
     position: [-62, -70],
+    storyPublished: true,
   },
 ];

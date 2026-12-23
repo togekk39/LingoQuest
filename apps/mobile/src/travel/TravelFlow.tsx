@@ -16,6 +16,7 @@ import {
   View,
   type ImageSourcePropType,
 } from 'react-native';
+import { ExpeditionLog } from './Antarctica';
 import { CapeTownNotebook } from './CapeTownNotebook';
 import { RiskBoard } from './RiskBoard';
 import { GalleryBoard } from './GalleryBoard';
@@ -347,15 +348,27 @@ export function TravelFlow({
           ['cape-decide', 'cape-rebut', 'cape-release', 'cape-edition-journal-free'].includes(
             step.id,
           );
-  const modelIndex = capeSecond
-    ? 1
-    : coverage?.plan === 'B' &&
-        ['nairobi-confirm', 'nairobi-handover', 'nairobi-agreement-journal-free'].includes(step.id)
+  const iceSecond =
+    !!current.expedition &&
+    ((step.id === 'antarctica-reply' && current.expedition.plan === 'onboard') ||
+      (step.id === 'antarctica-revision' && current.expedition.outcome === 'onboard') ||
+      (step.id === 'antarctica-outcome' &&
+        (current.expedition.update !== 'cleared' || current.expedition.outcome === 'onboard')) ||
+      (step.id === 'antarctica-plan' && current.expedition.plan === 'onboard') ||
+      (step.id === 'antarctica-update' && current.expedition.update === 'pending'));
+  const modelIndex =
+    iceSecond || capeSecond
       ? 1
-      : 0;
+      : coverage?.plan === 'B' &&
+          ['nairobi-confirm', 'nairobi-handover', 'nairobi-agreement-journal-free'].includes(
+            step.id,
+          )
+        ? 1
+        : 0;
   const speakingReference =
     step.type === 'speak'
-      ? (capeOral && capeBranch) ||
+      ? (step.id === 'antarctica-audience-speak' && current.expedition?.outcome === 'onboard') ||
+        (capeOral && capeBranch) ||
         (exhibition && current.exhibitionPlan === 'B') ||
         (deskOral && coverage?.plan === 'B')
         ? step.acceptedPhrases![1]
@@ -449,6 +462,7 @@ export function TravelFlow({
         'new-zealand',
         'kenya',
         'south-africa',
+        'antarctica',
       ].includes(chapter.id) &&
         step.storyReply))
       ? travelStoryReply(step, current)
@@ -715,6 +729,7 @@ export function TravelFlow({
       'wellington-exhibition-journal-free',
       'nairobi-agreement-journal-free',
       'cape-edition-journal-free',
+      'antarctica-report-final-journal-free',
     ].includes(step.id) ||
       /\S[\s\S]*\n\s*\n[\s\S]*\S/.test(answer.text ?? '')) &&
     hasAnswer(answer, step.exercise);
@@ -759,7 +774,7 @@ export function TravelFlow({
     current.result ? (
       <View style={{ gap: 8 }}>
         {!current.result.correct &&
-          (!selfCheck || !!current.notebook) &&
+          (!selfCheck || !!current.notebook || !!current.expedition) &&
           !(scenarioTurn && current.result.communicationOnly) && (
             <Action
               journal
@@ -872,9 +887,15 @@ export function TravelFlow({
             : current.answer
         }
       />
-      {['tokyo', 'australia', 'singapore', 'new-zealand', 'kenya', 'south-africa'].includes(
-        chapter.id,
-      ) &&
+      {[
+        'tokyo',
+        'australia',
+        'singapore',
+        'new-zealand',
+        'kenya',
+        'south-africa',
+        'antarctica',
+      ].includes(chapter.id) &&
         (step.exercise.passage ||
           (step.exercise.projectEnglish && (!step.riskTurn || current.riskModel)) ||
           step.exercise.timelineEnglish ||
@@ -900,7 +921,8 @@ export function TravelFlow({
               if (
                 chapter.id === 'new-zealand' ||
                 chapter.id === 'kenya' ||
-                chapter.id === 'south-africa'
+                chapter.id === 'south-africa' ||
+                chapter.id === 'antarctica'
               ) {
                 void playSequence(phrase.split('\n\n'), undefined, {
                   purpose: 'grammar-example',
@@ -980,6 +1002,12 @@ export function TravelFlow({
           <Label style={{ flex: 1 }}>Retomamos donde lo dejaste. {mission.objective}</Label>
         </JournalLeaf>
       )}
+      {current.expedition &&
+        step.type !== 'teach' &&
+        step.type !== 'dialogue' &&
+        current.missionId !== 'antarctica-b2-check' && (
+          <ExpeditionLog book={current.expedition} study={!inline} step={step.id} />
+        )}
       {current.notebook && <CapeTownNotebook current={current} mission={mission} study={!inline} />}
       {coverage && !current.finished && step.id !== 'nairobi-choose' && (
         <JournalLeaf compact kind="notebook" style={s.recap}>
@@ -1495,7 +1523,8 @@ export function TravelFlow({
                       pause={
                         (chapter.id === 'new-zealand' ||
                           chapter.id === 'kenya' ||
-                          chapter.id === 'south-africa') &&
+                          chapter.id === 'south-africa' ||
+                          chapter.id === 'antarctica') &&
                         voiceState.status === 'playing'
                           ? pause
                           : undefined
@@ -1530,6 +1559,25 @@ export function TravelFlow({
                   </JournalLeaf>
                 )}
                 {responseContext}
+                {current.expedition && step.storyReplies && !current.result && (
+                  <View style={{ gap: 6 }}>
+                    {step.exercise.acceptedAnswers.map((text, i) => (
+                      <Button
+                        key={text}
+                        variant={answer.text === text ? 'primary' : 'secondary'}
+                        disabled={
+                          busy ||
+                          (step.id === 'antarctica-outcome' &&
+                            i === 0 &&
+                            current.expedition?.update !== 'cleared')
+                        }
+                        onPress={() => draft({ text })}
+                      >
+                        {text}
+                      </Button>
+                    ))}
+                  </View>
+                )}
                 <ExerciseInput
                   journal
                   inline={inline}
@@ -1639,7 +1687,8 @@ export function TravelFlow({
           chapter.id === 'australia' ||
           chapter.id === 'new-zealand' ||
           chapter.id === 'kenya' ||
-          chapter.id === 'south-africa') ? (
+          chapter.id === 'south-africa' ||
+          chapter.id === 'antarctica') ? (
         <View accessible={false} style={{ height: f.quiet.lineHeight }} />
       ) : null}
     </>

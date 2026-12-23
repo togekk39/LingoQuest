@@ -42,7 +42,7 @@ export function recordSourceExposure(
 ) {
   if (
     !item?.reviewedDigest ||
-    !['australia', 'new-zealand', 'kenya', 'south-africa'].includes(item.chapterId)
+    !['australia', 'new-zealand', 'kenya', 'south-africa', 'antarctica'].includes(item.chapterId)
   )
     return;
   const { step } = item;
@@ -52,11 +52,13 @@ export function recordSourceExposure(
     id:
       (item.chapterId === 'australia'
         ? 'sydney-'
-        : item.chapterId === 'south-africa'
-          ? 'cape-'
-          : item.chapterId === 'kenya'
-            ? 'nairobi-'
-            : 'wellington-') +
+        : item.chapterId === 'antarctica'
+          ? 'antarctica-'
+          : item.chapterId === 'south-africa'
+            ? 'cape-'
+            : item.chapterId === 'kenya'
+              ? 'nairobi-'
+              : 'wellington-') +
       kind +
       ':' +
       token +

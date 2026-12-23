@@ -412,6 +412,7 @@ export interface Progress {
   reviewCount: number;
   challengeProgress: ChallengeProgress[];
   travelStamps?: Record<string, string>;
+  antarcticaOutcome?: 'visit' | 'onboard';
 }
 export interface AttemptResult {
   correct: boolean;

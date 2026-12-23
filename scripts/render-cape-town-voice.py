@@ -21,7 +21,7 @@ def main():
     lexicon = render['PronunciationLexicon'](load(render['VOICE_ROOT'] / 'pronunciation.v1.json'))
     renderer = render['VoiceRenderer'](args.models, registry, lexicon)
     requests = load(args.inventory)
-    assert requests and all(row['chapterId'] == 'south-africa' for row in requests)
+    assert requests and all(row['chapterId'] in ('south-africa', 'antarctica') for row in requests)
     requests = [row for row in requests if not row.get('previousAssetSha256')]
     tokenizer = Tokenizer()
     prior = {}
