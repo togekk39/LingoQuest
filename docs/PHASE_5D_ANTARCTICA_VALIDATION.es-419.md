@@ -4,6 +4,8 @@
 
 La rama `codex/phase-5d-5e-antarctica` parte de `43505f153edf5d10f7a6ec187169eb8877c2ae9d`, la integración de [Ciudad del Cabo #53](https://github.com/togekk39/LingoQuest/pull/53). El [catálogo 57](../apps/mobile/public/chapter-packs/catalog-v57.json) cambia solo la Antártida. El [núcleo 7](../apps/mobile/public/chapter-packs/7/antarctica.json) conserva la tarjeta, el diálogo con Inez y la identidad de referencia originales. La [voz 3](../apps/mobile/public/chapter-packs/voice/antarctica/3.json) conserva los alias y recursos anteriores. [Mediciones de voz](PHASE_5D_ANTARCTICA_VOICE_QUALITY.json) · [Cobertura](PHASE_5D_VOICE_COVERAGE.json)
 
+La instalación de 6 513 652 bytes cubre 343/343 solicitudes de voz, incluidas 20/20 de escucha, sin depender de la voz del sistema. Las grabaciones del archivo y de la exposición duran 132,84 y 132,31 segundos. Los pares de documentos correspondientes tienen 327 y 325 palabras.
+
 ## Recorrido de revisión
 
 Sigue la invitación desde Ciudad del Cabo o abre la parada 20. Interpreta el protocolo y escucha la observación del equipo de campo. Aplaza ambos planes, pide una aclaración y contesta la objeción. El 7 de marzo elige un seguimiento simulado. La autorización expresa de la guía habilita la visita modificada al mediodía. Siempre puedes quedarte a bordo. Compara el mensaje de radio guardado con el informe de dos párrafos. Edítalo después de entregarlo y antes de continuar. Imagina otro pasado, aclara el anuncio y ensaya una decisión escolar.
@@ -16,9 +18,9 @@ Las seis lecciones canónicas incluyen 14 pasos de enseñanza y 49 ejercicios, e
 
 [Casos fijados en 0fbebb0a](../packages/offline-engine/test/antarctica-probes.ts) · [Ejecución](../packages/offline-engine/test/antarctica.test.ts) · [Recorridos en navegador](../tests/e2e/antarctica.spec.ts)
 
-- Validación inicial pendiente. P1–4, B1–4, R1–4, C1–4, A1–4 y E1–4.
-- A · 390 × 844, Ciudad del Cabo, informe restaurado y visita autorizada con 19 sellos previos. B · 360 × 740, actualización interrumpida, ruta pendiente, cierre a bordo y repetición. Estudio · aislamiento sin conexión, borrador guardado, escucha con ayuda y versión alternativa observada tras el plazo.
-- Ronda 1 · sin usar. Ronda 2 · sin usar. El límite abarca todas las revisiones.
+- Primera ejecución en `540fa71e` · 23/24. Con la corrección puntual **pasaron 24/24**. P1–4, B1–4, R1–4, C1–4, A1–4 y E1–4.
+- **3/3 pasaron en `540fa71e`** · A · 390 × 844, Ciudad del Cabo, informe restaurado y visita autorizada con 19 sellos previos. B · 360 × 740, actualización interrumpida, ruta pendiente, cierre a bordo y repetición. Estudio · aislamiento sin conexión, borrador guardado, escucha con ayuda y versión alternativa observada tras el plazo.
+- Ronda 1 · A4 intentó guardar sellos sin el registro opcional de Inicio. Se inicializó el caso de prueba con las dos paradas requeridas. A4 pasó por separado sin cambiar los criterios. La verificación curricular pasó para 24 unidades, 83 lecciones y 20 paradas. Se conservaron los resultados de los otros 23 casos y los tres recorridos. Ronda 2 · sin usar. El límite abarca todas las revisiones.
 - [CI y APK de desarrollo](https://github.com/togekk39/LingoQuest/actions?query=branch%3Acodex%2Fphase-5d-5e-antarctica) siguen la propuesta. Quedan pendientes la escucha en Android físico, la revisión lingüística humana, la calibración, los pilotos y la aceptación independiente. Esta evidencia cubre el capítulo y la evaluación.
 
 ## Reproducción de recursos

@@ -56,7 +56,7 @@ async function replay() {
   await engine.request(path);
   const data: OfflineState = JSON.parse(saved!);
   data.xp = 90;
-  data.travel!.stamps = { home: iso, kenya: iso };
+  data.travel = { completed: {}, stamps: { home: iso, kenya: iso } };
   data.chapterProgress!.kenya = { travel: { completed: {}, stamps: { kenya: iso } } };
   const entry = data.chapterProgress!.antarctica;
   entry.travel.stamps = { antarctica: iso };

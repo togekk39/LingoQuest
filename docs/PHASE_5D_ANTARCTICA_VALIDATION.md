@@ -4,6 +4,8 @@
 
 Branch `codex/phase-5d-5e-antarctica` starts at `43505f153edf5d10f7a6ec187169eb8877c2ae9d`, the merge of [Cape Town #53](https://github.com/togekk39/LingoQuest/pull/53). [Catalog 57](../apps/mobile/public/chapter-packs/catalog-v57.json) changes Antarctica only. [Core 7](../apps/mobile/public/chapter-packs/7/antarctica.json) keeps the original card, Inez dialogue and reference identity. [Voice 3](../apps/mobile/public/chapter-packs/voice/antarctica/3.json) retains the earlier aliases and assets. [Voice measurements](PHASE_5D_ANTARCTICA_VOICE_QUALITY.json) · [Coverage](PHASE_5D_VOICE_COVERAGE.json)
 
+The 6,513,652-byte installation covers 343/343 voice requests, including 20/20 listening items, without system speech. The archive and exhibition recordings last 132.84 and 132.31 seconds. The associated pairs of documents contain 327 and 325 words.
+
 ## Review route
 
 Follow the invitation from Cape Town or open stop 20. Interpret the protocol and listen to the field observation. Delay both plans, request clarification and answer your teammate. On March 7 select a simulated follow-up. The guide’s explicit clearance opens the revised visit at noon. Staying on board remains possible either way. Compare the saved radio message with the two-paragraph report. Edit after submission before continuing. Consider a different past, clarify the announcement and rehearse a school decision.
@@ -16,9 +18,9 @@ Teaching uses 14 instruction steps and 49 exercises including 18 guided, confirm
 
 [Frozen cases at 0fbebb0a](../packages/offline-engine/test/antarctica-probes.ts) · [Execution](../packages/offline-engine/test/antarctica.test.ts) · [Browser journeys](../tests/e2e/antarctica.spec.ts)
 
-- Initial focused validation pending. P1–4, B1–4, R1–4, C1–4, A1–4 and E1–4.
-- A · 390 × 844, Cape Town, restored report and authorized visit with 19 prior stamps. B · 360 × 740, interrupted upgrade, pending route, onboard ending and replay. Study · offline isolation, saved draft, assisted listening and observed alternate after the delay.
-- Round 1 · unused. Round 2 · unused. The limit spans all revisions.
+- Initial pass on `540fa71e` · 23/24. After the targeted repair **24/24 passed**. P1–4, B1–4, R1–4, C1–4, A1–4 and E1–4.
+- **3/3 passed on `540fa71e`** · A · 390 × 844, Cape Town, restored report and authorized visit with 19 prior stamps. B · 360 × 740, interrupted upgrade, pending route, onboard ending and replay. Study · offline isolation, saved draft, assisted listening and observed alternate after the delay.
+- Round 1 · A4 tried to set stamps on a missing optional Home record. Initialized the test fixture with the two required stops. A4 passed on its own with unchanged assertions. Curriculum verification passed for 24 units, 83 lessons and 20 stops. Reused the passing 23 probes and three journeys. Round 2 · unused. The limit spans all revisions.
 - [CI and development APK](https://github.com/togekk39/LingoQuest/actions?query=branch%3Acodex%2Fphase-5d-5e-antarctica) track the candidate. Physical Android listening, human language review, calibration, learner pilots and independent acceptance remain open. This evidence covers the chapter and exit.
 
 ## Asset reproduction
