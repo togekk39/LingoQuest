@@ -39,7 +39,7 @@ const modules: Record<Topic, Lesson> = {
     prerequisites: [
       'lq-wellington-reporting.attribute:r',
       'lq-hobart-risk.certainty:form',
-      'lq-cape-town-sources.passive:form',
+      'lq-nairobi-agreements.passive:form',
     ],
     words: [
       [
@@ -115,7 +115,7 @@ const modules: Record<Topic, Lesson> = {
     prerequisites: [
       'lq-cape-town-sources.source-quality:r',
       'lq-wellington-reporting.attribute:w',
-      'lq-cape-town-sources.mediate:s',
+      'lq-nairobi-agreements.mediate:s',
     ],
     words: [
       [

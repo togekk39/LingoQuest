@@ -549,7 +549,7 @@ const press = [
 
 export const capeTownChapter: TravelChapter = {
   id: 'south-africa',
-  revision: 8,
+  revision: 9,
   studySnapshots: true,
   title: 'Dos versiones de una salida',
   stamp: 'Ciudad del Cabo',

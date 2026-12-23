@@ -7,7 +7,7 @@
     "textOnlyChallengeItems": 124
   },
   "baselineCatalog": "catalog-v16.json",
-  "currentCatalog": "catalog-v55.json",
+  "currentCatalog": "catalog-v56.json",
   "scope": {
     "inventoryBasis": "playback occurrences by material, entry point, speaker, and text",
     "measuresAreStatic": true,
@@ -4810,20 +4810,20 @@
         }
       },
       "south-africa": {
-        "coreRevision": 8,
-        "materialRevision": 8,
-        "coreBytes": 760568,
+        "coreRevision": 9,
+        "materialRevision": 9,
+        "coreBytes": 760570,
         "embeddedClips": 0,
         "voiceAssets": 241,
         "voiceAssetIdentities": 245,
         "uniqueVoiceFiles": 235,
         "deliveryChunks": 6,
-        "totalDownloadBytes": 5526334,
+        "totalDownloadBytes": 5526339,
         "voicePack": {
           "id": "south-africa",
-          "revision": 3,
-          "sizeBytes": 183254,
-          "sha256": "1103c672bf02a3d57dc9e490f85e7485a579155afb61d9ba52d90c312d166024",
+          "revision": 4,
+          "sizeBytes": 183257,
+          "sha256": "3bdcdbb8d39e245368cd022257941fb79dd657fafb8c7cc1f070399a5436003a",
           "totalAssetBytes": 4582512
         }
       },

@@ -18,7 +18,7 @@ import { probes } from './cape-town-probes';
 
 const read = (path: string) =>
   readFileSync(new URL('../../../apps/mobile/' + path, import.meta.url), 'utf8');
-const pack = parseChapterPack(read('public/chapter-packs/8/south-africa.json'), 'south-africa');
+const pack = parseChapterPack(read('public/chapter-packs/9/south-africa.json'), 'south-africa');
 const bundle = JSON.parse(read('src/content/bundled-course.json'));
 const content: CourseData = { ...bundle.payload, courseVersion: bundle.manifest.version };
 const missions = pack.story!.chapter.missions as unknown as TravelMission[];
@@ -91,7 +91,7 @@ for (const [id, name, prompt, input, condition, outcome, credit, advance] of pro
       start.unifiedLearning.evidence.push({
         id: token + '-exposure',
         source: 'study',
-        materialVersion: 'south-africa:8',
+        materialVersion: 'south-africa:9',
         materialId: step.lessonId!,
         exerciseId: sourceId,
         contextId: sourceId,

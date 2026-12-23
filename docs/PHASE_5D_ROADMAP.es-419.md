@@ -148,7 +148,7 @@ La aventura y Aprender abren el mismo material revisado de bases. Los ID de lecc
 | 5D-5A.12 · B2 · Sídney | [Historial de confirmación, transcripciones y composición de cláusulas](PHASE_5D_SYDNEY_VALIDATION.es-419.md). Catálogo v51, núcleo 30 y Voz 13. Pendiente de revisión independiente. |
 | 5D-5B · B2 · Wellington | [Informes de campo y una propuesta medible](PHASE_5D_WELLINGTON_VALIDATION.es-419.md). Catálogo v53, núcleo 7 y voz 4. Revisión independiente pendiente. |
 | 5D-5C · B2 · Nairobi | [Turnos, consentimiento y un relevo](PHASE_5D_NAIROBI_VALIDATION.es-419.md). Catálogo v54, núcleo 7 y voz 3. Solo se autorizó Nairobi. Revisión independiente pendiente. |
-| 5D-5D · B2 · Ciudad del Cabo | [Dos versiones de una salida](PHASE_5D_CAPE_TOWN_VALIDATION.es-419.md). Catálogo v55, núcleo 8 y voz 3. Termina con la invitación a la Antártida. |
+| 5D-5D · B2 · Ciudad del Cabo | [Dos versiones de una salida](PHASE_5D_CAPE_TOWN_VALIDATION.es-419.md). Catálogo v56, núcleo 9 y voz 4. Termina con la invitación a la Antártida. |
 | 5D-5 · B2 | En pausa. La Antártida y la evaluación final independiente de B2 siguen pendientes. |
 | 5D-6 · Verificación final                  | Conciliar la matriz con la implementación y la evidencia de los 83 objetivos. Verificar la continuidad de la ruta, la compatibilidad de los paquetes y las afirmaciones de cada nivel del MCER de acuerdo con los descriptores de capacidad evaluados.                                                                                                                                                                                                                                                                       |
 

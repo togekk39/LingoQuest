@@ -364,9 +364,9 @@ async function main() {
     for (let version = catalogVersion - 1; version >= 1; version--) {
       const earlier = version === catalogVersion - 1 ? previousCatalog : await readCatalog(version);
       await verifyCatalog(earlier, false);
-      if (version >= 20 && version <= 54) {
+      if (version >= 20 && version <= 55) {
         const updated =
-          version === 54
+          version >= 54
             ? 'south-africa'
             : version === 53
               ? 'kenya'
@@ -399,6 +399,7 @@ async function main() {
               `${id}: changed in v${version + 1}`,
             );
       }
+      if (version === 55) await verifyVoiceCarryForward('south-africa', earlier, later);
       if (version >= 41 && version <= 50)
         await verifyVoiceCarryForward('australia', earlier, later);
       if (version === 39) await verifyVoiceCarryForward('tokyo', earlier, later);

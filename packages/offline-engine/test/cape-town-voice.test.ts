@@ -30,13 +30,22 @@ function release(version: number) {
 
 test('Cape Town keeps the original card, its recordings and the other destinations', () => {
   const { 'south-africa': old, ...prior } = catalog(54);
-  const { 'south-africa': current, ...next } = catalog(55);
+  const { 'south-africa': current, ...next } = catalog(56);
   assert.deepEqual(next, prior);
   const before = release(54);
-  const after = release(55);
+  const initial = release(55);
+  const after = release(56);
   assert.equal(after.pack.referenceRevision, old.revision);
-  assert.equal(current.revision, 8);
-  assert.equal(after.manifest.revision, 3);
+  assert.equal(initial.pack.revision, 8);
+  assert.equal(initial.manifest.revision, 3);
+  assert.equal(current.revision, 9);
+  assert.equal(after.manifest.revision, 4);
+  assert.deepEqual(after.manifest.assets, initial.manifest.assets);
+  assert.deepEqual(after.manifest.aliases, initial.manifest.aliases);
+  assert.deepEqual(after.manifest.chunks, initial.manifest.chunks);
+  assert.deepEqual(after.pack.story!.chapter.missions, initial.pack.story!.chapter.missions);
+  assert.deepEqual(after.pack.story!.practice, initial.pack.story!.practice);
+  assert.deepEqual(after.pack.story!.audit, initial.pack.story!.audit);
   assert.equal(
     sha256Hex(read('1/south-africa.json')),
     'eecf659e78d4eb4e8410271547b81257559ac4625e0c86101036901268462a57',
@@ -73,7 +82,7 @@ test('Cape Town keeps the original card, its recordings and the other destinatio
 });
 
 test('Cape Town resolves both publication plans, replies and all listening tasks from installed chunks', () => {
-  const { pack, manifest } = release(55);
+  const { pack, manifest } = release(56);
   const files = voicePackFiles(manifest);
   const installed = new Set<string>();
   for (const chunk of manifest.chunks!) {

@@ -148,7 +148,7 @@ The goals are unchanged. Story and Study open the same reviewed foundation mater
 | 5D-5A.12 · B2 · Sydney | [Confirmation history, transcript exposure and clause composition](PHASE_5D_SYDNEY_VALIDATION.md). Catalog v51, Core 30 and Voice 13. Independent review pending. |
 | 5D-5B · B2 · Wellington | [Field reports and a measurable proposal](PHASE_5D_WELLINGTON_VALIDATION.md). Catalog v53, Core 7 and Voice 4. Independent review pending. |
 | 5D-5C · B2 · Nairobi | [Shifts, consent and a handover](PHASE_5D_NAIROBI_VALIDATION.md). Catalog v54, Core 7 and Voice 3. Only Nairobi was authorized. Independent review pending. |
-| 5D-5D · B2 · Cape Town | [Two accounts of a ferry departure](PHASE_5D_CAPE_TOWN_VALIDATION.md). Catalog v55, Core 8 and Voice 3. Ends at the Antarctica invitation. |
+| 5D-5D · B2 · Cape Town | [Two accounts of a ferry departure](PHASE_5D_CAPE_TOWN_VALIDATION.md). Catalog v56, Core 9 and Voice 4. Ends at the Antarctica invitation. |
 | 5D-5 · B2 | On hold. Antarctica and the independent B2 exit remain pending. |
 | 5D-6 · Final verification         | Reconcile the matrix against implementation and evidence for all 83 goals. Check route continuity, pack compatibility and each CEFR band's claims against its assessed Can-do descriptors.                                                                                                                                                                                                                                      |
 
