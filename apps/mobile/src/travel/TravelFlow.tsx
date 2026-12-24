@@ -254,13 +254,16 @@ export function TravelFlow({
     step.response === 'personal-introduction';
   const personalSpelling = step.type === 'exercise' && step.response === 'personal-spelling';
   const nameTile = step.id === 'travel_hello_build';
-  const tokenLabel =
-    nameTile && playerName
-      ? (token: string) => (token === '[tu nombre]' ? playerName : token)
-      : undefined;
+  const exampleName = playerName ?? 'Ana';
+  const tokenLabel = nameTile
+    ? (token: string) => (token === '[tu nombre]' ? exampleName : token)
+    : undefined;
   const responseContext = (personalResponse || personalSpelling || nameTile) && (
     <View style={{ gap: 3 }}>
       <Text style={f.eyebrow}>Tu respuesta</Text>
+      {!playerName && !personalSpelling && (
+        <Label style={f.quiet}>Nombre de ejemplo: {exampleName}. Puedes usar el tuyo.</Label>
+      )}
       {!!playerName && !personalSpelling && <Label style={f.quiet}>Tu nombre: {playerName}</Label>}
       <Button
         variant="ghost"
@@ -276,10 +279,8 @@ export function TravelFlow({
     </View>
   );
   const Section = inline ? StoryActivity : Notebook;
-  const { play, playSequence, playDownloadedSequence, stop, speechMessage } = useChapterAudio(
-    chapter.id,
-    mission.authoredAudio,
-  );
+  const { play, playPersonal, playSequence, playDownloadedSequence, stop, speechMessage } =
+    useChapterAudio(chapter.id, mission.authoredAudio);
   const wordIndex = current.word ?? 0;
   const vocabulary = step.type === 'teach' ? travelStepVocabulary(mission, step) : [];
   const word = current.finished ? undefined : vocabulary[wordIndex];
@@ -299,11 +300,10 @@ export function TravelFlow({
   }
   const speakingText =
     step.type === 'speak'
-      ? personalResponse && playerName
-        ? `${step.phrase} ${playerName}.`
+      ? personalResponse
+        ? `${step.phrase} ${exampleName}.`
         : step.phrase
       : '';
-  const speakingTemplate = personalResponse && !playerName;
   const openSpeech =
     step.type === 'speak' &&
     !step.response &&
@@ -627,18 +627,21 @@ export function TravelFlow({
 
   const inlineAdvance = current.finished || step.type === 'dialogue';
   const progress = current.finished ? 1 : (current.step + 1) / mission.steps.length;
+  const introductionAudio = nameTile
+    ? `I am ${exampleName}.`
+    : personalResponse && current.answer.text?.trim();
   const feedback = !prerequisiteBlocked && step.type === 'exercise' && current.result && (
     <View ref={feedbackView} collapsable={false} style={{ gap: 8 }}>
       <AnswerFeedback
         result={
           selfCheck
             ? { ...current.result, acceptedAnswer: step.exercise.acceptedAnswers[0] }
-            : tokenLabel
+            : tokenLabel || personalResponse
               ? {
                   ...current.result,
                   acceptedAnswer: current.result.acceptedAnswer?.replace(
                     '[tu nombre]',
-                    () => playerName!,
+                    () => exampleName,
                   ),
                 }
               : current.result
@@ -651,6 +654,16 @@ export function TravelFlow({
             : current.answer
         }
       />
+      {current.result.correct && !!introductionAudio && (
+        <Button
+          variant="secondary"
+          icon={Volume2}
+          disabled={busy}
+          onPress={() => void playPersonal(introductionAudio)}
+        >
+          Escuchar mi presentación
+        </Button>
+      )}
       {storyReply && (
         <View testID="travel-story-reply" style={s.dialogue}>
           <StorySpeaker name={storyReply.speaker} portrait={portraits?.[storyReply.speaker]} />
@@ -982,18 +995,19 @@ export function TravelFlow({
               allowSystemRecognition={
                 step.speech ? !!step.speech.allowSystemRecognition : openSpeech || undefined
               }
-              authoredAudio={mission.authoredAudio}
+              authoredAudio={!personalResponse && mission.authoredAudio}
               evidenceScope={{
                 source: inline ? 'story' : 'study',
                 materialId: mission.id,
                 itemId: step.id,
               }}
-              displayText={speakingTemplate ? `${speakingText} [tu nombre].` : undefined}
               onDone={(practice) => {
                 if (practice) void act({ action: 'speak', token: current.token, practice });
                 else advance();
               }}
-              onPlay={() => void play(speakingText, true)}
+              onPlay={() =>
+                void (personalResponse ? playPersonal(speakingText) : play(speakingText, true))
+              }
               onStopReference={stop}
               acceptedPhrases={step.acceptedPhrases}
               exampleLabel={step.exampleLabel}

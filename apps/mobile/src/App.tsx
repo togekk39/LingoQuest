@@ -486,27 +486,31 @@ function AppContent({ onMotionPreference }: { onMotionPreference: (value: boolea
     setFlow(null);
     setMission(value.active);
   }
-  function startMission(id: string, askName = false) {
+  function startMission(id: string, askName = id === chapter.missions[0].id) {
     if (starting) return;
     setStarting(true);
     void openMission(id, travel, askName)
       .catch((e) => setNotice(e.message))
       .finally(() => setStarting(false));
   }
-  async function finishWelcome(choice: WelcomeChoice, journey: TravelState) {
+  async function finishWelcome(choice: WelcomeChoice, journey: TravelState, name?: string) {
+    if (name && name !== playerName) journey = await updateTravel({ action: 'practiceName', name });
     await localSettings.set('onboarded', true);
     if (choice === 'adventure') await openStory(journey);
     if (choice === 'placement') setFlow('placement');
     setWelcome(false);
   }
-  async function chooseWelcome(choice: WelcomeChoice) {
+  async function chooseWelcome(choice: WelcomeChoice, name?: string) {
     if (starting) return;
-    if (choice !== 'explore' && askForOrigin(travel, (saved) => finishWelcome(choice, saved))) {
+    if (
+      choice !== 'explore' &&
+      askForOrigin(travel, (saved) => finishWelcome(choice, saved, name))
+    ) {
       return;
     }
     setStarting(true);
     try {
-      await finishWelcome(choice, travel);
+      await finishWelcome(choice, travel, name);
     } catch (e) {
       setNotice((e as Error).message);
       setWelcome(false);
@@ -774,10 +778,11 @@ function AppContent({ onMotionPreference }: { onMotionPreference: (value: boolea
   if (welcome && !loading && !error && !chapterTransfer)
     return withSheets(
       <TravelWelcome
+        initialName={playerName}
         busy={starting}
-        onAdventure={() => void chooseWelcome('adventure')}
-        onAssessment={() => void chooseWelcome('placement')}
-        onClose={() => void chooseWelcome('explore')}
+        onAdventure={(name) => void chooseWelcome('adventure', name)}
+        onAssessment={(name) => void chooseWelcome('placement', name)}
+        onClose={(name) => void chooseWelcome('explore', name)}
       />,
     );
 

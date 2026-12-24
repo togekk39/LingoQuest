@@ -9,7 +9,7 @@ import {
 } from '../features/offlineSpeech';
 import { audioClips } from './audioClips';
 
-type AudioCue = { phrase: string; slower?: boolean; downloaded?: true };
+type AudioCue = { phrase: string; slower?: boolean; downloaded?: true; personal?: true };
 
 export function useChapterAudio(chapterId = 'home', authoredAudio = false) {
   const player = useClipPlayer();
@@ -39,13 +39,13 @@ export function useChapterAudio(chapterId = 'home', authoredAudio = false) {
         player.stop();
         await stopOfflineSpeech();
         const savedPreferences = await getSpeechPreferences();
-        for (const [index, { phrase, slower, downloaded }] of cues.entries()) {
+        for (const [index, { phrase, slower, downloaded, personal }] of cues.entries()) {
           if (signal.aborted) return;
           onSelect?.(index);
           const preferences = slower
             ? { ...savedPreferences, rate: Math.max(0.55, (savedPreferences.rate ?? 1) * 0.75) }
             : savedPreferences;
-          if (authoredAudio || downloaded) {
+          if (!personal && (authoredAudio || downloaded)) {
             const clip =
               (await getAvailableChapterAudio(chapterId, phrase)) ??
               (chapterId === 'home' ? audioClips[phrase] : undefined);
@@ -109,6 +109,10 @@ export function useChapterAudio(chapterId = 'home', authoredAudio = false) {
       playSequence([phrase], undefined, useBundledIfUnavailable, onPlayed),
     [playSequence],
   );
+  const playPersonal = useCallback(
+    (phrase: string) => playCues([{ phrase, personal: true }]),
+    [playCues],
+  );
   const playDownloadedSequence = useCallback(
     (keys: readonly string[]) => playCues(keys.map((phrase) => ({ phrase, downloaded: true }))),
     [playCues],
@@ -124,5 +128,13 @@ export function useChapterAudio(chapterId = 'home', authoredAudio = false) {
     setSpeechMessage('');
     void stopOfflineSpeech();
   }, [player]);
-  return { play, playSequence, playDownloadedSequence, playDialogueRequest, stop, speechMessage };
+  return {
+    play,
+    playPersonal,
+    playSequence,
+    playDownloadedSequence,
+    playDialogueRequest,
+    stop,
+    speechMessage,
+  };
 }
