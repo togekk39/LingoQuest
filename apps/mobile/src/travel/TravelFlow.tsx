@@ -307,6 +307,10 @@ export function TravelFlow({
     </View>
   );
   const Section = inline ? StoryActivity : Notebook;
+  const playback = useChapterAudio(
+    chapter.id,
+    step.type === 'dialogue' ? mission.id : current.token,
+  );
   const {
     play,
     playSequence,
@@ -317,7 +321,7 @@ export function TravelFlow({
     speechMessage,
     speed,
     state: voiceState,
-  } = useChapterAudio(chapter.id, `${current.token}:${current.word ?? 0}`);
+  } = playback;
   const wordIndex = current.word ?? 0;
   const vocabulary = step.type === 'teach' ? travelStepVocabulary(mission, step) : [];
   const word = current.finished ? undefined : vocabulary[wordIndex];
@@ -1005,11 +1009,7 @@ export function TravelFlow({
       {!current.finished &&
         !prerequisiteBlocked &&
         (word || dialogueAudio || step.type === 'teach' || replyReady) && (
-          <PlaybackSpeedControl
-            key={`${current.token}:${wordIndex}`}
-            speed={speed}
-            disabled={busy}
-          />
+          <PlaybackSpeedControl speed={speed} disabled={busy} />
         )}
       {returning && (
         <JournalLeaf compact kind="notebook" style={s.recap}>
@@ -1662,7 +1662,7 @@ export function TravelFlow({
                 if (practice) void act({ action: 'speak', token: current.token, practice });
                 else advance();
               }}
-              onStopReference={stop}
+              playback={playback}
               acceptedPhrases={
                 exhibition || deskOral || capeOral ? [speakingReference] : step.acceptedPhrases
               }
@@ -1696,7 +1696,7 @@ export function TravelFlow({
       </View>
       {inline && feedback}
       {(inline || inlineAdvance) && footer}
-      {speechMessage ? (
+      {speechMessage && step.type !== 'speak' ? (
         <Text accessibilityRole="alert" style={f.quiet}>
           {speechMessage}
         </Text>

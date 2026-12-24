@@ -1,13 +1,80 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { ChevronDown } from 'lucide-react-native';
 import { useTheme } from '../theme';
 import { PLAYBACK_RATES, playbackRateLabels, type PlaybackRate } from './tts/playbackRates';
-import type { PlaybackSpeed } from './voicePlayback';
+import type { PlaybackSpeed } from './usePlaybackSpeed';
+
+type OptionsProps = {
+  value: PlaybackRate;
+  onSelect: (rate: PlaybackRate) => void;
+  rates?: readonly PlaybackRate[];
+  disabled?: boolean;
+  layout: 'settings' | 'menu';
+};
+
+export function PlaybackSpeedOptions({
+  value,
+  onSelect,
+  rates = PLAYBACK_RATES,
+  disabled,
+  layout,
+}: OptionsProps) {
+  const { colors } = useTheme();
+  const settings = layout === 'settings';
+  return (
+    <View
+      accessibilityRole="radiogroup"
+      accessibilityLabel={settings ? 'Velocidad de pronunciación' : 'Velocidad de reproducción'}
+      style={
+        settings
+          ? { flexDirection: 'row', flexWrap: 'wrap', gap: 8 }
+          : {
+              alignSelf: 'flex-start',
+              borderWidth: 1,
+              borderColor: colors.line,
+              borderRadius: 12,
+              padding: 4,
+              marginTop: 4,
+              backgroundColor: colors.paper,
+            }
+      }
+    >
+      {rates.map((rate) => (
+        <Pressable
+          key={rate}
+          accessibilityRole="radio"
+          accessibilityLabel={`${settings ? 'Velocidad' : playbackRateLabels[rate]} ${rate}×`}
+          accessibilityState={{ checked: rate === value, disabled }}
+          aria-checked={rate === value}
+          disabled={disabled}
+          onPress={() => onSelect(rate)}
+          style={{
+            justifyContent: 'center',
+            paddingHorizontal: 12,
+            minHeight: 44,
+            borderRadius: settings ? 10 : 8,
+            backgroundColor: rate === value ? colors.mint : colors.paper,
+          }}
+        >
+          <Text
+            style={
+              settings
+                ? { color: colors.teal, fontFamily: 'ManropeBold', fontSize: 12 }
+                : { color: colors.ink }
+            }
+          >
+            {rate}× · {playbackRateLabels[rate]}
+          </Text>
+        </Pressable>
+      ))}
+    </View>
+  );
+}
 
 export function PlaybackSpeedControl({
   speed,
-  rates = PLAYBACK_RATES,
+  rates,
   disabled,
 }: {
   speed: PlaybackSpeed;
@@ -16,6 +83,7 @@ export function PlaybackSpeedControl({
 }) {
   const { colors } = useTheme();
   const [open, setOpen] = useState(false);
+  useEffect(() => setOpen(false), [speed.activityKey]);
 
   return (
     <View>
@@ -40,43 +108,15 @@ export function PlaybackSpeedControl({
         <ChevronDown size={15} color={colors.teal} />
       </Pressable>
       {open && !disabled && (
-        <View
-          accessibilityRole="radiogroup"
-          accessibilityLabel="Velocidad de reproducción"
-          style={{
-            alignSelf: 'flex-start',
-            borderWidth: 1,
-            borderColor: colors.line,
-            borderRadius: 12,
-            padding: 4,
-            marginTop: 4,
-            backgroundColor: colors.paper,
+        <PlaybackSpeedOptions
+          layout="menu"
+          value={speed.rate}
+          rates={rates}
+          onSelect={(rate) => {
+            speed.select(rate);
+            setOpen(false);
           }}
-        >
-          {rates.map((rate) => (
-            <Pressable
-              key={rate}
-              accessibilityRole="radio"
-              accessibilityLabel={`${playbackRateLabels[rate]} ${rate}×`}
-              accessibilityState={{ checked: rate === speed.rate }}
-              onPress={() => {
-                speed.select(rate);
-                setOpen(false);
-              }}
-              style={{
-                justifyContent: 'center',
-                paddingHorizontal: 12,
-                minHeight: 44,
-                borderRadius: 8,
-                backgroundColor: rate === speed.rate ? colors.mint : colors.paper,
-              }}
-            >
-              <Text style={{ color: colors.ink }}>
-                {rate}× · {playbackRateLabels[rate]}
-              </Text>
-            </Pressable>
-          ))}
-        </View>
+        />
       )}
     </View>
   );

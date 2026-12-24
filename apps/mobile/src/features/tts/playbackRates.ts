@@ -1,5 +1,6 @@
 export const PLAYBACK_RATES = [0.6, 0.75, 0.9, 1, 1.25] as const;
 export type PlaybackRate = (typeof PLAYBACK_RATES)[number];
+export const DEFAULT_PLAYBACK_RATE = 1;
 export const SUPPORTED_LISTENING_RATES = [0.6, 0.75, 0.9, 1] as const;
 export type SupportedListeningRate = (typeof SUPPORTED_LISTENING_RATES)[number];
 

@@ -298,6 +298,10 @@ test('the system fallback is opt-in and packaged examples still use the saved pl
   await openLessons(page);
   await click(page, 'Continuar');
   expect(await speechCalls()).toEqual([]);
+  await click(page, 'Velocidad de reproducción 1×');
+  await page.getByRole('radio', exact('Muy lenta 0.6×')).click();
+  await click(page, 'Escuchar: Hi');
+  await expect.poll(lastRate).toBe(0.6);
   await click(page, 'Configuración de voz');
   const fallback = page.getByRole('switch', exact('Permitir voz del sistema como respaldo'));
   await expect(fallback).not.toBeChecked();
@@ -410,7 +414,7 @@ test('optional textbook references prefer recordings and use only opted-in local
     .click();
   await expect.poll(speechCalls).toEqual([
     { text: grammar, voice: 'local-us', language: 'en-US', rate: 0.6 },
-    { text: vocabulary, voice: 'local-us', language: 'en-US', rate: 0.75 },
+    { text: vocabulary, voice: 'local-us', language: 'en-US', rate: 0.6 },
   ]);
 
   await page.evaluate(() => {

@@ -40,7 +40,11 @@ export default function MissionsFlow({
   const [missions, setMissions] = useState<Mission[]>([]);
   const [selected, setSelected] = useState<Mission | null>(null);
   const [step, setStep] = useState<MissionStep | null>(null);
-  const { playOffline, speechMessage, speed } = useOfflineSpeech('home', 'reference', step?.id);
+  const { playOffline, speechMessage, stop, speed } = useOfflineSpeech(
+    'home',
+    'reference',
+    selected?.id,
+  );
   const [history, setHistory] = useState<Exchange[]>([]);
   const [done, setDone] = useState(false);
   const [started, setStarted] = useState(false);
@@ -73,6 +77,7 @@ export default function MissionsFlow({
     };
   }, [missionId]);
   function start(mission: Mission) {
+    stop();
     setSelected(mission);
     setStep(mission.steps[0] ?? null);
     setHistory([]);
@@ -81,6 +86,7 @@ export default function MissionsFlow({
   }
   function respond(option: MissionStep['options'][number]) {
     if (!step || !selected) return;
+    stop();
     setHistory([
       ...history,
       { speaker: step.speaker, prompt: step.promptEn, response: option.text },
@@ -110,7 +116,7 @@ export default function MissionsFlow({
         ) : undefined
       }
     >
-      {started && !!step && !done && <PlaybackSpeedControl key={step.id} speed={speed} />}
+      {started && !!step && <PlaybackSpeedControl speed={speed} />}
       {!!speechMessage && (
         <Text accessibilityRole="alert" style={f.quiet}>
           {speechMessage}

@@ -71,6 +71,7 @@ import { TravelPlacementFlow } from './travel/TravelPlacementFlow';
 import { TravelGrammar, TravelGuide, TravelPronunciation } from './travel/TravelGuide';
 import { JournalBrand, JournalLeaf, PaperEdge, PaperGrain, PaperInput } from './Journal';
 import { SpeechSettings } from './features/SpeechSettings';
+import { getSpeechPreferences } from './features/usePlaybackSpeed';
 import { MotionProvider, useReducedMotion } from './motion';
 
 const tabs = [
@@ -250,7 +251,7 @@ function AppContent({ onMotionPreference }: { onMotionPreference: (value: boolea
     let active = true;
     void (async () => {
       try {
-        const current = await getCurrentChapter();
+        const [current] = await Promise.all([getCurrentChapter(), getSpeechPreferences()]);
         const ready = await restoreDownloadedContent();
         if (active) {
           setHomeReady(ready);

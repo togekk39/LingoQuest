@@ -21,7 +21,8 @@ import {
 } from './offlineSpeech';
 import { openDeviceSpeechSettings } from './tts/deviceSpeech';
 import { useVoicePlayback } from './voicePlayback';
-import { PLAYBACK_RATES, playbackRateLabels } from './tts/playbackRates';
+import { PlaybackSpeedOptions } from './PlaybackSpeedControl';
+import { DEFAULT_PLAYBACK_RATE } from './tts/playbackRates';
 import { DEFAULT_SPEECH_PREFERENCES, type OfflineVoice, type SpeechPreferences } from './tts/types';
 import {
   cancelChapterDownload,
@@ -198,32 +199,12 @@ export function SpeechSettings({
           : 'Actualizar o volver a descargar el audio'}
       </Button>
       <Label>Velocidad de pronunciación</Label>
-      <View
-        accessibilityRole="radiogroup"
-        accessibilityLabel="Velocidad de pronunciación"
-        style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}
-      >
-        {PLAYBACK_RATES.map((rate) => (
-          <Pressable
-            key={rate}
-            accessibilityRole="radio"
-            accessibilityLabel={`Velocidad ${rate}×`}
-            accessibilityState={{ checked: preferences.rate === rate, disabled: busy }}
-            aria-checked={preferences.rate === rate}
-            disabled={busy}
-            onPress={() => choose({ rate })}
-            style={{
-              padding: 12,
-              borderRadius: 10,
-              backgroundColor: preferences.rate === rate ? C.mint : C.paper,
-            }}
-          >
-            <Text style={{ color: C.teal, fontFamily: 'ManropeBold', fontSize: 12 }}>
-              {rate}× · {playbackRateLabels[rate]}
-            </Text>
-          </Pressable>
-        ))}
-      </View>
+      <PlaybackSpeedOptions
+        layout="settings"
+        value={preferences.rate ?? DEFAULT_PLAYBACK_RATE}
+        disabled={busy}
+        onSelect={(rate) => choose({ rate })}
+      />
       <View style={{ gap: 8 }}>
         <Pressable
           accessibilityRole="switch"

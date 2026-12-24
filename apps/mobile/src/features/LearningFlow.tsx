@@ -59,16 +59,8 @@ export default function LearningFlow({
     reviewAt: null,
   });
   const [checkpoint, setCheckpoint] = useState(fresh);
-  const {
-    playOffline,
-    speechMessage,
-    stop: stopAudio,
-    speed,
-  } = useOfflineSpeech(
-    chapterId,
-    'reference',
-    `${lessonId}:${checkpoint.stage}:${checkpoint.vocabulary}`,
-  );
+  const playback = useOfflineSpeech(chapterId, 'reference', `${lessonId}:${checkpoint.stage}`);
+  const { playOffline, speechMessage, stop: stopAudio, speed } = playback;
   const latest = useRef(checkpoint);
   const [result, setResult] = useState<AttemptResult | null>(null);
   const writeCount = useRef(0);
@@ -394,9 +386,7 @@ export default function LearningFlow({
         ) : null
       }
     >
-      {audioText && (
-        <PlaybackSpeedControl key={`${stagePosition}:${vocabularyPosition}`} speed={speed} />
-      )}
+      {audioText && <PlaybackSpeedControl speed={speed} />}
       {loading && (
         <View style={{ alignItems: 'center', paddingVertical: 70, gap: 20 }}>
           <ActivityIndicator color={palette.teal} size="large" />
@@ -503,6 +493,7 @@ export default function LearningFlow({
             <>
               <SpeakingPanel
                 text={lesson.speakingText}
+                playback={playback}
                 chapterId={chapterId}
                 allowSystemRecognition
                 evidenceScope={{

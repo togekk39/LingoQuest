@@ -236,7 +236,7 @@ export function StoryAdventure({
   const nextDestination = route.find(({ id }) => id === handoff?.destinationId);
   const { play, stop, playDialogueRequest, speechMessage, speed } = useChapterAudio(
     chapter.id,
-    turn,
+    dialogue ? scene.id : undefined,
   );
   const lesson = useRef<TravelFlowHandle>(null);
   const [guideAnchor, setGuideAnchor] = useState<View | null>(null);
@@ -339,7 +339,7 @@ export function StoryAdventure({
       true,
     );
     return stop;
-  }, [dialogueAudio, dialogueCharacter, dialogueId, dialoguePurpose, play, stop]);
+  }, [dialogueAudio, dialogueCharacter, dialogueId, dialoguePurpose, play, stop, turn]);
 
   useEffect(() => {
     if (dialogueAudio && translationsVisible) translatedDialogueTurn.current = turn;

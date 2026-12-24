@@ -81,6 +81,7 @@ export function ListeningPlaybackControls({
         {supported ? (
           <PlaybackSpeedControl
             speed={{
+              activityKey: speed.activityKey,
               rate: helpRate,
               select: (value) => {
                 const next = supportedListeningRate(value);
