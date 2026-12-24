@@ -141,6 +141,7 @@ import {
   exactRpgReferences,
   formalDefinitions,
   formalTeachingKeys,
+  isRetainedChapterDefinition,
   preparationId,
   recordReviewInstruction,
   reviewPrerequisites,
@@ -462,7 +463,11 @@ function reviewedAdventure(
   const introducedIds = new Set(auditDefinitions.map(({ id }) => canonicalLearningId(id)));
   const audit =
     introducedIds.size === auditDefinitions.length &&
-    [...introducedIds].every((id) => !knownIds.has(id)) &&
+    auditDefinitions.every(
+      (entry) =>
+        !knownIds.has(canonicalLearningId(entry.id)) ||
+        (!existingDefinitions.has(entry.id) && isRetainedChapterDefinition(chapter.id, entry)),
+    ) &&
     chapter.missions.every(
       ({ scenario }) =>
         !scenario ||

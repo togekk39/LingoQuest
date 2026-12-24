@@ -41,6 +41,24 @@ export type ReviewInstruction = {
 };
 export type FormalDefinition = RpgFormalDefinition;
 
+// Mexico published this textbook definition before Home shared its "am" evidence.
+// México publicó esta definición del libro antes de compartir la evidencia de "am" con Casa.
+const publishedMexicoAm = {
+  id: 'form.u01_l01.1',
+  kind: 'lexical',
+  labelEs: 'soy (con I)',
+  forms: ['am'],
+  examples: [{ en: 'am', es: 'soy (con I)' }],
+} satisfies FormalDefinition;
+
+export function isRetainedChapterDefinition(chapterId: string, definition: FormalDefinition) {
+  return (
+    chapterId === 'mexico' &&
+    definition.id === publishedMexicoAm.id &&
+    canonicalStringify(definition) === canonicalStringify(publishedMexicoAm)
+  );
+}
+
 export function rpgTeachingDigest(
   step: Extract<TravelStep, { type: 'teach' }>,
   visibleWords: readonly TravelVocabulary[],

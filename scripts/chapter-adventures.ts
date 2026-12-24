@@ -126,7 +126,7 @@ import homeReview from '../content/source/home-foundation-rpg-review.json';
 import { mexicoChallengePools } from '../content/source/mexico-challenges';
 import { mexicoChapter, mexicoPractice } from '../content/source/mexico-missions';
 import { mexicoAdventure } from '../content/source/mexico-story';
-import { mexicoLearningDefinitions, mexicoRefs } from '../content/source/mexico-prerequisites';
+import { mexicoLearningDefinitions } from '../content/source/mexico-prerequisites';
 import { mexicoChallengeReviews } from '../content/source/prerequisites/mexico-challenges';
 import mexicoReview from '../content/source/mexico-rpg-review.json';
 import {
@@ -175,6 +175,7 @@ import { menuScenarioPhrases } from '../packages/offline-engine/src/scenario';
 import cartagenaReview from '../content/source/cartagena-rpg-review.json';
 import {
   formalDefinitions,
+  isRetainedChapterDefinition,
   teachingReferenceKey,
 } from '../packages/offline-engine/src/learning-prerequisites';
 import { canonicalLearningId } from '../packages/offline-engine/src/learning-registry';
@@ -201,7 +202,6 @@ function portableDefinitions(
   practice: readonly TravelExerciseStep[],
   localLessonIds: readonly string[],
   audit: RpgAdventureAudit,
-  retainedDefinitionIds: readonly string[] = [],
 ) {
   const local = formalDefinitions({
     lessons: Object.fromEntries(localLessonIds.map((id) => [id, courseLessons[id]])),
@@ -227,10 +227,18 @@ function portableDefinitions(
     ...[...new Set(references.map(({ id }) => id))].flatMap((id) => {
       const definition = reviewed.get(id);
       if (local.has(id) || authored.has(id) || !definition) return [];
+      const { kind, labelEs, forms, examples } = definition;
+      const portable = {
+        id,
+        kind,
+        labelEs,
+        forms,
+        examples: examples.length ? examples : forms.map((en) => ({ en, es: labelEs })),
+      };
       const canonical = local.get(canonicalLearningId(id));
       if (
         canonical &&
-        !retainedDefinitionIds.includes(id) &&
+        !isRetainedChapterDefinition(chapter.id, portable) &&
         definition.forms.every((form) =>
           canonical.forms.some(
             (localForm) =>
@@ -240,16 +248,7 @@ function portableDefinitions(
         )
       )
         return [];
-      const { kind, labelEs, forms, examples } = definition;
-      return [
-        {
-          id,
-          kind,
-          labelEs,
-          forms,
-          examples: examples.length ? examples : forms.map((en) => ({ en, es: labelEs })),
-        },
-      ];
+      return [portable];
     }),
   ];
 }
@@ -369,9 +368,6 @@ export const mexicoStory = {
         ...mexicoSupportingLessonIds,
       ],
       mexicoAudit,
-      // Mexico shipped the textbook form before Home shared its learning evidence.
-      // México publicó la forma del libro antes de compartir su evidencia con Casa.
-      [mexicoRefs.am.id],
     ),
   },
 };

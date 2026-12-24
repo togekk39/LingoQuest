@@ -198,6 +198,35 @@ const storyPath = '/v1/story?chapter=mexico';
 const travelPath = '/v1/travel?chapter=mexico&source=story';
 const reviewPath = '/v1/reviews/quick?source=unified&chapter=mexico&mission=market';
 
+test('Mexico keeps its published am definition but rejects a changed meaning or form', async () => {
+  const released = parseChapterPack(
+    readFileSync(
+      new URL('../../../apps/mobile/public/chapter-packs/9/mexico.json', import.meta.url),
+      'utf8',
+    ),
+    'mexico',
+  );
+  const am = released.story?.audit?.definitions.find(({ id }) => id === 'form.u01_l01.1');
+  assert.ok(am);
+  for (const definition of [am, { ...am, labelEs: 'hora' }, { ...am, forms: ['are'] }]) {
+    const candidate = structuredClone(story);
+    candidate.audit!.definitions = [definition];
+    const engine = device(candidate).open();
+    const entry = await engine.request<StoryResponse>(storyPath);
+    const started = await engine.request<StoryResponse>(storyPath, {
+      action: 'interact',
+      hotspotId: 'begin',
+      turn: entry.story.turn,
+    });
+    const next = await engine.request<TravelState>(travelPath, {
+      action: 'advance',
+      token: started.travel.active!.token,
+    });
+    assert.equal(next.active?.stepId, marketExercise.id);
+    assert.equal(!!next.active?.prerequisiteUnavailable, definition !== am);
+  }
+});
+
 test('installed adventures resume separately and share precise writing evidence with adaptive review', async () => {
   const { open, enable, state } = device();
   enable(false);
