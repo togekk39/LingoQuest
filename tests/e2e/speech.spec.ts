@@ -576,12 +576,18 @@ test('failed or cancelled assessment playback never records listening', async ({
   await click(page, 'Escuchar el saludo de Sam');
   await expect.poll(async () => (await events()).at(-1)).toEqual({ status: 'started', rate: 1 });
   await click(page, 'Configuración de voz');
+  await page.getByRole('radio', exact('Velocidad 0.75×')).click();
+  await page.getByRole('switch', exact('Permitir voz del sistema como respaldo')).click();
+  await click(page, 'Guardar configuración de voz');
+  await expect(page.getByText('Configuración de voz guardada en este dispositivo.')).toBeVisible();
   await click(page, 'Cerrar configuración');
+  await expect(page.getByRole('button', exact('Velocidad de reproducción 0.75×'))).toBeVisible();
   expect(await heard()).toBe(false);
   await page.evaluate(() => {
     (window as any).__stimulusMode = 'play';
-    localStorage.setItem('lq_setting:speech', JSON.stringify({ rate: 0.75, systemFallback: true }));
   });
+  await click(page, 'Comprobar mi comprensión');
+  await expect(page.getByText('1× · Velocidad normal')).toBeVisible();
   await capture(page, 'phase-5d-d-independent-listening');
   await click(page, 'Escuchar el saludo de Sam');
   await expect.poll(heard).toBe(true);

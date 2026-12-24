@@ -41,7 +41,7 @@ export async function saveSpeechPreferences(value: SpeechPreferences) {
 }
 
 export function usePlaybackSpeed(activityKey: string, restart: (rate: PlaybackRate) => void) {
-  const [defaultRate, setDefaultRate] = useState(savedRate);
+  const [preference, setPreference] = useState({ rate: savedRate, revision });
   const [selection, setSelection] = useState<{ activityKey: string; rate: PlaybackRate }>();
   const selected = useRef(selection);
 
@@ -49,7 +49,7 @@ export function usePlaybackSpeed(activityKey: string, restart: (rate: PlaybackRa
     const reset = (rate: PlaybackRate) => {
       selected.current = undefined;
       setSelection(undefined);
-      setDefaultRate(rate);
+      setPreference({ rate, revision });
     };
     listeners.add(reset);
     const refresh = () => void getSpeechPreferences().catch(() => {});
@@ -78,8 +78,10 @@ export function usePlaybackSpeed(activityKey: string, restart: (rate: PlaybackRa
   }, [activityKey]);
 
   const speed: PlaybackSpeed = {
-    activityKey,
-    rate: selection?.activityKey === activityKey ? selection.rate : defaultRate,
+    // Saving even the same default clears temporary choices in nested controls.
+    // Guardar la misma velocidad también borra las opciones temporales de los controles anidados.
+    activityKey: `${activityKey}:${preference.revision}`,
+    rate: selection?.activityKey === activityKey ? selection.rate : preference.rate,
     select(rate) {
       selected.current = { activityKey, rate };
       setSelection(selected.current);
