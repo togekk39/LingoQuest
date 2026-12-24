@@ -164,6 +164,14 @@ export async function readPlazaExample(page: Page, phrase: string) {
   await click(page, 'Probar en la historia');
 }
 
+export async function enterPracticeName(page: Page, name: string) {
+  await click(page, 'Escribir mi nombre');
+  const input = page.getByRole('textbox', exact('Tu nombre'));
+  await input.fill(name);
+  await click(page, 'Guardar nombre');
+  await expect(input).toBeHidden();
+}
+
 export async function learnFirstPerson(page: Page, name = '[tu nombre]') {
   await answerTravelChoice(page, 'travel_hello_recognize', 'Hola');
   await click(page, 'Hi!');
@@ -174,9 +182,7 @@ export async function learnFirstPerson(page: Page, name = '[tu nombre]') {
   await readPlazaExample(page, 'am');
   await answerTravelText(page, 'travel_hello_am', 'am');
   if (name !== '[tu nombre]' && !(await state(page)).travel.practiceName) {
-    await click(page, 'Escribir mi nombre');
-    await page.getByRole('textbox', exact('Tu nombre')).fill(name);
-    await click(page, 'Guardar nombre');
+    await enterPracticeName(page, name);
   }
 }
 

@@ -12,6 +12,7 @@ import {
   answerTravelChoice,
   click,
   enterApp,
+  enterPracticeName,
   exact,
   expect,
   homeMission,
@@ -366,9 +367,7 @@ test('Story and Study share the personal spelling draft and distinguish support 
   await click(page, 'Seguir la historia');
 
   const quizId = 'foundation-names-spell';
-  await click(page, 'Escribir mi nombre');
-  await page.getByRole('textbox', exact('Tu nombre')).fill(name);
-  await click(page, 'Guardar nombre');
+  await enterPracticeName(page, name);
   expect((await state(page)).travel.practiceName).toBe(name);
   const input = studyOrStoryAnswer(page, quizId).getByRole(
     'textbox',
