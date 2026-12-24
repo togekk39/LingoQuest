@@ -1718,6 +1718,7 @@ export function TravelFlow({
         </Text>
       ) : inline &&
         (alignSpeaker ||
+          dialogueReply ||
           (word &&
             (chapter.followup ||
               chapter.id === 'tokyo' ||
