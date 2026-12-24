@@ -107,14 +107,7 @@ test('Home names share the checkpoint, exact teaching, and archived text remedia
       hotspotId: 'plaza-sam',
       turn: story.story.turn,
     });
-    for (const choiceId of [
-      'greet-sam-in-english',
-      'greet-luz-in-english',
-      'reply-to-luz',
-      'continue-opening-with-sam',
-      'open-name-foundation',
-      `practice-${missionId}`,
-    ]) {
+    for (const choiceId of ['open-name-foundation', `practice-${missionId}`]) {
       story = await engine.request<StoryResponse>(storyPath, {
         action: 'choose',
         choiceId,

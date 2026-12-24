@@ -845,7 +845,22 @@ const word = (id: string, lemma: string, senseEs: string, forms = [lemma]): Targ
   forms,
 });
 
+export const sharedNameQuestion: Target = {
+  id: 'lex.home.what-s-your-name',
+  kind: 'lexical',
+  lemma: "What's your name?",
+  senseEs: '¿Cómo te llamas?',
+  forms: ["What's your name?"],
+};
+
 export const homeTargets: Target[] = [
+  word('am', 'am', 'forma de be que va con I al presentarte'),
+  expression('i-am', 'Presentarte con I am y tu nombre.', ['I am', "I'm"]),
+  expression('my-name', 'Hablar de tu propio nombre.', ['my name']),
+  word('is-name', 'is', 'une my name con el nombre de la persona'),
+  expression('name-is', 'Presentarte con My name is y tu nombre.', ['My name is', "My name's"]),
+  word('your', 'your', 'tu, de la persona a quien le hablas'),
+  expression('meet', 'Decir mucho gusto al conocer a alguien.', ['Nice to meet you']),
   expression('greeting', 'Saludar a otra persona.', ['Hi', 'Hello']),
   expression('introduce', 'Presentarse con el nombre propio.', [
     'I am',
@@ -885,12 +900,23 @@ export const homeTargets: Target[] = [
 ];
 
 const ref = (id: string, form?: string): Reference => ({ id: 'home.' + id, ...(form && { form }) });
+const am = ref('am', 'am');
+const first = ref('i-am', 'I am');
+const shortFirst = ref('i-am', "I'm");
+const nameWord = { id: 'lex.u01_l01_v07', form: 'name' };
+const label = ref('my-name', 'my name');
+const linksName = ref('is-name', 'is');
+const named = ref('name-is', 'My name is');
+const myNames = ref('introduce', "My name's");
+const shortNamed = ref('name-is', "My name's");
+const your = ref('your', 'your');
+const question = { id: sharedNameQuestion.id, form: "What's your name?" };
+const meet = ref('meet', 'Nice to meet you');
 const hi = ref('greeting', 'Hi');
 const hello = ref('greeting', 'Hello');
 const iAm = ref('introduce', 'I am');
 const im = ref('introduce', "I'm");
 const myName = ref('introduce', 'My name is');
-const myNames = ref('introduce', "My name's");
 const where = ref('ask-location', 'Where is');
 const next = ref('adjacency', 'next to');
 const be = ref('subject-be');
@@ -915,25 +941,27 @@ const blue = ref('blue', 'blue');
 const red = ref('red', 'red');
 
 export const homeTeaching = {
-  hello_teach: {
-    teaches: [hi, hello, hiWord, helloWord, iAm, im, myName, myNames, agreement, speaker],
-    evidence: [
-      'Hi y Hello significan «hola»',
-      'I am',
-      "I'm",
-      'My name is',
-      "My name's",
-      'Con I va am y con My name va is',
-    ],
-    storyEvidence: [
-      'Significa «hola» y lo usamos al saludar',
-      'También puedes decir «Hello»',
-      '«I’m» es la forma corta',
-      '«My name is», que significa «me llamo»',
-      'También puedo decir «My name’s»',
-      'Con «I» digo «am», y con «My name» digo «is»',
-    ],
+  hello_teach: { teaches: [hi, hiWord], evidence: ['Hi', 'hola', 'saludar a Sam'] },
+  hello_alternative: { teaches: [hello, helloWord], evidence: ['Hello', 'también', 'hola'] },
+  hello_i: { teaches: [speaker], evidence: ['I significa yo', 'persona que habla'] },
+  hello_am: { teaches: [am], evidence: ['am', 'después de I', 'quién eres'] },
+  hello_frame: { teaches: [iAm, first], evidence: ['I am', 'luego tu nombre', 'incluye I'] },
+  hello_short: { teaches: [im, shortFirst], evidence: ["I'm", 'forma corta de I am'] },
+  hello_my: { teaches: [mine], evidence: ['my significa mi', 'algo tuyo'] },
+  hello_name: { teaches: [nameWord], evidence: ['name significa nombre'] },
+  hello_label: { teaches: [label], evidence: ['my name', 'mi nombre'] },
+  hello_is: { teaches: [linksName], evidence: ['is une', 'my name'] },
+  hello_card: {
+    teaches: [myName, named, agreement],
+    evidence: ['My name is', 'con I va am', 'con my name va is'],
   },
+  hello_card_short: {
+    teaches: [myNames, shortNamed],
+    evidence: ["My name's", 'forma corta de My name is'],
+  },
+  hello_your: { teaches: [your], evidence: ['your significa tu', 'a quien le hablas'] },
+  hello_question: { teaches: [question], evidence: ["What's your name?", 'cómo te llamas'] },
+  hello_meet: { teaches: [meet], evidence: ['Nice to meet you', 'mucho gusto', 'primera vez'] },
   bus_teach: {
     teaches: [where, next, be, itIs, its, is, the, definite, stop, park],
     evidence: [
@@ -979,15 +1007,29 @@ export const homeTeaching = {
       'It’s red describe cualquier objeto rojo',
     ],
   },
-} satisfies Record<string, { teaches: Reference[]; evidence: string[]; storyEvidence?: string[] }>;
+} satisfies Record<string, { teaches: Reference[]; evidence: string[] }>;
 
 export const homeExercises = {
   travel_hello_recognize: [hi, hiWord],
-  travel_hello_build: [iAm, agreement, speaker],
+  hello_sam: [hi, hiWord],
   travel_hello_recall: [hi, hello, hiWord, helloWord],
-  travel_hello_write: [hi, hiWord, iAm, im, myName, myNames, agreement, speaker],
-  travel_hello_transfer: [iAm, im, myName, myNames, agreement, speaker],
-  hello_speak: [hi, hiWord, iAm, agreement, speaker],
+  travel_hello_i: [speaker],
+  travel_hello_am: [speaker, am],
+  travel_hello_build: [iAm, first, speaker, am],
+  travel_hello_write: [hi, hiWord, iAm, first, speaker, am],
+  hello_speak: [hi, hiWord, iAm, first, speaker, am],
+  travel_hello_short: [iAm, first, im, shortFirst],
+  travel_hello_my: [speaker, mine],
+  travel_hello_name: [nameWord],
+  travel_hello_label: [mine, nameWord, label],
+  travel_hello_is: [label, linksName],
+  travel_hello_card: [mine, nameWord, label, linksName, named, myName],
+  travel_hello_card_recall: [mine, nameWord, label, linksName, named, myName],
+  travel_hello_card_short: [myName, named, myNames, shortNamed],
+  travel_hello_your: [mine, your],
+  travel_hello_question: [question, your, nameWord],
+  travel_hello_meet: [meet],
+  travel_hello_transfer: [question, iAm, first, speaker, am],
   travel_bus_listen: [where, the, definite, stop],
   travel_bus_direction: [be, its, next, the, definite, park],
   travel_bus_dictation: [be, itIs, its, next, the, definite, park],
@@ -1000,11 +1042,22 @@ export const homeExercises = {
   bag_speak: [be, its, red],
 } satisfies Record<string, Reference[]>;
 
+export const homeReviewOrigins = {
+  travel_review_i_am: 'travel_hello_write',
+  travel_review_hi_read: 'travel_hello_recognize',
+  travel_review_hi_recall: 'travel_hello_recall',
+  travel_review_hello_recall: 'travel_hello_recall',
+} satisfies Record<string, keyof typeof homeExercises>;
+
 export const homeReviewExercises = {
-  travel_review_greeting: [hi, hello, hiWord, helloWord],
-  travel_review_introduction: [iAm, myName, agreement, speaker],
-  travel_remedy_introduction_be: [iAm, agreement, speaker],
-  travel_remedy_introduction_subject: [iAm, agreement, speaker],
+  travel_review_i_am: [iAm, first, speaker, am],
+  travel_review_hi_read: [hi, hiWord],
+  travel_review_hi_recall: [hi, hiWord],
+  travel_review_hello_recall: [hello, helloWord],
+  travel_review_greeting: [hi, hiWord],
+  travel_review_introduction: [iAm, first, speaker, am],
+  travel_remedy_introduction_be: [iAm, first, speaker, am],
+  travel_remedy_introduction_subject: [iAm, first, speaker, am],
   travel_review_place_question: [where, the, definite, park],
   travel_review_place_question_audio: [where, the, definite, stop],
   travel_remedy_place_question_order: [where, the, definite, park],

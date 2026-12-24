@@ -51,7 +51,7 @@ export function travelListeningItem(chapterId: string, activityId: string, phras
     chapterId,
     activityId,
     phrase,
-    context: travelListeningVoice(chapterId, activityId)?.context ?? activityId,
+    context: travelListeningVoice(chapterId, activityId, phrase)?.context ?? activityId,
   } satisfies Omit<ListeningItem, 'attemptScope'>;
 }
 

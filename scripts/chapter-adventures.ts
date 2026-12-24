@@ -175,6 +175,7 @@ import { menuScenarioPhrases } from '../packages/offline-engine/src/scenario';
 import cartagenaReview from '../content/source/cartagena-rpg-review.json';
 import {
   formalDefinitions,
+  isRetainedChapterDefinition,
   teachingReferenceKey,
 } from '../packages/offline-engine/src/learning-prerequisites';
 import { canonicalLearningId } from '../packages/offline-engine/src/learning-registry';
@@ -226,9 +227,18 @@ function portableDefinitions(
     ...[...new Set(references.map(({ id }) => id))].flatMap((id) => {
       const definition = reviewed.get(id);
       if (local.has(id) || authored.has(id) || !definition) return [];
+      const { kind, labelEs, forms, examples } = definition;
+      const portable = {
+        id,
+        kind,
+        labelEs,
+        forms,
+        examples: examples.length ? examples : forms.map((en) => ({ en, es: labelEs })),
+      };
       const canonical = local.get(canonicalLearningId(id));
       if (
         canonical &&
+        !isRetainedChapterDefinition(chapter.id, portable) &&
         definition.forms.every((form) =>
           canonical.forms.some(
             (localForm) =>
@@ -238,16 +248,7 @@ function portableDefinitions(
         )
       )
         return [];
-      const { kind, labelEs, forms, examples } = definition;
-      return [
-        {
-          id,
-          kind,
-          labelEs,
-          forms,
-          examples: examples.length ? examples : forms.map((en) => ({ en, es: labelEs })),
-        },
-      ];
+      return [portable];
     }),
   ];
 }
@@ -316,7 +317,6 @@ const homeAudit: RpgAdventureAudit = {
 };
 const homeChapter: TravelChapter = {
   ...chapter,
-  revision: 11,
   reviewedHomeCore: true,
   missions: [...chapter.missions, ...homeFoundationMissions],
 };
@@ -835,6 +835,7 @@ export const chapterAdventures = new Map<
     homeStory.chapter.id,
     {
       story: homeStory,
+      productionVoice: true,
       properNames: ['Ana', 'ULZ', 'ZUL'],
       phrases: [
         ...adventurePhrases(homeStory),

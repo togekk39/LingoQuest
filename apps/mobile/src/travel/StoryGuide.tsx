@@ -19,8 +19,7 @@ const guideSteps = {
   sam: {
     number: 1,
     title: 'Habla con los personajes',
-    instruction: (label: string) =>
-      `Toca a ${label} en la plaza. Escucha su saludo y preséntate en inglés.`,
+    instruction: (label: string) => `Toca a ${label} para saludarlo. Luz te ayudará.`,
   },
   object: {
     number: 2,

@@ -139,6 +139,7 @@ export function VocabularyCard({
 
 export function GrammarWorkbench({
   step,
+  playerName,
   play,
   playSequence,
   stop,
@@ -149,6 +150,7 @@ export function GrammarWorkbench({
   showBilingual = false,
 }: {
   step: Extract<TravelMission['steps'][number], { type: 'teach' }>;
+  playerName?: string;
   play: (value: string) => void;
   playSequence: (phrases: readonly string[], onSelect?: (index: number) => void) => Promise<void>;
   stop: () => void;
@@ -163,6 +165,7 @@ export function GrammarWorkbench({
   const [showTranslation, reveal] = useState(false);
   const [compare, setCompare] = useState(false);
   const [dialogueTranslations, setDialogueTranslations] = useState<Record<number, boolean>>({});
+  const focus = step.presentation === 'focus';
   const dialogue = step.presentation === 'question-answer';
   const inline = !!embedded;
   const replyBriefing = inline && step.presentation === 'reply-briefing';
@@ -185,7 +188,7 @@ export function GrammarWorkbench({
   }, [playSequence, replyBriefing, showAllExamples, showExample, step.examples]);
   return (
     <View testID="grammar-workbench" style={{ gap: 12 }}>
-      {!inline && <JournalArt source={illustrations.writing} aspectRatio={3.1} taped />}
+      {!inline && !focus && <JournalArt source={illustrations.writing} aspectRatio={3.1} taped />}
       <Section title={step.title}>
         {showExplanation && <Label style={styles.copy}>{step.text}</Label>}
         {!!step.exampleLabel && (
@@ -256,13 +259,14 @@ export function GrammarWorkbench({
               ) : (
                 <Text {...english} style={[styles.quotation, { color: C.ink }]}>
                   {example.en}
+                  {step.withName ? ' ' + (playerName ?? '[tu nombre]') + '.' : ''}
                 </Text>
               )}
               <View style={styles.samples}>
                 <Button variant="secondary" icon={Volume2} onPress={() => play(example.en)}>
                   {dialogue
                     ? `Escuchar ${label === 'pregunta' ? 'la pregunta' : 'la respuesta'}`
-                    : replyBriefing
+                    : replyBriefing || focus
                       ? `Escuchar: ${example.en}`
                       : 'Escuchar frase'}
                 </Button>
@@ -302,6 +306,7 @@ export function GrammarWorkbench({
               {translationVisible && (
                 <Text accessibilityLiveRegion="polite" style={[styles.copy, { color: C.ink }]}>
                   {example.es}
+                  {step.withName ? ' ' + (playerName ?? '[tu nombre]') + '.' : ''}
                 </Text>
               )}
               {compare && alternative && (

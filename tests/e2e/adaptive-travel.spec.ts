@@ -5,12 +5,13 @@ import {
   exact,
   expect,
   finishGreetingPractice,
-  finishVocabulary,
   openLessons,
   openTravelWriting,
   readyOfflineShell,
   state,
   test,
+  completeNameCard,
+  readPlazaExample,
 } from './helpers';
 
 test('two be-agreement errors lead to contextual repair and leave the story checkpoint intact', async ({
@@ -26,17 +27,23 @@ test('two be-agreement errors lead to contextual repair and leave the story chec
   const feedback = page.getByTestId('answer-feedback');
   await input.fill('Hi! I is Marisol.');
   await click(page, 'Comprobar respuesta');
-  await expect(feedback.getByText(/Elige la forma de be que va con el sujeto/)).toBeVisible();
+  await expect(
+    feedback.getByText(/Para presentarte con I, coloca am antes de tu nombre/),
+  ).toBeVisible();
   await capture(page, '05-be-agreement-feedback');
   await click(page, 'Intentar otra vez');
   await input.fill("Hi! I'm Marisol.");
   await click(page, 'Comprobar respuesta');
   await click(page, 'Seguir la historia');
 
+  await click(page, 'Ahora no puedo hablar');
+  await completeNameCard(page, 'Marisol');
   await expect(page.getByTestId('exercise-travel_hello_transfer')).toBeVisible();
   await input.fill('I is Marisol.');
   await click(page, 'Comprobar respuesta');
-  await expect(feedback.getByText(/Elige la forma de be que va con el sujeto/)).toBeVisible();
+  await expect(
+    feedback.getByText(/Para presentarte con I, coloca am antes de tu nombre/),
+  ).toBeVisible();
   const before = await state(page);
   const writing = before.travelLearning?.targets.find(
     (target) => target.skill === 'writing' && target.conceptId === 'introduction',
@@ -96,6 +103,8 @@ test('a clear introduction outside the target form gets feedback without mastery
   await input.fill("Hi! I'm Marisol.");
   await click(page, 'Comprobar respuesta');
   await click(page, 'Seguir la historia');
+  await click(page, 'Ahora no puedo hablar');
+  await completeNameCard(page, 'Marisol');
   await expect(page.getByTestId('exercise-travel_hello_transfer')).toBeVisible();
 
   const before = await state(page);
@@ -136,8 +145,7 @@ test('an offline delayed review asks for independent use of a practiced concept 
   await readyOfflineShell(page, context);
   await openLessons(page);
   await click(page, 'Continuar');
-  await click(page, 'Continuar');
-  await finishVocabulary(page);
+  await readPlazaExample(page, 'Hi');
   await click(page, 'Escuchar el saludo de Sam');
   await expect.poll(async () => (await state(page)).travel.active?.audioPlayed).toBe(true);
   await finishGreetingPractice(page);

@@ -5,7 +5,9 @@ import {
   labelFirstChapterAudio,
   openLessons,
   openHomeFoundationStudy,
-  finishVocabulary,
+  answerTravelText,
+  finishGreetingPractice,
+  readPlazaExample,
   state,
   readyOfflineShell,
   click,
@@ -107,11 +109,9 @@ test('travel sentences and words use downloaded audio with zero system TTS calls
 }) => {
   await installSpeechFixture(page, true);
   await labelFirstChapterAudio(page, request, {
-    'sam-greeting': "Hi! My name is Sam. What's your name?",
-    'line-1': 'Hi! My name is Sam.',
-    'word-1': 'Hi',
-    'word-2': 'I am',
-    'word-3': 'My name is',
+    hi: 'Hi',
+    full: 'I am',
+    short: "I'm",
   });
   await page.addInitScript(() => {
     const playback: { event: 'start' | 'end'; clip?: string }[] = [];
@@ -139,38 +139,30 @@ test('travel sentences and words use downloaded audio with zero system TTS calls
     );
   await openLessons(page);
   await click(page, 'Continuar');
-  await expect.poll(() => clipPlays('sam-greeting')).toBe(1);
-  await click(page, 'Escuchar frase');
-  await expect.poll(() => clipPlays('sam-greeting')).toBe(2);
-  await click(page, 'Continuar');
-  await expect.poll(() => clipPlays('word-1')).toBe(1);
-  await click(page, 'Revelar significado');
-  await expect(page.getByText('hola', { exact: true })).toBeVisible();
+  await expect.poll(() => clipPlays('hi')).toBe(1);
+  await expect(page.getByText('Hola', { exact: true })).toBeVisible();
   await expect(page.getByText(/Audio descargado/)).toBeVisible();
-  expect(await clipPlays('sam-greeting')).toBe(2);
-  await click(page, 'Escuchar ejemplo');
-  await expect.poll(() => clipPlays('line-1')).toBe(1);
   await click(page, 'Escuchar: Hi');
-  await expect.poll(() => clipPlays('word-1')).toBe(2);
-  await click(page, 'Siguiente palabra');
-  await expect.poll(() => clipPlays('word-2')).toBe(1);
-  await click(page, 'Siguiente palabra');
+  await expect.poll(() => clipPlays('hi')).toBe(2);
+  await readPlazaExample(page, 'Hi');
+  await finishGreetingPractice(page, 'Ana');
+  await answerTravelText(page, 'travel_hello_write', 'Hi, I am Ana.');
   const beforeGrammar = (await playback()).length;
-  await click(page, 'Ver la explicación');
+  await click(page, 'Ahora no puedo hablar');
   await expect
     .poll(async () => {
       const events = (await playback()).slice(beforeGrammar);
-      const start = events.findIndex(({ event, clip }) => event === 'start' && clip === 'word-2');
+      const start = events.findIndex(({ event, clip }) => event === 'start' && clip === 'full');
       return start < 0
         ? []
         : events
             .slice(start)
             .flatMap(({ event, clip }) =>
-              clip === 'word-2' || clip === 'word-3' ? [`${clip} ${event}`] : [],
+              clip === 'full' || clip === 'short' ? [`${clip} ${event}`] : [],
             );
     })
-    .toEqual(['word-2 start', 'word-2 end', 'word-3 start', 'word-3 end']);
-  await expect(page.getByRole('tab', exact('Ejemplo 2'))).toHaveAttribute('aria-selected', 'true');
+    .toEqual(['full start', 'full end', 'short start', 'short end']);
+  await expect(page.getByRole('button', exact("Escuchar: I'm"))).toBeVisible();
   expect(await page.evaluate(() => (window as any).__speechCalls)).toEqual([]);
   expect(await page.evaluate(() => (window as any).__voiceReads)).toBe(0);
 });
@@ -285,7 +277,7 @@ test('the system fallback is opt-in and packaged examples still use the saved pl
   request,
 }) => {
   await installSpeechFixture(page);
-  await labelFirstChapterAudio(page, request, { example: 'Hi! My name is Sam.' });
+  await labelFirstChapterAudio(page, request, { example: 'Hi' });
   await page.addInitScript(() => {
     const session = window as any;
     session.__exampleRates = [];
@@ -304,7 +296,6 @@ test('the system fallback is opt-in and packaged examples still use the saved pl
   const speechCalls = () => page.evaluate(() => (window as any).__speechCalls);
   const lastRate = () => page.evaluate(() => (window as any).__exampleRates.at(-1));
   await openLessons(page);
-  await click(page, 'Continuar');
   await click(page, 'Continuar');
   expect(await speechCalls()).toEqual([]);
   await click(page, 'Configuración de voz');
@@ -329,7 +320,7 @@ test('the system fallback is opt-in and packaged examples still use the saved pl
     page.getByText('Configuración de voz guardada en este dispositivo.', { exact: true }),
   ).toBeVisible();
   await click(page, 'Cerrar configuración');
-  await click(page, 'Escuchar ejemplo');
+  await click(page, 'Escuchar: Hi');
   await expect.poll(lastRate).toBe(0.75);
   expect(await speechCalls()).toHaveLength(1);
   await page.reload();
@@ -541,7 +532,7 @@ test('failed or cancelled assessment playback never records listening', async ({
 }) => {
   await installSpeechFixture(page, true);
   await labelFirstChapterAudio(page, request, {
-    stimulus: "Hi! My name is Sam. What's your name?",
+    stimulus: 'Hi',
   });
   await page.addInitScript(() => {
     const session = window as any;
@@ -570,8 +561,7 @@ test('failed or cancelled assessment playback never records listening', async ({
   await readyOfflineShell(page, context);
   await openLessons(page);
   await click(page, 'Continuar');
-  await click(page, 'Continuar');
-  await finishVocabulary(page);
+  await readPlazaExample(page, 'Hi');
   const heard = async () => !!(await state(page)).travel.active?.audioPlayed;
   await page.evaluate(() => ((window as any).__stimulusMode = 'fail'));
   await click(page, 'Escuchar el saludo de Sam');
@@ -675,7 +665,7 @@ test('mobile Story changes playback speed, restarts the current clip and keeps t
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await installSpeechFixture(page, true);
-  await labelFirstChapterAudio(page, request, { sam: 'Hi! My name is Sam.' });
+  await labelFirstChapterAudio(page, request, { sam: 'Hi' });
   await page.addInitScript(() => {
     const session = window as any;
     session.__voiceStarts = [];
@@ -683,16 +673,15 @@ test('mobile Story changes playback speed, restarts the current clip and keeps t
     const original = HTMLMediaElement.prototype.play;
     HTMLMediaElement.prototype.play = function () {
       const source = this.src;
-      const media = this;
       const details = {
-        rate: media.playbackRate,
-        pitch: media.preservesPitch,
+        rate: this.playbackRate,
+        pitch: this.preservesPitch,
       };
       if (session.__holdNormalSam && details.rate === 1) {
-        media.loop = true;
-        session.__heldSam = media;
+        this.loop = true;
+        session.__heldSam = this;
       }
-      media.addEventListener(
+      this.addEventListener(
         'ended',
         () => {
           void window.chapterAudioLabel(source).then((name) => {
@@ -701,7 +690,7 @@ test('mobile Story changes playback speed, restarts the current clip and keeps t
         },
         { once: true },
       );
-      return original.call(media).then(async () => {
+      return original.call(this).then(async () => {
         if ((await window.chapterAudioLabel(source)) === 'sam') session.__voiceStarts.push(details);
       });
     };
@@ -717,8 +706,9 @@ test('mobile Story changes playback speed, restarts the current clip and keeps t
   const guide = page.getByRole('button', exact('Omitir guía'));
   if (await guide.isVisible()) await guide.click();
   await page.getByTestId('story-hotspot-plaza-sam').click();
-  const panel = page.getByTestId('story-dialogue-sam-introduction');
-  const hear = panel.getByRole('button', exact('Escuchar frase'));
+  await page.getByTestId('story-choice-introduce-yourself').click();
+  const panel = page.getByTestId('story-learning');
+  const hear = panel.getByRole('button', exact('Escuchar: Hi'));
   const control = panel.getByRole('button', { name: /^Velocidad de reproducción/ });
   const ended = () => page.evaluate(() => (window as any).__voiceEnds);
   const started = () => page.evaluate(() => (window as any).__voiceStarts);
@@ -767,7 +757,7 @@ test('slow listening completes normal practice with supported evidence', async (
   await page.setViewportSize({ width: 390, height: 844 });
   await installSpeechFixture(page, true);
   await labelFirstChapterAudio(page, request, {
-    stimulus: "Hi! My name is Sam. What's your name?",
+    stimulus: 'Hi',
   });
   await page.addInitScript(() => {
     const session = window as any;
@@ -792,8 +782,10 @@ test('slow listening completes normal practice with supported evidence', async (
   await readyOfflineShell(page, context);
   await openLessons(page);
   await click(page, 'Continuar');
-  await click(page, 'Continuar');
-  await finishVocabulary(page);
+  await readPlazaExample(page, 'Hi');
+  await page.evaluate(() => {
+    (window as any).__listeningEnds = [];
+  });
   await click(page, 'Practicar con ayuda');
   await expect(page.getByRole('button', exact('Comprobar mi comprensión'))).toBeVisible();
   await click(page, 'Velocidad de reproducción 0.75×');
@@ -827,7 +819,7 @@ test('slow listening completes normal practice with supported evidence', async (
     listening: { mode: 'supported', rate: 0.6 },
   });
   await page.getByRole('button', exact('Seguir la historia')).press('Enter');
-  await expect(page.getByTestId('exercise-travel_hello_build')).toBeVisible();
+  await expect(page.getByRole('button', exact('Hi!'))).toBeVisible();
   expect((await state(page)).travel.active?.listening).toBeUndefined();
   expect(await page.evaluate(() => (window as any).__speechCalls)).toEqual([]);
 });

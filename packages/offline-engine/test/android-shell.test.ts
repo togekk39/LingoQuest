@@ -178,7 +178,13 @@ test('Android starts with a local shell and opens the installed adventure and co
     installHomeContent({ ...story, ...story.runtime } as HomeContent);
     const restored = await engine.request<StoryResponse>('/v1/story');
     const { prerequisiteInstruction, ...restoredDraft } = restored.travel.active!;
-    assert.deepEqual(restoredDraft, { ...draft, contentRevision: story.chapter.revision });
+    assert.deepEqual(restoredDraft, {
+      ...draft,
+      contentRevision: story.chapter.revision,
+      step: story.chapter.missions[0].steps.findIndex(
+        ({ id }: { id: string }) => id === draft.stepId,
+      ),
+    });
     assert.ok(prerequisiteInstruction?.sections.length);
     const gated = await engine.request<TravelState>('/v1/travel?source=story', {
       action: 'answer',

@@ -2,6 +2,8 @@ import type { TravelVocabulary } from '@lingoquest/offline-engine';
 import { getVoiceCharacterId } from './registry';
 
 export function travelTeachingPurpose(chapterId: string, phrase: string) {
+  if (chapterId === 'home' && phrase === 'my name') return 'vocabulary-example' as const;
+  if (chapterId === 'home' && phrase === "It's nice to meet you.") return 'npc-reply' as const;
   return chapterId === 'toronto' && /^[A-Z](?:, [A-Z])+\.$/.test(phrase)
     ? ('travel-vocabulary' as const)
     : ('grammar-example' as const);
@@ -92,7 +94,9 @@ const nairobiSpeakers: Readonly<Record<string, string>> = {
   'nairobi-needs-listen': 'luz',
 };
 
-export function travelListeningVoice(chapterId: string, activityId: string) {
+export function travelListeningVoice(chapterId: string, activityId: string, phrase?: string) {
+  if (chapterId === 'home' && activityId === 'travel_hello_recognize' && phrase === 'Hi')
+    return { characterId: 'sam', context: 'home/foundation-greetings-listen@voice-1' };
   if (chapterId === 'antarctica' && activityId.startsWith('antarctica-')) {
     const part = activityId.match(/-exit-[a-z]+-(\d)$/);
     const characterId = part

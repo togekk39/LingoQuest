@@ -14,6 +14,8 @@ import {
   answerTravelText,
   capture,
   learningProgress,
+  completeNameCard,
+  readPlazaExample,
 } from './helpers';
 
 const exact = (name: string) => ({ name, exact: true });
@@ -88,27 +90,16 @@ test('an offline traveler resumes a draft, earns one stamp and qualifies for tau
   await expect(page.getByTestId('travel-dialogue-postcard')).toBeVisible();
   await capture(page, '01-plaza-dialogue');
   await click('Continuar');
-  await expect(
-    page
-      .getByTestId('travel-reference-phrase')
-      .getByText("Hi! My name is Sam. What's your name?", { exact: true }),
-  ).toBeVisible();
-  await click('Continuar');
-  const vocabulary = page.getByTestId('illustrated-vocabulary');
-  await click('Revelar significado');
-  await expect(vocabulary.getByText('hola', { exact: true })).toBeVisible();
-  await click('Siguiente palabra');
-  await expect.poll(async () => (await state(page)).travel.active?.word).toBe(1);
+  const greeting = page.getByTestId('grammar-workbench');
+  await expect(greeting.getByText('Hola', { exact: true })).toBeVisible();
   const vocabularyCheckpoint = (await state(page)).travel.active;
+  expect(vocabularyCheckpoint?.stepId).toBe('hello_teach');
   await click('Cerrar y volver');
   await page.reload();
   await openLessons(page);
-  await expect(vocabulary.getByRole('button', exact('Escuchar: I am'))).toBeVisible();
+  await expect(greeting.getByRole('button', exact('Escuchar: Hi'))).toBeVisible();
   expect((await state(page)).travel.active).toEqual(vocabularyCheckpoint);
-  await click('Siguiente palabra');
-  await click('Ver la explicación');
-  await expect(page.getByTestId('grammar-workbench')).toBeVisible();
-  await click('Probar en la historia');
+  await readPlazaExample(page, 'Hi');
   await finishGreetingPractice(page);
   const input = page
     .getByTestId('travel-workbook')
@@ -132,14 +123,15 @@ test('an offline traveler resumes a draft, earns one stamp and qualifies for tau
   await expect(page.getByRole('button', exact('Seguir la historia'))).toBeVisible();
   expect((await state(page)).attempts).toEqual(beforeReload.attempts);
   await click('Seguir la historia');
-  await answerTravelText(page, 'travel_hello_transfer', "I'm Ana.");
   await expect(page.getByRole('button', exact('Practicar con mi voz'))).toHaveCount(0);
   await expect(
     page.getByText(/reconocimiento de voz de la misión está disponible en Android/),
   ).toBeVisible();
-  await expect(page.getByRole('button', exact('Completar misión'))).toBeDisabled();
+  await expect(page.getByRole('button', exact('Seguir la historia'))).toBeDisabled();
   await capture(page, '02-speaking');
   await click('Ahora no puedo hablar');
+  await completeNameCard(page, 'Ana');
+  await answerTravelText(page, 'travel_hello_transfer', "I'm Ana.");
   await expect(page.getByText('¡Misión completada!')).toBeVisible();
   await click('Volver al viaje');
   await openLessons(page);

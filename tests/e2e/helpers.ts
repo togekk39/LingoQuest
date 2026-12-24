@@ -157,17 +157,70 @@ export async function answerTravelText(page: Page, id: string, answer: string) {
   await checkTravelAnswer(page, exercise);
 }
 
-export async function finishGreetingPractice(page: Page, name = '[tu nombre]') {
+export async function readPlazaExample(page: Page, phrase: string) {
+  await expect(
+    page.getByTestId('grammar-workbench').getByRole('button', exact(`Escuchar: ${phrase}`)),
+  ).toBeVisible();
+  await click(page, 'Probar en la historia');
+}
+
+export async function learnFirstPerson(page: Page, name = '[tu nombre]') {
   await answerTravelChoice(page, 'travel_hello_recognize', 'Hola');
-  await answerTravelReorder(page, 'travel_hello_build', ['I', 'am', name]);
+  await click(page, 'Hi!');
+  await readPlazaExample(page, 'Hello');
   await answerTravelText(page, 'travel_hello_recall', 'Hi');
+  await readPlazaExample(page, 'I');
+  await answerTravelChoice(page, 'travel_hello_i', 'A Sam');
+  await readPlazaExample(page, 'am');
+  await answerTravelText(page, 'travel_hello_am', 'am');
+  if (name !== '[tu nombre]' && !(await state(page)).travel.practiceName) {
+    await click(page, 'Escribir mi nombre');
+    await page.getByRole('textbox', exact('Tu nombre')).fill(name);
+    await click(page, 'Guardar nombre');
+  }
+}
+
+export async function finishGreetingPractice(page: Page, name = '[tu nombre]') {
+  await learnFirstPerson(page, name);
+  await readPlazaExample(page, 'I am');
+  await answerTravelReorder(page, 'travel_hello_build', ['I', 'am', name]);
+}
+
+export async function completeNameCard(
+  page: Page,
+  name: string,
+  onMeeting?: () => Promise<void>,
+  meetingPhrase = 'Nice to meet you.',
+) {
+  await expect(page.getByTestId('grammar-workbench')).toContainText(`I am ${name}`);
+  await readPlazaExample(page, "I'm");
+  await answerTravelChoice(page, 'travel_hello_short', 'No, se presentó las dos veces');
+  await readPlazaExample(page, 'my');
+  await answerTravelChoice(page, 'travel_hello_my', 'my');
+  await readPlazaExample(page, 'name');
+  await answerTravelChoice(page, 'travel_hello_name', 'Tu nombre');
+  await readPlazaExample(page, 'my name');
+  await answerTravelReorder(page, 'travel_hello_label', ['my', 'name']);
+  await readPlazaExample(page, 'is');
+  await answerTravelText(page, 'travel_hello_is', 'is');
+  await readPlazaExample(page, 'My name is');
+  await answerTravelReorder(page, 'travel_hello_card', ['My', 'name', 'is', name]);
+  await answerTravelText(page, 'travel_hello_card_recall', 'My name is');
+  await readPlazaExample(page, "My name's");
+  await answerTravelChoice(page, 'travel_hello_card_short', 'Me llamo Sam');
+  await readPlazaExample(page, 'your');
+  await answerTravelChoice(page, 'travel_hello_your', 'Tuyo');
+  await readPlazaExample(page, "What's your name?");
+  await answerTravelChoice(page, 'travel_hello_question', 'Cómo te llamas');
+  await onMeeting?.();
+  await readPlazaExample(page, meetingPhrase);
+  await answerTravelChoice(page, 'travel_hello_meet', 'Que le da gusto conocerte');
 }
 
 export async function openTravelWriting(page: Page) {
   await openLessons(page);
   await click(page, 'Continuar');
-  await click(page, 'Continuar');
-  await finishVocabulary(page);
+  await readPlazaExample(page, 'Hi');
   await finishGreetingPractice(page);
   await expect(page.getByTestId('exercise-travel_hello_write')).toBeVisible();
 }

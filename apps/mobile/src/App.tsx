@@ -338,7 +338,7 @@ function AppContent({ onMotionPreference }: { onMotionPreference: (value: boolea
   }
   async function openStory(journey = travel) {
     if (askForOrigin(journey, openStory)) return;
-    await preparePlayerName(journey, showAdventure);
+    await showAdventure();
   }
   function openChapter(id: string) {
     void prepareChapter(id, true);
@@ -472,6 +472,7 @@ function AppContent({ onMotionPreference }: { onMotionPreference: (value: boolea
     if (askForOrigin(journey, (saved) => openMission(id, saved, askName))) return;
     if (
       askName &&
+      id !== 'hello' &&
       !journey.active &&
       !Object.keys(journey.completed).length &&
       !Object.keys(journey.paused ?? {}).length

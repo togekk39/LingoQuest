@@ -283,12 +283,13 @@ export function TravelFlow({
     (step.type === 'exercise' || step.type === 'speak') &&
     step.response === 'personal-introduction';
   const personalSpelling = step.type === 'exercise' && step.response === 'personal-spelling';
-  const nameTile = step.id === 'travel_hello_build';
+  const nameTile = step.type === 'exercise' && step.exercise.tokens?.includes('[tu nombre]');
+  const personalModel = step.type === 'teach' && step.withName;
   const tokenLabel =
     nameTile && playerName
       ? (token: string) => (token === '[tu nombre]' ? playerName : token)
       : undefined;
-  const responseContext = (personalResponse || personalSpelling || nameTile) && (
+  const responseContext = (personalResponse || personalSpelling || nameTile || personalModel) && (
     <View style={{ gap: 3 }}>
       <Text style={f.eyebrow}>Tu respuesta</Text>
       {!!playerName && !personalSpelling && <Label style={f.quiet}>Tu nombre: {playerName}</Label>}
@@ -327,7 +328,7 @@ export function TravelFlow({
   };
   const translationShown = () =>
     lastTranslation.current === translationKey ||
-    (!!mission.optional && step.type === 'teach') ||
+    (step.type === 'teach' && (!!mission.optional || step.presentation === 'focus')) ||
     (embedded?.translationsVisible ?? (step.type === 'dialogue' || !!word));
   function toggleTeachingTranslation() {
     if (!embedded) return;
@@ -549,18 +550,19 @@ export function TravelFlow({
     step.type === 'dialogue'
       ? getVoiceCharacterId(chapter.id, step.speaker || 'narrator')
       : undefined;
+  const dialogueReply = step.type === 'dialogue' ? step.reply : undefined;
   const playDialogue = useCallback(
     (phrase: string, autoplay = false) =>
       play(
         phrase,
         {
-          purpose: 'lesson-dialogue',
+          purpose: dialogueReply ? travelTeachingPurpose(chapter.id, phrase) : 'lesson-dialogue',
           characterId: dialogueCharacter || undefined,
           context: step.id,
         },
         autoplay,
       ),
-    [dialogueCharacter, play, step.id],
+    [chapter.id, dialogueCharacter, dialogueReply, play, step.id],
   );
   const referenceAudio =
     word?.term ??
@@ -598,15 +600,25 @@ export function TravelFlow({
     if (embedded?.translationsVisible && (step.type === 'teach' || step.type === 'dialogue'))
       lastTranslation.current = translationKey;
   }, [embedded?.translationsVisible, step.type, translationKey]);
+  const alignSpeaker =
+    step.type === 'teach' && step.presentation === 'focus' && !prerequisiteBlocked;
   useEffect(() => {
     if (!inline) return;
     const target = hasFeedback ? feedbackView : activity;
     const frame = requestAnimationFrame(() => {
       const view = target.current;
-      if (view) revealItem(view, () => target.current === view);
+      if (view) revealItem(view, () => target.current === view, alignSpeaker && !hasFeedback);
     });
     return () => cancelAnimationFrame(frame);
-  }, [current.token, hasFeedback, inline, prerequisiteBlocked, revealItem, wordIndex]);
+  }, [
+    alignSpeaker,
+    current.token,
+    hasFeedback,
+    inline,
+    prerequisiteBlocked,
+    revealItem,
+    wordIndex,
+  ]);
 
   function draft(next: ExerciseAnswer) {
     if (actionInFlight.current) return;
@@ -807,7 +819,9 @@ export function TravelFlow({
                     ? 'Seguir conversando'
                     : 'Hacer otra pregunta'
                   : 'Seguir la historia'
-                : 'Usar la respuesta de QuestBuddy'}
+                : mission.id === 'hello'
+                  ? 'Seguir con ayuda de Luz'
+                  : 'Usar la respuesta de QuestBuddy'}
             </Action>
           )}
       </View>
@@ -846,15 +860,16 @@ export function TravelFlow({
     </Action>
   ) : step.type !== 'speak' ? (
     <Action journal busy={busy} onPress={advance} style={inline && s.storyAction}>
-      {lastStep
-        ? 'Completar misión'
-        : briefing
-          ? chapter.id === 'home'
-            ? 'Escuchar a Sam'
-            : 'Escuchar la conversación'
-          : step.type === 'teach'
-            ? 'Probar en la historia'
-            : 'Continuar'}
+      {dialogueReply ??
+        (lastStep
+          ? 'Completar misión'
+          : briefing
+            ? chapter.id === 'home'
+              ? 'Escuchar a Sam'
+              : 'Escuchar la conversación'
+            : step.type === 'teach'
+              ? 'Probar en la historia'
+              : 'Continuar')}
     </Action>
   ) : undefined;
 
@@ -1458,23 +1473,28 @@ export function TravelFlow({
             />
           </>
         ) : step.type === 'teach' ? (
-          <GrammarWorkbench
-            step={step}
-            play={(phrase) =>
-              void play(phrase, {
-                purpose: travelTeachingPurpose(chapter.id, phrase),
-                characterId: teachingCharacter,
-                context: step.id,
-              })
-            }
-            playSequence={playTeachingSequence}
-            stop={stop}
-            embedded={embedded}
-            onTranslationShown={markTranslationShown}
-            showExplanation={chapter.id !== 'home' || mission.optional ? true : undefined}
-            showAll={chapter.id !== 'home' || mission.optional}
-            showBilingual={mission.optional}
-          />
+          <>
+            <GrammarWorkbench
+              key={step.id}
+              step={step}
+              playerName={playerName}
+              play={(phrase) =>
+                void play(phrase, {
+                  purpose: travelTeachingPurpose(chapter.id, phrase),
+                  characterId: teachingCharacter,
+                  context: step.id,
+                })
+              }
+              playSequence={playTeachingSequence}
+              stop={stop}
+              embedded={embedded}
+              onTranslationShown={markTranslationShown}
+              showExplanation={chapter.id !== 'home' || mission.optional ? true : undefined}
+              showAll={step.presentation === 'focus' || chapter.id !== 'home' || mission.optional}
+              showBilingual={step.presentation === 'focus' || mission.optional}
+            />
+            {personalModel && responseContext}
+          </>
         ) : step.type === 'exercise' ? (
           <>
             {!!step.visual && (
@@ -1609,7 +1629,7 @@ export function TravelFlow({
                       onPress={() => void act({ action: 'hint', token: current.token })}
                       style={s.hint}
                     >
-                      Pedir una pista
+                      {mission.id === 'hello' ? 'Pedir ayuda a Luz' : 'Pedir una pista'}
                     </Button>
                   ))}
               </Section>
@@ -1681,14 +1701,15 @@ export function TravelFlow({
           {speechMessage}
         </Text>
       ) : inline &&
-        word &&
-        (chapter.followup ||
-          chapter.id === 'tokyo' ||
-          chapter.id === 'australia' ||
-          chapter.id === 'new-zealand' ||
-          chapter.id === 'kenya' ||
-          chapter.id === 'south-africa' ||
-          chapter.id === 'antarctica') ? (
+        (alignSpeaker ||
+          (word &&
+            (chapter.followup ||
+              chapter.id === 'tokyo' ||
+              chapter.id === 'australia' ||
+              chapter.id === 'new-zealand' ||
+              chapter.id === 'kenya' ||
+              chapter.id === 'south-africa' ||
+              chapter.id === 'antarctica'))) ? (
         <View accessible={false} style={{ height: f.quiet.lineHeight }} />
       ) : null}
     </>

@@ -605,3 +605,35 @@ npm run voices:verify
 npm run packs:chapters -- --verify
 npm run sydney:verify
 ```
+
+### Home · Catalog v58
+
+Use the v58 sources and the packs through v57 to reproduce this version.
+
+Home core 23 carries the plaza lesson in chapter revision 12 and story revision 6. Voice 5 reuses the files and chunks from Voice 4. Sam’s isolated “Hi” for listening uses the assessment context `home/foundation-greetings-listen@voice-1`. Reading the transcript records supported recognition. Personal names appear on screen after the recorded phrase. “Nice to meet you” appears in text, and Sam models the separate recorded phrase “It's nice to meet you.”
+
+The app adapts the previously reviewed chapter 11 and story 5 in memory. The installed files retain their contents and checksums. The old full-sentence greeting cannot satisfy the new playback check. A compatible draft returns after the short greeting lesson.
+
+```sh
+CHAPTER_PACK_REVISION=23 npm run packs:chapters -- --chapter=home --core-only
+npx tsx scripts/publish-compatible-voice.ts home 23 5
+npm run packs:chapters -- --verify
+```
+
+### Home · Catalog v59
+
+Core 24 keeps the same plaza checkpoints. It adds separate reviews for writing “I am”, reading “Hi” and recalling each of “Hi” and “Hello”. The app also supplies those reviews in memory for installed cores 22 and 23. Each review requires the corresponding instruction. Using a different introduction leaves the “I am” writing record unchanged.
+
+Voice 6 supports cores 22, 23 and 24. It retains all previous chunks and adds one Sam recording of “Nice to meet you.” Core 24 plays that example. Cores 22 and 23 keep the previous example and its recording. The audit checks the original full greeting against the historical listening files and the new one-word task against Sam’s isolated “Hi”. The [quality report](PHASE_6B_HOME_VOICE_QUALITY.json) records automated checks. Listening review is pending.
+
+Use the packs through v58, the pinned models in `$MODELS` and an empty output directory in `$CANDIDATES`.
+
+```sh
+CHAPTER_PACK_REVISION=24 npm run packs:chapters -- --chapter=home --core-only
+python3 -B scripts/render-voice.py --production --models-dir "$MODELS" --requirements content/voice/home-core24.json --output "$CANDIDATES"
+npx tsx scripts/publish-home-voice.ts content/voice/home-core24.json "$CANDIDATES"
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+```

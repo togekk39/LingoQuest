@@ -67,6 +67,10 @@ test('travel speaking targets require complete phrases and accept the chapter va
   assert.match(mismatch.grammar, /forma de presentación practicada/);
   assert.equal(matchesIntro('Hi!'), false);
   assert.equal(matchesIntro('Hi, my name’s Ana Pérez!'), true);
+  assert.equal(matchesIntro('hi my name is young'), true);
+  assert.equal(matchesIntro('hi my names happy'), true);
+  assert.equal(matchesIntro('hi i am happy'), false);
+  assert.equal(matchesIntro('hi my name is happy', 'Ana'), false);
   assert.equal(matchesIntro('Hi, I’m Jean-Luc.'), true);
   assert.equal(matchesIntro('Hello, my name is Mei Lin.'), true);
   assert.equal(matchesIntro("Hi Sam, I'm Niamh O’Connor."), true);
@@ -78,6 +82,9 @@ test('travel speaking targets require complete phrases and accept the chapter va
   assert.match(introductionFeedback('Hi, I is Marisol.').grammar, /Con I usa am/);
   assert.equal(matchesIntro('Hi, Marisol here.'), false);
   assert.equal(matchesIntro('Hi, I am very happy.'), false);
+  assert.equal(matchesIntro('Hi I am twenty years old'), false);
+  assert.equal(matchesIntro("Hi I'm Excited", 'Ana'), false);
+  assert.equal(matchesIntro('Hi I am irving', 'Irving'), true);
   assert.equal(matchesIntro('Hi, I am Marisol. I am happy.'), false);
   assert.equal(matchesBag('It is red.'), true);
   assert.equal(matchesBag('Her backpack’s red.'), true);

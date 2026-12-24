@@ -3,13 +3,13 @@ import {
   test,
   expect,
   enterApp,
-  finishVocabulary,
   finishGreetingPractice,
   openLessons,
   openTravelWriting,
   click,
   exact,
   state,
+  readPlazaExample,
 } from './helpers';
 
 test.use({ reducedMotion: 'no-preference' });
@@ -43,11 +43,9 @@ test('the companion animates and responds live to the system motion preference',
   await page.mouse.up();
   await button.focus();
   await page.keyboard.press('Enter');
-  await click(page, 'Continuar sin nombre');
   await expect(page.getByTestId('travel-step-dialogue')).toBeVisible();
   await click(page, 'Continuar');
-  await click(page, 'Continuar');
-  await finishVocabulary(page);
+  await readPlazaExample(page, 'Hi');
   await finishGreetingPractice(page);
   await page.getByRole('textbox', exact('Tu respuesta en inglés')).fill('Hello.');
   await click(page, 'Comprobar respuesta');
@@ -68,15 +66,10 @@ test('mission progress stays mounted across vocabulary and a correct answer cele
   const progress = page.getByRole('progressbar', { name: /^Progreso: \d+ por ciento$/ });
   await progress.evaluate((element) => ((element as HTMLElement).dataset.retained = 'yes'));
   await click(page, 'Continuar');
-  await click(page, 'Continuar');
-  await click(page, 'Siguiente palabra');
   await expect(progress).toHaveAttribute('data-retained', 'yes');
   await click(page, 'Cerrar y volver');
   await openLessons(page);
-  await expect(page.getByRole('button', exact('Escuchar: I am'))).toBeVisible();
-  await click(page, 'Siguiente palabra');
-  await click(page, 'Ver la explicación');
-  await click(page, 'Probar en la historia');
+  await readPlazaExample(page, 'Hi');
   await finishGreetingPractice(page);
   await page.getByRole('textbox', exact('Tu respuesta en inglés')).fill('Hi! I am Luz.');
   await click(page, 'Comprobar respuesta');

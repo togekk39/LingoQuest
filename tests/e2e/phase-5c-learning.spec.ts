@@ -12,6 +12,8 @@ import {
   readyOfflineShell,
   state,
   test,
+  readPlazaExample,
+  completeNameCard,
 } from './helpers';
 
 const introWriting = { targetId: 'home.introduce', dimension: 'writing' };
@@ -40,15 +42,7 @@ async function openSamIntroduction(page: Page) {
   await expect(plaza).toBeVisible();
   await click(page, 'Omitir guía');
   await page.getByTestId('story-hotspot-plaza-sam').click();
-  for (const choice of [
-    'greet-sam-in-english',
-    'greet-luz-in-english',
-    'reply-to-luz',
-    'continue-opening-with-sam',
-    'introduce-yourself',
-  ]) {
-    await page.getByTestId(`story-choice-${choice}`).click();
-  }
+  await page.getByTestId('story-choice-introduce-yourself').click();
   await expect(page.getByTestId('story-learning')).toBeVisible();
 }
 
@@ -73,7 +67,7 @@ async function reachTextbookWriting(page: Page, storyWritingVerified = false) {
   if (storyWritingVerified) {
     const status = page.getByTestId('study-learning-status');
     await expect(status.getByTestId('study-status-writing')).toHaveText(
-      'Escritura · 1 objetivo demostrado',
+      'Escritura · Dominio parcial (1 de 2 objetivos)',
     );
     await expect(status.getByTestId('study-status-listening')).toHaveText('Escucha · En práctica');
     await expect(status.getByTestId('study-status-speaking')).toHaveText('Habla · Por comprobar');
@@ -143,14 +137,12 @@ test('Story shows same-day writing transfer and Study and Review keep evidence s
   await openSamIntroduction(page);
   expect((await evidence(page)).every(({ independent }) => !independent)).toBe(true);
 
-  await click(page, 'Siguiente palabra');
-  await click(page, 'Siguiente palabra');
-  await click(page, 'Ver la explicación');
-  await click(page, 'Escuchar a Sam');
+  await readPlazaExample(page, 'Hi');
   await finishGreetingPractice(page);
   await answerTravelText(page, 'travel_hello_write', 'Hi! My name is Ana.');
-  await answerTravelText(page, 'travel_hello_transfer', 'I am Ana.');
   await click(page, 'Ahora no puedo hablar');
+  await completeNameCard(page, 'Ana');
+  await answerTravelText(page, 'travel_hello_transfer', 'I am Ana.');
 
   const writing = (await evidence(page)).filter(
     ({ source, independent, targets }) =>
@@ -172,6 +164,11 @@ test('Story shows same-day writing transfer and Study and Review keep evidence s
     transfer: 'verified',
     delayedSuccesses: 0,
     transferSuccesses: 1,
+  });
+  expect(getUnifiedMastery(learning, 'home.i-am', 'writing')).toMatchObject({
+    state: 'independent_performance',
+    independentSuccesses: 1,
+    retention: 'unverified',
   });
   for (const dimension of ['listening', 'speaking'] as const) {
     expect(getUnifiedMastery(learning, introWriting.targetId, dimension).independentSuccesses).toBe(
@@ -230,6 +227,24 @@ test('Story shows same-day writing transfer and Study and Review keep evidence s
   await expect(
     writingCard.getByText('La aplicaste en otra situación', { exact: true }),
   ).toBeVisible();
+  const frame = page.getByTestId('learning-review-writing:home.i-am');
+  expect(
+    getUnifiedMastery((await state(page)).unifiedLearning, 'home.i-am', 'writing'),
+  ).toMatchObject({ independentSuccesses: 1, retention: 'unverified' });
+  await frame.getByRole('button', { name: /^Abrir repaso rápido:/ }).click();
+  await answerInput(page, 'travel_review_i_am').fill('I am');
+  await click(page, checkAnswer);
+  await expect(page.getByText('¡Muy bien!', { exact: true })).toBeVisible();
+  const reviewed = (await state(page)).unifiedLearning;
+  expect(getUnifiedMastery(reviewed, 'home.i-am', 'writing')).toMatchObject({
+    independentSuccesses: 2,
+    state: 'demonstrated',
+    retention: 'unverified',
+  });
+  expect(getUnifiedMastery(reviewed, introWriting.targetId, 'writing')).toMatchObject({
+    independentSuccesses: 3,
+    delayedSuccesses: 1,
+  });
 });
 
 test('Study saves an assisted answer and a restart draft, and Story keeps its own story path', async ({
@@ -270,10 +285,7 @@ test('Study saves an assisted answer and a restart draft, and Story keeps its ow
   await click(page, 'Cerrar y volver');
   await page.getByRole('tab', exact('Inicio')).click();
   await openSamIntroduction(page);
-  await click(page, 'Siguiente palabra');
-  await click(page, 'Siguiente palabra');
-  await click(page, 'Ver la explicación');
-  await click(page, 'Escuchar a Sam');
+  await readPlazaExample(page, 'Hi');
   await finishGreetingPractice(page);
   await answerTravelText(page, 'travel_hello_write', 'Hi! My name is Ana.');
   const saved = await evidence(page);
@@ -331,6 +343,8 @@ test('guided repair requires success and restores the same stage and draft after
   await readyOfflineShell(page, context);
   await openTravelWriting(page);
   await answerTravelText(page, 'travel_hello_write', 'Hi! My name is Ana.');
+  await click(page, 'Ahora no puedo hablar');
+  await completeNameCard(page, 'Ana');
   await answerTravelText(page, 'travel_hello_transfer', 'I am Ana.');
   await click(page, 'Cerrar y volver');
 

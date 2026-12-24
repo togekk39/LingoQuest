@@ -321,9 +321,8 @@ test('a learner can change missions after placement and recover a vocabulary che
   const phone = device();
   const engine = phone.open();
   let state = await update(engine, { action: 'start', missionId: 'hello' });
-  for (let i = 0; i < 2; i++)
-    state = await update(engine, { action: 'advance', token: state.active!.token });
-  state = await update(engine, { action: 'word', token: state.active!.token, position: 2 });
+  state = await update(engine, { action: 'advance', token: state.active!.token });
+  assert.equal(state.active?.stepId, 'hello_teach');
   const saved = state.active;
   await engine.request('/v1/travel/placement', {
     answers: travelTestAnswers.map((answer, i) => ({ answer, transcript: i === 2 })),
@@ -510,7 +509,8 @@ test('recurrent independent errors lead to guided support and a different indepe
   const first = await practice(engine, 'travel_hello_write', 'one', { text: 'Hi! I is Luz.' });
   assert.equal(first.correct, false);
   assert.equal(first.errorType, 'be_agreement');
-  assert.match(first.feedbackEs, /I am, you are/);
+  assert.match(first.feedbackEs, /Para presentarte con I, coloca am antes de tu nombre/);
+  assert.doesNotMatch(first.feedbackEs, /you are/);
   await practice(engine, 'travel_hello_write', 'same-prompt', { text: 'Hi! I is Luz.' });
   let { targets } = await engine.request<TravelLearningState>(evidencePath);
   assert.equal(targets[0].errors.be_agreement?.pending, 1);

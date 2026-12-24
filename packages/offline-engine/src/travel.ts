@@ -26,8 +26,11 @@ import { beginJourney, evaluateJourney, storyReplyIndex } from './transport';
 import {
   answerOutcomeSchema,
   answerSchema,
+  attemptSchema,
   equivalentExerciseAnswer,
+  introductionDescription,
   playerIntroductionName,
+  readIntroduction,
   type AttemptInput,
   type AttemptResult,
 } from '@lingoquest/contracts';
@@ -35,6 +38,7 @@ import { travelPlacementSchema } from './travel-placement';
 import { chapter as homeChapter, travelLesson } from './home-content';
 import type { TravelChapter, TravelStep } from './travel-content';
 import type { TravelExerciseStep } from './travel-content';
+import type { OfflineState } from './index';
 import { advanceTeamTurn, teamTurnReady, teamScenarioStateSchema } from './team-scenario';
 import {
   continuePlanScenario,
@@ -188,6 +192,18 @@ const checkpointSchema = z
     scenario: scenarioStateSchema.optional(),
     scenarioReply: scenarioReplySchema.optional(),
     scenarioSpeaker: z.string().min(1).max(100).optional(),
+    resumeExercise: z
+      .object({
+        stepId: z.string().max(100),
+        answer: draftAnswerSchema,
+        hint: z.boolean(),
+        transcript: z.boolean(),
+        retry: z.boolean().optional(),
+        answerShown: z.literal(true).optional(),
+        guidedListening: z.literal(true).optional(),
+      })
+      .strict()
+      .optional(),
     scenarioDraft: z
       .object({ stepId: z.string().max(100), answer: draftAnswerSchema })
       .strict()
@@ -410,13 +426,62 @@ const revisionOneSteps: Record<string, string[]> = {
   bag: ['bag_luz', 'bag_teach', 'travel_bag_read', 'travel_bag_write', 'bag_postcard'],
 };
 
+const previousIntroduction = [
+  'hello_welcome',
+  'hello_sam',
+  'hello_teach',
+  'travel_hello_recognize',
+  'travel_hello_build',
+  'travel_hello_recall',
+  'travel_hello_write',
+  'travel_hello_transfer',
+  'hello_speak',
+];
+
+// Recheck ambiguous names against the saved reply without using the name itself as confirmation.
+// Verifica los nombres ambiguos con la respuesta guardada, sin usar el nombre como confirmación.
+function declaredIntroductionName(name: string, attempts: OfflineState['attempts']) {
+  if (introductionDescription(name, true)) return false;
+  for (const id in attempts) {
+    if (!Object.hasOwn(attempts, id)) continue;
+    const { fingerprint, result } = attempts[id];
+    if ((!result.correct && !result.communicationOnly) || !fingerprint.includes('travel_hello_'))
+      continue;
+    try {
+      const input = attemptSchema.parse(JSON.parse(fingerprint));
+      if (
+        input.clientAttemptId === id &&
+        input.lessonId === travelLesson.id &&
+        (input.exerciseId === 'travel_hello_write' ||
+          input.exerciseId === 'travel_hello_transfer') &&
+        input.answer.text &&
+        readIntroduction(input.answer.text).name === name
+      )
+        return true;
+    } catch {
+      continue;
+    }
+  }
+  return false;
+}
+
 export function upgradeTravelCheckpoints(
   travel: TravelState,
   chapter: TravelChapter = homeChapter,
   id: () => string = () =>
     globalThis.crypto?.randomUUID?.() ??
     `local-${Date.now()}-${Math.random().toString(36).slice(2)}`,
+  attempts: OfflineState['attempts'] = {},
 ) {
+  // Older builds could save a description as the inferred name. Keep chosen names and progress.
+  // Versiones anteriores podían guardar una descripción como nombre. Conserva los nombres elegidos y el progreso.
+  if (
+    chapter.id === 'home' &&
+    travel.introductionName &&
+    introductionDescription(travel.introductionName) &&
+    !declaredIntroductionName(travel.introductionName, attempts)
+  )
+    delete travel.introductionName;
   function upgrade(saved: TravelCheckpoint) {
     if (saved.contentRevision >= chapter.revision) return saved;
     const mission = chapter.missions.find((item) => item.id === saved.missionId);
@@ -426,9 +491,46 @@ export function upgradeTravelCheckpoints(
         ? undefined
         : saved.contentRevision === 1 && Object.hasOwn(revisionOneSteps, saved.missionId)
           ? revisionOneSteps[saved.missionId][saved.step]
-          : saved.contentRevision === 2
-            ? mission?.steps[saved.step]?.id
-            : undefined);
+          : saved.missionId === 'hello'
+            ? previousIntroduction[saved.step]
+            : saved.contentRevision === 2
+              ? mission?.steps[saved.step]?.id
+              : undefined);
+    if (
+      chapter.id === 'home' &&
+      mission?.id === 'hello' &&
+      mission.steps.some((step) => step.id === 'hello_am')
+    ) {
+      if (saved.finished) {
+        const last = mission.steps.length - 1;
+        return {
+          ...checkpoint(chapter, mission.id, last, saved.token),
+          finished: true,
+        };
+      }
+      if (
+        !stableId ||
+        ['hello_welcome', 'hello_sam', 'hello_teach', 'travel_hello_recognize'].includes(
+          stableId,
+        ) ||
+        !mission.steps.some((step) => step.id === stableId)
+      ) {
+        const start = mission.steps.findIndex((step) => step.id === 'hello_teach');
+        const greeting = checkpoint(chapter, mission.id, start, id());
+        if (stableId === 'travel_hello_recognize' && !saved.result) {
+          greeting.resumeExercise = {
+            stepId: stableId,
+            answer: saved.answer,
+            hint: saved.hint,
+            transcript: saved.transcript,
+            retry: saved.retry,
+            answerShown: saved.answerShown,
+            guidedListening: saved.guidedListening,
+          };
+        }
+        return greeting;
+      }
+    }
     const replacement = stableId ? mission?.replacedSteps?.[stableId] : undefined;
     const currentId = replacement ?? stableId;
     const step = mission?.steps.findIndex((item) => item.id === currentId) ?? -1;
@@ -589,6 +691,10 @@ function checkpoint(
     hint: false,
     transcript: false,
     finished: false,
+    ...(previous?.resumeExercise &&
+      (previous.resumeExercise.stepId === stepId
+        ? previous.resumeExercise
+        : { resumeExercise: previous.resumeExercise })),
     ...(previous?.expedition && { expedition: previous.expedition }),
     ...(previous?.notebook && { notebook: previous.notebook }),
     ...(scenario && { scenario }),

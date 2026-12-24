@@ -605,3 +605,35 @@ npm run voices:verify
 npm run packs:chapters -- --verify
 npm run sydney:verify
 ```
+
+### Casa · Catálogo v58
+
+Usa el código de v58 y los paquetes hasta v57 para reproducir esta versión.
+
+El paquete base 23 de Casa incluye la lección de la plaza en la revisión 12 del capítulo y la revisión 6 de la historia. Voz 5 reutiliza los archivos y bloques de Voz 4. Para la comprensión auditiva, el «Hi» aislado de Sam usa el contexto de evaluación `home/foundation-greetings-listen@voice-1`. Leer la transcripción registra reconocimiento con ayuda. Los nombres aparecen en pantalla después de la frase grabada. «Nice to meet you» aparece por escrito y Sam muestra otra frase grabada, «It's nice to meet you».
+
+La app adapta en memoria la revisión 11 del capítulo y la revisión 5 de la historia, ambas ya verificadas. Los archivos instalados conservan su contenido y sus sumas de verificación. La grabación anterior de la oración completa no cuenta para la nueva comprobación de audio. Si hay un borrador compatible, se recupera después de la breve lección del saludo.
+
+```sh
+CHAPTER_PACK_REVISION=23 npm run packs:chapters -- --chapter=home --core-only
+npx tsx scripts/publish-compatible-voice.ts home 23 5
+npm run packs:chapters -- --verify
+```
+
+### Casa · Catálogo v59
+
+El paquete base 24 conserva los puntos de reanudación de la plaza. Agrega repasos separados para escribir «I am», leer «Hi» y recordar «Hi» y «Hello» por separado. La app también incorpora estos repasos en memoria para los paquetes base 22 y 23 ya instalados. Cada repaso requiere la enseñanza correspondiente. Usar otra presentación deja intacto el registro de escritura de «I am».
+
+Voz 6 admite los paquetes base 22, 23 y 24. Conserva todos los bloques anteriores y agrega una grabación de Sam que dice «Nice to meet you». El paquete base 24 reproduce ese ejemplo. Los paquetes 22 y 23 conservan el ejemplo anterior y su grabación. La auditoría coteja el saludo completo original con los archivos históricos de comprensión auditiva y la nueva actividad de una palabra con el «Hi» aislado de Sam. El [informe de calidad](PHASE_6B_HOME_VOICE_QUALITY.json) registra las comprobaciones automáticas. Queda pendiente la revisión de escucha.
+
+Usa los paquetes hasta v58, las versiones fijadas de los modelos en `$MODELS` y una carpeta de salida vacía en `$CANDIDATES`.
+
+```sh
+CHAPTER_PACK_REVISION=24 npm run packs:chapters -- --chapter=home --core-only
+python3 -B scripts/render-voice.py --production --models-dir "$MODELS" --requirements content/voice/home-core24.json --output "$CANDIDATES"
+npx tsx scripts/publish-home-voice.ts content/voice/home-core24.json "$CANDIDATES"
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+```

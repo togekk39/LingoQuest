@@ -11,6 +11,8 @@ import {
   openPlacement,
   openLessons,
   capture,
+  learnFirstPerson,
+  readPlazaExample,
 } from './helpers';
 
 test('first launch has one start button for the adventure and an optional assessment', async ({
@@ -36,10 +38,11 @@ test('first launch has one start button for the adventure and an optional assess
   await expect(start).toBeVisible();
   await start.click();
   await click(page, 'Honduras');
-  await expect(page.getByRole('heading', exact('¿Cómo te llamas?'))).toBeVisible();
-  await page.getByRole('textbox', exact('Tu nombre')).fill('Amaya');
-  await click(page, 'Guardar y continuar');
   await expect(page.getByTestId('story-scene-plaza')).toBeVisible();
+  await page.getByTestId('story-guide-target').click();
+  await page.getByTestId('story-choice-introduce-yourself').click();
+  await readPlazaExample(page, 'Hi');
+  await learnFirstPerson(page, 'Amaya');
   expect(await state(page)).toMatchObject({
     user: { name: 'Explorador' },
     travel: { country: 'HN', practiceName: 'Amaya' },

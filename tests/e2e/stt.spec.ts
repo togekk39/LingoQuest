@@ -6,6 +6,7 @@ import {
   answerTravelText,
   click,
   state,
+  completeNameCard,
 } from './helpers';
 import type { Page } from '@playwright/test';
 
@@ -229,16 +230,19 @@ test('travel speaking on an unsupported platform skips directly without opening 
   await enterApp(page);
   await openTravelWriting(page);
   await answerTravelText(page, 'travel_hello_write', 'Hi! I am Maya.');
-  await answerTravelText(page, 'travel_hello_transfer', "I'm Maya.");
   await expect(
     page.getByText(/reconocimiento de voz de la misión está disponible en Android/),
   ).toBeVisible();
   await expect(
     page.getByRole('button', { name: 'Ver opción de reconocimiento que puede usar internet' }),
   ).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Completar misión', exact: true })).toBeDisabled();
+  await expect(
+    page.getByRole('button', { name: 'Seguir la historia', exact: true }),
+  ).toBeDisabled();
   await expect(page.getByRole('button', { name: /Solo grabar|mi grabación/ })).toHaveCount(0);
   await click(page, 'Ahora no puedo hablar');
+  await completeNameCard(page, 'Maya');
+  await answerTravelText(page, 'travel_hello_transfer', "I'm Maya.");
   await expect(page.getByText('¡Misión completada!')).toBeVisible();
   expect(await page.evaluate(() => (window as any).__recognizers.length)).toBe(0);
   expect(await page.evaluate(() => (window as any).__microphoneRequests)).toBe(0);
