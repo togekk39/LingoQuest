@@ -2,9 +2,8 @@ import type { ChapterPack } from '@lingoquest/course-pack';
 import type { HomeContent } from './home-content';
 import {
   plazaOpening,
-  previousPlazaMeeting,
+  previousPlazaSteps,
   plazaReviewSteps,
-  plazaSteps,
   plazaSuccess,
   plazaRevision,
   plazaStoryRevision,
@@ -46,9 +45,7 @@ function upgradePlaza(home: HomeContent): HomeContent {
       },
     ];
   });
-  const steps = plazaSteps.map((step) =>
-    step.id === previousPlazaMeeting.id ? previousPlazaMeeting : step,
-  );
+  const steps = previousPlazaSteps;
   const exercises = lesson.exercises.flatMap((exercise) =>
     exercise.id === 'travel_hello_recognize'
       ? steps.flatMap((step) => (step.type === 'exercise' ? [step.exercise] : []))

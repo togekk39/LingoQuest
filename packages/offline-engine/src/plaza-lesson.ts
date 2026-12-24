@@ -663,6 +663,12 @@ export const plazaSteps: TravelStep[] = [
   ),
 ];
 
+// The web fallback and older downloads share Sam's original recording.
+// El contenido web de respaldo y las descargas anteriores comparten la grabación original de Sam.
+export const previousPlazaSteps = plazaSteps.map((step) =>
+  step.id === previousPlazaMeeting.id ? previousPlazaMeeting : step,
+);
+
 export const plazaGrammarReference: Extract<TravelStep, { type: 'teach' }> = {
   id: 'plaza-handbook',
   type: 'teach',

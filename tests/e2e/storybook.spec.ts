@@ -568,7 +568,9 @@ test('an offline storybook preserves its dialogue, evidence and passport across 
   const input = learning
     .getByTestId('exercise-travel_hello_write')
     .getByRole('textbox', exact('Tu respuesta en inglés'));
-  await expect(learning.getByText('Tu saludo para Sam', { exact: true })).toBeVisible();
+  await expect(
+    learning.getByText('Escribe en inglés tu saludo y tu presentación para Sam.', { exact: true }),
+  ).toBeVisible();
   await expect(learning.getByText('Tu respuesta', { exact: true })).toBeVisible();
   await expect(learning.getByText('Tu nombre: Ana O’Connor')).toBeVisible();
   await expect(learning.getByRole('heading', exact('Sam'))).toBeVisible();
@@ -603,7 +605,7 @@ test('an offline storybook preserves its dialogue, evidence and passport across 
   await input.fill('Hi! I is Ana.');
   await click(page, 'Comprobar respuesta');
   const feedback = page.getByTestId('answer-feedback');
-  await expect(feedback.getByText(/Elige la forma de be que va con el sujeto/)).toBeVisible();
+  await expect(feedback).toContainText('Para presentarte con I, coloca am antes de tu nombre.');
   await capture(page, 'storybook-mobile-feedback');
   const incorrectlyAnswered = await state(page);
   await restoreAdventure(page, feedback);
@@ -654,8 +656,14 @@ test('an offline storybook preserves its dialogue, evidence and passport across 
   await expect(page.locator('body')).not.toHaveAttribute('data-spoken');
   await page.evaluate(() => (window.speechSynthesis.getVoices = () => []));
   await click(page, 'Ahora no puedo hablar');
-  await completeNameCard(page, 'Ana O’Connor');
-  await expect.poll(() => clipPlays('sam-reply')).toBe(1);
+  await completeNameCard(
+    page,
+    'Ana O’Connor',
+    async () => {
+      await expect.poll(() => clipPlays('sam-reply')).toBe(1);
+    },
+    "It's nice to meet you.",
+  );
   await answerTravelText(page, 'travel_hello_transfer', "I'm Ana O’Connor.");
   await expect
     .poll(async () => (await storyProgress(page)).story?.events['greeted-sam'])

@@ -186,7 +186,12 @@ export async function finishGreetingPractice(page: Page, name = '[tu nombre]') {
   await answerTravelReorder(page, 'travel_hello_build', ['I', 'am', name]);
 }
 
-export async function completeNameCard(page: Page, name: string, onMeeting?: () => Promise<void>) {
+export async function completeNameCard(
+  page: Page,
+  name: string,
+  onMeeting?: () => Promise<void>,
+  meetingPhrase = 'Nice to meet you.',
+) {
   await expect(page.getByTestId('grammar-workbench')).toContainText(`I am ${name}`);
   await readPlazaExample(page, "I'm");
   await answerTravelChoice(page, 'travel_hello_short', 'No, se presentó las dos veces');
@@ -208,7 +213,7 @@ export async function completeNameCard(page: Page, name: string, onMeeting?: () 
   await readPlazaExample(page, "What's your name?");
   await answerTravelChoice(page, 'travel_hello_question', 'Cómo te llamas');
   await onMeeting?.();
-  await readPlazaExample(page, 'Nice to meet you.');
+  await readPlazaExample(page, meetingPhrase);
   await answerTravelChoice(page, 'travel_hello_meet', 'Que le da gusto conocerte');
 }
 

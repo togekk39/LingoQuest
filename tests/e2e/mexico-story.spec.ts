@@ -174,8 +174,8 @@ test('Mexico runs offline through the market and library, preserving drafts and 
   await page.clock.setFixedTime(Date.UTC(2026, 10, 20, 17));
   await enterApp(page);
   await click(page, 'Comenzar mi aventura');
-  await click(page, 'Continuar sin nombre');
   await expect(page.getByTestId('story-scene-plaza')).toBeVisible();
+  await expect(page.getByRole('button', exact('Continuar sin nombre'))).toBeHidden();
   await click(page, 'Omitir guía');
   await click(page, 'Cerrar y volver');
 

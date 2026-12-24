@@ -221,7 +221,7 @@ test('the opening teaches before assessing and restores the name draft after ano
       ['hello_card_short', "My name's"],
       ['hello_your', 'your'],
       ['hello_question', "What's your name?"],
-      ['hello_meet', 'Nice to meet you.'],
+      ['hello_meet', "It's nice to meet you."],
     ],
   );
   assert.deepEqual(
@@ -609,6 +609,9 @@ const installed = (catalog: string) => {
 test('previous Home packs retain their recorded meeting example and get the same reviews', () => {
   const current = installed(CHAPTER_CATALOG_FILE);
   const hello = current.chapter.missions[0];
+  const meeting = hello.steps.find((step) => step.id === 'hello_meet');
+  assert.ok(meeting?.type === 'teach');
+  assert.equal(meeting.examples[0].en, 'Nice to meet you.');
   for (const catalog of ['catalog-v57.json', 'catalog-v58.json']) {
     const upgraded = installed(catalog);
     assert.deepEqual(upgraded.chapter.missions[0], {
