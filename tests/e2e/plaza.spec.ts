@@ -78,6 +78,28 @@ test('a first introduction accepts a lowercase name without a profile and reuses
   await expect(page.getByTestId('grammar-workbench')).toContainText('I am ana.');
 });
 
+test('a declared nickname survives an offline restart and works with Sam and Luz', async ({
+  page,
+  context,
+}) => {
+  await openFirstIntroduction(page, context);
+  await answerTravelText(page, 'travel_hello_write', 'Hi! My name is Happy.');
+  await click(page, 'Ahora no puedo hablar');
+  const lesson = page.getByTestId('grammar-workbench');
+  await expect(lesson).toContainText('I am Happy.');
+  await page.reload();
+  const adventure = page.getByRole('button', exact('Comenzar mi aventura'));
+  await expect(lesson.or(adventure).first()).toBeVisible();
+  if (await adventure.isVisible()) await adventure.click();
+  await completeNameCard(page, 'Happy');
+  await answerTravelText(page, 'travel_hello_transfer', "I'm Happy.");
+  await expect(page.getByTestId('story-dialogue-sam-after-introduction')).toBeVisible();
+  const saved = await state(page);
+  expect(saved.travel.introductionName).toBe('Happy');
+  expect(saved.travel.practiceName).toBeUndefined();
+  expect(saved.user.name).toBe('Explorador');
+});
+
 test('the installed plaza works offline on a short screen without microphone or electives', async ({
   page,
   context,

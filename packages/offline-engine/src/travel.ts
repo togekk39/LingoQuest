@@ -26,9 +26,11 @@ import { beginJourney, evaluateJourney, storyReplyIndex } from './transport';
 import {
   answerOutcomeSchema,
   answerSchema,
+  attemptSchema,
   equivalentExerciseAnswer,
   introductionDescription,
   playerIntroductionName,
+  readIntroduction,
   type AttemptInput,
   type AttemptResult,
 } from '@lingoquest/contracts';
@@ -36,6 +38,7 @@ import { travelPlacementSchema } from './travel-placement';
 import { chapter as homeChapter, travelLesson } from './home-content';
 import type { TravelChapter, TravelStep } from './travel-content';
 import type { TravelExerciseStep } from './travel-content';
+import type { OfflineState } from './index';
 import { advanceTeamTurn, teamTurnReady, teamScenarioStateSchema } from './team-scenario';
 import {
   continuePlanScenario,
@@ -435,19 +438,48 @@ const previousIntroduction = [
   'hello_speak',
 ];
 
+// Recheck ambiguous names against the saved reply without using the name itself as confirmation.
+// Verifica los nombres ambiguos con la respuesta guardada, sin usar el nombre como confirmación.
+function declaredIntroductionName(name: string, attempts: OfflineState['attempts']) {
+  if (introductionDescription(name, true)) return false;
+  for (const id in attempts) {
+    if (!Object.hasOwn(attempts, id)) continue;
+    const { fingerprint, result } = attempts[id];
+    if ((!result.correct && !result.communicationOnly) || !fingerprint.includes('travel_hello_'))
+      continue;
+    try {
+      const input = attemptSchema.parse(JSON.parse(fingerprint));
+      if (
+        input.clientAttemptId === id &&
+        input.lessonId === travelLesson.id &&
+        (input.exerciseId === 'travel_hello_write' ||
+          input.exerciseId === 'travel_hello_transfer') &&
+        input.answer.text &&
+        readIntroduction(input.answer.text).name === name
+      )
+        return true;
+    } catch {
+      continue;
+    }
+  }
+  return false;
+}
+
 export function upgradeTravelCheckpoints(
   travel: TravelState,
   chapter: TravelChapter = homeChapter,
   id: () => string = () =>
     globalThis.crypto?.randomUUID?.() ??
     `local-${Date.now()}-${Math.random().toString(36).slice(2)}`,
+  attempts: OfflineState['attempts'] = {},
 ) {
   // Older builds could save a description as the inferred name. Keep chosen names and progress.
   // Versiones anteriores podían guardar una descripción como nombre. Conserva los nombres elegidos y el progreso.
   if (
     chapter.id === 'home' &&
     travel.introductionName &&
-    introductionDescription(travel.introductionName)
+    introductionDescription(travel.introductionName) &&
+    !declaredIntroductionName(travel.introductionName, attempts)
   )
     delete travel.introductionName;
   function upgrade(saved: TravelCheckpoint) {

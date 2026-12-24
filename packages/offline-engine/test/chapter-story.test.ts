@@ -412,6 +412,8 @@ test('Sam separates story identity from English evidence and remembers an unset 
     ['Ana O’Connor', 'Ana O’Connor'],
     ['  Mai-Linh Nguyễn  ', 'Mai-Linh Nguyễn'],
     [undefined, 'Amaya'],
+    [undefined, 'Young'],
+    [undefined, 'Happy'],
   ] as const) {
     const storage = device();
     const engine = storage.open();
@@ -546,6 +548,41 @@ test('Luz requires a name even after a successful introduction to Sam', async ()
     (await journey(storage.open(), { action: 'advance', token })).completed.hello,
     undefined,
   );
+});
+
+test('restored names require an accepted declaration when the name also describes a state', async () => {
+  const storage = device();
+  const engine = storage.open();
+  await journey(engine, { action: 'start', missionId: 'hello' });
+  const first = await finishLesson(engine, storage.voice, 'travel_hello_write');
+  const token = first.active!.token;
+  const result = await journey(engine, {
+    action: 'answer',
+    token,
+    answer: { text: 'Hi! My name’s Happy.' },
+  });
+  assert.equal(result.active?.result?.correct, true);
+  await journey(engine, { action: 'advance', token });
+  const backup = await engine.request<{ state: OfflineState }>('/v1/me/export');
+  const attempt = backup.state.attempts[token];
+  const input = JSON.parse(attempt.fingerprint);
+  for (const [fingerprint, expected] of [
+    [attempt.fingerprint, 'Happy'],
+    [JSON.stringify({ ...input, answer: { text: 'Hi! I am Happy.' } }), undefined],
+    [JSON.stringify({ ...input, exerciseId: 'travel_hello_recall' }), undefined],
+    [JSON.stringify({ ...input, clientAttemptId: 'other-attempt' }), undefined],
+    ['invalid-travel_hello_write', undefined],
+  ] as const) {
+    attempt.fingerprint = fingerprint;
+    await storage.reopen(backup);
+    const restored = await journey(storage.open());
+    assert.equal(restored.introductionName, expected);
+    assert.deepEqual(restored.active, backup.state.travel!.active);
+    assert.deepEqual(
+      storage.state().unifiedLearning.evidence,
+      backup.state.unifiedLearning.evidence,
+    );
+  }
 });
 
 test('old inferred descriptions are cleared without changing the draft or chosen alias', async () => {

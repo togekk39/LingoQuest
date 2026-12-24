@@ -2701,7 +2701,7 @@ export class OfflineEngine {
         studySnapshot && adventure && !isHomeChapter
           ? ((progress as ChapterProgress).study ??= emptyTravel())
           : (progress.travel ??= emptyTravel());
-      upgradeTravelCheckpoints(travel, activeChapter, this.id);
+      upgradeTravelCheckpoints(travel, activeChapter, this.id, state.attempts);
       await normalizeTravelListening(travel);
       if (method === 'POST') {
         const previous = travel.active;
@@ -2765,7 +2765,7 @@ export class OfflineEngine {
             : 'Actualiza La primera postal para continuar con esta partida.',
           409,
         );
-      upgradeTravelCheckpoints(travel, activeChapter, this.id);
+      upgradeTravelCheckpoints(travel, activeChapter, this.id, state.attempts);
       await normalizeTravelListening(travel);
       upgradeStory(definition, story);
       const context = () =>

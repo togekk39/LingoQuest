@@ -31,7 +31,7 @@ function hasNameSpelling(value: string | undefined) {
 
 // Recognize descriptions before inferring a name, regardless of capitalization.
 // Reconoce las descripciones antes de deducir un nombre, sin distinguir mayúsculas.
-export function introductionDescription(value: string) {
+export function introductionDescription(value: string, explicitName = false) {
   const phrase = value.replace(
     /^(?:(?:almost|about|nearly|just|already|still|very|really|so|pretty|quite|not) )+/i,
     '',
@@ -44,6 +44,9 @@ export function introductionDescription(value: string) {
       words.slice(1).every((word) => numberWord.test(word) || /^and$/i.test(word)))
   )
     return 'age';
+  // "My name is Happy" declares a name. "I am happy" and "happy today" describe a state.
+  // "My name is Happy" declara un nombre. "I am happy" y "happy today" describen un estado.
+  if (explicitName && namePart.test(value)) return;
   if (
     statusWord.test(words[0]) &&
     (words.length === 1 ||
@@ -101,7 +104,7 @@ export function readIntroduction(value: string, spoken = false, confirmedName?: 
     confirmedName &&
     matchesIntroductionName(name, confirmedName, spoken)
   );
-  const description = name && !confirmed ? introductionDescription(name) : undefined;
+  const description = name && !confirmed ? introductionDescription(name, explicitName) : undefined;
   const recognizedName =
     !!name &&
     !description &&

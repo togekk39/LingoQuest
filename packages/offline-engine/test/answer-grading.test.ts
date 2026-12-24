@@ -286,6 +286,10 @@ test('personal introductions accept real name formats and keep identity separate
     'I am A. J. Silva.',
     'I am J.R. López.',
     'My name is Wei-Lun Nguyễn.',
+    'Hi! My name is Young.',
+    'Hi! My name is Happy.',
+    'hello my name’s happy',
+    'My name is Reading.',
     'Hi, I am Lucía!',
     'hi i am ana',
     'hi i am irving',
@@ -306,6 +310,10 @@ test('personal introductions accept real name formats and keep identity separate
   ])
     assert.equal(judgeAnswer(exercise, { text }), 'target', text);
   assert.equal(judgeAnswer(exercise, { text: 'You can call me Lucía.' }), 'communication_only');
+  assert.equal(judgeAnswer(exercise, { text: 'You can call me Happy.' }), 'communication_only');
+  assert.equal(judgeAnswer(exercise, { text: "I'm called Young." }), 'communication_only');
+  assert.equal(judgeAnswer(exercise, { text: 'My name is Happy.' }, 'Ana'), 'incorrect');
+  assert.equal(judgeAnswer(exercise, { text: 'I am happy.' }, 'Happy'), 'target');
   assert.equal(
     judgeAnswer(exercise, { text: 'I am mai-linh nguyễn.' }, 'Mai-Linh Nguyễn'),
     'target',
@@ -342,6 +350,12 @@ test('personal introductions accept real name formats and keep identity separate
     'Hi! I am years old.',
     'Hi, I’m excited.',
     'Hi, I am EXCITED!',
+    'Hi, I am Young.',
+    "Hi! I'm Happy.",
+    'Hi! My name is very happy.',
+    'My name is happy today.',
+    'My name is twenty years old.',
+    'My name is eating fruit.',
     'Hi, I am cold.',
     'Hi! I am well.',
     'Hi I am feeling fine',
