@@ -126,7 +126,7 @@ import homeReview from '../content/source/home-foundation-rpg-review.json';
 import { mexicoChallengePools } from '../content/source/mexico-challenges';
 import { mexicoChapter, mexicoPractice } from '../content/source/mexico-missions';
 import { mexicoAdventure } from '../content/source/mexico-story';
-import { mexicoLearningDefinitions } from '../content/source/mexico-prerequisites';
+import { mexicoLearningDefinitions, mexicoRefs } from '../content/source/mexico-prerequisites';
 import { mexicoChallengeReviews } from '../content/source/prerequisites/mexico-challenges';
 import mexicoReview from '../content/source/mexico-rpg-review.json';
 import {
@@ -201,6 +201,7 @@ function portableDefinitions(
   practice: readonly TravelExerciseStep[],
   localLessonIds: readonly string[],
   audit: RpgAdventureAudit,
+  retainedDefinitionIds: readonly string[] = [],
 ) {
   const local = formalDefinitions({
     lessons: Object.fromEntries(localLessonIds.map((id) => [id, courseLessons[id]])),
@@ -229,6 +230,7 @@ function portableDefinitions(
       const canonical = local.get(canonicalLearningId(id));
       if (
         canonical &&
+        !retainedDefinitionIds.includes(id) &&
         definition.forms.every((form) =>
           canonical.forms.some(
             (localForm) =>
@@ -367,6 +369,9 @@ export const mexicoStory = {
         ...mexicoSupportingLessonIds,
       ],
       mexicoAudit,
+      // Mexico shipped the textbook form before Home shared its learning evidence.
+      // México publicó la forma del libro antes de compartir su evidencia con Casa.
+      [mexicoRefs.am.id],
     ),
   },
 };
