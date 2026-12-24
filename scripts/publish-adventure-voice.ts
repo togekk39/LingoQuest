@@ -76,10 +76,10 @@ export async function publishAdventureVoice(
   const previousEntry = catalog.chapters[chapterId];
   const previousReference = previousEntry.voicePack;
   assert.ok(previousReference);
-  const voiceOnly = !!narratorCorrections || replaceTeachingExamples;
-  if (voiceOnly) {
+  const voiceOnly = coreRevision === previousEntry.revision;
+  if (narratorCorrections || replaceTeachingExamples) {
     assert.ok(retainPreviousCore && extendQualityReport);
-    assert.equal(coreRevision, previousEntry.revision);
+    assert.ok(voiceOnly || (replaceTeachingExamples && coreRevision > previousEntry.revision));
   } else assert.ok(coreRevision > previousEntry.revision);
   assert.ok(voiceRevision > previousReference.revision);
   const previous = parseVoicePackManifest(

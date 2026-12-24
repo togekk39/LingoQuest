@@ -62,6 +62,8 @@ const reviewedPronunciations: Readonly<Record<string, string>> = {
   'home/foundation-teens-start-teach/example/5': 'seat.take-a',
   'home/foundation-tens-first-teach/example/7': 'two.clear-t',
   'home/foundation-transfer-prep-teach/example/7': 'six.number',
+  'home/foundation-place-teach/example/5': 'wheres.isolated',
+  'home/foundation-place-teach/example/11': 'library.near',
   'home/foundation-repair-command': 'read.present',
   'home/foundation-repair-instructions-teach/example/2': 'read.present',
   'home/foundation-repair-instructions-more-teach/example/2': 'close.verb',

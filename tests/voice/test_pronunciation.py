@@ -107,6 +107,21 @@ class VoicePronunciationTest(unittest.TestCase):
             'nˈaɪs tə mˈiːtʰ juː',
         )
 
+    def test_place_examples_use_their_own_pronunciations(self):
+        def phonemize(fragment, _):
+            return fragment.strip()
+
+        for text, context, expected in (
+            ("Where's", 'wheres.isolated', 'wɛɹz.'),
+            ('It is near the library.', 'library.near', 'ɪt ɪz nˈɪɹ ðə lˈaɪbɹˌɛɹiː.'),
+        ):
+            with self.subTest(text=text):
+                normalized = self.lexicon.normalize(text, 'en-US', context)
+                self.assertEqual(normalized, text)
+                self.assertEqual(self.lexicon.phonemes(normalized, 'en-US', context, phonemize), expected)
+        for text in ("Where's the bus stop?", "It's next to the library."):
+            self.assertEqual(self.lexicon.phonemes(text, 'en-US', None, phonemize), text)
+
     def test_oleta_override_keeps_name_and_local_stress(self):
         phrase = 'Oleta River State Park.'
         context = 'oleta.place'

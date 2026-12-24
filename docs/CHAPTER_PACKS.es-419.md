@@ -651,3 +651,19 @@ npm run voices:audit
 npm run voices:verify
 npm run packs:chapters -- --verify
 ```
+
+### Casa · Catálogo v61
+
+El paquete base 25 muestra y reproduce «next to» una sola vez en **Dónde está la parada**. El ejemplo sigue enseñando tanto `lex.home.next-to` como `home.adjacency`. Conserva «Where is the bus stop?» y «Where’s the bus stop?» para que los estudiantes puedan comparar las dos formas.
+
+Voz 8 es compatible con los paquetes base 22–25. Solo reemplaza las grabaciones de Sam de «Where’s» como palabra aislada y «It is near the library.». Parte del código de v61, los paquetes hasta v60, los modelos fijados y una carpeta de salida vacía.
+
+```sh
+CHAPTER_PACK_REVISION=25 npm run packs:chapters -- --chapter=home --core-only
+python3 -B scripts/render-voice.py --production --models-dir "$MODELS" --requirements content/voice/home-voice8.json --output "$CANDIDATES"
+npx tsx scripts/publish-home-voice.ts --place content/voice/home-voice8.json "$CANDIDATES"
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+```

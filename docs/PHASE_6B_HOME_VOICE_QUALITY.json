@@ -117,6 +117,38 @@
       "voiceId": "af_bella",
       "status": "automated-verified",
       "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.grammar-example.16126781ef98e73263fcbe8dec2a29b2": {
+      "normalizedText": "Where's",
+      "phonemes": "wɛɹz.",
+      "audio": {
+        "durationSeconds": 0.696,
+        "peakDbfs": -8.55,
+        "rmsDbfs": -23.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "963c08dea9450f948176783a14d516aa1cc7be1e98fbe7b70e3b4f1a5991f47c",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.grammar-example.5e8969df73092b1d1960fa655058ed95": {
+      "normalizedText": "It is near the library.",
+      "phonemes": "ɪt ɪz nˈɪɹ ðə lˈaɪbɹˌɛɹiː.",
+      "audio": {
+        "durationSeconds": 1.56,
+        "peakDbfs": -7.19,
+        "rmsDbfs": -22.84,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "bfdc5bea4b591e450b609e97abfc6c2dd2a650836018cf61d5ba6c71f0ba57b3",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
     }
   },
   "exceptions": []

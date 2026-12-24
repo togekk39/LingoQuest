@@ -443,6 +443,7 @@ test('Story and Study share the personal spelling draft and distinguish support 
 for (const [lesson, speaker] of [
   ['foundation-digits', 'sam'],
   ['foundation-teens', 'luz'],
+  ['foundation-place', 'sam'],
 ] as const) {
   test(`offline ${lesson} examples play the assigned ${speaker} recordings`, async ({
     page,
@@ -476,6 +477,19 @@ for (const [lesson, speaker] of [
     };
     if (speaker === 'luz') {
       await play('seat');
+      return;
+    }
+    if (lesson === 'foundation-place') {
+      await click(page, 'Probar en la historia');
+      const examples = page.getByTestId('grammar-workbench');
+      await expect(examples.getByText('next to', { exact: true })).toHaveCount(1);
+      await expect(examples.getByText('Where is the bus stop?', { exact: true })).toBeVisible();
+      await expect(examples.getByText("Where's the bus stop?", { exact: true })).toBeVisible();
+      await play("Where's");
+      await play('It is near the library.');
+      await click(page, 'Probar en la historia');
+      await listen(page);
+      await answerTravelChoice(page, 'foundation-place-listen', 'Parada A');
       return;
     }
     await play('Three books.');

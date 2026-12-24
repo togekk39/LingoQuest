@@ -42,6 +42,18 @@
     "USD": ["US dollar", "US dollars", "cent", "cents"]
   },
   "contextOverrides": {
+    "wheres.isolated": {
+      "text": "where's",
+      "spoken": "where's",
+      "phonemes": "wɛɹz.",
+      "requireContext": false
+    },
+    "library.near": {
+      "text": "it is near the library",
+      "spoken": "it is near the library",
+      "phonemes": "ɪt ɪz nˈɪɹ ðə lˈaɪbɹˌɛɹiː",
+      "requireContext": false
+    },
     "books.stress": {
       "text": "three books",
       "spoken": "three books",

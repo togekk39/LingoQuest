@@ -651,3 +651,19 @@ npm run voices:audit
 npm run voices:verify
 npm run packs:chapters -- --verify
 ```
+
+### Home · Catalog v61
+
+Core 25 shows and plays “next to” once in **Dónde está la parada**. The example still teaches both `lex.home.next-to` and `home.adjacency`. Keep “Where is the bus stop?” and “Where’s the bus stop?” together so learners can compare the two forms.
+
+Voice 8 supports cores 22–25. It replaces only Sam’s isolated “Where’s” and “It is near the library.” Start with the v61 sources, the packs through v60, the pinned models and an empty candidate directory.
+
+```sh
+CHAPTER_PACK_REVISION=25 npm run packs:chapters -- --chapter=home --core-only
+python3 -B scripts/render-voice.py --production --models-dir "$MODELS" --requirements content/voice/home-voice8.json --output "$CANDIDATES"
+npx tsx scripts/publish-home-voice.ts --place content/voice/home-voice8.json "$CANDIDATES"
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+```
