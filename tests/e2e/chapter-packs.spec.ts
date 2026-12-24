@@ -22,7 +22,6 @@ import {
   exact,
   expect,
   finishGreetingPractice,
-  finishVocabulary,
   initialChapterTimeout,
   labelFirstChapterAudio,
   openLessons,
@@ -31,6 +30,8 @@ import {
   test,
   traceUnexpectedSystemVoice,
   traceVoiceMedia,
+  readPlazaExample,
+  learnFirstPerson,
 } from './helpers';
 
 const catalogUrl = `/chapter-packs/${CHAPTER_CATALOG_FILE}`;
@@ -427,8 +428,7 @@ test('chapter two verifies its pack and keeps the first adventure, study and due
   await enterApp(page);
   await openLessons(page);
   await click(page, 'Continuar');
-  await click(page, 'Continuar');
-  await finishVocabulary(page);
+  await readPlazaExample(page, 'Hi');
   await click(page, 'Escuchar el saludo de Sam');
   await expect.poll(async () => (await state(page)).travel.active?.audioPlayed).toBe(true);
   await finishGreetingPractice(page);
@@ -647,17 +647,9 @@ test('an installed first chapter survives a failed update and updates after retr
   await expect(plaza).toBeVisible();
   await click(page, 'Omitir guía');
   await page.getByTestId('story-hotspot-plaza-sam').click();
-  for (const choiceId of [
-    'greet-sam-in-english',
-    'greet-luz-in-english',
-    'reply-to-luz',
-    'continue-opening-with-sam',
-    'introduce-yourself',
-  ])
-    await page.getByTestId(`story-choice-${choiceId}`).click();
-  await click(page, 'Siguiente palabra');
-  await click(page, 'Siguiente palabra');
-  await click(page, 'Ver la explicación');
+  await page.getByTestId('story-choice-introduce-yourself').click();
+  await readPlazaExample(page, 'Hi');
+  await learnFirstPerson(page);
   const grammar = page.getByTestId('story-learning').getByTestId('grammar-workbench');
   await grammar.getByRole('button', exact('Escuchar: I am')).click();
   await expect(page.locator('body')).toHaveAttribute('data-played-introduction-model', 'true');

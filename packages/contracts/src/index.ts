@@ -27,6 +27,7 @@ export {
   normalizeMinuteClocks,
 } from './clock-times.ts';
 export {
+  introductionDescription,
   matchesIntroductionName,
   meetsIntroduction,
   playerIntroductionName,

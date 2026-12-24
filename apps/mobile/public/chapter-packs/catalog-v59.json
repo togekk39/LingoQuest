@@ -1,0 +1,246 @@
+{
+  "format": "lingoquest-chapter-catalog",
+  "schemaVersion": 1,
+  "chapters": {
+    "home": {
+      "revision": 24,
+      "sha256": "5e1be6e9df61706518f6fdcd857dedbd2f1d75f88e1c0b91526df191f1c6e5eb",
+      "sizeBytes": 5470822,
+      "voicePack": {
+        "id": "home",
+        "revision": 6,
+        "sha256": "b9751cd6749c3a295594f692444e57ffbd406ff521d3b6d2eb062899f7b61231",
+        "sizeBytes": 420226,
+        "totalAssetBytes": 3405903
+      }
+    },
+    "mexico": {
+      "revision": 22,
+      "sizeBytes": 1145689,
+      "sha256": "3cfc24809c2ead28ffa10eebc37f355220eb5283c1459da46159f94cb000be8e",
+      "voicePack": {
+        "id": "mexico",
+        "revision": 3,
+        "sizeBytes": 262918,
+        "sha256": "d2ad0eb36596f36e5a025489017cf1b30108eeeec84a44a7bd78bd2220e119d6",
+        "totalAssetBytes": 3096864
+      }
+    },
+    "colombia": {
+      "revision": 22,
+      "sizeBytes": 1464611,
+      "sha256": "ccd6f890f3b71903d1f48b9d9701226ae5bf99d25231681b1647d964ade43943",
+      "voicePack": {
+        "id": "colombia",
+        "revision": 3,
+        "sizeBytes": 388679,
+        "sha256": "1398ee80bc2f419094bffa527909e43fe893450c296c0e2aa378650826284432",
+        "totalAssetBytes": 7204752
+      }
+    },
+    "peru": {
+      "revision": 22,
+      "sizeBytes": 1572103,
+      "sha256": "291223999c529590c8dc9e963a78faab093ccce603621e4e1820a57536882f2b",
+      "voicePack": {
+        "id": "peru",
+        "revision": 3,
+        "sizeBytes": 188233,
+        "sha256": "62a7e078739a608eff5b16bad81f5ebea896798b5c51b42d6555e488d1217b6a",
+        "totalAssetBytes": 2369011
+      }
+    },
+    "brazil": {
+      "revision": 22,
+      "sizeBytes": 1491635,
+      "sha256": "2edad0d030baa7fddcb42a999abc2fdb727060a7c18497269dbeb1787bdfbd22",
+      "voicePack": {
+        "id": "brazil",
+        "revision": 3,
+        "sizeBytes": 493168,
+        "sha256": "9d28798727b3abef744dea3334e9f3d2deb6f6122853a9a10e71560ee7c1c3b7",
+        "totalAssetBytes": 5171198
+      }
+    },
+    "chile": {
+      "revision": 22,
+      "sizeBytes": 1463043,
+      "sha256": "f88856306af3c1e3514b5122940363632177d775a6878c320b39bd887c3d59c5",
+      "voicePack": {
+        "id": "chile",
+        "revision": 3,
+        "sizeBytes": 247452,
+        "sha256": "d5ad065dcc247a29be91b422ad11ce26badd981e4818cb41dcc6ea39efe24f88",
+        "totalAssetBytes": 4132240
+      }
+    },
+    "miami": {
+      "revision": 24,
+      "sizeBytes": 1874978,
+      "sha256": "95393f3e02b6e543bbdc968f687aeecbc30381ab7a5654baa5202e276285d68b",
+      "voicePack": {
+        "id": "miami",
+        "revision": 5,
+        "sizeBytes": 207181,
+        "sha256": "1f6c3689d0e49c9e1df6d6f5bac2af5161e3b9fc63be83b27e5512191e81e8ba",
+        "totalAssetBytes": 2751696
+      }
+    },
+    "new-york": {
+      "revision": 23,
+      "sizeBytes": 906216,
+      "sha256": "e842fe855a5378edd162df8fee246ea3bce4f51c3adb797bb61c97847a2a944c",
+      "voicePack": {
+        "id": "new-york",
+        "revision": 7,
+        "sizeBytes": 298768,
+        "sha256": "9dfcd9d3185b7bc9fcc02c5781ac63c3f7318bd06128173eb2a31975332ea5d3",
+        "totalAssetBytes": 5183136
+      }
+    },
+    "toronto": {
+      "revision": 8,
+      "sizeBytes": 1113856,
+      "sha256": "9534e70578de23293880d3ef972fdcc9da3249692b9cd0fde8d568d303b07533",
+      "voicePack": {
+        "id": "toronto",
+        "revision": 4,
+        "sizeBytes": 174187,
+        "sha256": "70022ad0ede541dd5592a0dd6d1edfac65f9a1e45b67c38088b6e55fa4ed1865",
+        "totalAssetBytes": 3924144
+      }
+    },
+    "london": {
+      "revision": 8,
+      "sizeBytes": 829014,
+      "sha256": "5469bb16cbf47b838a77435a4cb6fc2062c0d276504e8511a8bfa8f0930026d9",
+      "voicePack": {
+        "id": "london",
+        "revision": 4,
+        "sizeBytes": 115276,
+        "sha256": "c72cbbdd539a9a253fdd05aa24399e79597225bec95fdcb79d9133775c26bb12",
+        "totalAssetBytes": 3475584
+      }
+    },
+    "paris": {
+      "revision": 8,
+      "sizeBytes": 862780,
+      "sha256": "e0e729d239b60d48f0906c969100194c4a4baa14e08ae24736ebf367ad406992",
+      "voicePack": {
+        "id": "paris",
+        "revision": 4,
+        "sizeBytes": 135259,
+        "sha256": "4bb1de7d4a31c295b79696236158952542012ed1c93143e78f713e6ab358da50",
+        "totalAssetBytes": 3533472
+      }
+    },
+    "rome": {
+      "revision": 21,
+      "sizeBytes": 1211508,
+      "sha256": "4bab64a5a51c80083baa90dd841e8920ccf4ca185b9d6a481df49b7109ae881e",
+      "voicePack": {
+        "id": "rome",
+        "revision": 4,
+        "sizeBytes": 150698,
+        "sha256": "0101b5ee0c734c1029029faf103d8d1deedfc4acbd0b360ba2738ced32a454b4",
+        "totalAssetBytes": 3873024
+      }
+    },
+    "cairo": {
+      "revision": 8,
+      "sizeBytes": 1068216,
+      "sha256": "1663222e961930cdc015704cf8c3a29b231ca6b14dcd75d92203879c48710d7e",
+      "voicePack": {
+        "id": "cairo",
+        "revision": 4,
+        "sizeBytes": 146992,
+        "sha256": "647085ef96d57663e333efd3df8e42988738660551a2f9b1b0fcb0169607afe1",
+        "totalAssetBytes": 3320064
+      }
+    },
+    "singapore": {
+      "revision": 8,
+      "sizeBytes": 1080585,
+      "sha256": "7540292aed004c747961a6b19ccee5208298c7f92d24264c922698df1b107074",
+      "voicePack": {
+        "id": "singapore",
+        "revision": 4,
+        "sizeBytes": 214414,
+        "sha256": "42bcedc30b5ef69b64ab49c8bed7ed8eb4a5251d714accc7c1c41b0023c37be8",
+        "totalAssetBytes": 4873104
+      }
+    },
+    "tokyo": {
+      "revision": 8,
+      "sizeBytes": 1150697,
+      "sha256": "53ba571a68ad36f2a4672a96e0a09670278eddfc590d5453b29afbdf048a2cf5",
+      "voicePack": {
+        "id": "tokyo",
+        "revision": 4,
+        "sizeBytes": 312238,
+        "sha256": "ab967f66805dba211a11d93a6c0d19f72b20999ced47504c454df37b2608a626",
+        "totalAssetBytes": 8286192
+      }
+    },
+    "australia": {
+      "revision": 30,
+      "sizeBytes": 1726137,
+      "sha256": "f68744bcc2108f280556082cabf66fe28e67a4c821a62d04ec276190d300b451",
+      "voicePack": {
+        "id": "australia",
+        "revision": 13,
+        "sizeBytes": 327356,
+        "sha256": "01a2e4953ee6105bb493a8a4c0d9c84736166aea14075c3b46682496cac64636",
+        "totalAssetBytes": 9575136
+      }
+    },
+    "new-zealand": {
+      "revision": 7,
+      "sizeBytes": 819654,
+      "sha256": "84de3c1394bfd0ae28fcd69ca307c137613179f65db92588da0e52710aebd924",
+      "voicePack": {
+        "id": "new-zealand",
+        "revision": 4,
+        "sizeBytes": 202999,
+        "sha256": "344ee270391a77cbd60bff493abf5c45578dfb2f7b724725fb0c7238f02f9586",
+        "totalAssetBytes": 5367168
+      }
+    },
+    "kenya": {
+      "revision": 7,
+      "sizeBytes": 755916,
+      "sha256": "33b743b1aac6386a01ab69e7cdd7d7fc4170b060a5fa3850b322f4d77f6c2c6d",
+      "voicePack": {
+        "id": "kenya",
+        "revision": 3,
+        "sizeBytes": 166574,
+        "sha256": "379b84a842ffe3534a3deede7b7d7526ad8e6a41e57f5d17f88985a0b8862171",
+        "totalAssetBytes": 3583296
+      }
+    },
+    "south-africa": {
+      "revision": 9,
+      "sizeBytes": 760570,
+      "sha256": "d5110b5abc213cecae0047f0c13ab74765f19e037b24e93401a125f78f1800e9",
+      "voicePack": {
+        "id": "south-africa",
+        "revision": 4,
+        "sizeBytes": 183257,
+        "sha256": "3bdcdbb8d39e245368cd022257941fb79dd657fafb8c7cc1f070399a5436003a",
+        "totalAssetBytes": 4582512
+      }
+    },
+    "antarctica": {
+      "revision": 7,
+      "sizeBytes": 705674,
+      "sha256": "0c9f903974570cd8664617cd5fde474d8de0ad78e38cf34a117c3f3f1e03b75d",
+      "voicePack": {
+        "id": "antarctica",
+        "revision": 3,
+        "sizeBytes": 203642,
+        "sha256": "b11e0e44e8da18c97c20c047a90268fdf3507c6aa8988a4153b32dcb71753ae5",
+        "totalAssetBytes": 5604336
+      }
+    }
+  }
+}

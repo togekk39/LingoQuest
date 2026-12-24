@@ -32,6 +32,9 @@ import {
   state,
   test,
   traceVoiceMedia,
+  readPlazaExample,
+  finishGreetingPractice,
+  completeNameCard,
 } from './helpers';
 
 test.use({ actionTimeout: 15_000 });
@@ -334,30 +337,17 @@ async function openSkillReview(page: Page, target: string) {
 
 async function finishHome(page: Page) {
   await click(page, 'Comenzar mi aventura');
-  await page.getByRole('textbox', exact('Tu nombre')).fill('Ana');
-  await click(page, 'Guardar y continuar');
   await expect(scene(page, 'plaza')).toBeVisible();
   await click(page, 'Omitir guía');
   await hotspot(page, 'plaza-sam').click();
-  for (const id of [
-    'greet-sam-in-english',
-    'greet-luz-in-english',
-    'reply-to-luz',
-    'continue-opening-with-sam',
-    'introduce-yourself',
-  ])
-    await choice(page, id);
-  await click(page, 'Siguiente palabra');
-  await click(page, 'Siguiente palabra');
-  await click(page, 'Ver la explicación');
-  await click(page, 'Escuchar a Sam');
+  await choice(page, 'introduce-yourself');
+  await readPlazaExample(page, 'Hi');
   await listen(page, 'home', 'Escuchar el saludo de Sam');
-  await answerTravelChoice(page, 'travel_hello_recognize', 'Hola');
-  await answerTravelReorder(page, 'travel_hello_build', ['I', 'am', 'Ana']);
-  await answerTravelText(page, 'travel_hello_recall', 'Hi');
+  await finishGreetingPractice(page, 'Ana');
   await answerTravelText(page, 'travel_hello_write', "Hi! I'm Ana.");
-  await answerTravelText(page, 'travel_hello_transfer', "I'm Ana.");
   await click(page, 'Ahora no puedo hablar');
+  await completeNameCard(page, 'Ana');
+  await answerTravelText(page, 'travel_hello_transfer', "I'm Ana.");
 
   await hotspot(page, 'plaza-ticket').click();
   await choice(page, 'read-ticket');

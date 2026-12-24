@@ -27,6 +27,7 @@ import {
   answerOutcomeSchema,
   answerSchema,
   equivalentExerciseAnswer,
+  introductionDescription,
   playerIntroductionName,
   type AttemptInput,
   type AttemptResult,
@@ -188,6 +189,18 @@ const checkpointSchema = z
     scenario: scenarioStateSchema.optional(),
     scenarioReply: scenarioReplySchema.optional(),
     scenarioSpeaker: z.string().min(1).max(100).optional(),
+    resumeExercise: z
+      .object({
+        stepId: z.string().max(100),
+        answer: draftAnswerSchema,
+        hint: z.boolean(),
+        transcript: z.boolean(),
+        retry: z.boolean().optional(),
+        answerShown: z.literal(true).optional(),
+        guidedListening: z.literal(true).optional(),
+      })
+      .strict()
+      .optional(),
     scenarioDraft: z
       .object({ stepId: z.string().max(100), answer: draftAnswerSchema })
       .strict()
@@ -410,6 +423,18 @@ const revisionOneSteps: Record<string, string[]> = {
   bag: ['bag_luz', 'bag_teach', 'travel_bag_read', 'travel_bag_write', 'bag_postcard'],
 };
 
+const previousIntroduction = [
+  'hello_welcome',
+  'hello_sam',
+  'hello_teach',
+  'travel_hello_recognize',
+  'travel_hello_build',
+  'travel_hello_recall',
+  'travel_hello_write',
+  'travel_hello_transfer',
+  'hello_speak',
+];
+
 export function upgradeTravelCheckpoints(
   travel: TravelState,
   chapter: TravelChapter = homeChapter,
@@ -417,6 +442,14 @@ export function upgradeTravelCheckpoints(
     globalThis.crypto?.randomUUID?.() ??
     `local-${Date.now()}-${Math.random().toString(36).slice(2)}`,
 ) {
+  // Older builds could save a description as the inferred name. Keep chosen names and progress.
+  // Versiones anteriores podían guardar una descripción como nombre. Conserva los nombres elegidos y el progreso.
+  if (
+    chapter.id === 'home' &&
+    travel.introductionName &&
+    introductionDescription(travel.introductionName)
+  )
+    delete travel.introductionName;
   function upgrade(saved: TravelCheckpoint) {
     if (saved.contentRevision >= chapter.revision) return saved;
     const mission = chapter.missions.find((item) => item.id === saved.missionId);
@@ -426,9 +459,46 @@ export function upgradeTravelCheckpoints(
         ? undefined
         : saved.contentRevision === 1 && Object.hasOwn(revisionOneSteps, saved.missionId)
           ? revisionOneSteps[saved.missionId][saved.step]
-          : saved.contentRevision === 2
-            ? mission?.steps[saved.step]?.id
-            : undefined);
+          : saved.missionId === 'hello'
+            ? previousIntroduction[saved.step]
+            : saved.contentRevision === 2
+              ? mission?.steps[saved.step]?.id
+              : undefined);
+    if (
+      chapter.id === 'home' &&
+      mission?.id === 'hello' &&
+      mission.steps.some((step) => step.id === 'hello_am')
+    ) {
+      if (saved.finished) {
+        const last = mission.steps.length - 1;
+        return {
+          ...checkpoint(chapter, mission.id, last, saved.token),
+          finished: true,
+        };
+      }
+      if (
+        !stableId ||
+        ['hello_welcome', 'hello_sam', 'hello_teach', 'travel_hello_recognize'].includes(
+          stableId,
+        ) ||
+        !mission.steps.some((step) => step.id === stableId)
+      ) {
+        const start = mission.steps.findIndex((step) => step.id === 'hello_teach');
+        const greeting = checkpoint(chapter, mission.id, start, id());
+        if (stableId === 'travel_hello_recognize' && !saved.result) {
+          greeting.resumeExercise = {
+            stepId: stableId,
+            answer: saved.answer,
+            hint: saved.hint,
+            transcript: saved.transcript,
+            retry: saved.retry,
+            answerShown: saved.answerShown,
+            guidedListening: saved.guidedListening,
+          };
+        }
+        return greeting;
+      }
+    }
     const replacement = stableId ? mission?.replacedSteps?.[stableId] : undefined;
     const currentId = replacement ?? stableId;
     const step = mission?.steps.findIndex((item) => item.id === currentId) ?? -1;
@@ -589,6 +659,10 @@ function checkpoint(
     hint: false,
     transcript: false,
     finished: false,
+    ...(previous?.resumeExercise &&
+      (previous.resumeExercise.stepId === stepId
+        ? previous.resumeExercise
+        : { resumeExercise: previous.resumeExercise })),
     ...(previous?.expedition && { expedition: previous.expedition }),
     ...(previous?.notebook && { notebook: previous.notebook }),
     ...(scenario && { scenario }),

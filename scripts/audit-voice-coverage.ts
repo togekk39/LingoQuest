@@ -459,15 +459,27 @@ async function main() {
       requirement.chapterId,
       requirement.characterIdHint ?? requirement.speaker,
     );
+    // The plaza kept the checkpoint ID when its full listening prompt became a single word.
+    // La plaza conservó el identificador al cambiar la oración de escucha por una sola palabra.
+    let original = requirement;
+    if (requirement.chapterId === 'home' && requirement.activityId === 'travel_hello_recognize') {
+      const prior = baseline.packs.home.story?.chapter.missions
+        .find(({ id }) => id === 'hello')
+        ?.steps.find(({ id }) => id === requirement.activityId);
+      assert.ok(prior?.type === 'exercise' && typeof prior.audio === 'string');
+      assert.equal(requirement.text, 'Hi');
+      assert.equal(requirement.recordingContext, 'home/foundation-greetings-listen@voice-1');
+      original = { ...requirement, text: prior.audio };
+    }
     return {
       requirement,
       characterId,
       profileId: getVoiceProfile(characterId)?.voiceProfileId,
       materialRevision: materialRevision(current.packs[requirement.chapterId], requirement),
-      baseline: resolve(baseline, requirement, characterId, data, true),
+      baseline: resolve(baseline, original, characterId, data, true),
       current: resolve(current, requirement, characterId, data, isBaseline),
       historical: requirement.recordingContext
-        ? resolve(current, requirement, characterId, data, isBaseline, true)
+        ? resolve(current, original, characterId, data, isBaseline, true)
         : undefined,
     };
   });
@@ -509,6 +521,7 @@ async function main() {
     };
     for (const [id, reportName] of [
       ...Object.entries(chapterQualityReports),
+      ...((current.manifests.home?.revision ?? 0) >= 6 ? [['home', 'HOME']] : []),
       ...((current.manifests.toronto?.revision ?? 0) >= 4
         ? [['toronto', 'TORONTO_ACCEPTANCE']]
         : []),
@@ -536,8 +549,9 @@ async function main() {
         )
       )
         continue;
+      const phase = id === 'home' ? '6B' : '5D';
       const chapterQuality = JSON.parse(
-        await readFile(new URL(`PHASE_5D_${reportName}_VOICE_QUALITY.json`, docs), 'utf8'),
+        await readFile(new URL(`PHASE_${phase}_${reportName}_VOICE_QUALITY.json`, docs), 'utf8'),
       ) as QualityReport;
       assert.equal(chapterQuality.profileVersion, quality.profileVersion);
       assert.deepEqual(chapterQuality.model, quality.model);

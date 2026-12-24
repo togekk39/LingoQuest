@@ -55,6 +55,13 @@ test('reviewed Story and Study assessments use the same narrowly scoped objectiv
   assert.deepEqual(exerciseEvidenceTargets(story, travelLesson.id), [writing]);
   assert.deepEqual(exerciseEvidenceTargets(study, 'u01_l01'), [writing]);
   assert.equal(canonicalLearningId('pattern.u01_l01.name'), writing.targetId);
+  assert.equal(canonicalLearningId('form.u01_l01.1'), 'home.am');
+  assert.equal(canonicalLearningId('pattern.u01_l01.first'), 'home.i-am');
+  assert.equal(canonicalLearningId('form.u01_l01.3'), 'home.i-am');
+  assert.equal(canonicalLearningId('form.u01_l01.5'), 'home.name-is');
+  assert.equal(canonicalLearningId('form.u01_l01.6'), 'home.name-is');
+  assert.notEqual(canonicalLearningId('lex.letter.i'), canonicalLearningId('lex.u01_l01_v04'));
+  assert.notEqual(canonicalLearningId('lex.home.is'), 'home.is-name');
   assert.deepEqual(legacyEvidenceTarget('u01_l01_v02', 'vocabulary_recall'), {
     targetId: 'lex.u01_l01_v02',
     dimension: 'vocabulary_recall',
@@ -68,7 +75,7 @@ test('reviewed Story and Study assessments use the same narrowly scoped objectiv
     },
   ]);
   assert.ok(
-    homeTeachingEvidenceTargets('hello_teach', 'My name is').some(
+    homeTeachingEvidenceTargets('hello_card', 'My name is').some(
       (target) => target.targetId === writing.targetId,
     ),
   );

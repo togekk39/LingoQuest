@@ -290,14 +290,24 @@ async function verifyVoiceCarryForward(
     ...oldCompatibility,
     [id]: [...oldCompatibility[id], current.chapters[id].revision],
   });
-  if (id === 'australia' && current.chapters[id].revision === 29) {
+  const newExample =
+    id === 'australia' && current.chapters[id].revision === 29
+      ? {
+          clip: 'We would like to invite all twelve students to the workshop.',
+          character: 'narrator',
+        }
+      : id === 'home' && current.chapters[id].revision === 24
+        ? { clip: 'Nice to meet you.', character: 'sam' }
+        : undefined;
+  if (newExample) {
     // Verify the entire prior payload after accounting for the one new teaching recording.
     // Verifica todo el contenido anterior después de apartar la única grabación didáctica nueva.
-    const clip = 'We would like to invite all twelve students to the workshop.';
+    const { clip, character } = newExample;
     const key = media.aliases[id][clip];
     const asset = media.assets[key];
     assert.equal(asset.text, clip);
-    assert.equal(asset.characterId, 'narrator');
+    assert.equal(asset.characterId, character);
+    assert.equal(asset.locale, 'en-US');
     assert.equal(asset.purpose, 'grammar-example');
     const chunk = media.chunks!.pop()!;
     assert.equal(chunk.sha256, asset.sha256);
@@ -325,7 +335,7 @@ async function buildProductionCore(id: string, revision: number, catalog: Chapte
     lesson: previous.lesson,
     additionalLessons: previous.additionalLessons,
     unit: previous.unit,
-    story: reviewedAdventure(authored.story) as unknown as ChapterPack['story'],
+    story: authored.story as unknown as ChapterPack['story'],
     images: { ...previous.images, ...(await loadChapterImages(id)) },
     audio: {},
     voicePack: {
@@ -400,6 +410,11 @@ async function main() {
               earlier.chapters[id],
               `${id}: changed in v${version + 1}`,
             );
+      }
+      if (version === 57 || version === 58) {
+        for (const { id } of route)
+          if (id !== 'home') assert.deepEqual(later.chapters[id], earlier.chapters[id], id);
+        await verifyVoiceCarryForward('home', earlier, later);
       }
       if (version === 55) await verifyVoiceCarryForward('south-africa', earlier, later);
       if (version >= 41 && version <= 50)

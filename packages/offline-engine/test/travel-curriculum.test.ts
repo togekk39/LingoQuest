@@ -1,6 +1,15 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { homeExercises } from '../../../content/source/prerequisites/published-travel';
+import { describeLearningTarget } from '../src/learning-registry';
+import { travelTeachingPurpose } from '../../../content/voice/travel-voice';
+import {
+  CHAPTER_CATALOG_FILE,
+  voiceManifestPath,
+  type ChapterCatalog,
+  type VoicePackManifest,
+} from '@lingoquest/course-pack';
 import { grade } from '../src/index.ts';
 import { chapter, travelLesson, travelPracticeSteps } from '../src/travel-content.ts';
 import {
@@ -67,7 +76,16 @@ test('chapter exercises and review tasks use stable IDs and cover every first-st
       if (step.type === 'exercise' || step.type === 'speak') {
         const target = step.type === 'exercise' ? step.exercise.learning : step.learning;
         assert.ok(target, step.id);
-        assert.ok(chapterConcepts.has(target.conceptId), target.conceptId);
+        if (!chapterConcepts.has(target.conceptId)) {
+          assert.equal(mission.id, 'hello');
+          assert.ok(describeLearningTarget(target.conceptId), target.conceptId);
+          assert.ok(
+            homeExercises[step.id as keyof typeof homeExercises].some(
+              ({ id }) => id === target.conceptId,
+            ),
+            step.id,
+          );
+        }
         journalSkills.add(target.skill);
       }
     }
@@ -103,7 +121,14 @@ test('chapter exercises and review tasks use stable IDs and cover every first-st
   assert.ok(!grade(exercise('travel_bag_transfer'), { text: 'The backpack is blue.' }));
 });
 
-test('teaching blocks match their examples and all chapter speech has bundled audio', () => {
+test('teaching blocks match their examples and all chapter speech has offline audio', () => {
+  const packs = new URL('../../../apps/mobile/public/chapter-packs/', import.meta.url);
+  const catalog = JSON.parse(
+    readFileSync(new URL(CHAPTER_CATALOG_FILE, packs), 'utf8'),
+  ) as ChapterCatalog;
+  const manifest = JSON.parse(
+    readFileSync(new URL(voiceManifestPath(catalog.chapters.home.voicePack!), packs), 'utf8'),
+  ) as VoicePackManifest;
   const clipRegistry = readFileSync(
     new URL('../../../apps/mobile/src/travel/audioClips.ts', import.meta.url),
     'utf8',
@@ -128,7 +153,20 @@ test('teaching blocks match their examples and all chapter speech has bundled au
         assert.ok(step.transcript, step.id);
       }
       if (step.type === 'teach') {
-        for (const example of step.examples) englishLines.add(example.en);
+        for (const example of step.examples) {
+          if (step.presentation === 'focus') {
+            assert.ok(
+              Object.values(manifest.assets).some(
+                (asset) =>
+                  asset.text === example.en &&
+                  asset.locale === 'en-US' &&
+                  asset.characterId === (step.speaker?.toLowerCase() ?? 'narrator') &&
+                  asset.purpose === travelTeachingPurpose('home', example.en),
+              ),
+              step.id,
+            );
+          } else englishLines.add(example.en);
+        }
         if (step.patterns) {
           assert.equal(step.patterns.length, step.examples.length, step.id);
           for (const [index, pattern] of step.patterns.entries()) {

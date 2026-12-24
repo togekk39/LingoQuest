@@ -1,0 +1,13 @@
+[
+  {
+    "chapterId": "home",
+    "activityId": "hello_meet/example/0",
+    "characterId": "sam",
+    "text": "Nice to meet you.",
+    "purpose": "grammar-example",
+    "pronunciationContext": "meet-you.clear-t",
+    "entry": "TravelFlow",
+    "category": "grammar-example",
+    "materialRevision": "12"
+  }
+]

@@ -62,12 +62,22 @@ test('only the formal Study stages authorize the Phase 5B lexical forms and patt
   const restored = reopen();
   for (const i of lesson.vocabulary!.keys())
     await restored.request(`${path}/checkpoint`, checkpoint(vocabularyStage, i));
+  const contractions = [
+    { id: 'home.introduce', form: "I'm" },
+    { id: 'home.introduce', form: "My name's" },
+  ].map(teachingReferenceKey);
+  const wordsOnly = formalTeachingKeys(state().unifiedLearning);
+  assert.ok(contractions.every((key) => !wordsOnly.has(key)));
+  const frame = teachingReferenceKey({ id: 'home.i-am', form: 'I am' });
+  assert.ok(!wordsOnly.has(frame));
   const grammarStage = lesson.stages!.findIndex(({ type }) => type === 'grammar');
   await restored.request(`${path}/checkpoint`, checkpoint(grammarStage, 0));
   const ready = formalTeachingKeys(state().unifiedLearning);
   assert.deepEqual(reviewPrerequisites(course, lesson, exercise, ready)!.missing, []);
-  assert.ok(ready.has(teachingReferenceKey({ id: 'home.introduce', form: "I'm" })));
-  assert.ok(!ready.has(teachingReferenceKey({ id: 'home.introduce', form: "My name's" })));
+  assert.ok(contractions.every((key) => ready.has(key)));
+  assert.ok(ready.has(frame));
+  assert.ok(!ready.has(teachingReferenceKey({ id: 'home.i-am', form: 'you are' })));
+  assert.ok(!ready.has(teachingReferenceKey({ id: 'home.introduce', form: 'You can call me' })));
 });
 
 test('legacy schedules and a correct response cannot substitute for formal review teaching', async () => {

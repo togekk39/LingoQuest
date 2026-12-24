@@ -1,3 +1,4 @@
+import { plazaOpening, plazaStoryRevision, luzWelcome, luzReply } from './plaza-lesson';
 import { chapter } from './travel-content';
 import type { StoryDefinition, StoryDialogue, StoryEncounter } from './story';
 
@@ -54,7 +55,7 @@ const showPlazaPostcard = {
 
 export const chapterStory = {
   id: chapter.id,
-  revision: 4,
+  revision: plazaStoryRevision,
   initialSceneId: 'plaza',
   npcs: [
     { id: 'sam', name: 'Sam', role: 'Viajero que busca la parada del bus de las ocho' },
@@ -417,74 +418,7 @@ export const chapterStory = {
     },
   ],
   dialogues: [
-    {
-      id: 'sam-introduction',
-      npcId: 'sam',
-      text: 'Sam te saluda junto a la fuente. Para devolverle el saludo, dile «Hola, Sam».',
-      line: { en: 'Hi! My name is Sam.', es: '¡Hola! Me llamo Sam.' },
-      choices: [
-        {
-          id: 'greet-sam-in-english',
-          label: 'Hi, Sam!',
-          effects: [{ type: 'dialogue', id: 'sam-introduces-luz' }],
-        },
-      ],
-    },
-    {
-      id: 'sam-introduces-luz',
-      npcId: 'sam',
-      text: 'Sam señala la mesa de bienvenida. Puedes decirle «Hola, Luz».',
-      line: { en: 'This is Luz.', es: 'Ella es Luz.' },
-      choices: [
-        {
-          id: 'greet-luz-in-english',
-          label: 'Hi, Luz!',
-          effects: [{ type: 'dialogue', id: 'luz-meets-traveler' }],
-        },
-      ],
-    },
-    {
-      id: 'luz-meets-traveler',
-      npcId: 'luz',
-      text: 'Luz te da la bienvenida. Puedes contestarle «Mucho gusto, Luz».',
-      line: luzGreeting,
-      choices: [
-        {
-          id: 'reply-to-luz',
-          label: 'Nice to meet you, Luz!',
-          effects: [{ type: 'dialogue', id: 'luz-replies-to-traveler' }],
-        },
-      ],
-    },
-    {
-      id: 'luz-replies-to-traveler',
-      npcId: 'luz',
-      text: 'Luz sonríe y deja que Sam siga la conversación.',
-      line: luzGreetingReply,
-      choices: [
-        {
-          id: 'continue-opening-with-sam',
-          label: 'Seguir con Sam',
-          effects: [{ type: 'dialogue', id: 'sam-asks-name' }],
-        },
-      ],
-    },
-    {
-      id: 'sam-asks-name',
-      npcId: 'sam',
-      text: 'Sam quiere saber cómo te llamas. Luz se acerca para practicar contigo antes de que le respondas.',
-      line: { en: "What's your name?", es: '¿Cómo te llamas?' },
-      choices: [
-        {
-          id: 'introduce-yourself',
-          label: 'Presentarme a Sam',
-          effects: [
-            { type: 'startQuest', id: 'meet-sam' },
-            { type: 'encounter', id: 'greet-sam' },
-          ],
-        },
-      ],
-    },
+    ...plazaOpening,
     {
       id: 'sam-after-introduction',
       npcId: 'sam',
@@ -504,12 +438,12 @@ export const chapterStory = {
     {
       id: 'luz-welcome',
       npcId: 'luz',
-      text: 'Luz te saluda desde la mesa de bienvenida.',
+      text: luzWelcome,
       line: luzGreeting,
       choices: [
         {
           id: 'reply-to-luz-at-desk',
-          label: 'Nice to meet you, Luz!',
+          label: luzReply,
           effects: [{ type: 'dialogue', id: 'luz-desk-greeting-reply' }],
         },
         { id: 'ask-luz-about-origin', ...askAboutPlazaPostcard },
@@ -934,6 +868,7 @@ const openTransferFoundation: StoryChoice = {
 };
 
 const foundationChoices: Record<string, readonly StoryChoice[]> = {
+  'sam-introduction': [openNameFoundation],
   'sam-asks-name': [openNameFoundation],
   'luz-welcome': [openNameFoundation],
   'luz-desk-greeting-reply': [openNameFoundation],
@@ -1009,7 +944,7 @@ const transfer = recommend(
 );
 
 const beginnerChoices: Record<string, readonly StoryChoice[]> = {
-  'luz-meets-traveler': [greetings],
+  'sam-introduction': [greetings, names],
   'luz-welcome': [greetings, names],
   'sam-asks-name': [greetings, names],
   'luz-desk-greeting-reply': [names, spelling],
@@ -1030,7 +965,6 @@ const beginnerChoices: Record<string, readonly StoryChoice[]> = {
 };
 
 const repairDialogues = new Set([
-  'luz-meets-traveler',
   'luz-welcome',
   'sam-asks-name',
   'sam-after-introduction',
@@ -1114,7 +1048,7 @@ const foundationEncounters: readonly StoryEncounter[] = [
 
 export const homeFoundationStory = {
   ...chapterStory,
-  revision: 5,
+  revision: plazaStoryRevision,
   repairPhrases: [
     {
       kind: 'repeat',

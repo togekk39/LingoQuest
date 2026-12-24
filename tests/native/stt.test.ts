@@ -78,6 +78,9 @@ test('travel speaking targets require complete phrases and accept the chapter va
   assert.match(introductionFeedback('Hi, I is Marisol.').grammar, /Con I usa am/);
   assert.equal(matchesIntro('Hi, Marisol here.'), false);
   assert.equal(matchesIntro('Hi, I am very happy.'), false);
+  assert.equal(matchesIntro('Hi I am twenty years old'), false);
+  assert.equal(matchesIntro("Hi I'm Excited", 'Ana'), false);
+  assert.equal(matchesIntro('Hi I am irving', 'Irving'), true);
   assert.equal(matchesIntro('Hi, I am Marisol. I am happy.'), false);
   assert.equal(matchesBag('It is red.'), true);
   assert.equal(matchesBag('Her backpack’s red.'), true);

@@ -14,9 +14,17 @@ import {
   Route,
   Volume2,
 } from 'lucide-react-native';
-import { canStartTravelMission, chapter, type TravelState } from '@lingoquest/offline-engine';
+import {
+  canStartTravelMission,
+  chapter,
+  plazaGrammarReference,
+  type TravelState,
+} from '@lingoquest/offline-engine';
 import { getVoiceCharacterId } from '../../../../content/voice/registry';
-import { travelVocabularyVoice } from '../../../../content/voice/travel-voice';
+import {
+  travelVocabularyVoice,
+  travelTeachingPurpose,
+} from '../../../../content/voice/travel-voice';
 import { FlowFrame } from '../features/FeatureUI';
 import { SpeakingPanel } from '../features/SpeakingPractice';
 import { drillFeedback } from './speakingFeedback';
@@ -274,7 +282,11 @@ export function TravelGrammar({
   const { play, playSequence, stop, speechMessage, speed } = useChapterAudio(chapter.id, index);
   const grammarTopics = chapter.missions
     .filter(({ optional }) => !optional)
-    .flatMap(({ steps }) => steps.filter((step) => step.type === 'teach'));
+    .flatMap(({ id, steps }) =>
+      id === 'hello' && steps.some((step) => step.type === 'teach' && step.presentation === 'focus')
+        ? [plazaGrammarReference]
+        : steps.filter((step) => step.type === 'teach'),
+    );
   const topic = grammarTopics[index];
   const grammarCharacter = topic.speaker
     ? getVoiceCharacterId(chapter.id, topic.speaker)
@@ -323,7 +335,7 @@ export function TravelGrammar({
         step={topic}
         play={(value) =>
           void play(value, {
-            purpose: 'grammar-example',
+            purpose: travelTeachingPurpose(chapter.id, value),
             characterId: grammarCharacter,
             context: topic.id,
           })

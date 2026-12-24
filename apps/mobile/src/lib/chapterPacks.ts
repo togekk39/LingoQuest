@@ -629,7 +629,7 @@ async function selectChapterVoice(
     const production = manifest.profileVersion === PRODUCTION_VOICE_PROFILE_VERSION;
     if (pack.voicePack && pack.voicePack.id !== reference.id) return { status: 'corrupted' };
     if (assessment && production && manifest.revision >= 4 && request.activityId) {
-      const context = travelListeningVoice(id, request.activityId)?.context;
+      const context = travelListeningVoice(id, request.activityId, request.phrase)?.context;
       if (
         context &&
         (!request.phrase ||

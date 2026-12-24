@@ -316,7 +316,6 @@ const homeAudit: RpgAdventureAudit = {
 };
 const homeChapter: TravelChapter = {
   ...chapter,
-  revision: 11,
   reviewedHomeCore: true,
   missions: [...chapter.missions, ...homeFoundationMissions],
 };
@@ -835,6 +834,7 @@ export const chapterAdventures = new Map<
     homeStory.chapter.id,
     {
       story: homeStory,
+      productionVoice: true,
       properNames: ['Ana', 'ULZ', 'ZUL'],
       phrases: [
         ...adventurePhrases(homeStory),

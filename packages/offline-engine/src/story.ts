@@ -241,6 +241,15 @@ export function upgradeStory(definition: StoryDefinition, state: StoryState) {
     state.sceneId = definition.initialSceneId;
     delete state.dialogueId;
   }
+  if (
+    definition.id === 'home' &&
+    state.dialogueId &&
+    ['sam-introduces-luz', 'luz-meets-traveler', 'luz-replies-to-traveler'].includes(
+      state.dialogueId,
+    ) &&
+    !byId(definition.dialogues, state.dialogueId)
+  )
+    state.dialogueId = 'sam-asks-name';
   if (!byId(definition.dialogues, state.dialogueId)) delete state.dialogueId;
   if (!byId(definition.encounters, state.encounterId)) {
     delete state.encounterId;

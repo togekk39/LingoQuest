@@ -7,6 +7,7 @@ import {
   chapterPatterns,
   homeLocalTeaching,
   homeTargets,
+  sharedNameQuestion,
   homeTeaching,
   travelCards,
 } from '../../../content/source/prerequisites/published-travel';
@@ -28,6 +29,11 @@ export interface CanonicalLearningTarget {
 }
 
 const aliases: Readonly<Record<string, string>> = {
+  'form.u01_l01.1': 'home.am',
+  'form.u01_l01.3': 'home.i-am',
+  'form.u01_l01.5': 'home.name-is',
+  'form.u01_l01.6': 'home.name-is',
+  'pattern.u01_l01.first': 'home.i-am',
   'pattern.u01_l01.name': 'home.introduce',
   'pattern.u01_l03.singular': 'home.statement-be',
   'lex.u01_l01_v04': 'home.pronoun-i',
@@ -56,6 +62,14 @@ export function canonicalLearningId(id: string) {
 }
 
 const registered = new Map<string, CanonicalLearningTarget>();
+registered.set('lex.u01_l01_v07', {
+  id: 'lex.u01_l01_v07',
+  kind: 'lexical',
+  labelEs: 'name · nombre',
+  forms: ['name'],
+  aliases: [],
+  prerequisiteIds: [],
+});
 const greetingLexemes = { hello: 'lex.u01_l01_v01', hi: 'lex.u01_l01_v02' } as const;
 for (const [word, id] of Object.entries(greetingLexemes)) {
   const meaning = word === 'hi' ? 'hola (informal)' : 'hola';
@@ -68,7 +82,7 @@ for (const [word, id] of Object.entries(greetingLexemes)) {
     prerequisiteIds: [],
   });
 }
-for (const target of [...homeTargets, ...earlyTravel.targets]) {
+for (const target of [...homeTargets, sharedNameQuestion, ...earlyTravel.targets]) {
   const labelEs = 'senseEs' in target ? target.senseEs : target.descriptionEs;
   registered.set(target.id, {
     id: target.id,
@@ -271,17 +285,24 @@ export function exerciseEvidenceTargets(
   exercise: EvidenceExercise,
   lessonId: string,
   answer?: Answer,
+  transcript = false,
 ): UnifiedEvidenceTarget[] {
   const { id, type, skillId, learning, passage, vocabularyIds = [] } = exercise;
   if (id === 'travel_hello_recognize')
-    return vocabularyEvidenceTargets(greetingLexemes.hi, 'listening');
+    return vocabularyEvidenceTargets(
+      greetingLexemes.hi,
+      transcript ? 'vocabulary_recognition' : 'listening',
+    );
   if (Object.hasOwn(homeAuditoryExercises, id))
     return [target(homeAuditoryExercises[id], 'listening')];
   if (Object.hasOwn(homeOptionalTargets, id)) return [homeOptionalTargets[id]];
   if (id === 'home_challenge_message') return [target('home.bag', 'vocabulary_recall')];
   if (learning) {
-    if (id === 'travel_quick_hello')
+    if (id === 'travel_review_i_am') return [target('home.i-am', 'writing')];
+    if (id === 'travel_quick_hello' || id === 'travel_review_hi_read')
       return vocabularyEvidenceTargets(greetingLexemes.hi, 'vocabulary_recognition');
+    if (id === 'travel_review_hi_recall' || id === 'travel_review_hello_recall')
+      return vocabularyEvidenceTargets(vocabularyIds[0], 'vocabulary_recall');
     if ((id === 'travel_hello_recall' || id === 'travel_review_greeting') && answer?.text) {
       const word = normalizeAnswerText(answer.text).replace(/ there$/, '');
       if (word === 'hi' || word === 'hello')
@@ -328,8 +349,6 @@ function introducedTargets(ids: string[]) {
 }
 
 const homeDialogueTeaching: Readonly<Record<string, { id: string }[]>> = {
-  'sam-introduction': homeTeaching.hello_teach.teaches,
-  'sam-asks-name': homeTeaching.hello_teach.teaches,
   'luz-introduction-practice': homeLocalTeaching.luz.teaches,
   'luz-introduction-practice-feedback': homeLocalTeaching.luz.teaches,
   'luz-introduction-practice-retry': homeLocalTeaching.luz.teaches,
@@ -360,8 +379,6 @@ export function homeTeachingEvidenceTargets(stepId: string, word?: string) {
 }
 
 export function homeChoiceEvidenceTargets(choiceId: string) {
-  if (choiceId === 'greet-sam-in-english' || choiceId === 'greet-luz-in-english')
-    return [target('home.greeting', 'grammar_understanding')];
   if (choiceId === 'luz-practice-am' || choiceId === 'luz-practice-is')
     return [target('home.introduce', 'grammar_understanding')];
   return [];

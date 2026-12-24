@@ -59,6 +59,8 @@ const reviewedPronunciations: Readonly<Record<string, string>> = {
   'home/foundation-repair-instructions-teach/example/2': 'read.present',
   'home/foundation-repair-instructions-more-teach/example/2': 'close.verb',
   'home/foundation-names-order-listen': 'spelling',
+  'home/hello_meet/example/0': 'meet-you.clear-t',
+  'home/home-guide/hello/hello_meet/0': 'meet-you.clear-t',
   'home/luz-desk-greeting-reply': 'meet-you.clear-t',
   'home/luz-replies-to-traveler': 'meet-you.clear-t',
   'mexico/mexico-agreement/vocabulary/close': 'close.verb',
@@ -283,7 +285,7 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
             {
               speaker: step.speaker,
               context: step.id,
-              category: 'grammar-example',
+              category: travelTeachingPurpose(chapterId, en),
             },
           );
   }
@@ -519,7 +521,9 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
         if (step.type === 'dialogue' && step.line)
           add(step.id, step.line.en, 'dialogue', 'TravelFlow', policy, {
             speaker: step.speaker,
-            category: 'fixed-npc-dialogue',
+            category: step.reply
+              ? travelTeachingPurpose(chapterId, step.line.en)
+              : 'fixed-npc-dialogue',
           });
         if (step.type === 'teach')
           for (const [index, { en }] of step.examples.entries())
@@ -541,7 +545,7 @@ export function voiceRequirements(packs: Record<string, ChapterPack>) {
         }
         if (step.type !== 'exercise') continue;
         if (step.audio) {
-          const recording = travelListeningVoice(chapterId, step.id);
+          const recording = travelListeningVoice(chapterId, step.id, step.audio);
           if (
             [
               'new-york',

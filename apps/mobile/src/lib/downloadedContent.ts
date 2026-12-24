@@ -10,7 +10,7 @@ export async function restoreDownloadedContent(): Promise<boolean> {
 
 export async function applyDownloadedContent(pack: ChapterPack): Promise<boolean> {
   const home = homeContentFromPack(pack);
-  if (home?.audit && home.chapter.revision > chapter.revision) installHomeContent(home);
+  if (home?.audit && home.chapter.revision >= chapter.revision) installHomeContent(home);
   return true;
 }
 

@@ -109,22 +109,34 @@ async function grantHomeReviewTeaching(
 ) {
   await engine.initialize();
   const state = JSON.parse(store.data.get(OFFLINE_STATE_KEY)!) as OfflineState;
-  recordUnifiedEvidence(state.unifiedLearning, {
-    id: `formal-teaching-${item}`,
-    source: 'story',
-    materialId: 'travel_home',
-    exerciseId: item,
-    materialVersion: `home:${chapter.revision}`,
-    timestamp: Date.parse('2026-11-08T12:00:00Z'),
-    contextId: 'lesson',
-    format: 'instruction',
-    activity: 'introduced',
-    aids: ['guided'],
-    retry: false,
-    independent: false,
-    targets: [],
-    teaches: homeFormalReferences(item),
-  });
+  for (const step of item === 'bus_teach'
+    ? [item]
+    : [
+        'hello_teach',
+        'hello_alternative',
+        'hello_i',
+        'hello_am',
+        'hello_frame',
+        'hello_your',
+        'hello_question',
+      ]) {
+    recordUnifiedEvidence(state.unifiedLearning, {
+      id: `formal-teaching-${step}`,
+      source: 'story',
+      materialId: 'travel_home',
+      exerciseId: step,
+      materialVersion: `home:${chapter.revision}`,
+      timestamp: Date.parse('2026-11-08T12:00:00Z'),
+      contextId: 'lesson',
+      format: 'instruction',
+      activity: 'introduced',
+      aids: ['guided'],
+      retry: false,
+      independent: false,
+      targets: [],
+      teaches: homeFormalReferences(step),
+    });
+  }
   store.data.set(OFFLINE_STATE_KEY, JSON.stringify(state));
 }
 const wrong = (e: CourseExercise) =>

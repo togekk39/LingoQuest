@@ -5,6 +5,14 @@ import type { UnifiedEvidenceTarget } from './learning-evidence';
 import type { RpgAnswerEvidence } from './rpg-answer-evidence';
 import type { LearningTarget } from './travel-learning';
 import { homeChapterDetails } from './travel-route';
+import {
+  informalGreetings,
+  personalIntroduction,
+  plazaReviewSteps,
+  plazaSteps,
+  plazaRevision,
+  plazaSuccess,
+} from './plaza-lesson';
 import type { ScenarioDefinition, ScenarioTurn } from './scenario';
 
 interface TravelStoryPrompt {
@@ -73,6 +81,7 @@ export type TravelStep =
       speaker: string;
       text: string;
       line?: Translation;
+      reply?: string;
     }
   | {
       id: string;
@@ -83,7 +92,8 @@ export type TravelStep =
       text: string;
       examples: Translation[];
       storyPrompt?: TravelStoryPrompt;
-      presentation?: 'question-answer' | 'reply-briefing';
+      presentation?: 'question-answer' | 'reply-briefing' | 'focus';
+      withName?: true;
       patterns?: TravelPattern[];
       vocabularyTerms?: readonly string[];
       instruction?: {
@@ -148,29 +158,10 @@ export interface TravelChapter {
 
 export { travelStepVocabulary } from './travel-vocabulary';
 
-const informalGreetings = ['Hi', 'Hello', 'Hey', 'Hi there', 'Hello there', 'Hey there'];
 export const samGreeting = {
   en: "Hi! My name is Sam. What's your name?",
   es: '¡Hola! Me llamo Sam. ¿Cómo te llamas?',
 };
-
-function personalIntroduction(
-  greetingRequired = false,
-): Pick<CourseExercise, 'introduction' | 'acceptedAnswers' | 'communicationOnly' | 'feedbackEs'> {
-  const model = greetingRequired ? 'Hi! I am [tu nombre].' : 'I am [tu nombre].';
-  return {
-    introduction: { greetingRequired, model },
-    acceptedAnswers: [],
-    communicationOnly: {
-      answers: [],
-      feedbackEs:
-        'Se entiende tu nombre. Para practicar esta estructura, usa I am o My name is antes de tu nombre.',
-    },
-    feedbackEs:
-      (greetingRequired ? 'Empieza con un saludo como Hi o Hello. ' : '') +
-      'Para decir tu nombre, usa I am, I’m, My name is o My name’s antes de tu nombre.',
-  };
-}
 
 const redBagAnswers = [
   "It's red.",
@@ -238,7 +229,7 @@ function adjacentLocation(subjects: string[], reference: string) {
 
 export const chapter: TravelChapter = {
   ...homeChapterDetails,
-  revision: 6,
+  revision: plazaRevision,
   missions: [
     {
       id: 'hello',
@@ -246,7 +237,7 @@ export const chapter: TravelChapter = {
       place: 'La plaza',
       objective: 'Preséntate a Sam en inglés con tu propio nombre.',
       minutes: [7, 11],
-      success: 'Sam te agradece el saludo y te presta su boleto para que busques la parada.',
+      success: plazaSuccess,
       vocabulary: [
         {
           term: 'Hi',
@@ -295,224 +286,7 @@ export const chapter: TravelChapter = {
           },
         },
       ],
-      steps: [
-        {
-          id: 'hello_welcome',
-          type: 'dialogue',
-          speaker: 'Sam',
-          text: 'Acabo de llegar a la plaza. ¿Nos presentamos?',
-        },
-        {
-          id: 'hello_sam',
-          type: 'dialogue',
-          speaker: 'Sam',
-          text: 'Escucha cómo me presento. Después Luz te guiará para que puedas decir tu nombre.',
-          line: samGreeting,
-        },
-        {
-          id: 'hello_teach',
-          type: 'teach',
-          presentation: 'reply-briefing',
-          title: 'Prepara tu respuesta para Sam',
-          text: 'Hi y Hello significan «hola». Para responderle a Sam, empieza con uno de esos saludos. Luego usa I am, I’m, My name is o My name’s y completa con tu nombre. Con I va am y con My name va is.',
-          storyPrompt: {
-            speaker: 'Luz',
-            text: 'Con «I» digo «am», y con «My name» digo «is». Después va mi nombre. Para presentarte, empieza con «Hi» o «Hello» y usa tu propio nombre.',
-          },
-          examples: [
-            { en: 'I am', es: 'Soy' },
-            { en: 'My name is', es: 'Me llamo' },
-          ],
-          patterns: [
-            {
-              parts: [
-                { text: 'I', role: 'Sujeto' },
-                { text: 'am', role: 'Verbo' },
-              ],
-              es: 'Soy',
-            },
-            {
-              parts: [
-                { text: 'My name', role: 'Sujeto' },
-                { text: 'is', role: 'Verbo' },
-              ],
-              es: 'Me llamo',
-            },
-          ],
-        },
-        {
-          id: 'travel_hello_recognize',
-          type: 'exercise',
-          activityTitle: 'Reconoce el saludo de Sam',
-          situation: 'Escucha a Sam y reconoce cómo empieza la conversación.',
-          storyPrompt: {
-            speaker: 'Sam',
-            text: 'Escucha otra vez cómo empecé la conversación. ¿Qué significa mi primera palabra?',
-          },
-          audio: samGreeting.en,
-          transcript: samGreeting.en,
-          listeningButton: 'Escuchar el saludo de Sam',
-          exercise: {
-            id: 'travel_hello_recognize',
-            type: 'meaning',
-            promptEs: '¿Qué significa el primer saludo de Sam?',
-            skillId: 'grammar.be_i_you',
-            dimension: 'vocabulary_recognition',
-            vocabularyIds: ['u01_l01_v02'],
-            difficulty: 1,
-            optionsLanguage: 'es',
-            options: [
-              { id: 'bye', text: 'Adiós' },
-              { id: 'hello', text: 'Hola' },
-            ],
-            correctOptionId: 'hello',
-            acceptedAnswers: ['Hola'],
-            feedbackEs:
-              'Hi y hello se usan para saludar cuando llegas. Para despedirte, puedes decir bye.',
-            learning: {
-              conceptId: 'greeting',
-              skill: 'vocabulary',
-              evidence: 'recognition',
-              contextId: 'welcome-desk',
-            },
-          },
-        },
-        {
-          id: 'travel_hello_build',
-          type: 'exercise',
-          activityTitle: 'Ordena tu respuesta para Sam',
-          situation: 'Prepara tu respuesta para Sam con I am y tu nombre.',
-          storyPrompt: {
-            speaker: 'Luz',
-            text: 'Vamos a poner en orden las palabras de tu presentación. La última ficha es tu nombre.',
-          },
-          hint: 'Empieza con la persona que habla. Luego pon el verbo y, al final, el nombre.',
-          exercise: {
-            id: 'travel_hello_build',
-            type: 'reorder',
-            promptEs: 'Ordena las fichas para presentarte en inglés.',
-            skillId: 'grammar.be_i_you',
-            dimension: 'grammar_understanding',
-            difficulty: 1,
-            tokens: ['am', '[tu nombre]', 'I'],
-            acceptedAnswers: ['I am [tu nombre].'],
-            feedbackEs: 'I se refiere a ti. Pon I primero, después am y al final tu nombre.',
-            learning: {
-              conceptId: 'introduction',
-              skill: 'grammar',
-              evidence: 'understanding',
-              contextId: 'welcome-desk',
-              guided: true,
-              errors: ['word_order'],
-            },
-          },
-        },
-        {
-          id: 'travel_hello_recall',
-          type: 'exercise',
-          activityTitle: 'Recuerda el saludo',
-          situation: 'Antes de decirle tu nombre a Sam, recuerda cómo saludar en inglés.',
-          storyPrompt: {
-            speaker: 'Sam',
-            text: 'Imagina que acabamos de encontrarnos. ¿Cómo me saludarías en inglés?',
-          },
-          exercise: {
-            id: 'travel_hello_recall',
-            type: 'short_text',
-            promptEs: 'Escribe «hola» en inglés.',
-            skillId: 'grammar.be_i_you',
-            dimension: 'vocabulary_recall',
-            vocabularyIds: ['u01_l01_v02'],
-            difficulty: 1,
-            acceptedAnswers: informalGreetings,
-            feedbackEs:
-              'Hi y hello son dos saludos que puedes usar aquí. Hey también funciona en un saludo informal.',
-            learning: {
-              conceptId: 'greeting',
-              skill: 'vocabulary',
-              evidence: 'recall',
-              contextId: 'welcome-desk',
-            },
-          },
-        },
-        {
-          id: 'travel_hello_write',
-          type: 'exercise',
-          response: 'personal-introduction',
-          activityTitle: 'Tu saludo para Sam',
-          situation: 'Sam quiere saber cómo te llamas.',
-          hint: 'Empieza con «Hi!». Después puedes usar «I am» o «My name is».',
-          storyPrompt: { speaker: 'Sam', text: 'Te toca. Salúdame y dime tu nombre.' },
-          storyReply: {
-            speaker: 'Sam',
-            line: { en: "It's nice to meet you.", es: 'Mucho gusto.' },
-          },
-          exercise: {
-            id: 'travel_hello_write',
-            type: 'short_text',
-            promptEs:
-              'Escribe tu propio saludo para Sam. Saluda en inglés y preséntate con tu nombre.',
-            skillId: 'grammar.be_i_you',
-            dimension: 'grammar_production',
-            difficulty: 1,
-            ...personalIntroduction(true),
-            learning: {
-              conceptId: 'introduction',
-              skill: 'writing',
-              evidence: 'production',
-              contextId: 'welcome-desk',
-              errors: ['subject_omission', 'be_omission', 'be_agreement', 'word_order'],
-            },
-          },
-        },
-        {
-          id: 'travel_hello_transfer',
-          type: 'exercise',
-          response: 'personal-introduction',
-          activityTitle: 'Tu ficha en el puesto de fotos',
-          situation:
-            'Imagina que vas a un puesto de fotos. Para anotar el pedido, la persona del puesto te pide que te presentes.',
-          storyPrompt: {
-            speaker: 'Luz',
-            text: 'En el puesto de fotos quieren anotar tu nombre. ¿Cómo te presentarías allí?',
-          },
-          exercise: {
-            id: 'travel_hello_transfer',
-            type: 'short_text',
-            promptEs: 'Preséntate en inglés con tu nombre para la ficha de fotos.',
-            skillId: 'grammar.be_i_you',
-            dimension: 'grammar_production',
-            difficulty: 2,
-            ...personalIntroduction(),
-            learning: {
-              conceptId: 'introduction',
-              skill: 'writing',
-              evidence: 'transfer',
-              contextId: 'photo-signup',
-              errors: ['subject_omission', 'be_omission', 'be_agreement', 'word_order'],
-            },
-          },
-        },
-        {
-          id: 'hello_speak',
-          type: 'speak',
-          text: 'Vuelves con Sam. Saluda a Sam y preséntate con tu propio nombre en voz alta.',
-          phrase: 'Hi! I am',
-          exampleLabel: 'Tu modelo para responder',
-          response: 'personal-introduction',
-          storyPrompt: {
-            speaker: 'Sam',
-            text: 'Cuando puedas, salúdame y dime tu nombre en voz alta.',
-          },
-          learning: {
-            conceptId: 'introduction',
-            skill: 'speaking',
-            evidence: 'production',
-            contextId: 'welcome-desk',
-            guided: true,
-          },
-        },
-      ],
+      steps: plazaSteps,
     },
     {
       id: 'bus',
@@ -1425,6 +1199,7 @@ export const travelPracticeSteps: TravelExerciseStep[] = [
       listeningButton: 'Escuchar el mensaje',
     },
   ),
+  ...plazaReviewSteps,
 ];
 
 export const travelLesson: CourseLesson = {

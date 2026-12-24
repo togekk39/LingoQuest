@@ -57,27 +57,17 @@ async function removeHomePack(page: Page) {
   );
 }
 
-async function openFirstNameConversation(page: Page, name: string) {
+async function openFirstNameConversation(page: Page) {
   await page.goto('/');
   await expect(page.getByRole('heading', exact('Empieza tu viaje en inglés'))).toBeVisible({
     timeout: initialChapterTimeout,
   });
   await click(page, 'Comenzar mi aventura');
   await click(page, 'Honduras');
-  await page.getByRole('textbox', exact('Tu nombre')).fill(name);
-  await click(page, 'Guardar y continuar');
   await expect(page.getByTestId('story-scene-plaza')).toBeVisible();
   await click(page, 'Omitir guía');
   await page.getByTestId('story-hotspot-plaza-sam').click();
-  for (const id of [
-    'greet-sam-in-english',
-    'greet-luz-in-english',
-    'reply-to-luz',
-    'continue-opening-with-sam',
-  ]) {
-    await storyChoice(page, id).click();
-  }
-  await expect(page.getByTestId('story-dialogue-sam-asks-name')).toBeVisible();
+  await expect(page.getByTestId('story-dialogue-sam-introduction')).toBeVisible();
 }
 
 async function observeAudio(
@@ -164,7 +154,7 @@ test('Sam offers one beginner activity and Study resumes that same checkpoint', 
   request,
 }) => {
   test.setTimeout(120_000);
-  await openFirstNameConversation(page, 'Ana');
+  await openFirstNameConversation(page);
   const suggestion = page.getByTestId('story-learning-recommendation');
   await expect(suggestion).toHaveCount(1);
   await expect(suggestion).toContainText('hola y adiós');
@@ -264,12 +254,13 @@ test('the first Home conversation teaches sound and print before offline letter 
   await observeAudio(page, request, {
     letterA: 'A',
     letterE: 'E',
-    nameQuestion: "What's your name?",
+    luzGreeting: 'Hello! I’m Luz. Welcome!',
   });
-  await openFirstNameConversation(page, 'Ana María López-García');
-  expect((await state(page)).travel.practiceName).toBe('Ana María López-García');
-  const dialogue = page.getByTestId('story-dialogue-sam-asks-name');
-  await expect(dialogue.getByRole('heading', exact('Sam'))).toBeVisible();
+  await openFirstNameConversation(page);
+  expect((await state(page)).travel.practiceName).toBeUndefined();
+  await page.getByTestId('story-hotspot-plaza-luz').click();
+  const dialogue = page.getByTestId('story-dialogue-luz-welcome');
+  await expect(dialogue.getByRole('heading', exact('Luz'))).toBeVisible();
   await readyOfflineShell(page, context);
 
   await page.getByTestId('story-repair-toggle').click();
@@ -281,12 +272,12 @@ test('the first Home conversation teaches sound and print before offline letter 
   await expect(page.getByTestId('story-repair-response')).toContainText(
     'Can you speak more slowly, please?',
   );
-  await expect(page.locator('body')).toHaveAttribute('data-completed-audio', 'nameQuestion');
+  await expect(page.locator('body')).toHaveAttribute('data-completed-audio', 'luzGreeting');
   await expect
     .poll(async () => Number(await page.locator('body').getAttribute('data-completed-audio-rate')))
     .toBeLessThan(1);
   await page.getByTestId('story-repair-meaning').click();
-  await expect(page.getByTestId('story-repair-response')).toContainText('¿Cómo te llamas?');
+  await expect(page.getByTestId('story-repair-response')).toContainText('¡Hola! Soy Luz.');
   expect((await state(page)).unifiedLearning.evidence.some(({ independent }) => independent)).toBe(
     false,
   );
@@ -356,7 +347,7 @@ test('Story and Study share the personal spelling draft and distinguish support 
   const name = 'Ana María López-García';
   const spelling = 'A-N-A / M-A-R-I-A / L-O-P-E-Z / G-A-R-C-I-A';
   await supplyTestMicrophone(page);
-  await openFirstNameConversation(page, name);
+  await openFirstNameConversation(page);
   await readyOfflineShell(page, context);
   await storyChoice(page, 'open-name-foundation').click();
   await storyChoice(page, `practice-${id}`).click();
@@ -375,6 +366,10 @@ test('Story and Study share the personal spelling draft and distinguish support 
   await click(page, 'Seguir la historia');
 
   const quizId = 'foundation-names-spell';
+  await click(page, 'Escribir mi nombre');
+  await page.getByRole('textbox', exact('Tu nombre')).fill(name);
+  await click(page, 'Guardar nombre');
+  expect((await state(page)).travel.practiceName).toBe(name);
   const input = studyOrStoryAnswer(page, quizId).getByRole(
     'textbox',
     exact('Tu respuesta en inglés'),
@@ -649,15 +644,14 @@ test('cancelled listening help still requires a different independent recording'
     probe.listeningEvents = [];
     const play = HTMLMediaElement.prototype.play;
     HTMLMediaElement.prototype.play = function () {
-      const media = this;
-      const rate = media.playbackRate;
-      const clip = window.chapterAudioLabel(media.src);
+      const rate = this.playbackRate;
+      const clip = window.chapterAudioLabel(this.src);
       if (rate < 1) {
-        media.loop = true;
-        probe.heldHelp = media;
+        this.loop = true;
+        probe.heldHelp = this;
       }
       for (const event of ['playing', 'ended'] as const) {
-        media.addEventListener(
+        this.addEventListener(
           event,
           () => {
             void clip.then((label) => {
@@ -667,7 +661,7 @@ test('cancelled listening help still requires a different independent recording'
           { once: true },
         );
       }
-      return play.call(media);
+      return play.call(this);
     };
   });
   const mediaEvents = () => page.evaluate(() => (window as MediaProbe).listeningEvents);

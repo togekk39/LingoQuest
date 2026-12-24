@@ -267,6 +267,7 @@ export {
 } from '@lingoquest/contracts';
 export { chapter, installHomeContent, type HomeContent } from './home-content';
 export { homeContentFromPack } from './home-pack';
+export { plazaGrammarReference } from './plaza-lesson';
 export * from './learning-evidence';
 export * from './learning-registry';
 export { formatPlanTime, planTurnReady, type PlanScenarioState } from './plan-scenario';
@@ -1336,6 +1337,26 @@ function storyContext(
   };
 }
 
+function plazaCorrection(id: string, error: string, answer: Answer) {
+  if (!id.startsWith('travel_hello_')) return;
+  if (
+    id === 'travel_hello_card' ||
+    id === 'travel_hello_label' ||
+    id === 'travel_hello_is' ||
+    id === 'travel_hello_card_recall' ||
+    /\bmy name\b/i.test(answer.text ?? '')
+  ) {
+    return id === 'travel_hello_label'
+      ? 'Primero va my y luego name.'
+      : 'Después de My name va is. Luego va tu nombre.';
+  }
+  if (error === 'subject_omission') return 'Falta I. En inglés tienes que decir quién habla.';
+  if (error === 'word_order')
+    return 'Cambia el orden. Primero va I, después am y al final tu nombre.';
+  if (error === 'be_omission' || error === 'be_agreement')
+    return 'Para presentarte con I, coloca am antes de tu nombre.';
+}
+
 export class OfflineEngine {
   private async currentListeningPlayback(
     item: Omit<ListeningItem, 'attemptScope'>,
@@ -1705,30 +1726,35 @@ export class OfflineEngine {
             ? 'past_order'
             : undefined
         : undefined;
-    const errorType = scenarioVerdict
-      ? scenarioVerdict.error
-      : outcome === 'context_mismatch'
-        ? contextError
-        : !formCorrect && outcome !== 'ungradable'
-          ? (introduction?.error ??
-            (exercise.spelling ? 'letter_order' : undefined) ??
-            (assessesLexicalSense &&
-            !learning &&
-            exercise.options?.some(({ id }) => id === parsed.answer.optionId)
-              ? 'vocabulary_sense'
-              : findLearningError(
-                  learning ?? {
-                    conceptId: exercise.skillId,
-                    skill: 'writing',
-                    evidence: 'production',
-                    contextId,
-                    errors: checksErrors,
-                  },
-                  parsed.answer,
-                  exercise.acceptedAnswers,
-                  exercise.clockMinutes,
-                )))
-          : undefined;
+    const order = exercise.id === 'travel_hello_build' && !correct && parsed.answer.tokens;
+    const errorType = order
+      ? order[0] === 'am' && !order.includes('I')
+        ? 'subject_omission'
+        : 'word_order'
+      : scenarioVerdict
+        ? scenarioVerdict.error
+        : outcome === 'context_mismatch'
+          ? contextError
+          : !formCorrect && !introduction?.description && outcome !== 'ungradable'
+            ? (introduction?.error ??
+              (exercise.spelling ? 'letter_order' : undefined) ??
+              (assessesLexicalSense &&
+              !learning &&
+              exercise.options?.some(({ id }) => id === parsed.answer.optionId)
+                ? 'vocabulary_sense'
+                : findLearningError(
+                    learning ?? {
+                      conceptId: exercise.skillId,
+                      skill: 'writing',
+                      evidence: 'production',
+                      contextId,
+                      errors: checksErrors,
+                    },
+                    parsed.answer,
+                    exercise.acceptedAnswers,
+                    exercise.clockMinutes,
+                  )))
+            : undefined;
     const supports = new Set<UnifiedLearningAid>([
       ...aids.filter((aid): aid is Exclude<LearningAid, 'none'> => aid !== 'none'),
       ...(context.aids ?? []),
@@ -1782,7 +1808,7 @@ export class OfflineEngine {
       )
     )
       supports.add('answer_shown');
-    if (learning?.guided) supports.add('guided');
+    if (learning?.guided || exercise.options?.length === 1) supports.add('guided');
     const retry = !!context.retry || supports.has('retry');
     if (retry) supports.add('retry');
     const source = context.source ?? (lesson.id === travelLesson.id ? 'story' : 'study');
@@ -1803,7 +1829,7 @@ export class OfflineEngine {
         : { missing: [] };
     const evidenceOutcome =
       context.evidenceOutcome ?? (prerequisites?.missing.length === 0 ? undefined : 'ungradable');
-    const evidencedTargets = needsStatement
+    let evidencedTargets = needsStatement
       ? []
       : scenarioVerdict
         ? (scenarioVerdict.targets ?? [])
@@ -1814,7 +1840,17 @@ export class OfflineEngine {
             )
           : context.authored?.step.targets
             ? rpgAnswerTargets(context.authored.step, parsed.answer, outcome, errorType)
-            : exerciseEvidenceTargets(exercise, lesson.id, parsed.answer);
+            : exerciseEvidenceTargets(
+                exercise,
+                lesson.id,
+                parsed.answer,
+                supports.has('transcript'),
+              );
+    if (lesson.id === 'travel_home' && introduction?.pattern && formCorrect)
+      evidencedTargets = [
+        ...evidencedTargets,
+        { targetId: 'home.' + introduction.pattern, dimension: 'writing' },
+      ];
     // A direct question can earn writing credit throughout indirect-question repair and transfer.
     // La pregunta directa puede valer en escritura durante la corrección y la transferencia de la indirecta.
     const writingOnly =
@@ -2037,11 +2073,17 @@ export class OfflineEngine {
       mastery.nextReviewAt = new Date(now + interval * dayMs).toISOString();
       state.reviewRewards.push(evidenceKey);
     }
-    const errorFeedback =
-      errorType &&
-      (nairobiCorrection(exercise.id, errorType) ??
-        riskCorrection(exercise.id, errorType) ??
-        learningErrorFeedback[errorType]);
+    const errorFeedback = introduction?.description
+      ? {
+          age: 'Dijiste tu edad. Para presentarte, di tu nombre o apodo.',
+          state: 'Dijiste cómo estás. Para presentarte, di tu nombre o apodo.',
+          activity: 'Dijiste lo que haces. Para presentarte, di tu nombre o apodo.',
+        }[introduction.description]
+      : errorType &&
+        (plazaCorrection(exercise.id, errorType, parsed.answer) ??
+          nairobiCorrection(exercise.id, errorType) ??
+          riskCorrection(exercise.id, errorType) ??
+          learningErrorFeedback[errorType]);
     const result: AttemptResult = {
       correct,
       outcome,
