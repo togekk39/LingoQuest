@@ -25,15 +25,32 @@ import {
   X,
   type LucideIcon,
 } from 'lucide-react-native';
-import type {
-  StoryOperation,
-  StoryView,
-  TravelChapter,
-  TravelCheckpoint,
-  TravelState,
+import {
+  hongKongTorontoHandoff,
+  torontoLondonHandoff,
+  londonParisHandoff,
+  parisIstanbulHandoff,
+  istanbulCairoHandoff,
+  cairoSingaporeHandoff,
+  tokyoSydneyHandoff,
+  sydneyWellingtonHandoff,
+  wellingtonNairobiHandoff,
+  nairobiCapeTownHandoff,
+  capeTownAntarcticaHandoff,
+  singaporeTokyoHandoff,
+  lisbonMiamiHandoff,
+  miamiHongKongHandoff,
+  route,
+  type StoryOperation,
+  type StoryView,
+  type TravelChapter,
+  type TravelCheckpoint,
+  type TravelState,
 } from '@lingoquest/offline-engine';
 import { FlowFrame, InputViewportContext } from '../features/FeatureUI';
+import { slowerPlaybackRate } from '../features/tts/playbackRates';
 import { JournalLeaf, PaperGrain } from '../Journal';
+import { Epilogue } from './Antarctica';
 import { localSettings } from '../lib/api';
 import { useTheme } from '../theme';
 import { StoryPhrase, StorySpeaker } from './StoryDialogueAppearance';
@@ -41,6 +58,7 @@ import { StoryGuide, type GuideStep, type StoryGuideStage } from './StoryGuide';
 import { StoryScene } from './StoryScene';
 import { TravelFlow, travelStoryCue, type TravelFlowHandle } from './TravelFlow';
 import { useChapterAudio } from './useChapterAudio';
+import { getVoiceCharacterId } from '../../../../content/voice/registry';
 
 const itemKinds = { story: 'Historia', quest: 'Misión', souvenir: 'Recuerdo' };
 const questStatuses = {
@@ -169,6 +187,7 @@ export function StoryAdventure({
   onResumeEncounter,
   onReview,
   onPassport,
+  onHandoff,
   onVoiceSettings,
 }: {
   chapter: TravelChapter;
@@ -188,13 +207,37 @@ export function StoryAdventure({
   onResumeEncounter: () => Promise<void>;
   onReview: (missionId?: string) => void;
   onPassport: () => void;
+  onHandoff: (chapterId: string) => void;
   onVoiceSettings: () => void;
 }) {
   const s = useStyles();
   const { colors } = useTheme();
   const { width, fontScale } = useWindowDimensions();
-  const { play, stop, playDialogueRequest, speechMessage } = useChapterAudio(chapter.id);
   const { scene, dialogue, encounter, hotspots, inventory, quests, turn, origin } = story;
+  const handoff = [
+    lisbonMiamiHandoff,
+    miamiHongKongHandoff,
+    hongKongTorontoHandoff,
+    torontoLondonHandoff,
+    londonParisHandoff,
+    parisIstanbulHandoff,
+    istanbulCairoHandoff,
+    cairoSingaporeHandoff,
+    tokyoSydneyHandoff,
+    sydneyWellingtonHandoff,
+    wellingtonNairobiHandoff,
+    nairobiCapeTownHandoff,
+    capeTownAntarcticaHandoff,
+    singaporeTokyoHandoff,
+  ].find(
+    ({ sourceId, postcardId }) =>
+      sourceId === chapter.id && inventory.some(({ id }) => id === postcardId),
+  );
+  const nextDestination = route.find(({ id }) => id === handoff?.destinationId);
+  const { play, stop, playDialogueRequest, speechMessage, speed } = useChapterAudio(
+    chapter.id,
+    turn,
+  );
   const lesson = useRef<TravelFlowHandle>(null);
   const [guideAnchor, setGuideAnchor] = useState<View | null>(null);
   const guidePending = chapter.id === 'home' && scene.id === 'plaza' && guideStage !== 'done';
@@ -236,6 +279,11 @@ export function StoryAdventure({
   const guidedQuest = questsOpen && journal.guided ? journal.questId : undefined;
   const inventoryOpen = journal?.type === 'inventory';
   const dialogueAudio = dialogue?.line?.en;
+  const dialogueCharacter = dialogue?.npc
+    ? getVoiceCharacterId(chapter.id, dialogue.npc.id)
+    : 'narrator';
+  const dialoguePurpose = dialogue?.npc ? 'story-dialogue' : 'story-guide';
+  const dialogueId = dialogue?.id;
   const mainChoices = dialogue?.choices.filter(({ supplemental }) => !supplemental) ?? [];
   const repairOpen = repair?.turn === turn;
   const selectedRepair = repairOpen
@@ -279,8 +327,19 @@ export function StoryAdventure({
   const locked = busy || finishing;
 
   useEffect(() => {
-    if (dialogueAudio) void play(dialogueAudio, true);
-  }, [dialogueAudio, play]);
+    if (!dialogueAudio) return;
+    void play(
+      dialogueAudio,
+      {
+        purpose: dialoguePurpose,
+        characterId: dialogueCharacter,
+        context: dialogueId,
+        allowSystemFallback: false,
+      },
+      true,
+    );
+    return stop;
+  }, [dialogueAudio, dialogueCharacter, dialogueId, dialoguePurpose, play, stop]);
 
   useEffect(() => {
     if (dialogueAudio && translationsVisible) translatedDialogueTurn.current = turn;
@@ -323,9 +382,22 @@ export function StoryAdventure({
     if (!dialogueAudio) return;
     setRepair({ turn, choice });
     if (choice === 'meaning') translatedDialogueTurn.current = turn;
+    const nextRate = choice === 'slower' ? slowerPlaybackRate(speed.rate) : speed.rate;
+    if (choice === 'slower') {
+      stop();
+      speed.select(nextRate);
+    }
     void playDialogueRequest(
       phrase,
-      choice === 'meaning' ? undefined : { phrase: dialogueAudio, slower: choice === 'slower' },
+      choice === 'meaning'
+        ? undefined
+        : {
+            phrase: dialogueAudio,
+            purpose: dialoguePurpose,
+            characterId: dialogueCharacter,
+            context: dialogueId,
+            rate: nextRate,
+          },
     );
   }
 
@@ -447,10 +519,32 @@ export function StoryAdventure({
           exampleLabel={dialogue.exampleLabel}
           showTranslation={translationsVisible}
           onToggleTranslation={toggleTranslation}
-          onListen={() => dialogue.line && void play(dialogue.line.en, true)}
+          onListen={() =>
+            dialogue.line &&
+            void play(dialogue.line.en, {
+              purpose: dialoguePurpose,
+              characterId: dialogueCharacter,
+              context: dialogueId,
+              allowSystemFallback: false,
+            })
+          }
           disabled={locked}
+          speed={speed}
         />
       )}
+      {chapter.id === 'antarctica' &&
+        ['ice-memory', 'ice-thanks', 'ice-homecoming', 'antarctica-b2-check-finished'].includes(
+          dialogue.id,
+        ) && (
+          <Epilogue
+            key={dialogue.id}
+            scene={dialogue.id}
+            chapter={chapter}
+            back={() => void perform(onClose)}
+            review={() => void perform(() => onReview())}
+            open={(id) => void perform(() => onHandoff(id))}
+          />
+        )}
       {!!dialogue.tip && (
         <View style={s.tip}>
           <Lightbulb size={20} color={colors.accent} />
@@ -459,11 +553,6 @@ export function StoryAdventure({
             {dialogue.tip}
           </Text>
         </View>
-      )}
-      {!!speechMessage && (
-        <Text accessibilityLiveRegion="polite" style={s.small}>
-          {speechMessage}
-        </Text>
       )}
       {dialogue.recommendation && (
         <View style={s.actions} testID="story-learning-recommendation">
@@ -561,6 +650,11 @@ export function StoryAdventure({
             </View>
           )}
         </View>
+      )}
+      {!!speechMessage && (
+        <Text accessibilityLiveRegion="polite" style={s.small}>
+          {speechMessage}
+        </Text>
       )}
     </JournalLeaf>
   ) : hasPanel && encounter ? (
@@ -802,6 +896,25 @@ export function StoryAdventure({
             )}
           </View>
           <View testID="story-inventory" style={s.group}>
+            {nextDestination?.id === 'australia' && !hasPanel && (
+              <Text style={{ color: colors.ink, fontSize: 16 }}>
+                Puedes viajar a Sídney sin completar la evaluación B1. Consulta tus resultados en la
+                ficha de Tokio.
+              </Text>
+            )}
+            {nextDestination && !hasPanel && (
+              <StoryButton
+                id={`story-handoff-${nextDestination.id}`}
+                label={
+                  nextDestination.storyPublished
+                    ? `Continuar a ${nextDestination.name}`
+                    : `Ver tarjeta de ${nextDestination.name}`
+                }
+                icon={nextDestination.storyPublished ? ArrowRight : BookOpen}
+                disabled={locked}
+                onPress={() => void perform(() => onHandoff(nextDestination.id))}
+              />
+            )}
             <View style={s.tools}>
               <StoryButton
                 id="story-inventory-toggle"

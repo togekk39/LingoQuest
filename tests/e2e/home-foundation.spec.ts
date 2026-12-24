@@ -1,5 +1,14 @@
 import type { APIRequestContext, Page } from '@playwright/test';
 import {
+  CHAPTER_CATALOG_FILE,
+  assessmentVoiceKey,
+  findVoiceAsset,
+  voiceManifestPath,
+  type ChapterCatalog,
+  type VoicePackManifest,
+} from '@lingoquest/course-pack';
+import { getUnifiedMastery } from '@lingoquest/offline-engine';
+import {
   answerTravelChoice,
   click,
   enterApp,
@@ -13,6 +22,8 @@ import {
   readyOfflineShell,
   state,
   test,
+  traceUnexpectedSystemVoice,
+  traceVoiceMedia,
 } from './helpers';
 
 const studyOrStoryAnswer = (page: Page, exerciseId: string) =>
@@ -46,27 +57,17 @@ async function removeHomePack(page: Page) {
   );
 }
 
-async function openFirstNameConversation(page: Page, name: string) {
+async function openFirstNameConversation(page: Page) {
   await page.goto('/');
   await expect(page.getByRole('heading', exact('Empieza tu viaje en inglés'))).toBeVisible({
     timeout: initialChapterTimeout,
   });
   await click(page, 'Comenzar mi aventura');
   await click(page, 'Honduras');
-  await page.getByRole('textbox', exact('Tu nombre')).fill(name);
-  await click(page, 'Guardar y continuar');
   await expect(page.getByTestId('story-scene-plaza')).toBeVisible();
   await click(page, 'Omitir guía');
   await page.getByTestId('story-hotspot-plaza-sam').click();
-  for (const id of [
-    'greet-sam-in-english',
-    'greet-luz-in-english',
-    'reply-to-luz',
-    'continue-opening-with-sam',
-  ]) {
-    await storyChoice(page, id).click();
-  }
-  await expect(page.getByTestId('story-dialogue-sam-asks-name')).toBeVisible();
+  await expect(page.getByTestId('story-dialogue-sam-introduction')).toBeVisible();
 }
 
 async function observeAudio(
@@ -153,19 +154,25 @@ test('Sam offers one beginner activity and Study resumes that same checkpoint', 
   request,
 }) => {
   test.setTimeout(120_000);
-  await openFirstNameConversation(page, 'Ana');
+  await openFirstNameConversation(page);
   const suggestion = page.getByTestId('story-learning-recommendation');
   await expect(suggestion).toHaveCount(1);
   await expect(suggestion).toContainText('hola y adiós');
   await suggestion.getByRole('button', exact('Practicar ahora')).click();
   await readTravelInstruction(page, await homeMission(request, 'foundation-greetings'));
+  const stepId = 'foundation-greetings-listen';
+  const exercise = page.getByTestId(`exercise-${stepId}`);
+  await expect(exercise).toBeVisible();
   const checkpoint = (await state(page)).travel.active;
   expect(checkpoint?.missionId).toBe('foundation-greetings');
-  await expect(page.getByTestId('exercise-foundation-greetings-listen')).toBeVisible();
+  expect(checkpoint?.stepId).toBe(stepId);
+  expect(checkpoint?.token).toBeTruthy();
   await click(page, 'Cerrar y volver');
   await openHomeFoundationStudy(page, 'foundation-greetings');
-  await expect(page.getByTestId('exercise-foundation-greetings-listen')).toBeVisible();
-  expect((await state(page)).travel.active?.token).toBe(checkpoint?.token);
+  await expect(exercise).toBeVisible();
+  const resumed = (await state(page)).travel.active;
+  expect(resumed?.stepId).toBe(stepId);
+  expect(resumed?.token).toBe(checkpoint?.token);
   await listen(page);
   await answerTravelChoice(page, 'foundation-greetings-listen', 'Saluda');
   await answerTravelChoice(page, 'foundation-greetings-read', 'Saluda');
@@ -220,6 +227,16 @@ test('the optional route diagnostic uses heard audio to skip familiar preparatio
   expect(travel.completed).toEqual({});
   expect(travel.stamps).toEqual({});
   expect(unifiedLearning.evidence).toHaveLength(4);
+  expect(unifiedLearning.evidence.find(({ listening }) => listening)).toMatchObject({
+    source: 'placement',
+    listening: {
+      chapterId: 'home',
+      phrase: 'Where is the bus stop?',
+      mode: 'independent',
+      rate: 1,
+      digest: expect.stringMatching(/^[a-f0-9]{64}$/),
+    },
+  });
   expect(
     unifiedLearning.evidence.every(
       ({ source, teaches }) => source === 'placement' && !teaches?.length,
@@ -237,12 +254,13 @@ test('the first Home conversation teaches sound and print before offline letter 
   await observeAudio(page, request, {
     letterA: 'A',
     letterE: 'E',
-    nameQuestion: "What's your name?",
+    luzGreeting: 'Hello! I’m Luz. Welcome!',
   });
-  await openFirstNameConversation(page, 'Ana María López-García');
-  expect((await state(page)).travel.practiceName).toBe('Ana María López-García');
-  const dialogue = page.getByTestId('story-dialogue-sam-asks-name');
-  await expect(dialogue.getByRole('heading', exact('Sam'))).toBeVisible();
+  await openFirstNameConversation(page);
+  expect((await state(page)).travel.practiceName).toBeUndefined();
+  await page.getByTestId('story-hotspot-plaza-luz').click();
+  const dialogue = page.getByTestId('story-dialogue-luz-welcome');
+  await expect(dialogue.getByRole('heading', exact('Luz'))).toBeVisible();
   await readyOfflineShell(page, context);
 
   await page.getByTestId('story-repair-toggle').click();
@@ -254,12 +272,12 @@ test('the first Home conversation teaches sound and print before offline letter 
   await expect(page.getByTestId('story-repair-response')).toContainText(
     'Can you speak more slowly, please?',
   );
-  await expect(page.locator('body')).toHaveAttribute('data-completed-audio', 'nameQuestion');
+  await expect(page.locator('body')).toHaveAttribute('data-completed-audio', 'luzGreeting');
   await expect
     .poll(async () => Number(await page.locator('body').getAttribute('data-completed-audio-rate')))
     .toBeLessThan(1);
   await page.getByTestId('story-repair-meaning').click();
-  await expect(page.getByTestId('story-repair-response')).toContainText('¿Cómo te llamas?');
+  await expect(page.getByTestId('story-repair-response')).toContainText('¡Hola! Soy Luz.');
   expect((await state(page)).unifiedLearning.evidence.some(({ independent }) => independent)).toBe(
     false,
   );
@@ -329,7 +347,7 @@ test('Story and Study share the personal spelling draft and distinguish support 
   const name = 'Ana María López-García';
   const spelling = 'A-N-A / M-A-R-I-A / L-O-P-E-Z / G-A-R-C-I-A';
   await supplyTestMicrophone(page);
-  await openFirstNameConversation(page, name);
+  await openFirstNameConversation(page);
   await readyOfflineShell(page, context);
   await storyChoice(page, 'open-name-foundation').click();
   await storyChoice(page, `practice-${id}`).click();
@@ -348,6 +366,10 @@ test('Story and Study share the personal spelling draft and distinguish support 
   await click(page, 'Seguir la historia');
 
   const quizId = 'foundation-names-spell';
+  await click(page, 'Escribir mi nombre');
+  await page.getByRole('textbox', exact('Tu nombre')).fill(name);
+  await click(page, 'Guardar nombre');
+  expect((await state(page)).travel.practiceName).toBe(name);
   const input = studyOrStoryAnswer(page, quizId).getByRole(
     'textbox',
     exact('Tu respuesta en inglés'),
@@ -424,7 +446,23 @@ test('a missed bus number offers specific listening reinforcement offline', asyn
   context,
   request,
 }) => {
-  await observeAudio(page, request, { busEight: 'Eight' });
+  const played = await traceVoiceMedia(page);
+  const systemCalls = await traceUnexpectedSystemVoice(page);
+  const catalog: ChapterCatalog = await (
+    await request.get(`/chapter-packs/${CHAPTER_CATALOG_FILE}`)
+  ).json();
+  const voice: VoicePackManifest = await (
+    await request.get(`/chapter-packs/${voiceManifestPath(catalog.chapters.home.voicePack!)}`)
+  ).json();
+  const busNumber = findVoiceAsset(voice, 'home', {
+    phrase: 'Eight',
+    context: 'home/foundation-digits-listen@voice-1',
+    purpose: 'assessment',
+  })?.asset;
+  expect(busNumber).toMatchObject({ engine: 'kokoro-onnx', profileId: 'sam.us.v1' });
+  expect(busNumber!.sha256).not.toBe(
+    voice.assets[voice.aliases.home[assessmentVoiceKey('Eight')]].sha256,
+  );
   await enterApp(page);
   await readyOfflineShell(page, context);
   const id = 'foundation-digits';
@@ -435,7 +473,7 @@ test('a missed bus number offers specific listening reinforcement offline', asyn
   await answerTravelChoice(page, 'foundation-digits-quantity', '2');
   await readTravelInstruction(page, mission, 2);
   await listen(page);
-  await expect(page.locator('body')).toHaveAttribute('data-completed-audio', 'busEight');
+  await expect.poll(played).toContain(busNumber!.sha256);
   const quizId = 'foundation-digits-listen';
   await studyOrStoryAnswer(page, quizId).getByRole('radio', exact('9')).click();
   await click(page, 'Comprobar respuesta');
@@ -451,6 +489,7 @@ test('a missed bus number offers specific listening reinforcement offline', asyn
   await expect(submit).toBeEnabled();
   await submit.click();
   await expect(page.getByTestId('answer-feedback')).toContainText('¡Muy bien!');
+  expect(await systemCalls()).toBe(0);
   expect((await state(page)).unifiedLearning.evidence).toEqual(
     expect.arrayContaining([
       expect.objectContaining({
@@ -466,6 +505,294 @@ test('a missed bus number offers specific listening reinforcement offline', asyn
       }),
     ]),
   );
+});
+
+test('an assisted letter review waits for another recording without blocking other reviews', async ({
+  page,
+  context,
+  request,
+}) => {
+  const target = { targetId: 'lex.letter.e', dimension: 'listening' } as const;
+  const initialId = 'foundation-bank-letter-e-listen';
+  const reviewId = 'foundation-bank-letter-e-support';
+  const letterCard = page.getByTestId('learning-review-listening:lex.letter.e');
+  const reviewButton = letterCard.getByRole('button', { name: /^Abrir repaso rápido:/ });
+  const submit = page.getByRole('button', exact('Comprobar respuesta'));
+  const feedback = page.getByTestId('answer-feedback');
+  const mastery = async () =>
+    getUnifiedMastery((await state(page)).unifiedLearning, target.targetId, target.dimension);
+
+  await observeAudio(page, request, { letterE: 'E' });
+  await enterApp(page);
+  await readyOfflineShell(page, context);
+  const mission = await homeMission(request, 'foundation-letters-a');
+  await openHomeFoundationStudy(page, mission.id);
+  await readTravelInstruction(page, mission);
+  await click(page, 'Cerrar y volver');
+  await page.getByRole('tab', exact('Aprender')).click();
+  await click(page, 'Mis habilidades');
+  await reviewButton.click();
+  await click(page, 'Escuchar el mensaje');
+  await studyOrStoryAnswer(page, initialId).getByRole('radio', exact('a')).click();
+  await expect(page.locator('body')).toHaveAttribute('data-completed-audio', 'letterE');
+  await expect(page.locator('body')).toHaveAttribute('data-completed-audio-rate', '1');
+  await submit.click();
+  await expect(feedback).toContainText('Escuchaste el nombre de E.');
+  const incorrect = (await state(page)).unifiedLearning.evidence.find(
+    ({ exerciseId, activity }) => exerciseId === initialId && activity === 'answer',
+  );
+  expect(incorrect).toMatchObject({
+    contextId: 'home-check-in-initial',
+    outcome: 'incorrect',
+    error: 'vocabulary_sense',
+    independent: true,
+    targets: expect.arrayContaining([target]),
+    listening: { activityId: initialId, phrase: 'E', mode: 'independent', rate: 1 },
+  });
+
+  await click(page, 'Volver al viaje');
+  await reviewButton.click();
+  const review = studyOrStoryAnswer(page, reviewId);
+  await expect(review).toBeVisible();
+  await click(page, 'Practicar con ayuda');
+  await click(page, 'Escuchar el mensaje');
+  await expect(page.locator('body')).toHaveAttribute('data-completed-audio', 'letterE');
+  await expect(page.locator('body')).toHaveAttribute('data-completed-audio-rate', '0.75');
+  await review.getByRole('radio', exact('E')).click();
+  await submit.click();
+  await expect(feedback).toContainText('¡Muy bien!');
+  const assisted = (await state(page)).unifiedLearning.evidence.find(
+    ({ exerciseId, activity }) => exerciseId === reviewId && activity === 'answer',
+  );
+  expect(assisted).toMatchObject({
+    contextId: 'home-letter-coaching',
+    outcome: 'target',
+    source: 'remediation',
+    independent: false,
+    assistedListening: true,
+    targets: expect.arrayContaining([target]),
+    listening: {
+      activityId: reviewId,
+      phrase: 'E',
+      mode: 'supported',
+      rate: 0.75,
+      digest: expect.stringMatching(/^[a-f0-9]{64}$/),
+    },
+  });
+  expect(assisted!.listening!.digest).toBe(incorrect!.listening!.digest);
+  expect(await mastery()).toMatchObject({
+    independentSuccesses: 0,
+    assistedListeningSuccesses: 1,
+    pendingErrors: ['vocabulary_sense'],
+    pendingListeningConfirmation: [
+      { exerciseId: reviewId, contextId: 'home-letter-coaching', phrase: 'E' },
+    ],
+  });
+
+  await click(page, 'Probar otra escena');
+  await expect(page.getByText('Comprobación pendiente', { exact: true })).toBeVisible();
+  await expect(page.getByText(/Puedes seguir con otros repasos\./)).toBeVisible();
+  await expect(page.getByTestId(/^exercise-/)).toHaveCount(0);
+  await expect(feedback).toHaveCount(0);
+  await expect(page.getByRole('button', exact('Escuchar el mensaje'))).toHaveCount(0);
+  await expect(submit).toHaveCount(0);
+  await click(page, 'Volver al viaje');
+  await page.reload();
+  await page.getByRole('tab', exact('Aprender')).click();
+  await click(page, 'Mis habilidades');
+  const reopen = letterCard.getByRole('button', { name: /^Ver comprobación pendiente:/ });
+  await expect(reopen).toBeVisible();
+  await expect(reviewButton).toHaveCount(0);
+  await reopen.click();
+  await expect(page.getByText('Comprobación pendiente', { exact: true })).toBeVisible();
+  await click(page, 'Volver al viaje');
+  await click(page, 'Cerrar y volver');
+  await page.getByRole('tab', exact('Inicio')).click();
+  await click(page, 'Repaso rápido');
+  await expect(submit).toBeVisible();
+  await expect(page.getByText('Comprobación pendiente', { exact: true })).toHaveCount(0);
+  await expect(studyOrStoryAnswer(page, 'foundation-bank-letter-e-confirm')).toHaveCount(0);
+  expect(await mastery()).toMatchObject({
+    independentSuccesses: 0,
+    pendingErrors: ['vocabulary_sense'],
+    pendingListeningConfirmation: [{ exerciseId: reviewId, phrase: 'E' }],
+  });
+});
+
+test('cancelled listening help still requires a different independent recording', async ({
+  page,
+  context,
+  request,
+}) => {
+  const firstId = 'foundation-digits-listen';
+  const reviewId = 'foundation-review-eight';
+  const target = { targetId: 'lex.number.8', dimension: 'listening' } as const;
+  const systemCalls = await traceUnexpectedSystemVoice(page);
+  const completedDigests = await traceVoiceMedia(page);
+  await labelFirstChapterAudio(page, request, { ticket: 'Eight', seat: 'Number eight.' });
+  const catalog: ChapterCatalog = await (
+    await request.get(`/chapter-packs/${CHAPTER_CATALOG_FILE}`)
+  ).json();
+  const voice: VoicePackManifest = await (
+    await request.get(`/chapter-packs/${voiceManifestPath(catalog.chapters.home.voicePack!)}`)
+  ).json();
+
+  type MediaEvent = { clip: string; event: 'playing' | 'ended'; rate: number };
+  type MediaProbe = Window & { listeningEvents: MediaEvent[]; heldHelp?: HTMLMediaElement };
+  await page.addInitScript(() => {
+    const probe = window as MediaProbe;
+    probe.listeningEvents = [];
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      const rate = this.playbackRate;
+      const clip = window.chapterAudioLabel(this.src);
+      if (rate < 1) {
+        this.loop = true;
+        probe.heldHelp = this;
+      }
+      for (const event of ['playing', 'ended'] as const) {
+        this.addEventListener(
+          event,
+          () => {
+            void clip.then((label) => {
+              if (label) probe.listeningEvents.push({ clip: label, event, rate });
+            });
+          },
+          { once: true },
+        );
+      }
+      return play.call(this);
+    };
+  });
+  const mediaEvents = () => page.evaluate(() => (window as MediaProbe).listeningEvents);
+  const currentListening = async () => (await state(page)).travel.active?.listening;
+  const answerFor = async (id: string) =>
+    (await state(page)).unifiedLearning.evidence.find(
+      ({ exerciseId, activity }) => exerciseId === id && activity === 'answer',
+    );
+  const mastery = async () =>
+    getUnifiedMastery((await state(page)).unifiedLearning, target.targetId, target.dimension);
+
+  await enterApp(page);
+  await readyOfflineShell(page, context);
+  const mission = await homeMission(request, 'foundation-digits');
+  await openHomeFoundationStudy(page, mission.id);
+  await readTravelInstruction(page, mission);
+  await listen(page);
+  await answerTravelChoice(page, 'foundation-digits-quantity', '2');
+  await readTravelInstruction(page, mission, 2);
+  await expect(studyOrStoryAnswer(page, firstId)).toBeVisible();
+
+  await click(page, 'Escuchar el mensaje');
+  await expect.poll(mediaEvents).toContainEqual({ clip: 'ticket', event: 'ended', rate: 1 });
+  await expect.poll(currentListening).toMatchObject({
+    activityId: firstId,
+    chapterId: 'home',
+    mode: 'independent',
+    rate: 1,
+  });
+  const normal = (await currentListening())!;
+  const ticket = voice.assets[normal.assetId];
+  expect(ticket.text).toBe('Eight');
+  expect(normal.digest).toBe(ticket.sha256);
+
+  await click(page, 'Practicar con ayuda');
+  await expect(page.getByText('Práctica con ayuda', { exact: true })).toBeVisible();
+  expect((await state(page)).travel.active?.guidedListening).toBeUndefined();
+  await click(page, 'Escuchar el mensaje');
+  await expect.poll(mediaEvents).toContainEqual({ clip: 'ticket', event: 'playing', rate: 0.75 });
+  await click(page, 'Detener el mensaje');
+  await expect
+    .poll(() => page.evaluate(() => (window as MediaProbe).heldHelp?.getAttribute('src')))
+    .toBeNull();
+  expect(await mediaEvents()).not.toContainEqual({ clip: 'ticket', event: 'ended', rate: 0.75 });
+  expect((await state(page)).travel.active?.guidedListening).toBe(true);
+  expect(await currentListening()).toEqual(normal);
+
+  await studyOrStoryAnswer(page, firstId).getByRole('radio', exact('8')).click();
+  await click(page, 'Comprobar respuesta');
+  await expect(page.getByTestId('answer-feedback')).toContainText('¡Muy bien!');
+  await expect(page.getByText(/^Práctica con ayuda completada\./)).toBeVisible();
+  await expect
+    .poll(() => answerFor(firstId))
+    .toMatchObject({
+      source: 'study',
+      outcome: 'target',
+      contextId: 'home-bus-ticket',
+      targets: expect.arrayContaining([target]),
+      assistedListening: true,
+      independent: false,
+      aids: expect.arrayContaining(['guided']),
+      listening: normal,
+    });
+  expect(await mastery()).toMatchObject({
+    state: 'guided_practice',
+    independentSuccesses: 0,
+    assistedSuccesses: 1,
+    assistedListeningSuccesses: 1,
+    pendingListeningConfirmation: [
+      {
+        exerciseId: firstId,
+        contextId: 'home-bus-ticket',
+        phrase: 'Eight',
+        assetId: normal.assetId,
+        digest: ticket.sha256,
+      },
+    ],
+  });
+
+  await click(page, 'Cerrar y volver');
+  await page.getByRole('tab', exact('Aprender')).click();
+  await click(page, 'Mis habilidades');
+  const reviewCard = page.getByTestId('learning-review-listening:lex.number.8');
+  await expect(reviewCard).toContainText('Aciertos del objetivo con ayuda: 1');
+  await reviewCard.getByRole('button', { name: /^Abrir repaso rápido:/ }).click();
+  const confirmation = studyOrStoryAnswer(page, reviewId);
+  await expect(
+    page.getByText('Comprueba tu comprensión con otro mensaje a velocidad normal.', {
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(confirmation).toBeVisible();
+  await confirmation.getByRole('radio', exact('8')).click();
+  const submit = page.getByRole('button', exact('Comprobar respuesta'));
+  await expect(submit).toBeDisabled();
+  await click(page, 'Escuchar el mensaje');
+  await expect.poll(mediaEvents).toContainEqual({ clip: 'seat', event: 'ended', rate: 1 });
+  await submit.click();
+  await expect(page.getByTestId('answer-feedback')).toContainText('¡Muy bien!');
+
+  const independent = await answerFor(reviewId);
+  expect(independent).toMatchObject({
+    source: 'review',
+    outcome: 'target',
+    contextId: 'home-boarding-seat-number',
+    targets: expect.arrayContaining([target]),
+    independent: true,
+    aids: [],
+    listening: {
+      activityId: reviewId,
+      chapterId: 'home',
+      phrase: 'Number eight.',
+      mode: 'independent',
+      rate: 1,
+    },
+  });
+  const { assetId: confirmedAssetId, digest } = independent!.listening!;
+  expect(confirmedAssetId).not.toBe(normal.assetId);
+  const seat = voice.assets[confirmedAssetId];
+  expect(seat.text).toBe('Number eight.');
+  expect(digest).toBe(seat.sha256);
+  expect(seat.sha256).not.toBe(ticket.sha256);
+  await expect.poll(completedDigests).toEqual(expect.arrayContaining([ticket.sha256, seat.sha256]));
+  expect(await mastery()).toMatchObject({
+    state: 'independent_performance',
+    independentSuccesses: 1,
+    assistedSuccesses: 1,
+    assistedListeningSuccesses: 1,
+  });
+  expect((await mastery()).pendingListeningConfirmation).toBeUndefined();
+  expect(await systemCalls()).toBe(0);
 });
 
 test('Home repair stays reviewable offline from Mexico after removing the Home media pack', async ({
@@ -499,7 +826,9 @@ test('Home repair stays reviewable offline from Mexico after removing the Home m
   await page.getByRole('tab', exact('Mapa')).click();
   await click(page, '2. Ciudad de México');
   await click(page, 'Abrir capítulo');
-  await expect(page.getByTestId('chapter-lesson-mexico')).toBeVisible();
+  await expect(page.getByTestId('chapter-lesson-mexico')).toBeVisible({
+    timeout: initialChapterTimeout,
+  });
   await readyOfflineShell(page, context);
   await removeHomePack(page);
   const requestsBefore = networkGuard.attempted.filter((url) =>

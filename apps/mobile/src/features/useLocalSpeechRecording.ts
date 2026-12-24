@@ -7,6 +7,7 @@ import {
 } from 'expo-audio';
 import { File } from 'expo-file-system';
 import { newId } from '../lib/api';
+import { stopOfflineSpeech } from './offlineSpeech';
 
 type Capture = { id: string; retry: boolean; uri: string; timestamp: number };
 type Session = {
@@ -75,6 +76,8 @@ export function useLocalSpeechRecording() {
     setPhase('preparing');
     try {
       prepareAudio();
+      await stopOfflineSpeech();
+      if (session.cancelled) return;
       const { granted } = await requestRecordingPermissionsAsync();
       if (session.cancelled) return;
       if (!granted) {

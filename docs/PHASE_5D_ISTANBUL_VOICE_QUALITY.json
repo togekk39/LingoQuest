@@ -1,0 +1,2979 @@
+{
+  "schemaVersion": 1,
+  "profileVersion": "kokoro-production-v1",
+  "rendererVersion": "v1",
+  "model": {
+    "engine": "kokoro-onnx",
+    "runtimeVersion": "0.5.0",
+    "modelId": "kokoro-82m",
+    "modelVersion": "1.0-int8",
+    "licenseReference": "kokoro-v1.0",
+    "files": [
+      {
+        "path": "kokoro-v1.0.int8.onnx",
+        "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.int8.onnx",
+        "sha256": "6e742170d309016e5891a994e1ce1559c702a2ccd0075e67ef7157974f6406cb"
+      },
+      {
+        "path": "voices-v1.0.bin",
+        "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin",
+        "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"
+      }
+    ]
+  },
+  "quality": {
+    "voice.narrator.us.v1.vocabulary-example.b64b3cbc3c9a786739e6e75ad2724aae": {
+      "normalizedText": "We can unpack our bags here.",
+      "phonemes": "wiː kæn ʌnpˈæk ˌaʊɚ bˈæɡz hˈɪɹ.",
+      "audio": {
+        "durationSeconds": 1.68,
+        "peakDbfs": -8.54,
+        "rmsDbfs": -22.83,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0f40d9c381323944e8999ed0f0ac2522f72a1a5fcf93bd2de87ea1699674e2b3",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.1a134abfa9ea0cb5ef0e7a9e74d7d007": {
+      "normalizedText": "There is a leak in the ceiling.",
+      "phonemes": "ðɛɹ ɪz ɐ lˈiːk ɪnðə sˈiːlɪŋ.",
+      "audio": {
+        "durationSeconds": 1.464,
+        "peakDbfs": -6.46,
+        "rmsDbfs": -22.87,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e538dd22092ce5560565ed0889b3fdcd2c1bfc792d3a20cd5d1d79ec7decc491",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.9e31ac6bc659dfa034bf2d62036ba8f9": {
+      "normalizedText": "Did you notice the water?",
+      "phonemes": "dˈɪd juː nˈoʊɾɪs ðə wˈɔːɾɚ?",
+      "audio": {
+        "durationSeconds": 1.32,
+        "peakDbfs": -10.6,
+        "rmsDbfs": -22.98,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "9364d1699d7270a6dbc6e5b6a634653d4581d7cac3316228f8d0450c69648f3d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.e26da13ba5ab5b8176ad3fce6a319030": {
+      "normalizedText": "Please report the problem to reception.",
+      "phonemes": "plˈiːz ɹᵻpˈɔːɹt ðə pɹˈɑːbləm tə ɹᵻsˈɛpʃən.",
+      "audio": {
+        "durationSeconds": 2.208,
+        "peakDbfs": -6.89,
+        "rmsDbfs": -22.72,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8424598eba6408c95f16742dd456c33cd8c02f40cbec7ad0fdffdd84b7aae3fe",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.b1975494c6e13a651adfde6212d1887b": {
+      "normalizedText": "While I was reading, the phone rang.",
+      "phonemes": "wˌaɪl aɪ wʌz ɹˈiːdɪŋ, ðə fˈoʊn ɹˈæŋ.",
+      "audio": {
+        "durationSeconds": 2.016,
+        "peakDbfs": -6.16,
+        "rmsDbfs": -22.73,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "49e601feaa1fcc56d4a1b82e89c12cc6be60931ed2d0d9d74e4df43a5b3fce9d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.e26bbfe19168d9bb55640be5c7038af3": {
+      "normalizedText": "What happened?",
+      "phonemes": "wˌʌt hˈæpənd?",
+      "audio": {
+        "durationSeconds": 0.912,
+        "peakDbfs": -7.39,
+        "rmsDbfs": -23.18,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "11755ad84fa1182f99757a498388ae1c6263950f7a10b1ac852abc2d3024534d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.c1fce2abf016908da341fd62ea132d08": {
+      "normalizedText": "When did you arrive?",
+      "phonemes": "wˌɛn dˈɪd juː ɚɹˈaɪv?",
+      "audio": {
+        "durationSeconds": 1.2,
+        "peakDbfs": -7.83,
+        "rmsDbfs": -23,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e36639451c5046184ebaecc4d1263766961ab835ef9dd680c27814d635022d65",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.5e98720479750a00ea98f200a974b4ca": {
+      "normalizedText": "We arrived yesterday.",
+      "phonemes": "wiː ɚɹˈaɪvd jˈɛstɚdˌeɪ.",
+      "audio": {
+        "durationSeconds": 1.368,
+        "peakDbfs": -7.51,
+        "rmsDbfs": -22.93,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3de61e6b31945d0b1cab1d1d059d07dbd2d9ccb2ab206ca8c27d638708dee3cd",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.aa0706f470827b77a59bb48e6bc95fab": {
+      "normalizedText": "While I was unpacking, I noticed a leak.",
+      "phonemes": "wˌaɪl aɪ wʌz ʌnpˈækɪŋ, aɪ nˈoʊɾɪst ɐ lˈiːk.",
+      "audio": {
+        "durationSeconds": 2.304,
+        "peakDbfs": -6.5,
+        "rmsDbfs": -22.74,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5e39e3b4c63433d877ff063ad6cad2cb2646a2515377ef7f5b8c07afbdcd0cac",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.196841ac25d4fee8f32a49b266e28275": {
+      "normalizedText": "We were crossing the Bosphorus when we received a message.",
+      "phonemes": "wiː wɜː kɹˈɔsɪŋ ðə bˈɑːsfɚəs wˌɛn wiː ɹᵻsˈiːvd ɐ mˈɛsɪdʒ.",
+      "audio": {
+        "durationSeconds": 3,
+        "peakDbfs": -6,
+        "rmsDbfs": -22.67,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "053556fc8d6238068d4e5ebf322f9ff0d2453873024ee181662a9c4a8f72f8fe",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.a9ddbffd5bd058caa20f23ecd80770bb": {
+      "normalizedText": "When I noticed the water, I was reading. I reported it after I called Maya.",
+      "phonemes": "wˌɛn aɪ nˈoʊɾɪst ðə wˈɔːɾɚ, aɪ wʌz ɹˈiːdɪŋ. aɪ ɹᵻpˈɔːɹɾᵻd ɪɾ ˈæftɚɹ aɪ kˈɔːld mˈaɪə.",
+      "audio": {
+        "durationSeconds": 4.584,
+        "peakDbfs": -4.99,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c547fadc35e5cc2d7b56636423b2b3781ca444266b36b35c09538b8cbd8a8261",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.d3c7b5ede7a83157c45fc66b419de202": {
+      "normalizedText": "I noticed a leak while I was reading. I was reading when I noticed it.",
+      "phonemes": "aɪ nˈoʊɾɪst ɐ lˈiːk wˌaɪl aɪ wʌz ɹˈiːdɪŋ. aɪ wʌz ɹˈiːdɪŋ wɛn aɪ nˈoʊɾɪst ɪt.",
+      "audio": {
+        "durationSeconds": 4.032,
+        "peakDbfs": -4.3,
+        "rmsDbfs": -22.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c5f99807b8257b7f21f81e662d5d20a2439216b68e64846c920548ef41902f9d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.lesson-dialogue.72ea9c2726a1538f68c12c741ba5ca55": {
+      "normalizedText": "What were you doing?",
+      "phonemes": "wˌʌt wɜː juː dˈuːɪŋ?",
+      "audio": {
+        "durationSeconds": 1.056,
+        "peakDbfs": -2.43,
+        "rmsDbfs": -24.02,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3d54871d60a04d567908547618c9ace19a6c5101c6b5b4964386213209223563",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.lesson-dialogue.62e6695e3c653252d92c260122e694a7": {
+      "normalizedText": "I was unpacking my luggage.",
+      "phonemes": "aɪ wʌz ʌnpˈækɪŋ maɪ lˈʌɡɪdʒ.",
+      "audio": {
+        "durationSeconds": 1.584,
+        "peakDbfs": -7.47,
+        "rmsDbfs": -22.87,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2fe5f0eadd120f4e8fc11c4fa17c34ea40a772364bbf35ffd3fa7155b25b00a9",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.f7271c1a0e54ebf5fa33a7badab4999a": {
+      "normalizedText": "Is there an available room?",
+      "phonemes": "ɪz ðɛɹ ɐn ɐvˈeɪləbəl ɹˈuːm?",
+      "audio": {
+        "durationSeconds": 1.512,
+        "peakDbfs": -8.6,
+        "rmsDbfs": -22.91,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8b9eca17ff0c3fee01da282e9ed6caf76d6554e24b31384965365cc7ebb89dc0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.7fe4e5e05c9620f5be40cca48e1210b2": {
+      "normalizedText": "The replacement is ready.",
+      "phonemes": "ðə ɹᵻplˈeɪsmənt ɪz ɹˈɛdi.",
+      "audio": {
+        "durationSeconds": 1.512,
+        "peakDbfs": -6.81,
+        "rmsDbfs": -22.9,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c4d979e9f744c75647efa05440ed4fec9f137f893584fe87f4fffcf140523cec",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.5dfb3585c7b35fa3ca5ddeb7b01c15f3": {
+      "normalizedText": "Can we resolve this today?",
+      "phonemes": "kæn wiː ɹᵻzˈɑːlv ðɪs tədˈeɪ?",
+      "audio": {
+        "durationSeconds": 1.488,
+        "peakDbfs": -7.71,
+        "rmsDbfs": -22.93,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5fb43b89906b21393a82155edba3b3b70f54b110cf44968aff7c888ac6ab979d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.0523e07fd3b5309e102e7fc412a0090b": {
+      "normalizedText": "I am sorry for the inconvenience.",
+      "phonemes": "aɪɐm sˈɑːɹi fɚðɪ ɪŋkənvˈiːnɪəns.",
+      "audio": {
+        "durationSeconds": 2.112,
+        "peakDbfs": -3.23,
+        "rmsDbfs": -22.74,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3f3d80da177a4e0dbcbc70e31370f3facf505a38638cd7c8716b6ee04e925cd8",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.b8ffb290f60172edeeb32f09415ed47c": {
+      "normalizedText": "Could we make an alternative arrangement?",
+      "phonemes": "kʊd wiː mˌeɪk ɐn ɔːltˈɜːnətˌɪv ɚɹˈeɪndʒmənt?",
+      "audio": {
+        "durationSeconds": 2.4,
+        "peakDbfs": -8.48,
+        "rmsDbfs": -22.68,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "33b28255982a8e48566102bef94b688e7be8b81ced147d1afbaf18f276bf4446",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.03a0ab3af215921c28984b938741ef2b": {
+      "normalizedText": "We did not ask for a refund.",
+      "phonemes": "wiː dɪdnˌɑːt ˈæsk fɚɹɚ ɹˈiːfʌnd.",
+      "audio": {
+        "durationSeconds": 1.632,
+        "peakDbfs": -3.55,
+        "rmsDbfs": -22.89,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a9c207dc3c21f928d26a9c9495c5381d3901236d9a2415abdab812dbe8a6c418",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.02faa0a4f6025e39313e5383b1dbfdf4": {
+      "normalizedText": "Unfortunately, the hotel is full.",
+      "phonemes": "ʌnfˈɔːɹtʃənətli, ðə hoʊtˈɛl ɪz fˈʊl.",
+      "audio": {
+        "durationSeconds": 2.232,
+        "peakDbfs": -4.97,
+        "rmsDbfs": -22.74,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "beedf27ebbc98eb10dd4022f107293f20de2f563cd34b4bc55bf23ee9189efdd",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.57e6d5391f37f308446c58fd64d24d71": {
+      "normalizedText": "Would it be possible to move to a quiet room?",
+      "phonemes": "wʊd ɪt biː pˈɑːsᵻbəl tə mˈuːv tʊ ɐ kwˈaɪət ɹˈuːm?",
+      "audio": {
+        "durationSeconds": 2.376,
+        "peakDbfs": -6.88,
+        "rmsDbfs": -22.7,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f7e37c8b147154d566015c332acc169f4758cc39e587ab93e29bcfb88ab3d1b8",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.675e26ed8ce60f9a04631cf5157752b0": {
+      "normalizedText": "Could you arrange a replacement because we need two beds?",
+      "phonemes": "kʊd juː ɚɹˈeɪndʒ ɐ ɹᵻplˈeɪsmənt bɪkˈʌz wiː nˈiːd tˈuː bˈɛdz?",
+      "audio": {
+        "durationSeconds": 3.264,
+        "peakDbfs": -5.8,
+        "rmsDbfs": -22.65,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c32a4689f4eee689f6598e9fa645bba3e2fdc1db20d2b06339f4454997bc091f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.9db949b653faef4e7bab01c5db6564f8": {
+      "normalizedText": "If the price stays the same, we could take the room nearby.",
+      "phonemes": "ɪf ðə pɹˈaɪs stˈeɪz ðə sˈeɪm, wiː kʊd tˈeɪk ðə ɹˈuːm nɪɹbˈaɪ.",
+      "audio": {
+        "durationSeconds": 3.168,
+        "peakDbfs": -5.39,
+        "rmsDbfs": -22.65,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7fac129dacfc7399cf8effb038da9ece338dfea23ff76cf7f73ced920b4c76e0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.93addf02fb983e1e46cb56c4197f83e4": {
+      "normalizedText": "Could you check whether a double room is available here?",
+      "phonemes": "kʊd juː tʃˈɛk wˈɛðɚɹ ɐ dˈʌbəl ɹˈuːm ɪz ɐvˈeɪləbəl hˈɪɹ?",
+      "audio": {
+        "durationSeconds": 2.784,
+        "peakDbfs": -6.38,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5ff29268e06812c4c044abb60a646aff3fbef279cec425e9f3a1857fabfd8227",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.8e8bd3e12c821d6447b74e509a35fc63": {
+      "normalizedText": "We booked a double room for two nights at the original price.",
+      "phonemes": "wiː bˈʊkt ɐ dˈʌbəl ɹˈuːm fɔːɹ tˈuː nˈaɪts æt ðɪ ɚɹˈɪdʒɪnəl pɹˈaɪs.",
+      "audio": {
+        "durationSeconds": 3.312,
+        "peakDbfs": -2.39,
+        "rmsDbfs": -22.88,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c7c503326b0b8c75e2d9f16af9ff27e6e24b0b68b176eaa32e3aa8c11b5d9916",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.18152c7164c9b0a09c49b93e55332b31": {
+      "normalizedText": "We appreciate the offer, but we cannot use the room.",
+      "phonemes": "wiː ɐpɹˈiːʃɪˌeɪt ðɪ ˈɔfɚ, bˌʌt wiː kænˈɑːt jˈuːz ðə ɹˈuːm.",
+      "audio": {
+        "durationSeconds": 2.976,
+        "peakDbfs": -6.24,
+        "rmsDbfs": -22.68,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5c3162cbe8a30715e3e3299678d65da0aa271f0d5d39ea82e1d597afbe30a681",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.695d2f19df562966a6409f9e45c4c4c0": {
+      "normalizedText": "We accept your offer. Please confirm the time.",
+      "phonemes": "wiː ɐksˈɛpt jʊɹ ˈɔfɚ. plˈiːz kənfˈɜːm ðə tˈaɪm.",
+      "audio": {
+        "durationSeconds": 2.664,
+        "peakDbfs": -6.15,
+        "rmsDbfs": -22.71,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a4927332cab65b8f0e77ed22a33990a908a0cf4e02d38c19c866ffef6f524878",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.lesson-dialogue.b7e0c5cd0d2565e55eb704dc3a33b084": {
+      "normalizedText": "Could we move to another double room?",
+      "phonemes": "kʊd wiː mˈuːv tʊ ɐnˈʌðɚ dˈʌbəl ɹˈuːm?",
+      "audio": {
+        "durationSeconds": 2.016,
+        "peakDbfs": -3.2,
+        "rmsDbfs": -22.82,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "80b5961af8a769614cf7e167358325bb2045c3f959ffa1b16d6070200a879954",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.lesson-dialogue.4d58dfec1d653b95f312f081278b3efa": {
+      "normalizedText": "I can check with the hotel.",
+      "phonemes": "aɪ kæn tʃˈɛk wɪððə hoʊtˈɛl.",
+      "audio": {
+        "durationSeconds": 1.344,
+        "peakDbfs": -5.56,
+        "rmsDbfs": -22.92,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b11a67e2609563a59c925e74fe29f1046f156aa4fb516d646d1226ca09ea0ba0",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.2fe3dd14cc081286caa5b18d0d8ce4f7": {
+      "normalizedText": "This is a follow-up to my call.",
+      "phonemes": "ðɪs ɪz ɐ fˈɑːloʊˌʌp tə maɪ kˈɔːl.",
+      "audio": {
+        "durationSeconds": 1.776,
+        "peakDbfs": -5.43,
+        "rmsDbfs": -22.85,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7cb47b80e0a433179c0545c2fd7ed40b1494012ddec8f652aba4f329c150b882",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.b8ffaa9df1a812a88016d452096d31c4": {
+      "normalizedText": "What is your booking reference?",
+      "phonemes": "wˌʌt ɪz jʊɹ bˈʊkɪŋ ɹˈɛfɹəns?",
+      "audio": {
+        "durationSeconds": 1.56,
+        "peakDbfs": -6.48,
+        "rmsDbfs": -22.89,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "78655b65cf5efa50b4d1d58ca8a35967745b9253124839978fdc3c8f18fc2ef3",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.ec93815f48e7d227b259b99d1ad6e214": {
+      "normalizedText": "The receipt is still pending.",
+      "phonemes": "ðə ɹᵻsˈiːt ɪz stˈɪl pˈɛndɪŋ.",
+      "audio": {
+        "durationSeconds": 1.608,
+        "peakDbfs": -6.01,
+        "rmsDbfs": -22.77,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "141f0c788ff72367075c9196ea3e366714ae139285bb79439f07a6f09941a006",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.befbb11573ec5e45ecd096a010c22a73": {
+      "normalizedText": "Has the problem been resolved?",
+      "phonemes": "hɐz ðə pɹˈɑːbləm bˌɪn ɹᵻzˈɑːlvd?",
+      "audio": {
+        "durationSeconds": 1.752,
+        "peakDbfs": -5.44,
+        "rmsDbfs": -22.89,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a8fece228c26d6fdeb1b6d0e8ba0b377c0b98fe760637af01467d4454e2c6dac",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.88bf0f7e672566eb9cf7f6159966d93a": {
+      "normalizedText": "I appreciate your help.",
+      "phonemes": "aɪ ɐpɹˈiːʃɪˌeɪt jʊɹ hˈɛlp.",
+      "audio": {
+        "durationSeconds": 1.392,
+        "peakDbfs": -7,
+        "rmsDbfs": -22.9,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0507bc43e62d55dba4ec6fb54acd4e314fbf38b60ffdac47dcc84ec135f68846",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.1b012d38d3c0bc49e57bb67fd777c26c": {
+      "normalizedText": "Please confirm this in writing.",
+      "phonemes": "plˈiːz kənfˈɜːm ðɪs ɪn ɹˈaɪɾɪŋ.",
+      "audio": {
+        "durationSeconds": 1.728,
+        "peakDbfs": -5.37,
+        "rmsDbfs": -22.84,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2087ac973a472c4f6505715efa97d5386d56496d86157fa301d5c2cf19e17478",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.6a69031d312e078dbd8869f99565ff5a": {
+      "normalizedText": "There is no extra fee.",
+      "phonemes": "ðɛɹ ɪz nˈoʊ ˈɛkstɹə fˈiː.",
+      "audio": {
+        "durationSeconds": 1.44,
+        "peakDbfs": -4.34,
+        "rmsDbfs": -22.85,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4f6be5f3f860311c51850ad01e50e5ec375c506b0de80d744e98f371a21015bb",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.ffeab88f014d607132108129c76dc11b": {
+      "normalizedText": "I'm writing to confirm our agreement. You agreed to send the receipt by half past three.",
+      "phonemes": "aɪm ɹˈaɪɾɪŋ tə kənfˈɜːm ˌaʊɚɹ ɐɡɹˈiːmənt. juː ɐɡɹˈiːd tə sˈɛnd ðə ɹᵻsˈiːt baɪ hˈæf pˈæst θɹˈiː.",
+      "audio": {
+        "durationSeconds": 4.968,
+        "peakDbfs": -7.35,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b32abf0e9bc825603c1647e043a66af568131f07229e38c009f7989a26405583",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.610a603a12e1de8e9df7714e24a64047": {
+      "normalizedText": "We agreed on a replacement. Could you confirm this in writing?",
+      "phonemes": "wiː ɐɡɹˈiːd ˌɔn ɐ ɹᵻplˈeɪsmənt. kʊd juː kənfˈɜːm ðɪs ɪn ɹˈaɪɾɪŋ?",
+      "audio": {
+        "durationSeconds": 3.6,
+        "peakDbfs": -4.94,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "fc3d8108f749ac11814d0f02d75a98a1d974a72db560f8c60348d5257524f2ef",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.44115ae614df3c109fc1a5b49015de27": {
+      "normalizedText": "I received the address. I checked it. The receipt is still pending.",
+      "phonemes": "aɪ ɹᵻsˈiːvd ðɪ ɐdɹˈɛs. aɪ tʃˈɛkt ɪt. ðə ɹᵻsˈiːt ɪz stˈɪl pˈɛndɪŋ.",
+      "audio": {
+        "durationSeconds": 3.648,
+        "peakDbfs": -3.84,
+        "rmsDbfs": -22.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "46535b3c30adc850af22bdd8d5f7d296a1d76a1467efa01894a43d905baa478c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.3f5de88babf808a1957d73fd5137af2f": {
+      "normalizedText": "The package is missing. Could you resend it?",
+      "phonemes": "ðə pˈækɪdʒ ɪz mˈɪsɪŋ. kʊd juː ɹᵻzˈɛnd ɪt?",
+      "audio": {
+        "durationSeconds": 2.424,
+        "peakDbfs": -5.56,
+        "rmsDbfs": -22.71,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "73697ed52bd34fa885f570477f7e1cfabe8e6f7889c9ce6d6af0e408606017db",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.lesson-dialogue.20ae43fb57029e2ec620c631801ec42e": {
+      "normalizedText": "Have you sent the receipt?",
+      "phonemes": "hæv juː sˈɛnt ðə ɹᵻsˈiːt?",
+      "audio": {
+        "durationSeconds": 1.44,
+        "peakDbfs": -3.63,
+        "rmsDbfs": -22.95,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "21bfba54af2a39ca70d30183a9b92aa6a75253ea324c5fdc3a601f43120f55b7",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.lesson-dialogue.88472655560ff797c066c79748c4f02b": {
+      "normalizedText": "No, I will send it by four.",
+      "phonemes": "nˈoʊ, aɪ wɪl sˈɛnd ɪt baɪ fˈɔːɹ.",
+      "audio": {
+        "durationSeconds": 1.752,
+        "peakDbfs": -8.79,
+        "rmsDbfs": -22.79,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "cb88c4b78b420073bb05cc42b7df4cadc4b7473b2e36e69aae08af59f703db69",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.rome.maya.us.v1.story-dialogue.e0b3e21d64d8c65172eb8ac5aaa0e4e7": {
+      "normalizedText": "Can we go over what happened?",
+      "phonemes": "kæn wiː ɡˌoʊ ˌoʊvɚ wʌt hˈæpənd?",
+      "audio": {
+        "durationSeconds": 1.68,
+        "peakDbfs": -7.2,
+        "rmsDbfs": -22.9,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4b648ce55cb5b7871d7137526a0385df630b9d8faafadd40018d7e8b09abc542",
+      "voiceProfileId": "rome.maya.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.rome.deniz.us.v1.story-dialogue.4dd48f36005cd00a0b69246d0863f465": {
+      "normalizedText": "May I see your booking reference?",
+      "phonemes": "mˈeɪ aɪ sˈiː jʊɹ bˈʊkɪŋ ɹˈɛfɹəns?",
+      "audio": {
+        "durationSeconds": 1.896,
+        "peakDbfs": -3.72,
+        "rmsDbfs": -22.8,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "19e63e8ed26ae94a78707f9a9e202d671b8456d4d20a7d1d037fb97588240bb0",
+      "voiceProfileId": "rome.deniz.us.v1",
+      "voiceId": "am_onyx",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.story-dialogue.ca64c0f6ceb3b860b38bbbbd45f03b9a": {
+      "normalizedText": "What do you need from the hotel?",
+      "phonemes": "wˌʌt dˈuː juː nˈiːd fɹʌmðə hoʊtˈɛl?",
+      "audio": {
+        "durationSeconds": 1.632,
+        "peakDbfs": -4.26,
+        "rmsDbfs": -22.85,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c84e109f5ac96023379258c1631c55552a13378b089bb278d4d24600747e0731",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.story-dialogue.362ceb8d497261b21244899e5ea3bb2a": {
+      "normalizedText": "Check the conditions before you agree.",
+      "phonemes": "tʃˈɛk ðə kəndˈɪʃənz bᵻfˌɔːɹ juː ɐɡɹˈiː.",
+      "audio": {
+        "durationSeconds": 2.112,
+        "peakDbfs": -5.09,
+        "rmsDbfs": -22.77,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "05ef82d1fa054b7f110ad3dd348d966dd961bc5a86ac1142785a218532429d2a",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.rome.maya.us.v1.story-dialogue.e80b220706e399cebd5b48d7171ebf52": {
+      "normalizedText": "What is still pending?",
+      "phonemes": "wˌʌt ɪz stˈɪl pˈɛndɪŋ?",
+      "audio": {
+        "durationSeconds": 1.512,
+        "peakDbfs": -4.73,
+        "rmsDbfs": -22.92,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "95ba48b4a2e16c30a86503e7ccf7f05ff85e6dbd12983345e3e4225a1d87af40",
+      "voiceProfileId": "rome.maya.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.rome.maya.us.v1.story-dialogue.ce40b412a40126995aa6b2f43f08b16d": {
+      "normalizedText": "Our friends in Cairo would love to see your photos of the Bosphorus. Here is your invitation.",
+      "phonemes": "ˌaʊɚ fɹˈɛndz ɪn kˈaɪɹoʊ wʊd lˈʌv tə sˈiː jʊɹ fˈoʊɾoʊz ʌvðə bˈɑːsfɚəs. hˈɪɹ ɪz jʊɹ ɪnvɪtˈeɪʃən.",
+      "audio": {
+        "durationSeconds": 5.256,
+        "peakDbfs": -5.18,
+        "rmsDbfs": -22.54,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "964368dbd1697e29e6bdac2b2b2a73c95b16e6af3c839711b7548d542d6ad1f0",
+      "voiceProfileId": "rome.maya.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.f2f01142d4d02342f7f2ccaba9dadcf7": {
+      "normalizedText": "unpack",
+      "phonemes": "ʌnpˈæk",
+      "audio": {
+        "durationSeconds": 0.744,
+        "peakDbfs": -8.24,
+        "rmsDbfs": -23.33,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e5895be4ce34eae79d85c5338a8751d75bab21c9a9a0c0f20db51d6acc2d24e0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.89620d5b6b308194d5b53476bb5817fa": {
+      "normalizedText": "leak",
+      "phonemes": "lˈiːk",
+      "audio": {
+        "durationSeconds": 0.624,
+        "peakDbfs": -8.54,
+        "rmsDbfs": -23.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1c01610b7b1360dcfdd2d38ae3ef210719022d4aa3467f1fcedcc59e6596e24e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.edb5a3b1bdb7b6aa699c3277b4aa252d": {
+      "normalizedText": "notice",
+      "phonemes": "nˈoʊɾɪs",
+      "audio": {
+        "durationSeconds": 0.744,
+        "peakDbfs": -9.8,
+        "rmsDbfs": -23.44,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "776e54d397726978d8fe3b94061ba3467e20aa43f0c3ea7c31e5e76153632620",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.0d00155c4ea1098ba4487ed41d50ed0c": {
+      "normalizedText": "report",
+      "phonemes": "ɹᵻpˈɔːɹt",
+      "audio": {
+        "durationSeconds": 0.792,
+        "peakDbfs": -8.66,
+        "rmsDbfs": -23.41,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f29e5ffdc4c6ac4ede6b450fd794343cdc051e74c8ef56a2561a6e49df9dcf7b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.dbe9a2e3b9f177dfb2d2b6e676e6d17b": {
+      "normalizedText": "while",
+      "phonemes": "wˈaɪl",
+      "audio": {
+        "durationSeconds": 0.624,
+        "peakDbfs": -10.45,
+        "rmsDbfs": -23.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4cd71d5144054187e96b362537e7be7b5c55efeb5a9eadc24639ab30460ee220",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.846a55859aa5dff0b01ec2c280cae66b": {
+      "normalizedText": "happen",
+      "phonemes": "hˈæpən",
+      "audio": {
+        "durationSeconds": 0.648,
+        "peakDbfs": -9.26,
+        "rmsDbfs": -23.49,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "fbf11d281a750e504b114b4c47804f9cad08bf3f15a2e66be7b983473ea711ee",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.7ac61675bab3e666d4e545373936c88e": {
+      "normalizedText": "arrive",
+      "phonemes": "ɚɹˈaɪv",
+      "audio": {
+        "durationSeconds": 0.744,
+        "peakDbfs": -8.67,
+        "rmsDbfs": -23.41,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "096dc12d4c31a32aeb5786ec20d33b1227ce46cf14aa9e939b84fd30d1814051",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.39401018095812f0e6363594c2352af2": {
+      "normalizedText": "yesterday",
+      "phonemes": "jˈɛstɚdˌeɪ",
+      "audio": {
+        "durationSeconds": 0.84,
+        "peakDbfs": -6.6,
+        "rmsDbfs": -23.21,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7b67e41fd4ab6cd09671cd9bbbcb1ab758aad84f1db2de259cc9eb24408c6836",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.rome.maya.us.v1.lesson-dialogue.21f8ff3e80c18474d92eca9619cc1021": {
+      "normalizedText": "Welcome to Istanbul! We need to report a problem with our accommodation.",
+      "phonemes": "wˈɛlkʌm tuː ˌɪstænbˈuːl! wiː nˈiːd tə ɹᵻpˈɔːɹt ɐ pɹˈɑːbləm wɪð ˌaʊɚɹ ɐkˌɑːmədˈeɪʃən.",
+      "audio": {
+        "durationSeconds": 4.056,
+        "peakDbfs": -3.5,
+        "rmsDbfs": -22.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "63cc9d09e75c4ed2e7a11640c31a5aed070181874fc9ed78c82a8049d6b2fd9e",
+      "voiceProfileId": "rome.maya.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.41849eba2e6be4cf68f90d70e33889b2": {
+      "normalizedText": "Three, three ten, three fifteen, three twenty.",
+      "phonemes": "θɹˈiː, θɹˈiː tˈɛn, θɹˈiː fˈɪftiːn, θɹˈiː twˈɛnti.",
+      "audio": {
+        "durationSeconds": 2.64,
+        "peakDbfs": -6.07,
+        "rmsDbfs": -22.66,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f52193fe32bbf77c481b43a44c771ae195565e30b805ee2f1d57895562b604a7",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.ca33fa108b5c4b716559078ba3531c61": {
+      "normalizedText": "Three thirty, three forty, three forty-five, three fifty and four.",
+      "phonemes": "θɹˈiː θˈɜːɾi, θɹˈiː fˈɔːɹɾi, θɹˈiː fˈɔːɹɾifˈaɪv, θɹˈiː fˈɪfti ænd fˈɔːɹ.",
+      "audio": {
+        "durationSeconds": 3.84,
+        "peakDbfs": -5.17,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3d1571adb364b3e623635e8ef40930bd25ccd59c10364cec6f3d333797a6cbae",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.5faaaf26ed1a7d1e66b3b44f98d77b09": {
+      "normalizedText": "Half past three. A quarter to four.",
+      "phonemes": "hˈæf pˈæst θɹˈiː. ɐ kwˈɔːɹɾɚ tə fˈɔːɹ.",
+      "audio": {
+        "durationSeconds": 2.328,
+        "peakDbfs": -2.84,
+        "rmsDbfs": -22.73,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "27b3cbd2da3ee79a68a1b5c5285edab848c8c810ffa793975941e74d619551d6",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.7c6c9e4f46ec850c02f35c0735e1c0c9": {
+      "normalizedText": "Call reception if you notice a leak in the ceiling.",
+      "phonemes": "kˈɔːl ɹᵻsˈɛpʃən ɪf juː nˈoʊɾɪs ɐ lˈiːk ɪnðə sˈiːlɪŋ.",
+      "audio": {
+        "durationSeconds": 2.928,
+        "peakDbfs": -6.94,
+        "rmsDbfs": -22.67,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "fbe460eef2df1f3854116713b339cfff6516658d111fd9d73cbc345f64c56497",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.6a4b97f39851d2f67b7bf9ac9c0ebc14": {
+      "normalizedText": "We arrived at the hotel. You were unpacking your bags when you noticed water dripping from the ceiling.",
+      "phonemes": "wiː ɚɹˈaɪvd æt ðə hoʊtˈɛl. juː wɜːɹ ʌnpˈækɪŋ jʊɹ bˈæɡz wɛn juː nˈoʊɾɪst wˈɔːɾɚ dɹˈɪpɪŋ fɹʌmðə sˈiːlɪŋ.",
+      "audio": {
+        "durationSeconds": 5.856,
+        "peakDbfs": -4.68,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f3e7165bf5d00b1a178767b2a1221789a0e8616c338f85bf1cb9c1d4826e66c3",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.24e940ca91f2ad50f5da48e044dd340a": {
+      "normalizedText": "I was checking my luggage when I heard a noise. We called reception and reported the problem.",
+      "phonemes": "aɪ wʌz tʃˈɛkɪŋ maɪ lˈʌɡɪdʒ wɛn aɪ hˈɜːd ɐ nˈɔɪz. wiː kˈɔːld ɹᵻsˈɛpʃən ænd ɹᵻpˈɔːɹɾᵻd ðə pɹˈɑːbləm.",
+      "audio": {
+        "durationSeconds": 5.568,
+        "peakDbfs": -5.84,
+        "rmsDbfs": -22.54,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ce48594a1cc1055eb46a16d2db1cf8d051539c580b3cd3c2350c1a9a6b653c18",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.eac510b557947489377f83ae71d41dc9": {
+      "normalizedText": "We were waiting when the phone rang. We received a message from the hotel.",
+      "phonemes": "wiː wɜː wˈeɪɾɪŋ wɛn ðə fˈoʊn ɹˈæŋ. wiː ɹᵻsˈiːvd ɐ mˈɛsɪdʒ fɹʌmðə hoʊtˈɛl.",
+      "audio": {
+        "durationSeconds": 3.888,
+        "peakDbfs": -5.47,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c69fc4c614437cbf647bd91d376f28960335120a7fb5c088b01c527942d97095",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.45905955632e9b0807288a5a6e14d921": {
+      "normalizedText": "I was reading when I saw the water. The room is still wet. We need another room.",
+      "phonemes": "aɪ wʌz ɹˈiːdɪŋ wɛn aɪ sˈɔː ðə wˈɔːɾɚ. ðə ɹˈuːm ɪz stˈɪl wˈɛt. wiː nˈiːd ɐnˈʌðɚ ɹˈuːm.",
+      "audio": {
+        "durationSeconds": 4.68,
+        "peakDbfs": -4.2,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8f30406c4949fc8bf979f48a2aea670d73bc3ddefb5e25a46695411466356412",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.e10325c2abb8ec26e835ce029b8d65de": {
+      "normalizedText": "While we were crossing the bridge, we saw a boat.",
+      "phonemes": "wˌaɪl wiː wɜː kɹˈɔsɪŋ ðə bɹˈɪdʒ, wiː sˈɔː ɐ bˈoʊt.",
+      "audio": {
+        "durationSeconds": 2.448,
+        "peakDbfs": -6.16,
+        "rmsDbfs": -22.67,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b4a2e49c024d646ac60d16992c405f41ccf70858b15810da17da84f942498080",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.rome.maya.us.v1.assessment.bc4e4ca422daebf887ec3c270669a997": {
+      "normalizedText": "We arrived at three. At three ten, you were unpacking when you noticed a leak in the ceiling. You reported it to reception at three fifteen. We still need another room.",
+      "phonemes": "wiː ɚɹˈaɪvd æt θɹˈiː. æt θɹˈiː tˈɛn, juː wɜːɹ ʌnpˈækɪŋ wɛn juː nˈoʊɾɪst ɐ lˈiːk ɪnðə sˈiːlɪŋ. juː ɹᵻpˈɔːɹɾᵻd ɪt tə ɹᵻsˈɛpʃən æt θɹˈiː fˈɪftiːn. wiː stˈɪl nˈiːd ɐnˈʌðɚ ɹˈuːm.",
+      "audio": {
+        "durationSeconds": 8.64,
+        "peakDbfs": -3.96,
+        "rmsDbfs": -22.48,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "04bcb6df5aee3abf77512c691f728857073511d172444e798949890ab410dfe2",
+      "voiceProfileId": "rome.maya.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.pronunciation.f48a37af88e27686f54dd70594a914db": {
+      "normalizedText": "I was unpacking when I noticed a leak. I reported it to reception at three fifteen.",
+      "phonemes": "aɪ wʌz ʌnpˈækɪŋ wɛn aɪ nˈoʊɾɪst ɐ lˈiːk. aɪ ɹᵻpˈɔːɹɾᵻd ɪt tə ɹᵻsˈɛpʃən æt θɹˈiː fˈɪftiːn.",
+      "audio": {
+        "durationSeconds": 5.232,
+        "peakDbfs": -4.23,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2057e81b9dce005165c79aadbe816b49741cf784c1c04434eec6068a0b008f03",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.e6e270b070d090388cec4e830cf975cc": {
+      "normalizedText": "available room",
+      "phonemes": "ɐvˈeɪləbəl ɹˈuːm",
+      "audio": {
+        "durationSeconds": 1.032,
+        "peakDbfs": -6.23,
+        "rmsDbfs": -23.11,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "656b76912b5ec2ce5a6b3384ec77327d48bfbd1c56ea4e86dd2dac20a3c29ed8",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.53566fd26b2103109ec3fe38395adf32": {
+      "normalizedText": "replacement",
+      "phonemes": "ɹᵻplˈeɪsmənt",
+      "audio": {
+        "durationSeconds": 0.984,
+        "peakDbfs": -6.67,
+        "rmsDbfs": -23.16,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "905bbcbdd68cf7d7010cd822d26735eacde3456b32671714e39144f4c174439d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.235b097ef1c4a37690a408d406968e7f": {
+      "normalizedText": "resolve",
+      "phonemes": "ɹᵻzˈɑːlv",
+      "audio": {
+        "durationSeconds": 0.816,
+        "peakDbfs": -7.54,
+        "rmsDbfs": -23.43,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6084b457bb52e1678cb69d365c5e517e759b964dc7713174a45bb12446b38724",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.bb2fde70fc1ff6909e9508f78452e916": {
+      "normalizedText": "inconvenience",
+      "phonemes": "ɪŋkənvˈiːnɪəns",
+      "audio": {
+        "durationSeconds": 1.08,
+        "peakDbfs": -8.39,
+        "rmsDbfs": -23.1,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c1cc00d5250b3480717005bb6a59a259ad023dbbbcef1e4e7830f9afb20ea2f0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.470438df9e8459a3010cdbefbaa9eda7": {
+      "normalizedText": "alternative arrangement",
+      "phonemes": "ɔːltˈɜːnətˌɪv ɚɹˈeɪndʒmənt",
+      "audio": {
+        "durationSeconds": 1.464,
+        "peakDbfs": -4.94,
+        "rmsDbfs": -22.89,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f3d97d04fca2f91ad14cbf46319edca50a25c1d1e1fd2baeb70147bf18ea8cd6",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.57fc41f9ae8690b395eebf1129a0d02a": {
+      "normalizedText": "refund",
+      "phonemes": "ɹᵻfˈʌnd",
+      "audio": {
+        "durationSeconds": 0.768,
+        "peakDbfs": -6.66,
+        "rmsDbfs": -23.43,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0fa8fae7b0c439ea744609adcb43794b507e58b365eb178ad4ae3cad71bf3251",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.6ba08af74a732dc075bcc6d8e5948122": {
+      "normalizedText": "unfortunately",
+      "phonemes": "ʌnfˈɔːɹtʃənətli",
+      "audio": {
+        "durationSeconds": 1.056,
+        "peakDbfs": -7.75,
+        "rmsDbfs": -23.07,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d5808fa532832c4130d2855dfe2550ff95b768f036bd1f40c3346559edcf6282",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.rome.deniz.us.v1.lesson-dialogue.a5146f04c77ec05905c2c7617d545c66": {
+      "normalizedText": "What would you like to check?",
+      "phonemes": "wˌʌt wʊd juː lˈaɪk tə tʃˈɛk?",
+      "audio": {
+        "durationSeconds": 1.344,
+        "peakDbfs": -7.35,
+        "rmsDbfs": -22.95,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7c851e3935159f4e328dcb32626c43788e1e48b124374a5c9f6d1b2973d0054e",
+      "voiceProfileId": "rome.deniz.us.v1",
+      "voiceId": "am_onyx",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.b79a3216d462c552ae12f1a647aa2ce5": {
+      "normalizedText": "One single room for one night is available now.",
+      "phonemes": "wˈʌn sˈɪŋɡəl ɹˈuːm fɔːɹ wˈʌn nˈaɪt ɪz ɐvˈeɪləbəl nˈaʊ.",
+      "audio": {
+        "durationSeconds": 2.832,
+        "peakDbfs": -6.97,
+        "rmsDbfs": -22.68,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "138d7661a43fa9d092cde8f38a7a3e10ef3f3f2f456f5cbc57b5a12233328594",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.0c7d127d175dc2fe6aa56e907f42f448": {
+      "normalizedText": "We need another double room for both nights at the same price.",
+      "phonemes": "wiː nˈiːd ɐnˈʌðɚ dˈʌbəl ɹˈuːm fɔːɹ bˈoʊθ nˈaɪts æt ðə sˈeɪm pɹˈaɪs.",
+      "audio": {
+        "durationSeconds": 3.36,
+        "peakDbfs": -7.71,
+        "rmsDbfs": -22.64,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8fa07a30816a14aa1c9cb6db1829236911648643907e82ab39acafc2179b57f9",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.073870ecf4fdc208726e3350cf0778d0": {
+      "normalizedText": "The hotel nearby can offer two nights at no extra cost.",
+      "phonemes": "ðə hoʊtˈɛl nˈɪɹbaɪ kæn ˈɔfɚ tˈuː nˈaɪts æt nˈoʊ ˈɛkstɹə kˈɔst.",
+      "audio": {
+        "durationSeconds": 3.576,
+        "peakDbfs": -2.33,
+        "rmsDbfs": -22.98,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "41143b60acca3a372152bd3e9c7a8ab96aa9e1e6becf95e3cc05f8f01b317788",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.c1190e5a80269836014476814fcc46e4": {
+      "normalizedText": "There is a leak. We cannot stay in our room.",
+      "phonemes": "ðɛɹ ɪz ɐ lˈiːk. wiː kænˈɑːt stˈeɪ ɪn ˌaʊɚ ɹˈuːm.",
+      "audio": {
+        "durationSeconds": 2.352,
+        "peakDbfs": -7.17,
+        "rmsDbfs": -22.67,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f660f51853bd2f94f4b198f996d7bfffe43971950700de0de594a74f6321fb2f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.c82c81affa35699002b6529101ac35b9": {
+      "normalizedText": "Can we move here or to the hotel nearby before four?",
+      "phonemes": "kæn wiː mˈuːv hˈɪɹ ɔːɹ tə ðə hoʊtˈɛl nˈɪɹbaɪ bᵻfˌɔːɹ fˈɔːɹ?",
+      "audio": {
+        "durationSeconds": 3.12,
+        "peakDbfs": -5.74,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e21d855522c68e54f9f59814d61f570ae243e7a183757c2f7e7637b0d4a8b7bd",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.de8da14c6b520d532a001529de126a64": {
+      "normalizedText": "One guest has a missing key. Please send a key. The ceiling is wet.",
+      "phonemes": "wˈʌn ɡˈɛst hɐz ɐ mˈɪsɪŋ kˈiː. plˈiːz sˈɛnd ɐ kˈiː. ðə sˈiːlɪŋ ɪz wˈɛt.",
+      "audio": {
+        "durationSeconds": 4.152,
+        "peakDbfs": -4.89,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ec87c0be8f7ee2dafa6033873c752942e42a06c1b1e374c02ed3824232825376",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.be6f0837d27b3b88b907462d1c5a7d28": {
+      "normalizedText": "Booking confirmed for two guests. A leak was reported. We cannot use the room today.",
+      "phonemes": "bˈʊkɪŋ kənfˈɜːmd fɔːɹ tˈuː ɡˈɛsts. ɐ lˈiːk wʌz ɹᵻpˈɔːɹɾᵻd. wiː kænˈɑːt jˈuːz ðə ɹˈuːm tədˈeɪ.",
+      "audio": {
+        "durationSeconds": 5.304,
+        "peakDbfs": -4.34,
+        "rmsDbfs": -22.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4d68e5dc35cc1651ab88afb55b2f8e2e1746341669a92e699b9e5274bb03da62",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.37897bdec299cf440a246f2a39ac12ec": {
+      "normalizedText": "Policy for a wet room. We offer a replacement for all nights before four.",
+      "phonemes": "pˈɑːlɪsi fɚɹə wˈɛt ɹˈuːm. wiː ˈɔfɚɹ ɐ ɹᵻplˈeɪsmənt fɔːɹ ˈɔːl nˈaɪts bᵻfˌɔːɹ fˈɔːɹ.",
+      "audio": {
+        "durationSeconds": 4.488,
+        "peakDbfs": -3.42,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b2a87259d2b7b4a9ff0e8e3363cbfff6d8ffac94a644b1a4f829b07352ef7a7a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.d668202c25a8691f9c379487be92866f": {
+      "normalizedText": "Can you repair the room today? Is another room available?",
+      "phonemes": "kæn juː ɹᵻpˈɛɹ ðə ɹˈuːm tədˈeɪ? ɪz ɐnˈʌðɚ ɹˈuːm ɐvˈeɪləbəl?",
+      "audio": {
+        "durationSeconds": 3.168,
+        "peakDbfs": -2.8,
+        "rmsDbfs": -24.18,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7ff4786405e96f6bffcfd168a9e28f10ae0ce5c413cf7616330fe31519d7cfea",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.00149d6d40e26d175ea779038fdaa617": {
+      "normalizedText": "Could you check whether the hotel has a double room for two nights?",
+      "phonemes": "kʊd juː tʃˈɛk wˈɛðɚ ðə hoʊtˈɛl hɐz ɐ dˈʌbəl ɹˈuːm fɔːɹ tˈuː nˈaɪts?",
+      "audio": {
+        "durationSeconds": 3.384,
+        "peakDbfs": -6.95,
+        "rmsDbfs": -22.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8ec98c7d9adf1b660dd1a9116a8ad2f777d1f50ac33c3f400a2a5e34787b49e9",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.a2e60260cd4a8fa310d432b1724afe4a": {
+      "normalizedText": "Is there an extra fee? Will the price change?",
+      "phonemes": "ɪz ðɛɹ ɐn ˈɛkstɹə fˈiː? wɪl ðə pɹˈaɪs tʃˈeɪndʒ?",
+      "audio": {
+        "durationSeconds": 2.64,
+        "peakDbfs": -2.31,
+        "rmsDbfs": -22.77,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b609f1bd73b4713cac9baaff331c2a69d2b4b4cd3ee2f27658ef66b030a8c18b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.164ccbf4bbde3c363e393ac1ec91d0b0": {
+      "normalizedText": "We noticed water in the room and reported it to reception. A refund is possible after a day.",
+      "phonemes": "wiː nˈoʊɾɪst wˈɔːɾɚɹ ɪnðə ɹˈuːm ænd ɹᵻpˈɔːɹɾᵻd ɪt tə ɹᵻsˈɛpʃən. ɐ ɹˈiːfʌnd ɪz pˈɑːsᵻbəl ˈæftɚɹ ɐ dˈeɪ.",
+      "audio": {
+        "durationSeconds": 5.904,
+        "peakDbfs": -2.64,
+        "rmsDbfs": -22.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "584c8f59e503156ef4888d282852a4e6ceee994c0e32a9dfd38d02d0acaa8dce",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.rome.deniz.us.v1.npc-reply.7e9fdd10c8cb896213100e8fd3ed5283": {
+      "normalizedText": "We cannot repair your room today.",
+      "phonemes": "wiː kænˈɑːt ɹᵻpˈɛɹ jʊɹ ɹˈuːm tədˈeɪ.",
+      "audio": {
+        "durationSeconds": 1.968,
+        "peakDbfs": -6.42,
+        "rmsDbfs": -22.74,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "60dd3fc51d02c1fabe33780f18cce98ae8e3e29ef8c776e2c3c7d103a0de94e4",
+      "voiceProfileId": "rome.deniz.us.v1",
+      "voiceId": "am_onyx",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.rome.deniz.us.v1.npc-reply.e3ee51bdca43a79edd3ba198e1d73db4": {
+      "normalizedText": "Another double room is available here.",
+      "phonemes": "ɐnˈʌðɚ dˈʌbəl ɹˈuːm ɪz ɐvˈeɪləbəl hˈɪɹ.",
+      "audio": {
+        "durationSeconds": 2.256,
+        "peakDbfs": -5.86,
+        "rmsDbfs": -22.77,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8124309adacb4fa61c8a2123cf27a160e6e4bb9ba7866c1f9ff15bf1bb485d7f",
+      "voiceProfileId": "rome.deniz.us.v1",
+      "voiceId": "am_onyx",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.rome.deniz.us.v1.npc-reply.a8245b19cd0905441c93db1de409d9be": {
+      "normalizedText": "The hotel nearby can offer both nights.",
+      "phonemes": "ðə hoʊtˈɛl nˈɪɹbaɪ kæn ˈɔfɚ bˈoʊθ nˈaɪts.",
+      "audio": {
+        "durationSeconds": 2.544,
+        "peakDbfs": -6.37,
+        "rmsDbfs": -22.69,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ba56dada561c4f981323a75b8930a6a53819df51c1747a9522c384526dc9e1ca",
+      "voiceProfileId": "rome.deniz.us.v1",
+      "voiceId": "am_onyx",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.rome.deniz.us.v1.npc-reply.47fc84e470e12d81eb8f1c90a2175acc": {
+      "normalizedText": "Neither hotel will charge an extra fee.",
+      "phonemes": "nˈiːðɚ hoʊtˈɛl wɪl tʃˈɑːɹdʒ ɐn ˈɛkstɹə fˈiː.",
+      "audio": {
+        "durationSeconds": 2.568,
+        "peakDbfs": -6.97,
+        "rmsDbfs": -22.67,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "022a35dd00407ca218162f1027eca9a00a1dfe0bd30635af9a6c664caf32def6",
+      "voiceProfileId": "rome.deniz.us.v1",
+      "voiceId": "am_onyx",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.pronunciation.80208b43fd70d3f9ac0d2873fdd130b4": {
+      "normalizedText": "Can you repair our room today? Is another double room available here?",
+      "phonemes": "kæn juː ɹᵻpˈɛɹ ˌaʊɚ ɹˈuːm tədˈeɪ? ɪz ɐnˈʌðɚ dˈʌbəl ɹˈuːm ɐvˈeɪləbəl hˈɪɹ?",
+      "audio": {
+        "durationSeconds": 3.888,
+        "peakDbfs": -2.95,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b437c5878418eeb4021e872f563d86724a620c45e9722ba310a90e31ce3b4edb",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.lesson-dialogue.515f48c546f1d97a09a02546b2421484": {
+      "normalizedText": "How does the leak affect your stay?",
+      "phonemes": "hˌaʊ dˈʌz ðə lˈiːk ɐfˈɛkt jʊɹ stˈeɪ?",
+      "audio": {
+        "durationSeconds": 1.848,
+        "peakDbfs": -3.53,
+        "rmsDbfs": -22.79,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d11771f5ea4335c17267cce93d35532d75714a46a5e4b0901a4b3b33b25bd067",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.39d1907e08a2fc53a9303631ca277488": {
+      "normalizedText": "Both doubles are available. We have a single for one guest.",
+      "phonemes": "bˈoʊθ dˈʌbəlz ɑːɹ ɐvˈeɪləbəl. wiː hæv ɐ sˈɪŋɡəl fɔːɹ wˈʌn ɡˈɛst.",
+      "audio": {
+        "durationSeconds": 3.384,
+        "peakDbfs": -4.79,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "28f9d07334ee71317c1a51f646032047de3abd2cd91d6489b327f8d292505d09",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.e31d370b9e4c6741c964d7dfa8639723": {
+      "normalizedText": "We arranged a room. We are moving today.",
+      "phonemes": "wiː ɚɹˈeɪndʒd ɐ ɹˈuːm. wiː ɑːɹ mˈuːvɪŋ tədˈeɪ.",
+      "audio": {
+        "durationSeconds": 2.4,
+        "peakDbfs": -6.88,
+        "rmsDbfs": -22.71,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5d53169e6d85fb8786a802686b311f2b92bc26515857b7dca15f1fbbb489bcfd",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.c5f1cd988a5a893f6d323c2a1f328259": {
+      "normalizedText": "We booked two nights. The ceiling is wet. We cannot use this room.",
+      "phonemes": "wiː bˈʊkt tˈuː nˈaɪts. ðə sˈiːlɪŋ ɪz wˈɛt. wiː kænˈɑːt jˈuːz ðɪs ɹˈuːm.",
+      "audio": {
+        "durationSeconds": 3.888,
+        "peakDbfs": -5.47,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e2545d5a398049cf568cd33568eb24a21644050dfa25c98af06f1abd35ad21eb",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.af611b072118edf682f5a8898fc79eaf": {
+      "normalizedText": "Could you arrange a replacement room because we need a dry room?",
+      "phonemes": "kʊd juː ɚɹˈeɪndʒ ɐ ɹᵻplˈeɪsmənt ɹˈuːm bɪkˈʌz wiː nˈiːd ɐ dɹˈaɪ ɹˈuːm?",
+      "audio": {
+        "durationSeconds": 3.6,
+        "peakDbfs": -6.23,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3a54d64146ac6406e7aa945c424bc059931765aed4a482e8fa6aebd10c34b0a0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.c8bc60cbc1531b511878db235d8ca7e2": {
+      "normalizedText": "Would it be possible to arrange another room?",
+      "phonemes": "wʊd ɪt biː pˈɑːsᵻbəl tʊ ɚɹˈeɪndʒ ɐnˈʌðɚ ɹˈuːm?",
+      "audio": {
+        "durationSeconds": 2.28,
+        "peakDbfs": -5.53,
+        "rmsDbfs": -22.7,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b92ba674d1740d5278956c88dbdc1eeebb8c3fae646e3ff664f5ebf168c1c09a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.fd7030ad32185b03b17d0a1ac9af00b7": {
+      "normalizedText": "I can offer a double here or a single nearby. Only the double is available for both nights.",
+      "phonemes": "aɪ kæn ˈɔfɚɹ ɐ dˈʌbəl hˈɪɹ ɔːɹ ɐ sˈɪŋɡəl nɪɹbˈaɪ. ˈoʊnli ðə dˈʌbəl ɪz ɐvˈeɪləbəl fɔːɹ bˈoʊθ nˈaɪts.",
+      "audio": {
+        "durationSeconds": 5.472,
+        "peakDbfs": -2.48,
+        "rmsDbfs": -22.54,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0ad5e852515dac08680fa7ce4918218c7b736275d74524f7c5abccc0f4fe4331",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.064646c02b889012bd13d9aefc402c79": {
+      "normalizedText": "The room will be ready after three. You can move at four.",
+      "phonemes": "ðə ɹˈuːm wɪl biː ɹˈɛdi ˈæftɚ θɹˈiː. juː kæn mˈuːv æt fˈɔːɹ.",
+      "audio": {
+        "durationSeconds": 3.048,
+        "peakDbfs": -2.68,
+        "rmsDbfs": -22.68,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "78ad1e2e51c4a51d34cfca12378cff415a8aedc0770fe5abe47cd197fd2b0c4c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.bea88583ce0bae122cbda8e3092f8c33": {
+      "normalizedText": "The key is missing. We cannot get in. Could you send a replacement key?",
+      "phonemes": "ðə kˈiː ɪz mˈɪsɪŋ. wiː kænˈɑːt ɡɛt ˈɪn. kʊd juː sˈɛnd ɐ ɹᵻplˈeɪsmənt kˈiː?",
+      "audio": {
+        "durationSeconds": 4.008,
+        "peakDbfs": -4.73,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "50bb64d1d075d745f07cc9c57d05735df3d0399812ffe31c9dd41df8d5e823ea",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.rome.deniz.us.v1.npc-reply.4fda45527e72d4ccd652ef881eddd0da": {
+      "normalizedText": "I am sorry for the inconvenience. Let me check the available rooms.",
+      "phonemes": "aɪɐm sˈɑːɹi fɚðɪ ɪŋkənvˈiːnɪəns. lˈɛt mˌiː tʃˈɛk ðɪ ɐvˈeɪləbəl ɹˈuːmz.",
+      "audio": {
+        "durationSeconds": 4.104,
+        "peakDbfs": -4.78,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "9a87390b89c7b388cae35e83fca801e2da328186e226eb4aa3c13a029709e186",
+      "voiceProfileId": "rome.deniz.us.v1",
+      "voiceId": "am_onyx",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.pronunciation.66e1d64e73ee87d9a2246c358e0a00ca": {
+      "normalizedText": "There is a leak. We cannot stay in the room. Would it be possible to move to another double room?",
+      "phonemes": "ðɛɹ ɪz ɐ lˈiːk. wiː kænˈɑːt stˈeɪ ɪnðə ɹˈuːm. wʊd ɪt biː pˈɑːsᵻbəl tə mˈuːv tʊ ɐnˈʌðɚ dˈʌbəl ɹˈuːm?",
+      "audio": {
+        "durationSeconds": 5.352,
+        "peakDbfs": -7.02,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "939c9da83518ee2f5fb343fc06cef9b07dccbdec0a67fe4cdfbbf733cbf15c18",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.rome.deniz.us.v1.assessment.d336e9e856706720ffd7773cddfe71f2": {
+      "normalizedText": "We can offer another double room here or a double room at the hotel nearby. Both are available for two nights at the original price. Only the single room is available now, and only for one night.",
+      "phonemes": "wiː kæn ˈɔfɚɹ ɐnˈʌðɚ dˈʌbəl ɹˈuːm hˈɪɹ ɔːɹ ɐ dˈʌbəl ɹˈuːm æt ðə hoʊtˈɛl nɪɹbˈaɪ. bˈoʊθ ɑːɹ ɐvˈeɪləbəl fɔːɹ tˈuː nˈaɪts æt ðɪ ɚɹˈɪdʒɪnəl pɹˈaɪs. ˈoʊnli ðə sˈɪŋɡəl ɹˈuːm ɪz ɐvˈeɪləbəl nˈaʊ, ænd ˈoʊnli fɔːɹ wˈʌn nˈaɪt.",
+      "audio": {
+        "durationSeconds": 10.368,
+        "peakDbfs": -2.8,
+        "rmsDbfs": -23.65,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "91baafc6155857aeda1e17bee1b3a4e6111924e5ef0156901b6a603408253832",
+      "voiceProfileId": "rome.deniz.us.v1",
+      "voiceId": "am_onyx",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.lesson-dialogue.5166c8dfd78e25cac1671c7ba132fdcb": {
+      "normalizedText": "Which offer works for both of you?",
+      "phonemes": "wˌɪtʃ ˈɔfɚ wˈɜːks fɔːɹ bˈoʊθ ʌv juː?",
+      "audio": {
+        "durationSeconds": 1.68,
+        "peakDbfs": -6.5,
+        "rmsDbfs": -22.84,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a247ec7885d83ac6713269979d34a5dc6e502d1ed6c2b608ecef4f7a66d1f61e",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.707c23b3ad67c85091e5986c06b400bc": {
+      "normalizedText": "We can wait in the lobby. I will store your bags by three.",
+      "phonemes": "wiː kæn wˈeɪt ɪnðə lˈɑːbi. aɪ wɪl stˈɔːɹ jʊɹ bˈæɡz baɪ θɹˈiː.",
+      "audio": {
+        "durationSeconds": 3.336,
+        "peakDbfs": -5.38,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7a2b653d5948a6d158f7e4b0b06aa22909efee2e2e67a30eea5938b187a6421f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.27ec68a507e998824a1d8c15015824ca": {
+      "normalizedText": "Please send us the address and directions. The walk takes ten minutes.",
+      "phonemes": "plˈiːz sˈɛnd ˌʌs ðɪ ɐdɹˈɛs ænd dᵻɹˈɛkʃənz. ðə wˈɔːk tˈeɪks tˈɛn mˈɪnɪts.",
+      "audio": {
+        "durationSeconds": 4.008,
+        "peakDbfs": -6.87,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2c97b7175ffbf1c7a99da8d6ad93b8b01d2a21115388533fce66e9cd89b9d670",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.71e5f80e362e8454a1a050930c849fad": {
+      "normalizedText": "Could you confirm where we can wait and leave our bags?",
+      "phonemes": "kʊd juː kənfˈɜːm wˌɛɹ wiː kæn wˈeɪt ænd lˈiːv ˌaʊɚ bˈæɡz?",
+      "audio": {
+        "durationSeconds": 2.976,
+        "peakDbfs": -5.44,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2c8693ee46c57a1a8a5e21383a7f300fe903d2057037c564f9069b4155191945",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.8430597cfe63ebc2e082a7b7fb9fd38a": {
+      "normalizedText": "We can walk there together. Can you keep our luggage here?",
+      "phonemes": "wiː kæn wˈɔːk ðɛɹ təɡˈɛðɚ. kæn juː kˈiːp ˌaʊɚ lˈʌɡɪdʒ hˈɪɹ?",
+      "audio": {
+        "durationSeconds": 2.976,
+        "peakDbfs": -5.81,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f561bfe3a5d6e56ed1302b0f3d03809b03529cc3f69dfb6ab524626e08c28e64",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.4fed618f3466b023fced7cadddd56487": {
+      "normalizedText": "The room will be ready at four. You promised to send the key by three.",
+      "phonemes": "ðə ɹˈuːm wɪl biː ɹˈɛdi æt fˈɔːɹ. juː pɹˈɑːmɪst tə sˈɛnd ðə kˈiː baɪ θɹˈiː.",
+      "audio": {
+        "durationSeconds": 3.744,
+        "peakDbfs": -7.08,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1fb626f9d3f793f0c2dfc8c2abd47c7da56868ba2208a084a5eb27687c5dd7eb",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.733c9b9b8cf44a2bc03db2f185e3cb92": {
+      "normalizedText": "Can you do that after four? Tell us if there is a fee for walking directions.",
+      "phonemes": "kæn juː dˈuː ðæt ˈæftɚ fˈɔːɹ? tˈɛl ˌʌs ɪf ðɛɹ ɪz ɐ fˈiː fɔːɹ wˈɔːkɪŋ dᵻɹˈɛkʃənz.",
+      "audio": {
+        "durationSeconds": 4.392,
+        "peakDbfs": -4,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3c93272baacea2434fadae1590e8c02c380d4cc0cf3a7f4aa45980717f1910f9",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.4f2dfbfe87f85b6c6d55cb81cc780840": {
+      "normalizedText": "I can offer the room here, but you need to wait until four.",
+      "phonemes": "aɪ kæn ˈɔfɚ ðə ɹˈuːm hˈɪɹ, bˌʌt juː nˈiːd tə wˈeɪt ʌntˈɪl fˈɔːɹ.",
+      "audio": {
+        "durationSeconds": 3.192,
+        "peakDbfs": -3.67,
+        "rmsDbfs": -22.63,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "9a0e334da893f6032c3fd2120d9009d1f929f25f7d04c69c66c4cb45894e2caa",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.da7bca0009afe345b73fb187e09e1ea9": {
+      "normalizedText": "If the price stays the same, we could wait here.",
+      "phonemes": "ɪf ðə pɹˈaɪs stˈeɪz ðə sˈeɪm, wiː kʊd wˈeɪt hˈɪɹ.",
+      "audio": {
+        "durationSeconds": 2.568,
+        "peakDbfs": -4.48,
+        "rmsDbfs": -22.7,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "22f31b7e9d8a75dc1f5da61c7e022ddeb2d2cf9d516cb13d45143deba9daf679",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.f12bfa2caf4d91f7d786a86a45e689fe": {
+      "normalizedText": "We could take the room nearby if you send the address.",
+      "phonemes": "wiː kʊd tˈeɪk ðə ɹˈuːm nˈɪɹbaɪ ɪf juː sˈɛnd ðɪ ɐdɹˈɛs.",
+      "audio": {
+        "durationSeconds": 2.856,
+        "peakDbfs": -5.94,
+        "rmsDbfs": -22.67,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8d15426161b1006a005fde52cf0561d91c5b2b28e76e382b0aa0cd05bf827e3c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.04954ac1bc89f027e2473c62ae58d7fe": {
+      "normalizedText": "We prefer the room here. We accept the double room for two nights at the original price.",
+      "phonemes": "wiː pɹɪfˈɜː ðə ɹˈuːm hˈɪɹ. wiː ɐksˈɛpt ðə dˈʌbəl ɹˈuːm fɔːɹ tˈuː nˈaɪts æt ðɪ ɚɹˈɪdʒɪnəl pɹˈaɪs.",
+      "audio": {
+        "durationSeconds": 4.968,
+        "peakDbfs": -6.08,
+        "rmsDbfs": -22.53,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7291a035e2997a49c0824c9fa08a8964650ba054537e2e6e604c7738826327b3",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.c0faff5e3deba5a1582d2a14a1f4d517": {
+      "normalizedText": "We agree to wait. We accept your offer for one night.",
+      "phonemes": "wiː ɐɡɹˈiː tə wˈeɪt. wiː ɐksˈɛpt jʊɹ ˈɔfɚ fɔːɹ wˈʌn nˈaɪt.",
+      "audio": {
+        "durationSeconds": 3,
+        "peakDbfs": -6.76,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "95b4fea9b208417b2dbde5eff3bbdc296cbcffd92183844ddc16be569be094c4",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.rome.deniz.us.v1.npc-reply.9d75c043a14c49e4f99c9583d8ffc6d4": {
+      "normalizedText": "There is one condition for staying here. Please listen.",
+      "phonemes": "ðɛɹ ɪz wˈʌn kəndˈɪʃən fɔːɹ stˈeɪɪŋ hˈɪɹ. plˈiːz lˈɪsən.",
+      "audio": {
+        "durationSeconds": 2.952,
+        "peakDbfs": -3.81,
+        "rmsDbfs": -22.65,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "92ee6acbecfbc019383197bf9f31e577377c8da0fe8f37972ffffb0d63004e10",
+      "voiceProfileId": "rome.deniz.us.v1",
+      "voiceId": "am_onyx",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.rome.deniz.us.v1.npc-reply.eceb0235b4205bf5fc49e485d31763b7": {
+      "normalizedText": "There is one condition for moving to the other hotel. Please listen.",
+      "phonemes": "ðɛɹ ɪz wˈʌn kəndˈɪʃən fɔːɹ mˈuːvɪŋ tə ðɪ ˈʌðɚ hoʊtˈɛl. plˈiːz lˈɪsən.",
+      "audio": {
+        "durationSeconds": 3.6,
+        "peakDbfs": -4.12,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5e9c6f3335cdfa1b5f4a6dcd19afc0a7576c67efa06779082a47ce30711d29cd",
+      "voiceProfileId": "rome.deniz.us.v1",
+      "voiceId": "am_onyx",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.rome.deniz.us.v1.assessment.2029318708722de24bea3bdc0c4f3ed8": {
+      "normalizedText": "I can offer you the double here at three fifty, but you need to wait in the lobby. We can keep your bags here. Can you wait?",
+      "phonemes": "aɪ kæn ˈɔfɚ juː ðə dˈʌbəl hˈɪɹ æt θɹˈiː fˈɪfti, bˌʌt juː nˈiːd tə wˈeɪt ɪnðə lˈɑːbi. wiː kæn kˈiːp jʊɹ bˈæɡz hˈɪɹ. kæn juː wˈeɪt?",
+      "audio": {
+        "durationSeconds": 6.024,
+        "peakDbfs": -2.67,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3a2cea0abe8b51b565262d1254e07a2dfa97fe60519732f413229d328b0a9429",
+      "voiceProfileId": "rome.deniz.us.v1",
+      "voiceId": "am_onyx",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.rome.deniz.us.v1.npc-reply.3ad51a629dc7497792b3efd4fd4b4186": {
+      "normalizedText": "You can wait in the lobby. I will store your bags by a quarter to four.",
+      "phonemes": "juː kæn wˈeɪt ɪnðə lˈɑːbi. aɪ wɪl stˈɔːɹ jʊɹ bˈæɡz baɪ ɐ kwˈɔːɹɾɚ tə fˈɔːɹ.",
+      "audio": {
+        "durationSeconds": 3.672,
+        "peakDbfs": -4.86,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1628663968a40f779c2ce6d999c5dd304d92688721bc1ddb763531e28db70fd3",
+      "voiceProfileId": "rome.deniz.us.v1",
+      "voiceId": "am_onyx",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.rome.deniz.us.v1.npc-reply.7ffab5f1cfa654a4fc2df6973025e545": {
+      "normalizedText": "The price stays the same. Can you wait and take the room here?",
+      "phonemes": "ðə pɹˈaɪs stˈeɪz ðə sˈeɪm. kæn juː wˈeɪt ænd tˈeɪk ðə ɹˈuːm hˈɪɹ?",
+      "audio": {
+        "durationSeconds": 3.24,
+        "peakDbfs": -2.49,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d92e23ff05605058ce670548ccd5842e2b55aa20a44aec3543a560142253adf3",
+      "voiceProfileId": "rome.deniz.us.v1",
+      "voiceId": "am_onyx",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.pronunciation.cf2b53c6f2c8423515e80a710a47edaa": {
+      "normalizedText": "If the price stays the same, we could wait in the lobby. Could you store our bags?",
+      "phonemes": "ɪf ðə pɹˈaɪs stˈeɪz ðə sˈeɪm, wiː kʊd wˈeɪt ɪnðə lˈɑːbi. kʊd juː stˈɔːɹ ˌaʊɚ bˈæɡz?",
+      "audio": {
+        "durationSeconds": 4.608,
+        "peakDbfs": -5.31,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "191403d0a20891fd07664efb5e36dc7011d0bc982ebfdef22a6ef80f56497441",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.rome.deniz.us.v1.npc-reply.665ce914fca057ad922c2ed83bd8d067": {
+      "normalizedText": "We have an agreement. Please wait in the lobby. The room is not ready yet.",
+      "phonemes": "wiː hæv ɐn ɐɡɹˈiːmənt. plˈiːz wˈeɪt ɪnðə lˈɑːbi. ðə ɹˈuːm ɪz nˌɑːt ɹˈɛdi jˈɛt.",
+      "audio": {
+        "durationSeconds": 3.816,
+        "peakDbfs": -2.05,
+        "rmsDbfs": -22.65,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a81757a46fe9abdc8aaba0087bc17be0d1f2ebc9444d6ec76bb051bd77f26726",
+      "voiceProfileId": "rome.deniz.us.v1",
+      "voiceId": "am_onyx",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.rome.deniz.us.v1.assessment.7900b0dca567c4eb00d99bfb1b392c8a": {
+      "normalizedText": "The double nearby will be ready at three forty, but you need to walk there. The walk takes ten minutes. Can you do that?",
+      "phonemes": "ðə dˈʌbəl nˈɪɹbaɪ wɪl biː ɹˈɛdi æt θɹˈiː fˈɔːɹɾi, bˌʌt juː nˈiːd tə wˈɔːk ðˈɛɹ. ðə wˈɔːk tˈeɪks tˈɛn mˈɪnɪts. kæn juː dˈuː ðˈæt?",
+      "audio": {
+        "durationSeconds": 5.616,
+        "peakDbfs": -3.71,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2fbcbb11cf1c18418fb0a878b9d3e9b542021ef08bbcc20afdc25b9a12c8a5b4",
+      "voiceProfileId": "rome.deniz.us.v1",
+      "voiceId": "am_onyx",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.rome.deniz.us.v1.npc-reply.ac07e504668976a5cc8d11b95fbff9f8": {
+      "normalizedText": "I will send you the address and directions by half past three. It is a ten-minute walk.",
+      "phonemes": "aɪ wɪl sˈɛnd juː ðɪ ɐdɹˈɛs ænd dᵻɹˈɛkʃənz baɪ hˈæf pˈæst θɹˈiː. ɪɾ ɪz ɐ tˈɛnmˈɪnɪt wˈɔːk.",
+      "audio": {
+        "durationSeconds": 4.752,
+        "peakDbfs": -3.95,
+        "rmsDbfs": -22.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "25584d0327a9481a812b4ce0008c18756320a4ada4fb267f29bf2a097bb57f38",
+      "voiceProfileId": "rome.deniz.us.v1",
+      "voiceId": "am_onyx",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.rome.deniz.us.v1.npc-reply.364c4c00cfe069c32bdc85501a1750c0": {
+      "normalizedText": "The price stays the same. Can you walk to the hotel nearby?",
+      "phonemes": "ðə pɹˈaɪs stˈeɪz ðə sˈeɪm. kæn juː wˈɔːk tə ðə hoʊtˈɛl nɪɹbˈaɪ?",
+      "audio": {
+        "durationSeconds": 3.24,
+        "peakDbfs": -4.21,
+        "rmsDbfs": -22.63,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5d5921a4c485e9c8e1a733bb90ee4311ea7d56a5d36125ebf7fa16e6692cbe88",
+      "voiceProfileId": "rome.deniz.us.v1",
+      "voiceId": "am_onyx",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.pronunciation.74ece7a5f49c69197e8bf7072b6844fb": {
+      "normalizedText": "If the price stays the same, we could walk there. Could you send the address?",
+      "phonemes": "ɪf ðə pɹˈaɪs stˈeɪz ðə sˈeɪm, wiː kʊd wˈɔːk ðˈɛɹ. kʊd juː sˈɛnd ðɪ ɐdɹˈɛs?",
+      "audio": {
+        "durationSeconds": 3.984,
+        "peakDbfs": -6.05,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e0b940e148b99ffe2c2d4f0b3b2a77fa0d96ce0adcb0ea96ad89a0869486ffa6",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.rome.deniz.us.v1.npc-reply.33d0b3da73f776ee6878fae14510ac50": {
+      "normalizedText": "We have an agreement. Please wait for my directions before you leave.",
+      "phonemes": "wiː hæv ɐn ɐɡɹˈiːmənt. plˈiːz wˈeɪt fɔːɹ maɪ dᵻɹˈɛkʃənz bᵻfˌɔːɹ juː lˈiːv.",
+      "audio": {
+        "durationSeconds": 3.504,
+        "peakDbfs": -2.66,
+        "rmsDbfs": -23.47,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "560342dfabcdb7f3255558de033624d36e6f56207c116bb4a353a2dcdcc8c681",
+      "voiceProfileId": "rome.deniz.us.v1",
+      "voiceId": "am_onyx",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.ea1c40625772fef3c7d643d46f4106d5": {
+      "normalizedText": "follow-up",
+      "phonemes": "fˈɑːloʊˈʌp",
+      "audio": {
+        "durationSeconds": 0.768,
+        "peakDbfs": -8.31,
+        "rmsDbfs": -23.37,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3f1f73101416615a2ed3150c4d84d133d7e1ee77ab3b5ac90e0664cd8d71a898",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.684763c44917f0e31614087be9d1029c": {
+      "normalizedText": "reference",
+      "phonemes": "ɹˈɛfɹəns",
+      "audio": {
+        "durationSeconds": 0.84,
+        "peakDbfs": -7.74,
+        "rmsDbfs": -23.29,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "bd5abeb6feb2d38ee7a6cd00f53d9ded9eba7def23bf364b74c89b0b8e27bb28",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.1bd0486d626b3f0ff3ca52572bbf8c0b": {
+      "normalizedText": "pending",
+      "phonemes": "pˈɛndɪŋ",
+      "audio": {
+        "durationSeconds": 0.72,
+        "peakDbfs": -8.91,
+        "rmsDbfs": -23.48,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "13b82a7c11ad1440c81d481e81165325077abbfd94e5f2682b3e0d8aba4c37d4",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.59be0acac0c6b0b378e99e923ad95231": {
+      "normalizedText": "resolved",
+      "phonemes": "ɹᵻzˈɑːlvd",
+      "audio": {
+        "durationSeconds": 0.792,
+        "peakDbfs": -7.13,
+        "rmsDbfs": -23.34,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4e5934d1ee306496c3c163eda15f67e8cfac581488af0c38ccc1e9a398b27490",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.febfe4c1d3120bb99674a2c54e1036ed": {
+      "normalizedText": "appreciate",
+      "phonemes": "ɐpɹˈiːʃɪˌeɪt",
+      "audio": {
+        "durationSeconds": 0.936,
+        "peakDbfs": -6.46,
+        "rmsDbfs": -23.15,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5c8da625f7cdb3c66caaeb0862cfe37cc594511ac588a714c770e841dbdb4571",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.0c22482d5085e43fcdd2f18a97a31b96": {
+      "normalizedText": "confirm",
+      "phonemes": "kənfˈɜːm",
+      "audio": {
+        "durationSeconds": 0.768,
+        "peakDbfs": -7.18,
+        "rmsDbfs": -23.3,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5b19a9624363b9006bfdee1dc284548edc7b17377c2f5640d355efe9f10af25d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.c9758becfc39b5a0011c056657d154e9": {
+      "normalizedText": "fee",
+      "phonemes": "fˈiː",
+      "audio": {
+        "durationSeconds": 0.648,
+        "peakDbfs": -9.16,
+        "rmsDbfs": -23.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "220eb166410ef40fbdd9bc1c76599d29b4eadf15e9d810083959b8c94ab71dd3",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.rome.maya.us.v1.lesson-dialogue.f781d64795590f3e341acd6b04a8ecd4": {
+      "normalizedText": "Could you check the message and write back?",
+      "phonemes": "kʊd juː tʃˈɛk ðə mˈɛsɪdʒ ænd ɹˈaɪt bˈæk?",
+      "audio": {
+        "durationSeconds": 2.28,
+        "peakDbfs": -6.04,
+        "rmsDbfs": -22.72,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f9ea16a457e367c8c81a43313d7250eb4bcc2724369500816cc86f1e3fcffbca",
+      "voiceProfileId": "rome.maya.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.9e245eb492a3add8cfbc1a94c0811d01": {
+      "normalizedText": "These bags are wet. Please check them.",
+      "phonemes": "ðiːz bˈæɡz ɑːɹ wˈɛt. plˈiːz tʃˈɛk ðˌɛm.",
+      "audio": {
+        "durationSeconds": 2.256,
+        "peakDbfs": -6.68,
+        "rmsDbfs": -22.73,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "bdcf0d62d8efacb25bd0d2e6af4696db0167e1cef2b7de3d2002b1739bc88ed9",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.c7854286f897744594bd36d7236a6460": {
+      "normalizedText": "This is Deniz. I agreed to store your bags. The room change is confirmed.",
+      "phonemes": "ðɪs ɪz dɛnˈiːz. aɪ ɐɡɹˈiːd tə stˈɔːɹ jʊɹ bˈæɡz. ðə ɹˈuːm tʃˈeɪndʒ ɪz kənfˈɜːmd.",
+      "audio": {
+        "durationSeconds": 4.8,
+        "peakDbfs": -5.04,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "39c12082392931b76e7196493b2dbf7518a98ef7d322e4c212f82d52f57939b7",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.b1e28aa23acc696ae1986947ffe0a4ee": {
+      "normalizedText": "You agreed to send us the address and directions. The receipt is pending.",
+      "phonemes": "juː ɐɡɹˈiːd tə sˈɛnd ˌʌs ðɪ ɐdɹˈɛs ænd dᵻɹˈɛkʃənz. ðə ɹᵻsˈiːt ɪz pˈɛndɪŋ.",
+      "audio": {
+        "durationSeconds": 4.2,
+        "peakDbfs": -5.44,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "26471e2f2fcad4f6e7e6deaf982041d589887a6c47cb61a620e172c24be61787",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.ceb43b10af5d1f44698de39e64e150cc": {
+      "normalizedText": "We agreed on the double room here for two nights at the original price. Thank you for your help.",
+      "phonemes": "wiː ɐɡɹˈiːd ɔnðə dˈʌbəl ɹˈuːm hˈɪɹ fɔːɹ tˈuː nˈaɪts æt ðɪ ɚɹˈɪdʒɪnəl pɹˈaɪs. θˈæŋk juː fɔːɹ jʊɹ hˈɛlp.",
+      "audio": {
+        "durationSeconds": 5.328,
+        "peakDbfs": -3.67,
+        "rmsDbfs": -22.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "644447dd5d5fb003846a06f424bc8e6190ae97d86a2986d8f1c46fb815af9281",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.79b21a8a686e6e5a721993cf29f67678": {
+      "normalizedText": "We reported a leak. The repair is still pending. We need the key.",
+      "phonemes": "wiː ɹᵻpˈɔːɹɾᵻd ɐ lˈiːk. ðə ɹᵻpˈɛɹ ɪz stˈɪl pˈɛndɪŋ. wiː nˈiːd ðə kˈiː.",
+      "audio": {
+        "durationSeconds": 3.792,
+        "peakDbfs": -6.68,
+        "rmsDbfs": -22.64,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2c9c6cf0709e10da9abf93cbcf2dc617f15acc40a168bf78abe0b4615d218fad",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.af104289cd1690229f15d277f23df1af": {
+      "normalizedText": "I will send the receipt by four. I have not sent it.",
+      "phonemes": "aɪ wɪl sˈɛnd ðə ɹᵻsˈiːt baɪ fˈɔːɹ. aɪ hɐvnˌɑːt sˈɛnt ɪt.",
+      "audio": {
+        "durationSeconds": 3,
+        "peakDbfs": -4.98,
+        "rmsDbfs": -22.63,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7fc822fe8f794572b4634c32bae85d319c3538da73bc46ca5359d2c4556174e7",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.6a34571fe448817995456e7b52c2d190": {
+      "normalizedText": "I received the key. Please check it. Could you confirm this?",
+      "phonemes": "aɪ ɹᵻsˈiːvd ðə kˈiː. plˈiːz tʃˈɛk ɪt. kʊd juː kənfˈɜːm ðˈɪs?",
+      "audio": {
+        "durationSeconds": 3.384,
+        "peakDbfs": -2.76,
+        "rmsDbfs": -22.64,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "86fb72f98906e8306270aab99500cca10b267871e841286c597d2e4b62c66103",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.8c74e4bba46061bbdba0e5d61a407f57": {
+      "normalizedText": "While I was waiting, I received a delivery message. I noticed the package was missing.",
+      "phonemes": "wˌaɪl aɪ wʌz wˈeɪɾɪŋ, aɪ ɹᵻsˈiːvd ɐ dᵻlˈɪvɚɹi mˈɛsɪdʒ. aɪ nˈoʊɾɪst ðə pˈækɪdʒ wʌz mˈɪsɪŋ.",
+      "audio": {
+        "durationSeconds": 5.232,
+        "peakDbfs": -2.51,
+        "rmsDbfs": -23.93,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7212e91585b850283054086fb044d1d9e2d26772acf4eae550ceca83d6ce95aa",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.fdc9d7e5419151e5c7890f141fa8088c": {
+      "normalizedText": "The order was marked as delivered. We did not receive it. Could you check the order?",
+      "phonemes": "ðɪ ˈɔːɹdɚ wʌz mˈɑːɹkt æz dᵻlˈɪvɚd. wiː dɪdnˌɑːt ɹᵻsˈiːv ɪt. kʊd juː tʃˈɛk ðɪ ˈɔːɹdɚ?",
+      "audio": {
+        "durationSeconds": 4.656,
+        "peakDbfs": -5.26,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c12365c1481b6771df7044d0eb5dbc9313cf1e4cf1e3a7e75b793f60fbe09477",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.5099708b88006b9165de3a4c84d36999": {
+      "normalizedText": "If there is no extra fee, we could accept a replacement.",
+      "phonemes": "ɪf ðɛɹ ɪz nˈoʊ ˈɛkstɹə fˈiː, wiː kʊd ɐksˈɛpt ɐ ɹᵻplˈeɪsmənt.",
+      "audio": {
+        "durationSeconds": 3.312,
+        "peakDbfs": -2.38,
+        "rmsDbfs": -24.11,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f41b6de4a7f294f44f7e8180cd65f4cae26b3d2e50c5f0d8713443baed05104c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.c64f89a4e0848c49d6ab85f32fa31420": {
+      "normalizedText": "You agreed to resend the package by four. I appreciate your help.",
+      "phonemes": "juː ɐɡɹˈiːd tə ɹᵻzˈɛnd ðə pˈækɪdʒ baɪ fˈɔːɹ. aɪ ɐpɹˈiːʃɪˌeɪt jʊɹ hˈɛlp.",
+      "audio": {
+        "durationSeconds": 3.768,
+        "peakDbfs": -4.66,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b34698c9c651d7bda9a83d18a313aaa442930bea6c8abef1026ec1708453606f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.rome.deniz.us.v1.assessment.668a0f90ada3beea8aa8f66e6ffbcd36": {
+      "normalizedText": "This is Deniz. Your double room here is confirmed for both nights at the original price. I will store your bags by a quarter to four. The room will be ready at three fifty. The receipt is still pending.",
+      "phonemes": "ðɪs ɪz dɛnˈiːz. jʊɹ dˈʌbəl ɹˈuːm hˈɪɹ ɪz kənfˈɜːmd fɔːɹ bˈoʊθ nˈaɪts æt ðɪ ɚɹˈɪdʒɪnəl pɹˈaɪs. aɪ wɪl stˈɔːɹ jʊɹ bˈæɡz baɪ ɐ kwˈɔːɹɾɚ tə fˈɔːɹ. ðə ɹˈuːm wɪl biː ɹˈɛdi æt θɹˈiː fˈɪfti. ðə ɹᵻsˈiːt ɪz stˈɪl pˈɛndɪŋ.",
+      "audio": {
+        "durationSeconds": 10.368,
+        "peakDbfs": -4.03,
+        "rmsDbfs": -22.5,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7743e8aa81c16eebc9f4381349d2f8d385eaff9004365fc816055851bf2e216f",
+      "voiceProfileId": "rome.deniz.us.v1",
+      "voiceId": "am_onyx",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.pronunciation.aff2b8dc989eea39ff1db91e17efa873": {
+      "normalizedText": "We agreed on the double room here. Deniz will store our bags by a quarter to four. Could you confirm when we will get the receipt?",
+      "phonemes": "wiː ɐɡɹˈiːd ɔnðə dˈʌbəl ɹˈuːm hˈɪɹ. dɛnˈiːz wɪl stˈɔːɹ ˌaʊɚ bˈæɡz baɪ ɐ kwˈɔːɹɾɚ tə fˈɔːɹ. kʊd juː kənfˈɜːm wɛn wiː wɪl ɡɛt ðə ɹᵻsˈiːt?",
+      "audio": {
+        "durationSeconds": 7.536,
+        "peakDbfs": -6.2,
+        "rmsDbfs": -22.53,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "63f349ad31e661791cb9b6ef58d90dc672af4f446f008aa4bb0947c1515c9c14",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.rome.deniz.us.v1.npc-reply.03d3fac64a286471a19bcaa05357eaae": {
+      "normalizedText": "Thank you. The room here is confirmed. I still need to store your bags.",
+      "phonemes": "θˈæŋk juː. ðə ɹˈuːm hˈɪɹ ɪz kənfˈɜːmd. aɪ stˈɪl nˈiːd tə stˈɔːɹ jʊɹ bˈæɡz.",
+      "audio": {
+        "durationSeconds": 3.648,
+        "peakDbfs": -5.13,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "bd619e5b69bcd20a2b94a8bfc93e48817348775324363312d0f383e0a27d819b",
+      "voiceProfileId": "rome.deniz.us.v1",
+      "voiceId": "am_onyx",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.rome.deniz.us.v1.assessment.30174bbf561e11d58e1da68a63555ac0": {
+      "normalizedText": "This is Deniz. Your double room nearby is confirmed for two nights at the original price. I will send the address and directions by half past three. The room will be ready at three forty. The receipt is still pending.",
+      "phonemes": "ðɪs ɪz dɛnˈiːz. jʊɹ dˈʌbəl ɹˈuːm nˈɪɹbaɪ ɪz kənfˈɜːmd fɔːɹ tˈuː nˈaɪts æt ðɪ ɚɹˈɪdʒɪnəl pɹˈaɪs. aɪ wɪl sˈɛnd ðɪ ɐdɹˈɛs ænd dᵻɹˈɛkʃənz baɪ hˈæf pˈæst θɹˈiː. ðə ɹˈuːm wɪl biː ɹˈɛdi æt θɹˈiː fˈɔːɹɾi. ðə ɹᵻsˈiːt ɪz stˈɪl pˈɛndɪŋ.",
+      "audio": {
+        "durationSeconds": 11.352,
+        "peakDbfs": -4.13,
+        "rmsDbfs": -22.49,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "cfe95b131b5872518bc32ab99ff6b7aea865afbfb131c0165356b60373299672",
+      "voiceProfileId": "rome.deniz.us.v1",
+      "voiceId": "am_onyx",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.pronunciation.52aa1e6b50b710f41fd0dc9a653c504b": {
+      "normalizedText": "We agreed on the double room nearby. Deniz will send directions by half past three. Could you confirm when we will get the receipt?",
+      "phonemes": "wiː ɐɡɹˈiːd ɔnðə dˈʌbəl ɹˈuːm nɪɹbˈaɪ. dɛnˈiːz wɪl sˈɛnd dᵻɹˈɛkʃənz baɪ hˈæf pˈæst θɹˈiː. kʊd juː kənfˈɜːm wɛn wiː wɪl ɡɛt ðə ɹᵻsˈiːt?",
+      "audio": {
+        "durationSeconds": 7.776,
+        "peakDbfs": -5.86,
+        "rmsDbfs": -22.51,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8175f6b22367fea56d729bb6ec87374af2744fe70e23b15f7c571d44db728ddd",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.rome.deniz.us.v1.npc-reply.437a813c0ecf167dfdf9ae6d76be07ad": {
+      "normalizedText": "Thank you. The room nearby is confirmed. I still need to send the address and directions.",
+      "phonemes": "θˈæŋk juː. ðə ɹˈuːm nˈɪɹbaɪ ɪz kənfˈɜːmd. aɪ stˈɪl nˈiːd tə sˈɛnd ðɪ ɐdɹˈɛs ænd dᵻɹˈɛkʃənz.",
+      "audio": {
+        "durationSeconds": 4.728,
+        "peakDbfs": -6.54,
+        "rmsDbfs": -22.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1ce4d7865819aea6d9f9e6c7d7d453c5095dc16e0528e41fbee8e96a79ec9db1",
+      "voiceProfileId": "rome.deniz.us.v1",
+      "voiceId": "am_onyx",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.f8434aabefa5d80f7b9783d823715862": {
+      "normalizedText": "I was reading when I heard a noise. I called reception. I still need another room.",
+      "phonemes": "aɪ wʌz ɹˈiːdɪŋ wɛn aɪ hˈɜːd ɐ nˈɔɪz. aɪ kˈɔːld ɹᵻsˈɛpʃən. aɪ stˈɪl nˈiːd ɐnˈʌðɚ ɹˈuːm.",
+      "audio": {
+        "durationSeconds": 5.04,
+        "peakDbfs": -2.73,
+        "rmsDbfs": -22.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "cb1a8fdcf8642a24751091e115eb9cb800c5427520eb88434b955b72d28198fe",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.094f48601aeaa826675de1d68d7a9ea1": {
+      "normalizedText": "We were waiting when we saw water. We reported the problem. We still need to call Maya.",
+      "phonemes": "wiː wɜː wˈeɪɾɪŋ wɛn wiː sˈɔː wˈɔːɾɚ. wiː ɹᵻpˈɔːɹɾᵻd ðə pɹˈɑːbləm. wiː stˈɪl nˈiːd tə kˈɔːl mˈaɪə.",
+      "audio": {
+        "durationSeconds": 4.992,
+        "peakDbfs": -7.4,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "57f464e8f29818ea72418466831dd8d65e3e2144a7f04d85f5c96c69da320f04",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.2aee5615f334d098a97b39828b7726a7": {
+      "normalizedText": "I was checking my luggage when the phone rang. I received a message. I still need to report the problem.",
+      "phonemes": "aɪ wʌz tʃˈɛkɪŋ maɪ lˈʌɡɪdʒ wɛn ðə fˈoʊn ɹˈæŋ. aɪ ɹᵻsˈiːvd ɐ mˈɛsɪdʒ. aɪ stˈɪl nˈiːd tə ɹᵻpˈɔːɹt ðə pɹˈɑːbləm.",
+      "audio": {
+        "durationSeconds": 6.072,
+        "peakDbfs": -3.59,
+        "rmsDbfs": -22.53,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "85f78bcc5489ad688b0c99c14a103b0bbd9939242aa89914b849dc22417df061",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.404fe06e9816066e651fc5c9dff5453a": {
+      "normalizedText": "I can offer a single here now or a double nearby at four. Only the single is available for both nights.",
+      "phonemes": "aɪ kæn ˈɔfɚɹ ɐ sˈɪŋɡəl hˈɪɹ nˈaʊ ɔːɹ ɐ dˈʌbəl nˈɪɹbaɪ æt fˈɔːɹ. ˈoʊnli ðə sˈɪŋɡəl ɪz ɐvˈeɪləbəl fɔːɹ bˈoʊθ nˈaɪts.",
+      "audio": {
+        "durationSeconds": 6.432,
+        "peakDbfs": -3.37,
+        "rmsDbfs": -22.53,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b7d44426e4428d739d6dc3103f833472922402f6a4b3f2e56d45f68a25e00aaa",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.030d963c042f219aa4a23def3ae39e30": {
+      "normalizedText": "We have a double here and a single nearby. You can move now, but only the double is available at the original price.",
+      "phonemes": "wiː hæv ɐ dˈʌbəl hˈɪɹ ænd ɐ sˈɪŋɡəl nɪɹbˈaɪ. juː kæn mˈuːv nˈaʊ, bˌʌt ˈoʊnli ðə dˈʌbəl ɪz ɐvˈeɪləbəl æt ðɪ ɚɹˈɪdʒɪnəl pɹˈaɪs.",
+      "audio": {
+        "durationSeconds": 7.056,
+        "peakDbfs": -6.05,
+        "rmsDbfs": -22.51,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e3c671790b3071413cf592ca7ccd0997e892dae2997c9a73bcc84f84bdda9d4b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.602d2cc1061612a7a8ab96b71eb2a16f": {
+      "normalizedText": "We can send a key now or arrange a room nearby. The room will only be ready after four.",
+      "phonemes": "wiː kæn sˈɛnd ɐ kˈiː nˈaʊ ɔːɹ ɚɹˈeɪndʒ ɐ ɹˈuːm nɪɹbˈaɪ. ðə ɹˈuːm wɪl ˈoʊnli biː ɹˈɛdi ˈæftɚ fˈɔːɹ.",
+      "audio": {
+        "durationSeconds": 5.616,
+        "peakDbfs": -2.73,
+        "rmsDbfs": -23.5,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "32e9f3bcbbdd9be159f4f962b32aa4ee56d26862c5b8558f6c6c1acb8abb64f9",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.471ea01a738776a1dbbd744fa6ee2e96": {
+      "normalizedText": "You can wait here until four. You need to keep your luggage.",
+      "phonemes": "juː kæn wˈeɪt hˈɪɹ ʌntˈɪl fˈɔːɹ. juː nˈiːd tə kˈiːp jʊɹ lˈʌɡɪdʒ.",
+      "audio": {
+        "durationSeconds": 3.24,
+        "peakDbfs": -6.94,
+        "rmsDbfs": -22.64,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "05ad962e0992e05ab768618b86be65846aa9e00f380fa10e450e82fce7280fbb",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.b42c366750b237853fe777318958ecce": {
+      "normalizedText": "The key will be ready at three forty. Please wait in the lobby.",
+      "phonemes": "ðə kˈiː wɪl biː ɹˈɛdi æt θɹˈiː fˈɔːɹɾi. plˈiːz wˈeɪt ɪnðə lˈɑːbi.",
+      "audio": {
+        "durationSeconds": 3.384,
+        "peakDbfs": -6.1,
+        "rmsDbfs": -22.66,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "779d8c1d99e34a93242168f34002716d33b0eb49afc5ce813beea15fde040df0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.d737c32e0c85917945fd74ca369e4296": {
+      "normalizedText": "We can store your luggage until three thirty. After three thirty, you need to keep it.",
+      "phonemes": "wiː kæn stˈɔːɹ jʊɹ lˈʌɡɪdʒ ʌntˈɪl θɹˈiː θˈɜːɾi. ˈæftɚ θɹˈiː θˈɜːɾi, juː nˈiːd tə kˈiːp ɪt.",
+      "audio": {
+        "durationSeconds": 4.944,
+        "peakDbfs": -2.61,
+        "rmsDbfs": -23.2,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2ddd6ff1ab103e4ad656fd4d05d569548738ac8ccc3dab60147a5e99a0159b20",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.f9bc990688d8eadf76827b98f65c852d": {
+      "normalizedText": "We can walk together, but I need to wait until four. We can leave at four.",
+      "phonemes": "wiː kæn wˈɔːk təɡˈɛðɚ, bˌʌt aɪ nˈiːd tə wˈeɪt ʌntˈɪl fˈɔːɹ. wiː kæn lˈiːv æt fˈɔːɹ.",
+      "audio": {
+        "durationSeconds": 4.224,
+        "peakDbfs": -5.66,
+        "rmsDbfs": -22.59,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3a372ee23da36facb6dd4a1f7bbf34f760655956bf6fc1c92069073be4d0a5d7",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.6d083eca752c4428b4cec7c904750817": {
+      "normalizedText": "I can send directions at three ten. You need to walk for twenty minutes.",
+      "phonemes": "aɪ kæn sˈɛnd dᵻɹˈɛkʃənz æt θɹˈiː tˈɛn. juː nˈiːd tə wˈɔːk fɔːɹ twˈɛnti mˈɪnɪts.",
+      "audio": {
+        "durationSeconds": 4.128,
+        "peakDbfs": -5.62,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7f0eabe0459363813d0de159c7ce61ed2e2d8c8d7c7a4d90819a55f9c26e7e52",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.84ee6402d799ab3c6a2426d28f841b24": {
+      "normalizedText": "You can leave the bags here. You need to walk to the hotel before three fifty.",
+      "phonemes": "juː kæn lˈiːv ðə bˈæɡz hˈɪɹ. juː nˈiːd tə wˈɔːk tə ðə hoʊtˈɛl bᵻfˌɔːɹ θɹˈiː fˈɪfti.",
+      "audio": {
+        "durationSeconds": 4.224,
+        "peakDbfs": -7.49,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4d324e429991134c5b4ec0fd9c7ecc0e8670917fd52df76d237c0ff0fac89821",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.1e4a852b2f79a36fd5d1cb6aae6783d3": {
+      "normalizedText": "This is Maya. I will send the key by four. The address is still pending.",
+      "phonemes": "ðɪs ɪz mˈaɪə. aɪ wɪl sˈɛnd ðə kˈiː baɪ fˈɔːɹ. ðɪ ɐdɹˈɛs ɪz stˈɪl pˈɛndɪŋ.",
+      "audio": {
+        "durationSeconds": 4.176,
+        "peakDbfs": -3.94,
+        "rmsDbfs": -22.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "780ddbdaeed3f83f542a7886062182cb79cf40f6e4f42ecc110e53369a5dcb8f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.ffa24685b6cd682d4096fdcec537ffca": {
+      "normalizedText": "This is Sam. I will send the receipt by three twenty. The repair is still pending.",
+      "phonemes": "ðɪs ɪz sˈæm. aɪ wɪl sˈɛnd ðə ɹᵻsˈiːt baɪ θɹˈiː twˈɛnti. ðə ɹᵻpˈɛɹ ɪz stˈɪl pˈɛndɪŋ.",
+      "audio": {
+        "durationSeconds": 5.064,
+        "peakDbfs": -2.35,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1371cb09310019b86ee9fb111d4019a83b6ada8400df6513c648c0657241d51c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.97b1d0ba9df51b26aa6b02e096042848": {
+      "normalizedText": "This is Luz. I will resend your package by three fifty. The receipt is pending.",
+      "phonemes": "ðɪs ɪz luːs. aɪ wɪl ɹᵻzˈɛnd jʊɹ pˈækɪdʒ baɪ θɹˈiː fˈɪfti. ðə ɹᵻsˈiːt ɪz pˈɛndɪŋ.",
+      "audio": {
+        "durationSeconds": 5.016,
+        "peakDbfs": -3.33,
+        "rmsDbfs": -22.59,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "fe1972631da273fb86a930e0aa3b4418db41c25f6b8d75f9f1238095e8a00837",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.1c48e316c4d25cced7be8a6c07b796d1": {
+      "normalizedText": "This is Luz. I will send the address by four. The key is still pending.",
+      "phonemes": "ðɪs ɪz luːs. aɪ wɪl sˈɛnd ðɪ ɐdɹˈɛs baɪ fˈɔːɹ. ðə kˈiː ɪz stˈɪl pˈɛndɪŋ.",
+      "audio": {
+        "durationSeconds": 4.272,
+        "peakDbfs": -2.88,
+        "rmsDbfs": -22.59,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c4c340fe195c12cbbf05ecbbdb4dcf1c4d0bef463921751379529921933e5328",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.5a53a40379bc63ef018e4909921ba032": {
+      "normalizedText": "This is Maya. I will store the key by three fifteen. The receipt is pending.",
+      "phonemes": "ðɪs ɪz mˈaɪə. aɪ wɪl stˈɔːɹ ðə kˈiː baɪ θɹˈiː fˈɪftiːn. ðə ɹᵻsˈiːt ɪz pˈɛndɪŋ.",
+      "audio": {
+        "durationSeconds": 4.536,
+        "peakDbfs": -3.55,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6b13ace3329c3b2ec76257a073034ca88316bad4d99edf23956308af551674ff",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.33a7156426a65f1df30304f5862dbafd": {
+      "normalizedText": "This is Sam. I will check the order by three ten. The delivery is still pending.",
+      "phonemes": "ðɪs ɪz sˈæm. aɪ wɪl tʃˈɛk ðɪ ˈɔːɹdɚ baɪ θɹˈiː tˈɛn. ðə dᵻlˈɪvɚɹi ɪz stˈɪl pˈɛndɪŋ.",
+      "audio": {
+        "durationSeconds": 5.016,
+        "peakDbfs": -3.33,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "df56ec097039d21be875709bf086703dd4e1eead15bd25ea6df7a292fb56a475",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.e12f12af69741041ab65e058938f54e7": {
+      "normalizedText": "We arrived at three. At three ten, I was unpacking my bags when I saw water. I called Maya at three fifteen.",
+      "phonemes": "wiː ɚɹˈaɪvd æt θɹˈiː. æt θɹˈiː tˈɛn, aɪ wʌz ʌnpˈækɪŋ maɪ bˈæɡz wɛn aɪ sˈɔː wˈɔːɾɚ. aɪ kˈɔːld mˈaɪəɹ æt θɹˈiː fˈɪftiːn.",
+      "audio": {
+        "durationSeconds": 7.536,
+        "peakDbfs": -5.1,
+        "rmsDbfs": -22.52,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6a6ae9ea3bed2066a173ffac8c6110c82a4e5a53c36461a9bec13500b9ba2687",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.e623132c52add8e0a4e88ec8cc4e5b6d": {
+      "normalizedText": "While unpacking, I noticed a leak. I noticed a leak while unpacking.",
+      "phonemes": "wˌaɪl ʌnpˈækɪŋ, aɪ nˈoʊɾɪst ɐ lˈiːk. aɪ nˈoʊɾɪst ɐ lˈiːk wˌaɪl ʌnpˈækɪŋ.",
+      "audio": {
+        "durationSeconds": 4.104,
+        "peakDbfs": -5.82,
+        "rmsDbfs": -22.59,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "262843d1ce86f40e415d66839b43d61cc6f2975de4659373b4632c97f709b9cd",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.5b84a82b8f2200730aae88be6f046d9d": {
+      "normalizedText": "Could you send us the address and directions?",
+      "phonemes": "kʊd juː sˈɛnd ˌʌs ðɪ ɐdɹˈɛs ænd dᵻɹˈɛkʃənz?",
+      "audio": {
+        "durationSeconds": 2.232,
+        "peakDbfs": -7.52,
+        "rmsDbfs": -22.76,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b58ba67e9243435647030fa203b65b198da632e0cd448a7067f67bbf637e6542",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.21fd5e13c84f45d01229948b0067eb79": {
+      "normalizedText": "Could you confirm where we can wait? Could you tell us where we can get the key?",
+      "phonemes": "kʊd juː kənfˈɜːm wˌɛɹ wiː kæn wˈeɪt? kʊd juː tˈɛl ˌʌs wˌɛɹ wiː kæn ɡɛt ðə kˈiː?",
+      "audio": {
+        "durationSeconds": 3.864,
+        "peakDbfs": -4.66,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b2256a2c3a9cb1789ab8d26e93c37ac5173e618ecea03bbdfdf44cde0e162cce",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.c3296df2fe704d95c9f3246b3b609b3d": {
+      "normalizedText": "Because we booked two nights, could you arrange another room?",
+      "phonemes": "bɪkˈʌz wiː bˈʊkt tˈuː nˈaɪts, kʊd juː ɚɹˈeɪndʒ ɐnˈʌðɚ ɹˈuːm?",
+      "audio": {
+        "durationSeconds": 2.928,
+        "peakDbfs": -7.02,
+        "rmsDbfs": -22.65,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4f99968ce331f272edea2268e71ca009543b855d772c524a981a6c494cd0dd12",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.6dc0fa2c47300de76f20b5a6e5809eb9": {
+      "normalizedText": "The receipt is still pending. Could you confirm when we will get the receipt?",
+      "phonemes": "ðə ɹᵻsˈiːt ɪz stˈɪl pˈɛndɪŋ. kʊd juː kənfˈɜːm wɛn wiː wɪl ɡɛt ðə ɹᵻsˈiːt?",
+      "audio": {
+        "durationSeconds": 4.08,
+        "peakDbfs": -4.45,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7e6f836ab1fe8dad8a43fa9469c0df9513802b6505e743b84d5e41ced034057f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.86424f8ae3566c3cdf366d9ba924ece2": {
+      "normalizedText": "Could you let us know when we will receive the receipt?",
+      "phonemes": "kʊd juː lˈɛt ˌʌs nˈoʊ wɛn wiː wɪl ɹᵻsˈiːv ðə ɹᵻsˈiːt?",
+      "audio": {
+        "durationSeconds": 2.712,
+        "peakDbfs": -5.75,
+        "rmsDbfs": -22.71,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "9751b95931f205171cb7966d6acfd94b95bd3d8da81f995fe51a22c99b704d73",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.e7d89f1c2d8d6c3600ca28216da756ca": {
+      "normalizedText": "The receipt is pending. Could you send it to us?",
+      "phonemes": "ðə ɹᵻsˈiːt ɪz pˈɛndɪŋ. kʊd juː sˈɛnd ɪt tʊ ˌʌs?",
+      "audio": {
+        "durationSeconds": 2.664,
+        "peakDbfs": -6.42,
+        "rmsDbfs": -22.69,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "95f26104a424858c45df364aa07dd06ebd2ac11331f69d418d15468eacc82e3a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.f7da743b65e2eeff96773834550a4858": {
+      "normalizedText": "When will we receive the receipt? Could you send us the receipt?",
+      "phonemes": "wˌɛn wɪl wiː ɹᵻsˈiːv ðə ɹᵻsˈiːt? kʊd juː sˈɛnd ˌʌs ðə ɹᵻsˈiːt?",
+      "audio": {
+        "durationSeconds": 3.312,
+        "peakDbfs": -3.54,
+        "rmsDbfs": -22.63,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a286a32868ea41b0de185d59b6f6227f090d18fdb045145ba9339dc6df179031",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.28cc314a79cdaece978febc5d3c9b2bf": {
+      "normalizedText": "We reported a leak. We agreed on a single room nearby for one night at the original price. It will be ready at four. You agreed to send the address by three. The receipt is pending. When will we receive the receipt? Thank you.",
+      "phonemes": "wiː ɹᵻpˈɔːɹɾᵻd ɐ lˈiːk. wiː ɐɡɹˈiːd ˌɔn ɐ sˈɪŋɡəl ɹˈuːm nˈɪɹbaɪ fɔːɹ wˈʌn nˈaɪt æt ðɪ ɚɹˈɪdʒɪnəl pɹˈaɪs. ɪt wɪl biː ɹˈɛdi æt fˈɔːɹ. juː ɐɡɹˈiːd tə sˈɛnd ðɪ ɐdɹˈɛs baɪ θɹˈiː. ðə ɹᵻsˈiːt ɪz pˈɛndɪŋ. wˌɛn wɪl wiː ɹᵻsˈiːv ðə ɹᵻsˈiːt? θˈæŋk juː.",
+      "audio": {
+        "durationSeconds": 13.656,
+        "peakDbfs": -4.55,
+        "rmsDbfs": -22.48,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e19c0df99220834a73ee0dd2f16b3b0696eaf9890e673fb962ea47ed056cef91",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    }
+  },
+  "exceptions": [],
+  "reuse": {
+    "coreRevision": 21,
+    "voiceRevision": 4,
+    "compatibleCores": [
+      19,
+      20,
+      21
+    ],
+    "priorManifestSha256": "cf77cbf9099f55133a88ffff4ab3417a35edfd1a21c15ed6f911c9c1d8ac72b9",
+    "manifestSha256": "0101b5ee0c734c1029029faf103d8d1deedfc4acbd0b360ba2738ced32a454b4",
+    "retainedIdentities": 186,
+    "retainedFiles": 186,
+    "retainedChunks": 5,
+    "distinctFiles": 196,
+    "reusedFiles": 186,
+    "newRecordings": 10,
+    "newIdentities": 10,
+    "retainedQualityRecords": 173,
+    "verifiedQualityRecords": 183,
+    "reusedFromOtherChapters": 0,
+    "playbackRequests": 319,
+    "formalListening": 24,
+    "assetBytes": 3873024
+  }
+}

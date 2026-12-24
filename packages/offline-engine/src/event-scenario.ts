@@ -161,22 +161,34 @@ function factReply(
 }
 
 export function eventScenarioPhrases(definition: EventScenarioDefinition) {
+  return [...new Set(eventScenarioVoiceLines(definition).map(({ line }) => line.en))];
+}
+
+export function eventScenarioVoiceLines(definition: EventScenarioDefinition) {
   const speakers = definition.participants;
   return [
-    uncertainty.en,
-    ambiguity.en,
+    ...speakers.flatMap(({ name: speaker }) => [
+      { speaker, line: uncertainty },
+      { speaker, line: ambiguity },
+    ]),
     ...definition.events.flatMap((event) =>
       event.witnesses.flatMap(({ personId, knows }) => {
         const speaker = speakers.find(({ id }) => id === personId)!;
         return knows.flatMap((field) => [
-          factReply(definition, event, field, speaker).en,
+          { speaker: speaker.name, line: factReply(definition, event, field, speaker) },
           ...(field === 'person'
-            ? speakers.map((subject) => factReply(definition, event, field, speaker, subject).en)
+            ? speakers.map((subject) => ({
+                speaker: speaker.name,
+                line: factReply(definition, event, field, speaker, subject),
+              }))
             : []),
         ]);
       }),
     ),
-    'The journal is ready.',
+    {
+      speaker: speakers[0].name,
+      line: { en: 'The journal is ready.', es: 'El diario está listo.' },
+    },
   ];
 }
 

@@ -8,6 +8,7 @@ import {
   travelPracticeSteps as legacyPractice,
 } from './travel-content';
 import { chapterStory as legacyStory } from './chapter-story';
+import { previousPlazaSteps } from './plaza-lesson';
 import { travelChallengePools as legacyChallenges } from './travel-challenge-pools';
 import { travelPlacementItems as legacyPlacement } from './travel-placement-items';
 
@@ -23,7 +24,12 @@ export interface HomeContent {
 }
 
 const legacyHome: HomeContent = {
-  chapter: legacyChapter,
+  chapter: {
+    ...legacyChapter,
+    missions: legacyChapter.missions.map((mission) =>
+      mission.id === 'hello' ? { ...mission, steps: previousPlazaSteps } : mission,
+    ),
+  },
   adventure: legacyStory,
   lesson: legacyLesson,
   practice: legacyPractice,

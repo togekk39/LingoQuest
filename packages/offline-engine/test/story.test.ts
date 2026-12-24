@@ -316,15 +316,22 @@ test('a Home foundation encounter restores its conversation on suspend and finis
     hotspotId: 'plaza-sam',
     turn: state.turn,
   });
-  select('greet-sam-in-english');
-  select('greet-luz-in-english');
-  select('reply-to-luz');
-  select('continue-opening-with-sam');
-  assert.equal(homeView().dialogue?.id, 'sam-asks-name');
+  assert.equal(homeView().dialogue?.id, 'sam-introduction');
+  assert.equal(homeView().dialogue?.line, undefined);
+  updateStory(homeFoundationStory, state, context, {
+    action: 'interact',
+    hotspotId: 'plaza-luz',
+    turn: state.turn,
+  });
   assert.deepEqual(
     homeView().dialogue?.repairPhrases?.map(({ kind }) => kind),
     ['repeat', 'slower', 'meaning'],
   );
+  updateStory(homeFoundationStory, state, context, {
+    action: 'interact',
+    hotspotId: 'plaza-sam',
+    turn: state.turn,
+  });
   select('open-name-foundation');
   select('open-letter-foundation');
   select('practice-foundation-letters-a');

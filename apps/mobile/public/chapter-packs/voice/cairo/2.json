@@ -1,0 +1,161 @@
+{
+  "format": "lingoquest-voice-pack",
+  "schemaVersion": 1,
+  "id": "cairo",
+  "revision": 2,
+  "profileVersion": "kokoro-production-v1",
+  "compatibleChapters": {
+    "cairo": [
+      6
+    ]
+  },
+  "assets": {
+    "voice.cairo.salma.us.v1.lesson-dialogue.4dd14af454b11327d55a5d913336c69a": {
+      "text": "It’s very hot, so we’ll meet at the shaded north gate at two instead of the main entrance.",
+      "profileId": "cairo.salma.us.v1",
+      "characterId": "cairo.salma",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "3a00cba9842b84f877b6e13d15bd4c798d3042a90c68ebef3471eea1aa1da71b",
+      "sizeBytes": 29376
+    },
+    "voice.cairo.jules.us.v1.lesson-dialogue.0d58d061416a6df4e7bfde0e20c71139": {
+      "text": "Does everyone have to go to the north gate?",
+      "profileId": "cairo.jules.us.v1",
+      "characterId": "cairo.jules",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "98621328d6be8ccab02305c2ee7dda4c0205a5d8768599c8e7c6d0b6c480a9a7",
+      "sizeBytes": 14544
+    },
+    "voice.cairo.salma.us.v1.lesson-dialogue.40a747d38820f3ea03f0708b73413e56": {
+      "text": "Yes, unless they need the ramp at the main entrance. If they use the ramp, a guide will meet them inside.",
+      "profileId": "cairo.salma.us.v1",
+      "characterId": "cairo.salma",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "2306f18391329d1fd189b9adf6b812267ede023e38a9ca01eae03874500ba4f6",
+      "sizeBytes": 35280
+    },
+    "voice.cairo.jules.us.v1.lesson-dialogue.77f33c037c2423747eb62633d7ed0780": {
+      "text": "I’ll tell the group to wait at the north gate unless they need the ramp.",
+      "profileId": "cairo.jules.us.v1",
+      "characterId": "cairo.jules",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "44aeb0737d5f68e9450efcf02cf9b991bfcded140c18d365fd17c9b4d0e07cc3",
+      "sizeBytes": 21168
+    },
+    "voice.narrator.us.v1.travel-vocabulary.9111686d3884e4dfc9216ff8d4e0f52e": {
+      "text": "main entrance",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "f6b2d6e53b27a768e91317eed78d1889edfe34eb4ae4be352817f19e0562fafa",
+      "sizeBytes": 6336
+    },
+    "voice.narrator.us.v1.travel-vocabulary.572f3f1d4c6bc62f8cf2a5b5e6f29003": {
+      "text": "shaded",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "cb99fa14cafb2a47866059a5da50cbde03c0975a576035ddeebec4cc9dbb83be",
+      "sizeBytes": 4176
+    },
+    "voice.narrator.us.v1.travel-vocabulary.c7d02c4c223b91365e04495c32742679": {
+      "text": "ramp",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "485746b2d050d378541a06f2501a6091836dcdf241ca96e5c5e9b2fdba1a28d1",
+      "sizeBytes": 3744
+    },
+    "voice.narrator.us.v1.travel-vocabulary.75d657a8c64404d8d5f2e57c4b8b9dc5": {
+      "text": "meeting point",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "c7b86549b48fb244ce70d52ad84e65f88d0b860e8aafd79e6b0754a097f60b65",
+      "sizeBytes": 6048
+    },
+    "voice.narrator.us.v1.pronunciation.2b0aae42eec91963e262d98614c1d852": {
+      "text": "Please tell the group to use the south entrance unless they already have a digital ticket. If they have one, they can use the east entrance.",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "pronunciation",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "846531b5b32ec73be3807910bbf657f1475ec7155057b276f8a6b0fc5f9335e3",
+      "sizeBytes": 49536
+    }
+  },
+  "aliases": {
+    "cairo": {
+      "It’s very hot, so we’ll meet at the shaded north gate at two instead of the main entrance.": "voice.cairo.salma.us.v1.lesson-dialogue.4dd14af454b11327d55a5d913336c69a",
+      "Does everyone have to go to the north gate?": "voice.cairo.jules.us.v1.lesson-dialogue.0d58d061416a6df4e7bfde0e20c71139",
+      "Yes, unless they need the ramp at the main entrance. If they use the ramp, a guide will meet them inside.": "voice.cairo.salma.us.v1.lesson-dialogue.40a747d38820f3ea03f0708b73413e56",
+      "I’ll tell the group to wait at the north gate unless they need the ramp.": "voice.cairo.jules.us.v1.lesson-dialogue.77f33c037c2423747eb62633d7ed0780",
+      "main entrance": "voice.narrator.us.v1.travel-vocabulary.9111686d3884e4dfc9216ff8d4e0f52e",
+      "shaded": "voice.narrator.us.v1.travel-vocabulary.572f3f1d4c6bc62f8cf2a5b5e6f29003",
+      "ramp": "voice.narrator.us.v1.travel-vocabulary.c7d02c4c223b91365e04495c32742679",
+      "meeting point": "voice.narrator.us.v1.travel-vocabulary.75d657a8c64404d8d5f2e57c4b8b9dc5",
+      "Please tell the group to use the south entrance unless they already have a digital ticket. If they have one, they can use the east entrance.": "voice.narrator.us.v1.pronunciation.2b0aae42eec91963e262d98614c1d852"
+    }
+  },
+  "chunks": [
+    {
+      "assets": [
+        "2306f18391329d1fd189b9adf6b812267ede023e38a9ca01eae03874500ba4f6",
+        "3a00cba9842b84f877b6e13d15bd4c798d3042a90c68ebef3471eea1aa1da71b",
+        "44aeb0737d5f68e9450efcf02cf9b991bfcded140c18d365fd17c9b4d0e07cc3",
+        "485746b2d050d378541a06f2501a6091836dcdf241ca96e5c5e9b2fdba1a28d1",
+        "846531b5b32ec73be3807910bbf657f1475ec7155057b276f8a6b0fc5f9335e3",
+        "98621328d6be8ccab02305c2ee7dda4c0205a5d8768599c8e7c6d0b6c480a9a7",
+        "c7b86549b48fb244ce70d52ad84e65f88d0b860e8aafd79e6b0754a097f60b65",
+        "cb99fa14cafb2a47866059a5da50cbde03c0975a576035ddeebec4cc9dbb83be",
+        "f6b2d6e53b27a768e91317eed78d1889edfe34eb4ae4be352817f19e0562fafa"
+      ],
+      "sha256": "3361487cac1eac4c0504b3b6857c8954fabd17c522689b1e4bc30e1fa4ca60ec",
+      "sizeBytes": 170208
+    }
+  ]
+}

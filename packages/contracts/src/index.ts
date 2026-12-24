@@ -5,13 +5,29 @@ export {
   selectChallengeQuestions,
 } from './challenge-selection.ts';
 export {
+  createPhraseNormalizer,
   equivalentAnswerText,
+  equivalentExerciseAnswer,
+  exerciseAnswerKey,
+  exercisePhraseKey,
+  hasMixedLodgingIntent,
+  matchMessageFrame,
   judgeAnswer,
   spellingModel,
   normalizeAnswerText,
   type AnswerKey,
+  type MuseumReasonPair,
 } from './answer-grading.ts';
 export {
+  hourWord,
+  resolveClockHour,
+  clockLabel,
+  spokenClock,
+  resolveClockMinute,
+  normalizeMinuteClocks,
+} from './clock-times.ts';
+export {
+  introductionDescription,
   matchesIntroductionName,
   meetsIntroduction,
   playerIntroductionName,
@@ -90,6 +106,48 @@ export type ExerciseType =
 export type EvidenceDimension =
   'vocabulary_recognition' | 'vocabulary_recall' | 'grammar_understanding' | 'grammar_production';
 export const learningErrorSchema = z.enum([
+  'risk_probability',
+  'risk_source',
+  'risk_inference',
+  'risk_location',
+  'risk_time',
+  'risk_scope',
+  'risk_status',
+  'risk_contrast',
+  'risk_concession',
+  'risk_double',
+  'risk_first',
+  'risk_second',
+  'risk_would',
+  'risk_recommend',
+  'risk_unless',
+  'risk_precaution',
+  'risk_reverse',
+  'risk_access',
+  'risk_alternative',
+  'risk_superseded',
+  'risk_evidence',
+  'risk_counter',
+  'risk_trigger',
+  'risk_grouping',
+  'risk_paragraph',
+  'gallery_person',
+  'gallery_scope',
+  'gallery_status',
+  'gallery_owner',
+  'gallery_limit',
+  'gallery_order',
+  'gallery_reason',
+  'gallery_prefer',
+  'gallery_rather',
+  'gallery_indirect',
+  'gallery_base',
+  'gallery_paragraph',
+  'gallery_grouping',
+  'gallery_date',
+  'gallery_milestone',
+  'gallery_preference',
+  'gallery_link',
   'subject_omission',
   'be_omission',
   'be_agreement',
@@ -142,6 +200,97 @@ export const learningErrorSchema = z.enum([
   'plan_history',
   'plan_event',
   'plan_agreement',
+  'perfect_auxiliary',
+  'perfect_agreement',
+  'perfect_participle',
+  'perfect_word_order',
+  'perfect_adverb',
+  'perfect_finished_time',
+  'miami_timeline_fact',
+  'miami_experience_fact',
+  'miami_preparation_state',
+  'hong_kong_route_fact',
+  'hong_kong_comparative_form',
+  'hong_kong_comparative_than',
+  'hong_kong_rank_fact',
+  'hong_kong_rank_form',
+  'hong_kong_notice_fact',
+  'hong_kong_reason_order',
+  'hong_kong_interview_fact',
+  'hong_kong_interview_form',
+  'toronto_facilities',
+  'toronto_requirements',
+  'toronto_booking',
+  'toronto_calendar',
+  'toronto_reply',
+  'toronto_exchange',
+  'transport_passive',
+  'transport_verb',
+  'transport_fact',
+  'transport_access',
+  'transport_clock',
+  'transport_trigger',
+  'transport_link',
+  'indirect_order',
+  'transport_certainty',
+  'transport_relay',
+  'relative_reference',
+  'relative_pronoun',
+  'relative_order',
+  'relative_extra',
+  'recommend_gerund',
+  'worth_gerund',
+  'visitor_match',
+  'visitor_reason',
+  'visit_constraint',
+  'visit_view',
+  'advice_base',
+  'visit_concession',
+  'visit_summary',
+  'visit_review',
+  'incident_time',
+  'incident_person',
+  'incident_order',
+  'ongoing_form',
+  'interruption_form',
+  'time_clause',
+  'could_request',
+  'possible_request',
+  'room_type',
+  'room_nights',
+  'room_fee',
+  'room_offer',
+  'room_condition',
+  'room_promise',
+  'promise_owner',
+  'promise_deadline',
+  'since_for',
+  'continuing_state',
+  'progressive_been',
+  'progressive_ing',
+  'how_long',
+  'question_order',
+  'checkback_order',
+  'timeline_subject',
+  'timeline_time',
+  'timeline_status',
+  'timeline_frequency',
+  'followup_material',
+  'followup_polarity',
+  'followup_place',
+  'followup_update',
+  'followup_condition',
+  'briefing_detail',
+  'route_condition',
+  'relay_order',
+  'relay_prohibition',
+  'relay_recipient',
+  'condition_agreement',
+  'reported_form',
+  'reported_negative',
+
+  'promise_status',
+  'cohesive_reference',
 ]);
 export type LearningError = z.infer<typeof learningErrorSchema>;
 export interface Translation {
@@ -201,7 +350,7 @@ export interface PublicLesson {
   estimatedMinutes?: number;
   objectiveEs?: string;
   contextEs?: string;
-  cefr?: 'A1' | 'A2';
+  cefr?: 'A1' | 'A2' | 'B1' | 'B2';
   order?: number;
   properNames?: string[];
   vocabulary?: VocabularyItem[];
@@ -264,6 +413,7 @@ export interface Progress {
   reviewCount: number;
   challengeProgress: ChallengeProgress[];
   travelStamps?: Record<string, string>;
+  antarcticaOutcome?: 'visit' | 'onboard';
 }
 export interface AttemptResult {
   correct: boolean;
@@ -275,6 +425,11 @@ export interface AttemptResult {
   errorType?: LearningError;
   xpAwarded: number;
   pending: false;
+}
+// Feedback automatically displays the supplied model on an unsuccessful attempt.
+// En un intento fallido, el comentario muestra automáticamente el modelo proporcionado.
+export function feedbackExample(result: AttemptResult) {
+  return !result.correct && result.acceptedAnswer ? result.acceptedAnswer : undefined;
 }
 export const answerOutcomeSchema = z.enum([
   'target',

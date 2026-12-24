@@ -1,3 +1,112 @@
+import { antarcticaChapter, antarcticaPractice } from '../content/source/antarctica-missions';
+import { antarcticaAdventure } from '../content/source/antarctica-story';
+import {
+  definitionsForReview as antarcticaDefinitions,
+  units as antarcticaUnits,
+} from '../content/source/antarctica-lessons';
+import {
+  challenges as antarcticaChallenges,
+  dependencies as antarcticaDependencies,
+} from '../content/source/antarctica-challenges';
+import antarcticaReview from '../content/source/antarctica-rpg-review.json';
+import { capeTownChapter, capeTownPractice } from '../content/source/cape-town-missions';
+import { capeTownAdventure } from '../content/source/cape-town-story';
+import {
+  definitionsForReview as capeTownDefinitions,
+  units as capeTownUnits,
+} from '../content/source/cape-town-lessons';
+import {
+  challenges as capeTownChallenges,
+  dependencies as capeTownDependencies,
+} from '../content/source/cape-town-challenges';
+import capeTownReview from '../content/source/cape-town-rpg-review.json';
+import { nairobiChapter, nairobiPractice } from '../content/source/nairobi-missions';
+import { nairobiAdventure } from '../content/source/nairobi-story';
+import {
+  definitionsForReview as nairobiDefinitions,
+  units as nairobiUnits,
+} from '../content/source/nairobi-lessons';
+import {
+  challenges as nairobiChallenges,
+  dependencies as nairobiDependencies,
+} from '../content/source/nairobi-challenges';
+import nairobiReview from '../content/source/nairobi-rpg-review.json';
+import { wellingtonChapter, wellingtonPractice } from '../content/source/wellington-missions';
+import { wellingtonAdventure } from '../content/source/wellington-story';
+import {
+  definitionsForReview as wellingtonDefinitions,
+  units as wellingtonUnits,
+} from '../content/source/wellington-lessons';
+import {
+  challenges as wellingtonChallenges,
+  dependencies as wellingtonDependencies,
+} from '../content/source/wellington-challenges';
+import wellingtonReview from '../content/source/wellington-rpg-review.json';
+import { sydneyChapter, sydneyPractice } from '../content/source/sydney-missions';
+import { sydneyAdventure } from '../content/source/sydney-story';
+import { sydneyDefinitions, units as sydneyUnits } from '../content/source/sydney-lessons';
+import {
+  challenges as sydneyChallenges,
+  dependencies as sydneyDependencies,
+} from '../content/source/sydney-challenges';
+import sydneyReview from '../content/source/sydney-rpg-review.json';
+import { tokyoChapter, tokyoPractice } from '../content/source/tokyo-missions';
+import { tokyoAdventure } from '../content/source/tokyo-story';
+import { tokyoDefinitions, units as tokyoUnits } from '../content/source/tokyo-lessons';
+import {
+  challenges as tokyoChallenges,
+  dependencies as tokyoDependencies,
+} from '../content/source/tokyo-challenges';
+import tokyoReview from '../content/source/tokyo-rpg-review.json';
+import { singaporeChapter, singaporePractice } from '../content/source/singapore-missions';
+import { singaporeAdventure } from '../content/source/singapore-story';
+import { singaporeDefinitions, units as singaporeUnits } from '../content/source/singapore-lessons';
+import {
+  challenges as singaporeChallenges,
+  dependencies as singaporeDependencies,
+} from '../content/source/singapore-challenges';
+import { cairoChapter, cairoPractice } from '../content/source/cairo-missions';
+import { cairoAdventure } from '../content/source/cairo-story';
+import { cairoDefinitions, units as cairoUnits } from '../content/source/cairo-lessons';
+import {
+  challenges as cairoChallenges,
+  dependencies as cairoDependencies,
+} from '../content/source/cairo-challenges';
+import singaporeReview from '../content/source/singapore-rpg-review.json';
+import cairoReview from '../content/source/cairo-rpg-review.json';
+import { istanbulChapter, istanbulPractice } from '../content/source/istanbul-missions';
+import { istanbulAdventure } from '../content/source/istanbul-story';
+import { istanbulDefinitions, units as istanbulUnits } from '../content/source/istanbul-lessons';
+import {
+  challenges as istanbulChallenges,
+  dependencies as istanbulDependencies,
+} from '../content/source/istanbul-challenges';
+import istanbulReview from '../content/source/istanbul-rpg-review.json';
+import { parisChapter, parisPractice } from '../content/source/paris-missions';
+import { parisAdventure } from '../content/source/paris-story';
+import { parisDefinitions, units as parisUnits } from '../content/source/paris-lessons';
+import {
+  challenges as parisChallenges,
+  dependencies as parisDependencies,
+} from '../content/source/paris-challenges';
+import parisReview from '../content/source/paris-rpg-review.json';
+import { londonChapter, londonPractice } from '../content/source/london-missions';
+import { londonAdventure } from '../content/source/london-story';
+import { londonDefinitions, units as londonUnits } from '../content/source/london-lessons';
+import {
+  challenges as londonChallenges,
+  dependencies as londonDependencies,
+} from '../content/source/london-challenges';
+import londonReview from '../content/source/london-rpg-review.json';
+import { torontoChapter, torontoPractice } from '../content/source/toronto-missions';
+import { torontoAdventure } from '../content/source/toronto-story';
+import { torontoDefinitions, units as torontoUnits } from '../content/source/toronto-lessons';
+import {
+  challenges as torontoChallenges,
+  dependencies,
+} from '../content/source/toronto-challenges';
+import torontoReview from '../content/source/toronto-rpg-review.json';
+
 import { publicExercise } from '@lingoquest/offline-engine';
 import {
   chapter,
@@ -44,6 +153,21 @@ import { lisbonAdventure } from '../content/source/lisbon-story';
 import { lisbonDefinitions } from '../content/source/lisbon-lessons';
 import { lisbonPractice, lisbonChallenges } from '../content/source/lisbon-practice';
 import lisbonReview from '../content/source/lisbon-rpg-review.json';
+import { miamiChapter } from '../content/source/miami-missions';
+import { miamiAdventure } from '../content/source/miami-story';
+import { miamiFormalDefinitions } from '../content/source/miami-lessons';
+import { miamiPractice } from '../content/source/miami-practice';
+import { miamiChallengePools, miamiChallengeReviews } from '../content/source/miami-challenges';
+import miamiReview from '../content/source/miami-rpg-review.json';
+import { hongKongChapter } from '../content/source/hong-kong-missions';
+import { hongKongAdventure } from '../content/source/hong-kong-story';
+import { hongKongFormalDefinitions } from '../content/source/hong-kong-lessons';
+import { hongKongPractice } from '../content/source/hong-kong-practice';
+import {
+  hongKongChallengePools,
+  hongKongChallengeReviews,
+} from '../content/source/hong-kong-challenges';
+import hongKongReview from '../content/source/hong-kong-rpg-review.json';
 import { planScenarioPhrases } from '../packages/offline-engine/src/plan-scenario';
 import { teamScenarioPhrases } from '../packages/offline-engine/src/team-scenario';
 import { eventScenarioPhrases } from '../packages/offline-engine/src/event-scenario';
@@ -51,6 +175,7 @@ import { menuScenarioPhrases } from '../packages/offline-engine/src/scenario';
 import cartagenaReview from '../content/source/cartagena-rpg-review.json';
 import {
   formalDefinitions,
+  isRetainedChapterDefinition,
   teachingReferenceKey,
 } from '../packages/offline-engine/src/learning-prerequisites';
 import { canonicalLearningId } from '../packages/offline-engine/src/learning-registry';
@@ -102,9 +227,18 @@ function portableDefinitions(
     ...[...new Set(references.map(({ id }) => id))].flatMap((id) => {
       const definition = reviewed.get(id);
       if (local.has(id) || authored.has(id) || !definition) return [];
+      const { kind, labelEs, forms, examples } = definition;
+      const portable = {
+        id,
+        kind,
+        labelEs,
+        forms,
+        examples: examples.length ? examples : forms.map((en) => ({ en, es: labelEs })),
+      };
       const canonical = local.get(canonicalLearningId(id));
       if (
         canonical &&
+        !isRetainedChapterDefinition(chapter.id, portable) &&
         definition.forms.every((form) =>
           canonical.forms.some(
             (localForm) =>
@@ -114,16 +248,7 @@ function portableDefinitions(
         )
       )
         return [];
-      const { kind, labelEs, forms, examples } = definition;
-      return [
-        {
-          id,
-          kind,
-          labelEs,
-          forms,
-          examples: examples.length ? examples : forms.map((en) => ({ en, es: labelEs })),
-        },
-      ];
+      return [portable];
     }),
   ];
 }
@@ -171,7 +296,9 @@ export function adventureNpcPhrases({ chapter }: { chapter: TravelChapter }) {
                 ? teamScenarioPhrases(scenario)
                 : scenario.kind === 'plan'
                   ? planScenarioPhrases(scenario)
-                  : eventScenarioPhrases(scenario)
+                  : scenario.kind === 'event'
+                    ? eventScenarioPhrases(scenario)
+                    : []
             : []),
           ...steps.flatMap((step) =>
             step.type === 'exercise'
@@ -190,7 +317,6 @@ const homeAudit: RpgAdventureAudit = {
 };
 const homeChapter: TravelChapter = {
   ...chapter,
-  revision: 11,
   reviewedHomeCore: true,
   missions: [...chapter.missions, ...homeFoundationMissions],
 };
@@ -386,13 +512,299 @@ export const lisbonStory = {
   },
 };
 
+const miamiAudit: RpgAdventureAudit = {
+  ...miamiReview,
+  definitions: miamiFormalDefinitions,
+  challenges: miamiChallengeReviews,
+};
+export const miamiStory = {
+  chapter: miamiChapter,
+  adventure: miamiAdventure,
+  practice: miamiPractice,
+  supportingLessons: [],
+  challenges: miamiChallengePools,
+  audit: {
+    ...miamiAudit,
+    definitions: portableDefinitions(
+      miamiChapter,
+      miamiPractice,
+      courseUnits.find(({ id }) => id === 'u07')!.lessons.map(({ id }) => id),
+      miamiAudit,
+    ),
+  },
+};
+
+const hongKongAudit: RpgAdventureAudit = {
+  ...hongKongReview,
+  definitions: hongKongFormalDefinitions,
+  challenges: hongKongChallengeReviews,
+};
+export const hongKongStory = {
+  chapter: hongKongChapter,
+  adventure: hongKongAdventure,
+  practice: hongKongPractice,
+  supportingLessons: [],
+  challenges: hongKongChallengePools,
+  audit: {
+    ...hongKongAudit,
+    definitions: portableDefinitions(
+      hongKongChapter,
+      hongKongPractice,
+      courseUnits.find(({ id }) => id === 'u08')!.lessons.map(({ id }) => id),
+      hongKongAudit,
+    ),
+  },
+};
+
+export const torontoStory = {
+  chapter: torontoChapter,
+  adventure: torontoAdventure,
+  practice: torontoPractice,
+  supportingLessons: torontoUnits.map(({ lesson }) => lesson),
+  challenges: torontoChallenges,
+  audit: {
+    teaching: torontoReview.teaching,
+    assessments: torontoReview.assessments,
+    definitions: torontoDefinitions,
+    challenges: Object.fromEntries(
+      Object.entries(torontoReview.challenges).map(([id, digest]) => [
+        id,
+        { digest, requires: dependencies[id] },
+      ]),
+    ),
+  },
+};
+
+export const londonStory = {
+  chapter: londonChapter,
+  adventure: londonAdventure,
+  practice: londonPractice,
+  supportingLessons: londonUnits.map(({ lesson }) => lesson),
+  challenges: londonChallenges,
+  audit: {
+    teaching: londonReview.teaching,
+    assessments: londonReview.assessments,
+    definitions: londonDefinitions,
+    challenges: Object.fromEntries(
+      Object.entries(londonReview.challenges).map(([id, digest]) => [
+        id,
+        { digest, requires: londonDependencies[id] },
+      ]),
+    ),
+  },
+};
+
+export const antarcticaStory = {
+  chapter: antarcticaChapter,
+  adventure: antarcticaAdventure,
+  practice: antarcticaPractice,
+  supportingLessons: antarcticaUnits.map(({ lesson }) => lesson),
+  challenges: antarcticaChallenges,
+  audit: {
+    teaching: antarcticaReview.teaching,
+    assessments: antarcticaReview.assessments,
+    definitions: antarcticaDefinitions,
+    challenges: Object.fromEntries(
+      Object.entries(antarcticaReview.challenges).map(([id, digest]) => [
+        id,
+        { digest, requires: antarcticaDependencies[id] },
+      ]),
+    ),
+  },
+};
+
+export const capeTownStory = {
+  chapter: capeTownChapter,
+  adventure: capeTownAdventure,
+  practice: capeTownPractice,
+  supportingLessons: capeTownUnits.map(({ lesson }) => lesson),
+  challenges: capeTownChallenges,
+  audit: {
+    teaching: capeTownReview.teaching,
+    assessments: capeTownReview.assessments,
+    definitions: capeTownDefinitions,
+    challenges: Object.fromEntries(
+      Object.entries(capeTownReview.challenges).map(([id, digest]) => [
+        id,
+        { digest, requires: capeTownDependencies[id] },
+      ]),
+    ),
+  },
+};
+
+export const nairobiStory = {
+  chapter: nairobiChapter,
+  adventure: nairobiAdventure,
+  practice: nairobiPractice,
+  supportingLessons: nairobiUnits.map(({ lesson }) => lesson),
+  challenges: nairobiChallenges,
+  audit: {
+    teaching: nairobiReview.teaching,
+    assessments: nairobiReview.assessments,
+    definitions: nairobiDefinitions,
+    challenges: Object.fromEntries(
+      Object.entries(nairobiReview.challenges).map(([id, digest]) => [
+        id,
+        { digest, requires: nairobiDependencies[id] },
+      ]),
+    ),
+  },
+};
+
+export const wellingtonStory = {
+  chapter: wellingtonChapter,
+  adventure: wellingtonAdventure,
+  practice: wellingtonPractice,
+  supportingLessons: wellingtonUnits.map(({ lesson }) => lesson),
+  challenges: wellingtonChallenges,
+  audit: {
+    teaching: wellingtonReview.teaching,
+    assessments: wellingtonReview.assessments,
+    definitions: wellingtonDefinitions,
+    challenges: Object.fromEntries(
+      Object.entries(wellingtonReview.challenges).map(([id, digest]) => [
+        id,
+        { digest, requires: wellingtonDependencies[id] },
+      ]),
+    ),
+  },
+};
+
+export const sydneyStory = {
+  chapter: sydneyChapter,
+  adventure: sydneyAdventure,
+  practice: sydneyPractice,
+  supportingLessons: sydneyUnits.map(({ lesson }) => lesson),
+  challenges: sydneyChallenges,
+  audit: {
+    teaching: sydneyReview.teaching,
+    assessments: sydneyReview.assessments,
+    definitions: sydneyDefinitions,
+    challenges: Object.fromEntries(
+      Object.entries(sydneyReview.challenges).map(([id, digest]) => [
+        id,
+        { digest, requires: sydneyDependencies[id] },
+      ]),
+    ),
+  },
+};
+
+export const tokyoStory = {
+  chapter: tokyoChapter,
+  adventure: tokyoAdventure,
+  practice: tokyoPractice,
+  supportingLessons: tokyoUnits.map(({ lesson }) => lesson),
+  challenges: tokyoChallenges,
+  audit: {
+    teaching: tokyoReview.teaching,
+    assessments: tokyoReview.assessments,
+    definitions: tokyoDefinitions,
+    challenges: Object.fromEntries(
+      Object.entries(tokyoReview.challenges).map(([id, digest]) => [
+        id,
+        { digest, requires: tokyoDependencies[id] },
+      ]),
+    ),
+  },
+};
+
+export const singaporeStory = {
+  chapter: singaporeChapter,
+  adventure: singaporeAdventure,
+  practice: singaporePractice,
+  supportingLessons: singaporeUnits.map(({ lesson }) => lesson),
+  challenges: singaporeChallenges,
+  audit: {
+    teaching: singaporeReview.teaching,
+    assessments: singaporeReview.assessments,
+    definitions: singaporeDefinitions,
+    challenges: Object.fromEntries(
+      Object.entries(singaporeReview.challenges).map(([id, digest]) => [
+        id,
+        { digest, requires: singaporeDependencies[id] },
+      ]),
+    ),
+  },
+};
+
+export const cairoStory = {
+  chapter: cairoChapter,
+  adventure: cairoAdventure,
+  practice: cairoPractice,
+  supportingLessons: cairoUnits.map(({ lesson }) => lesson),
+  challenges: cairoChallenges,
+  audit: {
+    teaching: cairoReview.teaching,
+    assessments: cairoReview.assessments,
+    definitions: cairoDefinitions,
+    challenges: Object.fromEntries(
+      Object.entries(cairoReview.challenges).map(([id, digest]) => [
+        id,
+        { digest, requires: cairoDependencies[id] },
+      ]),
+    ),
+  },
+};
+
+export const istanbulStory = {
+  chapter: istanbulChapter,
+  adventure: istanbulAdventure,
+  practice: istanbulPractice,
+  supportingLessons: istanbulUnits.map(({ lesson }) => lesson),
+  challenges: istanbulChallenges,
+  audit: {
+    teaching: istanbulReview.teaching,
+    assessments: istanbulReview.assessments,
+    definitions: istanbulDefinitions,
+    challenges: Object.fromEntries(
+      Object.entries(istanbulReview.challenges).map(([id, digest]) => [
+        id,
+        { digest, requires: istanbulDependencies[id] },
+      ]),
+    ),
+  },
+};
+
+export const parisStory = {
+  chapter: parisChapter,
+  adventure: parisAdventure,
+  practice: parisPractice,
+  supportingLessons: parisUnits.map(({ lesson }) => lesson),
+  challenges: parisChallenges,
+  audit: {
+    teaching: parisReview.teaching,
+    assessments: parisReview.assessments,
+    definitions: parisDefinitions,
+    challenges: Object.fromEntries(
+      Object.entries(parisReview.challenges).map(([id, digest]) => [
+        id,
+        { digest, requires: parisDependencies[id] },
+      ]),
+    ),
+  },
+};
+
 type AuthoredAdventure =
+  | typeof antarcticaStory
+  | typeof capeTownStory
+  | typeof nairobiStory
+  | typeof wellingtonStory
+  | typeof sydneyStory
+  | typeof tokyoStory
+  | typeof singaporeStory
+  | typeof cairoStory
+  | typeof istanbulStory
+  | typeof parisStory
+  | typeof londonStory
+  | typeof torontoStory
   | typeof homeStory
   | typeof mexicoStory
   | typeof cartagenaStory
   | typeof cuscoStory
   | typeof salvadorStory
-  | typeof lisbonStory;
+  | typeof lisbonStory
+  | typeof miamiStory
+  | typeof hongKongStory;
 
 export function reviewedAdventure(story: AuthoredAdventure) {
   if (!('runtime' in story)) return story;
@@ -415,6 +827,7 @@ export const chapterAdventures = new Map<
     properNames?: string[];
     reuseAudioFrom?: string[];
     legacyNpcAudio?: true;
+    productionVoice?: true;
     identityDeclarations?: RpgAdventureAudit['definitions'];
   }
 >([
@@ -422,6 +835,7 @@ export const chapterAdventures = new Map<
     homeStory.chapter.id,
     {
       story: homeStory,
+      productionVoice: true,
       properNames: ['Ana', 'ULZ', 'ZUL'],
       phrases: [
         ...adventurePhrases(homeStory),
@@ -496,6 +910,198 @@ export const chapterAdventures = new Map<
         ...adventurePhrases(salvadorStory),
         ...chapterLessonPhrases([], salvadorStory.supportingLessons),
       ],
+    },
+  ],
+  [
+    miamiStory.chapter.id,
+    {
+      story: miamiStory,
+      productionVoice: true,
+      identityDeclarations: miamiFormalDefinitions,
+      properNames: [
+        'Miami',
+        'Lisbon',
+        'Hong Kong',
+        'Pérez Art Museum Miami',
+        'Oleta River State Park',
+        'Kim',
+        'Nico',
+        'Sam',
+        'Luz',
+        'Ana',
+        'Luis',
+        'Eva',
+        'Leo',
+      ],
+      phrases: adventurePhrases(miamiStory),
+    },
+  ],
+  [
+    hongKongStory.chapter.id,
+    {
+      story: hongKongStory,
+      productionVoice: true,
+      identityDeclarations: hongKongFormalDefinitions,
+      properNames: [
+        'Hong Kong',
+        'Kowloon',
+        'Central',
+        'MTR',
+        'Star Ferry',
+        'Toronto',
+        'Omar',
+        'Nina',
+        'Riley',
+        'Alex',
+        'Vera',
+        'Noah',
+        'Ari',
+        'Kai',
+        'Jo',
+        'Avery',
+        'Ali',
+      ],
+      phrases: adventurePhrases(hongKongStory),
+    },
+  ],
+  [
+    torontoChapter.id,
+    {
+      story: torontoStory,
+      productionVoice: true,
+      identityDeclarations: torontoDefinitions,
+      properNames: ['Toronto', 'Canada', 'T', 'A', 'B', 'C', 'D'],
+      phrases: adventurePhrases(torontoStory),
+    },
+  ],
+  [
+    antarcticaChapter.id,
+    {
+      story: antarcticaStory,
+      productionVoice: true,
+      identityDeclarations: antarcticaDefinitions,
+      properNames: ['Ushuaia', 'Antarctica'],
+      phrases: adventurePhrases(antarcticaStory),
+    },
+  ],
+  [
+    capeTownChapter.id,
+    {
+      story: capeTownStory,
+      productionVoice: true,
+      identityDeclarations: capeTownDefinitions,
+      properNames: ['Cape Town', 'Nairobi', 'Antarctica'],
+      phrases: adventurePhrases(capeTownStory),
+    },
+  ],
+  [
+    nairobiChapter.id,
+    {
+      story: nairobiStory,
+      productionVoice: true,
+      identityDeclarations: nairobiDefinitions,
+      properNames: ['Nairobi', 'Wellington', 'Cape Town', 'June', 'A', 'B'],
+      phrases: adventurePhrases(nairobiStory),
+    },
+  ],
+  [
+    wellingtonChapter.id,
+    {
+      story: wellingtonStory,
+      productionVoice: true,
+      identityDeclarations: wellingtonDefinitions,
+      properNames: [
+        'Wellington',
+        'Sam',
+        'Luz',
+        'Nairobi',
+        'C1',
+        'D1',
+        'T1',
+        'S1',
+        'V1',
+        'P1',
+        'R1',
+      ],
+      phrases: adventurePhrases(wellingtonStory),
+    },
+  ],
+  [
+    sydneyChapter.id,
+    {
+      story: sydneyStory,
+      productionVoice: true,
+      identityDeclarations: sydneyDefinitions,
+      properNames: ['Sydney', 'Bondi', 'Circular Quay', 'Sam', 'Luz', 'May', 'Mia', 'Leo'],
+      phrases: adventurePhrases(sydneyStory),
+    },
+  ],
+  [
+    tokyoChapter.id,
+    {
+      story: tokyoStory,
+      productionVoice: true,
+      identityDeclarations: tokyoDefinitions,
+      properNames: ['Tokyo', 'Sydney'],
+      phrases: adventurePhrases(tokyoStory),
+    },
+  ],
+  [
+    singaporeChapter.id,
+    {
+      story: singaporeStory,
+      productionVoice: true,
+      identityDeclarations: singaporeDefinitions,
+      properNames: ['Singapore', 'Tokyo', 'Ana', 'Ben'],
+      phrases: adventurePhrases(singaporeStory),
+    },
+  ],
+  [
+    cairoChapter.id,
+    {
+      story: cairoStory,
+      productionVoice: true,
+      identityDeclarations: cairoDefinitions,
+      properNames: ['Cairo', 'Egypt', 'Singapore', 'Ana', 'Ben'],
+      phrases: adventurePhrases(cairoStory),
+    },
+  ],
+  [
+    istanbulChapter.id,
+    {
+      story: istanbulStory,
+      productionVoice: true,
+      identityDeclarations: istanbulDefinitions,
+      properNames: ['Istanbul', 'Bosphorus', 'Cairo', 'BQ'],
+      phrases: adventurePhrases(istanbulStory),
+    },
+  ],
+  [
+    parisChapter.id,
+    {
+      story: parisStory,
+      productionVoice: true,
+      identityDeclarations: parisDefinitions,
+      properNames: ['Paris', 'Istanbul'],
+      phrases: adventurePhrases(parisStory),
+    },
+  ],
+  [
+    londonChapter.id,
+    {
+      story: londonStory,
+      productionVoice: true,
+      identityDeclarations: londonDefinitions,
+      properNames: [
+        'London',
+        'Holborn',
+        'Bank',
+        'Liverpool Street',
+        'Oxford Circus',
+        'Bond Street',
+        'Central',
+      ],
+      phrases: adventurePhrases(londonStory),
     },
   ],
 ]);

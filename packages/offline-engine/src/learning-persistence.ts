@@ -1,5 +1,11 @@
 import { z } from 'zod';
-import { answerOutcomeSchema, learningErrorSchema } from '@lingoquest/contracts';
+import { migrateTorontoEvidence } from './toronto-core7';
+import {
+  answerOutcomeSchema,
+  attemptSchema,
+  equivalentAnswerText,
+  learningErrorSchema,
+} from '@lingoquest/contracts';
 import {
   courseExerciseSchema,
   lessonSchema,
@@ -10,9 +16,13 @@ import {
 } from '@lingoquest/course-pack';
 import { chapter, travelLesson } from './home-content';
 import type { CourseData, CourseLesson, OfflineState } from './index';
+import { reviewRecommendations } from '../../../content/source/prerequisites/hong-kong-recommendations';
+import { core22Traveler, supersededHongKongReview } from './hong-kong-review-revision';
 import { lisbonRevision20Words } from '../../../content/source/prerequisites/lisbon-identities';
 import {
   emptyUnifiedLearning,
+  projectIstanbulEvidence,
+  learningEvidenceOutcome,
   type LearningEvidence,
   type LegacyLearningSchedule,
 } from './learning-evidence';
@@ -31,7 +41,7 @@ import { studyMaterialVersion } from './study-learning';
 import { travelPracticeStep } from './travel-review';
 import type { TravelChapter, TravelExerciseStep } from './travel-content';
 
-type LegacyState = Pick<OfflineState, 'mastery' | 'travelLearning'> &
+type LegacyState = Pick<OfflineState, 'mastery' | 'travelLearning' | 'attempts'> &
   Partial<Pick<OfflineState, 'unifiedLearning'>>;
 
 const challengeRunHistorySchema = z.object({
@@ -113,11 +123,149 @@ function migrateLisbonWordEvidence(event: LearningEvidence): LearningEvidence {
   };
 }
 
+const hongKongRevision20Credit = new Map([
+  ['hong-kong-confirm-rank-fact', 'grammar.hong_kong_superlatives'],
+  ['hong-kong-confirm-interview-fact', 'pattern.hong-kong.volunteer-interest'],
+]);
+
+function removeWrittenTarget(event: LearningEvidence, affected: string): LearningEvidence {
+  const targets = event.targets.filter(
+    ({ targetId, dimension }) =>
+      targetId !== affected || (dimension !== 'grammar_production' && dimension !== 'writing'),
+  );
+  return targets.length === event.targets.length
+    ? event
+    : {
+        ...event,
+        previousIdentity: event.previousIdentity ?? {
+          targets: event.targets,
+          teaches: event.teaches,
+        },
+        targets,
+      };
+}
+
+function migrateHongKongReviewEvidence(event: LearningEvidence): LearningEvidence {
+  const affected = hongKongRevision20Credit.get(event.exerciseId);
+  return affected &&
+    event.materialVersion === 'new-york:20' &&
+    event.activity === 'answer' &&
+    learningEvidenceOutcome(event) === 'target'
+    ? removeWrittenTarget(event, affected)
+    : event;
+}
+
+const luzRecommendationsRejectedByCore21 = [
+  'I recommend a taxi because it has room for two bags and step-free access.',
+  'I recommend a taxi because it has room for two bags and has step-free access.',
+  'I recommend the taxi because it has room for two bags and step-free access.',
+  'I recommend a taxi because it has step-free access and room for two bags.',
+] as const;
+
+function matchesRejectedAttempt(
+  attempt: OfflineState['attempts'][string] | undefined,
+  event: LearningEvidence,
+  models: readonly string[],
+) {
+  if (
+    !attempt ||
+    attempt.result.outcome !== event.outcome ||
+    attempt.result.errorType !== event.error
+  )
+    return false;
+  try {
+    const { clientAttemptId, lessonId, exerciseId, answer } = attemptSchema.parse(
+      JSON.parse(attempt.fingerprint),
+    );
+    const { text } = answer;
+    return (
+      clientAttemptId === event.id &&
+      lessonId === event.materialId &&
+      exerciseId === event.exerciseId &&
+      !!text &&
+      !/[?¿]/.test(text.normalize('NFKC')) &&
+      models.some((model) => equivalentAnswerText(text, model))
+    );
+  } catch {
+    return false;
+  }
+}
+
+// Pinned to the Core 23 answer sets by the upgrade tests.
+// Las pruebas de actualización fijan estas respuestas a las del núcleo 23.
+const core23ReviewModels = {
+  Riley: reviewRecommendations('Riley'),
+  Vera: reviewRecommendations('Vera'),
+};
+
+function migrateHongKongRecommendationEvidence(
+  evidence: readonly LearningEvidence[],
+  attempts: OfflineState['attempts'],
+) {
+  const selectedLuz = new Set<'story' | 'study'>();
+  return evidence.map((event) => {
+    const { source, activity, exerciseId, materialVersion, practiceKey, outcome } = event;
+    const attempt = Object.hasOwn(attempts, event.id) ? attempts[event.id] : undefined;
+    if (materialVersion === 'new-york:22') {
+      const traveler = core22Traveler(exerciseId);
+      const target = 'pattern.hong-kong.route-recommendation';
+      if (
+        traveler &&
+        activity === 'answer' &&
+        (source === 'remediation' || source === 'review') &&
+        event.materialId === 'u08_l03' &&
+        event.contextId === exerciseId.replace('hong-kong-', 'new-york.') &&
+        event.format === 'short_text' &&
+        outcome === 'incorrect' &&
+        !event.error &&
+        event.errors?.includes('hong_kong_rank_fact') &&
+        event.targets.length === 1 &&
+        event.targets[0].targetId === target &&
+        event.targets[0].dimension === 'writing' &&
+        matchesRejectedAttempt(attempt, event, core23ReviewModels[traveler])
+      )
+        return removeWrittenTarget(event, target);
+      return event;
+    }
+    if (
+      materialVersion !== 'new-york:21' ||
+      activity !== 'answer' ||
+      (source !== 'story' && source !== 'study')
+    )
+      return event;
+    if (exerciseId === 'hong-kong-choose-traveler' && outcome === 'target') {
+      if (practiceKey === 'hong-kong-best-route.choose-traveler.luz') selectedLuz.add(source);
+      else selectedLuz.delete(source);
+    }
+    if (exerciseId !== 'hong-kong-recommend') return event;
+    if (outcome === 'target') selectedLuz.delete(source);
+    if (
+      !selectedLuz.has(source) ||
+      outcome !== 'context_mismatch' ||
+      event.error !== 'hong_kong_rank_fact' ||
+      event.contextId !== 'new-york.recommend' ||
+      !matchesRejectedAttempt(attempt, event, luzRecommendationsRejectedByCore21)
+    )
+      return event;
+    return removeWrittenTarget(event, 'grammar.hong_kong_superlatives');
+  });
+}
+
 export function migrateUnifiedLearning(state: LegacyState): OfflineState['unifiedLearning'] {
   if (state.unifiedLearning)
     return {
       ...state.unifiedLearning,
-      evidence: state.unifiedLearning.evidence.map(migrateLisbonWordEvidence),
+      evidence: migrateHongKongRecommendationEvidence(
+        state.unifiedLearning.evidence.map((event) =>
+          migrateTorontoEvidence(
+            migrateHongKongReviewEvidence(
+              migrateLisbonWordEvidence(projectIstanbulEvidence(event)),
+            ),
+            state.attempts,
+          ),
+        ),
+        state.attempts,
+      ),
     };
   const schedules = new Map<string, LegacyLearningSchedule>();
   const remember = (candidate: LegacyLearningSchedule) => {
@@ -237,6 +385,7 @@ const archivedPracticeSchema = stepSchema
     requires: z.array(referenceSchema).min(1).max(150),
     targets: rpgAssessmentTargetsSchema.optional(),
     answerEvidence: rpgAnswerEvidenceSchema.optional(),
+    errorTargets: z.record(learningErrorSchema, rpgAssessmentTargetsSchema).optional(),
   })
   .strict();
 const chapterArchiveEntrySchema = z
@@ -376,6 +525,7 @@ export function archivedChapterReviews(state: OfflineState) {
       const practice = parsed.data.practice.flatMap(({ step, digest }): ChapterPractice[] => {
         const lesson = byId.get(step.lessonId);
         return lesson &&
+          !supersededHongKongReview(step.id, version) &&
           exactRpgAssessment(step, reviewedDefinitions) &&
           rpgAssessmentDigest(step) === digest
           ? [{ step, lesson, version, chapterId, definitions, reviewedDigest: digest }]

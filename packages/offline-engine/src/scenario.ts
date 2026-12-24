@@ -14,6 +14,8 @@ import {
   type ScenarioTurn,
   type TeamScenarioDefinition,
   type PlanScenarioDefinition,
+  type RouteScenarioDefinition,
+  type PreparationScenarioDefinition,
 } from '@lingoquest/course-pack';
 import { unifiedMasteryKey, type UnifiedEvidenceTarget } from './learning-evidence';
 import {
@@ -33,6 +35,18 @@ import {
   planScenarioStateSchema,
   type PlanScenarioState,
 } from './plan-scenario';
+import {
+  evaluatePreparationTurn,
+  preparationScenarioStateSchema,
+  startPreparationScenario,
+  type PreparationScenarioState,
+} from './preparation-scenario';
+import {
+  evaluateRouteTurn,
+  routeScenarioStateSchema,
+  startRouteScenario,
+  type RouteScenarioState,
+} from './route-scenario';
 import { parseScenarioLanguage } from './scenario-language';
 import type { LearningError } from './travel-learning';
 
@@ -46,6 +60,7 @@ export type {
   MenuScenarioTurn,
   EventScenarioDefinition,
   TeamScenarioDefinition,
+  PreparationScenarioDefinition,
   ScenarioTurn,
 } from '@lingoquest/course-pack';
 
@@ -78,11 +93,14 @@ export const scenarioStateSchema = z.union([
   eventScenarioStateSchema,
   teamScenarioStateSchema,
   planScenarioStateSchema,
+  preparationScenarioStateSchema,
+  routeScenarioStateSchema,
 ]);
 export type MenuScenarioState = z.infer<typeof menuScenarioStateSchema>;
 export type ScenarioState = z.infer<typeof scenarioStateSchema>;
 export type ScenarioReply = z.infer<typeof scenarioReplySchema>;
 export interface ScenarioVerdict {
+  model?: string;
   outcome: AnswerOutcome;
   evidenceContext?: string;
   feedbackEs?: string;
@@ -98,6 +116,8 @@ export function startScenario(definition: MenuScenarioDefinition): MenuScenarioS
 export function startScenario(definition: EventScenarioDefinition): EventScenarioState;
 export function startScenario(definition: TeamScenarioDefinition): TeamScenarioState;
 export function startScenario(definition: PlanScenarioDefinition): PlanScenarioState;
+export function startScenario(definition: PreparationScenarioDefinition): PreparationScenarioState;
+export function startScenario(definition: RouteScenarioDefinition): RouteScenarioState;
 export function startScenario(definition: ScenarioDefinition): ScenarioState;
 export function startScenario(definition: ScenarioDefinition): ScenarioState {
   const identity = { scenarioId: definition.id, definitionDigest: rpgScenarioDigest(definition) };
@@ -105,6 +125,10 @@ export function startScenario(definition: ScenarioDefinition): ScenarioState {
     return startTeamScenario(definition, identity);
   if ('kind' in definition && definition.kind === 'plan')
     return startPlanScenario(definition, identity);
+  if ('kind' in definition && definition.kind === 'route')
+    return startRouteScenario(definition, identity);
+  if ('kind' in definition && definition.kind === 'preparation')
+    return startPreparationScenario(definition, identity);
   if ('kind' in definition)
     return {
       ...identity,
@@ -631,11 +655,29 @@ export function evaluateScenarioTurn(
   )
     return evaluatePlanTurn(definition, state, turn, input, personId);
   if (
+    'kind' in definition &&
+    definition.kind === 'preparation' &&
+    'kind' in state &&
+    state.kind === 'preparation' &&
+    turn.action === 'preparation'
+  )
+    return evaluatePreparationTurn(definition, state, turn, input, personId);
+  if (
+    'kind' in definition &&
+    definition.kind === 'route' &&
+    'kind' in state &&
+    state.kind === 'route' &&
+    turn.action === 'route'
+  )
+    return evaluateRouteTurn(definition, state, turn, input, personId);
+  if (
     !('kind' in definition) &&
     !('kind' in state) &&
     !('focusEventIds' in turn) &&
     turn.action !== 'team' &&
-    turn.action !== 'plan'
+    turn.action !== 'plan' &&
+    turn.action !== 'preparation' &&
+    turn.action !== 'route'
   )
     return evaluateMenuTurn(definition, state, turn, input);
   return { verdict: { outcome: 'ungradable' } };

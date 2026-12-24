@@ -5,11 +5,14 @@ import {
   click,
   exact,
   enterApp,
+  initialChapterTimeout,
   readyOfflineShell,
   state,
   openPlacement,
   openLessons,
   capture,
+  learnFirstPerson,
+  readPlazaExample,
 } from './helpers';
 
 test('first launch has one start button for the adventure and an optional assessment', async ({
@@ -20,7 +23,7 @@ test('first launch has one start button for the adventure and an optional assess
   await page.goto('/');
   const start = page.getByRole('button', exact('Comenzar mi aventura'));
   const assess = page.getByRole('button', exact('Ya sé algo de inglés'));
-  await expect(start).toBeVisible();
+  await expect(start).toBeVisible({ timeout: initialChapterTimeout });
   await expect(assess).toBeVisible();
   await expect(page.getByRole('button', exact('Empezar mi viaje'))).toHaveCount(0);
   const [first, second] = await Promise.all([start.boundingBox(), assess.boundingBox()]);
@@ -35,10 +38,11 @@ test('first launch has one start button for the adventure and an optional assess
   await expect(start).toBeVisible();
   await start.click();
   await click(page, 'Honduras');
-  await expect(page.getByRole('heading', exact('¿Cómo te llamas?'))).toBeVisible();
-  await page.getByRole('textbox', exact('Tu nombre')).fill('Amaya');
-  await click(page, 'Guardar y continuar');
   await expect(page.getByTestId('story-scene-plaza')).toBeVisible();
+  await page.getByTestId('story-guide-target').click();
+  await page.getByTestId('story-choice-introduce-yourself').click();
+  await readPlazaExample(page, 'Hi');
+  await learnFirstPerson(page, 'Amaya');
   expect(await state(page)).toMatchObject({
     user: { name: 'Explorador' },
     travel: { country: 'HN', practiceName: 'Amaya' },
@@ -50,7 +54,9 @@ test('placement from the welcome evaluates travel listening and jumps to the rec
   context,
 }) => {
   await page.goto('/');
-  await expect(page.getByRole('button', exact('Ya sé algo de inglés'))).toBeVisible();
+  await expect(page.getByRole('button', exact('Ya sé algo de inglés'))).toBeVisible({
+    timeout: initialChapterTimeout,
+  });
   await readyOfflineShell(page, context);
   await click(page, 'Ya sé algo de inglés');
   await expect(page.getByRole('heading', exact('¿Desde dónde viajas?'))).toBeVisible();

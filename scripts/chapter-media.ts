@@ -89,6 +89,106 @@ const storyImages = new Map<string, Record<string, URL>>([
     },
   ],
   [
+    'miami',
+    {
+      'miami-photo-table': new URL('miami-photo-table.jpg', chapterArt),
+      'miami-picnic': new URL('miami-picnic.jpg', chapterArt),
+      'portrait-sam': new URL('journal/story-sam-portrait.png', mobileAssets),
+      'portrait-luz': new URL('journal/story-luz-portrait.png', mobileAssets),
+    },
+  ],
+  [
+    'australia',
+    {
+      'portrait-sam': new URL('journal/story-sam-portrait.png', mobileAssets),
+      'portrait-luz': new URL('journal/story-luz-portrait.png', mobileAssets),
+    },
+  ],
+  [
+    'antarctica',
+    {
+      'portrait-sam': new URL('journal/story-sam-portrait.png', mobileAssets),
+      'portrait-luz': new URL('journal/story-luz-portrait.png', mobileAssets),
+    },
+  ],
+  [
+    'south-africa',
+    {
+      'portrait-sam': new URL('journal/story-sam-portrait.png', mobileAssets),
+      'portrait-luz': new URL('journal/story-luz-portrait.png', mobileAssets),
+    },
+  ],
+  [
+    'kenya',
+    {
+      'portrait-sam': new URL('journal/story-sam-portrait.png', mobileAssets),
+      'portrait-luz': new URL('journal/story-luz-portrait.png', mobileAssets),
+    },
+  ],
+  [
+    'new-zealand',
+    {
+      'portrait-sam': new URL('journal/story-sam-portrait.png', mobileAssets),
+      'portrait-luz': new URL('journal/story-luz-portrait.png', mobileAssets),
+    },
+  ],
+  [
+    'tokyo',
+    {
+      'portrait-sam': new URL('journal/story-sam-portrait.png', mobileAssets),
+      'portrait-luz': new URL('journal/story-luz-portrait.png', mobileAssets),
+    },
+  ],
+  [
+    'singapore',
+    {
+      'portrait-sam': new URL('journal/story-sam-portrait.png', mobileAssets),
+      'portrait-luz': new URL('journal/story-luz-portrait.png', mobileAssets),
+    },
+  ],
+  [
+    'cairo',
+    {
+      'portrait-sam': new URL('journal/story-sam-portrait.png', mobileAssets),
+      'portrait-luz': new URL('journal/story-luz-portrait.png', mobileAssets),
+    },
+  ],
+  [
+    'rome',
+    {
+      'portrait-sam': new URL('journal/story-sam-portrait.png', mobileAssets),
+      'portrait-luz': new URL('journal/story-luz-portrait.png', mobileAssets),
+    },
+  ],
+  [
+    'paris',
+    {
+      'portrait-sam': new URL('journal/story-sam-portrait.png', mobileAssets),
+      'portrait-luz': new URL('journal/story-luz-portrait.png', mobileAssets),
+    },
+  ],
+  [
+    'london',
+    {
+      'portrait-sam': new URL('journal/story-sam-portrait.png', mobileAssets),
+      'portrait-luz': new URL('journal/story-luz-portrait.png', mobileAssets),
+    },
+  ],
+  [
+    'toronto',
+    {
+      'portrait-sam': new URL('journal/story-sam-portrait.png', mobileAssets),
+      'portrait-luz': new URL('journal/story-luz-portrait.png', mobileAssets),
+    },
+  ],
+  [
+    'new-york',
+    {
+      'portrait-sam': new URL('journal/story-sam-portrait.png', mobileAssets),
+      'portrait-luz': new URL('journal/story-luz-portrait.png', mobileAssets),
+    },
+  ],
+  [
     'brazil',
     {
       'salvador-kitchen': new URL('salvador-kitchen.jpg', chapterArt),

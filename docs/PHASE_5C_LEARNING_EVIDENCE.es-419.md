@@ -39,3 +39,27 @@ Las pistas, traducciones, transcripciones, modelos, apoyos, palabras para ordena
 ## Práctica oral
 
 Android permite grabar una frase en el dispositivo para escucharla y compararla. El servicio opcional de voz de Android o del navegador devuelve las palabras reconocidas. La app compara esas palabras con el ejemplo visible o con el criterio previsto para la presentación. El registro distingue el resultado sobre el contenido reconocido de la existencia de una grabación. El texto y el audio quedan fuera del registro. La interfaz muestra la transcripción y los comentarios sobre el contenido por separado de la reproducción. La calidad de la pronunciación y la comunicación espontánea quedan sin verificar y requieren una evaluación adecuada. [Interfaz oral](../apps/mobile/src/features/SpeakingPractice.tsx) · [Evidencia oral local](../packages/offline-engine/src/speech-learning.ts)
+
+## Alcance de una respuesta y una salida
+
+Usa `answerEvidence` cuando las alternativas correctas demuestren objetivos distintos. Limita `communication_only` a comunicación escrita si el objetivo requiere ambas estructuras. El error gramatical sigue pendiente hasta una demostración independiente en otro caso. Al ajustar objetivos sin sustento conserva intento, fecha, material, resultado original y `previousIdentity`. Registra exposición, primer éxito, reevaluación con otra versión y retención diferida aparte de los ensayos. Repetir una tarea expuesta no acredita independencia. [Ejemplos de Toronto](PHASE_5D_TORONTO_VALIDATION.es-419.md)
+
+## Evidencia de una tarea mixta
+
+Evalúa por separado los hechos, la forma solicitada y el resultado comunicativo. Usa combinaciones compartidas de palabras y estructuras enseñadas según su contexto. Compara la respuesta completa con la ruta guardada. Un error de forma comprobado afecta el objetivo gramatical correspondiente. Un dato equivocado afecta la dimensión pertinente de la tarea. Ninguno acredita la tarea completa. Si se comprueban ambos, registra solo hallazgos respaldados. El evento actual admite un solo error y prioriza una corrección de forma demostrable. Si el mensaje no se reconoce, solicita una aclaración sin asignar un diagnóstico.
+
+Usa el mismo mecanismo para seleccionar objetivos en respuestas comunes, repasos y viajes. Distingue la comunicación escrita de la producción independiente. Por ejemplo, preguntar qué salida usar cumple una función útil sin demostrar el orden del sujeto y el verbo conjugado en una interrogativa indirecta. Comprueba el resultado efectivo guardado y la respuesta visible.
+
+Para una revisión inmutable, corrige únicamente contextos recuperables con huella de envío, actividad, material, versión y resultado coincidentes. Conserva el intento y el resultado original. Guarda los objetivos anteriores y los campos diagnósticos modificados en `previousIdentity`. Retira las cargas refutadas sin otorgar aciertos independientes. Comprueba que repetir la migración e importar la copia sean operaciones idempotentes. Conserva el historial ambiguo para una nueva confirmación.
+
+## Evidencia de respuestas equivalentes y formas no demostradas
+
+En todos los capítulos posteriores de B1 y B2, aplica la **equivalencia semántica** al evaluar. Dos componentes revisados en distinto orden reciben los mismos objetivos y resultados cuando conservan sus hechos, referentes, función y sentido. Aplica los mismos criterios de independencia en ambos órdenes. Guarda las palabras que escribió el estudiante. El orden por sí solo nunca debe aumentar el contador de errores.
+
+**No demostrar una forma no es un error gramatical.** Una oración válida como *Artists work with wood* puede aportar evidencia de escritura mediante `communication_only`. No aporta el objetivo `grammar_production`. Conserva el dominio gramatical adquirido, los errores pendientes y el apoyo recibido. Exige un defecto observable para diagnosticar un error de orden o flexión. *Artists who they work with wood* sí aporta esa evidencia. Mantén las respuestas inciertas como `ungradable`. Si la reconstrucción demuestra que un diagnóstico anterior era falso, conserva el resultado original y su identidad previa sin conceder aciertos retroactivos.
+
+## El Cairo, instrucciones en orden y evidencia histórica
+
+El núcleo 8 conserva `pattern.cairo.sequence` para transmitir dos acciones en orden con *tell*. El núcleo 7 ya acreditaba acciones coordinadas y paráfrasis cronológicas. Ambas demuestran la habilidad general. Un acierto guardado no identifica qué conector específico puede usar la persona sin apoyo. No se necesita migrar, volver a calificar ni crear aciertos. Conserva el material original, el contexto, las ayudas y la respuesta. Exige una nueva producción independiente para acreditar una forma más específica en el futuro. Se mantienen las protecciones de Estambul.
+
+Una ruta, un destinatario, un orden o una prohibición incorrectos afectan solo la escritura. Un error comprobado de infinitivo o concordancia afecta solo la gramática. Un infinitivo separado puede comunicar sin resolver la forma convencional pendiente. La práctica guiada apoya una corrección específica. La confirmación independiente usa otra tarea. Consulta los [registros de antes y después](PHASE_5D_CAIRO_VALIDATION.corrections.tsv).

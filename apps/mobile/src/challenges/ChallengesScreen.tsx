@@ -28,11 +28,50 @@ import {
   X,
 } from 'lucide-react-native';
 import type { Answer, RunView } from '@lingoquest/contracts';
+import { route } from '@lingoquest/offline-engine';
 import { api } from '../lib/api';
+
+import { useChapterAudio } from '../travel/useChapterAudio';
+import { PlaybackSpeedControl } from '../features/PlaybackSpeedControl';
+
+function ChallengeReading({
+  chapterId,
+  phrase,
+  listenFirst,
+  passageStyle,
+}: {
+  chapterId: string;
+  phrase: string;
+  listenFirst: boolean;
+  passageStyle: React.ComponentProps<typeof Text>['style'];
+}) {
+  const [showText, setShowText] = useState(!listenFirst);
+  const { play, speechMessage, speed } = useChapterAudio(chapterId, phrase);
+  return (
+    <>
+      <Action
+        secondary
+        label="Escuchar la lectura"
+        onPress={() => void play(phrase, { purpose: 'challenge', characterId: 'narrator' })}
+      />
+      <PlaybackSpeedControl speed={speed} />
+      {listenFirst && (
+        <Action
+          secondary
+          label={showText ? 'Ocultar el aviso' : 'Leer el aviso'}
+          onPress={() => setShowText(!showText)}
+        />
+      )}
+      {showText && <Text style={passageStyle}>{phrase}</Text>}
+      {speechMessage && <Text>{speechMessage}</Text>}
+    </>
+  );
+}
 
 type GameType = 'grammar_rush' | 'cloze_battle' | 'reading_quest';
 type Track = {
   id: string;
+  chapterId?: string;
   titleEs: string;
   descriptionEs: string;
   requiredUnitId: string;
@@ -85,6 +124,8 @@ function errorText(error: unknown) {
 function clock(seconds: number) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 }
+const chapterName = (id: string) =>
+  route.find((destination) => destination.id === id)?.name ?? 'el capítulo';
 function Action({
   label,
   onPress,
@@ -166,7 +207,7 @@ export function ChallengesScreen({
   onLearn,
   onRefresh,
 }: {
-  onLearn: () => void;
+  onLearn: (chapterId?: string) => void;
   onRefresh: () => void;
 }) {
   const { colors: C, tone } = useTheme();
@@ -241,7 +282,9 @@ export function ChallengesScreen({
   }, []);
   function openTrack(selectedTrack: Track) {
     if (
-      (!selectedTrack.unlocked && selectedTrack.id !== 'present_simple') ||
+      (!selectedTrack.unlocked &&
+        !selectedTrack.chapterId &&
+        selectedTrack.id !== 'present_simple') ||
       selectedTrack.available === false
     )
       return;
@@ -397,8 +440,8 @@ export function ChallengesScreen({
         <JournalLeaf compact kind="notebook" style={s.notice}>
           <BookOpen color={C.teal} size={19} />
           <Text style={s.noticeText}>
-            La primera postal tiene tres niveles de viaje. Los retos del curso A1–A2 se abren al
-            completar las lecciones relacionadas.
+            Los desafíos de viaje y del curso A1–A2 se abren al practicar sin ayuda lo aprendido en
+            las lecciones relacionadas.
           </Text>
         </JournalLeaf>
         {error ? <ErrorBox message={error} retry={() => void loadTracks()} /> : null}
@@ -460,7 +503,9 @@ export function ChallengesScreen({
                       ? 'Requisitos de práctica completos'
                       : item.needsEvidence
                         ? 'Falta práctica sin ayuda'
-                        : `${item.completedLessons} de ${item.requiredLessons} ${item.id === 'present_simple' ? 'lecciones' : 'misiones'} necesarias`}
+                        : item.chapterId
+                          ? 'Enseñanza pendiente'
+                          : `${item.completedLessons} de ${item.requiredLessons} ${item.id === 'present_simple' ? 'lecciones' : 'misiones'} necesarias`}
                   </Text>
                 </JournalLeaf>
                 <Text style={s.previewCopy}>
@@ -470,24 +515,29 @@ export function ChallengesScreen({
                       ? 'Practica a tu ritmo, sin conexión.'
                       : item.needsEvidence
                         ? 'Repasa las lecciones relacionadas y prueba responder sin pistas.'
-                        : item.id === 'present_simple'
-                          ? 'Completa las primeras dos unidades del curso A1–A2 para practicar.'
-                          : 'Completa las tres misiones de La primera postal para abrir estas pruebas.'}
+                        : item.chapterId
+                          ? `Estudia las formas de ${chapterName(item.chapterId)} para preparar estos retos.`
+                          : item.id === 'present_simple'
+                            ? 'Completa las primeras dos unidades del curso A1–A2 para practicar.'
+                            : 'Completa las tres misiones de La primera postal para abrir estas pruebas.'}
                 </Text>
                 <Action
                   label={
-                    item.id === 'present_simple' && item.available !== false
-                      ? 'Ver los 13 niveles del curso'
-                      : item.available
-                        ? item.unlocked
-                          ? 'Explorar práctica'
-                          : item.needsEvidence
-                            ? 'Practica sin ayuda primero'
-                            : 'Completa las misiones primero'
-                        : 'En preparación'
+                    item.chapterId
+                      ? `Ver los desafíos de ${chapterName(item.chapterId)}`
+                      : item.id === 'present_simple' && item.available !== false
+                        ? 'Ver los 13 niveles del curso'
+                        : item.available
+                          ? item.unlocked
+                            ? 'Explorar práctica'
+                            : item.needsEvidence
+                              ? 'Practica sin ayuda primero'
+                              : 'Completa las misiones primero'
+                          : 'En preparación'
                   }
                   disabled={
-                    item.available === false || (item.id !== 'present_simple' && !item.unlocked)
+                    item.available === false ||
+                    (!item.chapterId && item.id !== 'present_simple' && !item.unlocked)
                   }
                   secondary
                   onPress={() => openTrack(item)}
@@ -496,7 +546,7 @@ export function ChallengesScreen({
             ))}
           </View>
         )}
-        <Pressable accessibilityRole="button" style={s.learnLink} onPress={onLearn}>
+        <Pressable accessibilityRole="button" style={s.learnLink} onPress={() => onLearn()}>
           <BookOpen color={C.teal} size={19} />
           <Text style={s.link}>Prefiero seguir aprendiendo</Text>
           <ArrowRight size={17} color={C.teal} />
@@ -549,7 +599,9 @@ export function ChallengesScreen({
             <Text style={s.noticeText}>
               {track?.needsEvidence
                 ? 'Intenta responder sin ayuda en las lecciones relacionadas para abrir estos retos.'
-                : `Completa primero las ${Math.max(0, (track?.requiredLessons ?? 4) - (track?.completedLessons ?? 0))} lecciones relacionadas para abrir estos retos.`}
+                : track?.chapterId
+                  ? `Repasa en ${chapterName(track.chapterId)} las formas que se usan en estas pruebas.`
+                  : `Completa primero las ${Math.max(0, (track?.requiredLessons ?? 4) - (track?.completedLessons ?? 0))} lecciones relacionadas para abrir estos retos.`}
             </Text>
           </JournalLeaf>
         )}
@@ -614,7 +666,7 @@ export function ChallengesScreen({
                           ? 'En preparación'
                           : item.needsEvidence
                             ? 'Practica sin ayuda'
-                            : track?.id === 'present_simple'
+                            : track?.id === 'present_simple' || track?.chapterId
                               ? 'Completa las lecciones'
                               : 'Completa el capítulo'
                         : item.level > 10
@@ -634,6 +686,13 @@ export function ChallengesScreen({
             los retos se guardan en este dispositivo.
           </Text>
         </View>
+        {track?.chapterId && (
+          <Action
+            label={`Estudiar en ${chapterName(track.chapterId)}`}
+            onPress={() => onLearn(track.chapterId)}
+            secondary
+          />
+        )}
       </View>
     );
 
@@ -707,7 +766,7 @@ export function ChallengesScreen({
             label="Volver a aprender"
             secondary
             disabled={busy}
-            onPress={onLearn}
+            onPress={() => onLearn(track?.chapterId)}
             icon={false}
           />
         </JournalLeaf>
@@ -805,8 +864,36 @@ export function ChallengesScreen({
             {run.question.passage && (
               <JournalLeaf compact kind="postcard" style={s.passage}>
                 <JournalArt source={illustrations.writing} aspectRatio={4.8} />
-                <SmallLabel>LEE CON ATENCIÓN</SmallLabel>
-                <Text style={s.passageText}>{run.question.passage}</Text>
+                <SmallLabel>
+                  {['singapore-reading-2', 'sydney-reading-0'].includes(run.question.id)
+                    ? 'ESCUCHA O LEE EL AVISO'
+                    : 'LEE CON ATENCIÓN'}
+                </SmallLabel>
+                {/^(singapore|tokyo|sydney|wellington|nairobi|cape)-reading-/.test(
+                  run.question.id,
+                ) ? (
+                  <ChallengeReading
+                    chapterId={
+                      run.question.id.startsWith('sydney-')
+                        ? 'australia'
+                        : run.question.id.startsWith('cape-')
+                          ? 'south-africa'
+                          : run.question.id.startsWith('nairobi-')
+                            ? 'kenya'
+                            : run.question.id.startsWith('wellington-')
+                              ? 'new-zealand'
+                              : run.question.id.split('-')[0]
+                    }
+                    key={run.question.id}
+                    phrase={run.question.passage}
+                    listenFirst={['singapore-reading-2', 'sydney-reading-0'].includes(
+                      run.question.id,
+                    )}
+                    passageStyle={s.passageText}
+                  />
+                ) : (
+                  <Text style={s.passageText}>{run.question.passage}</Text>
+                )}
               </JournalLeaf>
             )}
             <Text style={s.questionPrompt}>{run.question.promptEs}</Text>
@@ -979,7 +1066,11 @@ export function ChallengesScreen({
             }}
           />
           <Action label="Explorar otros niveles" secondary onPress={returnToTrack} />
-          <Pressable accessibilityRole="button" style={s.learnLink} onPress={onLearn}>
+          <Pressable
+            accessibilityRole="button"
+            style={s.learnLink}
+            onPress={() => onLearn(track?.chapterId)}
+          >
             <BookOpen size={18} color={C.teal} />
             <Text style={s.link}>Seguir aprendiendo</Text>
           </Pressable>

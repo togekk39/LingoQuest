@@ -3,16 +3,23 @@ import React, { useEffect } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { chapter } from '@lingoquest/offline-engine';
 import type { CourseLesson } from '@lingoquest/course-pack';
-import type { Answer, AttemptResult, PublicExercise } from '@lingoquest/contracts';
+import {
+  feedbackExample,
+  type Answer,
+  type AttemptResult,
+  type PublicExercise,
+} from '@lingoquest/contracts';
 import { Lightbulb, Sparkles, Volume2 } from 'lucide-react-native';
 import { useFeatureStyles } from './FeatureUI';
 import { Celebration, MotionEntrance, MotionPressable } from '../motion';
 import { QuestBuddy } from '../QuestBuddy';
 import { Notebook, PaperGrain, PlazaPostcard, JournalLeaf } from '../Journal';
+import { getVoiceCharacterId } from '../../../../content/voice/registry';
+import type { VoiceCue } from './voicePlayback';
 
 export type IntegratedLesson = Omit<CourseLesson, 'exercises'> & { exercises: PublicExercise[] };
 export type StageKind = CourseLesson['stages'][number]['type'];
-type PlayLessonAudio = (text: string) => Promise<void>;
+type PlayLessonAudio = (text: string, cue?: Omit<VoiceCue, 'phrase'>) => Promise<unknown>;
 export function getPlazaExample() {
   return chapter.missions.find(({ id }) => id === 'hello')?.vocabulary[0]?.example;
 }
@@ -119,7 +126,7 @@ export function VocabularyCard({
   useEffect(() => {
     // Defer until after mounting so a discarded effect never starts playback.
     const timer = setTimeout(() => {
-      void playOffline(item.en);
+      void playOffline(item.en, { purpose: 'vocabulary', context: item.id });
     }, 0);
     return () => {
       clearTimeout(timer);
@@ -138,7 +145,10 @@ export function VocabularyCard({
             <Text style={s.word}>{item.en}</Text>
             <Text style={s.meaning}>{item.es}</Text>
           </View>
-          <AudioButton text={item.en} onPlay={playOffline} />
+          <AudioButton
+            text={item.en}
+            onPlay={(text) => playOffline(text, { purpose: 'vocabulary', context: item.id })}
+          />
         </View>
         <Text style={f.quiet}>
           {item.partOfSpeech} · {item.status === 'new' ? 'Una palabra nueva' : 'La volvemos a usar'}
@@ -147,6 +157,12 @@ export function VocabularyCard({
           <Text style={f.eyebrow}>En esta situación</Text>
           <Text style={s.english}>{item.example.en}</Text>
           <Text style={f.body}>{item.example.es}</Text>
+          <AudioButton
+            text={item.example.en}
+            onPlay={(text) =>
+              playOffline(text, { purpose: 'vocabulary-example', context: item.id })
+            }
+          />
         </JournalLeaf>
       </JournalLeaf>
       <Text accessibilityLiveRegion="polite" style={f.quiet}>
@@ -214,7 +230,15 @@ export function GrammarStage({
               <Text style={s.english}>{example.en}</Text>
               <Text style={f.body}>{example.es}</Text>
             </View>
-            <AudioButton text={example.en} onPlay={playOffline} />
+            <AudioButton
+              text={example.en}
+              onPlay={(text) =>
+                playOffline(text, {
+                  purpose: 'grammar-example',
+                  context: `${lesson.id}:grammar:${index + 1}`,
+                })
+              }
+            />
           </View>
         ))}
       </JournalLeaf>
@@ -224,9 +248,11 @@ export function GrammarStage({
 export function DialogueStage({
   lesson,
   playOffline,
+  chapterId = 'home',
 }: {
   lesson: IntegratedLesson;
   playOffline: PlayLessonAudio;
+  chapterId?: string;
 }) {
   const { tone } = useTheme();
   const s = useStyles();
@@ -247,7 +273,17 @@ export function DialogueStage({
           <Text style={f.eyebrow}>{turn.speaker}</Text>
           <View style={s.exampleRow}>
             <Text style={[s.english, { flex: 1 }]}>{turn.en}</Text>
-            <AudioButton text={turn.en} onPlay={playOffline} />
+            <AudioButton
+              text={turn.en}
+              onPlay={(text) =>
+                playOffline(text, {
+                  purpose: 'lesson-dialogue',
+                  characterId: getVoiceCharacterId(chapterId, turn.speaker),
+                  context: `${lesson.id}:dialogue:${index + 1}`,
+                  allowSystemFallback: false,
+                })
+              }
+            />
           </View>
           <Text style={f.body}>{turn.es}</Text>
           {turn.glosses.map((gloss) => (
@@ -276,6 +312,7 @@ export function AnswerFeedback({
   const { colors: palette, tone } = useTheme();
   const s = useStyles();
   const f = useFeatureStyles();
+  const example = feedbackExample(result);
   const feedbackTitle = selfCheck
     ? 'Revisa tu respuesta'
     : result.identityMismatch
@@ -340,14 +377,14 @@ export function AnswerFeedback({
             </Text>
           </View>
         )}
-        {result.acceptedAnswer && !result.correct && (
+        {example && (
           <Text style={s.accepted}>
             {selfCheck
               ? 'Modelo para comparar:'
               : result.communicationOnly
                 ? 'Ejemplo de la forma practicada:'
                 : 'Una respuesta posible:'}{' '}
-            {result.acceptedAnswer}
+            {example}
           </Text>
         )}
         <Text style={[f.body, { color: palette.ink }]}>{result.feedbackEs}</Text>

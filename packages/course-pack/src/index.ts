@@ -1,11 +1,31 @@
+import { riskSourcesSchema, riskTurnSchema } from './risk.ts';
+export * from './risk.ts';
+import { galleryTurnSchema } from './gallery.ts';
+export * from './gallery.ts';
+import { followupDefinitionSchema, followupTurnSchema } from './followup.ts';
+export * from './followup.ts';
+import { briefingDefinitionSchema, briefingTurnSchema } from './briefing.ts';
+export * from './briefing.ts';
+import { lodgingDefinitionSchema, lodgingTurnSchema, lodgingBranchSchema } from './lodging.ts';
+export * from './lodging.ts';
 import { z } from 'zod';
+import { transportDefinitionSchema, journeyTurnSchema } from './transport.ts';
+export * from './transport.ts';
+import { museumDefinitionSchema, visitTurnSchema } from './museum.ts';
+export * from './museum.ts';
 import { equivalentAnswerText, learningErrorSchema } from '@lingoquest/contracts';
 import { sha256Hex, utf8Bytes } from './hash.ts';
+import { chapterVoiceIndexSchema, voicePackReferenceSchema } from './voice-pack.ts';
 import { scenarioDefinitionSchema, scenarioTurnSchema } from './scenario.ts';
+import { validRouteTurns } from './route-scenario.ts';
+import { validPreparationTurns } from './preparation-scenario.ts';
 import { validTeamTurns } from './team-scenario.ts';
 export { sha256Hex, utf8Bytes } from './hash.ts';
+export { CHAPTER_CATALOG_FILE } from './chapter-catalog.ts';
+export * from './voice-pack.ts';
 export * from './scenario.ts';
 export * from './plan-scenario.ts';
+export * from './preparation-scenario.ts';
 export const COURSE_PACK_FORMAT = 'lingoquest-course-pack' as const;
 export const COURSE_PACK_SCHEMA_VERSION = 2 as const;
 export const APP_VERSION = '2.2.0';
@@ -100,11 +120,77 @@ const answerText = z
   .min(1)
   .max(2000)
   .refine((value) => value.trim().length > 0);
+const framePhrase = z
+  .string()
+  .max(2000)
+  .refine((value) => value === '' || value.trim().length > 0);
+const reasonFact = z.object({ id: z.string().min(1).max(80), text: answerText }).strict();
+const messageFrames = z
+  .array(
+    z
+      // Keep each decision branch in a single frame, including both clause orders.
+      // Mantén cada opción en un solo marco con ambos órdenes de cláusulas.
+      .array(z.array(framePhrase).min(1).max(128))
+      .min(1)
+      // Three sourced facts with a place each, plus four detail boundaries.
+      // Tres datos con fuente y lugar, más cuatro límites para los detalles.
+      .max(13)
+      .refine((frame) => frame.some((slot) => !slot.includes(''))),
+  )
+  .min(1)
+  .max(8);
 const alternateAnswerMetadata = {
+  museumReasons: z
+    .array(
+      z
+        .object({
+          recipient: text,
+          activity: text,
+          shared: answerText.optional(),
+          first: reasonFact,
+          second: reasonFact,
+        })
+        .strict()
+        .refine((pair) => pair.first.id !== pair.second.id && pair.first.text !== pair.second.text),
+    )
+    .min(1)
+    .max(24)
+    .optional(),
+  clockMinutes: z.array(z.number().int().min(0).max(1439)).min(1).max(24).optional(),
+  projectEnglish: z.literal(true).optional(),
+  timelineEnglish: z.literal(true).optional(),
+  briefingEnglish: z.literal(true).optional(),
+  lodgingEnglish: z.literal(true).optional(),
+  lodgingFollowUp: z.literal(true).optional(),
+  museumEnglish: z.literal(true).optional(),
+  transportEnglish: z.literal(true).optional(),
+  transportForms: z
+    .object({
+      bus: z.enum(['scheduled', 'replacement']).optional(),
+      train: z.literal(true).optional(),
+    })
+    .strict()
+    .optional(),
+  messageFrames: messageFrames.optional(),
+  messageDetails: messageFrames.optional(),
+  clockHours: z
+    .array(z.number().int().min(0).max(23))
+    .min(1)
+    .max(24)
+    .refine((a) => new Set(a).size === a.length)
+    .optional(),
+  answerIntent: z.literal('statement').optional(),
   introduction: z.object({ greetingRequired: z.boolean(), model: text }).strict().optional(),
-  spelling: z.object({ model: text }).strict().optional(),
+  spelling: z
+    .object({ model: text, surname: z.literal(true).optional() })
+    .strict()
+    .optional(),
   communicationOnly: z
-    .object({ answers: z.array(answerText).max(100), feedbackEs: text })
+    .object({
+      answers: z.array(answerText).max(100),
+      feedbackEs: text,
+      writingOnly: z.literal(true).optional(),
+    })
     .strict()
     .optional(),
   contextMismatch: z
@@ -183,7 +269,7 @@ export const lessonSchema = z
     estimatedMinutes: z.number().int().min(1).max(120),
     objectiveEs: text,
     contextEs: text,
-    cefr: z.enum(['A1', 'A2']),
+    cefr: z.enum(['A1', 'A2', 'B1', 'B2']),
     order: z.number().int().min(1).max(1000),
     properNames: z.array(text).max(50).optional(),
     vocabulary: z.array(vocabularyItemSchema).min(1).max(15),
@@ -252,7 +338,6 @@ export type CourseLesson = CoursePayload['lessons'][string];
 
 export const CHAPTER_PACK_FORMAT = 'lingoquest-chapter-pack' as const;
 export const CHAPTER_PACK_SCHEMA_VERSION = 1 as const;
-export const CHAPTER_CATALOG_FILE = 'catalog-v16.json';
 export const NPC_VOICE_PACK_REVISION = 20;
 export const npcVoiceKey = (phrase: string) => `NPC reply: ${phrase}`;
 export const MAX_CHAPTER_PACK_BYTES = 8 * 1024 * 1024;
@@ -437,6 +522,14 @@ const storyStepSchema = z
     requiredReply: z.literal(true).optional(),
     skipWhenMastered: z.literal(true).optional(),
     storyReplies: travelStoryRepliesSchema.optional(),
+    riskTurn: riskTurnSchema.optional(),
+    galleryTurn: galleryTurnSchema.optional(),
+    followupTurn: followupTurnSchema.optional(),
+    briefingTurn: briefingTurnSchema.optional(),
+    lodgingTurn: lodgingTurnSchema.optional(),
+    lodgingBranch: lodgingBranchSchema.optional(),
+    visitTurn: visitTurnSchema.optional(),
+    journeyTurn: journeyTurnSchema.optional(),
     scenarioTurn: scenarioTurnSchema.optional(),
     exercise: travelExercise.optional(),
     requires: storyRequirementsSchema.optional(),
@@ -461,11 +554,14 @@ const storyStepSchema = z
         (!scenarioTurn || (!!requiredReply && !storyReplies))),
   );
 
+export { type ExitForm, type B2Form } from './band-exit.ts';
+import { exitFormsSchema, b2FormsSchema } from './band-exit.ts';
 export const chapterPackSchema = z
   .object({
     format: z.literal(CHAPTER_PACK_FORMAT),
     schemaVersion: z.literal(CHAPTER_PACK_SCHEMA_VERSION),
     revision: chapterRevisionSchema,
+    referenceRevision: chapterRevisionSchema.optional(),
     chapterId: chapterIdSchema,
     sha256: chapterDigestSchema,
     lesson: chapterLessonSchema,
@@ -485,6 +581,14 @@ export const chapterPackSchema = z
             postcard: text,
             message: text,
             collectible: text,
+            riskSources: riskSourcesSchema.optional(),
+            exitForms: exitFormsSchema.optional(),
+            b2Forms: b2FormsSchema.optional(),
+            followup: followupDefinitionSchema.optional(),
+            briefing: briefingDefinitionSchema.optional(),
+            lodging: lodgingDefinitionSchema.optional(),
+            museum: museumDefinitionSchema.optional(),
+            transport: transportDefinitionSchema.optional(),
             missions: z
               .array(
                 z
@@ -494,6 +598,7 @@ export const chapterPackSchema = z
                     place: text,
                     objective: text,
                     objectiveId: id.optional(),
+                    additionalObjectiveIds: z.array(id).min(1).optional(),
                     scenario: scenarioDefinitionSchema.optional(),
                     replacedSteps: z.record(id, id).optional(),
                     optional: z.literal(true).optional(),
@@ -532,6 +637,23 @@ export const chapterPackSchema = z
                     }
                     if ('kind' in scenario && scenario.kind === 'plan')
                       return turns.length > 0 && turns.every((action) => action === 'plan');
+                    if ('kind' in scenario && scenario.kind === 'preparation') {
+                      const preparationTurns = steps.flatMap(({ scenarioTurn }) =>
+                        scenarioTurn?.action === 'preparation' ? [scenarioTurn] : [],
+                      );
+                      return (
+                        preparationTurns.length === turns.length &&
+                        validPreparationTurns(scenario, preparationTurns)
+                      );
+                    }
+                    if ('kind' in scenario && scenario.kind === 'route') {
+                      const routeTurns = steps.flatMap(({ scenarioTurn }) =>
+                        scenarioTurn?.action === 'route' ? [scenarioTurn] : [],
+                      );
+                      return (
+                        routeTurns.length === turns.length && validRouteTurns(scenario, routeTurns)
+                      );
+                    }
                     if ('kind' in scenario) {
                       return (
                         turns.length === 2 &&
@@ -597,9 +719,23 @@ export const chapterPackSchema = z
       .optional(),
     images: z.record(id, chapterMediaSchema),
     audio: z.record(text, chapterMediaSchema),
+    voicePack: chapterVoiceIndexSchema.optional(),
   })
   .strict()
-  .refine(({ chapterId, revision, lesson, additionalLessons, unit, story, images, audio }) => {
+  .refine((pack) => {
+    const {
+      chapterId,
+      revision,
+      referenceRevision,
+      lesson,
+      additionalLessons,
+      unit,
+      story,
+      images,
+      audio,
+      voicePack,
+    } = pack;
+    if (referenceRevision !== undefined && referenceRevision >= revision) return false;
     const requiredImages =
       chapterId === 'home'
         ? [
@@ -633,12 +769,12 @@ export const chapterPackSchema = z
       if (!home || story.audit) {
         if (
           (home ? !story.runtime : !!story.runtime) ||
-          !unit ||
+          (!unit && (home || !story.audit || !story.supportingLessons?.length)) ||
           !adventure.scenes.every(({ art }) => Object.hasOwn(images, art))
         )
           return false;
         const storyLessons = [
-          ...unit.lessons,
+          ...(unit?.lessons ?? []),
           ...(story.supportingLessons ?? []),
           ...(story.runtime ? [story.runtime.lesson] : []),
         ];
@@ -692,12 +828,14 @@ export const chapterPackSchema = z
         if (new Set(practiceIds).size !== practiceIds.length) return false;
       }
     }
+    const externalKeys = new Set(voicePack?.audioKeys);
     return (
       requiredImages.every((key) => Object.hasOwn(images, key)) &&
+      (voicePack?.materialRevision ?? revision) <= revision &&
       Object.values(images).every((media) => media.mimeType !== 'audio/mpeg') &&
       Object.values(audio).every((media) => media.mimeType === 'audio/mpeg') &&
-      chapterLessonPhrases([lesson, ...additionalLessons], unit?.lessons).every((phrase) =>
-        Object.hasOwn(audio, phrase),
+      chapterLessonPhrases([lesson, ...additionalLessons], unit?.lessons).every(
+        (phrase) => Object.hasOwn(audio, phrase) || externalKeys.has(phrase),
       ) &&
       (unit?.lessons.every((item) => item.unitId === unit.id) ?? true) &&
       (chapterId !== 'home' ||
@@ -776,6 +914,7 @@ export const chapterCatalogSchema = z
           revision: chapterRevisionSchema,
           sizeBytes: z.number().int().min(1).max(MAX_CHAPTER_PACK_BYTES),
           sha256: chapterDigestSchema,
+          voicePack: voicePackReferenceSchema.optional(),
         })
         .strict(),
     ),
@@ -1318,3 +1457,5 @@ export function validateGitHubCourseDownloadUrl(value: string) {
     throw new Error('Usa el enlace del archivo en GitHub Releases, no la página del repositorio.');
   return value.trim();
 }
+
+export type { RouteScenarioDefinition, RouteScenarioTurn } from './route-scenario.ts';

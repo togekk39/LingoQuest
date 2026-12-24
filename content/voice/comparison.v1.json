@@ -1,0 +1,31 @@
+{
+  "version": "v1",
+  "profiles": {
+    "us-male": "sam.us.v1",
+    "us-female": "luz.us.v1",
+    "uk-male": "comparison.uk-male.v1",
+    "uk-female": "comparison.uk-female.v1",
+    "us-narrator": "narrator.us.v1",
+    "piper-reference": "comparison.piper-ljspeech.v1"
+  },
+  "lines": [
+    { "text": "Hello! My name is Sam." },
+    { "text": "Where are we going to meet tomorrow?" },
+    { "text": "I'll text the group." },
+    { "text": "We won't wait outside." },
+    { "text": "Can you help me?" },
+    { "text": "I can't make it at four." },
+    { "text": "Your total is COP 31,000." },
+    { "text": "She visited the market yesterday." },
+    { "text": "He's washing the vegetables." },
+    { "text": "Let's meet indoors instead." },
+    { "text": "A, E, I, B, V, G, Z.", "pronunciationContext": "spelling" },
+    { "text": "Belém, Cartagena, Cusco and Salvador." },
+    { "text": "Inês is in Alfama, in Lisbon." },
+    { "text": "Room 207 is open at 12 p.m." },
+    { "text": "I walked, called, and waited." },
+    { "text": "Book." },
+    { "text": "Read.", "pronunciationContext": "read.present" },
+    { "text": "Read.", "pronunciationContext": "read.past" }
+  ]
+}

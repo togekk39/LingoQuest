@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { listeningFixture } from './listening-fixture';
 import { parseChapterPack, type ChapterPack } from '@lingoquest/course-pack';
 import {
   getUnifiedMastery,
@@ -145,8 +146,10 @@ test('completed RPG review remains available offline with exact feedback, remedi
   let installed = true;
   let sequence = 0;
   const storage = new Map<string, string>();
+  const voice = listeningFixture();
   const open = () =>
     new OfflineEngine({
+      ...voice.verify,
       store: {
         async getItem(key) {
           return storage.get(key) ?? null;
@@ -186,7 +189,7 @@ test('completed RPG review remains available offline with exact feedback, remedi
   assert.equal(incorrect.active?.result?.errorType, 'third_person');
   await move('advance').then((next) => (travel = next));
   assert.equal(travel.active?.stepId, listening.id);
-  await move('listened');
+  await engine.request(travelPath, voice.travel('mexico', listening, travel.active!.token));
   assert.equal((await move('answer', { text: 'five' })).active?.result?.correct, true);
   await move('advance').then((next) => (travel = next));
   assert.ok(travel.stamps.mexico);

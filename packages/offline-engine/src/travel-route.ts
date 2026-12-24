@@ -69,6 +69,98 @@ export const salvadorLisbonHandoff = {
     'En Salvador usamos inglés para ponernos de acuerdo. La postal de Bia nos invita a cruzar el Atlántico y encontrarnos con su amiga en Lisboa, Portugal.',
 };
 
+export const lisbonMiamiHandoff = {
+  sourceId: 'chile',
+  destinationId: 'miami',
+  postcardId: 'lisbon-miami-postcard',
+  readEvent: 'lisbon-miami-postcard-read',
+  name: 'Postal para Miami',
+  message: 'Inês te invita a compartir con los viajeros de Miami lo que aprendiste en Lisboa.',
+};
+
+export const miamiHongKongHandoff = {
+  sourceId: 'miami',
+  destinationId: 'new-york',
+  postcardId: 'miami-hong-kong-invitation',
+  readEvent: 'miami-hong-kong-invitation-read',
+};
+
+export const hongKongTorontoHandoff = {
+  sourceId: 'new-york',
+  destinationId: 'toronto',
+  postcardId: 'hong-kong-toronto-invitation',
+  readEvent: 'hong-kong-toronto-invitation-read',
+};
+
+export const torontoLondonHandoff = {
+  sourceId: 'toronto',
+  destinationId: 'london',
+  postcardId: 'toronto-london-invitation',
+  readEvent: 'toronto-london-invitation-read',
+};
+
+export const capeTownAntarcticaHandoff = {
+  sourceId: 'south-africa',
+  destinationId: 'antarctica',
+  postcardId: 'cape-antarctica-invitation',
+  readEvent: 'cape-antarctica-invitation-read',
+};
+export const nairobiCapeTownHandoff = {
+  sourceId: 'kenya',
+  destinationId: 'south-africa',
+  postcardId: 'nairobi-cape-town-invitation',
+  readEvent: 'nairobi-cape-town-invitation-read',
+};
+
+export const wellingtonNairobiHandoff = {
+  sourceId: 'new-zealand',
+  destinationId: 'kenya',
+  postcardId: 'wellington-nairobi-invitation',
+  readEvent: 'wellington-nairobi-invitation-read',
+};
+export const sydneyWellingtonHandoff = {
+  sourceId: 'australia',
+  destinationId: 'new-zealand',
+  postcardId: 'sydney-wellington-invitation',
+  readEvent: 'sydney-wellington-invitation-read',
+};
+export const tokyoSydneyHandoff = {
+  sourceId: 'tokyo',
+  destinationId: 'australia',
+  postcardId: 'tokyo-sydney-invitation',
+  readEvent: 'tokyo-sydney-invitation-read',
+} as const;
+export const singaporeTokyoHandoff = {
+  sourceId: 'singapore',
+  destinationId: 'tokyo',
+  postcardId: 'singapore-tokyo-invitation',
+  readEvent: 'singapore-tokyo-invitation-read',
+} as const;
+export const cairoSingaporeHandoff = {
+  sourceId: 'cairo',
+  destinationId: 'singapore',
+  postcardId: 'cairo-singapore-invitation',
+  readEvent: 'cairo-singapore-invitation-read',
+} as const;
+export const istanbulCairoHandoff = {
+  sourceId: 'rome',
+  destinationId: 'cairo',
+  postcardId: 'istanbul-cairo-invitation',
+  readEvent: 'istanbul-cairo-invitation-read',
+} as const;
+export const parisIstanbulHandoff = {
+  sourceId: 'paris',
+  destinationId: 'rome',
+  postcardId: 'paris-istanbul-invitation',
+  readEvent: 'paris-istanbul-invitation-read',
+} as const;
+export const londonParisHandoff = {
+  sourceId: 'london',
+  destinationId: 'paris',
+  postcardId: 'london-paris-invitation',
+  readEvent: 'london-paris-invitation-read',
+};
+
 export const routeCardRevisions: Readonly<
   Record<string, { revision: number; previousName: string }>
 > = {
@@ -166,11 +258,12 @@ export const route: Destination[] = [
     location: 'Estados Unidos',
     continent: 'América del Norte',
     description:
-      'Cruza la ciudad para un encuentro de viajeros y conversa sobre lo que ya conoces.',
-    goals: ['Hablar de experiencias', 'Revisar preparativos'],
+      'Entrega la postal de Lisboa, comparte historias de viajes y organiza dos salidas en Miami.',
+    goals: ['Preguntar por experiencias', 'Averiguar cuándo pasaron', 'Revisar preparativos'],
     band: 'A2',
     position: [-80, 26],
     unitId: 'u07',
+    storyPublished: true,
   },
   {
     id: 'new-york',
@@ -178,11 +271,16 @@ export const route: Destination[] = [
     location: 'Región administrativa especial de China',
     continent: 'Asia',
     description:
-      'Pregunta qué necesita cada viajero y compara cómo cruzar el puerto Victoria en metro o ferry.',
-    goals: ['Comparar rutas', 'Preguntar por las necesidades del grupo', 'Justificar una elección'],
+      'Ayuda a los viajeros a cruzar el puerto Victoria y participa en una entrevista para un intercambio comunitario.',
+    goals: [
+      'Preguntar por las necesidades del grupo',
+      'Comparar y cambiar rutas',
+      'Hablar de un turno de voluntariado',
+    ],
     band: 'A2',
     position: [114.1694, 22.3193],
     unitId: 'u08',
+    storyPublished: true,
   },
   {
     id: 'toronto',
@@ -193,6 +291,7 @@ export const route: Destination[] = [
     goals: ['Inscribirte en una actividad', 'Deletrear tu apellido', 'Confirmar requisitos'],
     band: 'A2',
     position: [-79, 44],
+    storyPublished: true,
   },
   {
     id: 'london',
@@ -203,6 +302,7 @@ export const route: Destination[] = [
     goals: ['Interpretar avisos', 'Confirmar una alternativa'],
     band: 'B1',
     position: [-0.1, 52],
+    storyPublished: true,
   },
   {
     id: 'paris',
@@ -213,6 +313,7 @@ export const route: Destination[] = [
     goals: ['Dar tu opinión', 'Recomendar una visita'],
     band: 'B1',
     position: [2, 49],
+    storyPublished: true,
   },
   {
     id: 'rome',
@@ -224,6 +325,7 @@ export const route: Destination[] = [
     goals: ['Describir un problema', 'Negociar una solución', 'Confirmar el acuerdo por escrito'],
     band: 'B1',
     position: [28.9784, 41.0082],
+    storyPublished: true,
   },
   {
     id: 'cairo',
@@ -234,16 +336,19 @@ export const route: Destination[] = [
     goals: ['Aclarar condiciones', 'Transmitir instrucciones'],
     band: 'B1',
     position: [31, 30],
+    storyPublished: true,
   },
   {
     id: 'singapore',
     name: 'Singapur',
     location: 'Singapur',
     continent: 'Asia',
-    description: 'Acompaña a un amigo a una consulta y ayuda a explicar los síntomas.',
+    description:
+      'Ayuda a Noah a ordenar sus notas para una cita simulada y resuelve una falla del equipo de fotografía.',
     goals: ['Describir síntomas', 'Confirmar indicaciones'],
     band: 'B1',
     position: [104, 1],
+    storyPublished: true,
   },
   {
     id: 'tokyo',
@@ -255,6 +360,7 @@ export const route: Destination[] = [
     goals: ['Pedir permiso con tacto', 'Explicar preferencias'],
     band: 'B1',
     position: [140, 36],
+    storyPublished: true,
   },
   {
     id: 'australia',
@@ -270,6 +376,7 @@ export const route: Destination[] = [
     ],
     band: 'B2',
     position: [151.2093, -33.8688],
+    storyPublished: true,
   },
   {
     id: 'new-zealand',
@@ -280,6 +387,7 @@ export const route: Destination[] = [
     goals: ['Resumir observaciones', 'Proponer mejoras'],
     band: 'B2',
     position: [175, -41],
+    storyPublished: true,
   },
   {
     id: 'kenya',
@@ -290,6 +398,7 @@ export const route: Destination[] = [
     goals: ['Distribuir responsabilidades', 'Llegar a acuerdos'],
     band: 'B2',
     position: [37, -1],
+    storyPublished: true,
   },
   {
     id: 'south-africa',
@@ -301,6 +410,7 @@ export const route: Destination[] = [
     goals: ['Distinguir hechos y opiniones', 'Sintetizar fuentes'],
     band: 'B2',
     position: [18, -34],
+    storyPublished: true,
   },
   {
     id: 'antarctica',
@@ -312,5 +422,6 @@ export const route: Destination[] = [
     goals: ['Interpretar un protocolo', 'Presentar un informe de viaje'],
     band: 'B2',
     position: [-62, -70],
+    storyPublished: true,
   },
 ];

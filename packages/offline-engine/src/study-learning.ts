@@ -1,5 +1,6 @@
 import { exerciseEvidenceTargets, lessonEvidenceTargets } from './learning-registry';
 import { sha256Hex } from '@lingoquest/course-pack';
+import { homeReviewOrigins } from '../../../content/source/prerequisites/published-travel';
 import { travelLesson } from './home-content';
 import { formalTeachingKeys, reviewPrerequisites } from './learning-prerequisites';
 import {
@@ -102,6 +103,9 @@ function belongsTo(dimension: AbilityDimension, target: UnifiedLearningDimension
 function lessonAssessments(lesson: CourseLesson) {
   return lesson.exercises.flatMap((exercise) => {
     if (exercise.ungradable) return [];
+    // A follow-up joins the lesson summary only when the learner has evidence for that form.
+    // Un repaso se suma al resumen solo cuando hay evidencia de esa forma.
+    if (lesson.id === 'travel_home' && Object.hasOwn(homeReviewOrigins, exercise.id)) return [];
     return exerciseEvidenceTargets(exercise, lesson.id).filter(
       ({ dimension }) =>
         dimension !== 'grammar_production' ||

@@ -1,0 +1,4443 @@
+{
+  "schemaVersion": 1,
+  "profileVersion": "kokoro-production-v1",
+  "rendererVersion": "v1",
+  "model": {
+    "engine": "kokoro-onnx",
+    "runtimeVersion": "0.5.0",
+    "modelId": "kokoro-82m",
+    "modelVersion": "1.0-int8",
+    "licenseReference": "kokoro-v1.0",
+    "files": [
+      {
+        "path": "kokoro-v1.0.int8.onnx",
+        "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.int8.onnx",
+        "sha256": "6e742170d309016e5891a994e1ce1559c702a2ccd0075e67ef7157974f6406cb"
+      },
+      {
+        "path": "voices-v1.0.bin",
+        "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin",
+        "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"
+      }
+    ]
+  },
+  "quality": {
+    "voice.narrator.us.v1.vocabulary-example.0f6b2049262da1c4146e1411f16960c2": {
+      "normalizedText": "She has a headache.",
+      "phonemes": "ʃiː hɐz ɐ hˈɛdeɪk.",
+      "audio": {
+        "durationSeconds": 1.104,
+        "peakDbfs": -7.87,
+        "rmsDbfs": -23,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e0cdee73e41a86572da2ba8eb4f527ed2bb399b6300a20c1b14b4ccc29b3bda0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.1424cf7ed7720ec85cc7f76c1c627224": {
+      "normalizedText": "This symptom is new.",
+      "phonemes": "ðɪs sˈɪmptəm ɪz nˈuː.",
+      "audio": {
+        "durationSeconds": 1.248,
+        "peakDbfs": -5.84,
+        "rmsDbfs": -22.94,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "475f4cc5316f8808cdc95f61aaf4e015fd64c5123b572835ff37bd360665e6bc",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.f3605ac2d9f3592aa6c41cc678ae872a": {
+      "normalizedText": "Since Tuesday.",
+      "phonemes": "sˈɪns tˈuːzdeɪ.",
+      "audio": {
+        "durationSeconds": 0.96,
+        "peakDbfs": -6.54,
+        "rmsDbfs": -23.19,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "34bf72232ce68683896aa92f471282e97aef7987cecc8697ea228a91f55ee0d8",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.416e5e459989ad9c30b4c1484bb611c2": {
+      "normalizedText": "For two days.",
+      "phonemes": "fɔːɹ tˈuː dˈeɪz.",
+      "audio": {
+        "durationSeconds": 0.984,
+        "peakDbfs": -6.04,
+        "rmsDbfs": -23.15,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "fb99dc89f7b0701fed62500ca14aef8f7102e0fb0bf98e2d79c509520feafa31",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.a5348a025d5293cccad34afe6208e3cf": {
+      "normalizedText": "Is it getting better?",
+      "phonemes": "ɪz ɪt ɡˌɛɾɪŋ bˈɛɾɚ?",
+      "audio": {
+        "durationSeconds": 1.2,
+        "peakDbfs": -7.5,
+        "rmsDbfs": -23.03,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3bce5c98351e249c4ab0bce0dd0d5292cc548993ec2861b64795fb7cccd4e392",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.c2e2f61c1d0f822e4d5337e519a46c4c": {
+      "normalizedText": "It started yesterday.",
+      "phonemes": "ɪt stˈɑːɹɾᵻd jˈɛstɚdˌeɪ.",
+      "audio": {
+        "durationSeconds": 1.296,
+        "peakDbfs": -7.78,
+        "rmsDbfs": -22.96,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4bce14b1ae88ac48f14b751c21d72b8a8ae3de81ed68818ae6fdc241ce019ffc",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.04d3ab22604f28d4498a06ed00cca79b": {
+      "normalizedText": "I was tired yesterday.",
+      "phonemes": "aɪ wʌz tˈaɪɚd jˈɛstɚdˌeɪ.",
+      "audio": {
+        "durationSeconds": 1.392,
+        "peakDbfs": -5.57,
+        "rmsDbfs": -22.91,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f21740dec03da682eb1434a9cdd9573a681de56bca2c305f0ca659376a58a80a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.64ad5c36dc94464d6ac1c7ce51064177": {
+      "normalizedText": "I felt tired last night.",
+      "phonemes": "aɪ fˈɛlt tˈaɪɚd lˈæst nˈaɪt.",
+      "audio": {
+        "durationSeconds": 1.536,
+        "peakDbfs": -5.5,
+        "rmsDbfs": -22.92,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2079b227580e884edd72f21e9f5f0633035c3bd805739ede2aef97c5ba408734",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.8227884453614a3ae4a5ac40811df3ec": {
+      "normalizedText": "I've had this problem since Tuesday.",
+      "phonemes": "aɪvhˌæd ðɪs pɹˈɑːbləm sˈɪns tˈuːzdeɪ.",
+      "audio": {
+        "durationSeconds": 1.848,
+        "peakDbfs": -2.3,
+        "rmsDbfs": -23.3,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e3cea05d7d068a63569991f93aeb66073eae2925d819b81398fb368cf1143ac7",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.9d85e31994b9222943a33e4cada2cdde": {
+      "normalizedText": "She has had a headache for two days.",
+      "phonemes": "ʃiː hɐz hæd ɐ hˈɛdeɪk fɔːɹ tˈuː dˈeɪz.",
+      "audio": {
+        "durationSeconds": 1.752,
+        "peakDbfs": -7.51,
+        "rmsDbfs": -22.83,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c8d9ec857ebd2988355bebfac1db2b01305f9712e993fb581f83e7a98ff3de09",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.bce9b9ef2ce8304ebd14822049e518a6": {
+      "normalizedText": "How long have you had this problem?",
+      "phonemes": "hˌaʊ lˈɔŋ hæv juː hæd ðɪs pɹˈɑːbləm?",
+      "audio": {
+        "durationSeconds": 1.776,
+        "peakDbfs": -7.13,
+        "rmsDbfs": -22.81,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0cff39651c83c759cc36c15e4aaa80fd39371dcd709100d179eee17e0f157443",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.d910ee75bf7bda30daae3b33d051a526": {
+      "normalizedText": "Since last night, he has had a sore throat.",
+      "phonemes": "sˈɪns lˈæst nˈaɪt, hiː hɐz hæd ɐ sˈɔːɹ θɹˈoʊt.",
+      "audio": {
+        "durationSeconds": 2.352,
+        "peakDbfs": -5.64,
+        "rmsDbfs": -22.75,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0d368ebabeb5b046efb6866730d9860c7c903dba4dc0ede1197bb576fd4ee900",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.5975e2a5a2f51cb070f1342a206dc5a6": {
+      "normalizedText": "It started two days ago. He still has it.",
+      "phonemes": "ɪt stˈɑːɹɾᵻd tˈuː dˈeɪz ɐɡˈoʊ. hiː stˈɪl hˌæzɪt.",
+      "audio": {
+        "durationSeconds": 2.544,
+        "peakDbfs": -7.63,
+        "rmsDbfs": -22.68,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1e4dd1b64a7fc367bf59871338b1c5c1b549aee3e396d7486cffaf3914e2486b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.4a906e044472b4b6fc1cdd35199a8d7f": {
+      "normalizedText": "When did it start?",
+      "phonemes": "wˌɛn dˈɪd ɪt stˈɑːɹt?",
+      "audio": {
+        "durationSeconds": 1.128,
+        "peakDbfs": -9.01,
+        "rmsDbfs": -23.14,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3bd7cd8c21c72dfd20fafe551c137ee0563ab124380a056fa73315d5877c5d6c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.lesson-dialogue.3edca92351237016399430076ea86453": {
+      "normalizedText": "When did it start?",
+      "phonemes": "wˌɛn dˈɪd ɪt stˈɑːɹt?",
+      "audio": {
+        "durationSeconds": 1.128,
+        "peakDbfs": -6.91,
+        "rmsDbfs": -22.99,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "483a590f786b38c2d14f58b6fd5a7d91b43bd02c51f8403b2181fa41d5c9d799",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.lesson-dialogue.f50eefbcdef090e9d7e08887233eef5b": {
+      "normalizedText": "I've had it since last night.",
+      "phonemes": "aɪvhˌæd ɪt sˈɪns lˈæst nˈaɪt.",
+      "audio": {
+        "durationSeconds": 1.392,
+        "peakDbfs": -5.62,
+        "rmsDbfs": -22.87,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f43924b3aac5f309f239a5a204ea845a744fa867b07d503308f61e9223ec74a2",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.f430b184dec5e072a36c4370ee34f436": {
+      "normalizedText": "I coughed last night.",
+      "phonemes": "aɪ kˈɔft lˈæst nˈaɪt.",
+      "audio": {
+        "durationSeconds": 1.248,
+        "peakDbfs": -5.27,
+        "rmsDbfs": -22.9,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "845370af14100ee9573ef17d5425fae92acba88491209d72e9b8e03dc73a3e2c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.81e07966e0ba9575529a3d771cf864ab": {
+      "normalizedText": "He's been sleeping poorly recently.",
+      "phonemes": "hiːz bˌɪn slˈiːpɪŋ pˈʊɹli ɹˈiːsəntli.",
+      "audio": {
+        "durationSeconds": 1.944,
+        "peakDbfs": -6.49,
+        "rmsDbfs": -22.77,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b166e76a31c11ece39c8a84df8bf91229efe4656c3f5af857c27f189d2cd2830",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.35a76aaeb82db617b3f08be19b9fc2e1": {
+      "normalizedText": "Has anything changed recently?",
+      "phonemes": "hɐz ˈɛnɪθˌɪŋ tʃˈeɪndʒd ɹˈiːsəntli?",
+      "audio": {
+        "durationSeconds": 1.752,
+        "peakDbfs": -3.32,
+        "rmsDbfs": -22.82,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ee538d1aa37aa369b0b0d36a0ae925b8f9e80b481743723f7e06874877d5d8bf",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.14fef6d5235aa341322e67aaa144f153": {
+      "normalizedText": "It happens on and off.",
+      "phonemes": "ɪt hˈæpənz ˌɔn ænd ˈɔf.",
+      "audio": {
+        "durationSeconds": 1.368,
+        "peakDbfs": -4.13,
+        "rmsDbfs": -22.85,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "75f03d261d984ed198f676fb18fcb602eab7cc9e9e19a3d33c92dd2864511c38",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.c1c01725c0f3d1efc7076bf58dadc694": {
+      "normalizedText": "My sleep has improved.",
+      "phonemes": "maɪ slˈiːp hɐz ɪmpɹˈuːvd.",
+      "audio": {
+        "durationSeconds": 1.44,
+        "peakDbfs": -6.71,
+        "rmsDbfs": -22.87,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "98b3e5a70ed5390adf7bf8168d12cf5daa35c301c01379ab3da6bbd603aa0801",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.1f25b4c2de02974baafc76723781e5fd": {
+      "normalizedText": "I've been coughing for a few hours.",
+      "phonemes": "aɪv bˌɪn kˈɔfɪŋ fɚɹə fjˈuː ˈaʊɚz.",
+      "audio": {
+        "durationSeconds": 1.8,
+        "peakDbfs": -6.2,
+        "rmsDbfs": -22.81,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d1c2b815646bc5787071f3f07ecd7374cf974a428390b1eb31c05c063e8f4170",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.c10350a1f110efab035d32cea377ce38": {
+      "normalizedText": "For three days, he has been coughing at night.",
+      "phonemes": "fɔːɹ θɹˈiː dˈeɪz, hiː hˈæzbiːn kˈɔfɪŋ æt nˈaɪt.",
+      "audio": {
+        "durationSeconds": 2.448,
+        "peakDbfs": -4.45,
+        "rmsDbfs": -22.72,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "afe2bf7dc181325e3a1f4ce453956d59359eedbf1b1d38612984d1adb212ed1f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.2b996f16cd6642182f07d0c91170d4a6": {
+      "normalizedText": "How long have you been coughing?",
+      "phonemes": "hˌaʊ lˈɔŋ hæv juː bˌɪn kˈɔfɪŋ?",
+      "audio": {
+        "durationSeconds": 1.536,
+        "peakDbfs": -8.28,
+        "rmsDbfs": -22.9,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ae677171fb4e20c6d93a9591d59b62e0662152094cd4bad86595a20378f63f76",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.2f70b26f57f8c60a70fd2c990d259e82": {
+      "normalizedText": "How often do you cough?",
+      "phonemes": "hˌaʊ ˈɔfən dˈuː juː kˈɔf?",
+      "audio": {
+        "durationSeconds": 1.416,
+        "peakDbfs": -8.56,
+        "rmsDbfs": -22.85,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "53f8d2683b3e2da5f7397274187adabfc4f4eb6572b6bf75ce50491aad377004",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.afe0e429fd5b9bdd66c3a53d4b46afae": {
+      "normalizedText": "I've coughed several times recently.",
+      "phonemes": "aɪv kˈɔft sˈɛvɹəl tˈaɪmz ɹˈiːsəntli.",
+      "audio": {
+        "durationSeconds": 1.968,
+        "peakDbfs": -6.54,
+        "rmsDbfs": -22.81,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ec661f8555b8ce7c8aeab1ed9661c521cb8a1f990ec0e216aa54cf925490606d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.26d63a1b990736acba07b071db24469d": {
+      "normalizedText": "He has been coughing on and off. He coughed yesterday.",
+      "phonemes": "hiː hˈæzbiːn kˈɔfɪŋ ˌɔn ænd ˈɔf. hiː kˈɔft jˈɛstɚdˌeɪ.",
+      "audio": {
+        "durationSeconds": 2.976,
+        "peakDbfs": -7.18,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c2db654bf1ffb9ede8ba083dd8bf1a5d33e1336a5cb3356c5caf790a90c7d139",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.793a352752ea1b9a10aacc440b08511a": {
+      "normalizedText": "Did you cough all day?",
+      "phonemes": "dˈɪd juː kˈɔf ˈɔːl dˈeɪ?",
+      "audio": {
+        "durationSeconds": 1.344,
+        "peakDbfs": -9.41,
+        "rmsDbfs": -22.98,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7424a2239571056d0baa2c1f993745bde1a3e1b975051536ae7cd8a0c89c7b98",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.6bf71e84796a5c48cc1562ff298c40f1": {
+      "normalizedText": "They have been sleeping poorly since Monday.",
+      "phonemes": "ðeɪ hɐvbɪn slˈiːpɪŋ pˈʊɹli sˈɪns mˈʌndeɪ.",
+      "audio": {
+        "durationSeconds": 2.04,
+        "peakDbfs": -8.48,
+        "rmsDbfs": -22.75,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ff696c945bbe2b4341b863c12c5cb2be3a5052446c7cc768a04466f253b18b1f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.lesson-dialogue.709f6ad275cedefc26e0c755235e56e6": {
+      "normalizedText": "Has anything changed recently?",
+      "phonemes": "hɐz ˈɛnɪθˌɪŋ tʃˈeɪndʒd ɹˈiːsəntli?",
+      "audio": {
+        "durationSeconds": 1.92,
+        "peakDbfs": -3.5,
+        "rmsDbfs": -22.76,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d8b682dea532d8f41c2b8fa202bdfe0b7246f3ad76fb96fda10a57f393631b7f",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.lesson-dialogue.6677eb1b3587647982478b97f588d0a2": {
+      "normalizedText": "I've been sleeping better.",
+      "phonemes": "aɪv bˌɪn slˈiːpɪŋ bˈɛɾɚ.",
+      "audio": {
+        "durationSeconds": 1.224,
+        "peakDbfs": -6.82,
+        "rmsDbfs": -22.94,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "69c7e341bd5f0521ed71dd3809491bee30d4294d7bbbfca1a7f1fbf3c79d9352",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.d0803731e14649928b4110b52d858083": {
+      "normalizedText": "My follow-up appointment is on Monday.",
+      "phonemes": "maɪ fˈɑːloʊˌʌp ɐpˈɔɪntmənt ɪz ˌɔn mˈʌndeɪ.",
+      "audio": {
+        "durationSeconds": 2.256,
+        "peakDbfs": -3.82,
+        "rmsDbfs": -22.79,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a8314c96cc62cc9232ec183c835b798a854368da006988a0ad589135c603be23",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.421e1dff880917f5aec4af405c4f0c93": {
+      "normalizedText": "Check with the front desk.",
+      "phonemes": "tʃˈɛk wɪððə fɹˈʌnt dˈɛsk.",
+      "audio": {
+        "durationSeconds": 1.368,
+        "peakDbfs": -5.87,
+        "rmsDbfs": -22.92,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b3a3ee25033b0f62cfd71d9441a0050d6f8d6dbec4e8506972914dc0af36f7bb",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.0f0f0190c7defb832455e3b07208b238": {
+      "normalizedText": "Monitor the updates.",
+      "phonemes": "mˈɑːnɪɾɚ ðɪ ˈʌpdeɪts.",
+      "audio": {
+        "durationSeconds": 1.368,
+        "peakDbfs": -6.59,
+        "rmsDbfs": -22.92,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c78b4d1aebb64c4ebbd9dd7ad2b85ad557db95347fa578bc6d1795f3bdeb70df",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.4bc9adbcfcf5cb466aaca68e50aba31d": {
+      "normalizedText": "Just to make sure, should I wait?",
+      "phonemes": "dʒˈʌst tə mˌeɪk ʃˈʊɹ, ʃˌʊd aɪ wˈeɪt?",
+      "audio": {
+        "durationSeconds": 1.872,
+        "peakDbfs": -5.74,
+        "rmsDbfs": -22.82,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "47eeb172cbd006b9456a68d7d137b81fd2b0590840e4fb35e9218405a3257d2e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.e59945e39b58e7cb2f331a89324132a3": {
+      "normalizedText": "Read the instructions.",
+      "phonemes": "ɹˈiːd ðɪ ɪnstɹˈʌkʃənz.",
+      "audio": {
+        "durationSeconds": 1.368,
+        "peakDbfs": -5.98,
+        "rmsDbfs": -22.9,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a8339de8603d3e10f5c10b0cc94eb99f39be788309013115660665194c5f7229",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary-example.ebf57d9a026127c02330c9740bf686a0": {
+      "normalizedText": "I have an appointment.",
+      "phonemes": "aɪ hæv ɐn ɐpˈɔɪntmənt.",
+      "audio": {
+        "durationSeconds": 1.296,
+        "peakDbfs": -6.65,
+        "rmsDbfs": -23.01,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "48e2e1e7c8ef93fdc4fc41c74adf756ee7442a583c6dc5b7fd84c58ed6a6f525",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.63810421b57bc2fa5f7db67365ea2e4e": {
+      "normalizedText": "Should I bring my notes?",
+      "phonemes": "ʃˌʊd aɪ bɹˈɪŋ maɪ nˈoʊts?",
+      "audio": {
+        "durationSeconds": 1.392,
+        "peakDbfs": -9.07,
+        "rmsDbfs": -22.91,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "518d31342e502c759eaa3c1a55794f712dedabbd31eec7a4d0caf2b0a1bb7138",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.eedc0721bb9c25031b884ba7578b6ea7": {
+      "normalizedText": "Just to make sure, should I check with the front desk?",
+      "phonemes": "dʒˈʌst tə mˌeɪk ʃˈʊɹ, ʃˌʊd aɪ tʃˈɛk wɪððə fɹˈʌnt dˈɛsk?",
+      "audio": {
+        "durationSeconds": 2.808,
+        "peakDbfs": -5.23,
+        "rmsDbfs": -22.67,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8229f7382e58461c5ae7369fc3128bddb8d5aae03714c7696aa2a896b4e13292",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.1572e69fce1d819cbb70612120a1d361": {
+      "normalizedText": "Should Noah bring his notes?",
+      "phonemes": "ʃˌʊd nˈoʊʌ bɹˈɪŋ hɪz nˈoʊts?",
+      "audio": {
+        "durationSeconds": 1.512,
+        "peakDbfs": -8.28,
+        "rmsDbfs": -22.9,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c1c3003c623a24e603790f311a7d1cb09f07691b258579457893cbf63b23d2d8",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.1d0da588bbb4175644bee4825df7a058": {
+      "normalizedText": "Could you confirm whether I need to bring the notes?",
+      "phonemes": "kʊd juː kənfˈɜːm wˈɛðɚɹ aɪ nˈiːd tə bɹˈɪŋ ðə nˈoʊts?",
+      "audio": {
+        "durationSeconds": 2.568,
+        "peakDbfs": -3.78,
+        "rmsDbfs": -22.68,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "68da994d98095604edbdda022c0ca968afee1566acaea89aaf5cd3e2a287a911",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.4ac5bed31e6365cf51ec8fd898d72b5c": {
+      "normalizedText": "Aisha asked me to bring the pass and to check in at the front desk.",
+      "phonemes": "ˈeɪʃə ˈæskt mˌiː tə bɹˈɪŋ ðə pˈæs ænd tə tʃˈɛk ɪn æt ðə fɹˈʌnt dˈɛsk.",
+      "audio": {
+        "durationSeconds": 3.6,
+        "peakDbfs": -3.34,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b1aa7be63a579a19e7dc3d2255072a48808da80a6eaf60b887c385035ea2c0bc",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.7bcd380b9bef179b6cdfb0fec5ecbfd2": {
+      "normalizedText": "If the pass is missing, should I call the front desk?",
+      "phonemes": "ɪf ðə pˈæs ɪz mˈɪsɪŋ, ʃˌʊd aɪ kˈɔːl ðə fɹˈʌnt dˈɛsk?",
+      "audio": {
+        "durationSeconds": 2.952,
+        "peakDbfs": -5.75,
+        "rmsDbfs": -22.63,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0cb26e9582dd4d508fb8b6ed5ab1f39e522580e43b0c03082d2c118b168af844",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.f22dfa3cfbab91004f44be67694ea417": {
+      "normalizedText": "Bring the pass on Tuesday. Should I call if it is missing?",
+      "phonemes": "bɹˈɪŋ ðə pˈæs ˌɔn tˈuːzdeɪ. ʃˌʊd aɪ kˈɔːl ɪf ɪɾ ɪz mˈɪsɪŋ?",
+      "audio": {
+        "durationSeconds": 3.408,
+        "peakDbfs": -6.93,
+        "rmsDbfs": -22.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0d77f61eed64d81a1dcb9d4319e6d486ebc12add3bb660910e38e9863f6aa2d4",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.2e75c056aa2b8b4bae1ee220970c53fa": {
+      "normalizedText": "Check in at the west desk instead.",
+      "phonemes": "tʃˈɛk ɪn æt ðə wˈɛst dˈɛsk ɪnstˈɛd.",
+      "audio": {
+        "durationSeconds": 1.848,
+        "peakDbfs": -6.64,
+        "rmsDbfs": -22.8,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "881391c356e63e6572fd1835d419fe0fa3997e660810b869732eed0ae4692117",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.fd7482376ad95346810c04a52ab87e54": {
+      "normalizedText": "She told me not to wait.",
+      "phonemes": "ʃiː tˈoʊld mˌiː nˌɑːt tə wˈeɪt.",
+      "audio": {
+        "durationSeconds": 1.368,
+        "peakDbfs": -6.95,
+        "rmsDbfs": -22.88,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "248b9ea1d53b11a04404443cd587bcb188b356050544474e041f41f5c2f933e3",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.lesson-dialogue.d2a36c61cbe1b0952ca4644ae278634a": {
+      "normalizedText": "Should I bring the pass?",
+      "phonemes": "ʃˌʊd aɪ bɹˈɪŋ ðə pˈæs?",
+      "audio": {
+        "durationSeconds": 1.344,
+        "peakDbfs": -6.55,
+        "rmsDbfs": -22.95,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2408644f1f4e628288f3225b62d4abc20ae4fc11f1515990ee07016f63a0798b",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.lesson-dialogue.bfc35c1c78dbf15d2db1fd62f20e7c50": {
+      "normalizedText": "Yes. Show it at check-in.",
+      "phonemes": "jˈɛs. ʃˈoʊ ɪɾ æt tʃˈɛkˈɪn.",
+      "audio": {
+        "durationSeconds": 1.608,
+        "peakDbfs": -7.64,
+        "rmsDbfs": -22.87,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "9567a83612a9eb09f817b8884c0e84c4ce0b66bba02d9d9771c946f252442a92",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.6bf4d8fa8acae94ce21f3dd55f3b5a3d": {
+      "normalizedText": "I have had a headache since Monday.",
+      "phonemes": "aɪ hæv hæd ɐ hˈɛdeɪk sˈɪns mˈʌndeɪ.",
+      "audio": {
+        "durationSeconds": 1.632,
+        "peakDbfs": -5.56,
+        "rmsDbfs": -22.88,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5acc51e4c02649f0d3dbaaa9efecc083ca1eee8591e8a2885a18f1b81c20fe87",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.ce50408d22ef04ca6afe805fdf1c39b6": {
+      "normalizedText": "She has had a headache for three days.",
+      "phonemes": "ʃiː hɐz hæd ɐ hˈɛdeɪk fɔːɹ θɹˈiː dˈeɪz.",
+      "audio": {
+        "durationSeconds": 1.8,
+        "peakDbfs": -7.74,
+        "rmsDbfs": -22.81,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2cd8e1f645d0b779e2d79d97dd88275d2202aa2f82c2e7d15f53a73306ed50cf",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.d429d6e85986661f91cb02c9ece95e3a": {
+      "normalizedText": "How long have you had a sore throat?",
+      "phonemes": "hˌaʊ lˈɔŋ hæv juː hæd ɐ sˈɔːɹ θɹˈoʊt?",
+      "audio": {
+        "durationSeconds": 1.752,
+        "peakDbfs": -8.96,
+        "rmsDbfs": -22.81,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7e1e716104d91efece10691918dc38e75d2aef6a3f950b76c1675600947be8d0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.7a58c9c7a1b2c08a063286ce4464066e": {
+      "normalizedText": "Thursday. Sore throat since Tuesday. Headache since yesterday. I still have a headache.",
+      "phonemes": "θˈɜːzdeɪ. sˈɔːɹ θɹˈoʊt sˈɪns tˈuːzdeɪ. hˈɛdeɪk sˈɪns jˈɛstɚdˌeɪ. aɪ stˈɪl hæv ɐ hˈɛdeɪk.",
+      "audio": {
+        "durationSeconds": 5.136,
+        "peakDbfs": -4.02,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b62afb958a3996a3cc1b106a328ead5e4da55421f865bb62c2a5770194225209",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.527863cc9ce5a517b7559a0038159320": {
+      "normalizedText": "I have had a sore throat since Tuesday.",
+      "phonemes": "aɪ hæv hæd ɐ sˈɔːɹ θɹˈoʊt sˈɪns tˈuːzdeɪ.",
+      "audio": {
+        "durationSeconds": 1.92,
+        "peakDbfs": -2.4,
+        "rmsDbfs": -23.52,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c81b35cb85dfa80e62c9ea3c8591a1d569ab8d4854b8d71b85a9497692d98b6e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.2ccfa0a65db7de40ed01fe08f429f637": {
+      "normalizedText": "The headache started on Wednesday. He has had a headache for one day.",
+      "phonemes": "ðə hˈɛdeɪk stˈɑːɹɾᵻd ˌɔn wˈɛnzdeɪ. hiː hɐz hæd ɐ hˈɛdeɪk fɔːɹ wˈʌn dˈeɪ.",
+      "audio": {
+        "durationSeconds": 3.552,
+        "peakDbfs": -5.93,
+        "rmsDbfs": -22.63,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a6c933e785ca41d62aa457873db72008c864327ca14b1519a31c9da6bf776390",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.d5ca75413d45a50640a7b3c2ec2d6446": {
+      "normalizedText": "She has been coughing at night. She coughed once last night.",
+      "phonemes": "ʃiː hˈæzbiːn kˈɔfɪŋ æt nˈaɪt. ʃiː kˈɔft wˈʌns lˈæst nˈaɪt.",
+      "audio": {
+        "durationSeconds": 3.288,
+        "peakDbfs": -7.34,
+        "rmsDbfs": -22.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5bb25aa068baa886c5c81faddd1921a0f631c36430b5832c755565306ccee3e9",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.b81b32e12d566765ed9e15000273e2da": {
+      "normalizedText": "She has been sleeping poorly for two days.",
+      "phonemes": "ʃiː hˈæzbiːn slˈiːpɪŋ pˈʊɹli fɔːɹ tˈuː dˈeɪz.",
+      "audio": {
+        "durationSeconds": 2.304,
+        "peakDbfs": -5.09,
+        "rmsDbfs": -22.75,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a0a731dcccda332bf7cf83871ded8df5ab5d086e490decd0ae67dd337de64ebf",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.364011eb235d77bc0ea9c4dde8fb52f1": {
+      "normalizedText": "Tuesday: cough. Wednesday: coughing all day. Last night: coughed once. Sleep: unknown.",
+      "phonemes": "tˈuːzdeɪ: kˈɔf. wˈɛnzdeɪ: kˈɔfɪŋ ˈɔːl dˈeɪ. lˈæst nˈaɪt: kˈɔft wˈʌns. slˈiːp: ʌnnˈoʊn.",
+      "audio": {
+        "durationSeconds": 5.904,
+        "peakDbfs": -4.29,
+        "rmsDbfs": -22.54,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "743fcbaafbf2d8d754a44f75673c71a2d290f92b5335ab16359d1de8554e70d4",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.7c4fcebd1a6003f87f8642a8373b9cd8": {
+      "normalizedText": "I have been coughing since Tuesday.",
+      "phonemes": "aɪ hɐvbɪn kˈɔfɪŋ sˈɪns tˈuːzdeɪ.",
+      "audio": {
+        "durationSeconds": 1.728,
+        "peakDbfs": -2.74,
+        "rmsDbfs": -22.8,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1031daad847a02b22d3a1cf31c836cb4f046645d9e4183f4e37d333270beb40c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.f83b1b2d8bf051725bc61b89b51e1866": {
+      "normalizedText": "Noah has been coughing at night. Noah coughed last night.",
+      "phonemes": "nˈoʊʌ hˈæzbiːn kˈɔfɪŋ æt nˈaɪt. nˈoʊʌ kˈɔft lˈæst nˈaɪt.",
+      "audio": {
+        "durationSeconds": 3.264,
+        "peakDbfs": -8.23,
+        "rmsDbfs": -22.63,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0b0c3a614b50d5432cccb34413e79a6aff8a215beda78887ca6a741f72ffcc67",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.acac1eae304be76b93a658f87951abc2": {
+      "normalizedText": "Tuesday morning at the west desk. Update: east desk instead.",
+      "phonemes": "tˈuːzdeɪ mˈɔːɹnɪŋ æt ðə wˈɛst dˈɛsk. ˈʌpdeɪt: ˈiːst dˈɛsk ɪnstˈɛd.",
+      "audio": {
+        "durationSeconds": 4.176,
+        "peakDbfs": -4.9,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "11e4e7acf982a8c63af49a853a096187918e81b9e488dc230519628da0056e50",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.2116ed7bede8eff20da6ba05cb80a583": {
+      "normalizedText": "Should I bring the ticket?",
+      "phonemes": "ʃˌʊd aɪ bɹˈɪŋ ðə tˈɪkɪt?",
+      "audio": {
+        "durationSeconds": 1.392,
+        "peakDbfs": -7.76,
+        "rmsDbfs": -22.97,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7b7f9665d456af33f1873a7da4bd678e903134fc852bb8b1fa27254709a43ae3",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.4491985f9e5563fc22dcff9906bb002e": {
+      "normalizedText": "Original: Friday morning. Bring your symptom notes to the front desk. Update from Aisha: Check in at the east desk instead. The time and materials are the same. Ask for me when you arrive.",
+      "phonemes": "ɚɹˈɪdʒɪnəl: fɹˈaɪdeɪ mˈɔːɹnɪŋ. bɹˈɪŋ jʊɹ sˈɪmptəm nˈoʊts tə ðə fɹˈʌnt dˈɛsk. ˈʌpdeɪt fɹʌm ˈeɪʃə: tʃˈɛk ɪn æt ðɪ ˈiːst dˈɛsk ɪnstˈɛd. ðə tˈaɪm ænd mətˈɪɹiəlz ɑːɹ ðə sˈeɪm. ˈæsk fɔːɹ mˌiː wɛn juː ɚɹˈaɪv.",
+      "audio": {
+        "durationSeconds": 12.168,
+        "peakDbfs": -4.2,
+        "rmsDbfs": -22.5,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2461c51ec5c0e78c633a9a11f64ad6d68a645396957143cf41bef1fd7c617b1c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.14697a0f898e6743a4ed14656ec0261a": {
+      "normalizedText": "Should I bring the notes on Friday morning?",
+      "phonemes": "ʃˌʊd aɪ bɹˈɪŋ ðə nˈoʊts ˌɔn fɹˈaɪdeɪ mˈɔːɹnɪŋ?",
+      "audio": {
+        "durationSeconds": 2.136,
+        "peakDbfs": -6.1,
+        "rmsDbfs": -22.75,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "498d8cddf5e5721726095fc4efd696b7ccf7a5124eb4b0d74771009582a42faf",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.feae64dbf21294227c35f92549fe1443": {
+      "normalizedText": "Aisha told you not to wait.",
+      "phonemes": "ˈeɪʃə tˈoʊld juː nˌɑːt tə wˈeɪt.",
+      "audio": {
+        "durationSeconds": 1.632,
+        "peakDbfs": -6.88,
+        "rmsDbfs": -22.81,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "560848b4dbc582ecf4fdf77cb134106dba3b11d8e7c2e393dfa79fe872da18bb",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.ebab49979e33b9b0974e9654f54aed26": {
+      "normalizedText": "If the ticket is missing, should I call reception?",
+      "phonemes": "ɪf ðə tˈɪkɪt ɪz mˈɪsɪŋ, ʃˌʊd aɪ kˈɔːl ɹᵻsˈɛpʃən?",
+      "audio": {
+        "durationSeconds": 2.808,
+        "peakDbfs": -4.21,
+        "rmsDbfs": -22.65,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f5c5b7a1337030e1f9b47e00324ecf2405c97e6ef3693144364c263774e1a6ae",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.234431c2ec7197205bc2c0d252afd659": {
+      "normalizedText": "Check in at the east desk.",
+      "phonemes": "tʃˈɛk ɪn æt ðɪ ˈiːst dˈɛsk.",
+      "audio": {
+        "durationSeconds": 1.488,
+        "peakDbfs": -7.22,
+        "rmsDbfs": -22.88,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2074d049d62b7561d28a511f59ed0118b81d25a48d0d884b23c1952162bac792",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.aac6b3e45a35504cd3fe8991f486904d": {
+      "normalizedText": "Aisha told you to bring your notes and check in at the east desk.",
+      "phonemes": "ˈeɪʃə tˈoʊld juː tə bɹˈɪŋ jʊɹ nˈoʊts ænd tʃˈɛk ɪn æt ðɪ ˈiːst dˈɛsk.",
+      "audio": {
+        "durationSeconds": 3.456,
+        "peakDbfs": -6.11,
+        "rmsDbfs": -22.63,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "627bec9dade50de25a95f684aa305ae69f02e0335f19485d67d26d3bc2c146fd",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.9f8cf9ed213f82d809136a7885539188": {
+      "normalizedText": "Should I call the front desk if the notes are missing?",
+      "phonemes": "ʃˌʊd aɪ kˈɔːl ðə fɹˈʌnt dˈɛsk ɪf ðə nˈoʊts ɑːɹ mˈɪsɪŋ?",
+      "audio": {
+        "durationSeconds": 2.736,
+        "peakDbfs": -7.48,
+        "rmsDbfs": -22.64,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "18d76022bb29b752b6be4fce3ad7635d1692fdf422b7e1af74b38708968655d0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.5437c1007d4d8a013a8ef0fa39fb946b": {
+      "normalizedText": "Call the front desk if the notes are missing.",
+      "phonemes": "kˈɔːl ðə fɹˈʌnt dˈɛsk ɪf ðə nˈoʊts ɑːɹ mˈɪsɪŋ.",
+      "audio": {
+        "durationSeconds": 2.304,
+        "peakDbfs": -6.26,
+        "rmsDbfs": -22.7,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ff899888cd6111a1ca062bc29f8653e3034e5c168171f37e882f99be3a0790d5",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.97f3f80d1551a25ab5db56d958013e36": {
+      "normalizedText": "Bring the notes on Friday morning. Should I call the front desk if the notes are missing?",
+      "phonemes": "bɹˈɪŋ ðə nˈoʊts ˌɔn fɹˈaɪdeɪ mˈɔːɹnɪŋ. ʃˌʊd aɪ kˈɔːl ðə fɹˈʌnt dˈɛsk ɪf ðə nˈoʊts ɑːɹ mˈɪsɪŋ?",
+      "audio": {
+        "durationSeconds": 4.752,
+        "peakDbfs": -5.21,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7f83807e25eb48f71979c8afea2d006a1e11a6de84ba3a3b4aed82f0e358a918",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.01f5f7907b38f51657fb77abeee38776": {
+      "normalizedText": "Upload the file. Collect the camera.",
+      "phonemes": "ˈʌploʊd ðə fˈaɪl. kəlˈɛkt ðə kˈæmɹə.",
+      "audio": {
+        "durationSeconds": 2.184,
+        "peakDbfs": -4.64,
+        "rmsDbfs": -22.72,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b9b0b61590df0c63adbb5d58900f99aaae77f650fac0627145a84be6ade30107",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.ec6b2e33f2116bfe8e2ed776c68b90b6": {
+      "normalizedText": "Camera log. Monday: problem started. Three days of shutting down on and off. Yesterday: stopped recording during the workshop. Still shutting down today.",
+      "phonemes": "kˈæmɹə lˈɔɡ. mˈʌndeɪ: pɹˈɑːbləm stˈɑːɹɾᵻd. θɹˈiː dˈeɪz ʌv ʃˈʌɾɪŋ dˌaʊn ˌɔn ænd ˈɔf. jˈɛstɚdˌeɪ: stˈɑːpt ɹᵻkˈɔːɹdɪŋ dˈʊɹɹɪŋ ðə wˈɜːkʃɑːp. stˈɪl ʃˈʌɾɪŋ dˌaʊn tədˈeɪ.",
+      "audio": {
+        "durationSeconds": 10.2,
+        "peakDbfs": -4.88,
+        "rmsDbfs": -22.49,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c8378acde86165c875476b905fe0ab1ceefd2d6aee84ca7b6c68f83f8edef4e6",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.0cffd6e4d798dee484721e13f60c22f2": {
+      "normalizedText": "The camera has had a problem since Monday.",
+      "phonemes": "ðə kˈæmɹə hɐz hæd ɐ pɹˈɑːbləm sˈɪns mˈʌndeɪ.",
+      "audio": {
+        "durationSeconds": 2.304,
+        "peakDbfs": -6.36,
+        "rmsDbfs": -22.64,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ee7afd11210d12af36489c2123d553995cf4e942631fa12da8818ecd5ba49549",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.c5d4b16f24ac1a988089e48aeb6eb0f5": {
+      "normalizedText": "The camera has been shutting down on and off for three days. The camera stopped recording yesterday.",
+      "phonemes": "ðə kˈæmɹə hˈæzbiːn ʃˈʌɾɪŋ dˌaʊn ˌɔn ænd ˈɔf fɔːɹ θɹˈiː dˈeɪz. ðə kˈæmɹə stˈɑːpt ɹᵻkˈɔːɹdɪŋ jˈɛstɚdˌeɪ.",
+      "audio": {
+        "durationSeconds": 5.736,
+        "peakDbfs": -6.13,
+        "rmsDbfs": -22.53,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b53804daf4ae9b998b7918ad55c17c2ca2146c6489ffe1c0df2ced9ca2d35d60",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.382a78c0fa00f33c0963af96c90f91a6": {
+      "normalizedText": "Support update: Collect the camera at the studio instead of the support desk. Bring the sample to the studio. The time is the same.",
+      "phonemes": "səpˈɔːɹt ˈʌpdeɪt: kəlˈɛkt ðə kˈæmɹə æt ðə stˈuːdɪˌoʊ ɪnstˈɛd ʌvðə səpˈɔːɹt dˈɛsk. bɹˈɪŋ ðə sˈæmpəl tə ðə stˈuːdɪˌoʊ. ðə tˈaɪm ɪz ðə sˈeɪm.",
+      "audio": {
+        "durationSeconds": 8.232,
+        "peakDbfs": -2.48,
+        "rmsDbfs": -22.49,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "9e97d770e5f6cd850c7d36bff231baa8bc9bf10ef2872677567e5695952b24e7",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.f202e13a97bfd77ffd3708478bcfed8b": {
+      "normalizedText": "Should I upload the sample if the file is too large?",
+      "phonemes": "ʃˌʊd aɪ ˈʌploʊd ðə sˈæmpəl ɪf ðə fˈaɪl ɪz tˈuː lˈɑːɹdʒ?",
+      "audio": {
+        "durationSeconds": 3.072,
+        "peakDbfs": -4.85,
+        "rmsDbfs": -22.68,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "19e1b180b3a383a3df5a60e690b002a97671f96209bec237c01eb8247a755b6d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.4c96239febbf88a4fefc4ae98c44eeec": {
+      "normalizedText": "I will bring a recording sample to the studio on Saturday afternoon. Should I upload the sample if the file is too large?",
+      "phonemes": "aɪ wɪl bɹˈɪŋ ɐ ɹᵻkˈɔːɹdɪŋ sˈæmpəl tə ðə stˈuːdɪˌoʊ ˌɔn sˈæɾɚdˌeɪ ˌæftɚnˈuːn. ʃˌʊd aɪ ˈʌploʊd ðə sˈæmpəl ɪf ðə fˈaɪl ɪz tˈuː lˈɑːɹdʒ?",
+      "audio": {
+        "durationSeconds": 7.272,
+        "peakDbfs": -3.86,
+        "rmsDbfs": -22.5,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "791d2c441b8ef7c7d6e62076ffad3b20dbef3a2297a5f661e87178ba8140a78f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.5cef7d85fa09126c15c747ee8d962a61": {
+      "normalizedText": "Wednesday. Headache since Monday. Still tired.",
+      "phonemes": "wˈɛnzdeɪ. hˈɛdeɪk sˈɪns mˈʌndeɪ. stˈɪl tˈaɪɚd.",
+      "audio": {
+        "durationSeconds": 3,
+        "peakDbfs": -5.93,
+        "rmsDbfs": -22.66,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "836d9157245e3db526e366dd28b328c05255c2f2a232c3766abb64a106b17f74",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.447e7c5bb90e7f2e099f337e53b1d432": {
+      "normalizedText": "Friday. I was tired yesterday. Today I have a sore throat.",
+      "phonemes": "fɹˈaɪdeɪ. aɪ wʌz tˈaɪɚd jˈɛstɚdˌeɪ. tədˈeɪ aɪ hæv ɐ sˈɔːɹ θɹˈoʊt.",
+      "audio": {
+        "durationSeconds": 3.696,
+        "peakDbfs": -5.39,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4683ed3b58982a41ffe87358a114c6069f0916f8ccd2b56548e7582bd5bb9073",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.93abdf919a784193386a0e9732ead60a": {
+      "normalizedText": "Thursday. The problem started on Monday. It is still there.",
+      "phonemes": "θˈɜːzdeɪ. ðə pɹˈɑːbləm stˈɑːɹɾᵻd ˌɔn mˈʌndeɪ. ɪɾ ɪz stˈɪl ðˈɛɹ.",
+      "audio": {
+        "durationSeconds": 3.504,
+        "peakDbfs": -5.81,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "80fcd56c3ed6f9f759e8e993ede5e1fd6f0935c77af4fb5b087228dcb44ff5b4",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.7826b40da5092c6712135e4f160e3148": {
+      "normalizedText": "Sleep log. Monday: slept poorly. Tuesday: unknown.",
+      "phonemes": "slˈiːp lˈɔɡ. mˈʌndeɪ: slˈɛpt pˈʊɹli. tˈuːzdeɪ: ʌnnˈoʊn.",
+      "audio": {
+        "durationSeconds": 3.648,
+        "peakDbfs": -6.65,
+        "rmsDbfs": -22.63,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "94e1b8886216672a4bed4e516bf67d2cdf1d5735f8f956298043f8419f5db86b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.02b532d6a76cfd0135cc321fb2bb2a93": {
+      "normalizedText": "Wednesday: coughed once. Thursday: unknown.",
+      "phonemes": "wˈɛnzdeɪ: kˈɔft wˈʌns. θˈɜːzdeɪ: ʌnnˈoʊn.",
+      "audio": {
+        "durationSeconds": 3,
+        "peakDbfs": -5.23,
+        "rmsDbfs": -22.59,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b5e0b03f439452bf002662d064af3b079f40b8cee43aec9c07adcb829543607b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.d3ee81ae1c9de09b528e5fb09cd869b6": {
+      "normalizedText": "Sleep log. Friday: unknown. Saturday: better.",
+      "phonemes": "slˈiːp lˈɔɡ. fɹˈaɪdeɪ: ʌnnˈoʊn. sˈæɾɚdˌeɪ: bˈɛɾɚ.",
+      "audio": {
+        "durationSeconds": 3.432,
+        "peakDbfs": -3.99,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "74f85698e48f984ee24298c4d6a515392bfd2eb240c22cd264fa578efb994377",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.f5e119ac5b5c3a626fef2573fdc97378": {
+      "normalizedText": "Original: west desk on Tuesday. Update: front desk instead.",
+      "phonemes": "ɚɹˈɪdʒɪnəl: wˈɛst dˈɛsk ˌɔn tˈuːzdeɪ. ˈʌpdeɪt: fɹˈʌnt dˈɛsk ɪnstˈɛd.",
+      "audio": {
+        "durationSeconds": 4.176,
+        "peakDbfs": -3.27,
+        "rmsDbfs": -22.59,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "986d31e35e73f20913e3b309d575c25ac37e944d28302f5a0310873903cbcdbc",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.22997586f7467e9bfdd3f34dc37408f7": {
+      "normalizedText": "Original: Friday morning. Update: Friday afternoon. Bring your ticket.",
+      "phonemes": "ɚɹˈɪdʒɪnəl: fɹˈaɪdeɪ mˈɔːɹnɪŋ. ˈʌpdeɪt: fɹˈaɪdeɪ ˌæftɚnˈuːn. bɹˈɪŋ jʊɹ tˈɪkɪt.",
+      "audio": {
+        "durationSeconds": 4.8,
+        "peakDbfs": -2.91,
+        "rmsDbfs": -22.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "96821299698f783647fb79c9b9186059ce35f5b5d646152ecb0bafc5fcb7929c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.2424db1b3d83637c7a3e0a02ce38817b": {
+      "normalizedText": "Original: east desk on Thursday. Update: west desk instead.",
+      "phonemes": "ɚɹˈɪdʒɪnəl: ˈiːst dˈɛsk ˌɔn θˈɜːzdeɪ. ˈʌpdeɪt: wˈɛst dˈɛsk ɪnstˈɛd.",
+      "audio": {
+        "durationSeconds": 4.272,
+        "peakDbfs": -5.6,
+        "rmsDbfs": -22.53,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "03596cd783cbf9ec386995feea36b4d8ae7780659316bbe2403d5c6ecc406d70",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.4693c0976745244b222d3be5f29dec23": {
+      "normalizedText": "Camera log: stopped recording yesterday. Still shutting down.",
+      "phonemes": "kˈæmɹə lˈɔɡ: stˈɑːpt ɹᵻkˈɔːɹdɪŋ jˈɛstɚdˌeɪ. stˈɪl ʃˈʌɾɪŋ dˈaʊn.",
+      "audio": {
+        "durationSeconds": 3.84,
+        "peakDbfs": -5.35,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "23c0a86ff0a5b344242d6864735f03001b807b8293ced2a1ae3f9b8ea069d5ae",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.d57feb9d7f48cfaa504109b0c811c666": {
+      "normalizedText": "Equipment log: problem since Friday. Stopped recording on Sunday.",
+      "phonemes": "ɪkwˈɪpmənt lˈɔɡ: pɹˈɑːbləm sˈɪns fɹˈaɪdeɪ. stˈɑːpt ɹᵻkˈɔːɹdɪŋ ˌɔn sˈʌndeɪ.",
+      "audio": {
+        "durationSeconds": 4.176,
+        "peakDbfs": -5.75,
+        "rmsDbfs": -22.59,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "06eecaa217139eafb836a0848ba7c14f799601bcaedf8f50b04a75a03d30b923",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.2e5cac2637a6b0d6f977d844c264f0b8": {
+      "normalizedText": "Workshop log: cameras stopped recording last night. Still shutting down today.",
+      "phonemes": "wˈɜːkʃɑːp lˈɔɡ: kˈæmɹəz stˈɑːpt ɹᵻkˈɔːɹdɪŋ lˈæst nˈaɪt. stˈɪl ʃˈʌɾɪŋ dˌaʊn tədˈeɪ.",
+      "audio": {
+        "durationSeconds": 4.848,
+        "peakDbfs": -7.02,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "abce3d93cb55247bfb880bacefc7c253b003662ca0668a602e9d703dd68f078b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.00a062f5b531d4d70bd42469dbe47a26": {
+      "normalizedText": "Collect the camera at the west desk instead of the studio.",
+      "phonemes": "kəlˈɛkt ðə kˈæmɹə æt ðə wˈɛst dˈɛsk ɪnstˈɛd ʌvðə stˈuːdɪˌoʊ.",
+      "audio": {
+        "durationSeconds": 3.168,
+        "peakDbfs": -7.45,
+        "rmsDbfs": -22.63,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e2e21a3e2909ada099bf6e565b6ae26032ab42bfb46e46e4ea0bc579b9d248b2",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.8c37f299fb1a5af8472132bfbe902035": {
+      "normalizedText": "Collect the equipment on Thursday instead of Friday.",
+      "phonemes": "kəlˈɛkt ðɪ ɪkwˈɪpmənt ˌɔn θˈɜːzdeɪ ɪnstˈɛd ʌv fɹˈaɪdeɪ.",
+      "audio": {
+        "durationSeconds": 2.976,
+        "peakDbfs": -6.89,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "cc063f39b4ededd5c411604f1ebba2981b8780706546f6753644fa367fc8a250",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.d239e91f7786707b193364490575f4d6": {
+      "normalizedText": "Support update: collect the camera at the studio instead of the east desk.",
+      "phonemes": "səpˈɔːɹt ˈʌpdeɪt: kəlˈɛkt ðə kˈæmɹə æt ðə stˈuːdɪˌoʊ ɪnstˈɛd ʌvðɪ ˈiːst dˈɛsk.",
+      "audio": {
+        "durationSeconds": 4.44,
+        "peakDbfs": -3.93,
+        "rmsDbfs": -22.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e09138ea7d08509b01d69d11d5590ac6200a49ff2dc6c109b4853873fe2b377e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.6d2f4bdd093c5d96dd1f89d078f347b2": {
+      "normalizedText": "How long have you had a headache?",
+      "phonemes": "hˌaʊ lˈɔŋ hæv juː hæd ɐ hˈɛdeɪk?",
+      "audio": {
+        "durationSeconds": 1.56,
+        "peakDbfs": -9.68,
+        "rmsDbfs": -22.93,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5ce297ce262e24e561443d42084fd7af1ca8a0be0ba8886a0703ecee26bcf3d7",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.9cd5a809fc62a44383e11affc9decad3": {
+      "normalizedText": "How long have you had the camera?",
+      "phonemes": "hˌaʊ lˈɔŋ hæv juː hæd ðə kˈæmɹə?",
+      "audio": {
+        "durationSeconds": 1.632,
+        "peakDbfs": -8.51,
+        "rmsDbfs": -22.87,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "25f5ba1ab2a3e369576878152f0c95ad1bef01745fc5cd9f97e6a7fc00182188",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.72e4034a19a52d42d1a940e46e4f482e": {
+      "normalizedText": "I have had this problem since Friday.",
+      "phonemes": "aɪ hæv hæd ðɪs pɹˈɑːbləm sˈɪns fɹˈaɪdeɪ.",
+      "audio": {
+        "durationSeconds": 1.896,
+        "peakDbfs": -6.14,
+        "rmsDbfs": -22.77,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d8f3ac7933df0716bf71cf66e0b087e0b2a85151fcd300b48a426dda6d7b22f1",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.845704fac186d76efc62b1036849ea18": {
+      "normalizedText": "I have had this camera since Wednesday.",
+      "phonemes": "aɪ hæv hæd ðɪs kˈæmɹə sˈɪns wˈɛnzdeɪ.",
+      "audio": {
+        "durationSeconds": 1.896,
+        "peakDbfs": -5.24,
+        "rmsDbfs": -22.83,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e818fd1c4656a0cfcdc07f5628eb3f4db4107a849e2e75c037016ab59630b644",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.242b6fbf1d19f5c219c81012dcdc92ac": {
+      "normalizedText": "The sore throat started on Tuesday. He has had a sore throat for two days.",
+      "phonemes": "ðə sˈɔːɹ θɹˈoʊt stˈɑːɹɾᵻd ˌɔn tˈuːzdeɪ. hiː hɐz hæd ɐ sˈɔːɹ θɹˈoʊt fɔːɹ tˈuː dˈeɪz.",
+      "audio": {
+        "durationSeconds": 4.2,
+        "peakDbfs": -3.56,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "47880384cd87e995ca38526b62f1b993d6bae8c210dc84fbf3bc7f03afcefa44",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.fb2e591f3a10ad35b0339b30a9ea7993": {
+      "normalizedText": "The headache started on Friday. He has had a headache for three days.",
+      "phonemes": "ðə hˈɛdeɪk stˈɑːɹɾᵻd ˌɔn fɹˈaɪdeɪ. hiː hɐz hæd ɐ hˈɛdeɪk fɔːɹ θɹˈiː dˈeɪz.",
+      "audio": {
+        "durationSeconds": 3.816,
+        "peakDbfs": -6.1,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "de1d526d8e75cb23b540bdb6f8d42a01e4158156cfab17290a6db123551f40f8",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.760e419ac9e93500a55b76c2efa8394a": {
+      "normalizedText": "The sore throat started on Monday. He has had a sore throat for four days.",
+      "phonemes": "ðə sˈɔːɹ θɹˈoʊt stˈɑːɹɾᵻd ˌɔn mˈʌndeɪ. hiː hɐz hæd ɐ sˈɔːɹ θɹˈoʊt fɔːɹ fˈɔːɹ dˈeɪz.",
+      "audio": {
+        "durationSeconds": 4.104,
+        "peakDbfs": -4.13,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "354ea459213122cd2550588edb945f9f284e1c795fa5b4a03003f4311bdb6d33",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.a375b5b42cde17b8647679e2e1efe80d": {
+      "normalizedText": "How long have you been sleeping poorly?",
+      "phonemes": "hˌaʊ lˈɔŋ hæv juː bˌɪn slˈiːpɪŋ pˈʊɹli?",
+      "audio": {
+        "durationSeconds": 1.848,
+        "peakDbfs": -8.55,
+        "rmsDbfs": -22.81,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1ed6d73b3e6cdc152174021ae39f0fe0fa0deab997cfd9ae2654e1fd477975ca",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.0efd2ee902f182d9a757bb8afcedefdd": {
+      "normalizedText": "How long have you been feeling better?",
+      "phonemes": "hˌaʊ lˈɔŋ hæv juː bˌɪn fˈiːlɪŋ bˈɛɾɚ?",
+      "audio": {
+        "durationSeconds": 1.824,
+        "peakDbfs": -8.47,
+        "rmsDbfs": -22.8,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1f5792fa688c9fef384ba5969f814b521621bd20c991b86915e59e05a1c986c0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.78ba51f1377649af5c309211fbc40ea2": {
+      "normalizedText": "How long have you been sleeping better?",
+      "phonemes": "hˌaʊ lˈɔŋ hæv juː bˌɪn slˈiːpɪŋ bˈɛɾɚ?",
+      "audio": {
+        "durationSeconds": 1.824,
+        "peakDbfs": -8.33,
+        "rmsDbfs": -22.83,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4a2496e1bc03be12df7e1dd55b1fdc6f2f69bab19b80636a9ff038cd1b40d0c1",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.3c2dd8c68da9fd24185400f255ef22c8": {
+      "normalizedText": "How often do you sleep poorly?",
+      "phonemes": "hˌaʊ ˈɔfən dˈuː juː slˈiːp pˈʊɹli?",
+      "audio": {
+        "durationSeconds": 1.68,
+        "peakDbfs": -7.04,
+        "rmsDbfs": -22.8,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "28bb278cb7f597c5304978482c220866e9086127678fb31f757472ee65ec1a87",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.4c10928b78d3fef53af63e1a46871ea7": {
+      "normalizedText": "How often do you cough at night?",
+      "phonemes": "hˌaʊ ˈɔfən dˈuː juː kˈɔf æt nˈaɪt?",
+      "audio": {
+        "durationSeconds": 1.704,
+        "peakDbfs": -8.5,
+        "rmsDbfs": -22.81,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7411bcd78c3765af342c73780188e03bf9b7821f55daa34d04383c3ec982cc6e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.a586bdf2f56282553fb89cb763456730": {
+      "normalizedText": "How often do you sleep well?",
+      "phonemes": "hˌaʊ ˈɔfən dˈuː juː slˈiːp wˈɛl?",
+      "audio": {
+        "durationSeconds": 1.56,
+        "peakDbfs": -7.74,
+        "rmsDbfs": -22.86,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "959557e7ca37baa0ac4cddaac13d9fe6ba790899e4670564628355309fae4354",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.7df32cb319bf793670389d6392dd4b0f": {
+      "normalizedText": "Did you sleep poorly last night?",
+      "phonemes": "dˈɪd juː slˈiːp pˈʊɹli lˈæst nˈaɪt?",
+      "audio": {
+        "durationSeconds": 1.68,
+        "peakDbfs": -6.16,
+        "rmsDbfs": -22.82,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8853a11413efd1ccb91b56620ed4dcae6612bced16e9c5a51fef19e6b9a6a72d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.2598a27d3b1d7d3ac333a8646cfb875f": {
+      "normalizedText": "Did you cough yesterday?",
+      "phonemes": "dˈɪd juː kˈɔf jˈɛstɚdˌeɪ?",
+      "audio": {
+        "durationSeconds": 1.392,
+        "peakDbfs": -9.02,
+        "rmsDbfs": -22.94,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5b23adf1886596e00dcf7583f9954b0d9870dff04e610b011657f6c192fa61fa",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.6ce3b26918acb22cf4f0f874dbd5dc85": {
+      "normalizedText": "Did you sleep poorly on Tuesday?",
+      "phonemes": "dˈɪd juː slˈiːp pˈʊɹli ˌɔn tˈuːzdeɪ?",
+      "audio": {
+        "durationSeconds": 1.728,
+        "peakDbfs": -7.96,
+        "rmsDbfs": -22.8,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b7ffce3bafa7ad00604bc26b36cb833827d69144d304173640dbbfe166104509",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.023aebd54d8817279bfa4bab9722a892": {
+      "normalizedText": "I have been sleeping poorly since Monday.",
+      "phonemes": "aɪ hɐvbɪn slˈiːpɪŋ pˈʊɹli sˈɪns mˈʌndeɪ.",
+      "audio": {
+        "durationSeconds": 2.04,
+        "peakDbfs": -2.4,
+        "rmsDbfs": -23.82,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1c44ca0395d51eef5b95424854f6f1b7beda373a5f33a5a0601f58cac4f6165d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.d18fca166c8c83a8035637899a2e4a8b": {
+      "normalizedText": "I have been coughing since Friday.",
+      "phonemes": "aɪ hɐvbɪn kˈɔfɪŋ sˈɪns fɹˈaɪdeɪ.",
+      "audio": {
+        "durationSeconds": 1.752,
+        "peakDbfs": -4.61,
+        "rmsDbfs": -22.81,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3d8763eabd6c6e466ecc597fdafd7f44f3c19aae5e7f151ae4425bc5814cd590",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.100d9f712682f0ca65da32d765a5a5cf": {
+      "normalizedText": "I have been sleeping poorly since Wednesday.",
+      "phonemes": "aɪ hɐvbɪn slˈiːpɪŋ pˈʊɹli sˈɪns wˈɛnzdeɪ.",
+      "audio": {
+        "durationSeconds": 2.088,
+        "peakDbfs": -3.25,
+        "rmsDbfs": -23.06,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3727fc424481f45143e3d37dcb1386d428a13ab179158f4a22c7f94e29e412fd",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.eddb0cc90664026d2888124832ab2cc4": {
+      "normalizedText": "Ana has been sleeping poorly. Ana slept poorly yesterday.",
+      "phonemes": "ˈɑːnə hˈæzbiːn slˈiːpɪŋ pˈʊɹli. ˈɑːnə slˈɛpt pˈʊɹli jˈɛstɚdˌeɪ.",
+      "audio": {
+        "durationSeconds": 3.624,
+        "peakDbfs": -5.93,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "889687804ac6dc21bdd1579a5da0af749b1950a0ad5c80a2dd5b1aa47b2f08e5",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.ba202f54a9b6cd41e8cbd48d90290b16": {
+      "normalizedText": "Ben has been coughing on and off. Ben coughed last night.",
+      "phonemes": "bˈɛn hˈæzbiːn kˈɔfɪŋ ˌɔn ænd ˈɔf. bˈɛn kˈɔft lˈæst nˈaɪt.",
+      "audio": {
+        "durationSeconds": 3.384,
+        "peakDbfs": -5.59,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "275b260f221da605f1ead1db63fa9acc908a3c4bb0f1bc10d01898426668b305",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.f833e586a53271a5f88d136b5489e802": {
+      "normalizedText": "They have been coughing at night. They coughed yesterday.",
+      "phonemes": "ðeɪ hɐvbɪn kˈɔfɪŋ æt nˈaɪt. ðeɪ kˈɔft jˈɛstɚdˌeɪ.",
+      "audio": {
+        "durationSeconds": 2.88,
+        "peakDbfs": -7.79,
+        "rmsDbfs": -22.66,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c86d39694e030f9721defcdb5054b84310932b424d7c183996c7664467c14ce0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.f503b33e0024744998e884fd480892a3": {
+      "normalizedText": "Should I bring the pass on Tuesday morning?",
+      "phonemes": "ʃˌʊd aɪ bɹˈɪŋ ðə pˈæs ˌɔn tˈuːzdeɪ mˈɔːɹnɪŋ?",
+      "audio": {
+        "durationSeconds": 2.088,
+        "peakDbfs": -8.88,
+        "rmsDbfs": -22.74,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "56aba89e05825370cf7923580e8fb6430b575f3b2a44c196835f257fb510d62d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.ac66ffa77cf2b62a5990ef67d685532e": {
+      "normalizedText": "Should Noah bring the ticket on Wednesday morning?",
+      "phonemes": "ʃˌʊd nˈoʊʌ bɹˈɪŋ ðə tˈɪkɪt ˌɔn wˈɛnzdeɪ mˈɔːɹnɪŋ?",
+      "audio": {
+        "durationSeconds": 2.424,
+        "peakDbfs": -6.38,
+        "rmsDbfs": -22.72,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "213ef7cd87e7841a0abbf522a5191c9e43c92e414ec1cfb27775bcd0d9d9b283",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.e4552c31bd3610e042d97ac0015a408b": {
+      "normalizedText": "Should I bring the notes on Saturday morning?",
+      "phonemes": "ʃˌʊd aɪ bɹˈɪŋ ðə nˈoʊts ˌɔn sˈæɾɚdˌeɪ mˈɔːɹnɪŋ?",
+      "audio": {
+        "durationSeconds": 2.208,
+        "peakDbfs": -8.05,
+        "rmsDbfs": -22.7,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a6c01cfe008f17f91927ebad327e37ac6cd12327814944c33607e75cec8d64c7",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.cecd18c29b9ced804cf6e70f167521d5": {
+      "normalizedText": "Check in at the front desk.",
+      "phonemes": "tʃˈɛk ɪn æt ðə fɹˈʌnt dˈɛsk.",
+      "audio": {
+        "durationSeconds": 1.44,
+        "peakDbfs": -6.46,
+        "rmsDbfs": -22.85,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2c71ca149ddcd779844acd643d9a880aa1a5a817a08e5aa58d25444cfe4f4872",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.00f1e4da1a590203d89e60f47577cb47": {
+      "normalizedText": "Check in at the west desk.",
+      "phonemes": "tʃˈɛk ɪn æt ðə wˈɛst dˈɛsk.",
+      "audio": {
+        "durationSeconds": 1.464,
+        "peakDbfs": -7.07,
+        "rmsDbfs": -22.87,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0359fa2fe30d7db66909380f203195b96d5d4a9af3371312f6afd716ab30256b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.33503a43313b49263eb98c0c667688c1": {
+      "normalizedText": "Check in at the support desk.",
+      "phonemes": "tʃˈɛk ɪn æt ðə səpˈɔːɹt dˈɛsk.",
+      "audio": {
+        "durationSeconds": 1.584,
+        "peakDbfs": -6.8,
+        "rmsDbfs": -22.81,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c05a15705e8a8d18c3ef8ec0b2c36bc18c7b82107a0b7c773883ccf9dadaf115",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.ae8ef24371174f2e76f8ea718526d492": {
+      "normalizedText": "Aisha told you to bring your pass and check in at the front desk.",
+      "phonemes": "ˈeɪʃə tˈoʊld juː tə bɹˈɪŋ jʊɹ pˈæs ænd tʃˈɛk ɪn æt ðə fɹˈʌnt dˈɛsk.",
+      "audio": {
+        "durationSeconds": 3.384,
+        "peakDbfs": -6.96,
+        "rmsDbfs": -22.63,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "433e3d3d33115264208d095321c5b2204c9f66d0d30f8f204abdb7148f30c3c2",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.11e107d4baa515fa4eb78a3af04412fa": {
+      "normalizedText": "Aisha told you to bring your ticket and check in at the west desk.",
+      "phonemes": "ˈeɪʃə tˈoʊld juː tə bɹˈɪŋ jʊɹ tˈɪkɪt ænd tʃˈɛk ɪn æt ðə wˈɛst dˈɛsk.",
+      "audio": {
+        "durationSeconds": 3.6,
+        "peakDbfs": -6.23,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "bcaae6b3731bf2baff71758702e63dd0c0af154fa882e6d75439db80b2b4a28c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.0d055c8a2ec95a9336b1d64cb295b8ad": {
+      "normalizedText": "Aisha told you to bring your notes and check in at the support desk.",
+      "phonemes": "ˈeɪʃə tˈoʊld juː tə bɹˈɪŋ jʊɹ nˈoʊts ænd tʃˈɛk ɪn æt ðə səpˈɔːɹt dˈɛsk.",
+      "audio": {
+        "durationSeconds": 3.72,
+        "peakDbfs": -6.18,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "702502ec8d63f30c70b304c3f421455d0b3e5ef170b08a24870b69438623596f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.0d43aa832f0535c6b2600d18d91c7deb": {
+      "normalizedText": "Should I call the front desk if the pass is missing?",
+      "phonemes": "ʃˌʊd aɪ kˈɔːl ðə fɹˈʌnt dˈɛsk ɪf ðə pˈæs ɪz mˈɪsɪŋ?",
+      "audio": {
+        "durationSeconds": 2.688,
+        "peakDbfs": -7.61,
+        "rmsDbfs": -22.67,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e92bbe557e66767939c067f4eb02cb6f2a7fd2717f2a0a52c3344f54cae63ecb",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.9b7dba3431e1c327d3d312a8f771f02f": {
+      "normalizedText": "Should I call the front desk if the ticket is missing?",
+      "phonemes": "ʃˌʊd aɪ kˈɔːl ðə fɹˈʌnt dˈɛsk ɪf ðə tˈɪkɪt ɪz mˈɪsɪŋ?",
+      "audio": {
+        "durationSeconds": 2.856,
+        "peakDbfs": -6.01,
+        "rmsDbfs": -22.65,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0b300be365d19dee21a8aa3248029c27b248077a00a4c55463557851a502b1b0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.e08fe1dfe95ff8a63ba8a9bfa233359c": {
+      "normalizedText": "Should I call the west desk if the notes are missing?",
+      "phonemes": "ʃˌʊd aɪ kˈɔːl ðə wˈɛst dˈɛsk ɪf ðə nˈoʊts ɑːɹ mˈɪsɪŋ?",
+      "audio": {
+        "durationSeconds": 2.76,
+        "peakDbfs": -7.35,
+        "rmsDbfs": -22.66,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c9bb10e4ce4f3f4b23a433e83dc3b67e9e32d24b0762d3cc29c01e950e735300",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.815e7990000f4fda0c8314a91cc7c00a": {
+      "normalizedText": "Call the front desk if the pass is missing.",
+      "phonemes": "kˈɔːl ðə fɹˈʌnt dˈɛsk ɪf ðə pˈæs ɪz mˈɪsɪŋ.",
+      "audio": {
+        "durationSeconds": 2.328,
+        "peakDbfs": -5.71,
+        "rmsDbfs": -22.69,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d01ee18bc65130d025619b8067a05ce7804a23391629848c8ac6fb74a1693961",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.219d6c13195ac8904b0e47228ac37017": {
+      "normalizedText": "Call the front desk if the ticket is missing.",
+      "phonemes": "kˈɔːl ðə fɹˈʌnt dˈɛsk ɪf ðə tˈɪkɪt ɪz mˈɪsɪŋ.",
+      "audio": {
+        "durationSeconds": 2.472,
+        "peakDbfs": -5.98,
+        "rmsDbfs": -22.69,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d7787f9afa1f073456a0969640f856e0c29f64287e8991a9507fd9d839cbab2a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.7d5ba7723ebee5b96db7f56858b7d521": {
+      "normalizedText": "Call the west desk if the notes are missing.",
+      "phonemes": "kˈɔːl ðə wˈɛst dˈɛsk ɪf ðə nˈoʊts ɑːɹ mˈɪsɪŋ.",
+      "audio": {
+        "durationSeconds": 2.4,
+        "peakDbfs": -7.92,
+        "rmsDbfs": -22.7,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "36860945b93a671aa2bd46b96337d7babfe135ef2f7ce2a61a7399ee834c98c2",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.428b4028e00db0042307b894e5136b0e": {
+      "normalizedText": "Bring the pass on Tuesday morning. Should I call the front desk if the pass is missing?",
+      "phonemes": "bɹˈɪŋ ðə pˈæs ˌɔn tˈuːzdeɪ mˈɔːɹnɪŋ. ʃˌʊd aɪ kˈɔːl ðə fɹˈʌnt dˈɛsk ɪf ðə pˈæs ɪz mˈɪsɪŋ?",
+      "audio": {
+        "durationSeconds": 5.016,
+        "peakDbfs": -6.01,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d9b6d2de18127c4dde3f6bee875f9f868a42dda035139842d2b9de2a918b6703",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.8d405c8a6682fd6b2030c455df6d5297": {
+      "normalizedText": "Bring the ticket on Wednesday morning. Should I call the front desk if the ticket is missing?",
+      "phonemes": "bɹˈɪŋ ðə tˈɪkɪt ˌɔn wˈɛnzdeɪ mˈɔːɹnɪŋ. ʃˌʊd aɪ kˈɔːl ðə fɹˈʌnt dˈɛsk ɪf ðə tˈɪkɪt ɪz mˈɪsɪŋ?",
+      "audio": {
+        "durationSeconds": 5.088,
+        "peakDbfs": -4.7,
+        "rmsDbfs": -22.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "59747c2fcd24c8a49cf8017d1d9c9e001e1ac45e60dd37227ccffacefea60825",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.68ffcfecd8c72429ce3795c8a563acc5": {
+      "normalizedText": "Bring the notes on Saturday morning. Should I call the west desk if the notes are missing?",
+      "phonemes": "bɹˈɪŋ ðə nˈoʊts ˌɔn sˈæɾɚdˌeɪ mˈɔːɹnɪŋ. ʃˌʊd aɪ kˈɔːl ðə wˈɛst dˈɛsk ɪf ðə nˈoʊts ɑːɹ mˈɪsɪŋ?",
+      "audio": {
+        "durationSeconds": 4.896,
+        "peakDbfs": -6.45,
+        "rmsDbfs": -22.55,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "dbbb2afc1825814b7e7df2c927f2c376c9a534597e38baf546cb8525f03f615f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.d379dc14f9e0d37655096bc9f9d641ca": {
+      "normalizedText": "The camera has had a problem since Thursday.",
+      "phonemes": "ðə kˈæmɹə hɐz hæd ɐ pɹˈɑːbləm sˈɪns θˈɜːzdeɪ.",
+      "audio": {
+        "durationSeconds": 2.328,
+        "peakDbfs": -6.86,
+        "rmsDbfs": -22.71,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "75589bab2bce1d3be4d724bd8040907c526f5dd6d1a89f0d3df63fe0519326e6",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.35b5b9a4e08981de7b81bc8601bec2af": {
+      "normalizedText": "The camera has had a problem since Sunday.",
+      "phonemes": "ðə kˈæmɹə hɐz hæd ɐ pɹˈɑːbləm sˈɪns sˈʌndeɪ.",
+      "audio": {
+        "durationSeconds": 2.28,
+        "peakDbfs": -5.96,
+        "rmsDbfs": -22.7,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "52ca135b3c0726b9ce2a6b072f63fb8d88edec78ace397dc437c282702adc0dc",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.5b0cdf5309424b3b0e733a2636fe0239": {
+      "normalizedText": "The cameras have had a problem since Tuesday.",
+      "phonemes": "ðə kˈæmɹəz hæv hæd ɐ pɹˈɑːbləm sˈɪns tˈuːzdeɪ.",
+      "audio": {
+        "durationSeconds": 2.352,
+        "peakDbfs": -6.37,
+        "rmsDbfs": -22.66,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "91f6e5084ebc06f430cf0281e5ee39148e2ffa520f6100f0e84fa465e4a60d39",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.6288f3f430f9efcefc39e08b56b4d676": {
+      "normalizedText": "The camera has been shutting down on and off for two days. The camera stopped recording last night.",
+      "phonemes": "ðə kˈæmɹə hˈæzbiːn ʃˈʌɾɪŋ dˌaʊn ˌɔn ænd ˈɔf fɔːɹ tˈuː dˈeɪz. ðə kˈæmɹə stˈɑːpt ɹᵻkˈɔːɹdɪŋ lˈæst nˈaɪt.",
+      "audio": {
+        "durationSeconds": 5.544,
+        "peakDbfs": -6.39,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "149bcc6b8b3876e64a92741768c9a851c4f0d2a31a59c7b8b9ec45d4c7f1f316",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.53d06a0d8984e2a71e2468ce875526d0": {
+      "normalizedText": "The cameras have been shutting down on and off for four days. The cameras stopped recording yesterday.",
+      "phonemes": "ðə kˈæmɹəz hɐvbɪn ʃˈʌɾɪŋ dˌaʊn ˌɔn ænd ˈɔf fɔːɹ fˈɔːɹ dˈeɪz. ðə kˈæmɹəz stˈɑːpt ɹᵻkˈɔːɹdɪŋ jˈɛstɚdˌeɪ.",
+      "audio": {
+        "durationSeconds": 5.784,
+        "peakDbfs": -5.49,
+        "rmsDbfs": -22.54,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3effa91d34b51d26ef58ce8fef3aa0039b8932ee1c2bd83b7b69f79e2bcb19bb",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.a0a6236ae5a053fd7fb9254217e7af80": {
+      "normalizedText": "The camera has been shutting down on and off for one day. The camera stopped recording last night.",
+      "phonemes": "ðə kˈæmɹə hˈæzbiːn ʃˈʌɾɪŋ dˌaʊn ˌɔn ænd ˈɔf fɔːɹ wˈʌn dˈeɪ. ðə kˈæmɹə stˈɑːpt ɹᵻkˈɔːɹdɪŋ lˈæst nˈaɪt.",
+      "audio": {
+        "durationSeconds": 5.544,
+        "peakDbfs": -6.83,
+        "rmsDbfs": -22.54,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "75e74af5800f52b7e2607d106f61273bbb009e09e46e2782ad2ae886a59a1db3",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.ba755e28ed2cdde6d224e228082e248e": {
+      "normalizedText": "Should I upload the file if the recording is too large?",
+      "phonemes": "ʃˌʊd aɪ ˈʌploʊd ðə fˈaɪl ɪf ðə ɹᵻkˈɔːɹdɪŋ ɪz tˈuː lˈɑːɹdʒ?",
+      "audio": {
+        "durationSeconds": 3.192,
+        "peakDbfs": -4.7,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d3f190440a659acb10343dfbbc272437c31c7667af7cc16785391ff8b482d626",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.429da2bf915f8ca0243049dfa6ba6d1f": {
+      "normalizedText": "I will bring a recording sample to the support desk on Friday afternoon. Should I upload the file if the recording is too large?",
+      "phonemes": "aɪ wɪl bɹˈɪŋ ɐ ɹᵻkˈɔːɹdɪŋ sˈæmpəl tə ðə səpˈɔːɹt dˈɛsk ˌɔn fɹˈaɪdeɪ ˌæftɚnˈuːn. ʃˌʊd aɪ ˈʌploʊd ðə fˈaɪl ɪf ðə ɹᵻkˈɔːɹdɪŋ ɪz tˈuː lˈɑːɹdʒ?",
+      "audio": {
+        "durationSeconds": 7.656,
+        "peakDbfs": -4,
+        "rmsDbfs": -22.52,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "fb81da06f5b7c1ae859575ac4721ed024aa8a702e7ce187fd4481496b0a2d59b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.2296ff66b3aef3dcc6ab2cc788c9b9d5": {
+      "normalizedText": "I will bring a recording sample to the east desk on Tuesday afternoon. Should I upload the sample if the file is too large?",
+      "phonemes": "aɪ wɪl bɹˈɪŋ ɐ ɹᵻkˈɔːɹdɪŋ sˈæmpəl tə ðɪ ˈiːst dˈɛsk ˌɔn tˈuːzdeɪ ˌæftɚnˈuːn. ʃˌʊd aɪ ˈʌploʊd ðə sˈæmpəl ɪf ðə fˈaɪl ɪz tˈuː lˈɑːɹdʒ?",
+      "audio": {
+        "durationSeconds": 7.488,
+        "peakDbfs": -4.95,
+        "rmsDbfs": -22.52,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "44be58fe330e083ed2116f76d96e958488a1fb2be3e18dc1225a33dd90a14b80",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.3fcd91bdb0a972f4b12a10ffc64b29a7": {
+      "normalizedText": "I will bring a recording sample to the west desk on Monday afternoon. Should I upload the file if the recording is too large?",
+      "phonemes": "aɪ wɪl bɹˈɪŋ ɐ ɹᵻkˈɔːɹdɪŋ sˈæmpəl tə ðə wˈɛst dˈɛsk ˌɔn mˈʌndeɪ ˌæftɚnˈuːn. ʃˌʊd aɪ ˈʌploʊd ðə fˈaɪl ɪf ðə ɹᵻkˈɔːɹdɪŋ ɪz tˈuː lˈɑːɹdʒ?",
+      "audio": {
+        "durationSeconds": 7.488,
+        "peakDbfs": -1.76,
+        "rmsDbfs": -22.7,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6b437ae8275caab408d8ac299e67f493c0398a4f67367bcae63118a3f58a6bac",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.challenge.6b72e5ed886bb02c2769f011e6551620": {
+      "normalizedText": "Thursday. I have had it since Tuesday.",
+      "phonemes": "θˈɜːzdeɪ. aɪ hæv hˌædɪt sˈɪns tˈuːzdeɪ.",
+      "audio": {
+        "durationSeconds": 2.04,
+        "peakDbfs": -4.5,
+        "rmsDbfs": -22.75,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "09a624d960f61971a29b202801d0a72e558a97dcbfb998d5efb4b63defc70a3c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.challenge.1818445b3ce69a1e8cfadaa67caa8d63": {
+      "normalizedText": "I have been coughing on and off. I coughed once last night.",
+      "phonemes": "aɪ hɐvbɪn kˈɔfɪŋ ˌɔn ænd ˈɔf. aɪ kˈɔft wˈʌns lˈæst nˈaɪt.",
+      "audio": {
+        "durationSeconds": 3.36,
+        "peakDbfs": -2.5,
+        "rmsDbfs": -23.75,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6d50023fcb8bc8f393d37a614d17544629eb49491d563b63330f63bbeb59ce7b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.challenge.ef10a1f764fe857ddfe63ee7e505ff10": {
+      "normalizedText": "Update: check in at the west desk instead. The time is the same.",
+      "phonemes": "ˈʌpdeɪt: tʃˈɛk ɪn æt ðə wˈɛst dˈɛsk ɪnstˈɛd. ðə tˈaɪm ɪz ðə sˈeɪm.",
+      "audio": {
+        "durationSeconds": 3.96,
+        "peakDbfs": -5.68,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "9fd04440bad0cc1bb92359490ddf81fce818ea66fff59dba76558b65eff8ab29",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.challenge.c5039036dfe1188ec3c2e09ceb838f68": {
+      "normalizedText": "Collect the camera at the studio. Upload the sample if the file is too large.",
+      "phonemes": "kəlˈɛkt ðə kˈæmɹə æt ðə stˈuːdɪˌoʊ. ˈʌploʊd ðə sˈæmpəl ɪf ðə fˈaɪl ɪz tˈuː lˈɑːɹdʒ.",
+      "audio": {
+        "durationSeconds": 4.68,
+        "peakDbfs": -5.13,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1bc1a0bd246fc4e7690b12195b3545018e078ceee4a622b2dfb24d0a49096365",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.challenge.07944357e6d1cc74b8ffe83b3d6f42d8": {
+      "normalizedText": "The camera stopped recording yesterday. It has been shutting down on and off.",
+      "phonemes": "ðə kˈæmɹə stˈɑːpt ɹᵻkˈɔːɹdɪŋ jˈɛstɚdˌeɪ. ɪt hˈæzbiːn ʃˈʌɾɪŋ dˌaʊn ˌɔn ænd ˈɔf.",
+      "audio": {
+        "durationSeconds": 4.368,
+        "peakDbfs": -6.91,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0a223ba8e40bb85b618d5147036ececc44068d711068be7e7d87699ea2c8d685",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.singapore.noah.us.v1.story-dialogue.c3f4774428627d70830dc27d4d91262c": {
+      "normalizedText": "Welcome to Singapore! Do you have a minute?",
+      "phonemes": "wˈɛlkʌm tə sˈɪŋɡɐpˌɔːɹ! dˈuː juː hæv ɐ mˈɪnɪt?",
+      "audio": {
+        "durationSeconds": 2.52,
+        "peakDbfs": -3.22,
+        "rmsDbfs": -22.66,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8339eabc4d3712ae1526fcb9a874a3fa7049bac2fcba13b4fea852c7d209db89",
+      "voiceProfileId": "singapore.noah.us.v1",
+      "voiceId": "am_echo",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.singapore.noah.us.v1.story-dialogue.61712a12cad4d1d8195be14fa6c22194": {
+      "normalizedText": "Did I write that down correctly?",
+      "phonemes": "dˈɪd aɪ ɹˈaɪt ðæt dˌaʊn kɚɹˈɛktli?",
+      "audio": {
+        "durationSeconds": 1.944,
+        "peakDbfs": -6.33,
+        "rmsDbfs": -22.77,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f1a606f214c4ce9850f18e824d017ad9373518a2e573736efc9051be7ab765f7",
+      "voiceProfileId": "singapore.noah.us.v1",
+      "voiceId": "am_echo",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.singapore.aisha.us.v1.story-dialogue.a5d36db382150d64d05fcf5a5a3347f4": {
+      "normalizedText": "Let's check your appointment details.",
+      "phonemes": "lˈɛts tʃˈɛk jʊɹ ɐpˈɔɪntmənt diːtˈeɪlz.",
+      "audio": {
+        "durationSeconds": 2.088,
+        "peakDbfs": -4.84,
+        "rmsDbfs": -22.77,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8f15673f762518a27152a5931782beefe4612493c9ae583058b76bcde8fdc96a",
+      "voiceProfileId": "singapore.aisha.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.singapore.noah.us.v1.story-dialogue.bb827daf40deec2bd27f8588f32a83ae": {
+      "normalizedText": "Can I check something with you?",
+      "phonemes": "kæn aɪ tʃˈɛk sˈʌmθɪŋ wɪð juː?",
+      "audio": {
+        "durationSeconds": 1.896,
+        "peakDbfs": -5.62,
+        "rmsDbfs": -22.78,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "13d8f478cb4b73ad59109fc80682c34480e7945fec51b6c7d704db787bf7113a",
+      "voiceProfileId": "singapore.noah.us.v1",
+      "voiceId": "am_echo",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.story-dialogue.31fc1b6ebc414036059914a4c8beff20": {
+      "normalizedText": "The workshop camera keeps shutting down.",
+      "phonemes": "ðə wˈɜːkʃɑːp kˈæmɹə kˈiːps ʃˈʌɾɪŋ dˈaʊn.",
+      "audio": {
+        "durationSeconds": 2.184,
+        "peakDbfs": -6.04,
+        "rmsDbfs": -22.71,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5d8bbd8c9b2acc24b9db88a7a9052b6958c29d467c952a2f2685c6845f0a10ff",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.story-dialogue.940f35e79fd88dda575f03ff7f3396b5": {
+      "normalizedText": "You're invited to our photography workshop in Tokyo. Please ask permission before taking or sharing photos.",
+      "phonemes": "jʊɹ ɪnvˈaɪɾᵻd tʊ ˌaʊɚ fətˈɑːɡɹəfi wˈɜːkʃɑːp ɪn tˈoʊkɪˌoʊ. plˈiːz ˈæsk pɚmˈɪʃən bᵻfˌɔːɹ tˈeɪkɪŋ ɔːɹ ʃˈɛɹɪŋ fˈoʊɾoʊz.",
+      "audio": {
+        "durationSeconds": 7.272,
+        "peakDbfs": -2.65,
+        "rmsDbfs": -22.52,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c356ad1efb66cb83667fcb4ab35f25ac23774f824de6d34f75b66436f59ce5c1",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.866a6820333fd72ac467617b53d50d1b": {
+      "normalizedText": "headache",
+      "phonemes": "hˈɛdeɪk",
+      "audio": {
+        "durationSeconds": 0.72,
+        "peakDbfs": -9.07,
+        "rmsDbfs": -23.49,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7a57d44d9199dc0a35621719ae1c86123fc151c9fbf1199e2255a94b9a664801",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.c7bc313f906b0bc0c623da0c01a51f87": {
+      "normalizedText": "symptom",
+      "phonemes": "sˈɪmptəm",
+      "audio": {
+        "durationSeconds": 0.744,
+        "peakDbfs": -7.92,
+        "rmsDbfs": -23.34,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "879b80d08d657d700a365af874e7fc858a2a154759f9d703e4665ec6b38c5721",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.2008381da3b275eedd9de7b964f93c6a": {
+      "normalizedText": "since",
+      "phonemes": "sˈɪns",
+      "audio": {
+        "durationSeconds": 0.624,
+        "peakDbfs": -6.94,
+        "rmsDbfs": -23.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "82cd559c72587d389cd8cc246ebbec28c246d9991c06c1003b3fd49ab720352c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.f96bc34a3fc2b4486230bdada0fb5c40": {
+      "normalizedText": "for",
+      "phonemes": "fɔːɹ",
+      "audio": {
+        "durationSeconds": 0.6,
+        "peakDbfs": -8.91,
+        "rmsDbfs": -23.59,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f4f92119fcbb60376398cc009352c1f3d0382b8c54d5b00b900bdfebdb09e150",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.13c2bee5977f08d2c30a52c8cf0413b9": {
+      "normalizedText": "get better",
+      "phonemes": "ɡɛt bˈɛɾɚ",
+      "audio": {
+        "durationSeconds": 0.864,
+        "peakDbfs": -6.51,
+        "rmsDbfs": -23.3,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "86cae29ebb6a7c17c77ae733f9539e6c20269d049a2cca57cd465ae3e619631e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.e9c1c89262bc5d4e053c24bcbcbef1fe": {
+      "normalizedText": "yesterday",
+      "phonemes": "jˈɛstɚdˌeɪ",
+      "audio": {
+        "durationSeconds": 0.84,
+        "peakDbfs": -6.6,
+        "rmsDbfs": -23.21,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7b67e41fd4ab6cd09671cd9bbbcb1ab758aad84f1db2de259cc9eb24408c6836",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.50f05b15186de19a9cdaab780cb3c674": {
+      "normalizedText": "tired",
+      "phonemes": "tˈaɪɚd",
+      "audio": {
+        "durationSeconds": 0.696,
+        "peakDbfs": -10.58,
+        "rmsDbfs": -23.53,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "df44b4884ea37b1c1d41c28a42d41ef708ee467ba67b6302d79b24f30eda474e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.34d5a3a8c7c91574c7c0d9b063be8f2c": {
+      "normalizedText": "last night",
+      "phonemes": "lˈæst nˈaɪt",
+      "audio": {
+        "durationSeconds": 0.912,
+        "peakDbfs": -9.5,
+        "rmsDbfs": -23.19,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6c2711327260d890f3bf04aa2a680f9cc133eaf93af2135b516230d56af2034b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.singapore.noah.us.v1.lesson-dialogue.811504109c7d37836bff3141c61528ed": {
+      "normalizedText": "I have a follow-up appointment. Can you help me organize my notes?",
+      "phonemes": "aɪ hæv ɐ fˈɑːloʊˌʌp ɐpˈɔɪntmənt. kæn juː hˈɛlp mˌiː ˈɔːɹɡənˌaɪz maɪ nˈoʊts?",
+      "audio": {
+        "durationSeconds": 3.84,
+        "peakDbfs": -5.45,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f3906e01e0845c72b449f9c3484af8b808a02609a64863be394c301e7d920c01",
+      "voiceProfileId": "singapore.noah.us.v1",
+      "voiceId": "am_echo",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.1286f937ef7c6a948e7ada3c267fcd45": {
+      "normalizedText": "Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.",
+      "phonemes": "mˈʌndeɪ, tˈuːzdeɪ, wˈɛnzdeɪ, θˈɜːzdeɪ, fɹˈaɪdeɪ, sˈæɾɚdˌeɪ, sˈʌndeɪ.",
+      "audio": {
+        "durationSeconds": 4.08,
+        "peakDbfs": -5.39,
+        "rmsDbfs": -22.59,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "510ef97490d1246d23f617c3d653a8b18d24361a2c05035c6ad947a59082f60c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.a297c04af26faefb0804cbe8332d21f9": {
+      "normalizedText": "Since Monday morning. For three weeks. For a few hours.",
+      "phonemes": "sˈɪns mˈʌndeɪ mˈɔːɹnɪŋ. fɔːɹ θɹˈiː wˈiːks. fɚɹə fjˈuː ˈaʊɚz.",
+      "audio": {
+        "durationSeconds": 3.072,
+        "peakDbfs": -5.61,
+        "rmsDbfs": -22.66,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2ca9e536f6ef5b6072f1454a6239517dfb4190addc1244952909aff2bf464129",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.033c01b4d7533c882e21967d09c2164a": {
+      "normalizedText": "One day, two days, three days, four days.",
+      "phonemes": "wˈʌn dˈeɪ, tˈuː dˈeɪz, θɹˈiː dˈeɪz, fˈɔːɹ dˈeɪz.",
+      "audio": {
+        "durationSeconds": 2.4,
+        "peakDbfs": -5.17,
+        "rmsDbfs": -22.67,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "549712b3f83b613d44fab9f8ec610795bbc06ac600ab847b3ee5cdb2f03f31cf",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.dbd92b92c5a0c254aec307b12cb19087": {
+      "normalizedText": "It started on Monday. Today is Thursday.",
+      "phonemes": "ɪt stˈɑːɹɾᵻd ˌɔn mˈʌndeɪ. tədˈeɪ ɪz θˈɜːzdeɪ.",
+      "audio": {
+        "durationSeconds": 2.592,
+        "peakDbfs": -6.4,
+        "rmsDbfs": -22.66,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "707a98f4d9eedbac3fa1dfbfb26926316c641485dcea59c9c91364d89733f3b5",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.6ac18be05085253d06286d1d53341edc": {
+      "normalizedText": "I have had it since yesterday.",
+      "phonemes": "aɪ hæv hˌædɪt sˈɪns jˈɛstɚdˌeɪ.",
+      "audio": {
+        "durationSeconds": 1.656,
+        "peakDbfs": -7.54,
+        "rmsDbfs": -22.87,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6b32e33dc60a3f9dd66585d1fdda1688b17588ae0e635d7be8aa8c40243ebad4",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.ca290fbd09279db052638986e18b99f3": {
+      "normalizedText": "It's been two days. That's two days now.",
+      "phonemes": "ɪts bˌɪn tˈuː dˈeɪz. ðæts tˈuː dˈeɪz nˈaʊ.",
+      "audio": {
+        "durationSeconds": 2.376,
+        "peakDbfs": -4.63,
+        "rmsDbfs": -22.73,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b81bfdf7f442cc11d0330301bc9328ff11b86c1f068117f5e3fc96a030e172f5",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.d45ebee5ec320d74e3287dcf403665ec": {
+      "normalizedText": "She still has a sore throat.",
+      "phonemes": "ʃiː stˈɪl hɐz ɐ sˈɔːɹ θɹˈoʊt.",
+      "audio": {
+        "durationSeconds": 1.56,
+        "peakDbfs": -6.3,
+        "rmsDbfs": -22.85,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "53b2da501a7ea2126bacc1602997f0bce897f703539860bbfb6ab4ed84dfd42f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.198d7726e476e8c5291d5b3049c6c1df": {
+      "normalizedText": "The headache started last night. It is still there.",
+      "phonemes": "ðə hˈɛdeɪk stˈɑːɹɾᵻd lˈæst nˈaɪt. ɪɾ ɪz stˈɪl ðˈɛɹ.",
+      "audio": {
+        "durationSeconds": 2.736,
+        "peakDbfs": -7.37,
+        "rmsDbfs": -22.67,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "df4c63aa2730711428e55f6c896a35eed96a3e186d5fc996d0f4e10fb039c352",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.72eff3510312a0fabc4905af2cf062fb": {
+      "normalizedText": "I have had a headache for one day.",
+      "phonemes": "aɪ hæv hæd ɐ hˈɛdeɪk fɔːɹ wˈʌn dˈeɪ.",
+      "audio": {
+        "durationSeconds": 1.608,
+        "peakDbfs": -5.57,
+        "rmsDbfs": -22.87,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "002ba4f923fff1b5815d0e9587a40e64892cef11b2a51e8feae4a836c676c196",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.d24bdd60c9431b39aa689c4c68e2ba3a": {
+      "normalizedText": "He was tired, but he is better now.",
+      "phonemes": "hiː wʌz tˈaɪɚd, bˌʌt hiː ɪz bˈɛɾɚ nˈaʊ.",
+      "audio": {
+        "durationSeconds": 2.064,
+        "peakDbfs": -8.01,
+        "rmsDbfs": -22.74,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "25795edc7ddbdb6bda8c2f44f8ac48b62ce213727f32ab76185454999cd02b7a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.b182f0c65d4304a13a51580571d046ea": {
+      "normalizedText": "I still have this camera.",
+      "phonemes": "aɪ stˈɪl hæv ðɪs kˈæmɹə.",
+      "audio": {
+        "durationSeconds": 1.344,
+        "peakDbfs": -3.68,
+        "rmsDbfs": -22.92,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "78aa6ed09879351ce72a506c074b86f50384872283602f5de06b2905164ddbca",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.0e48c83b790bda517f0f8181769ad208": {
+      "normalizedText": "I have had this camera for two days.",
+      "phonemes": "aɪ hæv hæd ðɪs kˈæmɹə fɔːɹ tˈuː dˈeɪz.",
+      "audio": {
+        "durationSeconds": 1.872,
+        "peakDbfs": -4.6,
+        "rmsDbfs": -22.83,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "241f70b2f91f742b00c31533ca13c02a83921296d6e106acfe09fad4698604cf",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.singapore.noah.us.v1.npc-reply.e02649cd6e2fdc260908243a220e9732": {
+      "normalizedText": "Let me check my notes.",
+      "phonemes": "lˈɛt mˌiː tʃˈɛk maɪ nˈoʊts.",
+      "audio": {
+        "durationSeconds": 1.584,
+        "peakDbfs": -5.54,
+        "rmsDbfs": -22.81,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6ceca7615fa69b6b32789f97ef95b9650b52cbbe9c9f94d84d8162f7908a76ba",
+      "voiceProfileId": "singapore.noah.us.v1",
+      "voiceId": "am_echo",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.singapore.noah.us.v1.assessment.335eee4ddc72bd59abf7e3704d89d6a8": {
+      "normalizedText": "I've had a sore throat since Tuesday. That's two days now.",
+      "phonemes": "aɪvhˌæd ɐ sˈɔːɹ θɹˈoʊt sˈɪns tˈuːzdeɪ. ðæts tˈuː dˈeɪz nˈaʊ.",
+      "audio": {
+        "durationSeconds": 3.36,
+        "peakDbfs": -4.89,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2bc5516a8b399b63af9cba332fe671fb8f1085a02cf91f1c50cc3f0a8badee1f",
+      "voiceProfileId": "singapore.noah.us.v1",
+      "voiceId": "am_echo",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.singapore.noah.us.v1.assessment.faad11e28fd8bf16a5bfe0edbab4e17c": {
+      "normalizedText": "The headache started yesterday, on Wednesday. I've had it for one day.",
+      "phonemes": "ðə hˈɛdeɪk stˈɑːɹɾᵻd jˈɛstɚdˌeɪ, ˌɔn wˈɛnzdeɪ. aɪvhˌæd ɪt fɔːɹ wˈʌn dˈeɪ.",
+      "audio": {
+        "durationSeconds": 3.912,
+        "peakDbfs": -6.01,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6a32c96e516cb6a494ebf8c62c1938f773799772fc8720e800a7da762ea1a3cb",
+      "voiceProfileId": "singapore.noah.us.v1",
+      "voiceId": "am_echo",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.singapore.noah.us.v1.npc-reply.71f49ad9374708d70dd058aea83e168b": {
+      "normalizedText": "That helps. Can we check the log now?",
+      "phonemes": "ðæt hˈɛlps. kæn wiː tʃˈɛk ðə lˈɔɡ nˈaʊ?",
+      "audio": {
+        "durationSeconds": 2.184,
+        "peakDbfs": -6.14,
+        "rmsDbfs": -22.78,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "52ed01498fd71e2b49cbe5c2beb272f041fe940c3cc3cda1b5ab66ea48af0fef",
+      "voiceProfileId": "singapore.noah.us.v1",
+      "voiceId": "am_echo",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.pronunciation.b809ba46ca9988ade28566adf59e6712": {
+      "normalizedText": "It started on Tuesday. He has had a sore throat for two days.",
+      "phonemes": "ɪt stˈɑːɹɾᵻd ˌɔn tˈuːzdeɪ. hiː hɐz hæd ɐ sˈɔːɹ θɹˈoʊt fɔːɹ tˈuː dˈeɪz.",
+      "audio": {
+        "durationSeconds": 3.456,
+        "peakDbfs": -4.14,
+        "rmsDbfs": -22.63,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e6388f6ba54d812de646d46b3f39892b7b3838c6ccecc4e4c7de7fb50f2d8ebb",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.d24585f13f29e23ff1c9b12da8a74810": {
+      "normalizedText": "cough",
+      "phonemes": "kˈɔf",
+      "audio": {
+        "durationSeconds": 0.624,
+        "peakDbfs": -9.98,
+        "rmsDbfs": -23.49,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0a105423589efac80e52246cb3508f0d53436cd16e7ed5df771193d765a6cc8c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.fb49ba8fc24838d409d0844a7987291b": {
+      "normalizedText": "sleep poorly",
+      "phonemes": "slˈiːp pˈʊɹli",
+      "audio": {
+        "durationSeconds": 0.984,
+        "peakDbfs": -7.5,
+        "rmsDbfs": -23.12,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e32d039648f885a04231bce4e577cf41116ddb6c5b35fc9c00d1a15ecb16b28d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.ef7818416f901f4164bf16f3cf2a9871": {
+      "normalizedText": "recently",
+      "phonemes": "ɹˈiːsəntli",
+      "audio": {
+        "durationSeconds": 0.84,
+        "peakDbfs": -8.01,
+        "rmsDbfs": -23.29,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "75d7b44ec92a5f6421438cb237bddb6b5c22a97f60f78da55cf6eb5ccf8982c7",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.b966657ddb94743daeac972b280ee54b": {
+      "normalizedText": "on and off",
+      "phonemes": "ˌɔn ænd ˈɔf",
+      "audio": {
+        "durationSeconds": 0.84,
+        "peakDbfs": -9.4,
+        "rmsDbfs": -23.24,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8a9fdf10d19d37e6a03421f5e77762c86cd0e54e146540a9e620eb67e1605820",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.0a4910ebdbfdde4fd03b3d0ba4d3ddbb": {
+      "normalizedText": "improve",
+      "phonemes": "ɪmpɹˈuːv",
+      "audio": {
+        "durationSeconds": 0.84,
+        "peakDbfs": -8.14,
+        "rmsDbfs": -23.33,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "51e9aa794aaa0f4a08138d62d282538aeec2b0c26d5a43134acfe907046589cc",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.singapore.noah.us.v1.lesson-dialogue.282fa7014713bf26d060ce899c06ab92": {
+      "normalizedText": "Something in my log looks wrong. Can we go over it?",
+      "phonemes": "sˈʌmθɪŋ ɪn maɪ lˈɔɡ lˈʊks ɹˈɔŋ. kæn wiː ɡˌoʊ ˈoʊvɚɹ ɪt?",
+      "audio": {
+        "durationSeconds": 3.024,
+        "peakDbfs": -7.02,
+        "rmsDbfs": -22.65,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b72a5f28ef62965d2c9608b27507242e4f8cdd998e86fa06a95019d82d56f8b2",
+      "voiceProfileId": "singapore.noah.us.v1",
+      "voiceId": "am_echo",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.7c6eb8d7e63b656718449cb4fd03a6a7": {
+      "normalizedText": "I have been coughing on and off since Monday.",
+      "phonemes": "aɪ hɐvbɪn kˈɔfɪŋ ˌɔn ænd ˈɔf sˈɪns mˈʌndeɪ.",
+      "audio": {
+        "durationSeconds": 2.16,
+        "peakDbfs": -4.66,
+        "rmsDbfs": -22.73,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0fe233e1ed2e7924f7057aa55e25a8a0d5c1537f767a7690db64781c06ada46a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.35c3e6bb12026c48231c9ee70db1d50a": {
+      "normalizedText": "I coughed once last night. I do not cough all the time.",
+      "phonemes": "aɪ kˈɔft wˈʌns lˈæst nˈaɪt. aɪ duːnˌɑːt kˈɔf ˈɔːl ðə tˈaɪm.",
+      "audio": {
+        "durationSeconds": 3.144,
+        "peakDbfs": -5.23,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ca0615cac16833fcf9c0d8c0f33072a70cc94944d15213cceb2c64feedd78ae6",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.47aa82f4d45f77934f391895d6431a8e": {
+      "normalizedText": "My sleep has improved. I sleep well now.",
+      "phonemes": "maɪ slˈiːp hɐz ɪmpɹˈuːvd. aɪ slˈiːp wˈɛl nˈaʊ.",
+      "audio": {
+        "durationSeconds": 2.616,
+        "peakDbfs": -5.65,
+        "rmsDbfs": -22.67,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "efa81468d51ff98a596d44c1f3e4b7ab225015957389b21a21d593c4e25f0396",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.1f5fb9dd2fe971f014568cbf95faa93b": {
+      "normalizedText": "I have been sleeping poorly at night.",
+      "phonemes": "aɪ hɐvbɪn slˈiːpɪŋ pˈʊɹli æt nˈaɪt.",
+      "audio": {
+        "durationSeconds": 1.848,
+        "peakDbfs": -4.51,
+        "rmsDbfs": -22.83,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0537993a09ad845716399eb4f0c6d4bc07bc4ce3a728893b249c77e880c49371",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.4102fbad992fe8167305604a6eaa5932": {
+      "normalizedText": "I slept poorly yesterday, but I am sleeping better now.",
+      "phonemes": "aɪ slˈɛpt pˈʊɹli jˈɛstɚdˌeɪ, bˌʌt aɪɐm slˈiːpɪŋ bˈɛɾɚ nˈaʊ.",
+      "audio": {
+        "durationSeconds": 3.12,
+        "peakDbfs": -5.84,
+        "rmsDbfs": -22.66,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a7c0812f38a611284420d194f2117ab6ba8a1d79baf324e1e106f0048ee9cf65",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.ea96bdae9bf894ebbda5853ef61651a6": {
+      "normalizedText": "Sleep log. Tuesday: unknown. Wednesday: better.",
+      "phonemes": "slˈiːp lˈɔɡ. tˈuːzdeɪ: ʌnnˈoʊn. wˈɛnzdeɪ: bˈɛɾɚ.",
+      "audio": {
+        "durationSeconds": 3.336,
+        "peakDbfs": -6.59,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6c3b34b40564e4f34d7bc7dd7816e0bd4a846317acca668e7bcdfb8461295d38",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.73a2e5cb87e6a3e34923ca6f52879397": {
+      "normalizedText": "Every night, all day, at night, during the day.",
+      "phonemes": "ˈɛvɹi nˈaɪt, ˈɔːl dˈeɪ, æt nˈaɪt, dˈʊɹɹɪŋ ðə dˈeɪ.",
+      "audio": {
+        "durationSeconds": 2.712,
+        "peakDbfs": -6.03,
+        "rmsDbfs": -22.69,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "9ba7e4350212fb0c1620665a39b5bb3867d986c090c5384d69b75be66ed1d024",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.78672b3bcad30730b916266e95a2f4d2": {
+      "normalizedText": "They coughed yesterday. She has been feeling better recently.",
+      "phonemes": "ðeɪ kˈɔft jˈɛstɚdˌeɪ. ʃiː hˈæzbiːn fˈiːlɪŋ bˈɛɾɚ ɹˈiːsəntli.",
+      "audio": {
+        "durationSeconds": 3.336,
+        "peakDbfs": -4.55,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "774c23d9b51503eb6b6bafadb136c3d2330bd8f38832efb00dc92e103293482e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.89904ced3697483b784be534a866ed12": {
+      "normalizedText": "How long have you been sleeping poorly? How often do you sleep poorly?",
+      "phonemes": "hˌaʊ lˈɔŋ hæv juː bˌɪn slˈiːpɪŋ pˈʊɹli? hˌaʊ ˈɔfən dˈuː juː slˈiːp pˈʊɹli?",
+      "audio": {
+        "durationSeconds": 3.648,
+        "peakDbfs": -5.65,
+        "rmsDbfs": -22.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "20743504adad0aae3d7a868455433b1351e14f2ff231d3dc51bb9f0acda5d97c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.singapore.noah.us.v1.npc-reply.0b5f2ed5742e0cd77e88f42db2407677": {
+      "normalizedText": "Since Tuesday. I still cough.",
+      "phonemes": "sˈɪns tˈuːzdeɪ. aɪ stˈɪl kˈɔf.",
+      "audio": {
+        "durationSeconds": 1.896,
+        "peakDbfs": -7.88,
+        "rmsDbfs": -22.81,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "832ceec3afddadeb28efad4353a968c2b635e492eef6a47d02cb0afb2a6945a9",
+      "voiceProfileId": "singapore.noah.us.v1",
+      "voiceId": "am_echo",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.singapore.noah.us.v1.npc-reply.180d4fd0ebe952eb3ce468415305c09a": {
+      "normalizedText": "On and off at night.",
+      "phonemes": "ˌɔn ænd ˈɔf æt nˈaɪt.",
+      "audio": {
+        "durationSeconds": 1.608,
+        "peakDbfs": -9.69,
+        "rmsDbfs": -22.81,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "01f675eb7359af519165adad5d934977031fb368a3d7b61e232c206fece6ce78",
+      "voiceProfileId": "singapore.noah.us.v1",
+      "voiceId": "am_echo",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.singapore.noah.us.v1.npc-reply.4fb252638ca1e911c5486fe5d9e46771": {
+      "normalizedText": "No, only at night. I wrote that down wrong.",
+      "phonemes": "nˈoʊ, ˈoʊnli æt nˈaɪt. aɪ ɹˈoʊt ðæt dˌaʊn ɹˈɔŋ.",
+      "audio": {
+        "durationSeconds": 2.856,
+        "peakDbfs": -6.31,
+        "rmsDbfs": -22.64,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "41d6503898a62a6da3813e0fb6fb127ff66d711c28d15a5a3fcbf9c100994cd7",
+      "voiceProfileId": "singapore.noah.us.v1",
+      "voiceId": "am_echo",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.singapore.noah.us.v1.assessment.879a8043219bdb77fac545948711c15b": {
+      "normalizedText": "I've been coughing on and off at night for two days. I coughed last night, but I've been sleeping better recently.",
+      "phonemes": "aɪv bˌɪn kˈɔfɪŋ ˌɔn ænd ˈɔf æt nˈaɪt fɔːɹ tˈuː dˈeɪz. aɪ kˈɔft lˈæst nˈaɪt, bˌʌt aɪv bˌɪn slˈiːpɪŋ bˈɛɾɚ ɹˈiːsəntli.",
+      "audio": {
+        "durationSeconds": 5.832,
+        "peakDbfs": -5.14,
+        "rmsDbfs": -22.52,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0867d78f19798681d889d39c6d0e23335998b27775be93223b969ab5b869fb7d",
+      "voiceProfileId": "singapore.noah.us.v1",
+      "voiceId": "am_echo",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.singapore.aisha.us.v1.npc-reply.83a560b0062119f647b2d332e01a354d": {
+      "normalizedText": "Thank you. I can help with the appointment.",
+      "phonemes": "θˈæŋk juː. aɪ kæn hˈɛlp wɪððɪ ɐpˈɔɪntmənt.",
+      "audio": {
+        "durationSeconds": 2.256,
+        "peakDbfs": -4.6,
+        "rmsDbfs": -22.77,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "af3688eb63a1969817abfaebd2e11c2c74545c310e4676a3e35992b6e8d37dfd",
+      "voiceProfileId": "singapore.aisha.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.pronunciation.0f27ccae86ba353ca84f9b36acd16948": {
+      "normalizedText": "He's been coughing on and off for two days. He coughed last night. He's been sleeping better recently.",
+      "phonemes": "hiːz bˌɪn kˈɔfɪŋ ˌɔn ænd ˈɔf fɔːɹ tˈuː dˈeɪz. hiː kˈɔft lˈæst nˈaɪt. hiːz bˌɪn slˈiːpɪŋ bˈɛɾɚ ɹˈiːsəntli.",
+      "audio": {
+        "durationSeconds": 5.784,
+        "peakDbfs": -6.64,
+        "rmsDbfs": -22.54,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "baf3140021add8ec1ac861634e1ffed0f8e6ab8afe9b52a67bae402a199c3412",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.8a504262f6d9ac175e90f8eaa2c539ad": {
+      "normalizedText": "follow-up appointment",
+      "phonemes": "fˈɑːloʊˌʌp ɐpˈɔɪntmənt",
+      "audio": {
+        "durationSeconds": 1.368,
+        "peakDbfs": -6.72,
+        "rmsDbfs": -22.96,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "16bda1e2d1dd1e5afb83ec8a4503d248709ad27deb442d295cc2686a01c515c8",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.bdfaecbabb0291b9f172375aa33f04b7": {
+      "normalizedText": "check with",
+      "phonemes": "tʃˈɛk wɪð",
+      "audio": {
+        "durationSeconds": 0.72,
+        "peakDbfs": -7.31,
+        "rmsDbfs": -23.39,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "87b3beb9afffde79c2c95981bef474952fc625593ad767d25f2b23259471b49a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.007a5b46022b6673a60f397fb4dc8cce": {
+      "normalizedText": "monitor",
+      "phonemes": "mˈɑːnɪɾɚ",
+      "audio": {
+        "durationSeconds": 0.744,
+        "peakDbfs": -9.73,
+        "rmsDbfs": -23.42,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6c2b35b76bdab0c76a37e19ccb318bfa825bd1faf514c53ae0e8b216555da34d",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.24a4160c5395eb56b217b6cf30ade9e7": {
+      "normalizedText": "just to make sure",
+      "phonemes": "dʒˈʌst tə mˌeɪk ʃˈʊɹ",
+      "audio": {
+        "durationSeconds": 1.152,
+        "peakDbfs": -7.9,
+        "rmsDbfs": -22.96,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ce8be122c133640e7269d136ffb4a2e3a4b3228ebfc82a1c522780d3776568d0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.7022c3a0047649f1d4b381b031f5a2fa": {
+      "normalizedText": "front desk",
+      "phonemes": "fɹˈʌnt dˈɛsk",
+      "audio": {
+        "durationSeconds": 0.912,
+        "peakDbfs": -7.22,
+        "rmsDbfs": -23.22,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b0e890b4c2aa4efb32b0021e4db65733b986815787e125d4225da6584943efcc",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.cee40ded82378fa4ba266896dcb955f1": {
+      "normalizedText": "instructions",
+      "phonemes": "ɪnstɹˈʌkʃənz",
+      "audio": {
+        "durationSeconds": 0.96,
+        "peakDbfs": -7.51,
+        "rmsDbfs": -23.08,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "003799e6a778cc21caadac828f0ebba3d381e6975e71014bfb81cfa9d8772d7e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.vocabulary.8d5d81f584065b2a666d8e61182fdf74": {
+      "normalizedText": "appointment",
+      "phonemes": "ɐpˈɔɪntmənt",
+      "audio": {
+        "durationSeconds": 0.864,
+        "peakDbfs": -6.79,
+        "rmsDbfs": -23.28,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "302dee59e957444efefd0b185bb995752d80831c45baf564b3dc3c80c4ef99e0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.singapore.aisha.us.v1.lesson-dialogue.673347d6c7714f443dcb91e814b35071": {
+      "normalizedText": "I left a message and then posted an update.",
+      "phonemes": "aɪ lˈɛft ɐ mˈɛsɪdʒ ænd ðˈɛn pˈoʊstᵻd ɐn ˈʌpdeɪt.",
+      "audio": {
+        "durationSeconds": 2.616,
+        "peakDbfs": -4.21,
+        "rmsDbfs": -22.68,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6ed00fdd1f32b64ba822ffabe7206aee0a2b320aaf360cc40a679df7eadb1aa8",
+      "voiceProfileId": "singapore.aisha.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.bda09248682237ed34458b7c242aec54": {
+      "normalizedText": "Let's book a follow-up for Monday morning.",
+      "phonemes": "lˈɛts bˈʊk ɐ fˈɑːloʊˌʌp fɔːɹ mˈʌndeɪ mˈɔːɹnɪŋ.",
+      "audio": {
+        "durationSeconds": 2.136,
+        "peakDbfs": -6.73,
+        "rmsDbfs": -22.72,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "96b4bb67a42f403adeac967d9cc96f3f0843e4b360f30af163c8a859d1785fb8",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.6f623999e04399f7c9bab7ba91d7969d": {
+      "normalizedText": "Original: Bring your symptom notes to the west desk.",
+      "phonemes": "ɚɹˈɪdʒɪnəl: bɹˈɪŋ jʊɹ sˈɪmptəm nˈoʊts tə ðə wˈɛst dˈɛsk.",
+      "audio": {
+        "durationSeconds": 2.952,
+        "peakDbfs": -6.9,
+        "rmsDbfs": -22.63,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "665f1ecab606ee8f87c3add95f59a9f4c62314f03b73ab8fd5404c03057f1576",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.17680c36b93a678006ce8253d1286f88": {
+      "normalizedText": "Update from reception: Check in at the east desk instead.",
+      "phonemes": "ˈʌpdeɪt fɹʌm ɹᵻsˈɛpʃən: tʃˈɛk ɪn æt ðɪ ˈiːst dˈɛsk ɪnstˈɛd.",
+      "audio": {
+        "durationSeconds": 3.408,
+        "peakDbfs": -6.19,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a25c516a8d51018a7879ecd96f787a3472d61d2d4f3d34c65005a5905b9a655a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.d23ea29d48e3dd652da682d45b6aa53d": {
+      "normalizedText": "You need to check in at the support desk.",
+      "phonemes": "juː nˈiːd tə tʃˈɛk ɪn æt ðə səpˈɔːɹt dˈɛsk.",
+      "audio": {
+        "durationSeconds": 2.064,
+        "peakDbfs": -7.49,
+        "rmsDbfs": -22.73,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "507d7d78fd44f097a0973070f5a6065853a613f19d8aabfab8b8f113225095f3",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.bfc555e53f3c70538ae545443978d563": {
+      "normalizedText": "Could you confirm whether he needs to bring his pass?",
+      "phonemes": "kʊd juː kənfˈɜːm wˈɛðɚ hiː nˈiːdz tə bɹˈɪŋ hɪz pˈæs?",
+      "audio": {
+        "durationSeconds": 2.568,
+        "peakDbfs": -6.27,
+        "rmsDbfs": -22.67,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "128792b897441154ebf06fed92f7c9641e9e2fde270e5f08a612cfb3fa6a7d51",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.00b662a17c485db12be934424166db68": {
+      "normalizedText": "The place has changed.",
+      "phonemes": "ðə plˈeɪs hɐz tʃˈeɪndʒd.",
+      "audio": {
+        "durationSeconds": 1.296,
+        "peakDbfs": -3.94,
+        "rmsDbfs": -22.95,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2bb13d63d042528a23849fd55e16fb6ecbf88040f7e5194e763ae05408b4c141",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.89ccfa7b8f0cebf0092838808097d1bf": {
+      "normalizedText": "The time and materials are the same. Ask for me when you arrive.",
+      "phonemes": "ðə tˈaɪm ænd mətˈɪɹiəlz ɑːɹ ðə sˈeɪm. ˈæsk fɔːɹ mˌiː wɛn juː ɚɹˈaɪv.",
+      "audio": {
+        "durationSeconds": 3.696,
+        "peakDbfs": -4.07,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "56e114839152aea4dd807061131502c0264f58901ae8ba0dc26308f80a266b15",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.74277fde0550cc3443f6362f3a5ce30e": {
+      "normalizedText": "If the notes are missing, check with the desk.",
+      "phonemes": "ɪf ðə nˈoʊts ɑːɹ mˈɪsɪŋ, tʃˈɛk wɪððə dˈɛsk.",
+      "audio": {
+        "durationSeconds": 2.376,
+        "peakDbfs": -5.47,
+        "rmsDbfs": -22.76,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2ac7d0137d16db23434705cea151e87e3bde5c929a25b0aac1b48a138535d9ef",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.68cb70b1f14c2035fcb60a7c7e25f4ec": {
+      "normalizedText": "So I still check in here, right?",
+      "phonemes": "sˌoʊ aɪ stˈɪl tʃˈɛk ɪn hˈɪɹ, ɹˈaɪt?",
+      "audio": {
+        "durationSeconds": 1.68,
+        "peakDbfs": -7.4,
+        "rmsDbfs": -22.8,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5883b03d9c6900c403df10693688c05f102cdd8b6861105863a5e8c596ba9585",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.3ff8326320793f79d00b56a635cc9d25": {
+      "normalizedText": "Check-in is on Friday morning or Saturday afternoon.",
+      "phonemes": "tʃˈɛkɪn ɪz ˌɔn fɹˈaɪdeɪ mˈɔːɹnɪŋ ɔːɹ sˈæɾɚdˌeɪ ˌæftɚnˈuːn.",
+      "audio": {
+        "durationSeconds": 3.168,
+        "peakDbfs": -3.79,
+        "rmsDbfs": -22.63,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "bf82a7a1c4318fe6b63cf28582b252d0070f1c8956f39a10e2c4df5a50f5038a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.4a30980197ddb9c6289b05923b64b92e": {
+      "normalizedText": "Take your pass to the front desk. Bring the ticket.",
+      "phonemes": "tˈeɪk jʊɹ pˈæs tə ðə fɹˈʌnt dˈɛsk. bɹˈɪŋ ðə tˈɪkɪt.",
+      "audio": {
+        "durationSeconds": 2.88,
+        "peakDbfs": -7.26,
+        "rmsDbfs": -22.65,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7aee8c7557df89b8234d754535ec838965ef69758e3f65a81558beafe9859f4e",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.67e7098b65f1493a18ce32d06ace8076": {
+      "normalizedText": "Aisha told you to check in at the west desk and bring your notes.",
+      "phonemes": "ˈeɪʃə tˈoʊld juː tə tʃˈɛk ɪn æt ðə wˈɛst dˈɛsk ænd bɹˈɪŋ jʊɹ nˈoʊts.",
+      "audio": {
+        "durationSeconds": 3.456,
+        "peakDbfs": -6.23,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4e5fa2461273316cafd903d7a9a6d52935e12792bc4a73883832598bdd4412c7",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.359b7df3e9e78463ff3a2cd9d56c1b17": {
+      "normalizedText": "Just to check, should I take my ticket to the front desk?",
+      "phonemes": "dʒˈʌst tə tʃˈɛk, ʃˌʊd aɪ tˈeɪk maɪ tˈɪkɪt tə ðə fɹˈʌnt dˈɛsk?",
+      "audio": {
+        "durationSeconds": 3.096,
+        "peakDbfs": -4.23,
+        "rmsDbfs": -22.65,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "223ebafe4cba935161ba10492489002d1f22e87c62a9c7b59d659e2ebe45bc53",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.12cb6fec160e6e5cbbdf23353204097f": {
+      "normalizedText": "You should call reception if the ticket is missing.",
+      "phonemes": "juː ʃˌʊd kˈɔːl ɹᵻsˈɛpʃən ɪf ðə tˈɪkɪt ɪz mˈɪsɪŋ.",
+      "audio": {
+        "durationSeconds": 2.832,
+        "peakDbfs": -6.97,
+        "rmsDbfs": -22.64,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2b9042cd8bcf596de7ded3bc6b483d3a473850698b02dcc1733df9324d4249c1",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.c6dbe8072f05d2c546272fed1a3e19e0": {
+      "normalizedText": "Please bring your pass on Wednesday morning.",
+      "phonemes": "plˈiːz bɹˈɪŋ jʊɹ pˈæs ˌɔn wˈɛnzdeɪ mˈɔːɹnɪŋ.",
+      "audio": {
+        "durationSeconds": 2.232,
+        "peakDbfs": -8.94,
+        "rmsDbfs": -22.64,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "176aa9b5d12cbc6d430911a4f5de3faaf7a2428f847cf623db8a8e9359a79b00",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.4238e96110a663fe3317496b4a005d8a": {
+      "normalizedText": "If the notes are missing, call the front desk.",
+      "phonemes": "ɪf ðə nˈoʊts ɑːɹ mˈɪsɪŋ, kˈɔːl ðə fɹˈʌnt dˈɛsk.",
+      "audio": {
+        "durationSeconds": 2.472,
+        "peakDbfs": -6.97,
+        "rmsDbfs": -22.7,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f3984211a888ef64bb60b3a3d9d9167f8a861a61e04d0476735689884fa2280b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.50a66ab99ef39311f4cc1a1b07308ae6": {
+      "normalizedText": "She asked you to bring the ticket and check in at reception.",
+      "phonemes": "ʃiː ˈæskt juː tə bɹˈɪŋ ðə tˈɪkɪt ænd tʃˈɛk ɪn æt ɹᵻsˈɛpʃən.",
+      "audio": {
+        "durationSeconds": 3.024,
+        "peakDbfs": -7.24,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a3c727e8a3acc78ad9d89d71302deb39032dff732bb216d410ac60ae9dcca16a",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.00b3b20e31b2dcb5dc2c036194063884": {
+      "normalizedText": "Could you confirm whether I should call the desk?",
+      "phonemes": "kʊd juː kənfˈɜːm wˈɛðɚɹ aɪ ʃˌʊd kˈɔːl ðə dˈɛsk?",
+      "audio": {
+        "durationSeconds": 2.352,
+        "peakDbfs": -7.46,
+        "rmsDbfs": -22.7,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5abfea35c00acbc8edd5f13c537d209827089b26395cc89ae9200d1597a971ef",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.singapore.aisha.us.v1.assessment.6b1bff6adcdc3d3d8d4ab9c001e0d36b": {
+      "normalizedText": "Let's book a follow-up for Friday morning. Bring your symptom notes to the front desk. If the notes are missing, check with the front desk.",
+      "phonemes": "lˈɛts bˈʊk ɐ fˈɑːloʊˌʌp fɔːɹ fɹˈaɪdeɪ mˈɔːɹnɪŋ. bɹˈɪŋ jʊɹ sˈɪmptəm nˈoʊts tə ðə fɹˈʌnt dˈɛsk. ɪf ðə nˈoʊts ɑːɹ mˈɪsɪŋ, tʃˈɛk wɪððə fɹˈʌnt dˈɛsk.",
+      "audio": {
+        "durationSeconds": 6.888,
+        "peakDbfs": -2.95,
+        "rmsDbfs": -22.53,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "900208a7347ff193dfa1d42ca23759098684b7f51a5787ee6d3a0a6a653ab1c3",
+      "voiceProfileId": "singapore.aisha.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.singapore.aisha.us.v1.npc-reply.c5d4b5f9d98b3eb179b4b76af5629208": {
+      "normalizedText": "Yes, the notes and the time are the same.",
+      "phonemes": "jˈɛs, ðə nˈoʊts ænd ðə tˈaɪm ɑːɹ ðə sˈeɪm.",
+      "audio": {
+        "durationSeconds": 2.376,
+        "peakDbfs": -5.41,
+        "rmsDbfs": -22.74,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f76ed056b16b9542dcdc50bd72e6163fac4b3202cb23f58b4c56de277ec69327",
+      "voiceProfileId": "singapore.aisha.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.pronunciation.ff133772ece116c69da1b8bd48bfd6b9": {
+      "normalizedText": "Bring your notes and check in at the east desk. Should I call if the notes are missing?",
+      "phonemes": "bɹˈɪŋ jʊɹ nˈoʊts ænd tʃˈɛk ɪn æt ðɪ ˈiːst dˈɛsk. ʃˌʊd aɪ kˈɔːl ɪf ðə nˈoʊts ɑːɹ mˈɪsɪŋ?",
+      "audio": {
+        "durationSeconds": 4.656,
+        "peakDbfs": -5.44,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6a884a4782423c7159ca3420d9ecd01c99c8a75e1b12b6a52fffee53877afee7",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.singapore.noah.us.v1.lesson-dialogue.fc9f69d47a3e0273506e4fed99dc3050": {
+      "normalizedText": "I'm not sure where to go.",
+      "phonemes": "aɪm nˌɑːt ʃˈʊɹ wˌɛɹ tə ɡˈoʊ.",
+      "audio": {
+        "durationSeconds": 1.632,
+        "peakDbfs": -6.58,
+        "rmsDbfs": -22.84,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0036f7fb5c38facac3b73944423ccd006ffd64ffae92384443fdc8631078896b",
+      "voiceProfileId": "singapore.noah.us.v1",
+      "voiceId": "am_echo",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.singapore.noah.us.v1.assessment.f4f876ea0965d3379f4f1afb74682738": {
+      "normalizedText": "So I still check in at the front desk on Friday morning, right?",
+      "phonemes": "sˌoʊ aɪ stˈɪl tʃˈɛk ɪn æt ðə fɹˈʌnt dˈɛsk ˌɔn fɹˈaɪdeɪ mˈɔːɹnɪŋ, ɹˈaɪt?",
+      "audio": {
+        "durationSeconds": 3.552,
+        "peakDbfs": -4.35,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f98c5a95556bb6bf7bf39add3e413c47e7bff4b1046e239774a96bf76dd37e4e",
+      "voiceProfileId": "singapore.noah.us.v1",
+      "voiceId": "am_echo",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.singapore.noah.us.v1.npc-reply.f53080490c857cc1faeaecdbdb637628": {
+      "normalizedText": "I see. Where do I go, and what do I take?",
+      "phonemes": "aɪ sˈiː. wˌɛɹ dˈuː aɪ ɡˈoʊ, ænd wʌt dˈuː aɪ tˈeɪk?",
+      "audio": {
+        "durationSeconds": 2.52,
+        "peakDbfs": -6.06,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c959c0d7ffa81358d673e40506f5c35dcd719a732cd70950a5c648140c7bcf8f",
+      "voiceProfileId": "singapore.noah.us.v1",
+      "voiceId": "am_echo",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.singapore.noah.us.v1.npc-reply.dfaea90c9ec800489d4cf6dd7a5894bf": {
+      "normalizedText": "What if the notes are missing?",
+      "phonemes": "wˌʌt ɪf ðə nˈoʊts ɑːɹ mˈɪsɪŋ?",
+      "audio": {
+        "durationSeconds": 1.848,
+        "peakDbfs": -4.99,
+        "rmsDbfs": -22.77,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6d49f2f7f1eaa958d574309387cf1cb8254c08c77c2b0ed3d91b5a11a354701a",
+      "voiceProfileId": "singapore.noah.us.v1",
+      "voiceId": "am_echo",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.singapore.aisha.us.v1.npc-reply.fd685cf2a432c01dc8928dd6b94ca522": {
+      "normalizedText": "Yes. Call the front desk if the notes are missing. Ask for me when you arrive.",
+      "phonemes": "jˈɛs. kˈɔːl ðə fɹˈʌnt dˈɛsk ɪf ðə nˈoʊts ɑːɹ mˈɪsɪŋ. ˈæsk fɔːɹ mˌiː wɛn juː ɚɹˈaɪv.",
+      "audio": {
+        "durationSeconds": 4.056,
+        "peakDbfs": -3.51,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f627b1a1ded4f37d182ae9482c32b0b9b157d58c9a2a4a0dce6a2fde25db8b68",
+      "voiceProfileId": "singapore.aisha.us.v1",
+      "voiceId": "af_nova",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.singapore.noah.us.v1.npc-reply.811debcf3fa8c20a25f8ff0193c3718b": {
+      "normalizedText": "Got it. Please send me a short reminder.",
+      "phonemes": "ɡˈɑːt ɪt. plˈiːz sˈɛnd mˌiː ɐ ʃˈɔːɹt ɹᵻmˈaɪndɚ.",
+      "audio": {
+        "durationSeconds": 2.496,
+        "peakDbfs": -5.49,
+        "rmsDbfs": -22.65,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8a12d715c79476047d1dfa1a5a0e42f4fff3f0f8d9d1ede1510d2c6b5c18a52b",
+      "voiceProfileId": "singapore.noah.us.v1",
+      "voiceId": "am_echo",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.singapore.noah.us.v1.npc-reply.a779199c2fb398e4bd24697d9f95d8b8": {
+      "normalizedText": "Yes, please. Thanks for helping me put it all together!",
+      "phonemes": "jˈɛs, plˈiːz. θˈæŋks fɔːɹ hˈɛlpɪŋ mˌiː pˌʊt ɪɾ ˈɔːl təɡˈɛðɚ!",
+      "audio": {
+        "durationSeconds": 3.024,
+        "peakDbfs": -3.41,
+        "rmsDbfs": -22.68,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6b3726548d833b3413394737f18b52d153277643e23c2643aad36fc98fe35a9c",
+      "voiceProfileId": "singapore.noah.us.v1",
+      "voiceId": "am_echo",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.pronunciation.9f45f30f56babe26cb4ed14f2f2a7651": {
+      "normalizedText": "Aisha asked you to check in at the east desk and bring your notes. If the notes are missing, should I call the front desk?",
+      "phonemes": "ˈeɪʃə ˈæskt juː tə tʃˈɛk ɪn æt ðɪ ˈiːst dˈɛsk ænd bɹˈɪŋ jʊɹ nˈoʊts. ɪf ðə nˈoʊts ɑːɹ mˈɪsɪŋ, ʃˌʊd aɪ kˈɔːl ðə fɹˈʌnt dˈɛsk?",
+      "audio": {
+        "durationSeconds": 6.888,
+        "peakDbfs": -2.54,
+        "rmsDbfs": -23.08,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "5b5e32e05f90fef31ebbf39970c9437b46c0c8dfe1e18d10ef8102f47d44e28b",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.lesson-dialogue.a7a0a54a7c6dc47af6fb6d70e4d09285": {
+      "normalizedText": "We need this camera for Tokyo. Can you contact support?",
+      "phonemes": "wiː nˈiːd ðɪs kˈæmɹə fɔːɹ tˈoʊkɪˌoʊ. kæn juː kˈɑːntækt səpˈɔːɹt?",
+      "audio": {
+        "durationSeconds": 3.528,
+        "peakDbfs": -5.42,
+        "rmsDbfs": -22.59,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2eb7b6ca35a9f0fc62cc1046cfc3238dbb3778326b2006913c5da3b55e91ba6d",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.60a7e31c0acb6f736456877315f5a486": {
+      "normalizedText": "Equipment. Camera. Recording.",
+      "phonemes": "ɪkwˈɪpmənt. kˈæmɹə. ɹᵻkˈɔːɹdɪŋ.",
+      "audio": {
+        "durationSeconds": 1.872,
+        "peakDbfs": -6.29,
+        "rmsDbfs": -22.8,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e5cb404e4e2ff835d40f470d2d4bd6b63862e28c6b040bfb454be2a3608a5619",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.2298ab6d2c3a59ac0614c6f20dd9a27c": {
+      "normalizedText": "The camera has had a problem since last night.",
+      "phonemes": "ðə kˈæmɹə hɐz hæd ɐ pɹˈɑːbləm sˈɪns lˈæst nˈaɪt.",
+      "audio": {
+        "durationSeconds": 2.496,
+        "peakDbfs": -6.26,
+        "rmsDbfs": -22.74,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f248863d7af0e10992a1257a39c397809bc1bc576aa765762e6a7830a7af780f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.96e6cfd93ba27eacb344473ffa4e8b4a": {
+      "normalizedText": "The camera has been shutting down on and off.",
+      "phonemes": "ðə kˈæmɹə hˈæzbiːn ʃˈʌɾɪŋ dˌaʊn ˌɔn ænd ˈɔf.",
+      "audio": {
+        "durationSeconds": 2.28,
+        "peakDbfs": -7.2,
+        "rmsDbfs": -22.74,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "719ce95a8880c1ca802025f038a966eb878465b2b09dbfcada0a269b730ebd35",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.1b69b875e765cba115510e5260f185c0": {
+      "normalizedText": "It stopped recording during the workshop.",
+      "phonemes": "ɪt stˈɑːpt ɹᵻkˈɔːɹdɪŋ dˈʊɹɹɪŋ ðə wˈɜːkʃɑːp.",
+      "audio": {
+        "durationSeconds": 2.088,
+        "peakDbfs": -7.67,
+        "rmsDbfs": -22.72,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4bde8b2aebe5e13cc41669c0d9c64d92ea2390a087b3d924a9a2198d882fd9c5",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.ede8c7020f4c7272487b8d298925edeb": {
+      "normalizedText": "The camera has stopped recording several times this week.",
+      "phonemes": "ðə kˈæmɹə hɐz stˈɑːpt ɹᵻkˈɔːɹdɪŋ sˈɛvɹəl tˈaɪmz ðɪs wˈiːk.",
+      "audio": {
+        "durationSeconds": 3.048,
+        "peakDbfs": -5.89,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "33f5bee29de51c9488bddbcd8f662e1930caf5c7f3f49452e9ea5201165c8672",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.36d5a20494c73be94acdaca47862dce6": {
+      "normalizedText": "The camera has been stopping unexpectedly.",
+      "phonemes": "ðə kˈæmɹə hˈæzbiːn stˈɑːpɪŋ ˌʌnɛkspˈɛktᵻdli.",
+      "audio": {
+        "durationSeconds": 2.4,
+        "peakDbfs": -6.18,
+        "rmsDbfs": -22.67,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6144e00321b39d95229ea968c464e7860bba7dfe100ab07697e293f782fc7604",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.4477fc14fae6d9686d2c2d479e8a37f4": {
+      "normalizedText": "Camera log: two days of shutting down. Still shutting down today.",
+      "phonemes": "kˈæmɹə lˈɔɡ: tˈuː dˈeɪz ʌv ʃˈʌɾɪŋ dˈaʊn. stˈɪl ʃˈʌɾɪŋ dˌaʊn tədˈeɪ.",
+      "audio": {
+        "durationSeconds": 3.912,
+        "peakDbfs": -7.59,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6d388d346128d31d78f3df91a0da7ed32a365b73f808fafebbc53418c27d1145",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.d510678a119aaf973a8bd04a41b03c0b": {
+      "normalizedText": "The cameras have been shutting down. They stopped recording last night.",
+      "phonemes": "ðə kˈæmɹəz hɐvbɪn ʃˈʌɾɪŋ dˈaʊn. ðeɪ stˈɑːpt ɹᵻkˈɔːɹdɪŋ lˈæst nˈaɪt.",
+      "audio": {
+        "durationSeconds": 3.72,
+        "peakDbfs": -5.52,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4eef0ab842fdd8f5af032ef346bee4c22a01a4b95fe1ac56d5d6b8d07b2dea35",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.6622a578a64bda81559e71f3749d932f": {
+      "normalizedText": "Bring a recording sample to the studio.",
+      "phonemes": "bɹˈɪŋ ɐ ɹᵻkˈɔːɹdɪŋ sˈæmpəl tə ðə stˈuːdɪˌoʊ.",
+      "audio": {
+        "durationSeconds": 2.064,
+        "peakDbfs": -6.84,
+        "rmsDbfs": -22.77,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a84c41923859d1ebb554e5b8bc258431eaa730aa7abd4b2a7d0a57e2a056baa1",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.0e930b3ab8872635c81c1b818be6a382": {
+      "normalizedText": "Collect the equipment at the support desk on Monday afternoon.",
+      "phonemes": "kəlˈɛkt ðɪ ɪkwˈɪpmənt æt ðə səpˈɔːɹt dˈɛsk ˌɔn mˈʌndeɪ ˌæftɚnˈuːn.",
+      "audio": {
+        "durationSeconds": 3.552,
+        "peakDbfs": -4.96,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "64ad9564f0270d0f20fd3b6e63563c319de0e9d1670dbc7a8232e146c0e30a14",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.e15b08e85e3086302d5dde11b8107a44": {
+      "normalizedText": "Should I upload the recording if the sample is too large?",
+      "phonemes": "ʃˌʊd aɪ ˈʌploʊd ðə ɹᵻkˈɔːɹdɪŋ ɪf ðə sˈæmpəl ɪz tˈuː lˈɑːɹdʒ?",
+      "audio": {
+        "durationSeconds": 3.264,
+        "peakDbfs": -4.79,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "96b1b7bcb8a0b6f617bcb853e70568f266c81b3453d9cb5ae627c67f41923f37",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.5a117132e11c9dbc22a089c0970be086": {
+      "normalizedText": "Support update: bring the file here instead of the studio.",
+      "phonemes": "səpˈɔːɹt ˈʌpdeɪt: bɹˈɪŋ ðə fˈaɪl hˈɪɹ ɪnstˈɛd ʌvðə stˈuːdɪˌoʊ.",
+      "audio": {
+        "durationSeconds": 3.384,
+        "peakDbfs": -4.2,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4f635bfb93f02316e387adabdf7302eac9de370b47ba49a03313b308562b3e87",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.f556ef543fcb1b8451293df9ca4cfc73": {
+      "normalizedText": "I will bring the file.",
+      "phonemes": "aɪ wɪl bɹˈɪŋ ðə fˈaɪl.",
+      "audio": {
+        "durationSeconds": 1.248,
+        "peakDbfs": -4.46,
+        "rmsDbfs": -22.96,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "bd60b731c6c72a01b078d05908ca3d52d5e850224303740c859c83e1e793e7e7",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.7cd6b8b9a32e072b435f484a5394dad3": {
+      "normalizedText": "I'll bring the sample on Friday afternoon.",
+      "phonemes": "aɪl bɹˈɪŋ ðə sˈæmpəl ˌɔn fɹˈaɪdeɪ ˌæftɚnˈuːn.",
+      "audio": {
+        "durationSeconds": 2.28,
+        "peakDbfs": -3.64,
+        "rmsDbfs": -22.72,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4154b5f415b664a889d9ac7a760dd5f7a91b60aece177becaaf8b909f4cd63cf",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.4ca72495d6781500a5b904071c8069a1": {
+      "normalizedText": "If the recording is too large, upload it.",
+      "phonemes": "ɪf ðə ɹᵻkˈɔːɹdɪŋ ɪz tˈuː lˈɑːɹdʒ, ˈʌploʊd ɪt.",
+      "audio": {
+        "durationSeconds": 2.424,
+        "peakDbfs": -5.69,
+        "rmsDbfs": -22.73,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0320d84784b54ed6893103976cf2e8fdb1132891405bf910b61c9a79a8441ba4",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.grammar-example.9b9623cffdc97a267edbeff4b3710834": {
+      "normalizedText": "The file is missing. Should I call the support desk?",
+      "phonemes": "ðə fˈaɪl ɪz mˈɪsɪŋ. ʃˌʊd aɪ kˈɔːl ðə səpˈɔːɹt dˈɛsk?",
+      "audio": {
+        "durationSeconds": 3.12,
+        "peakDbfs": -6.01,
+        "rmsDbfs": -22.63,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "46e4c170355778c92786446bed826561d12dfbeed080c25be43cfaa4ff5fafd5",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.beb921786715d214c659abb078ead05b": {
+      "normalizedText": "Bring a recording sample to the support desk on Saturday afternoon. If the file is too large, upload it.",
+      "phonemes": "bɹˈɪŋ ɐ ɹᵻkˈɔːɹdɪŋ sˈæmpəl tə ðə səpˈɔːɹt dˈɛsk ˌɔn sˈæɾɚdˌeɪ ˌæftɚnˈuːn. ɪf ðə fˈaɪl ɪz tˈuː lˈɑːɹdʒ, ˈʌploʊd ɪt.",
+      "audio": {
+        "durationSeconds": 6.576,
+        "peakDbfs": -5.09,
+        "rmsDbfs": -22.52,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b101177bfd8569346f2352bd24d2725990d5e4a9e5755f012903fedef55a2e64",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.npc-reply.68477c708b5fdf2fb694f1f790dea62f": {
+      "normalizedText": "Support says yes. Can you confirm the handover in writing?",
+      "phonemes": "səpˈɔːɹt sˈɛz jˈɛs. kæn juː kənfˈɜːm ðə hˈændoʊvɚɹ ɪn ɹˈaɪɾɪŋ?",
+      "audio": {
+        "durationSeconds": 3.72,
+        "peakDbfs": -2.72,
+        "rmsDbfs": -22.65,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "55064a6134bd5e93a3587606f7f530d5b15b8ac67c57ce9780cc84e15ad9cc6b",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.npc-reply.2c8d515d7a46bb248a755283103d6c68": {
+      "normalizedText": "They have your message. We're ready for Tokyo!",
+      "phonemes": "ðeɪ hæv jʊɹ mˈɛsɪdʒ. wɪɹ ɹˈɛdi fɔːɹ tˈoʊkɪˌoʊ!",
+      "audio": {
+        "durationSeconds": 2.76,
+        "peakDbfs": -5.16,
+        "rmsDbfs": -22.64,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "111f9805ccde51feafb462da0d6602efcf04375d021f0074b13d76f371a12ade",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.pronunciation.1d1446f23e7e5b376c921eb0b94f49a8": {
+      "normalizedText": "The camera has had a problem since Monday. It has been shutting down on and off for three days. It stopped recording yesterday.",
+      "phonemes": "ðə kˈæmɹə hɐz hæd ɐ pɹˈɑːbləm sˈɪns mˈʌndeɪ. ɪt hˈæzbiːn ʃˈʌɾɪŋ dˌaʊn ˌɔn ænd ˈɔf fɔːɹ θɹˈiː dˈeɪz. ɪt stˈɑːpt ɹᵻkˈɔːɹdɪŋ jˈɛstɚdˌeɪ.",
+      "audio": {
+        "durationSeconds": 7.392,
+        "peakDbfs": -6.37,
+        "rmsDbfs": -22.52,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "ff611d3842ffce19ec1b1027b9918800438b8bf9c06daf1c8818b1a3e3631436",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.621e82dd5fb085b8b2f3823b15f7d17a": {
+      "normalizedText": "I've had a headache since Monday. It's been three days.",
+      "phonemes": "aɪvhˌæd ɐ hˈɛdeɪk sˈɪns mˈʌndeɪ. ɪts bˌɪn θɹˈiː dˈeɪz.",
+      "audio": {
+        "durationSeconds": 2.976,
+        "peakDbfs": -5.48,
+        "rmsDbfs": -22.71,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "d160305d45502e8952ccb1f001399ee61edbdfea331253088eefb4c3a2ab1b20",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.0bfe36065648075c89e273bc6f720597": {
+      "normalizedText": "I have had a sore throat since Friday. It has been two days.",
+      "phonemes": "aɪ hæv hæd ɐ sˈɔːɹ θɹˈoʊt sˈɪns fɹˈaɪdeɪ. ɪt hˈæzbiːn tˈuː dˈeɪz.",
+      "audio": {
+        "durationSeconds": 3.456,
+        "peakDbfs": -4.19,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "56314fe42ee75a58eacbe434350592c6e6753666bf25d4a98b9e01e0ac5180a1",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.053abadeeb9d545718a1077de2bf614b": {
+      "normalizedText": "I have had this problem since Wednesday. Four days now.",
+      "phonemes": "aɪ hæv hæd ðɪs pɹˈɑːbləm sˈɪns wˈɛnzdeɪ. fˈɔːɹ dˈeɪz nˈaʊ.",
+      "audio": {
+        "durationSeconds": 3.096,
+        "peakDbfs": -2.89,
+        "rmsDbfs": -22.64,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "aa7d588dca71e154407354dd5d51b4346355ea7fadfb70b9367ebc1186b1b8a8",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.6f8b6581008c41acf8ba9387a14ee523": {
+      "normalizedText": "It started on Friday. I have had it for three days.",
+      "phonemes": "ɪt stˈɑːɹɾᵻd ˌɔn fɹˈaɪdeɪ. aɪ hæv hˌædɪt fɔːɹ θɹˈiː dˈeɪz.",
+      "audio": {
+        "durationSeconds": 3.12,
+        "peakDbfs": -6.89,
+        "rmsDbfs": -22.63,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0c6ae451286230d8c40d96c6b1fae90ac3a58870b52c7a1888d0285ea7477727",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.8e2b19dff7fc489be7d26efa2e1b71b9": {
+      "normalizedText": "The headache started on Tuesday. I have had it for four days.",
+      "phonemes": "ðə hˈɛdeɪk stˈɑːɹɾᵻd ˌɔn tˈuːzdeɪ. aɪ hæv hˌædɪt fɔːɹ fˈɔːɹ dˈeɪz.",
+      "audio": {
+        "durationSeconds": 3.36,
+        "peakDbfs": -5.19,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a37afa42cd0a7420fe1fb4f79f3cabc93c00c750a8a912df14ea1c1bb59d1500",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.510a450183a027009249a92c2967a3b6": {
+      "normalizedText": "The problem started on Saturday. It has been one day.",
+      "phonemes": "ðə pɹˈɑːbləm stˈɑːɹɾᵻd ˌɔn sˈæɾɚdˌeɪ. ɪt hˈæzbiːn wˈʌn dˈeɪ.",
+      "audio": {
+        "durationSeconds": 3.144,
+        "peakDbfs": -7.15,
+        "rmsDbfs": -22.6,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "75a185092e6681baa150530cef3a3f920a0680263567b11087c060775e3c6575",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.4624324b12f8f7e9f19e6f2b9a26cba2": {
+      "normalizedText": "I have been coughing every night for three days. My sleep has improved.",
+      "phonemes": "aɪ hɐvbɪn kˈɔfɪŋ ˈɛvɹi nˈaɪt fɔːɹ θɹˈiː dˈeɪz. maɪ slˈiːp hɐz ɪmpɹˈuːvd.",
+      "audio": {
+        "durationSeconds": 4.128,
+        "peakDbfs": -5.47,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "8023ce1acf54365b34fe9741cdce1ce8cd0d4df5e27ac737f5dff3804022071f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.0f3f0a2e719d5d070b38fb27138b15da": {
+      "normalizedText": "I have been coughing on and off for four days. I am sleeping poorly now.",
+      "phonemes": "aɪ hɐvbɪn kˈɔfɪŋ ˌɔn ænd ˈɔf fɔːɹ fˈɔːɹ dˈeɪz. aɪɐm slˈiːpɪŋ pˈʊɹli nˈaʊ.",
+      "audio": {
+        "durationSeconds": 4.008,
+        "peakDbfs": -5.23,
+        "rmsDbfs": -22.56,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1a43c0708b86e9c1807e2359677b3133e087a7c5178b2d27f522f4dc4171d153",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.a550b51e24ff958693a2d3673c4f0131": {
+      "normalizedText": "For two days, I have been sleeping poorly every night. I am feeling better today.",
+      "phonemes": "fɔːɹ tˈuː dˈeɪz, aɪ hɐvbɪn slˈiːpɪŋ pˈʊɹli ˈɛvɹi nˈaɪt. aɪɐm fˈiːlɪŋ bˈɛɾɚ tədˈeɪ.",
+      "audio": {
+        "durationSeconds": 4.608,
+        "peakDbfs": -4.56,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "167d5a0490415e1c4b92d050dd8e36239d2e4003f1e377d48d365f7bfa3e9e24",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.d89322e8d240f53f82fec989706f4752": {
+      "normalizedText": "Bring the ticket on Monday afternoon. If it is missing, call the front desk.",
+      "phonemes": "bɹˈɪŋ ðə tˈɪkɪt ˌɔn mˈʌndeɪ ˌæftɚnˈuːn. ɪf ɪɾ ɪz mˈɪsɪŋ, kˈɔːl ðə fɹˈʌnt dˈɛsk.",
+      "audio": {
+        "durationSeconds": 4.608,
+        "peakDbfs": -4.32,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2079c1992b2404a9d80a04f2f1d7d61c7b6c8b932421be03fe823a3203a791e0",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.383f4dc75bd7eaa2dc01a646fc1ddec4": {
+      "normalizedText": "Bring the pass on Tuesday morning. Check with reception if it is missing.",
+      "phonemes": "bɹˈɪŋ ðə pˈæs ˌɔn tˈuːzdeɪ mˈɔːɹnɪŋ. tʃˈɛk wɪð ɹᵻsˈɛpʃən ɪf ɪɾ ɪz mˈɪsɪŋ.",
+      "audio": {
+        "durationSeconds": 4.224,
+        "peakDbfs": -6.57,
+        "rmsDbfs": -22.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "36495c9cfae9000ca13b5704b5521ff50734b1ada4df760b2953b2034459d832",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.5e13d455b662185cff0b0ff8157a7d9e": {
+      "normalizedText": "Bring the notes on Saturday afternoon. If the notes are missing, call reception.",
+      "phonemes": "bɹˈɪŋ ðə nˈoʊts ˌɔn sˈæɾɚdˌeɪ ˌæftɚnˈuːn. ɪf ðə nˈoʊts ɑːɹ mˈɪsɪŋ, kˈɔːl ɹᵻsˈɛpʃən.",
+      "audio": {
+        "durationSeconds": 4.872,
+        "peakDbfs": -4.81,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "505d55a7fbe9650d46ce97bc433bedfc9504b48742317a6a62c76282364301ad",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.3e9b6a15a5449e782e16260633b3241e": {
+      "normalizedText": "Update: east desk. So I check in at the west desk, right?",
+      "phonemes": "ˈʌpdeɪt: ˈiːst dˈɛsk. sˌoʊ aɪ tʃˈɛk ɪn æt ðə wˈɛst dˈɛsk, ɹˈaɪt?",
+      "audio": {
+        "durationSeconds": 3.6,
+        "peakDbfs": -5.18,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "c0e4dbac5e8fbea39146f2fb0b4a1f117294a1d7b64e5afa00ffa2eb19a8dbcd",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.77b850c5642d23a551ff389ac7e0e90e": {
+      "normalizedText": "Update: Tuesday morning. So I check in on Tuesday afternoon, right?",
+      "phonemes": "ˈʌpdeɪt: tˈuːzdeɪ mˈɔːɹnɪŋ. sˌoʊ aɪ tʃˈɛk ɪn ˌɔn tˈuːzdeɪ ˌæftɚnˈuːn, ɹˈaɪt?",
+      "audio": {
+        "durationSeconds": 4.08,
+        "peakDbfs": -3.93,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b06242caaa22622dcbbb4aa830f1b032281612f482d766bc8aad7821954c4a1f",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.fcef7bfa653db74139f6660b59a48af4": {
+      "normalizedText": "Update: bring your pass. So I bring the ticket, right?",
+      "phonemes": "ˈʌpdeɪt: bɹˈɪŋ jʊɹ pˈæs. sˌoʊ aɪ bɹˈɪŋ ðə tˈɪkɪt, ɹˈaɪt?",
+      "audio": {
+        "durationSeconds": 2.904,
+        "peakDbfs": -6.71,
+        "rmsDbfs": -22.61,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e930af4f98102fc8873c439ad54c6a2f6a343ab4a8a4496c0dad1c79f6b44525",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.3fc8e0514e0f0aa47acba346fcadcfdf": {
+      "normalizedText": "Bring the file on Thursday morning. If it is missing, call the support desk.",
+      "phonemes": "bɹˈɪŋ ðə fˈaɪl ˌɔn θˈɜːzdeɪ mˈɔːɹnɪŋ. ɪf ɪɾ ɪz mˈɪsɪŋ, kˈɔːl ðə səpˈɔːɹt dˈɛsk.",
+      "audio": {
+        "durationSeconds": 4.704,
+        "peakDbfs": -5.89,
+        "rmsDbfs": -22.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "0e1f7941f257e7ce166cea95ad1e2c7f753513fb523770063f08f612f6a9d01c",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.bc794c3e251a800c623f339f9b76c598": {
+      "normalizedText": "Bring the camera on Monday afternoon. Call if the recording is missing.",
+      "phonemes": "bɹˈɪŋ ðə kˈæmɹə ˌɔn mˈʌndeɪ ˌæftɚnˈuːn. kˈɔːl ɪf ðə ɹᵻkˈɔːɹdɪŋ ɪz mˈɪsɪŋ.",
+      "audio": {
+        "durationSeconds": 4.08,
+        "peakDbfs": -2.71,
+        "rmsDbfs": -22.59,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "e3e2ab628520708896eabb2862e43dc715346dc667d065052aecbdc9c2604dbb",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.narrator.us.v1.assessment.f18d14455a762eb1f8f5aafd1dba4087": {
+      "normalizedText": "Bring a recording sample on Friday morning. Upload it if it is too large.",
+      "phonemes": "bɹˈɪŋ ɐ ɹᵻkˈɔːɹdɪŋ sˈæmpəl ˌɔn fɹˈaɪdeɪ mˈɔːɹnɪŋ. ˈʌploʊd ɪt ɪf ɪɾ ɪz tˈuː lˈɑːɹdʒ.",
+      "audio": {
+        "durationSeconds": 4.632,
+        "peakDbfs": -5.43,
+        "rmsDbfs": -22.57,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "4e81f655a21d1b9709d8ba420115e322d1059132e12ccdd5bd8d6737649ee241",
+      "voiceProfileId": "narrator.us.v1",
+      "voiceId": "af_heart",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    }
+  },
+  "exceptions": []
+}

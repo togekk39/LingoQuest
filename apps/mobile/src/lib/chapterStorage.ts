@@ -54,7 +54,12 @@ const extensions = new Map([
   ['image/webp', 'webp'],
 ]);
 
-export async function chapterMediaUri(chapterId: string, mimeType: string, dataBase64: string) {
+export async function chapterMediaUri(
+  chapterId: string,
+  mimeType: string,
+  dataBase64: string,
+  digest?: string,
+) {
   if (unavailableMedia.has(chapterId))
     throw new Error('Descarga el capítulo para usar sus recursos.');
   const extension = extensions.get(mimeType);
@@ -67,13 +72,15 @@ export async function chapterMediaUri(chapterId: string, mimeType: string, dataB
   const padding = dataBase64.endsWith('==') ? 2 : Number(dataBase64.endsWith('='));
   const size = (dataBase64.length / 4) * 3 - padding;
   if (file.exists) {
-    if (file.size === size) return file.uri;
+    if (file.size === size && (!digest || sha256Hex(file.bytesSync()) === digest)) return file.uri;
     file.delete();
   }
 
   const temporary = new File(directory, `${name}.pending`);
   try {
     temporary.write(dataBase64, { encoding: 'base64' });
+    if (digest && sha256Hex(temporary.bytesSync()) !== digest)
+      throw new Error('El archivo de audio está dañado.');
     temporary.rename(name);
   } catch (error) {
     try {

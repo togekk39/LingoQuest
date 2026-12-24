@@ -1,8 +1,9 @@
+import { PlaybackSpeedControl } from './PlaybackSpeedControl';
 import { JournalLeaf } from '../Journal';
 import { useTheme } from '../theme';
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
-import { stopOfflineSpeech, useOfflineSpeech } from './offlineSpeech';
+import { useOfflineSpeech } from './offlineSpeech';
 import { ArrowRight, AudioLines, Info, Volume2 } from 'lucide-react-native';
 import { api } from '../lib/api';
 import { ErrorCard, useFeatureStyles, FlowFrame } from './FeatureUI';
@@ -19,9 +20,13 @@ export default function PronunciationFlow({ onClose }: { onClose: () => void }) 
   const s = useStyles();
   const f = useFeatureStyles();
 
-  const { playOffline, speechMessage } = useOfflineSpeech();
   const [drills, setDrills] = useState<SpeechDrill[]>([]);
   const [category, setCategory] = useState('');
+  const { playOffline, speechMessage, stop, speed } = useOfflineSpeech(
+    'home',
+    'pronunciation',
+    category,
+  );
   const [selected, setSelected] = useState<SpeechDrill | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -40,10 +45,8 @@ export default function PronunciationFlow({ onClose }: { onClose: () => void }) 
   }
   useEffect(() => {
     void load();
-    return () => {
-      void stopOfflineSpeech();
-    };
-  }, []);
+    return stop;
+  }, [stop]);
   if (selected)
     return (
       <SpeakingPractice
@@ -98,7 +101,10 @@ export default function PronunciationFlow({ onClose }: { onClose: () => void }) 
                 accessibilityRole="tab"
                 accessibilityState={{ selected: category === group.category }}
                 key={group.category}
-                onPress={() => setCategory(group.category)}
+                onPress={() => {
+                  stop();
+                  setCategory(group.category);
+                }}
                 style={[s.category, category === group.category && s.activeCategory]}
               >
                 <Text
@@ -116,6 +122,7 @@ export default function PronunciationFlow({ onClose }: { onClose: () => void }) 
             </View>
           )}
           <View style={{ gap: 13 }}>
+            <PlaybackSpeedControl key={category} speed={speed} />
             {current.map((drill, index) => (
               <JournalLeaf compact kind="postcard" key={drill.id} style={s.drill}>
                 <View style={s.index}>
@@ -130,7 +137,7 @@ export default function PronunciationFlow({ onClose }: { onClose: () => void }) 
                     accessibilityRole="button"
                     accessibilityLabel={`Escuchar: ${drill.textEn}`}
                     onPress={() => {
-                      void playOffline(drill.textEn);
+                      void playOffline(drill.textEn, { context: drill.category });
                     }}
                     style={s.control}
                   >
@@ -140,7 +147,7 @@ export default function PronunciationFlow({ onClose }: { onClose: () => void }) 
                     accessibilityRole="button"
                     accessibilityLabel={`Practicar: ${drill.textEn}`}
                     onPress={() => {
-                      void stopOfflineSpeech();
+                      stop();
                       setSelected(drill);
                     }}
                     style={[s.control, { backgroundColor: palette.primary }]}

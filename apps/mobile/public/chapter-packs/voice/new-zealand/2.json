@@ -1,0 +1,161 @@
+{
+  "format": "lingoquest-voice-pack",
+  "schemaVersion": 1,
+  "id": "new-zealand",
+  "revision": 2,
+  "profileVersion": "kokoro-production-v1",
+  "compatibleChapters": {
+    "new-zealand": [
+      6
+    ]
+  },
+  "assets": {
+    "voice.new-zealand.riley.gb.v1.lesson-dialogue.797a436c8fc18615b3174db014f69e02": {
+      "text": "Our field notes show three sets of footprints beyond the rope. I didn’t see who left them.",
+      "profileId": "new-zealand.riley.gb.v1",
+      "characterId": "new-zealand.riley",
+      "locale": "en-GB",
+      "accent": "en-GB",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "b9805fbb0749b46d2a92ebf7f5378db89fb7c316c3ab16c87693ade62a3667fa",
+      "sizeBytes": 34272
+    },
+    "voice.new-zealand.mere.gb.v1.lesson-dialogue.710a425ec5d188a5b4964b416185f58b": {
+      "text": "I noticed that the sign was hard to see from the new path. A visitor told me she hadn’t noticed it at all.",
+      "profileId": "new-zealand.mere.gb.v1",
+      "characterId": "new-zealand.mere",
+      "locale": "en-GB",
+      "accent": "en-GB",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "e7c6ea9468011c212343fe03fa429867b469974dfd998ef6b83963b541e58964",
+      "sizeBytes": 32976
+    },
+    "voice.new-zealand.riley.gb.v1.lesson-dialogue.67c7dc8541817f6aa2aa6267394f2fdf": {
+      "text": "A clearer sign might help, although the footprints alone don’t tell us why people crossed the rope.",
+      "profileId": "new-zealand.riley.gb.v1",
+      "characterId": "new-zealand.riley",
+      "locale": "en-GB",
+      "accent": "en-GB",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "d63a33a074f15c016f0e82f34d9724b07046fed5c9f693cb5e01d509f758be9d",
+      "sizeBytes": 35568
+    },
+    "voice.new-zealand.mere.gb.v1.lesson-dialogue.6030c1378aae6353d7e2819e3ad66338": {
+      "text": "Let’s move it to the fork in the path and compare what we observe next weekend.",
+      "profileId": "new-zealand.mere.gb.v1",
+      "characterId": "new-zealand.mere",
+      "locale": "en-GB",
+      "accent": "en-GB",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "28c22bc0ea24d92aea4793c7816915a07a992ebd6b5cb8679026bf6434fa5f17",
+      "sizeBytes": 24336
+    },
+    "voice.narrator.us.v1.travel-vocabulary.19b78b3126e8043ff7b9d2c9d844ebb8": {
+      "text": "field notes",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "b5a0912ddc9f21c3ead0a0dad42c208a5e290f3458718bea74adf6655799739a",
+      "sizeBytes": 6048
+    },
+    "voice.narrator.us.v1.travel-vocabulary.2a295a0740ba2af5328cea8194858f92": {
+      "text": "footprints",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "77a13ed8b7dfd7fd38eaeecf3c6446104a4e90d21a881283d6993a69a73f0a9d",
+      "sizeBytes": 5184
+    },
+    "voice.narrator.us.v1.travel-vocabulary.8aabf7f2ebd6786472f9b31f4fa3a4e5": {
+      "text": "fork in the path",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "432b1832ae9ab34845302cf13ae7126357c66190b545e082abe6b1ad5a54f14f",
+      "sizeBytes": 6624
+    },
+    "voice.narrator.us.v1.travel-vocabulary.3768714653996bd931b20657a4c7498d": {
+      "text": "observe",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "c79b53276684e534fa75b8fb7bde85b47e40e2293a2c17f2261c6fae8e33d0e7",
+      "sizeBytes": 3312
+    },
+    "voice.narrator.us.v1.pronunciation.4b6663ceaf63dc48feb3b6e897fdbe53": {
+      "text": "My teammate reported finding wrappers by the lookout. She said the nearest trash can was at the end of the trail. A trash can by the lookout might help, though we don’t know who left the wrappers.",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "pronunciation",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "f3a72a5d5700f62570775454d0d090e0ffc379d90d09ef5a1a7efb45f6e87246",
+      "sizeBytes": 66672
+    }
+  },
+  "aliases": {
+    "new-zealand": {
+      "Our field notes show three sets of footprints beyond the rope. I didn’t see who left them.": "voice.new-zealand.riley.gb.v1.lesson-dialogue.797a436c8fc18615b3174db014f69e02",
+      "I noticed that the sign was hard to see from the new path. A visitor told me she hadn’t noticed it at all.": "voice.new-zealand.mere.gb.v1.lesson-dialogue.710a425ec5d188a5b4964b416185f58b",
+      "A clearer sign might help, although the footprints alone don’t tell us why people crossed the rope.": "voice.new-zealand.riley.gb.v1.lesson-dialogue.67c7dc8541817f6aa2aa6267394f2fdf",
+      "Let’s move it to the fork in the path and compare what we observe next weekend.": "voice.new-zealand.mere.gb.v1.lesson-dialogue.6030c1378aae6353d7e2819e3ad66338",
+      "field notes": "voice.narrator.us.v1.travel-vocabulary.19b78b3126e8043ff7b9d2c9d844ebb8",
+      "footprints": "voice.narrator.us.v1.travel-vocabulary.2a295a0740ba2af5328cea8194858f92",
+      "fork in the path": "voice.narrator.us.v1.travel-vocabulary.8aabf7f2ebd6786472f9b31f4fa3a4e5",
+      "observe": "voice.narrator.us.v1.travel-vocabulary.3768714653996bd931b20657a4c7498d",
+      "My teammate reported finding wrappers by the lookout. She said the nearest trash can was at the end of the trail. A trash can by the lookout might help, though we don’t know who left the wrappers.": "voice.narrator.us.v1.pronunciation.4b6663ceaf63dc48feb3b6e897fdbe53"
+    }
+  },
+  "chunks": [
+    {
+      "assets": [
+        "28c22bc0ea24d92aea4793c7816915a07a992ebd6b5cb8679026bf6434fa5f17",
+        "432b1832ae9ab34845302cf13ae7126357c66190b545e082abe6b1ad5a54f14f",
+        "77a13ed8b7dfd7fd38eaeecf3c6446104a4e90d21a881283d6993a69a73f0a9d",
+        "b5a0912ddc9f21c3ead0a0dad42c208a5e290f3458718bea74adf6655799739a",
+        "b9805fbb0749b46d2a92ebf7f5378db89fb7c316c3ab16c87693ade62a3667fa",
+        "c79b53276684e534fa75b8fb7bde85b47e40e2293a2c17f2261c6fae8e33d0e7",
+        "d63a33a074f15c016f0e82f34d9724b07046fed5c9f693cb5e01d509f758be9d",
+        "e7c6ea9468011c212343fe03fa429867b469974dfd998ef6b83963b541e58964",
+        "f3a72a5d5700f62570775454d0d090e0ffc379d90d09ef5a1a7efb45f6e87246"
+      ],
+      "sha256": "4441379176e8995777e3a6f0cf31832397303520171a2d20f9b6789c30be638c",
+      "sizeBytes": 214992
+    }
+  ]
+}

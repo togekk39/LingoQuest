@@ -10,7 +10,13 @@ import {
   type ChapterPack,
   type CoursePayload,
 } from '@lingoquest/course-pack';
-import type { StoryDefinition } from '../packages/offline-engine/src/story';
+import {
+  emptyStory,
+  readStory,
+  updateStory,
+  upgradeStory,
+  type StoryDefinition,
+} from '../packages/offline-engine/src/story';
 import type {
   TravelChapter,
   TravelExerciseStep,
@@ -171,6 +177,58 @@ async function readCatalogChapters(path: string) {
   return chapters;
 }
 
+// Replay the released opening. Each old checkpoint must reach the lesson with its history intact.
+// Recorre el inicio publicado. Cada punto guardado debe abrir la lección y conservar el historial.
+function verifyPlazaMigration(previous: StoryDefinition, current: StoryDefinition) {
+  const successors = new Map<string, string>();
+  const context = { completedMissions: [], clearedMissions: [] };
+  const saved = emptyStory(previous);
+  updateStory(previous, saved, context, {
+    action: 'interact',
+    hotspotId: 'plaza-sam',
+    turn: saved.turn,
+  });
+  for (const [dialogueId, choiceId] of [
+    ['sam-introduction', 'greet-sam-in-english'],
+    ['sam-introduces-luz', 'greet-luz-in-english'],
+    ['luz-meets-traveler', 'reply-to-luz'],
+    ['luz-replies-to-traveler', 'continue-opening-with-sam'],
+    ['sam-asks-name', 'introduce-yourself'],
+  ]) {
+    assert.equal(saved.dialogueId, dialogueId);
+    const resumed = structuredClone(saved);
+    upgradeStory(current, resumed);
+    assert.deepEqual(resumed.choices, saved.choices);
+    const entry = dialogueId === 'sam-introduction' ? dialogueId : 'sam-asks-name';
+    const { dialogue } = readStory(current, resumed, context);
+    assert.equal(dialogue?.id, entry, dialogueId);
+    assert.ok(
+      dialogue.choices.some(({ id }) => id === 'introduce-yourself'),
+      dialogueId,
+    );
+    updateStory(current, resumed, context, {
+      action: 'choose',
+      turn: resumed.turn,
+      choiceId: 'introduce-yourself',
+    });
+    assert.equal(resumed.encounterId, 'greet-sam');
+    assert.equal(resumed.quests['meet-sam']?.status, 'active');
+    assert.equal(resumed.inventory['bus-ticket'], undefined);
+    assert.equal(resumed.events['greeted-sam'], undefined);
+    updateStory(previous, saved, context, { action: 'choose', turn: saved.turn, choiceId });
+    assert.deepEqual(saved.choices.at(-1), { dialogueId, choiceId });
+    if (dialogueId !== entry)
+      successors.set('home-dialogue\t' + dialogueId, 'home-dialogue\t' + entry);
+    if (choiceId !== 'introduce-yourself')
+      successors.set(
+        `home-choice\t${dialogueId}/${choiceId}`,
+        `home-choice\t${entry}/introduce-yourself`,
+      );
+  }
+  assert.equal(saved.encounterId, 'greet-sam');
+  return successors;
+}
+
 export async function verifyReleaseAudit(course: CoursePayload, current: Map<string, ChapterPack>) {
   const [legacyChapters, phase5bChapters] = await Promise.all([
     readCatalogChapters(legacyCatalog),
@@ -185,8 +243,17 @@ export async function verifyReleaseAudit(course: CoursePayload, current: Map<str
   for (const key of baseline.keys()) {
     assert.ok(phase5b.has(key), 'Archived ID was removed / Se eliminó un ID histórico: ' + key);
   }
+  const previousStory = phase5bChapters.get('home')?.story?.adventure;
+  assert.ok(previousStory && home.story);
+  const successors = verifyPlazaMigration(
+    previousStory as unknown as StoryDefinition,
+    home.story.adventure as unknown as StoryDefinition,
+  );
   for (const key of phase5b.keys()) {
-    assert.ok(active.has(key), 'Released ID was removed / Se eliminó un ID publicado: ' + key);
+    assert.ok(
+      active.has(successors.get(key) ?? key),
+      'Released ID was removed / Se eliminó un ID publicado: ' + key,
+    );
   }
   const audited = new Map([...baseline, ...phase5b]);
   const rows = [

@@ -1,0 +1,191 @@
+{
+  "format": "lingoquest-voice-pack",
+  "schemaVersion": 1,
+  "id": "south-africa",
+  "revision": 2,
+  "profileVersion": "kokoro-production-v1",
+  "compatibleChapters": {
+    "south-africa": [
+      7
+    ]
+  },
+  "assets": {
+    "voice.south-africa.lebo.gb.v1.lesson-dialogue.a7976db0bfd3aa3b769bf5eddcccc133": {
+      "text": "The departure board listed the ferry at three thirty. I thought I saw it leave before then, but I was far from the dock.",
+      "profileId": "south-africa.lebo.gb.v1",
+      "characterId": "south-africa.lebo",
+      "locale": "en-GB",
+      "accent": "en-GB",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "53f940b3bdb70cda1e875b659cbe989e914b8bdbadbac6c41162edc66bc5fd81",
+      "sizeBytes": 42624
+    },
+    "voice.south-africa.sofia.gb.v1.lesson-dialogue.27fbd66a8f3c15cd887b9628c7ffdfde": {
+      "text": "Actually, I watched passengers board at three thirty. I left before the boat pulled away.",
+      "profileId": "south-africa.sofia.gb.v1",
+      "characterId": "south-africa.sofia",
+      "locale": "en-GB",
+      "accent": "en-GB",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "e7bc6627758216923b157534ceebfcb0da262d2d929d1340ac0e8bcc887d24f2",
+      "sizeBytes": 29088
+    },
+    "voice.south-africa.lebo.gb.v1.lesson-dialogue.9c0e7b571a765611f06d4f4d51cc07c7": {
+      "text": "The terminal staff are currently checking the log. Until we see it, I can only confirm the scheduled time.",
+      "profileId": "south-africa.lebo.gb.v1",
+      "characterId": "south-africa.lebo",
+      "locale": "en-GB",
+      "accent": "en-GB",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "5f50d6401ec1d59151e2d6afddbd6cd76d1c8403ef3f127e131c00aa6173a556",
+      "sizeBytes": 42336
+    },
+    "voice.south-africa.sofia.gb.v1.lesson-dialogue.38f60abb66fa0a8c64ceee1957db86d2": {
+      "text": "Then let’s report what each of us saw and say the actual departure time hasn’t been confirmed.",
+      "profileId": "south-africa.sofia.gb.v1",
+      "characterId": "south-africa.sofia",
+      "locale": "en-GB",
+      "accent": "en-GB",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "4b2fd03a0fdf1cb497dd154563ff248b73a85f0867fa250818974de65305b757",
+      "sizeBytes": 30816
+    },
+    "voice.narrator.us.v1.travel-vocabulary.ce56483a550fa1f1a43c9d088893006c": {
+      "text": "departure board",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "6b2fc149ca40ae0af15abc533ebf3fb2424d1ef01e77c273621529709ca97c95",
+      "sizeBytes": 6768
+    },
+    "voice.narrator.us.v1.travel-vocabulary.cefa36fb8b03b9acda3a7d55c70c136a": {
+      "text": "pull away",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "37bfc15b163bb76bbb4261e2f9a55eb82e26ccea161a5ef8f5cb5bc8412666ba",
+      "sizeBytes": 5040
+    },
+    "voice.narrator.us.v1.travel-vocabulary.42316367a3452473415f97f9fe1f4085": {
+      "text": "next to the dock",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "e54e50ad87dcd29e529ecf5ff4c46b62d94d87975c9c2f82de5a904e9408f02f",
+      "sizeBytes": 9072
+    },
+    "voice.narrator.us.v1.travel-vocabulary.8c2f23b2a4d9a0d3ba9d526919ac072b": {
+      "text": "terminal log",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "cd0df2cfbf0fbcc63fc8f07dfddd29dd71f9212cbbd394fbbb7d02177441cd62",
+      "sizeBytes": 8640
+    },
+    "voice.narrator.us.v1.travel-vocabulary.a1eca3eb064bfc7247dc3889e9adbe16": {
+      "text": "actually",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "6f1807a1727592dfb5eb2cd7bae4f62bc7f1b74c5da73c119ba2cc593e520e6e",
+      "sizeBytes": 4752
+    },
+    "voice.narrator.us.v1.travel-vocabulary.a7f72695653693c1aecb7e3a383c1e8e": {
+      "text": "currently",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "3c1526b67cf6db88313fbdb8dfb7c74e4bf828d17f4fbe17d01b61768eeeedbd",
+      "sizeBytes": 4608
+    },
+    "voice.narrator.us.v1.pronunciation.0b33467d2ae379b0ca5888e76163c5ae": {
+      "text": "Amara’s video shows the ferry next to the dock. Her phone says the video was recorded at three forty. The video doesn’t show the ferry pulling away, so the actual departure time hasn’t been confirmed. We need to check the phone’s clock and compare the recording with the terminal log.",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "pronunciation",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "38955d2e49e0e43c1c92277114dd2488e8544a1472745b520d8c564f392dada2",
+      "sizeBytes": 103968
+    }
+  },
+  "aliases": {
+    "south-africa": {
+      "The departure board listed the ferry at three thirty. I thought I saw it leave before then, but I was far from the dock.": "voice.south-africa.lebo.gb.v1.lesson-dialogue.a7976db0bfd3aa3b769bf5eddcccc133",
+      "Actually, I watched passengers board at three thirty. I left before the boat pulled away.": "voice.south-africa.sofia.gb.v1.lesson-dialogue.27fbd66a8f3c15cd887b9628c7ffdfde",
+      "The terminal staff are currently checking the log. Until we see it, I can only confirm the scheduled time.": "voice.south-africa.lebo.gb.v1.lesson-dialogue.9c0e7b571a765611f06d4f4d51cc07c7",
+      "Then let’s report what each of us saw and say the actual departure time hasn’t been confirmed.": "voice.south-africa.sofia.gb.v1.lesson-dialogue.38f60abb66fa0a8c64ceee1957db86d2",
+      "departure board": "voice.narrator.us.v1.travel-vocabulary.ce56483a550fa1f1a43c9d088893006c",
+      "pull away": "voice.narrator.us.v1.travel-vocabulary.cefa36fb8b03b9acda3a7d55c70c136a",
+      "next to the dock": "voice.narrator.us.v1.travel-vocabulary.42316367a3452473415f97f9fe1f4085",
+      "terminal log": "voice.narrator.us.v1.travel-vocabulary.8c2f23b2a4d9a0d3ba9d526919ac072b",
+      "actually": "voice.narrator.us.v1.travel-vocabulary.a1eca3eb064bfc7247dc3889e9adbe16",
+      "currently": "voice.narrator.us.v1.travel-vocabulary.a7f72695653693c1aecb7e3a383c1e8e",
+      "Amara’s video shows the ferry next to the dock. Her phone says the video was recorded at three forty. The video doesn’t show the ferry pulling away, so the actual departure time hasn’t been confirmed. We need to check the phone’s clock and compare the recording with the terminal log.": "voice.narrator.us.v1.pronunciation.0b33467d2ae379b0ca5888e76163c5ae"
+    }
+  },
+  "chunks": [
+    {
+      "assets": [
+        "37bfc15b163bb76bbb4261e2f9a55eb82e26ccea161a5ef8f5cb5bc8412666ba",
+        "38955d2e49e0e43c1c92277114dd2488e8544a1472745b520d8c564f392dada2",
+        "3c1526b67cf6db88313fbdb8dfb7c74e4bf828d17f4fbe17d01b61768eeeedbd",
+        "4b2fd03a0fdf1cb497dd154563ff248b73a85f0867fa250818974de65305b757",
+        "53f940b3bdb70cda1e875b659cbe989e914b8bdbadbac6c41162edc66bc5fd81",
+        "5f50d6401ec1d59151e2d6afddbd6cd76d1c8403ef3f127e131c00aa6173a556",
+        "6b2fc149ca40ae0af15abc533ebf3fb2424d1ef01e77c273621529709ca97c95",
+        "6f1807a1727592dfb5eb2cd7bae4f62bc7f1b74c5da73c119ba2cc593e520e6e",
+        "cd0df2cfbf0fbcc63fc8f07dfddd29dd71f9212cbbd394fbbb7d02177441cd62",
+        "e54e50ad87dcd29e529ecf5ff4c46b62d94d87975c9c2f82de5a904e9408f02f",
+        "e7bc6627758216923b157534ceebfcb0da262d2d929d1340ac0e8bcc887d24f2"
+      ],
+      "sha256": "cb370db2e35c7e638bbd9cba0c8453e2dfb369bcff6e0ad4f146f552a9c244f5",
+      "sizeBytes": 287712
+    }
+  ]
+}

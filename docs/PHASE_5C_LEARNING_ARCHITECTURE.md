@@ -47,3 +47,9 @@ The state codec accepts the earlier save structure, preserves its progress, awar
 Restore combines the recorded challenge feedback and submission fingerprints under `challengeHistory`. The active timed-run snapshot and its request map reset on restore. Best scores and passed ranks remain available as historical achievements. Starting any new run requires the current completion, formal teaching and independent practice checks for the chosen mode and rank. [Challenge history](../packages/offline-engine/src/learning-persistence.ts) · [Challenge eligibility](PHASE_5C_ADAPTIVE_REVIEW.md)
 
 Pack replacement and learning saves use separate storage. Review may read the retained text material when the installed catalog changes. Audio-dependent practice requires its assets or a supported device voice. Core grading and scheduling run offline. Optional system speech recognition follows the device provider and can require a network connection. Android also offers a recording path for local playback. [Adaptive review](PHASE_5C_ADAPTIVE_REVIEW.md) · [Validation](PHASE_5C_VALIDATION.md)
+
+## Reviewed instructions across stages
+
+[Instruction frames](../content/source/instruction-frames.ts) compile reviewed slots into existing offline message frames. [Cairo](../content/source/cairo-instructions.ts) supplies the recipient, objects, time, polarity, actions and gerunds for each stage. The first combination identifies a frame's evidence class. Recognition matches the entire submission in one frame. Ordered actions have separate reversed frames. No combination of individual keywords can complete a turn.
+
+Keep raw input in the attempt. Normalize only for comparison. Test each bounded diagnostic candidate once against the same task and use the result only to explain an error. The assessment maps the original answer to evidence before the scenario updates the relevant character. See the [Cairo validation](PHASE_5D_CAIRO_VALIDATION.md).

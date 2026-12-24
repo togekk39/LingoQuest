@@ -23,7 +23,21 @@ Trace all available Story and Study paths from their real entry points. A return
 
 For a chapter that starts from zero, introduce print, sound and meaning together in short es-419 explanations with English audio. Teach fixed expressions as complete units before expecting the learner to analyze their parts. Give a directly selectable module all the prior teaching its checks need on that route. Use the same module and item IDs at its Story and Study entrances. Keep optional modules reachable after the main quest ends and preserve the player's place when they pause. [Home foundation validation](PHASE_5D_HOME_FOUNDATION_VALIDATION.md)
 
+## Offline voice
+
+1. Inventory each playable English line in Story, Study, Review, Pronunciation, placement and challenges. Include dialogue, scenario replies, instruction, vocabulary, examples, repair phrases and exact listening stimuli. Record the chapter revision, authored ID, purpose, speaker, context and reference audio for each requirement.
+2. Enumerate the supported outcomes for Menu, Event, Team and Plan exchanges. Derive replies from the actual order, recorded facts, work status or plan. Account for every supported branch and retain text clarification for unsupported input. Write an authored reply for an open field such as the learner's name.
+3. Assign stable character and voice profile IDs. Use the same versioned voice for the character's fixed lines and dynamic replies across chapters. Apply the pronunciation lexicon and keep the spoken and displayed forms traceable. Use clear American English for Pre-A1 and A1 and introduce other accents with a defined instructional purpose.
+4. Bundle reviewed recordings for fixed and dynamic exchanges, formal instruction, pronunciation and listening. Publish a compatible voice manifest and verified media alongside the chapter revision. Reuse identical resources only when the voice, pronunciation, context and purpose match. Pin the exact file and version for formal listening.
+5. Run the coverage audit and verification through actual playback entry points, including an Android-compatible offline path with English system speech disabled. Exercise cancellation, replay, speed, recording, failed transfers and a retained prior installation. Verify that incomplete playback and use of assistance lead to the appropriate evidence. Record human listening and device checks separately from automated media checks.
+
+[Voice architecture](PHASE_5D_UNIFIED_VOICE_ARCHITECTURE.md) · [Voice validation](PHASE_5D_VOICE_VALIDATION.md)
+
 ## Assessment and evidence
+
+When Story, Study, Review, guided repair and independent confirmation assess the same structure, share the rules for natural equivalents. Configure the facts, required form, teaching prerequisites and evidence separately for each prompt. If the main route gains a valid form, check every compatible exercise in the same change.
+
+Test every generated form against the published pack and production grader. Add independently written examples and swap the people, facts, polarity, clause order and sentence intent to test the boundaries. Run an offline browser flow from a real error through guided practice and a different confirmation. Assert the displayed result, saved targets, independence, retry behavior and exact pending error cleared. Verify checkpoint migration and backup restoration when an answer set changes. [Hong Kong regression](../packages/offline-engine/test/hong-kong-learning.test.ts)
 
 Use natural English and clear es-419 instructions. For controlled answers, combine the form target with the prompt's necessary facts, such as who, when, where and which event. Enumerate or parse supported alternatives within those limits and verify contractions, spelling, date and time formats and equivalent word order where appropriate. Test fluent answers with the wrong person or time along with malformed versions of a correct fact. An independent item must use the actual audio, reading or scene it claims to assess. Explain an error in terms of the learner's answer and give a practical next attempt. [Answer grading](../packages/contracts/src/answer-grading.ts) · [Evidence rules](PHASE_5C_LEARNING_EVIDENCE.md)
 
@@ -84,3 +98,64 @@ Define separate turns for gathering information, proposing, agreeing, confirming
 Register language identities by stable meaning and form. Check new definitions for kind, form and sense conflicts before resolving them in the canonical registry. Store item-level references independently of display order. When repairing an old ID, use the actual receipt and revision, preserve the prior identity and require fresh evidence where the receipt is ambiguous.
 
 Consume the entire supported utterance before authorizing a state change. Test consent and delivery with contrary text, agreement with a different slot, and a duplicate after resuming a saved turn. Verify that each failed form maps to a repair in a different context. Alternate short explanations with meaningful action. [Lisbon validation](PHASE_5D_LISBON_VALIDATION.md)
+
+## Offline production voice for new chapters
+
+From Phase 5D-3B onward, deliver the character profiles, fixed lines, finite supported replies, teaching, reviews, reference pronunciation and designated listening alongside the chapter. Include the paths through each supported scenario in the voice inventory. Run the strict voice gate and confirm normal offline playback with system speech unavailable. Record context-sensitive pronunciation, audio quality and listening-review results. Changing an assessment stimulus requires a new reviewed identity and digest. [Unified voice](PHASE_5D_UNIFIED_VOICE_ARCHITECTURE.md)
+
+## Playback speed and listening accessibility
+
+Give ordinary dialogue, vocabulary, examples, and pronunciation a compact offline speed control. Maintain pitch and the assigned voice with a single set of installed recordings. Give beginners replay, transcript and slow playback options for supported listening, with normal story progression. Record supported listening as guided practice. An independent confirmation uses its designated recording at the required speed and respects the existing limits on aids. Review selects another authored listening item before crediting transfer. Verify long playback, interruption and recovery on Android. Apply this standard to future chapters from Miami through Antarctica. [Validation](PHASE_5D_VOICE_VALIDATION.md)
+
+## Independent band exits
+
+**Separate rehearsal, exposed tasks, first independent success, reassessment in a new situation and delayed retention. Repeating the same task never earns new independent evidence.**
+
+- Author and review separate initial and delayed banks, starting with at least three forms per stage. Change the recording, reading, real constraint, negotiated choice, critical facts and performance tasks. Renaming people, renumbering items or shuffling options is insufficient. Check each viable solution and its distractors, pilot difficulty and double-rate a sample. [Form schema](../packages/course-pack/src/band-exit.ts)
+- Record exposure on start. Preserve the token, responses and verified playback across pauses. Keep completed, failed and abandoned exposures through upgrades and backup restore. Retain original outcomes for audit. Accept historical credit only with verifiable independence. [State and scheduling](../packages/offline-engine/src/band-exit.ts)
+- Remediate missed or unobserved skills with separate practice. Reserve new tasks for reassessment. Open a disjoint delayed bank after at least seven full days. Delayed failure preserves the initial pass. Exhaustion keeps learning and travel open.
+- Check independent listening against the designated recording and attempt. Score reading against that form. Seal the writing before external observation. Keep unobserved skills explicit. Self-checks, story rewards and local observer labels cannot establish independent performance or rater credentials. Use the same policy for future B1 and B2 banks, with band-specific rubrics. [A2 example](PHASE_5D_TORONTO_VALIDATION.md)
+
+## Separate the task, the form and the communication outcome
+
+Apply this rule to every mixed assessment, including Paris, Istanbul, Cairo, Singapore, Tokyo and all B2 chapters. Specify the facts the learner must use, the structure to demonstrate and the communicative goal separately. A factual mistake can leave a task incomplete without establishing a grammar problem. A natural alternative can communicate the idea while leaving a specific form unverified. When the evidence is ambiguous, ask for clarification or offer supported practice.
+
+Compose taught vocabulary and structures through shared, context-specific rules. Define the referent, allowable noun variants, tense, inflection, question frames and time values. Reuse them for grading and selecting the actual character reply. Keep distinct people, services and routes distinct. Independently write new combinations and near misses beyond model sentences. Check Story, direct Study, guided repair, independent confirmation, delayed transfer and applicable challenges.
+
+Before publication, test all six rows of the [London decision table](PHASE_5D_LONDON_VALIDATION.md#assessment-decisions) against the installed pack. Inspect the saved evidence and review queue. A valid turn must reveal only the requested fact and keep the others intact. Repeating it cannot earn another independent success. A communication-only turn must have an explicit next step.
+
+## Semantic equivalence and missing forms in B1 and B2
+
+Apply both rules to every subsequent B1 and B2 chapter, across Story, Study, review, transfer and applicable challenges.
+
+**Semantic equivalence.** Accept either order of two independently verified components when each keeps the same referent, facts and function and the exchange preserves meaning. Declare the pair, activity, recipient, permitted wording and pronouns in reviewed material. Match the whole response offline. Preserve sequence, condition and consequence, cause, negation, subject and object, relative clause scope, concession and saved decisions. Test both orders and reject a missing, duplicated, contradictory or misattributed fact. Verify the resulting reply and persisted state.
+
+**Missing form is not a grammar error.** A grammatical, accurate alternative can communicate without demonstrating the requested construction. Recognize that success and invite another attempt with the requested form. Require positive evidence of faulty order, inflection or reference before assigning a defect. Leave uncertain language ungraded. Verify stored targets and pending errors against the [Paris examples](PHASE_5D_PARIS_VALIDATION.md#acceptance-corrections).
+
+## Check equivalent language across stages
+
+1. List what the lesson, prompt, hint and feedback promise. Give each promise a positive test and a near miss in Story, Study, guided repair, confirmation and delayed transfer wherever it applies. A new gate or visitor changes the facts. Keep the same syntax available unless the new task explicitly teaches and requests a narrower form.
+2. Pair each condition with its consequence. Allow independent blocks to move while keeping chronological order, negation, recipient, time, object and question boundaries. Compose contractions, reviewed optional objects and reporting verbs in bounded slots. Test combinations beyond the examples.
+3. For every answer that earns grammar production, identify the structure it demonstrates. Use one shared target only if all credited forms demonstrate that skill. Make any narrower requirement visible. Check writing, formal credit and character state separately.
+4. [Record expectations independently](../packages/offline-engine/test/cairo-stage-probes.ts). Count relationships separately from unique responses. Inspect original text, feedback, stored evidence, supported attempts, new independent work and backup restoration. Compare serialized sizes and review all new audible examples before publishing.
+
+## Check meaning and guidance in the current scene
+
+1. Bind a material to its role, speaker and owner. Accept a more specific taught name for the same object before diagnosing a material error. Test both the full and short names alongside a different object and a wrong possessive.
+2. Let the learner add established facts when the prompt permits them. Check every clause, including optional details. A correct opening cannot excuse a contradiction or supply a missing required form.
+3. Audit each hint, example, correction and communication-only response against the current prompt and model. Include the speaker, subject, person, number and verb agreement in guided, independent and delayed examples. Test what would happen if the learner followed the hint.
+4. Derive relative day equivalents from the authored reference date and the event being described. Preserve the distinction between a starting point, elapsed time and a time of day. A device clock cannot establish these facts.
+5. Keep the place to check in separate from the place to contact about a problem. Test both roles after a notice changes one of them. Check the actual reply and saved state before letting the next turn proceed.
+
+See the [Singapore correction ledger](PHASE_5D_SINGAPORE_VALIDATION.corrections.tsv) for before-and-after examples.
+
+## Composition and evidence from Tokyo through B2
+
+1. Combine each equivalent verb with the permitted clause orders at every stage. Test the combinations with independent cases.
+2. Bind each condition and its polarity to the correct consequence and object. Test the inversion too.
+3. Distinguish a reversed preference from malformed would rather. Assess communication and form separately.
+4. Combine alternatives in every handover slot while holding owner, status, sequence, deadline and permission fixed.
+5. Save raw input as JSON, read the published artifact back and verify exact equality, outcome, error, targets and dimensions. Preserve paragraph boundaries in B2 as well.
+6. Give specific feedback on separation and grouping. Require separate evidence to diagnose a grammar error.
+
+[Tokyo examples](PHASE_5D_TOKYO_VALIDATION.md)

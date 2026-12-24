@@ -1,0 +1,165 @@
+[
+  {
+    "event": {
+      "id": "audit8-26-00000013",
+      "source": "study",
+      "materialId": "lq-hobart-risk.concede",
+      "exerciseId": "sydney-follow",
+      "materialVersion": "australia:26",
+      "timestamp": 1797753600000,
+      "contextId": "sydney-follow",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "incorrect",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.follow",
+          "dimension": "grammar_production"
+        }
+      ],
+      "error": "question_order",
+      "errors": ["question_order", "risk_scope", "risk_status"],
+      "transfer": false,
+      "modelShownAt": 1797753600000,
+      "modelShownDigest": "1081c063b5f1963218df9871ac2442a6a7d962b1f841db525a3ee14f07b6c4e3"
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"audit8-26-00000013\",\"lessonId\":\"lq-hobart-risk.concede\",\"exerciseId\":\"sydney-follow\",\"answer\":{\"text\":\"Could you tell me whether is the exposed section still closed?\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "incorrect",
+        "feedbackEs": "Buen intento. Puedes volver a intentarlo. Después de if o whether, coloca el sujeto antes de is. Pregunta a la guía por el estado actual. Después de whether usa sujeto y verbo.",
+        "acceptedAnswer": "Is the exposed section still closed?",
+        "errorType": "question_order",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "audit8-26-00000014",
+      "source": "remediation",
+      "materialId": "lq-hobart-risk.concede",
+      "exerciseId": "sydney-follow-guided",
+      "materialVersion": "australia:26",
+      "timestamp": 1797753600000,
+      "contextId": "sydney-follow-guided",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "target",
+      "aids": ["guided"],
+      "retry": false,
+      "independent": false,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.follow",
+          "dimension": "writing"
+        },
+        {
+          "targetId": "pattern.sydney.follow",
+          "dimension": "grammar_production"
+        }
+      ],
+      "errors": ["question_order"],
+      "remediates": ["question_order"],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"audit8-26-00000014\",\"lessonId\":\"lq-hobart-risk.concede\",\"exerciseId\":\"sydney-follow-guided\",\"answer\":{\"text\":\"Can you confirm whether the bridge is still closed?\"},\"hintUsed\":true}",
+      "result": {
+        "correct": true,
+        "outcome": "target",
+        "feedbackEs": "¡Muy bien! Pregunta a la guía por el estado actual. Después de whether usa sujeto y verbo.",
+        "acceptedAnswer": "Can you confirm whether the bridge is still closed?",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "audit8-26-00000015",
+      "source": "remediation",
+      "materialId": "lq-hobart-risk.concede",
+      "exerciseId": "sydney-follow-confirm",
+      "materialVersion": "australia:26",
+      "timestamp": 1797753600000,
+      "contextId": "sydney-follow-confirm",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "target",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.follow",
+          "dimension": "writing"
+        },
+        {
+          "targetId": "pattern.sydney.follow",
+          "dimension": "grammar_production"
+        }
+      ],
+      "errors": ["question_order"],
+      "remediates": ["question_order"],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"audit8-26-00000015\",\"lessonId\":\"lq-hobart-risk.concede\",\"exerciseId\":\"sydney-follow-confirm\",\"answer\":{\"text\":\"Could you tell me whether the beach is still closed?\"},\"hintUsed\":false}",
+      "result": {
+        "correct": true,
+        "outcome": "target",
+        "feedbackEs": "¡Muy bien! Pregunta a la guía por el estado actual. Después de whether usa sujeto y verbo.",
+        "acceptedAnswer": "Can you confirm whether the beach is still closed?",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "audit8-26-00000016",
+      "source": "review",
+      "materialId": "lq-hobart-risk.concede",
+      "exerciseId": "sydney-follow-later",
+      "materialVersion": "australia:26",
+      "timestamp": 1798444800000,
+      "contextId": "sydney-follow-later",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "target",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.follow",
+          "dimension": "writing"
+        },
+        {
+          "targetId": "pattern.sydney.follow",
+          "dimension": "grammar_production"
+        }
+      ],
+      "errors": ["question_order", "risk_scope", "risk_status"],
+      "remediates": ["question_order", "risk_scope", "risk_status"],
+      "transfer": true
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"audit8-26-00000016\",\"lessonId\":\"lq-hobart-risk.concede\",\"exerciseId\":\"sydney-follow-later\",\"answer\":{\"text\":\"Is the park still closed?\"},\"hintUsed\":false}",
+      "result": {
+        "correct": true,
+        "outcome": "target",
+        "feedbackEs": "¡Muy bien! Pregunta a la guía por el estado actual. Después de whether usa sujeto y verbo.",
+        "acceptedAnswer": "Is the park still closed?",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  }
+]

@@ -1,3 +1,5 @@
+import { PlaybackSpeedControl } from '../features/PlaybackSpeedControl';
+import type { PlaybackSpeed } from '../features/voicePlayback';
 import React, { type ReactNode } from 'react';
 import {
   Image,
@@ -89,6 +91,7 @@ export function StoryPhrase({
   showTranslation,
   onToggleTranslation,
   onListen,
+  speed,
   disabled,
   testID,
 }: {
@@ -97,6 +100,7 @@ export function StoryPhrase({
   showTranslation: boolean;
   onToggleTranslation: () => void;
   onListen?: () => void;
+  speed?: PlaybackSpeed;
   disabled?: boolean;
   testID?: string;
 }) {
@@ -139,6 +143,7 @@ export function StoryPhrase({
             <Text style={[styles.toolLabel, { color: colors.ink }]}>Escuchar</Text>
           </Pressable>
         )}
+        {onListen && speed && <PlaybackSpeedControl speed={speed} disabled={disabled} />}
         <Pressable
           testID="story-translation"
           accessibilityRole="switch"

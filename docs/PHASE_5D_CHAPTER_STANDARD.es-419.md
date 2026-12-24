@@ -23,7 +23,21 @@ Revisa todos los recorridos de la aventura y del curso desde sus entradas reales
 
 En un capítulo desde cero, presenta juntos la escritura, el sonido y el significado en explicaciones breves en es-419 con audio en inglés. Enseña las expresiones fijas como unidades completas antes de pedir que se analicen sus partes. Incluye en cada módulo de acceso directo toda la enseñanza previa que requieran sus comprobaciones en ese recorrido. Usa los mismos ID de módulo y actividad en las entradas de la aventura y Aprender. Mantén disponibles los módulos optativos al terminar la misión principal y conserva el punto en que la persona hizo una pausa. [Validación de las bases de Mi lugar de origen](PHASE_5D_HOME_FOUNDATION_VALIDATION.es-419.md)
 
+## Voz sin conexión
+
+1. Haz un inventario de cada intervención en inglés que se pueda reproducir en Historia, Aprender, Repaso, Pronunciación, la prueba de orientación y los desafíos. Incluye diálogos, respuestas de escenarios, explicaciones, vocabulario, ejemplos, frases de aclaración y estímulos exactos de escucha. Registra la revisión del capítulo, el ID de autoría, el uso, el hablante, el contexto y el audio de referencia de cada requisito.
+2. Enumera los resultados admitidos en los intercambios de menú, eventos, equipo y planificación. Obtén cada respuesta del pedido real, los hechos registrados, el estado de trabajo o el plan. Incluye todas las variantes admitidas y conserva una aclaración de texto para las entradas fuera del escenario. Redacta una respuesta fija para campos abiertos como el nombre del estudiante.
+3. Asigna ID estables de personaje y perfil de voz. Usa la misma versión de voz para las intervenciones fijas y dinámicas de cada personaje en todos los capítulos. Aplica el diccionario de pronunciación y conserva la correspondencia entre el texto mostrado y el pronunciado. Usa un inglés estadounidense claro en Pre-A1 y A1 e introduce otros acentos con un propósito didáctico definido.
+4. Empaqueta grabaciones revisadas de los intercambios fijos y dinámicos, la enseñanza formal, la pronunciación y la escucha. Publica el manifiesto de voz compatible y los recursos verificados junto con la revisión del capítulo. Reutiliza recursos idénticos solo si coinciden la voz, la pronunciación, el contexto y el uso. Fija el archivo exacto y la versión en la evaluación de escucha.
+5. Ejecuta la auditoría y la verificación de cobertura desde los puntos reales de reproducción, incluido un recorrido sin conexión compatible con Android y con la voz del sistema en inglés desactivada. Prueba la cancelación, la repetición, la velocidad, la grabación, las transferencias fallidas y una instalación anterior conservada. Comprueba que la reproducción incompleta y los apoyos generen la evidencia que corresponda. Registra las escuchas humanas y las comprobaciones en dispositivos por separado de las pruebas automáticas de archivos.
+
+[Arquitectura de voz](PHASE_5D_UNIFIED_VOICE_ARCHITECTURE.es-419.md) · [Validación de voz](PHASE_5D_VOICE_VALIDATION.es-419.md)
+
 ## Evaluación y evidencia
+
+Cuando Historia, Estudio, Repaso, el refuerzo guiado y la confirmación independiente evalúen la misma estructura, comparte las reglas para aceptar equivalentes naturales. Configura por separado los datos, la forma exigida, la enseñanza previa y la evidencia de cada consigna. Al agregar una forma válida a la ruta principal, verifica en el mismo cambio todos los ejercicios compatibles.
+
+Prueba cada forma generada con el paquete publicado y el evaluador de producción. Agrega ejemplos escritos por separado y cambia las personas, los datos, la negación, el orden de las cláusulas y la intención de la oración para comprobar los límites. Recorre en el navegador y sin conexión un error real, la práctica guiada y una confirmación diferente. Verifica el resultado visible, los objetivos guardados, la autonomía, los reintentos y el error pendiente que se resolvió. Comprueba la migración del punto de control y la restauración del respaldo cuando cambie el conjunto de respuestas. [Regresión de Hong Kong](../packages/offline-engine/test/hong-kong-learning.test.ts)
 
 Usa inglés natural e instrucciones claras en español latinoamericano. En respuestas controladas, combina el objetivo de forma con los datos necesarios de la consigna, como quién, cuándo, dónde y qué evento. Enumera o interpreta alternativas válidas dentro de esos límites y verifica contracciones, ortografía, formatos de fecha u hora y orden equivalente de palabras cuando corresponda. Prueba respuestas fluidas con la persona u hora equivocadas, además de versiones mal formadas del dato correcto. Una actividad autónoma debe depender del audio, la lectura o la escena que evalúa. Explica el error según lo que respondió el estudiante y ofrece un siguiente intento concreto. [Calificación de respuestas](../packages/contracts/src/answer-grading.ts) · [Reglas de evidencia](PHASE_5C_LEARNING_EVIDENCE.es-419.md)
 
@@ -84,3 +98,64 @@ Define turnos separados para consultar, proponer, acordar, confirmar y enviar un
 Registra las identidades de aprendizaje según un significado y una forma estables. Busca conflictos de tipo, forma y acepción antes de incorporar definiciones al registro canónico. Guarda las referencias por ítem independientemente del orden visual. Al corregir un ID anterior, usa el registro y la revisión reales, conserva su identidad anterior y pide evidencia nueva si el registro es ambiguo.
 
 Comprueba todo el enunciado admitido antes de autorizar un cambio. Prueba el consentimiento y el envío con texto contradictorio, acuerdos sobre otra opción y envíos repetidos al reanudar una partida. Comprueba que cada error tenga un refuerzo en otro contexto. Alterna explicaciones breves con tareas comunicativas. [Validación de Lisboa](PHASE_5D_LISBON_VALIDATION.es-419.md)
+
+## Voz de producción sin conexión para capítulos nuevos
+
+A partir de la fase 5D-3B, entrega con cada capítulo los perfiles de los personajes, diálogos fijos, respuestas admitidas, enseñanza, repaso, pronunciación de referencia y escucha asignada. Incluye las rutas de cada escenario admitido en el inventario de voz. Ejecuta la verificación estricta y comprueba la reproducción habitual sin conexión con la voz del sistema deshabilitada. Registra la pronunciación contextual, la calidad del audio y la revisión auditiva. Cambiar un estímulo de evaluación requiere una identidad y una suma nuevas y revisadas. [Voz unificada](PHASE_5D_UNIFIED_VOICE_ARCHITECTURE.es-419.md)
+
+## Velocidad de reproducción y accesibilidad de escucha
+
+Ofrece un control compacto y sin conexión para diálogos, vocabulario, ejemplos y pronunciación. Conserva el tono y la voz asignada con un solo conjunto de grabaciones instaladas. Permite a principiantes repetir, consultar la transcripción y escuchar despacio con ayuda para avanzar normalmente en Historia. Registra esa escucha como práctica guiada. La comprobación independiente usa su grabación designada a la velocidad exigida y respeta los límites de ayudas. Repaso selecciona otra actividad de escucha del currículo antes de acreditar la transferencia. Verifica la reproducción larga, las interrupciones y la recuperación en Android. Aplica esta norma a los próximos capítulos, desde Miami hasta Antártida. [Validación](PHASE_5D_VOICE_VALIDATION.es-419.md)
+
+## Evaluación independiente de salida de nivel
+
+**Separa ensayo, tareas expuestas, primer éxito independiente, reevaluación en una situación nueva y retención diferida. Repetir la misma tarea nunca aporta evidencia independiente nueva.**
+
+- Redacta y revisa bancos inicial y diferido separados, con al menos tres versiones por etapa al inicio. Cambia grabación, lectura, restricción real, negociación, datos críticos y tareas. Cambiar nombres, numeración u orden de opciones resulta insuficiente. Comprueba cada solución y sus distractores, pilota la dificultad y califica una muestra por duplicado. [Esquema](../packages/course-pack/src/band-exit.ts)
+- Registra la exposición al iniciar. Conserva token, respuestas y reproducción verificada durante la pausa. Mantén las exposiciones terminadas, fallidas y abandonadas al actualizar o restaurar. Conserva resultados originales para auditoría. Acepta crédito histórico solo con independencia verificable. [Estado y programación](../packages/offline-engine/src/band-exit.ts)
+- Refuerza habilidades fallidas o sin observar con prácticas separadas. Reserva las tareas inéditas para reevaluar. Abre un banco diferido distinto tras al menos siete días completos. Un fallo diferido conserva el éxito inicial. Agotar el banco permite seguir aprendiendo y viajando.
+- Verifica la escucha con la grabación y el intento designados. Evalúa lectura con el material de esa versión. Sella la escritura antes de la observación externa. Identifica las habilidades sin observar. Las autoevaluaciones, recompensas y etiquetas locales no acreditan desempeño independiente ni credenciales. Aplica la misma política a futuros bancos B1 y B2 con rúbricas del nivel. [Ejemplo A2](PHASE_5D_TORONTO_VALIDATION.es-419.md)
+
+## Separar la tarea, la forma y el resultado comunicativo
+
+Aplica esta regla a toda evaluación mixta, incluidos París, Estambul, El Cairo, Singapur, Tokio y todos los capítulos B2. Define por separado los datos que se deben usar, la estructura que se debe demostrar y el objetivo comunicativo. Un error de contexto puede dejar la tarea incompleta sin demostrar un problema gramatical. Una alternativa natural puede comunicar la idea y dejar pendiente una forma específica. Ante evidencia ambigua, pide una aclaración u ofrece práctica con apoyo.
+
+Combina el vocabulario y las estructuras enseñadas mediante reglas compartidas y acotadas al contexto. Define el referente, los sustantivos válidos, el tiempo verbal, la flexión, las estructuras interrogativas y las horas. Usa las mismas reglas para calificar y seleccionar la respuesta del personaje. Distingue personas, servicios y rutas. Redacta combinaciones nuevas y errores cercanos a la respuesta correcta sin depender de los ejemplos generados. Comprueba Historia, Estudio directo, refuerzo guiado, confirmación independiente, transferencia diferida y retos pertinentes.
+
+Antes de publicar, prueba las seis filas de la [tabla de Londres](PHASE_5D_LONDON_VALIDATION.es-419.md#decisiones-de-evaluación) con el paquete instalado. Revisa la evidencia guardada y la cola de repaso. Un turno válido solo debe revelar el dato solicitado y conservar los demás. Repetirlo no acredita otro acierto independiente. Cuando solo se demuestra comunicación, indica el siguiente paso.
+
+## Equivalencia semántica y formas no demostradas en B1 y B2
+
+Ambas reglas rigen para todos los capítulos posteriores de B1 y B2, en Historia, Estudio, repaso, transferencia y retos aplicables.
+
+**Equivalencia semántica.** Acepta los dos órdenes de dos componentes verificados por separado si cada uno conserva su referente, sus hechos y su función, y el cambio mantiene el sentido. Especifica el par, la actividad, el destinatario, las expresiones y los pronombres admitidos en el material revisado. Comprueba toda la respuesta sin conexión. Conserva la secuencia, condición y consecuencia, causa, negación, sujeto y objeto, alcance de las relativas, concesión y decisiones guardadas. Prueba ambos órdenes y rechaza hechos ausentes, duplicados, contradictorios o mal atribuidos. Comprueba la respuesta del personaje y el estado guardado.
+
+**No demostrar una forma no es un error gramatical.** Una alternativa gramatical y precisa puede comunicar sin demostrar la construcción solicitada. Reconoce ese logro e invita a intentarlo con la forma solicitada. Exige indicios concretos de un error de orden, flexión o referencia antes de diagnosticarlo. Deja sin calificar lo incierto. Comprueba los objetivos registrados y los errores pendientes con los [ejemplos de París](PHASE_5D_PARIS_VALIDATION.es-419.md#correcciones-de-aceptación).
+
+## Verificar expresiones equivalentes entre etapas
+
+1. Enumera lo que prometen la lección, la consigna, la pista y la explicación. Verifica un acierto y un caso cercano incorrecto por promesa en Historia, Estudio, refuerzo guiado, confirmación y transferencia diferida donde corresponda. Un cambio de acceso o visitante modifica los hechos. Conserva las mismas opciones sintácticas salvo que la nueva tarea enseñe y pida una forma más específica.
+2. Une cada condición a su consecuencia. Permite mover bloques independientes y conserva el orden cronológico, la negación, el destinatario, la hora, el objeto y los límites de las preguntas. Combina contracciones, objetos opcionales revisados y verbos de transmisión en segmentos acotados. Prueba combinaciones distintas de los ejemplos.
+3. Identifica la estructura que demuestra cada respuesta que acredita producción gramatical. Comparte un solo objetivo únicamente si todas las formas acreditadas demuestran esa habilidad. Haz visible cualquier requisito más específico. Comprueba por separado la escritura, la forma y el estado del personaje.
+4. [Registra expectativas independientes](../packages/offline-engine/test/cairo-stage-probes.ts). Cuenta por separado las relaciones y las respuestas únicas. Comprueba el texto original, la explicación, la evidencia guardada, los intentos con ayuda, la nueva producción independiente y la restauración. Compara los tamaños serializados y revisa los ejemplos nuevos con audio antes de publicar.
+
+## Verificar el sentido y las pistas en la escena actual
+
+1. Relaciona cada material con su uso, con quien habla y con la persona a quien pertenece. Acepta el nombre más específico que se enseñó para el mismo objeto antes de señalar un error de material. Prueba el nombre completo, la forma breve, un objeto distinto y un posesivo equivocado.
+2. Permite agregar datos ya confirmados cuando la consigna lo permita. Verifica cada parte, incluidos los detalles opcionales. Una primera frase correcta no compensa una contradicción ni demuestra una estructura que falta.
+3. Compara cada pista, ejemplo, corrección y respuesta con crédito solo por comunicación con la consigna y el modelo actuales. Revisa quién habla, el sujeto, la persona, el número y la concordancia en la práctica guiada, la confirmación independiente y el repaso posterior. Prueba qué pasaría si alguien siguiera la pista.
+4. Interpreta las expresiones de tiempo relativas según la fecha de referencia y el hecho que se describe en el caso. Distingue el inicio, el tiempo transcurrido y el momento del día. El reloj del dispositivo no determina estos datos.
+5. Distingue el lugar de registro del punto de contacto para resolver un problema. Prueba ambos usos cuando un aviso cambie uno de ellos. Verifica la respuesta del personaje y el estado guardado antes de permitir el siguiente turno.
+
+El [registro de correcciones de Singapur](PHASE_5D_SINGAPORE_VALIDATION.corrections.tsv) muestra ejemplos antes y después del cambio.
+
+## Composición y evidencia desde Tokio hasta B2
+
+1. Combina cada verbo equivalente con los órdenes de cláusulas permitidos en todas las etapas. Verifica las combinaciones con casos independientes.
+2. Vincula cada condición y su polaridad con la consecuencia y el objeto correctos. Comprueba también la inversión.
+3. Distingue invertir una preferencia de construir mal would rather. Evalúa la comunicación y la forma por separado.
+4. Combina las alternativas de cada segmento del traspaso sin cambiar responsable, estado, orden, plazo ni permiso.
+5. Guarda el texto original en JSON, vuelve a leer el archivo publicado y comprueba igualdad exacta, resultado, error, objetivos y dimensiones. Conserva los párrafos también en B2.
+6. Da orientación específica sobre separación y agrupación. Exige evidencia independiente para diagnosticar un error gramatical.
+
+[Ejemplos de Tokio](PHASE_5D_TOKYO_VALIDATION.es-419.md)

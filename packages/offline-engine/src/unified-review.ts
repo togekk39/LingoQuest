@@ -5,13 +5,17 @@ import type { CourseData, CourseExercise, CourseLesson, OfflineState } from './i
 import type { reviewPrerequisites } from './learning-prerequisites';
 import {
   emptyUnifiedMastery,
+  recentReviewExposure,
   isRemediationFollowUp,
   rankUnifiedReviewCandidates,
+  unifiedMastery,
   unifiedMasteryKey,
   unifiedReviewQueue,
   type UnifiedEvidenceTarget,
   type UnifiedMastery,
+  type UnifiedReviewCandidate,
 } from './learning-evidence';
+import type { ListeningItem, ListeningRecording } from './listening-playback';
 import {
   buildLearningRegistry,
   canonicalLearningId,
@@ -46,6 +50,8 @@ export interface UnifiedReviewRow {
   canPractice: boolean;
   independentSuccesses: number;
   assistedSuccesses: number;
+  pendingListeningConfirmation?: true;
+  waitingForConfirmation?: true;
 }
 
 export function exerciseCheckedErrors(exercise: CourseExercise): LearningError[] {
@@ -72,6 +78,7 @@ export function reviewCandidate(
   prerequisites: ReturnType<typeof reviewPrerequisites>,
   targets: readonly UnifiedEvidenceTarget[] = exerciseEvidenceTargets(exercise, lesson.id),
   recommendUnverified = false,
+  listeningItem?: Omit<ListeningItem, 'attemptScope'>,
 ) {
   return {
     lesson,
@@ -83,17 +90,58 @@ export function reviewCandidate(
       dimension,
     })),
     guided: !!exercise.learning?.guided || exercise.type === 'reorder',
-    errors: exerciseCheckedErrors(exercise),
+    errors:
+      (exercise.projectEnglish ||
+        exercise.timelineEnglish ||
+        exercise.briefingEnglish ||
+        exercise.transportForms ||
+        exercise.museumEnglish ||
+        exercise.lodgingEnglish) &&
+      exercise.learning?.remediates
+        ? exercise.learning.remediates
+        : exerciseCheckedErrors(exercise),
     remediates: exercise.learning?.remediates,
     prerequisites,
     recommendUnverified,
+    listeningText: listeningItem?.phrase,
+    listeningItem,
   };
 }
 
-export type ReviewCandidate = ReturnType<typeof reviewCandidate>;
+export type ReviewCandidate = ReturnType<typeof reviewCandidate> &
+  Pick<UnifiedReviewCandidate, 'listeningAssetId' | 'listeningDigest'>;
 
 export function reviewReady(candidate: ReviewCandidate) {
   return candidate.prerequisites?.missing.length === 0;
+}
+
+export async function resolveReviewListeningCandidates(
+  state: OfflineState,
+  candidates: ReviewCandidate[],
+  resolve?: (item: Omit<ListeningItem, 'attemptScope'>) => Promise<ListeningRecording | undefined>,
+) {
+  if (!resolve) return candidates;
+  const pending = new Set(
+    unifiedMastery(state.unifiedLearning)
+      .filter((item) => item.pendingListeningConfirmation)
+      .map(unifiedMasteryKey),
+  );
+  if (!pending.size) return candidates;
+  return Promise.all(
+    candidates.map(async (candidate) => {
+      if (
+        !candidate.listeningItem ||
+        candidate.guided ||
+        !reviewReady(candidate) ||
+        !candidate.targets.some((target) => pending.has(unifiedMasteryKey(target)))
+      )
+        return candidate;
+      const recording = await resolve(candidate.listeningItem).catch(() => undefined);
+      return recording
+        ? { ...candidate, listeningAssetId: recording.assetId, listeningDigest: recording.digest }
+        : candidate;
+    }),
+  );
 }
 
 export interface ReviewPlan {
@@ -118,8 +166,23 @@ export function reviewTargetsForMission(missionId?: string | null) {
   );
 }
 
+export function canConfirmRemediation(
+  { mastery }: Pick<ReviewPlan, 'mastery'>,
+  candidate: ReviewCandidate,
+  error: LearningError,
+) {
+  const support = mastery.remediationSupport[error];
+  return (
+    !!support &&
+    mastery.pendingErrors.includes(error) &&
+    candidate.targets.some((target) => unifiedMasteryKey(target) === unifiedMasteryKey(mastery)) &&
+    reviewReady(candidate) &&
+    isRemediationFollowUp(candidate, error, support, mastery.pendingListeningConfirmation)
+  );
+}
+
 export function planRemediation(
-  plan: ReviewPlan,
+  plan: Pick<ReviewPlan, 'mastery' | 'candidates'>,
   recentExercises: ReadonlySet<string>,
   error?: LearningError,
 ): RemediationStep | undefined {
@@ -131,10 +194,7 @@ export function planRemediation(
     const support = plan.mastery.remediationSupport[item];
     if (!support) continue;
     const candidate = plan.candidates.find(
-      (entry) =>
-        reviewReady(entry) &&
-        isRemediationFollowUp(entry, item, support) &&
-        !recentExercises.has(entry.exerciseId),
+      (entry) => canConfirmRemediation(plan, entry, item) && !recentExercises.has(entry.exerciseId),
     );
     if (candidate) return { phase: 'confirmation', error: item, candidate };
     waiting ??= { phase: 'waiting', error: item };
@@ -157,6 +217,11 @@ export function unifiedReviewPlans(
   missionId?: string | null,
   missionTargets = reviewTargetsForMission(missionId),
   definitions: readonly RpgFormalDefinition[] = [],
+  recent: ReadonlySet<string> = new Set(
+    state.unifiedLearning.evidence
+      .filter((e) => recentReviewExposure(e, now))
+      .map((e) => e.exerciseId),
+  ),
 ): ReviewPlan[] {
   const records = unifiedReviewQueue(state.unifiedLearning, now);
   const knownTargets = new Set(records.map(({ targetId }) => targetId));
@@ -200,6 +265,16 @@ export function unifiedReviewPlans(
       mastery.needsReview ||
       (!!mastery.nextReviewAt && Date.parse(mastery.nextReviewAt) <= now);
     const reason = mastery.pendingErrors.length ? 'remediation' : due ? 'due' : 'practice';
+    // Offer the same follow-up as dispatch, including when all fresh prompts are exhausted.
+    // Se ofrece el mismo seguimiento que al abrir el repaso, incluso si se agotan las preguntas.
+    const checkAvailability =
+      mastery.pendingErrors.length > 0 &&
+      (mastery.pendingListeningConfirmation ||
+        mastery.pendingErrors.some((error) => mastery.remediationSupport[error]));
+    const remediation = checkAvailability
+      ? planRemediation({ mastery, candidates: alternatives }, recent)
+      : undefined;
+    const waitingForConfirmation = remediation?.phase === 'waiting';
     return [
       {
         row: {
@@ -213,9 +288,13 @@ export function unifiedReviewPlans(
           transfer: mastery.transfer,
           nextReviewAt: mastery.nextReviewAt,
           reason,
-          canPractice: alternatives.length > 0,
+          canPractice: checkAvailability
+            ? !!remediation && !waitingForConfirmation
+            : alternatives.length > 0,
           independentSuccesses: mastery.independentSuccesses,
           assistedSuccesses: mastery.assistedSuccesses,
+          ...(mastery.pendingListeningConfirmation && { pendingListeningConfirmation: true }),
+          ...(waitingForConfirmation && { waitingForConfirmation: true }),
         },
         mastery,
         candidates: alternatives,

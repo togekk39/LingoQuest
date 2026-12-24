@@ -39,3 +39,27 @@ Hints, translation, transcript, answer models, scaffolds, reorder tokens, and re
 ## Spoken practice
 
 Android can record a phrase locally for playback and comparison. The optional Android or browser speech service returns recognized words. The app compares those words with the visible reference or the authored introduction check. The activity ledger distinguishes recognized-content dispositions and the occurrence of a recording. It stores neither spoken words nor audio. The UI presents the transcript and content feedback separately from recording playback. Pronunciation quality and spontaneous communication remain unverified and need an appropriate assessment. [Practice UI](../apps/mobile/src/features/SpeakingPractice.tsx) · [Local speech evidence](../packages/offline-engine/src/speech-learning.ts)
+
+## Scope of an answer and an exit
+
+Use `answerEvidence` when correct alternatives demonstrate different targets. Restrict `communication_only` to writing communication when the form needs both structures. A grammar error stays pending until a fresh independent demonstration. Keep the raw attempt, timestamp, material, original outcome and `previousIdentity` when adjusting unsupported targets. Record exposure, first success, new-form reassessment and delayed retention apart from rehearsals. Repeating exposed tasks cannot establish independence. [Toronto examples](PHASE_5D_TORONTO_VALIDATION.md)
+
+## Evidence for a mixed task
+
+Grade facts, the required form and the communication outcome separately. Use shared contextual combinations of taught words and structures. Consider the full response against the actual saved branch. A recognized form error affects the specified grammar target. A recognized fact error affects the relevant task dimension. Neither failure credits completion. Where both errors can be established, record only supported findings. The current single-error event gives a demonstrable form repair priority. An unrecognized message receives clarification and no diagnostic target.
+
+Use the same target resolver for an ordinary answer, a review and a journey verdict. Keep communication-only writing evidence separate from independent production. For example, asking which exit to use shows a useful request without demonstrating embedded subject and finite verb order. Verify the stored effective outcome as well as the response shown to the learner.
+
+For an immutable revision, correct only recoverable contexts with a matching submission fingerprint, item, material, version and result. Keep the attempt and original outcome. Save the prior targets and changed diagnostic fields in `previousIdentity`. Remove disproved burdens without awarding new independent successes. Prove replay and backup import are idempotent. Keep ambiguous history available for fresh confirmation.
+
+## Evidence for equivalent answers and missing forms
+
+For every subsequent B1 and B2 chapter, enforce **semantic equivalence** at the point of assessment. Two reviewed components in a different order earn identical targets and outcomes when their facts, referents, function and meaning survive the exchange. Apply the same independence checks to either order. Save the actual submitted wording. Order alone must never increment an error count.
+
+**Missing form is not a grammar error.** A valid statement such as *Artists work with wood* can support writing through `communication_only`. It supplies no `grammar_production` target. Preserve earned grammar, pending errors and remediation support. Require an observed defect to diagnose order or inflection. *Artists who they work with wood* supplies that evidence. Keep uncertain answers `ungradable`. When replay proves a historical diagnosis false, retain the raw result and its prior identity without retroactive success.
+
+## Cairo ordered instructions and historical evidence
+
+Core 8 keeps `pattern.cairo.sequence` for reporting two ordered actions with *tell*. Core 7 already credited coordinated actions and chronological paraphrases. Both demonstrate the broader skill. A stored success says nothing about which specific connective a learner can use independently. No migration, retroactive regrading or new success is needed. Retain the original material, context, aid flags and response. Require fresh independent production for any future narrower claim. This leaves the Istanbul protections intact.
+
+A wrong route, recipient, order or prohibition affects writing alone. A verified malformed infinitive or agreement error affects grammar alone. A split infinitive can communicate without clearing a pending conventional form. Guided work supports a specific repair. Independent confirmation uses a different task. See the [before and after records](PHASE_5D_CAIRO_VALIDATION.corrections.tsv).

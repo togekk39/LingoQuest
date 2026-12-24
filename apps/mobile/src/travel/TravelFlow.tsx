@@ -16,14 +16,30 @@ import {
   View,
   type ImageSourcePropType,
 } from 'react-native';
+import { ExpeditionLog } from './Antarctica';
+import { CapeTownNotebook } from './CapeTownNotebook';
+import { RiskBoard } from './RiskBoard';
+import { GalleryBoard } from './GalleryBoard';
+import { FollowupNotes } from './FollowupNotes';
+import { BriefingNotes } from './BriefingNotes';
+import { LodgingNotes } from './LodgingNotes';
+import { clockLabel } from '@lingoquest/contracts';
 import { Check, Compass, RotateCcw, Stamp, Volume2 } from 'lucide-react-native';
-import { npcVoiceKey } from '@lingoquest/course-pack';
+import {
+  findVoiceAsset,
+  npcVoiceKey,
+  PRODUCTION_VOICE_PROFILE_VERSION,
+} from '@lingoquest/course-pack';
 import {
   chapter as homeChapter,
   eventScenarioReady,
   menuReplyAudio,
   teamTurnReady,
   planTurnReady,
+  preparationCanSelect,
+  preparationTurnReady,
+  routeTurnReady,
+  travelListeningItem,
   travelStepVocabulary,
   travelStoryReply,
   type TravelChapter,
@@ -33,7 +49,16 @@ import {
   type TravelState,
 } from '@lingoquest/offline-engine';
 import { api } from '../lib/api';
-import { getInstalledChapter } from '../lib/chapterPacks';
+import { getInstalledChapter, getInstalledChapterVoice } from '../lib/chapterPacks';
+import { getVoiceCharacterId } from '../../../../content/voice/registry';
+import {
+  travelVocabularyVoice,
+  travelTeachingPurpose,
+} from '../../../../content/voice/travel-voice';
+import type { VoiceCue, AssessmentPlayback } from '../features/voicePlayback';
+import { PlaybackSpeedControl } from '../features/PlaybackSpeedControl';
+import { ListeningPlaybackControls } from '../features/ListeningPlaybackControls';
+import type { SupportedListeningRate } from '../features/tts/playbackRates';
 import {
   Action,
   ErrorCard,
@@ -60,7 +85,9 @@ import { useTheme } from '../theme';
 import { Celebration } from '../motion';
 import { useChapterAudio } from './useChapterAudio';
 import { EventJournal } from './EventJournal';
+import { PreparationBoard } from './PreparationBoard';
 import { PlanBoard } from './PlanBoard';
+import { RouteBoard } from './RouteBoard';
 import { TeamBoard } from './TeamBoard';
 import { ScenarioBoard } from './ScenarioBoard';
 import { illustrations, placeIllustration } from './illustrations';
@@ -244,7 +271,10 @@ export function TravelFlow({
   const scenarioTurn = step.type === 'exercise' ? step.scenarioTurn : undefined;
   const requiredReply =
     step.type === 'exercise' &&
-    (step.requiredReply || scenarioTurn || step.response === 'personal-introduction');
+    (step.lodgingTurn ||
+      step.requiredReply ||
+      scenarioTurn ||
+      step.response === 'personal-introduction');
   const selfCheck = step.type === 'exercise' && !!step.exercise.ungradable;
   const cue = inline ? travelStoryCue(mission, current) : undefined;
   const speaker = cue?.speaker;
@@ -253,12 +283,12 @@ export function TravelFlow({
     (step.type === 'exercise' || step.type === 'speak') &&
     step.response === 'personal-introduction';
   const personalSpelling = step.type === 'exercise' && step.response === 'personal-spelling';
-  const nameTile = step.id === 'travel_hello_build';
+  const nameTile = step.type === 'exercise' && step.exercise.tokens?.includes('[tu nombre]');
+  const personalModel = step.type === 'teach' && step.withName;
   const exampleName = playerName ?? 'Ana';
-  const tokenLabel = nameTile
-    ? (token: string) => (token === '[tu nombre]' ? exampleName : token)
-    : undefined;
-  const responseContext = (personalResponse || personalSpelling || nameTile) && (
+  const personalize = (text: string) => text.replace('[tu nombre]', () => exampleName);
+  const tokenLabel = nameTile ? personalize : undefined;
+  const responseContext = (personalResponse || personalSpelling || nameTile || personalModel) && (
     <View style={{ gap: 3 }}>
       <Text style={f.eyebrow}>Tu respuesta</Text>
       {!playerName && !personalSpelling && (
@@ -279,8 +309,17 @@ export function TravelFlow({
     </View>
   );
   const Section = inline ? StoryActivity : Notebook;
-  const { play, playPersonal, playSequence, playDownloadedSequence, stop, speechMessage } =
-    useChapterAudio(chapter.id, mission.authoredAudio);
+  const {
+    play,
+    playSequence,
+    playCues,
+    playAssessment,
+    pause,
+    stop,
+    speechMessage,
+    speed,
+    state: voiceState,
+  } = useChapterAudio(chapter.id, `${current.token}:${current.word ?? 0}`);
   const wordIndex = current.word ?? 0;
   const vocabulary = step.type === 'teach' ? travelStepVocabulary(mission, step) : [];
   const word = current.finished ? undefined : vocabulary[wordIndex];
@@ -291,19 +330,56 @@ export function TravelFlow({
   };
   const translationShown = () =>
     lastTranslation.current === translationKey ||
-    (!!mission.optional && step.type === 'teach') ||
+    (step.type === 'teach' && (!!mission.optional || step.presentation === 'focus')) ||
     (embedded?.translationsVisible ?? (step.type === 'dialogue' || !!word));
   function toggleTeachingTranslation() {
     if (!embedded) return;
     if (!embedded.translationsVisible) markTranslationShown();
     embedded.onToggleTranslation();
   }
-  const speakingText =
+  const exhibition = step.id === 'wellington-exhibition-speak';
+  const coverage = current.deskCoverage;
+  const deskOral = step.id === 'nairobi-agreement-speak';
+  const capeOral = step.id === 'cape-desk-speak' || step.id === 'cape-edition-speak';
+  const capeBranch = current.notebook?.publication?.plan === 'B';
+  const capeSecond =
+    step.id === 'cape-again'
+      ? current.notebook?.first === 'Lebo'
+      : step.id === 'cape-ask'
+        ? current.notebook?.first === 'Sofia'
+        : capeBranch &&
+          ['cape-decide', 'cape-rebut', 'cape-release', 'cape-edition-journal-free'].includes(
+            step.id,
+          );
+  const iceSecond =
+    !!current.expedition &&
+    ((step.id === 'antarctica-reply' && current.expedition.plan === 'onboard') ||
+      (step.id === 'antarctica-revision' && current.expedition.outcome === 'onboard') ||
+      (step.id === 'antarctica-outcome' &&
+        (current.expedition.update !== 'cleared' || current.expedition.outcome === 'onboard')) ||
+      (step.id === 'antarctica-plan' && current.expedition.plan === 'onboard') ||
+      (step.id === 'antarctica-update' && current.expedition.update === 'pending'));
+  const modelIndex =
+    iceSecond || capeSecond
+      ? 1
+      : coverage?.plan === 'B' &&
+          ['nairobi-confirm', 'nairobi-handover', 'nairobi-agreement-journal-free'].includes(
+            step.id,
+          )
+        ? 1
+        : 0;
+  const speakingReference =
     step.type === 'speak'
-      ? personalResponse
-        ? `${step.phrase} ${exampleName}.`
-        : step.phrase
+      ? (step.id === 'antarctica-audience-speak' && current.expedition?.outcome === 'onboard') ||
+        (capeOral && capeBranch) ||
+        (exhibition && current.exhibitionPlan === 'B') ||
+        (deskOral && coverage?.plan === 'B')
+        ? step.acceptedPhrases![1]
+        : (current.riskModel ?? step.phrase)
       : '';
+  const speakingText = personalResponse
+    ? `${speakingReference} ${exampleName}.`
+    : speakingReference;
   const openSpeech =
     step.type === 'speak' &&
     !step.response &&
@@ -329,65 +405,163 @@ export function TravelFlow({
     current.scenario && 'kind' in current.scenario && current.scenario.kind === 'plan'
       ? current.scenario
       : undefined;
+  const preparation =
+    scenario && 'kind' in scenario && scenario.kind === 'preparation' ? scenario : undefined;
+  const preparationTurn = scenarioTurn?.action === 'preparation' ? scenarioTurn : undefined;
+  const preparationState =
+    current.scenario && 'kind' in current.scenario && current.scenario.kind === 'preparation'
+      ? current.scenario
+      : undefined;
+  const route = scenario && 'kind' in scenario && scenario.kind === 'route' ? scenario : undefined;
+  const routeTurn = scenarioTurn?.action === 'route' ? scenarioTurn : undefined;
+  const routeState =
+    current.scenario && 'kind' in current.scenario && current.scenario.kind === 'route'
+      ? current.scenario
+      : undefined;
   const isInquiry = scenarioTurn?.action === 'inquire';
+  const journeyTurn = step.type === 'exercise' ? step.journeyTurn : undefined;
+  const journey = current.journey;
+  const visit = current.visit;
+  const [showBrochure, setShowBrochure] = useState(false);
+  const visitTurn = step.type === 'exercise' ? step.visitTurn : undefined;
+  const interview = mission.id === 'paris-visitors';
+  const planning = mission.id === 'paris-decision' || mission.id === 'paris-share';
   const moreQuestions =
+    (step.type === 'exercise' &&
+      step.briefingTurn === 'ask' &&
+      current.briefing?.asked.length !== 3) ||
+    (step.type === 'exercise' && step.lodgingTurn === 'ask' && !!current.lodging?.unknown.length) ||
+    (visitTurn === 'ask' && visit?.asked.length !== 4) ||
+    (journeyTurn === 'ask' && (!journey?.exit || !journey.lift)) ||
     !!(isInquiry && timeline && !eventScenarioReady(timeline, eventState)) ||
     !!(teamTurn && !teamTurnReady(teamTurn, teamState)) ||
-    !!(plan && planTurn && !planTurnReady(planTurn, plan, planState));
+    !!(plan && planTurn && !planTurnReady(planTurn, plan, planState)) ||
+    !!(preparationTurn && !preparationTurnReady(preparationTurn, preparationState)) ||
+    !!(route && routeTurn && !routeTurnReady(route, routeTurn, routeState));
   const planningOrder = scenarioTurn?.action === 'request' && !scenarioResultAccepted;
   const showScenarioMenu =
     planningOrder ||
     (scenarioTurn?.action === 'replace' && !scenarioResultAccepted) ||
     (current.scenario?.phase === 'menu' && step.type === 'exercise' && !step.exercise.passage);
   const storyReply =
-    step.type === 'exercise' && (embedded || step.storyReplies || scenarioTurn)
+    step.type === 'exercise' &&
+    (embedded ||
+      step.storyReplies ||
+      scenarioTurn ||
+      ([
+        'new-york',
+        'toronto',
+        'london',
+        'paris',
+        'rome',
+        'cairo',
+        'singapore',
+        'tokyo',
+        'australia',
+        'new-zealand',
+        'kenya',
+        'south-africa',
+        'antarctica',
+      ].includes(chapter.id) &&
+        step.storyReply))
       ? travelStoryReply(step, current)
       : undefined;
   const replyPhrase = storyReply?.line.en;
-  const replyKeys = useMemo(
+  const replyClips = useMemo(
     () =>
       replyPhrase
-        ? menuReplyAudio(scenario, current.scenario, scenarioTurn, replyPhrase).map(npcVoiceKey)
+        ? menuReplyAudio(scenario, current.scenario, scenarioTurn, replyPhrase)
         : undefined,
     [current.scenario, replyPhrase, scenario, scenarioTurn],
   );
-  const legacyReply = !current.scenarioReply;
+  const replyCharacter = storyReply && getVoiceCharacterId(chapter.id, storyReply.speaker);
   const [availableReply, setAvailableReply] = useState<{
     chapterId: string;
-    keys: readonly string[];
-    source: 'downloaded' | 'legacy';
+    clips: readonly string[];
+    segmented: boolean;
   }>();
   useEffect(() => {
-    if (!replyKeys || !replyPhrase) return;
+    if (!replyClips) return;
     let active = true;
-    void getInstalledChapter(chapter.id)
-      .then((pack) => {
-        if (!active) return;
-        const source =
-          pack && replyKeys.every((key) => Object.hasOwn(pack.audio, key))
-            ? 'downloaded'
-            : legacyReply ||
-                ((timeline || team || plan) && pack && Object.hasOwn(pack.audio, replyPhrase))
-              ? 'legacy'
-              : undefined;
-        setAvailableReply(source && { chapterId: chapter.id, keys: replyKeys, source });
+    const select = (segmented: boolean) => {
+      if (active) setAvailableReply({ chapterId: chapter.id, clips: replyClips, segmented });
+    };
+    void Promise.all([getInstalledChapter(chapter.id), getInstalledChapterVoice(chapter.id)])
+      .then(([pack, manifest]) => {
+        if (manifest?.profileVersion === PRODUCTION_VOICE_PROFILE_VERSION) {
+          select(
+            replyClips.every(
+              (phrase) =>
+                !!findVoiceAsset(manifest, chapter.id, {
+                  phrase,
+                  characterId: replyCharacter || undefined,
+                  purpose: 'npc-reply',
+                  context: step.id,
+                }),
+            ),
+          );
+          return;
+        }
+        const voiceKeys = new Set(pack?.voicePack?.audioKeys);
+        select(
+          replyClips.every((phrase) => {
+            const key = npcVoiceKey(phrase);
+            return !!pack && (Object.hasOwn(pack.audio, key) || voiceKeys.has(key));
+          }),
+        );
       })
-      .catch(() => {
-        if (active) setAvailableReply(undefined);
-      });
+      .catch(() => select(false));
     return () => {
       active = false;
     };
-  }, [chapter.id, legacyReply, plan, replyKeys, replyPhrase, team, timeline]);
-  const replySource =
-    availableReply?.keys === replyKeys && availableReply?.chapterId === chapter.id
-      ? availableReply.source
-      : undefined;
-  const playReply = useCallback(() => {
-    if (replySource === 'downloaded' && replyKeys) void playDownloadedSequence(replyKeys);
-    else if (replySource === 'legacy' && replyPhrase) void play(replyPhrase, inline);
-  }, [inline, play, playDownloadedSequence, replyKeys, replyPhrase, replySource]);
+  }, [chapter.id, replyCharacter, replyClips, step.id]);
+  const replyReady =
+    !!replyPhrase &&
+    availableReply?.clips === replyClips &&
+    availableReply?.chapterId === chapter.id;
+  const playReply = useCallback(
+    (autoplay = false) => {
+      if (!replyReady || !replyPhrase) return;
+      const cue: Omit<VoiceCue, 'phrase'> = {
+        purpose: 'npc-reply',
+        characterId: replyCharacter,
+        context: step.id,
+      };
+      const clips =
+        availableReply?.segmented && replyClips
+          ? replyClips.map((phrase) => ({ ...cue, phrase, key: npcVoiceKey(phrase) }))
+          : [{ ...cue, phrase: replyPhrase }];
+      void playCues(clips, { autoplay });
+    },
+    [
+      availableReply?.segmented,
+      playCues,
+      replyCharacter,
+      replyClips,
+      replyPhrase,
+      replyReady,
+      step.id,
+    ],
+  );
   const dialogueAudio = !current.finished && step.type === 'dialogue' ? step.line?.en : undefined;
+  const dialogueCharacter =
+    step.type === 'dialogue'
+      ? getVoiceCharacterId(chapter.id, step.speaker || 'narrator')
+      : undefined;
+  const dialogueReply = step.type === 'dialogue' ? step.reply : undefined;
+  const playDialogue = useCallback(
+    (phrase: string, autoplay = false) =>
+      play(
+        phrase,
+        {
+          purpose: dialogueReply ? travelTeachingPurpose(chapter.id, phrase) : 'lesson-dialogue',
+          characterId: dialogueCharacter || undefined,
+          context: step.id,
+        },
+        autoplay,
+      ),
+    [chapter.id, dialogueCharacter, dialogueReply, play, step.id],
+  );
   const referenceAudio =
     word?.term ??
     dialogueAudio ??
@@ -399,27 +573,54 @@ export function TravelFlow({
   const speaking = useRef<SpeakingPanelHandle>(null);
   const { revealItem } = useContext(InputViewportContext);
   const hasFeedback = !!current.result;
+  const playWord = useCallback(
+    (phrase: string, kind: 'term' | 'example') => {
+      if (word) void play(phrase, travelVocabularyVoice(chapter.id, word, kind));
+    },
+    [chapter.id, play, word],
+  );
+  const teachingCharacter =
+    step.type === 'teach' && step.speaker
+      ? getVoiceCharacterId(chapter.id, step.speaker)
+      : undefined;
+  const playTeachingSequence = useCallback(
+    (phrases: readonly string[], onSelect?: (index: number) => void) =>
+      playSequence(phrases, onSelect, { characterId: teachingCharacter, context: step.id }),
+    [playSequence, step.id, teachingCharacter],
+  );
   useEffect(() => {
-    const text = word?.term ?? dialogueAudio;
-    if (text) void play(text, inline);
-    else playReply();
-  }, [current.token, dialogueAudio, inline, play, playReply, word]);
+    if (word) playWord(word.term, 'term');
+    else if (dialogueAudio) void playDialogue(dialogueAudio, true);
+    else playReply(true);
+    return stop;
+  }, [current.token, dialogueAudio, playDialogue, playReply, playWord, stop, word]);
   useEffect(() => {
     if (embedded?.translationsVisible && (step.type === 'teach' || step.type === 'dialogue'))
       lastTranslation.current = translationKey;
   }, [embedded?.translationsVisible, step.type, translationKey]);
+  const alignSpeaker =
+    step.type === 'teach' && step.presentation === 'focus' && !prerequisiteBlocked;
   useEffect(() => {
     if (!inline) return;
     const target = hasFeedback ? feedbackView : activity;
     const frame = requestAnimationFrame(() => {
       const view = target.current;
-      if (view) revealItem(view, () => target.current === view);
+      if (view) revealItem(view, () => target.current === view, alignSpeaker && !hasFeedback);
     });
     return () => cancelAnimationFrame(frame);
-  }, [current.token, hasFeedback, inline, prerequisiteBlocked, revealItem, wordIndex]);
+  }, [
+    alignSpeaker,
+    current.token,
+    hasFeedback,
+    inline,
+    prerequisiteBlocked,
+    revealItem,
+    wordIndex,
+  ]);
 
   function draft(next: ExerciseAnswer) {
     if (actionInFlight.current) return;
+    if (next.text !== latestDraft.current.text) stop();
     latestDraft.current = next;
     setAnswer(next);
     saveDraft(next);
@@ -428,15 +629,18 @@ export function TravelFlow({
   function saveDraft(next: ExerciseAnswer) {
     const token = current.token;
     writes.current = writes.current
-      .then(() =>
-        api<TravelState>(travelPath, {
+      .then(() => {
+        // Each edit is a full snapshot. Skip superseded edits still waiting to start.
+        // Cada edición contiene el borrador completo. Omite las ediciones pendientes ya reemplazadas.
+        if (next !== latestDraft.current) return;
+        return api<TravelState>(travelPath, {
           action: 'draft',
           token,
           answer: next,
-        } satisfies TravelOperation),
-      )
+        } satisfies TravelOperation);
+      })
       .then((travel) => {
-        if (travel.active?.token === token && !travel.active.result) {
+        if (travel?.active?.token === token && !travel.active.result) {
           savedDraft.current = travel.active.answer;
           setError('');
         }
@@ -509,11 +713,19 @@ export function TravelFlow({
       token: current.token,
       translationShown: translationShown(),
     });
-  function listenExercise(audio: string) {
-    void play(audio, true, () => {
-      if (!current.audioPlayed && !current.result)
-        void act({ action: 'listened', token: current.token });
-    });
+  function listenExercise(audio: string, rate?: SupportedListeningRate) {
+    return playAssessment(
+      { ...travelListeningItem(chapter.id, step.id, audio), attemptScope: current.token },
+      rate,
+    );
+  }
+  function recordListening(assessment: AssessmentPlayback) {
+    if (!current.result)
+      void act({
+        action: 'listened',
+        token: current.token,
+        playback: assessment,
+      });
   }
   const review = onReview ? () => void close(() => onReview(mission.id)) : undefined;
   const lastStep = current.step === mission.steps.length - 1;
@@ -521,12 +733,28 @@ export function TravelFlow({
     !prerequisiteBlocked &&
     step.type === 'exercise' &&
     (!personalSpelling || !!playerName) &&
-    (!mission.authoredAudio || !step.audio || current.audioPlayed || current.transcript) &&
+    (!step.audio || current.audioPlayed || current.transcript) &&
+    (![
+      'tokyo-progress-journal-free',
+      'wellington-exhibition-journal-free',
+      'nairobi-agreement-journal-free',
+      'cape-edition-journal-free',
+      'antarctica-report-final-journal-free',
+    ].includes(step.id) ||
+      /\S[\s\S]*\n\s*\n[\s\S]*\S/.test(answer.text ?? '')) &&
     hasAnswer(answer, step.exercise);
   function submitAnswer() {
     if (!canSubmit || current.finished || current.result || actionInFlight.current) return;
     Keyboard.dismiss();
-    void act({ action: 'answer', token: current.token, answer: latestDraft.current });
+    stop();
+    void act({
+      action: 'answer',
+      token: current.token,
+      answer: latestDraft.current,
+      ...(step.type === 'exercise' &&
+        step.audio &&
+        step.transcript && { showTranscriptOnFeedback: true }),
+    });
   }
   const footer = current.finished ? (
     <Action
@@ -556,7 +784,7 @@ export function TravelFlow({
     current.result ? (
       <View style={{ gap: 8 }}>
         {!current.result.correct &&
-          !selfCheck &&
+          (!selfCheck || !!current.notebook || !!current.expedition) &&
           !(scenarioTurn && current.result.communicationOnly) && (
             <Action
               journal
@@ -564,19 +792,34 @@ export function TravelFlow({
               disabled={busy}
               onPress={() => void act({ action: 'retry', token: current.token })}
             >
-              Intentar otra vez
+              {selfCheck ? 'Editar mi texto' : 'Intentar otra vez'}
             </Action>
           )}
         {!current.result.identityMismatch &&
-          (!requiredReply || current.result.correct || current.result.communicationOnly) && (
+          (!requiredReply ||
+            current.result.correct ||
+            (!journeyTurn &&
+              !(
+                step.type === 'exercise' &&
+                (step.exercise.museumEnglish ||
+                  step.exercise.projectEnglish ||
+                  step.exercise.timelineEnglish ||
+                  step.exercise.briefingEnglish ||
+                  step.exercise.lodgingEnglish)
+              ) &&
+              current.result.communicationOnly)) && (
             <Action journal busy={busy} onPress={advance} style={inline && s.storyAction}>
               {current.result.correct || current.result.communicationOnly || selfCheck
                 ? moreQuestions
-                  ? teamTurn || (planTurn && planTurn.intent !== 'availability')
+                  ? teamTurn ||
+                    (preparationTurn && !preparationCanSelect(preparationTurn)) ||
+                    (planTurn && planTurn.intent !== 'availability')
                     ? 'Seguir conversando'
                     : 'Hacer otra pregunta'
                   : 'Seguir la historia'
-                : 'Usar la respuesta de QuestBuddy'}
+                : mission.id === 'hello'
+                  ? 'Seguir con ayuda de Luz'
+                  : 'Usar la respuesta de QuestBuddy'}
             </Action>
           )}
       </View>
@@ -590,9 +833,11 @@ export function TravelFlow({
       >
         {selfCheck
           ? 'Revisar mi respuesta'
-          : planTurn?.intent === 'notify'
-            ? 'Enviar aviso'
-            : 'Comprobar respuesta'}
+          : preparationTurn?.intent === 'complete'
+            ? 'Registrar entrega'
+            : planTurn?.intent === 'notify'
+              ? 'Enviar aviso'
+              : 'Comprobar respuesta'}
       </Action>
     )
   ) : word ? (
@@ -613,38 +858,42 @@ export function TravelFlow({
     </Action>
   ) : step.type !== 'speak' ? (
     <Action journal busy={busy} onPress={advance} style={inline && s.storyAction}>
-      {lastStep
-        ? 'Completar misión'
-        : briefing
-          ? chapter.id === 'home'
-            ? 'Escuchar a Sam'
-            : 'Escuchar la conversación'
-          : step.type === 'teach'
-            ? 'Probar en la historia'
-            : 'Continuar'}
+      {dialogueReply ??
+        (lastStep
+          ? 'Completar misión'
+          : briefing
+            ? chapter.id === 'home'
+              ? 'Escuchar a Sam'
+              : 'Escuchar la conversación'
+            : step.type === 'teach'
+              ? 'Probar en la historia'
+              : 'Continuar')}
     </Action>
   ) : undefined;
 
   const inlineAdvance = current.finished || step.type === 'dialogue';
   const progress = current.finished ? 1 : (current.step + 1) / mission.steps.length;
-  const introductionAudio = nameTile
-    ? `I am ${exampleName}.`
-    : personalResponse && current.answer.text?.trim();
+  const guidedListening = current.guidedListening || current.listening?.mode === 'supported';
+  const introductionAudio =
+    step.type === 'exercise' && current.result?.correct
+      ? nameTile
+        ? personalize(step.exercise.acceptedAnswers[0])
+        : personalResponse && current.answer.text?.trim()
+      : undefined;
   const feedback = !prerequisiteBlocked && step.type === 'exercise' && current.result && (
     <View ref={feedbackView} collapsable={false} style={{ gap: 8 }}>
       <AnswerFeedback
         result={
           selfCheck
-            ? { ...current.result, acceptedAnswer: step.exercise.acceptedAnswers[0] }
-            : tokenLabel || personalResponse
-              ? {
-                  ...current.result,
-                  acceptedAnswer: current.result.acceptedAnswer?.replace(
-                    '[tu nombre]',
-                    () => exampleName,
-                  ),
-                }
-              : current.result
+            ? { ...current.result, acceptedAnswer: step.exercise.acceptedAnswers[modelIndex] }
+            : current.answerShown && current.riskModel
+              ? { ...current.result, acceptedAnswer: current.riskModel }
+              : (nameTile || personalResponse) && current.result.acceptedAnswer
+                ? {
+                    ...current.result,
+                    acceptedAnswer: personalize(current.result.acceptedAnswer),
+                  }
+                : current.result
         }
         exercise={step.exercise}
         selfCheck={selfCheck}
@@ -654,16 +903,65 @@ export function TravelFlow({
             : current.answer
         }
       />
-      {current.result.correct && !!introductionAudio && (
+      {!!introductionAudio && (
         <Button
           variant="secondary"
           icon={Volume2}
           disabled={busy}
-          onPress={() => void playPersonal(introductionAudio)}
+          onPress={() => void play(introductionAudio, { purpose: 'personal-introduction' })}
         >
           Escuchar mi presentación
         </Button>
       )}
+      {[
+        'tokyo',
+        'australia',
+        'singapore',
+        'new-zealand',
+        'kenya',
+        'south-africa',
+        'antarctica',
+      ].includes(chapter.id) &&
+        (step.exercise.passage ||
+          (step.exercise.projectEnglish && (!step.riskTurn || current.riskModel)) ||
+          step.exercise.timelineEnglish ||
+          step.exercise.ungradable) && (
+          <Action
+            journal
+            secondary
+            disabled={busy}
+            onPress={async () => {
+              const phrase =
+                step.exercise.passage ??
+                (step.riskTurn
+                  ? current.riskModel
+                  : step.id === 'wellington-objection' && current.exhibitionPlan === 'B'
+                    ? step.exercise.acceptedAnswers[1]
+                    : step.exercise.acceptedAnswers[modelIndex]);
+              if (!phrase) return;
+              if (
+                current.riskModel &&
+                !(await act({ action: 'revealModel', token: current.token }))
+              )
+                return;
+              if (
+                chapter.id === 'new-zealand' ||
+                chapter.id === 'kenya' ||
+                chapter.id === 'south-africa' ||
+                chapter.id === 'antarctica'
+              ) {
+                void playSequence(phrase.split('\n\n'), undefined, {
+                  purpose: 'grammar-example',
+                  characterId: 'narrator',
+                });
+                return;
+              }
+              void play(phrase, { purpose: 'grammar-example', characterId: 'narrator' });
+            }}
+          >
+            {step.exercise.passage ? 'Escuchar la lectura' : 'Escuchar un modelo'}
+          </Action>
+        )}
       {storyReply && (
         <View testID="travel-story-reply" style={s.dialogue}>
           <StorySpeaker name={storyReply.speaker} portrait={portraits?.[storyReply.speaker]} />
@@ -672,13 +970,19 @@ export function TravelFlow({
               line={storyReply.line}
               showTranslation={embedded.translationsVisible}
               onToggleTranslation={embedded.onToggleTranslation}
-              onListen={replySource ? playReply : undefined}
+              onListen={replyReady ? () => playReply() : undefined}
               disabled={busy}
             />
           ) : (
-            <Phrase {...storyReply.line} play={replySource ? playReply : undefined} />
+            <Phrase {...storyReply.line} play={replyReady ? () => playReply() : undefined} />
           )}
         </View>
+      )}
+      {current.result.correct && guidedListening && (
+        <Label>
+          Práctica con ayuda completada. En el repaso puedes comprobar tu comprensión con otro
+          mensaje.
+        </Label>
       )}
       {review &&
         !selfCheck &&
@@ -709,12 +1013,286 @@ export function TravelFlow({
           />
         </View>
       )}
+      {!current.finished &&
+        !prerequisiteBlocked &&
+        (word || dialogueAudio || step.type === 'teach' || replyReady) && (
+          <PlaybackSpeedControl
+            key={`${current.token}:${wordIndex}`}
+            speed={speed}
+            disabled={busy}
+          />
+        )}
       {returning && (
         <JournalLeaf compact kind="notebook" style={s.recap}>
           <Compass size={19} color={C.teal} />
           <Label style={{ flex: 1 }}>Retomamos donde lo dejaste. {mission.objective}</Label>
         </JournalLeaf>
       )}
+      {current.expedition &&
+        step.type !== 'teach' &&
+        step.type !== 'dialogue' &&
+        current.missionId !== 'antarctica-b2-check' && (
+          <ExpeditionLog book={current.expedition} study={!inline} step={step.id} />
+        )}
+      {current.notebook && <CapeTownNotebook current={current} mission={mission} study={!inline} />}
+      {coverage && !current.finished && step.id !== 'nairobi-choose' && (
+        <JournalLeaf compact kind="notebook" style={s.recap}>
+          <Label style={{ flex: 1 }}>
+            {coverage.status === 'proposed'
+              ? 'Propuesta'
+              : coverage.status === 'offered'
+                ? 'Falta confirmar'
+                : 'Turno confirmado'}
+            {coverage.plan === 'A'
+              ? ' A · Amina hasta las 10:30. Llevas sus apuntes.'
+              : ' B · Amina hasta las 10:00 y Sam de 10:00 a 10:30. Llevas sus fotos.'}
+            {' David toma el relevo a las 10:30. Si se retrasa, llama a Wanjiku.'}
+          </Label>
+        </JournalLeaf>
+      )}
+      {current.exhibitionPlan && !current.finished && step.id !== 'wellington-choose' && (
+        <JournalLeaf compact kind="notebook" style={s.recap}>
+          <Label style={{ flex: 1 }}>
+            {current.exhibitionPlan === 'A'
+              ? 'Plan A · Adelanto hoy a las cuatro'
+              : 'Plan B · Apertura completa mañana a las diez'}
+            {step.id === 'wellington-objection'
+              ? current.exhibitionPlan === 'A'
+                ? ' · Falta espacio.'
+                : ' · Algunas personas se van esta noche.'
+              : ''}
+          </Label>
+        </JournalLeaf>
+      )}
+      {current.risk &&
+        !current.finished &&
+        !prerequisiteBlocked &&
+        step.type === 'exercise' &&
+        chapter.riskSources && (
+          <RiskBoard
+            sources={chapter.riskSources}
+            state={current.risk}
+            turn={step.riskTurn}
+            onSwitch={
+              !busy &&
+              !current.result &&
+              !current.hint &&
+              !current.retry &&
+              !current.prerequisitePrepared
+                ? (personId) =>
+                    void act({ action: 'scenarioSpeaker', token: current.token, personId })
+                : undefined
+            }
+          />
+        )}
+      {current.gallery &&
+        !current.finished &&
+        !prerequisiteBlocked &&
+        step.type === 'exercise' &&
+        step.galleryTurn && (
+          <GalleryBoard
+            state={current.gallery}
+            turn={step.galleryTurn}
+            onSwitch={
+              !busy &&
+              !current.result &&
+              !current.hint &&
+              !current.retry &&
+              !current.prerequisitePrepared
+                ? (personId) =>
+                    void act({ action: 'scenarioSpeaker', token: current.token, personId })
+                : undefined
+            }
+          />
+        )}
+      {current.followup &&
+        !current.finished &&
+        !prerequisiteBlocked &&
+        step.type === 'exercise' &&
+        step.followupTurn && (
+          <FollowupNotes
+            state={current.followup}
+            turn={step.followupTurn}
+            onSwitch={
+              !busy &&
+              !current.result &&
+              !current.hint &&
+              !current.retry &&
+              !current.prerequisitePrepared
+                ? (personId) =>
+                    void act({ action: 'scenarioSpeaker', token: current.token, personId })
+                : undefined
+            }
+          />
+        )}
+      {current.briefing &&
+        !current.finished &&
+        !prerequisiteBlocked &&
+        step.type === 'exercise' &&
+        !step.audio &&
+        !step.exercise.ungradable &&
+        !step.exercise.learning?.guided &&
+        !current.briefing.workshop && (
+          <BriefingNotes
+            state={current.briefing}
+            turn={step.briefingTurn}
+            onSwitch={
+              !busy &&
+              !current.result &&
+              !current.hint &&
+              !current.retry &&
+              !current.prerequisitePrepared
+                ? (personId) =>
+                    void act({ action: 'scenarioSpeaker', token: current.token, personId })
+                : undefined
+            }
+          />
+        )}
+      {current.lodging &&
+        !current.finished &&
+        !prerequisiteBlocked &&
+        step.type === 'exercise' &&
+        !step.audio &&
+        !step.exercise.ungradable &&
+        step.id !== 'istanbul-delivery' &&
+        step.id !== 'istanbul-timeline-read' &&
+        step.id !== 'istanbul-rehearse-practice' && (
+          <LodgingNotes state={current.lodging} incident={mission.id === 'istanbul-incident'} />
+        )}
+      {visit &&
+        !current.finished &&
+        !prerequisiteBlocked &&
+        step.type === 'exercise' &&
+        !step.audio &&
+        !step.exercise.ungradable &&
+        step.id !== 'paris-podcast' && (
+          <JournalLeaf compact kind="notebook" testID="visit-notes" style={{ gap: 5 }}>
+            <Label style={s.missionBriefTitle}>
+              {visit.snapshot ? 'Caso de práctica · Datos del organizador' : 'Libreta del museo'}
+            </Label>
+            {interview && (
+              <>
+                {chapter.museum?.visitors.map((v) => (
+                  <Label key={v.name}>
+                    {v.name} · {visit.interests[v.name] ?? 'Por preguntar'}
+                  </Label>
+                ))}
+                {visit.starts.map((key) => (
+                  <Label key={key}>
+                    {visit.program.activities[key].title} ·{' '}
+                    {clockLabel(visit.program.activities[key].start)}
+                  </Label>
+                ))}
+                <Label>
+                  Acceso · {visit.access ? 'Sin escalones' : 'Por confirmar'} · Regreso límite ·{' '}
+                  {visit.deadline ? clockLabel(visit.deadline) : 'Por confirmar'}
+                </Label>
+              </>
+            )}
+            {mission.id === 'paris-experience' &&
+              chapter.museum?.visitors.map((v) => (
+                <Label key={v.name}>
+                  {v.name} ·{' '}
+                  {visit.interests[v.name] ?? (visit.snapshot ? v.interest : 'Por preguntar')}
+                </Label>
+              ))}
+            {visit.original && (
+              <Label>
+                Propuesta para {visit.original.visitor} ·{' '}
+                {visit.program.activities[visit.original.activity].title} ·{' '}
+                {visit.original.reasons.join(' + ')}
+              </Label>
+            )}
+            {planning && (
+              <Label>
+                Sam · Historia · Luz · Crear grabados{'\n'}
+                {visit.program.group.size} personas · Sin escalones ·{' '}
+                {clockLabel(visit.program.group.ready)}–{clockLabel(visit.program.group.deadline)}
+              </Label>
+            )}
+            {visit.proposal && (
+              <Label>
+                {visit.decision ? 'Acuerdo' : 'Propuesta grupal'} ·{' '}
+                {visit.program.activities[visit.proposal].title}
+              </Label>
+            )}
+            {visit.decision && (
+              <Label>
+                Dejamos {visit.tradeoff} para después. Regreso ·{' '}
+                {clockLabel(
+                  visit.program.activities[visit.decision].start +
+                    visit.program.activities[visit.decision].duration +
+                    visit.program.activities[visit.decision].walk,
+                )}
+              </Label>
+            )}
+            <Action journal secondary onPress={() => setShowBrochure(!showBrochure)}>
+              {showBrochure ? 'Cerrar folleto' : 'Consultar folleto'}
+            </Action>
+            {showBrochure && (
+              <>
+                <Label>Programa ficticio · Camina cinco minutos en cada sentido.</Label>
+                {Object.values(visit.program.activities).map((a) => (
+                  <View key={a.title}>
+                    <Label style={s.missionBriefTitle}>
+                      {a.title} · {clockLabel(a.start)}–{clockLabel(a.start + a.duration)}
+                    </Label>
+                    <Label>
+                      {a.feature} {a.places} lugares ·{' '}
+                      {a.accessible ? 'Sin escalones' : 'Solo escaleras'}
+                    </Label>
+                  </View>
+                ))}
+              </>
+            )}
+          </JournalLeaf>
+        )}
+      {journey &&
+        !current.finished &&
+        !prerequisiteBlocked &&
+        journeyTurn &&
+        journeyTurn !== 'choose' && (
+          <JournalLeaf compact kind="notebook" testID="journey-notes" style={{ gap: 4 }}>
+            <Label style={s.missionBriefTitle}>
+              {journey.snapshot ? 'Caso de práctica' : 'Tu nota de viaje'}
+            </Label>
+            {journey.original && (
+              <Label>
+                Plan A · {journey.original.route === 'bus' ? 'Bus' : 'A pie'} ·{' '}
+                {journey.original.departure} → {journey.original.arrival}
+              </Label>
+            )}
+            {journey.revised && (
+              <Label>
+                Plan B ·{' '}
+                {journey.revised.trigger === 'bus-full'
+                  ? 'Si el bus está lleno, ir a pie'
+                  : 'Si el camino está cerrado, tomar el bus'}{' '}
+                · {journey.revised.backup.arrival}
+              </Label>
+            )}
+            {(journeyTurn === 'ask' || journeyTurn === 'check') && (
+              <>
+                <Label>Salida al bus · {journey.exit ?? 'Por confirmar'}</Label>
+                <Label>
+                  Ascensor ·{' '}
+                  {journey.lift
+                    ? journey.lift === 'working'
+                      ? 'Funciona'
+                      : 'Cerrado'
+                    : 'Por confirmar'}
+                </Label>
+                {journey.departure && <Label>Bus · {journey.departure}</Label>}
+              </>
+            )}
+            {journeyTurn === 'send' && (
+              <Label>
+                Metro suspendido · Tren de las {chapter.transport?.train} cancelado. Posible regreso
+                a las {journey.estimate}. Llamar al llegar.
+              </Label>
+            )}
+          </JournalLeaf>
+        )}
       {!prerequisiteBlocked && mission.scenario && !('kind' in mission.scenario) && (
         <ScenarioBoard
           key={mission.scenario.id}
@@ -758,6 +1336,41 @@ export function TravelFlow({
           }
         />
       )}
+      {route && routeState && !prerequisiteBlocked && (routeTurn || current.finished) && (
+        <RouteBoard
+          definition={route}
+          state={routeState}
+          intent={current.finished ? undefined : routeTurn?.intent}
+          selectedId={
+            current.scenarioSpeaker ??
+            route.travelers.find(({ id }) => !routeState.known.includes(id))?.id
+          }
+          onSelect={
+            routeTurn?.intent === 'inquire'
+              ? (personId) =>
+                  void act({ action: 'scenarioSpeaker', token: current.token, personId })
+              : undefined
+          }
+          disabled={busy || !!current.result}
+        />
+      )}
+      {preparation &&
+        preparationState &&
+        !prerequisiteBlocked &&
+        (preparationTurn || current.finished) && (
+          <PreparationBoard
+            definition={preparation}
+            state={preparationState}
+            selectedId={current.scenarioSpeaker ?? preparation.participants[0].id}
+            onSelect={
+              preparationTurn && preparationCanSelect(preparationTurn)
+                ? (personId) =>
+                    void act({ action: 'scenarioSpeaker', token: current.token, personId })
+                : undefined
+            }
+            disabled={busy || !!current.result}
+          />
+        )}
       {timeline &&
         !prerequisiteBlocked &&
         (scenarioTurn || eventState?.phase === 'complete') &&
@@ -825,7 +1438,7 @@ export function TravelFlow({
                   line={step.line}
                   showTranslation={embedded.translationsVisible}
                   onToggleTranslation={toggleTeachingTranslation}
-                  onListen={() => void play(step.line!.en, true)}
+                  onListen={() => void playDialogue(step.line!.en)}
                   disabled={busy}
                   testID="travel-reference-phrase"
                 />
@@ -836,20 +1449,20 @@ export function TravelFlow({
               mission={mission}
               step={step}
               opening={current.step === 0}
-              play={play}
+              play={(phrase) => void playDialogue(phrase)}
               portrait={portraits?.[step.speaker]}
             />
           )
         ) : word && embedded && storyPrompt && chapter.id === 'home' ? (
           <>
-            <Button variant="secondary" icon={Volume2} onPress={() => void play(word.term, true)}>
+            <Button variant="secondary" icon={Volume2} onPress={() => playWord(word.term, 'term')}>
               Escuchar: {word.term}
             </Button>
             <StoryPhrase
               line={word.example}
               showTranslation={embedded.translationsVisible}
               onToggleTranslation={toggleTeachingTranslation}
-              onListen={() => void play(word.example.en, true)}
+              onListen={() => playWord(word.example.en, 'example')}
               disabled={busy}
               testID="travel-reference-phrase"
             />
@@ -865,23 +1478,40 @@ export function TravelFlow({
             <VocabularyCard
               key={word.term}
               word={word}
-              play={(phrase) => void play(phrase, inline)}
+              play={playWord}
               recall={chapter.id === 'home' && (!inline || mission.id !== 'hello')}
               inline={inline}
             />
           </>
         ) : step.type === 'teach' ? (
-          <GrammarWorkbench
-            step={step}
-            play={(phrase) => void play(phrase, inline)}
-            playSequence={playSequence}
-            stop={stop}
-            embedded={embedded}
-            onTranslationShown={markTranslationShown}
-            showExplanation={chapter.id !== 'home' || mission.optional ? true : undefined}
-            showAll={chapter.id !== 'home' || mission.optional}
-            showBilingual={mission.optional}
-          />
+          <>
+            <GrammarWorkbench
+              key={step.id}
+              step={step}
+              playerName={exampleName}
+              play={(phrase) => {
+                const cue = {
+                  purpose: travelTeachingPurpose(chapter.id, phrase),
+                  characterId: teachingCharacter,
+                  context: step.id,
+                };
+                if (personalModel) {
+                  void play(`${phrase} ${exampleName}.`, {
+                    purpose: 'personal-introduction',
+                    starter: { phrase, ...cue },
+                  });
+                } else void play(phrase, cue);
+              }}
+              playSequence={playTeachingSequence}
+              stop={stop}
+              embedded={embedded}
+              onTranslationShown={markTranslationShown}
+              showExplanation={chapter.id !== 'home' || mission.optional ? true : undefined}
+              showAll={step.presentation === 'focus' || chapter.id !== 'home' || mission.optional}
+              showBilingual={step.presentation === 'focus' || mission.optional}
+            />
+            {personalModel && responseContext}
+          </>
         ) : step.type === 'exercise' ? (
           <>
             {!!step.visual && (
@@ -919,14 +1549,34 @@ export function TravelFlow({
 
                 {step.audio && (
                   <JournalLeaf compact kind="notebook" style={s.audioClue}>
-                    <Button
-                      variant="secondary"
-                      icon={Volume2}
-                      onPress={() => listenExercise(step.audio!)}
-                    >
-                      {step.listeningButton ??
-                        (chapter.id === 'home' ? 'Escuchar a Sam' : 'Escuchar el mensaje')}
-                    </Button>
+                    <ListeningPlaybackControls
+                      key={current.token}
+                      label={
+                        step.listeningButton ??
+                        (chapter.id === 'home' ? 'Escuchar a Sam' : 'Escuchar el mensaje')
+                      }
+                      speed={speed}
+                      stop={stop}
+                      pause={
+                        (chapter.id === 'new-zealand' ||
+                          chapter.id === 'kenya' ||
+                          chapter.id === 'south-africa' ||
+                          chapter.id === 'antarctica') &&
+                        voiceState.status === 'playing'
+                          ? pause
+                          : undefined
+                      }
+                      listen={(rate) => listenExercise(step.audio!, rate)}
+                      onStartSupport={() =>
+                        current.result
+                          ? true
+                          : act({ action: 'listenWithHelp', token: current.token })
+                      }
+                      onComplete={recordListening}
+                      suggested={!!current.retry}
+                      alreadySupported={guidedListening}
+                      disabled={busy}
+                    />
                     {current.transcript || current.result ? (
                       <Text {...english} style={f.body}>
                         {step.transcript}
@@ -935,7 +1585,10 @@ export function TravelFlow({
                       <Button
                         variant="ghost"
                         disabled={busy}
-                        onPress={() => void act({ action: 'transcript', token: current.token })}
+                        onPress={() => {
+                          stop();
+                          void act({ action: 'transcript', token: current.token });
+                        }}
                       >
                         Leer la transcripción
                       </Button>
@@ -943,6 +1596,25 @@ export function TravelFlow({
                   </JournalLeaf>
                 )}
                 {responseContext}
+                {current.expedition && step.storyReplies && !current.result && (
+                  <View style={{ gap: 6 }}>
+                    {step.exercise.acceptedAnswers.map((text, i) => (
+                      <Button
+                        key={text}
+                        variant={answer.text === text ? 'primary' : 'secondary'}
+                        disabled={
+                          busy ||
+                          (step.id === 'antarctica-outcome' &&
+                            i === 0 &&
+                            current.expedition?.update !== 'cleared')
+                        }
+                        onPress={() => draft({ text })}
+                      >
+                        {text}
+                      </Button>
+                    ))}
+                  </View>
+                )}
                 <ExerciseInput
                   journal
                   inline={inline}
@@ -974,7 +1646,7 @@ export function TravelFlow({
                       onPress={() => void act({ action: 'hint', token: current.token })}
                       style={s.hint}
                     >
-                      Pedir una pista
+                      {mission.id === 'hello' ? 'Pedir ayuda a Luz' : 'Pedir una pista'}
                     </Button>
                   ))}
               </Section>
@@ -995,7 +1667,8 @@ export function TravelFlow({
               allowSystemRecognition={
                 step.speech ? !!step.speech.allowSystemRecognition : openSpeech || undefined
               }
-              authoredAudio={!personalResponse && mission.authoredAudio}
+              introductionStarter={personalResponse ? speakingReference : undefined}
+              referencePurpose={current.riskModel ? 'grammar-example' : 'pronunciation'}
               evidenceScope={{
                 source: inline ? 'story' : 'study',
                 materialId: mission.id,
@@ -1005,12 +1678,15 @@ export function TravelFlow({
                 if (practice) void act({ action: 'speak', token: current.token, practice });
                 else advance();
               }}
-              onPlay={() =>
-                void (personalResponse ? playPersonal(speakingText) : play(speakingText, true))
-              }
               onStopReference={stop}
-              acceptedPhrases={step.acceptedPhrases}
-              exampleLabel={step.exampleLabel}
+              acceptedPhrases={
+                exhibition || deskOral || capeOral ? [speakingReference] : step.acceptedPhrases
+              }
+              exampleLabel={
+                step.id === 'sydney-event-speak' && current.risk?.eventFinal === 'postpone'
+                  ? 'Cómo empezar a defender el aplazamiento'
+                  : step.exampleLabel
+              }
               matchesTranscript={
                 personalResponse
                   ? (text) => matchesPersonalIntroduction(text, playerName)
@@ -1028,19 +1704,30 @@ export function TravelFlow({
               feedback={
                 step.learning.conceptId === 'introduction'
                   ? (transcript) => introductionFeedback(transcript, playerName)
-                  : (transcript) => drillFeedback(transcript, step.phrase)
+                  : (transcript) => drillFeedback(transcript, speakingReference)
               }
             />
           </>
         )}
       </View>
-      {speechMessage && (
+      {inline && feedback}
+      {(inline || inlineAdvance) && footer}
+      {speechMessage ? (
         <Text accessibilityRole="alert" style={f.quiet}>
           {speechMessage}
         </Text>
-      )}
-      {inline && feedback}
-      {(inline || inlineAdvance) && footer}
+      ) : inline &&
+        (alignSpeaker ||
+          (word &&
+            (chapter.followup ||
+              chapter.id === 'tokyo' ||
+              chapter.id === 'australia' ||
+              chapter.id === 'new-zealand' ||
+              chapter.id === 'kenya' ||
+              chapter.id === 'south-africa' ||
+              chapter.id === 'antarctica'))) ? (
+        <View accessible={false} style={{ height: f.quiet.lineHeight }} />
+      ) : null}
     </>
   );
 
@@ -1058,12 +1745,15 @@ export function TravelFlow({
       stepKey={`${current.token}-${wordIndex}`}
       onClose={() => void close()}
       journal={{
-        onListen: referenceAudio
-          ? () =>
-              step.type === 'exercise' ? listenExercise(referenceAudio) : void play(referenceAudio)
-          : replySource
-            ? playReply
-            : undefined,
+        onListen:
+          referenceAudio && step.type !== 'exercise'
+            ? () =>
+                step.type === 'dialogue'
+                  ? void playDialogue(referenceAudio)
+                  : playWord(referenceAudio, 'term')
+            : replyReady
+              ? () => playReply()
+              : undefined,
       }}
       onVoiceSettings={
         step.type !== 'speak'

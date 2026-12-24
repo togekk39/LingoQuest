@@ -1,0 +1,176 @@
+{
+  "format": "lingoquest-voice-pack",
+  "schemaVersion": 1,
+  "id": "rome",
+  "revision": 2,
+  "profileVersion": "kokoro-production-v1",
+  "compatibleChapters": {
+    "rome": [
+      19
+    ]
+  },
+  "assets": {
+    "voice.rome.maya.us.v1.lesson-dialogue.e3c31e7703a4bc927290b7e18804c50d": {
+      "text": "I was crossing the Bosphorus when I got your message about a repair. Could you check my booking? I booked a double room for two nights.",
+      "profileId": "rome.maya.us.v1",
+      "characterId": "rome.maya",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "d3df01b9af562bc40e1fb55eaf47e4d02351557d3b5ef9d4fd0fdf238e582d45",
+      "sizeBytes": 41184
+    },
+    "voice.rome.deniz.us.v1.lesson-dialogue.d66d85e6e93ec10870a60f1c52aa055d": {
+      "text": "The repair won’t be finished today. I can offer a single room here tonight or a double room nearby for both nights.",
+      "profileId": "rome.deniz.us.v1",
+      "characterId": "rome.deniz",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "158f075eac380d614a585823fdd35a7b33bc21eaf8e119196cc9ff791b2d6b65",
+      "sizeBytes": 37296
+    },
+    "voice.rome.maya.us.v1.lesson-dialogue.abadc8eee3c79797688569fa01d68125": {
+      "text": "Would it be possible to take the double room nearby at the original price?",
+      "profileId": "rome.maya.us.v1",
+      "characterId": "rome.maya",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "eb170f3548ff3d6e05b0fca879d9db7dc1884cb72c5f8cf4be1ad73b7e49f435",
+      "sizeBytes": 23184
+    },
+    "voice.rome.deniz.us.v1.lesson-dialogue.911b68057b38edd286fdb23f590cd762": {
+      "text": "Yes. I’ll send you the address and confirm both nights at the original price.",
+      "profileId": "rome.deniz.us.v1",
+      "characterId": "rome.deniz",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "7b3085a0035890cc4937642f97b978ff5ad58ae732160b4373e3a79b6174a75f",
+      "sizeBytes": 24912
+    },
+    "voice.rome.maya.us.v1.lesson-dialogue.87d7dd083ec0a09a74338be0b4d8aaad": {
+      "text": "Thank you. I’m writing to confirm the double room for two nights at the original price.",
+      "profileId": "rome.maya.us.v1",
+      "characterId": "rome.maya",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "82fc8867df4b76fe2100ab0e69b93d28eec77a539eb1237d12a4f58c382e155a",
+      "sizeBytes": 25632
+    },
+    "voice.narrator.us.v1.travel-vocabulary.a15e0a5e5ba5299d337ed7acf3b25f0b": {
+      "text": "booking",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "4e2b7d773c5c9bc173dd8d249723ed57a3042b925ddddd5e9a3803d13f279645",
+      "sizeBytes": 4464
+    },
+    "voice.narrator.us.v1.travel-vocabulary.fc0cc9b504a491c4fa5fdc66e0462548": {
+      "text": "double room",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "102a2de22aaedadb4d611815e7996f8fde7830d92e2f2f12cb61039e5ea0d3db",
+      "sizeBytes": 5328
+    },
+    "voice.narrator.us.v1.travel-vocabulary.613446b8596262aa05ab1ed8d4995331": {
+      "text": "original price",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "b41497c3d82e5a41bea40d06d7af64701bae6b3927ed67fb68236b69cde32b2a",
+      "sizeBytes": 7056
+    },
+    "voice.narrator.us.v1.travel-vocabulary.bde6dff99a9394d05310781236557539": {
+      "text": "repair",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "8086111a7455ab8e214e793d990bd8488e91b0a4c9a4f2812d1c6c1a1011cd31",
+      "sizeBytes": 4320
+    },
+    "voice.narrator.us.v1.pronunciation.327bbf51640548350717b2fdde767174": {
+      "text": "I was reading the booking email when I noticed our seats weren’t together. Would it be possible to change one of them? I’m writing to confirm seats twelve A and twelve B.",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "pronunciation",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "677780e39e7fd010ec1c0f2c3d59109e93229873e13a54a3c77dbd15a111751b",
+      "sizeBytes": 58320
+    }
+  },
+  "aliases": {
+    "rome": {
+      "I was crossing the Bosphorus when I got your message about a repair. Could you check my booking? I booked a double room for two nights.": "voice.rome.maya.us.v1.lesson-dialogue.e3c31e7703a4bc927290b7e18804c50d",
+      "The repair won’t be finished today. I can offer a single room here tonight or a double room nearby for both nights.": "voice.rome.deniz.us.v1.lesson-dialogue.d66d85e6e93ec10870a60f1c52aa055d",
+      "Would it be possible to take the double room nearby at the original price?": "voice.rome.maya.us.v1.lesson-dialogue.abadc8eee3c79797688569fa01d68125",
+      "Yes. I’ll send you the address and confirm both nights at the original price.": "voice.rome.deniz.us.v1.lesson-dialogue.911b68057b38edd286fdb23f590cd762",
+      "Thank you. I’m writing to confirm the double room for two nights at the original price.": "voice.rome.maya.us.v1.lesson-dialogue.87d7dd083ec0a09a74338be0b4d8aaad",
+      "booking": "voice.narrator.us.v1.travel-vocabulary.a15e0a5e5ba5299d337ed7acf3b25f0b",
+      "double room": "voice.narrator.us.v1.travel-vocabulary.fc0cc9b504a491c4fa5fdc66e0462548",
+      "original price": "voice.narrator.us.v1.travel-vocabulary.613446b8596262aa05ab1ed8d4995331",
+      "repair": "voice.narrator.us.v1.travel-vocabulary.bde6dff99a9394d05310781236557539",
+      "I was reading the booking email when I noticed our seats weren’t together. Would it be possible to change one of them? I’m writing to confirm seats twelve A and twelve B.": "voice.narrator.us.v1.pronunciation.327bbf51640548350717b2fdde767174"
+    }
+  },
+  "chunks": [
+    {
+      "assets": [
+        "102a2de22aaedadb4d611815e7996f8fde7830d92e2f2f12cb61039e5ea0d3db",
+        "158f075eac380d614a585823fdd35a7b33bc21eaf8e119196cc9ff791b2d6b65",
+        "4e2b7d773c5c9bc173dd8d249723ed57a3042b925ddddd5e9a3803d13f279645",
+        "677780e39e7fd010ec1c0f2c3d59109e93229873e13a54a3c77dbd15a111751b",
+        "7b3085a0035890cc4937642f97b978ff5ad58ae732160b4373e3a79b6174a75f",
+        "8086111a7455ab8e214e793d990bd8488e91b0a4c9a4f2812d1c6c1a1011cd31",
+        "82fc8867df4b76fe2100ab0e69b93d28eec77a539eb1237d12a4f58c382e155a",
+        "b41497c3d82e5a41bea40d06d7af64701bae6b3927ed67fb68236b69cde32b2a",
+        "d3df01b9af562bc40e1fb55eaf47e4d02351557d3b5ef9d4fd0fdf238e582d45",
+        "eb170f3548ff3d6e05b0fca879d9db7dc1884cb72c5f8cf4be1ad73b7e49f435"
+      ],
+      "sha256": "e05ea731b11339cfcfb3746bb5ebe315e0a1bf71481caf930a576ee5423ced77",
+      "sizeBytes": 231696
+    }
+  ]
+}

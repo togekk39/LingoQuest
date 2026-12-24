@@ -13,4 +13,6 @@
 
 The four route revision covers are original ImageGen postcard illustrations of Lisbon, Hong Kong, Istanbul and Sydney. Their file names identify the new cities, and the chapter build maps each source to the existing pack ID. Older covers remain in their immutable historical packs. [Global route validation](PHASE_5D_GLOBAL_ROUTE_REBALANCE.md)
 
-Dynamic NPC replies in the first five adventures use audio generated offline with the Piper US English LJSpeech medium model. Its public-domain training data comes from LJ Speech. The downloadable packs contain only the rendered MP3s. [Voice provenance and build instructions](PHASE_5D_NPC_VOICE.md)
+Revision 20 dynamic NPC replies in the first five adventures use audio generated offline with the Piper US English LJSpeech medium model. Its public-domain training data comes from LJ Speech. The downloadable packs contain only the rendered MP3s. [Voice provenance and build instructions](PHASE_5D_NPC_VOICE.md)
+
+Separate voice packs store recordings as SHA-256-addressed MP3s. The manifest links each audio asset to its profile, model, accent, role and pronunciation settings. Keep historically released audio and its attribution available. Record each new model, training source and redistribution permission before releasing its generated audio. Compare candidate voices using the same utterances and approve them through human listening. [Voice architecture](PHASE_5D_UNIFIED_VOICE_ARCHITECTURE.md) · [Third-party voice resources](THIRD_PARTY_VOICE_RESOURCES.md)

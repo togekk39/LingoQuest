@@ -10,11 +10,17 @@ import { LearningFlow } from './LearningFlow';
 import { LessonReference } from './LessonReference';
 import PlacementFlow from './PlacementFlow';
 
+const adventurePractice = new Map([
+  ['u07', { chapterId: 'miami', label: 'Practicar las misiones de Miami' }],
+  ['u08', { chapterId: 'new-york', label: 'Practicar las misiones de Hong Kong' }],
+]);
+
 export function TextbookFlow({
   completed,
   initialUnitId,
   onClose,
   onFindChapters,
+  onPracticeChapter,
   onRefresh,
   onVoiceSettings,
 }: {
@@ -22,6 +28,7 @@ export function TextbookFlow({
   initialUnitId?: string;
   onClose: () => void;
   onFindChapters: () => void;
+  onPracticeChapter: (chapterId: string) => void;
   onRefresh: () => void;
   onVoiceSettings: () => void;
 }) {
@@ -56,6 +63,7 @@ export function TextbookFlow({
   }, [lesson, reload]);
 
   const unit = catalog?.units.find((item) => item.id === unitId);
+  const practice = unit && adventurePractice.get(unit.id);
   const resume = catalog?.units
     .flatMap((item) => item.lessons)
     .find((item) => item.id === catalog.draftIds[0]);
@@ -112,6 +120,15 @@ export function TextbookFlow({
       ) : unit ? (
         <View style={{ gap: 16 }}>
           <Label>{unit.description}</Label>
+          {practice && (
+            <Button
+              variant="secondary"
+              icon={BookOpen}
+              onPress={() => onPracticeChapter(practice.chapterId)}
+            >
+              {practice.label}
+            </Button>
+          )}
           {unit.lessons.map((item) => (
             <JournalLeaf
               key={item.id}
@@ -157,6 +174,102 @@ export function TextbookFlow({
               </Button>
             </JournalLeaf>
           ))}
+          <JournalLeaf style={{ gap: 8 }}>
+            <Label>A2 · Servicios, reservas y acuerdos</Label>
+            <Button
+              variant="secondary"
+              icon={BookOpen}
+              onPress={() => onPracticeChapter('toronto')}
+            >
+              Practicar las misiones de Toronto
+            </Button>
+          </JournalLeaf>
+          <JournalLeaf style={{ gap: 8 }}>
+            <Label>B1 · Avisos de transporte y planes alternativos</Label>
+            <Button variant="secondary" icon={BookOpen} onPress={() => onPracticeChapter('london')}>
+              Practicar las misiones de Londres
+            </Button>
+          </JournalLeaf>
+          <JournalLeaf style={{ gap: 8 }}>
+            <Label>B1 · Descripciones, recomendaciones y acuerdos</Label>
+            <Button variant="secondary" icon={BookOpen} onPress={() => onPracticeChapter('paris')}>
+              Practicar las misiones de París
+            </Button>
+          </JournalLeaf>
+          <JournalLeaf style={{ gap: 8 }}>
+            <Label>B1 · Incidentes, solicitudes y acuerdos por escrito</Label>
+            <Button variant="secondary" icon={BookOpen} onPress={() => onPracticeChapter('rome')}>
+              Practicar las misiones de Estambul
+            </Button>
+          </JournalLeaf>
+          <JournalLeaf style={{ gap: 8 }}>
+            <Label>B1 · Instrucciones, excepciones y mensajes para el grupo</Label>
+            <Button variant="secondary" icon={BookOpen} onPress={() => onPracticeChapter('cairo')}>
+              Practicar las misiones de El Cairo
+            </Button>
+          </JournalLeaf>
+          <JournalLeaf style={{ gap: 8 }}>
+            <Label>B1 · Líneas de tiempo y confirmación de cambios</Label>
+            <Button
+              variant="secondary"
+              icon={BookOpen}
+              onPress={() => onPracticeChapter('singapore')}
+            >
+              Practicar las misiones de Singapur
+            </Button>
+          </JournalLeaf>
+          <JournalLeaf style={{ gap: 8 }}>
+            <Label>B1 · Permisos, preferencias y entrega de proyectos</Label>
+            <Button variant="secondary" icon={BookOpen} onPress={() => onPracticeChapter('tokyo')}>
+              Practicar las misiones de Tokio
+            </Button>
+          </JournalLeaf>
+          <JournalLeaf style={{ gap: 8 }}>
+            <Label>B2 · Fuentes, riesgos y decisiones</Label>
+            <Button
+              variant="secondary"
+              icon={BookOpen}
+              onPress={() => onPracticeChapter('australia')}
+            >
+              Practicar las misiones de Sídney
+            </Button>
+          </JournalLeaf>
+          <JournalLeaf style={{ gap: 8 }}>
+            <Label>B2 · Testimonios, registros y propuestas</Label>
+            <Button
+              variant="secondary"
+              icon={BookOpen}
+              onPress={() => onPracticeChapter('new-zealand')}
+            >
+              Practicar las misiones de Wellington
+            </Button>
+          </JournalLeaf>
+          <JournalLeaf style={{ gap: 8 }}>
+            <Label>B2 · Turnos, plazos y acuerdos</Label>
+            <Button variant="secondary" icon={BookOpen} onPress={() => onPracticeChapter('kenya')}>
+              Practicar las misiones de Nairobi
+            </Button>
+          </JournalLeaf>
+          <JournalLeaf style={{ gap: 8 }}>
+            <Label>B2 · Fuentes y argumentos</Label>
+            <Button
+              variant="secondary"
+              icon={BookOpen}
+              onPress={() => onPracticeChapter('south-africa')}
+            >
+              Practicar las misiones de Ciudad del Cabo
+            </Button>
+          </JournalLeaf>
+          <JournalLeaf style={{ gap: 8 }}>
+            <Label>B2 · Protocolos, informes y cambio de público</Label>
+            <Button
+              variant="secondary"
+              icon={BookOpen}
+              onPress={() => onPracticeChapter('antarctica')}
+            >
+              Practicar las misiones de la Antártida
+            </Button>
+          </JournalLeaf>
           {catalog.placementAvailable && (
             <Button variant="ghost" onPress={() => setPlacement(true)}>
               Encuentra tu punto de partida

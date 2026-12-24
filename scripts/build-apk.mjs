@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
+import { CHAPTER_CATALOG_FILE } from '../packages/course-pack/src/chapter-catalog.ts';
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const mobile = join(repo, 'apps/mobile');
@@ -159,14 +160,14 @@ if (
   throw new Error('APK embeds chapter art or audio. These files belong in chapter packs.');
 const bundle = await run('unzip', ['-p', apk, 'assets/index.android.bundle'], repo, true);
 const chapterPacks = join(mobile, 'public/chapter-packs');
-const chapterCatalog = 'catalog-v16.json';
 const bundleContains = (value) =>
   bundle.includes(Buffer.from(value)) || bundle.includes(Buffer.from(value, 'utf16le'));
-if (!bundleContains(chapterCatalog))
+if (!bundleContains(CHAPTER_CATALOG_FILE))
   throw new Error('APK bundle is missing the current chapter catalog reference.');
 if (packRef && /^[a-f0-9]{40}$/.test(packRef) && !bundleContains(packRef))
   throw new Error('APK bundle is missing the pinned chapter catalog commit.');
-const catalog = JSON.parse(await readFile(join(chapterPacks, chapterCatalog), 'utf8'));
+const catalogBody = await readFile(join(chapterPacks, CHAPTER_CATALOG_FILE), 'utf8');
+const catalog = JSON.parse(catalogBody);
 const home = JSON.parse(
   await readFile(join(chapterPacks, String(catalog.chapters.home.revision), 'home.json'), 'utf8'),
 ).story;
@@ -194,6 +195,42 @@ const salvadorPack = JSON.parse(
 const lisbonPack = JSON.parse(
   await readFile(join(chapterPacks, String(catalog.chapters.chile.revision), 'chile.json'), 'utf8'),
 );
+const miamiPack = JSON.parse(
+  await readFile(join(chapterPacks, String(catalog.chapters.miami.revision), 'miami.json'), 'utf8'),
+);
+const torontoPack = JSON.parse(
+  await readFile(
+    join(chapterPacks, String(catalog.chapters.toronto.revision), 'toronto.json'),
+    'utf8',
+  ),
+);
+const singaporePack = JSON.parse(
+  await readFile(
+    join(chapterPacks, String(catalog.chapters.singapore.revision), 'singapore.json'),
+    'utf8',
+  ),
+);
+const cairoPack = JSON.parse(
+  await readFile(join(chapterPacks, String(catalog.chapters.cairo.revision), 'cairo.json'), 'utf8'),
+);
+const istanbulPack = JSON.parse(
+  await readFile(join(chapterPacks, String(catalog.chapters.rome.revision), 'rome.json'), 'utf8'),
+);
+const parisPack = JSON.parse(
+  await readFile(join(chapterPacks, String(catalog.chapters.paris.revision), 'paris.json'), 'utf8'),
+);
+const londonPack = JSON.parse(
+  await readFile(
+    join(chapterPacks, String(catalog.chapters.london.revision), 'london.json'),
+    'utf8',
+  ),
+);
+const hongKongPack = JSON.parse(
+  await readFile(
+    join(chapterPacks, String(catalog.chapters['new-york'].revision), 'new-york.json'),
+    'utf8',
+  ),
+);
 const textbook = JSON.parse(
   await readFile(join(mobile, 'src/content/bundled-course.json'), 'utf8'),
 );
@@ -218,6 +255,29 @@ const payloadMarkers = [
   lisbonPack.story.chapter.missions
     .find(({ id }) => id === 'lisbon-backup')
     ?.steps.find(({ id }) => id === 'lisbon-backup-notify')?.exercise.promptEs,
+  miamiPack.story.chapter.missions
+    .find(({ id }) => id === 'miami-transfer')
+    ?.steps.find(({ id }) => id === 'miami-picnic-confirm')?.exercise.promptEs,
+  torontoPack.story.chapter.exitForms[0].reading,
+  singaporePack.story.chapter.missions
+    .find((m) => m.id === 'singapore-camera')
+    .steps.find((s) => s.id === 'singapore-ticket').exercise.promptEs,
+  cairoPack.story.chapter.missions
+    .find((m) => m.id === 'cairo-briefing')
+    .steps.find((s) => s.id === 'cairo-write').exercise.promptEs,
+  istanbulPack.story.chapter.missions
+    .find((m) => m.id === 'istanbul-followup')
+    .steps.find((s) => s.id === 'istanbul-write-here').exercise.promptEs,
+  parisPack.story.chapter.missions
+    .find((m) => m.id === 'paris-share')
+    .steps.find((s) => s.id === 'paris-send').exercise.promptEs,
+  londonPack.story.chapter.missions
+    .find((m) => m.id === 'london-update')
+    .steps.find((s) => s.id === 'london-send').exercise.promptEs,
+  hongKongPack.story.chapter.missions
+    .find(({ id }) => id === 'hong-kong-volunteer')
+    ?.steps.find(({ type, exercise }) => type === 'exercise' && exercise.promptEs.length >= 20)
+    ?.exercise.promptEs,
   cartagena.chapter.missions
     .find(({ id }) => id === 'cartagena-transfer')
     ?.steps.find(({ type, exercise }) => type === 'exercise' && exercise.promptEs.length >= 20)
@@ -252,6 +312,14 @@ await writeFile(
       version: releaseVersion || null,
       versionCode,
       commit,
+      catalog: {
+        filename: CHAPTER_CATALOG_FILE,
+        commit: packRef || null,
+        sha256: createHash('sha256').update(catalogBody).digest('hex'),
+        voicePacks: Object.fromEntries(
+          Object.entries(catalog.chapters).map(([id, entry]) => [id, entry.voicePack ?? null]),
+        ),
+      },
       architectures: architectures.split(','),
       standalone: true,
       signing: 'public-template-preview-key-not-for-store-release',

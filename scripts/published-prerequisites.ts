@@ -9,7 +9,9 @@ import {
   homeLocalTeaching,
   homeReviewExercises,
   homeReviewGlosses,
+  homeReviewOrigins,
   homeTargets,
+  sharedNameQuestion,
   homeTeaching,
   travelCards,
 } from '../content/source/prerequisites/published-travel';
@@ -30,6 +32,7 @@ import type {
   TravelExerciseStep,
   TravelMission,
 } from '../packages/offline-engine/src/travel-content';
+import { travelStepVocabulary } from '../packages/offline-engine/src/travel-vocabulary';
 import { checkReviewedTravelContent } from './reviewed-travel-content';
 
 type Stage = PrerequisiteFile['lessons'][number]['stages'][number];
@@ -88,7 +91,11 @@ export function inspectPublishedPrerequisites(
   }: PublishedCurriculum,
   readerSections: readonly { id: ReaderSection }[] = chapterReaderSections,
 ) {
-  const file: PrerequisiteFile = { version: 1, targets: [...homeTargets], lessons: [] };
+  const file: PrerequisiteFile = {
+    version: 1,
+    targets: [...homeTargets, sharedNameQuestion],
+    lessons: [],
+  };
   const curriculum = new Map<string, CurriculumLesson>();
   const issues: string[] = [];
   const statistics = {
@@ -280,6 +287,33 @@ export function inspectPublishedPrerequisites(
   statistics.textbookLessons = textbook.traces.length;
   statistics.textbookExercises = textbook.exerciseCount;
 
+  for (const id of ['sam-introduction', 'sam-asks-name']) {
+    const opening = dialogues.find((dialogue) => dialogue.id === id);
+    const location = 'chapter=home path=story-greet-sam step=' + id;
+    if (
+      !opening ||
+      !opening.choices.some((choice) =>
+        choice.effects.some((effect) => effect.type === 'encounter' && effect.id === 'greet-sam'),
+      )
+    ) {
+      issues.push(location + ' Missing greeting entry / Falta la entrada al saludo');
+    } else {
+      issues.push(
+        ...checkReviewedTravelContent(
+          reviewedHomeLocal,
+          id,
+          {
+            text: opening.text,
+            line: opening.line,
+            choices: opening.choices.filter(
+              (choice) => !choice.supplemental && !choice.recommendation,
+            ),
+          },
+          location,
+        ),
+      );
+    }
+  }
   const actualTeaching = new Set<string>();
   const actualHomeExercises = new Set<string>();
   const taughtBeforeReview = new Map<string, ReadonlySet<string>>();
@@ -302,6 +336,20 @@ export function inspectPublishedPrerequisites(
     for (const step of mission.steps) {
       const location = `chapter=${chapterId} lesson=${id} step=${step.id}`;
       issues.push(...checkReviewedTravelContent(reviewedHomeSteps, step.id, step, location));
+      if (step.type === 'dialogue' && step.reply) {
+        const requires = authoredEntry(homeExercises, step.id);
+        actualHomeExercises.add(step.id);
+        if (
+          !requires?.length ||
+          !requires.some(
+            ({ form }) =>
+              form && canonicalText(form) === canonicalText(step.reply!.replace(/[!.]+$/, '')),
+          )
+        )
+          issues.push(location + ' Missing reply dependency / Falta el requisito de la respuesta');
+        else stagesByStep.set(step.id, { id: step.id, type: 'exercise', mode: 'guided', requires });
+        continue;
+      }
       if (step.type === 'dialogue') {
         stagesByStep.set(step.id, { id: step.id, type: 'preview', text: step.text });
         continue;
@@ -313,7 +361,8 @@ export function inspectPublishedPrerequisites(
           issues.push(`${location} Falta anotación de enseñanza / Missing teaching annotation`);
           continue;
         }
-        const vocabulary = mission.vocabulary.map(
+        const words = travelStepVocabulary(mission, step);
+        const vocabulary = words.map(
           ({ term, meaning, explanation }) => `${term} ${meaning} ${explanation}`,
         );
         const examples = step.examples.map(({ en, es }) => `${en} ${es}`);
@@ -349,19 +398,17 @@ export function inspectPublishedPrerequisites(
           ),
         );
         if (step.storyPrompt) {
-          const storyWords = mission.vocabulary.map((word) => word.storyPrompt?.text ?? '');
+          const storyWords = words.map((word) => word.storyPrompt?.text ?? '');
           const shown = [step.storyPrompt.text, ...vocabulary, ...storyWords, ...examples].join(
             '\n',
           );
-          const evidence =
-            'storyEvidence' in annotated ? annotated.storyEvidence : annotated.evidence;
           storyStagesByStep.set(
             step.id,
             instruction(
               `${step.id}-story`,
               step.storyPrompt.text,
               shown,
-              evidence,
+              annotated.evidence,
               location + ' path=story',
             ),
           );
@@ -424,11 +471,13 @@ export function inspectPublishedPrerequisites(
         } else if (stage.type === 'exercise') {
           const concept = exerciseConcepts.get(stage.id);
           if (!concept) continue;
-          const previous = taughtBeforeReview.get(concept);
-          taughtBeforeReview.set(
-            concept,
-            new Set([...seenTeaching].filter((known) => !previous || previous.has(known))),
-          );
+          for (const key of [concept, stage.id]) {
+            const previous = taughtBeforeReview.get(key);
+            taughtBeforeReview.set(
+              key,
+              new Set([...seenTeaching].filter((known) => !previous || previous.has(known))),
+            );
+          }
           statistics.travelAdaptivePaths++;
         }
       }
@@ -520,7 +569,8 @@ export function inspectPublishedPrerequisites(
       continue;
     }
     reviewIds.add(exercise.id);
-    const taught = taughtBeforeReview.get(exercise.learning?.conceptId ?? '');
+    const origin = authoredEntry(homeReviewOrigins, exercise.id);
+    const taught = taughtBeforeReview.get(origin ?? exercise.learning?.conceptId ?? '');
     for (const target of requires) {
       if (!taught?.has(referenceKey(target)))
         issues.push(

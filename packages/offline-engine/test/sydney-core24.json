@@ -1,0 +1,484 @@
+[
+  {
+    "event": {
+      "id": "phase2-1012",
+      "source": "study",
+      "materialId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-closure",
+      "materialVersion": "australia:24",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-closure",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "context_mismatch",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.closure",
+          "dimension": "writing"
+        }
+      ],
+      "error": "risk_probability",
+      "errors": [
+        "risk_source",
+        "risk_scope",
+        "risk_probability",
+        "risk_time",
+        "risk_location",
+        "risk_status",
+        "risk_inference",
+        "risk_evidence"
+      ],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"phase2-1012\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-closure\",\"answer\":{\"text\":\"The exposed section might be closed.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "context_mismatch",
+        "feedbackEs": "Distingue una posibilidad de un pronóstico probable y de un hecho confirmado. Precisa qué parte está cerrada. Puedes citar la fuente. El cierre ya está confirmado.",
+        "acceptedAnswer": "The exposed section is closed.",
+        "errorType": "risk_probability",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "phase2-1013",
+      "source": "study",
+      "materialId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-closure",
+      "materialVersion": "australia:24",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-closure",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "target",
+      "aids": ["hint", "retry", "answer_shown"],
+      "retry": true,
+      "independent": false,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.closure",
+          "dimension": "writing"
+        }
+      ],
+      "errors": [
+        "risk_source",
+        "risk_scope",
+        "risk_probability",
+        "risk_time",
+        "risk_location",
+        "risk_status",
+        "risk_inference",
+        "risk_evidence"
+      ],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"phase2-1013\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-closure\",\"answer\":{\"text\":\"The exposed part of the trail has been closed.\"},\"hintUsed\":true}",
+      "result": {
+        "correct": true,
+        "outcome": "target",
+        "feedbackEs": "¡Muy bien! Precisa qué parte está cerrada. Puedes citar la fuente. El cierre ya está confirmado.",
+        "acceptedAnswer": "The exposed section is closed.",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "phase2-1014",
+      "source": "study",
+      "materialId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-gusts",
+      "materialVersion": "australia:24",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-gusts",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "context_mismatch",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.gusts",
+          "dimension": "writing"
+        }
+      ],
+      "error": "risk_probability",
+      "errors": [
+        "risk_source",
+        "risk_scope",
+        "risk_probability",
+        "risk_time",
+        "risk_location",
+        "risk_status",
+        "risk_inference",
+        "risk_evidence"
+      ],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"phase2-1014\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-gusts\",\"answer\":{\"text\":\"Gusts will definitely occur at eleven.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "context_mismatch",
+        "feedbackEs": "Distingue una posibilidad de un pronóstico probable y de un hecho confirmado. Mantén la hora y expresa posibilidad con may, might o could.",
+        "acceptedAnswer": "There could be gusts at eleven.",
+        "errorType": "risk_probability",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "phase2-1015",
+      "source": "study",
+      "materialId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-gusts",
+      "materialVersion": "australia:24",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-gusts",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "target",
+      "aids": ["hint", "retry", "answer_shown"],
+      "retry": true,
+      "independent": false,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.gusts",
+          "dimension": "writing"
+        }
+      ],
+      "errors": [
+        "risk_source",
+        "risk_scope",
+        "risk_probability",
+        "risk_time",
+        "risk_location",
+        "risk_status",
+        "risk_inference",
+        "risk_evidence"
+      ],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"phase2-1015\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-gusts\",\"answer\":{\"text\":\"At eleven, gusts may occur in Sydney.\"},\"hintUsed\":true}",
+      "result": {
+        "correct": true,
+        "outcome": "target",
+        "feedbackEs": "¡Muy bien! Mantén la hora y expresa posibilidad con may, might o could.",
+        "acceptedAnswer": "There could be gusts at eleven.",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "phase2-1016",
+      "source": "study",
+      "materialId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-unknown",
+      "materialVersion": "australia:24",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-unknown",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "context_mismatch",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.unknown",
+          "dimension": "writing"
+        }
+      ],
+      "error": "risk_inference",
+      "errors": [
+        "risk_source",
+        "risk_scope",
+        "risk_probability",
+        "risk_time",
+        "risk_location",
+        "risk_status",
+        "risk_inference",
+        "risk_evidence"
+      ],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"phase2-1016\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-unknown\",\"answer\":{\"text\":\"The ferry is definitely running.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "context_mismatch",
+        "feedbackEs": "No des por hecho lo que todavía no se confirmó. Tampoco deduzcas que se canceló. Indica qué falta comprobar. Un estado desconocido no confirma una suspensión.",
+        "acceptedAnswer": "The ferry might still be running.",
+        "errorType": "risk_inference",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "phase2-1017",
+      "source": "study",
+      "materialId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-unknown",
+      "materialVersion": "australia:24",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-unknown",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "target",
+      "aids": ["hint", "retry", "answer_shown"],
+      "retry": true,
+      "independent": false,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.unknown",
+          "dimension": "writing"
+        }
+      ],
+      "errors": [
+        "risk_source",
+        "risk_scope",
+        "risk_probability",
+        "risk_time",
+        "risk_location",
+        "risk_status",
+        "risk_inference",
+        "risk_evidence"
+      ],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"phase2-1017\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-unknown\",\"answer\":{\"text\":\"The harbor ferry from Circular Quay could be operating.\"},\"hintUsed\":true}",
+      "result": {
+        "correct": true,
+        "outcome": "target",
+        "feedbackEs": "¡Muy bien! Indica qué falta comprobar. Un estado desconocido no confirma una suspensión.",
+        "acceptedAnswer": "The ferry might still be running.",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "phase2-1018",
+      "source": "study",
+      "materialId": "lq-hobart-risk.certainty",
+      "exerciseId": "sydney-update",
+      "materialVersion": "australia:24",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-update",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "target",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.update",
+          "dimension": "writing"
+        }
+      ],
+      "errors": [
+        "risk_source",
+        "risk_scope",
+        "risk_probability",
+        "risk_time",
+        "risk_location",
+        "risk_status",
+        "risk_inference",
+        "risk_evidence"
+      ],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"phase2-1018\",\"lessonId\":\"lq-hobart-risk.certainty\",\"exerciseId\":\"sydney-update\",\"answer\":{\"text\":\"There could be gusts at eleven. The exposed section is closed. The ferry might still be running.\"},\"hintUsed\":false}",
+      "result": {
+        "correct": true,
+        "outcome": "target",
+        "feedbackEs": "¡Muy bien! Reúne los tres datos en un mensaje. No presentes las ráfagas como seguras ni el servicio como cancelado.",
+        "acceptedAnswer": "The exposed section is closed. There could be gusts at eleven. The ferry might still be running.",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "phase2-1030",
+      "source": "study",
+      "materialId": "lq-hobart-risk.concede",
+      "exerciseId": "sydney-follow",
+      "materialVersion": "australia:24",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-follow",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "incorrect",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.follow",
+          "dimension": "grammar_production"
+        }
+      ],
+      "error": "question_order",
+      "errors": ["question_order", "risk_scope", "risk_status"],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"phase2-1030\",\"lessonId\":\"lq-hobart-risk.concede\",\"exerciseId\":\"sydney-follow\",\"answer\":{\"text\":\"Could you tell me whether is the exposed section still closed?\"},\"hintUsed\":false}",
+      "result": {
+        "correct": false,
+        "outcome": "incorrect",
+        "feedbackEs": "Buen intento. Puedes volver a intentarlo. Después de if o whether, coloca el sujeto antes de is. Pregunta a la guía por el estado actual. Después de whether usa sujeto y verbo.",
+        "acceptedAnswer": "Is the exposed section still closed?",
+        "errorType": "question_order",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "phase2-1031",
+      "source": "remediation",
+      "materialId": "lq-hobart-risk.concede",
+      "exerciseId": "sydney-follow-guided",
+      "materialVersion": "australia:24",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-follow-guided",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "target",
+      "aids": ["guided"],
+      "retry": false,
+      "independent": false,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.follow",
+          "dimension": "writing"
+        },
+        {
+          "targetId": "pattern.sydney.follow",
+          "dimension": "grammar_production"
+        }
+      ],
+      "errors": ["question_order"],
+      "remediates": ["question_order"],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"phase2-1031\",\"lessonId\":\"lq-hobart-risk.concede\",\"exerciseId\":\"sydney-follow-guided\",\"answer\":{\"text\":\"Could you tell me whether the bridge is still closed?\"},\"hintUsed\":true}",
+      "result": {
+        "correct": true,
+        "outcome": "target",
+        "feedbackEs": "¡Muy bien! Pregunta a la guía por el estado actual. Después de whether usa sujeto y verbo.",
+        "acceptedAnswer": "Is the bridge still closed?",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "phase2-1032",
+      "source": "remediation",
+      "materialId": "lq-hobart-risk.concede",
+      "exerciseId": "sydney-follow-confirm",
+      "materialVersion": "australia:24",
+      "timestamp": 1797660000000,
+      "contextId": "sydney-follow-confirm",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "target",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.follow",
+          "dimension": "writing"
+        },
+        {
+          "targetId": "pattern.sydney.follow",
+          "dimension": "grammar_production"
+        }
+      ],
+      "errors": ["question_order"],
+      "remediates": ["question_order"],
+      "transfer": false
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"phase2-1032\",\"lessonId\":\"lq-hobart-risk.concede\",\"exerciseId\":\"sydney-follow-confirm\",\"answer\":{\"text\":\"Is the beach still closed?\"},\"hintUsed\":false}",
+      "result": {
+        "correct": true,
+        "outcome": "target",
+        "feedbackEs": "¡Muy bien! Pregunta a la guía por el estado actual. Después de whether usa sujeto y verbo.",
+        "acceptedAnswer": "Is the beach still closed?",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  },
+  {
+    "event": {
+      "id": "phase2-1033",
+      "source": "review",
+      "materialId": "lq-hobart-risk.concede",
+      "exerciseId": "sydney-follow-later",
+      "materialVersion": "australia:24",
+      "timestamp": 1798351200000,
+      "contextId": "sydney-follow-later",
+      "format": "short_text",
+      "activity": "answer",
+      "outcome": "target",
+      "aids": [],
+      "retry": false,
+      "independent": true,
+      "targets": [
+        {
+          "targetId": "pattern.sydney.follow",
+          "dimension": "writing"
+        },
+        {
+          "targetId": "pattern.sydney.follow",
+          "dimension": "grammar_production"
+        }
+      ],
+      "errors": ["question_order", "risk_scope", "risk_status"],
+      "remediates": ["question_order", "risk_scope", "risk_status"],
+      "transfer": true
+    },
+    "attempt": {
+      "fingerprint": "{\"clientAttemptId\":\"phase2-1033\",\"lessonId\":\"lq-hobart-risk.concede\",\"exerciseId\":\"sydney-follow-later\",\"answer\":{\"text\":\"Is the park still closed?\"},\"hintUsed\":false}",
+      "result": {
+        "correct": true,
+        "outcome": "target",
+        "feedbackEs": "¡Muy bien! Pregunta a la guía por el estado actual. Después de whether usa sujeto y verbo.",
+        "acceptedAnswer": "Is the park still closed?",
+        "xpAwarded": 0,
+        "pending": false
+      }
+    }
+  }
+]

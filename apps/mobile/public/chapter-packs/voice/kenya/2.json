@@ -1,0 +1,161 @@
+{
+  "format": "lingoquest-voice-pack",
+  "schemaVersion": 1,
+  "id": "kenya",
+  "revision": 2,
+  "profileVersion": "kokoro-production-v1",
+  "compatibleChapters": {
+    "kenya": [
+      6
+    ]
+  },
+  "assets": {
+    "voice.kenya.wanjiku.us.v1.lesson-dialogue.9a509c33868fb77e99bd5c380784df46": {
+      "text": "We need someone at the registration desk by eight thirty. David, can you cover it?",
+      "profileId": "kenya.wanjiku.us.v1",
+      "characterId": "kenya.wanjiku",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "b23eca26afbb39e0036d20257b1a628fe36bade05ac2ceb051ff84280399e857",
+      "sizeBytes": 32112
+    },
+    "voice.kenya.david.gb.v1.lesson-dialogue.740ed399fd6fa92b8e054abea2e4916d": {
+      "text": "I can take over at ten, provided someone else handles the early arrivals.",
+      "profileId": "kenya.david.gb.v1",
+      "characterId": "kenya.david",
+      "locale": "en-GB",
+      "accent": "en-GB",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "d7ffe2889fee9f5e5fc7412c585b1881c1f1526221acc886081f73c8afeef086",
+      "sizeBytes": 28512
+    },
+    "voice.kenya.amina.gb.v1.lesson-dialogue.353232924086e03c668e87bea822b326": {
+      "text": "I can cover the desk until ten if David emails me the sign-in sheet by Friday afternoon.",
+      "profileId": "kenya.amina.gb.v1",
+      "characterId": "kenya.amina",
+      "locale": "en-GB",
+      "accent": "en-GB",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "122e4ca92751a8a10784bc5ce624b66e722af274365804261af9f69990b8e901",
+      "sizeBytes": 31824
+    },
+    "voice.kenya.wanjiku.us.v1.lesson-dialogue.d67f164ea5474a13fa7f517203a16242": {
+      "text": "Agreed. Amina will open the desk, David will relieve her at ten, and the sheet will be sent by Friday afternoon.",
+      "profileId": "kenya.wanjiku.us.v1",
+      "characterId": "kenya.wanjiku",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "lesson-dialogue",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "d0ad1df4f2d068171e349075e2f6b847ee85c7700aa72c9a0551b75a6af97cb6",
+      "sizeBytes": 36864
+    },
+    "voice.narrator.us.v1.travel-vocabulary.c845389475feea4fbf0d5695a7cc389b": {
+      "text": "take over",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "85d64c6f54f93b58c371ceb198a68274cbf5247f40ef9a7a3715d65ab9c359c4",
+      "sizeBytes": 4896
+    },
+    "voice.narrator.us.v1.travel-vocabulary.178e67e2ac55eb8d8ab59076dbc06483": {
+      "text": "early arrivals",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "e944b766154afdc1a7bf9b680feff7e36b58a0026bc6a14936a5d89b8227131c",
+      "sizeBytes": 6624
+    },
+    "voice.narrator.us.v1.travel-vocabulary.a0584998db720997e4fc5f240b556ac7": {
+      "text": "sign-in sheet",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "fc0768aab373f7b76d76c1f1875feb2be7d563d9dc988dc43ccf0a1605c86038",
+      "sizeBytes": 5904
+    },
+    "voice.narrator.us.v1.travel-vocabulary.2315b7472af1f3396056ed5439991816": {
+      "text": "deadline",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "travel-vocabulary",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "29db17fc01c3d22dce81755a2662101e02ce1cd602d3f0b1b352b27877cd2b2f",
+      "sizeBytes": 4608
+    },
+    "voice.narrator.us.v1.pronunciation.fbeebbfeb600b04ea07ca7fc84d32ddf": {
+      "text": "I can open the registration desk provided David sends me the sign-in sheet by Friday afternoon. Can you confirm that David will still take over at ten?",
+      "profileId": "narrator.us.v1",
+      "characterId": "narrator",
+      "locale": "en-US",
+      "accent": "en-US",
+      "purpose": "pronunciation",
+      "modelVersion": "1.0-int8",
+      "lexiconVersion": "en.v1",
+      "engine": "kokoro-onnx",
+      "sha256": "71c5ae843a6c2bf79f150875d003a035b733ed2c6534c5f4194de63e5a1a0290",
+      "sizeBytes": 58320
+    }
+  },
+  "aliases": {
+    "kenya": {
+      "We need someone at the registration desk by eight thirty. David, can you cover it?": "voice.kenya.wanjiku.us.v1.lesson-dialogue.9a509c33868fb77e99bd5c380784df46",
+      "I can take over at ten, provided someone else handles the early arrivals.": "voice.kenya.david.gb.v1.lesson-dialogue.740ed399fd6fa92b8e054abea2e4916d",
+      "I can cover the desk until ten if David emails me the sign-in sheet by Friday afternoon.": "voice.kenya.amina.gb.v1.lesson-dialogue.353232924086e03c668e87bea822b326",
+      "Agreed. Amina will open the desk, David will relieve her at ten, and the sheet will be sent by Friday afternoon.": "voice.kenya.wanjiku.us.v1.lesson-dialogue.d67f164ea5474a13fa7f517203a16242",
+      "take over": "voice.narrator.us.v1.travel-vocabulary.c845389475feea4fbf0d5695a7cc389b",
+      "early arrivals": "voice.narrator.us.v1.travel-vocabulary.178e67e2ac55eb8d8ab59076dbc06483",
+      "sign-in sheet": "voice.narrator.us.v1.travel-vocabulary.a0584998db720997e4fc5f240b556ac7",
+      "deadline": "voice.narrator.us.v1.travel-vocabulary.2315b7472af1f3396056ed5439991816",
+      "I can open the registration desk provided David sends me the sign-in sheet by Friday afternoon. Can you confirm that David will still take over at ten?": "voice.narrator.us.v1.pronunciation.fbeebbfeb600b04ea07ca7fc84d32ddf"
+    }
+  },
+  "chunks": [
+    {
+      "assets": [
+        "122e4ca92751a8a10784bc5ce624b66e722af274365804261af9f69990b8e901",
+        "29db17fc01c3d22dce81755a2662101e02ce1cd602d3f0b1b352b27877cd2b2f",
+        "71c5ae843a6c2bf79f150875d003a035b733ed2c6534c5f4194de63e5a1a0290",
+        "85d64c6f54f93b58c371ceb198a68274cbf5247f40ef9a7a3715d65ab9c359c4",
+        "b23eca26afbb39e0036d20257b1a628fe36bade05ac2ceb051ff84280399e857",
+        "d0ad1df4f2d068171e349075e2f6b847ee85c7700aa72c9a0551b75a6af97cb6",
+        "d7ffe2889fee9f5e5fc7412c585b1881c1f1526221acc886081f73c8afeef086",
+        "e944b766154afdc1a7bf9b680feff7e36b58a0026bc6a14936a5d89b8227131c",
+        "fc0768aab373f7b76d76c1f1875feb2be7d563d9dc988dc43ccf0a1605c86038"
+      ],
+      "sha256": "3c3ed5d20cd75520b141eb7fb7211235442539571843ccaf5f60c6dcd21cd05b",
+      "sizeBytes": 209664
+    }
+  ]
+}

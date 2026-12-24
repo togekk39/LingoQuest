@@ -116,13 +116,13 @@ test('a Study explanation hidden in Story cannot cover a missing visible introdu
   const content = published();
   const intro = content.missions
     .find(({ id }) => id === 'hello')
-    ?.steps.find(({ id }) => id === 'hello_teach');
+    ?.steps.find(({ id }) => id === 'hello_am');
   assert.ok(intro?.type === 'teach' && intro.storyPrompt);
   intro.storyPrompt.text = 'Ahora te presentas ante Sam.';
   const { issues } = inspectPublishedPrerequisites(content);
   assert.ok(
     issues.some((issue) =>
-      /path=story-greet-sam exercise=travel_hello_build missing=home\.intro-agreement/.test(issue),
+      /path=story-greet-sam exercise=travel_hello_build missing=home\.am\[am\]/.test(issue),
     ),
   );
   assert.ok(
@@ -132,6 +132,25 @@ test('a Study explanation hidden in Story cannot cover a missing visible introdu
       ),
     ),
   );
+});
+
+test('removing am blocks the first blank and the sentence in both plaza paths', () => {
+  const content = published();
+  const mission = content.missions.find(({ id }) => id === 'hello')!;
+  mission.steps.splice(
+    mission.steps.findIndex((step) => step.id === 'hello_am'),
+    1,
+  );
+  const { issues } = inspectPublishedPrerequisites(content);
+  for (const path of ['direct-study', 'story-greet-sam']) {
+    for (const exercise of ['travel_hello_am', 'travel_hello_build']) {
+      const expected = `lesson=published.home.hello path=${path} exercise=${exercise} missing=home.am[am]`;
+      assert.ok(
+        issues.some((issue) => issue.includes(expected)),
+        expected,
+      );
+    }
+  }
 });
 
 test('the actual chapter reader fails when a question is moved before teaching', () => {

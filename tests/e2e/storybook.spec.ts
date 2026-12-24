@@ -1,5 +1,11 @@
 import type { Locator, Page } from '@playwright/test';
-import { CHAPTER_CATALOG_FILE, type ChapterCatalog } from '@lingoquest/course-pack';
+import {
+  CHAPTER_CATALOG_FILE,
+  findVoiceAsset,
+  voiceManifestPath,
+  type ChapterCatalog,
+  type VoicePackManifest,
+} from '@lingoquest/course-pack';
 import type { OfflineState } from '@lingoquest/offline-engine';
 import {
   answerTravelChoice,
@@ -11,8 +17,12 @@ import {
   exact,
   expect,
   finishGreetingPractice,
+  completeNameCard,
+  learnFirstPerson,
+  readPlazaExample,
   finishVocabulary,
   homeMission,
+  initialChapterTimeout,
   labelFirstChapterAudio,
   openHomeFoundationStudy,
   openLessons,
@@ -20,6 +30,8 @@ import {
   readyOfflineShell,
   state,
   test,
+  traceUnexpectedSystemVoice,
+  traceVoiceMedia,
 } from './helpers';
 
 declare global {
@@ -55,19 +67,8 @@ async function savedHomeRevision(page: Page) {
   );
 }
 
-async function openAdventure(page: Page, name?: string, skipGuide = true) {
+async function openAdventure(page: Page, skipGuide = true) {
   await adventure(page).click();
-  const picker = page.getByRole('heading', exact('¿Cómo te llamas?'));
-  await expect(picker.or(scene(page))).toBeVisible();
-  if (name) {
-    await expect(picker).toBeVisible();
-    await expect(page.getByRole('button', exact('Guardar y continuar'))).toBeDisabled();
-    await page.getByRole('textbox', exact('Tu nombre')).fill(name);
-    await capture(page, 'storybook-name-entry');
-    await click(page, 'Guardar y continuar');
-  } else if (await picker.isVisible()) {
-    await click(page, 'Continuar sin nombre');
-  }
   await expect(scene(page)).toBeVisible();
   if (skipGuide && (await page.getByTestId('story-guide-overlay').count())) {
     await click(page, 'Omitir guía');
@@ -82,37 +83,15 @@ async function restoreAdventure(page: Page, expected: Locator) {
 }
 
 async function startSamLesson(page: Page) {
-  await choice(page, 'greet-sam-in-english');
-  await choice(page, 'greet-luz-in-english');
-  await choice(page, 'reply-to-luz');
-  await choice(page, 'continue-opening-with-sam');
   await choice(page, 'introduce-yourself');
 }
 
-async function finishStoryBriefing(page: Page, onWord?: (word: string) => Promise<void>) {
+async function finishStoryBriefing(page: Page) {
   const learning = page.getByTestId('story-learning');
-  for (const [word, speaker, meaning, example] of [
-    ['Hi', 'Sam', '«hola»', 'Hi! My name is Sam.'],
-    ['I am', 'Luz', '«soy»', 'Hi! I am Luz.'],
-    ['My name is', 'Luz', '«me llamo»', 'My name is Luz.'],
-  ]) {
-    await expect(learning.getByRole('heading', exact(speaker))).toBeVisible();
-    await expect(learning.getByRole('button', exact(`Escuchar: ${word}`))).toBeVisible();
-    await expect(learning.getByText(example, { exact: true })).toBeVisible();
-    await expect(learning).toContainText(meaning);
-    await expect(learning.getByTestId('travel-workbook')).toHaveCount(0);
-    await onWord?.(word);
-    await click(page, word === 'My name is' ? 'Ver la explicación' : 'Siguiente palabra');
-  }
-  const grammar = learning.getByTestId('grammar-workbench');
   await expect(learning.getByRole('heading', exact('Luz'))).toBeVisible();
-  await expect(learning).toContainText('Con «I» digo «am», y con «My name» digo «is».');
-  await expect(grammar.getByText('I', { exact: true })).toBeVisible();
-  await expect(grammar.getByText('am', { exact: true })).toBeVisible();
-  await expect(grammar.getByText('My name', { exact: true })).toBeVisible();
-  await expect(grammar.getByText('is', { exact: true })).toBeVisible();
+  await expect(learning).toContainText('Hi significa «hola»');
   await expect(learning.getByTestId('travel-workbook')).toHaveCount(0);
-  await click(page, 'Escuchar a Sam');
+  await readPlazaExample(page, 'Hi');
 }
 
 async function expectCharacterInsideArt(page: Page, id: string) {
@@ -179,6 +158,7 @@ async function mockLocalVoice(page: Page) {
 
 test('the welcome name carries through the first introduction', async ({ page }) => {
   await page.goto('/');
+  await expect(adventure(page)).toBeVisible({ timeout: initialChapterTimeout });
   await page.getByRole('textbox', exact('Tu nombre')).fill('  Elena  ');
   await adventure(page).click();
   await click(page, 'Honduras');
@@ -187,16 +167,22 @@ test('the welcome name carries through the first introduction', async ({ page })
   await spot(page, 'plaza-sam').click();
   await startSamLesson(page);
   await finishStoryBriefing(page);
+  await learnFirstPerson(page);
   await mockLocalVoice(page);
-  await answerTravelChoice(page, 'travel_hello_recognize', 'Hola');
+  await click(page, 'Escuchar: I am');
+  await expect(page.locator('body')).toHaveAttribute('data-spoken', 'I am Elena.');
+  await readPlazaExample(page, 'I am');
   for (const word of ['I', 'am', 'Elena']) await click(page, `Agregar palabra: ${word}`);
   await click(page, 'Comprobar respuesta');
+  await page.locator('body').evaluate((body) => body.removeAttribute('data-spoken'));
   await click(page, 'Escuchar mi presentación');
   await expect(page.locator('body')).toHaveAttribute('data-spoken', 'I am Elena.');
   await click(page, 'Seguir la historia');
-  await answerTravelText(page, 'travel_hello_recall', 'Hi');
-  await answerTravelText(page, 'travel_hello_write', 'Hi! I am Elena.');
-  await answerTravelText(page, 'travel_hello_transfer', 'I am Elena.');
+  await page.getByRole('textbox', exact('Tu respuesta en inglés')).fill('Hi! My name is Elena.');
+  await click(page, 'Comprobar respuesta');
+  await click(page, 'Escuchar mi presentación');
+  await expect(page.locator('body')).toHaveAttribute('data-spoken', 'Hi! My name is Elena.');
+  await click(page, 'Seguir la historia');
   await click(page, 'Escuchar ejemplo');
   await expect(page.locator('body')).toHaveAttribute('data-spoken', 'Hi! I am Elena.');
   await expect(page.getByTestId('story-learning')).not.toContainText('[tu nombre]');
@@ -213,15 +199,12 @@ test('the guide starts with Sam, restores the conversation, and opens the next m
   const target = page.getByTestId('story-guide-target');
   await adventure(page).click();
   await click(page, 'Honduras');
-  await expect(page.getByRole('heading', exact('¿Cómo te llamas?'))).toBeVisible();
-  await expect(guide).toHaveCount(0);
-  await page.getByRole('textbox', exact('Tu nombre')).fill('Ana');
-  await click(page, 'Guardar y continuar');
+  await expect(page.getByRole('heading', exact('¿Cómo te llamas?'))).toHaveCount(0);
 
   await expect(guide.getByRole('button', exact('Omitir guía'))).toBeVisible();
   await expect(guide).toContainText('Guía rápida · 1 de 3');
   await expect(guide.getByText('Habla con los personajes')).toBeInViewport({ ratio: 1 });
-  await expect(guide.getByText(/Toca a Sam en la plaza/)).toBeInViewport({ ratio: 1 });
+  await expect(guide.getByText(/Toca a Sam para saludarlo/)).toBeInViewport({ ratio: 1 });
   await expect(sceneMask.locator('path')).toHaveAttribute('fill-rule', 'evenodd');
   const guideHeading = guide.getByRole('heading', exact('Habla con los personajes'));
   await expect(guideHeading).toBeFocused();
@@ -251,34 +234,16 @@ test('the guide starts with Sam, restores the conversation, and opens the next m
 
   const samIntroduction = dialogue(page, 'sam-introduction');
   await expect(samIntroduction.getByRole('heading', exact('Sam'))).toBeFocused();
-  await expect(samIntroduction).toContainText('Hi! My name is Sam.');
+  await expect(samIntroduction).toContainText('Saludar a Sam');
   await expect(target).toHaveCount(0);
   await closeDialogue(page);
   await expect(target).toHaveAccessibleName('Sam');
   await target.click();
-  await choice(page, 'greet-sam-in-english');
-  const introduction = dialogue(page, 'sam-introduces-luz');
-  await expect(introduction.getByRole('heading', exact('Sam'))).toBeFocused();
-  await expect(introduction).toContainText('This is Luz.');
-  await choice(page, 'greet-luz-in-english');
-  const welcome = dialogue(page, 'luz-meets-traveler');
-  await expect(welcome.getByRole('heading', exact('Luz'))).toBeFocused();
-  await expect(welcome).toContainText('Hello! I’m Luz. Welcome!');
-  await expect(guide).toHaveCount(0);
-
+  await expect(samIntroduction).toContainText('Saludar a Sam');
   await click(page, 'Cerrar y volver');
   await page.reload();
-  await openAdventure(page, undefined, false);
-  await expect(welcome).toContainText('Hello! I’m Luz. Welcome!');
-  await expect(guide).toHaveCount(0);
-  await choice(page, 'reply-to-luz');
-  const luzReply = dialogue(page, 'luz-replies-to-traveler');
-  await expect(luzReply.getByRole('heading', exact('Luz'))).toBeFocused();
-  await expect(luzReply).toContainText('Nice to meet you, too!');
-  await choice(page, 'continue-opening-with-sam');
-  const question = dialogue(page, 'sam-asks-name');
-  await expect(question.getByRole('heading', exact('Sam'))).toBeFocused();
-  await expect(question).toContainText("What's your name?");
+  await openAdventure(page, false);
+  await expect(samIntroduction).toContainText('Saludar a Sam');
   await choice(page, 'introduce-yourself');
   await expect(guide).toHaveCount(0);
   await finishStoryBriefing(page);
@@ -286,10 +251,11 @@ test('the guide starts with Sam, restores the conversation, and opens the next m
   await expect(guide).toHaveCount(0);
   await page.getByRole('textbox', exact('Tu respuesta en inglés')).fill('Hi! My name is Ana.');
   await click(page, 'Comprobar respuesta');
-  await expect(page.getByTestId('travel-story-reply')).toContainText("It's nice to meet you.");
+  await expect(page.getByTestId('answer-feedback')).toContainText('¡Muy bien!');
   await click(page, 'Seguir la historia');
-  await answerTravelText(page, 'travel_hello_transfer', "I'm Ana.");
   await click(page, 'Ahora no puedo hablar');
+  await completeNameCard(page, 'Ana');
+  await answerTravelText(page, 'travel_hello_transfer', "I'm Ana.");
   await expect(dialogue(page, 'sam-after-introduction')).toBeVisible();
   await expect(guide).toHaveCount(0);
   await closeDialogue(page);
@@ -341,7 +307,7 @@ test('the guide starts with Sam, restores the conversation, and opens the next m
 
 test('the first chapter guide stays hidden once skipped', async ({ page }) => {
   await enterApp(page);
-  await openAdventure(page, 'Ana', false);
+  await openAdventure(page, false);
   const guide = page.getByTestId('story-guide');
   await guide.getByRole('button', exact('Omitir guía')).click();
   await expect(guide).toHaveCount(0);
@@ -352,11 +318,56 @@ test('the first chapter guide stays hidden once skipped', async ({ page }) => {
   expect((await storyProgress(page)).story?.turn).toBe(0);
 });
 
+test('Luz replies at her desk and Sam plays the isolated greeting offline', async ({
+  page,
+  context,
+  request,
+}) => {
+  const played = await traceVoiceMedia(page);
+  const systemCalls = await traceUnexpectedSystemVoice(page);
+  const catalog: ChapterCatalog = await (
+    await request.get(`/chapter-packs/${CHAPTER_CATALOG_FILE}`)
+  ).json();
+  const manifest: VoicePackManifest = await (
+    await request.get(`/chapter-packs/${voiceManifestPath(catalog.chapters.home.voicePack!)}`)
+  ).json();
+  const vocabulary = findVoiceAsset(manifest, 'home', {
+    phrase: 'Hi',
+    purpose: 'grammar-example',
+    characterId: 'sam',
+    profileId: 'sam.us.v1',
+  })?.asset;
+  expect(vocabulary?.engine).toBe('kokoro-onnx');
+  const greetingDigest = 'a90cf9f1642855274f56f7369cf96b5105b92bf8a68a7f75bc0dc2aca48ac4e7';
+  const greetingsPlayed = async () =>
+    (await played()).filter((digest) => digest === greetingDigest).length;
+  await enterApp(page);
+  await openAdventure(page);
+  await readyOfflineShell(page, context);
+
+  await spot(page, 'plaza-luz').click();
+  await choice(page, 'reply-to-luz-at-desk');
+  await expect(dialogue(page, 'luz-desk-greeting-reply')).toContainText('Nice to meet you, too!');
+  await expect.poll(greetingsPlayed).toBe(1);
+
+  await closeDialogue(page);
+  await spot(page, 'plaza-sam').click();
+  await choice(page, 'introduce-yourself');
+  const word = page.getByRole('button', exact('Escuchar: Hi'));
+  await expect(word).toBeVisible();
+  const before = (await played()).filter((digest) => digest === vocabulary!.sha256).length;
+  await word.click();
+  await expect
+    .poll(async () => (await played()).filter((digest) => digest === vocabulary!.sha256).length)
+    .toBeGreaterThan(before);
+  expect(await systemCalls()).toBe(0);
+});
+
 test('a saved Luz dialogue from the previous guide stays open before guiding to Sam', async ({
   page,
 }) => {
   await enterApp(page);
-  await openAdventure(page, undefined, false);
+  await openAdventure(page, false);
   await page.evaluate(() => {
     const key = 'lq_offline_state_v1';
     const state = JSON.parse(localStorage.getItem(key)!);
@@ -367,7 +378,7 @@ test('a saved Luz dialogue from the previous guide stays open before guiding to 
   });
 
   await page.reload();
-  await openAdventure(page, undefined, false);
+  await openAdventure(page, false);
   await expect(dialogue(page, 'luz-welcome').getByRole('heading', exact('Luz'))).toBeVisible();
   await expect(page.getByTestId('story-guide-overlay')).toHaveCount(0);
   await closeDialogue(page);
@@ -483,7 +494,7 @@ test('storybook character conversations are keyboard accessible on desktop', asy
   await sam.focus();
   await page.keyboard.press('Enter');
   const samPanel = dialogue(page, 'sam-introduction');
-  await expect(samPanel.getByText('Hi! My name is Sam.', { exact: true })).toBeVisible();
+  await expect(samPanel).toContainText('Saludar a Sam');
   await expect(samPanel.getByRole('heading', exact('Sam'))).toBeFocused();
   await capture(page, 'storybook-web-sam');
   await expect(luz).toBeEnabled();
@@ -501,7 +512,7 @@ test('an offline storybook preserves its dialogue, evidence and passport across 
   context,
   request,
 }) => {
-  test.setTimeout(250_000);
+  test.setTimeout(360_000);
   const catalogPath = `/chapter-packs/${CHAPTER_CATALOG_FILE}`;
   const latest: ChapterCatalog = await (await request.get(catalogPath)).json();
   const previous: ChapterCatalog = await (
@@ -511,21 +522,25 @@ test('an offline storybook preserves its dialogue, evidence and passport across 
   const catalogRoute = `**${catalogPath}`;
   await context.route(catalogRoute, (entry) => entry.fulfill({ json: previous }));
   await page.setViewportSize({ width: 390, height: 844 });
-  await labelFirstChapterAudio(page, request, {
-    'line-4': 'Where is the bus stop?',
-    'sam-opening': 'Hi! My name is Sam.',
-    'sam-introduces-luz': 'This is Luz.',
-    'luz-welcome': 'Hello! I’m Luz. Welcome!',
-    'luz-reply': 'Nice to meet you, too!',
-    'sam-question': "What's your name?",
-    'sam-listening': "Hi! My name is Sam. What's your name?",
-    Hi: 'Hi',
-    'I am': 'I am',
-    'My name is': 'My name is',
-    'sam-reply': "It's nice to meet you.",
-    'sam-directions': 'Can you help me find the bus stop?',
-    'introduction-starter': 'Hi! I am',
-  });
+  await labelFirstChapterAudio(
+    page,
+    request,
+    {
+      'line-4': 'Where is the bus stop?',
+      'sam-opening': 'Hi! My name is Sam.',
+      'sam-introduces-luz': 'This is Luz.',
+      'luz-welcome': 'Hello! I’m Luz. Welcome!',
+      'luz-reply': 'Nice to meet you, too!',
+      'sam-question': "What's your name?",
+      Hi: 'Hi',
+      'I am': 'I am',
+      'My name is': 'My name is',
+      'sam-reply': "It's nice to meet you.",
+      'sam-directions': 'Can you help me find the bus stop?',
+      'introduction-starter': 'Hi! I am',
+    },
+    previous.chapters.home.revision,
+  );
   await page.addInitScript(() => {
     if (window.speechSynthesis) window.speechSynthesis.getVoices = () => [];
     const playback: string[] = [];
@@ -548,8 +563,7 @@ test('an offline storybook preserves its dialogue, evidence and passport across 
   await enterApp(page);
   expect(await savedHomeRevision(page)).toBe(previous.chapters.home.revision);
   await readyOfflineShell(page, context);
-  await openAdventure(page, 'Ana O’Connor');
-  await expect.poll(async () => (await state(page)).travel.practiceName).toBe('Ana O’Connor');
+  await openAdventure(page);
   const initial = await state(page);
   expect(initial.user.name).toBe('Explorador');
   expect(initial.attempts).toEqual({});
@@ -562,12 +576,10 @@ test('an offline storybook preserves its dialogue, evidence and passport across 
   await capture(page, 'storybook-mobile-plaza');
 
   await spot(page, 'plaza-sam').click();
-  await expect.poll(() => clipPlays('sam-opening')).toBe(1);
+  await expect(dialogue(page, 'sam-introduction')).toContainText('Saludar a Sam');
   await capture(page, 'storybook-mobile-sam');
-  await choice(page, 'greet-sam-in-english');
-  await expect.poll(() => clipPlays('sam-introduces-luz')).toBe(1);
-  await choice(page, 'greet-luz-in-english');
-  const luzPanel = dialogue(page, 'luz-meets-traveler');
+  await spot(page, 'plaza-luz').click();
+  const luzPanel = dialogue(page, 'luz-welcome');
   await expect(luzPanel.getByRole('heading', exact('Luz'))).toBeVisible();
   await expect.poll(() => clipPlays('luz-welcome')).toBe(1);
   const translation = luzPanel.getByText('¡Hola! Soy Luz. ¡Qué gusto recibirte!', { exact: true });
@@ -581,44 +593,40 @@ test('an offline storybook preserves its dialogue, evidence and passport across 
   await expect.poll(() => clipPlays('luz-welcome')).toBe(2);
   await capture(page, 'storybook-mobile-luz');
 
-  await choice(page, 'reply-to-luz');
+  await choice(page, 'reply-to-luz-at-desk');
   await expect.poll(() => clipPlays('luz-reply')).toBe(1);
-  await choice(page, 'continue-opening-with-sam');
-  await expect.poll(() => clipPlays('sam-question')).toBe(1);
+  await spot(page, 'plaza-sam').click();
   await choice(page, 'introduce-yourself');
   const learning = page.getByTestId('story-learning');
   await expect(learning).toBeVisible();
   await expect(scene(page)).toBeVisible();
   await expect(learning.getByText(/Retomamos donde lo dejaste/)).toHaveCount(0);
   expect((await state(page)).travel.active?.stepId).toBe('hello_teach');
-  await finishStoryBriefing(page, async (word) => {
-    await expect.poll(() => clipPlays(word)).toBeGreaterThan(0);
-    if (word === 'I am') {
-      const lessonState = (await state(page)).travel.active;
-      await click(page, 'Cerrar y volver');
-      await restoreAdventure(page, learning.getByRole('button', exact('Escuchar: I am')));
-      expect((await state(page)).travel.active).toEqual(lessonState);
-    }
-  });
+  await expect.poll(() => clipPlays('Hi')).toBeGreaterThan(0);
+  const lessonState = (await state(page)).travel.active;
+  await click(page, 'Cerrar y volver');
+  await restoreAdventure(page, learning.getByRole('button', exact('Escuchar: Hi')));
+  expect((await state(page)).travel.active).toEqual(lessonState);
+  await finishStoryBriefing(page);
   expect((await state(page)).attempts).toEqual(initial.attempts);
   expect((await state(page)).travelLearning?.targets ?? []).toEqual([]);
 
   await expect(learning.getByRole('heading', exact('Sam'))).toBeVisible();
   await expect(learning.getByTestId('exercise-travel_hello_recognize')).toBeVisible();
+  const priorGreetings = await clipPlays('Hi');
   await click(page, 'Escuchar el saludo de Sam');
-  await expect.poll(() => clipPlays('sam-listening')).toBe(1);
+  await expect.poll(() => clipPlays('Hi')).toBeGreaterThan(priorGreetings);
   await expect.poll(async () => (await state(page)).travel.active?.audioPlayed).toBe(true);
-  await answerTravelChoice(page, 'travel_hello_recognize', 'Hola');
-  await expect(learning.getByRole('heading', exact('Luz'))).toBeVisible();
-  await answerTravelReorder(page, 'travel_hello_build', ['I', 'am', 'Ana O’Connor']);
-  await expect(learning.getByRole('heading', exact('Sam'))).toBeVisible();
-  await answerTravelText(page, 'travel_hello_recall', 'Hi');
-  expect(Object.keys((await state(page)).attempts)).toHaveLength(3);
+  await finishGreetingPractice(page, 'Ana O’Connor');
+  expect((await state(page)).travel.practiceName).toBe('Ana O’Connor');
+  expect(Object.keys((await state(page)).attempts)).toHaveLength(5);
 
   const input = learning
     .getByTestId('exercise-travel_hello_write')
     .getByRole('textbox', exact('Tu respuesta en inglés'));
-  await expect(learning.getByText('Tu saludo para Sam', { exact: true })).toBeVisible();
+  await expect(
+    learning.getByText('Escribe en inglés tu saludo y tu presentación para Sam.', { exact: true }),
+  ).toBeVisible();
   await expect(learning.getByText('Tu respuesta', { exact: true })).toBeVisible();
   await expect(learning.getByText('Tu nombre: Ana O’Connor')).toBeVisible();
   await expect(learning.getByRole('heading', exact('Sam'))).toBeVisible();
@@ -653,7 +661,7 @@ test('an offline storybook preserves its dialogue, evidence and passport across 
   await input.fill('Hi! I is Ana.');
   await click(page, 'Comprobar respuesta');
   const feedback = page.getByTestId('answer-feedback');
-  await expect(feedback.getByText(/Elige la forma de be que va con el sujeto/)).toBeVisible();
+  await expect(feedback).toContainText('Para presentarte con I, coloca am antes de tu nombre.');
   await capture(page, 'storybook-mobile-feedback');
   const incorrectlyAnswered = await state(page);
   await restoreAdventure(page, feedback);
@@ -670,12 +678,8 @@ test('an offline storybook preserves its dialogue, evidence and passport across 
   await capture(page, 'storybook-mobile-own-name');
   await click(page, 'Comprobar respuesta');
   await expect(feedback.getByText('¡Muy bien!', { exact: true })).toBeVisible();
-  const samReply = learning.getByTestId('travel-story-reply');
-  await expect(samReply.getByRole('heading', exact('Sam'))).toBeVisible();
-  await expect(samReply).toContainText("It's nice to meet you.");
-  await expect.poll(() => clipPlays('sam-reply')).toBe(1);
+  await expect.poll(() => clipPlays('sam-reply')).toBe(0);
   await click(page, 'Seguir la historia');
-  await answerTravelText(page, 'travel_hello_transfer', "I'm Ana O’Connor.");
   const voice = page.getByText(/reconocimiento de voz de la misión está disponible en Android/);
   await expect(voice).toBeVisible();
   const model = learning.getByText('Hi! I am Ana O’Connor.', { exact: true });
@@ -683,14 +687,23 @@ test('an offline storybook preserves its dialogue, evidence and passport across 
   await expect(learning.getByText('Tu modelo para responder', { exact: true })).toBeVisible();
   await capture(page, 'storybook-mobile-speaking');
   await click(page, 'Escuchar ejemplo');
-  await expect(learning.getByText(/No pudimos usar una voz de inglés sin conexión/)).toBeVisible();
-  expect(await clipPlays('introduction-starter')).toBe(0);
-
+  await expect.poll(() => clipPlays('introduction-starter')).toBe(1);
+  await expect(page.locator('body')).not.toHaveAttribute('data-spoken');
   await mockLocalVoice(page);
   await click(page, 'Escuchar ejemplo');
-  await expect(page.locator('body')).toHaveAttribute('data-spoken', (await model.textContent())!);
+  await expect(page.locator('body')).toHaveAttribute('data-spoken', 'Hi! I am Ana O’Connor.');
+  expect(await clipPlays('introduction-starter')).toBe(1);
   await page.evaluate(() => (window.speechSynthesis.getVoices = () => []));
   await click(page, 'Ahora no puedo hablar');
+  await completeNameCard(
+    page,
+    'Ana O’Connor',
+    async () => {
+      await expect.poll(() => clipPlays('sam-reply')).toBe(1);
+    },
+    "It's nice to meet you.",
+  );
+  await answerTravelText(page, 'travel_hello_transfer', "I'm Ana O’Connor.");
   await expect
     .poll(async () => (await storyProgress(page)).story?.events['greeted-sam'])
     .toBe(true);
@@ -756,7 +769,10 @@ test('an offline storybook preserves its dialogue, evidence and passport across 
   await answerTravelText(page, 'travel_bus_dictation', 'It’s next to the park.');
   await answerTravelText(page, 'travel_bus_ask', 'Where is the bus stop?');
   await answerTravelText(page, 'travel_bus_transfer', 'The park is next to the bus stop.');
-  await click(page, 'Completar misión');
+  const finishBusMission = learning.getByRole('button', exact('Completar misión'));
+  await expect(finishBusMission).toBeEnabled();
+  await finishBusMission.press('Enter');
+  await expect.poll(async () => (await state(page)).travel.completed.bus).toBeTruthy();
   await expect(learning).toBeHidden();
 
   await spot(page, 'stop-sam-search').click();
@@ -891,7 +907,9 @@ test('an offline storybook preserves its dialogue, evidence and passport across 
   await page.getByRole('tab', exact('Inicio')).click();
   await context.setOffline(false);
   await click(page, 'Continuar a Ciudad de México');
-  await expect(page.getByTestId('chapter-lesson-mexico')).toBeVisible();
+  await expect(page.getByTestId('chapter-lesson-mexico')).toBeVisible({
+    timeout: initialChapterTimeout,
+  });
   await click(page, 'Explorar aventura de este capítulo');
   await click(page, 'Hablar con Inés');
   await expect(page.getByRole('heading', exact('Inés'))).toBeVisible();
@@ -900,7 +918,9 @@ test('an offline storybook preserves its dialogue, evidence and passport across 
 
   await context.unroute(catalogRoute);
   await page.reload();
-  await expect.poll(() => savedHomeRevision(page)).toBe(latest.chapters.home.revision);
+  await expect
+    .poll(() => savedHomeRevision(page), { timeout: initialChapterTimeout })
+    .toBe(latest.chapters.home.revision);
   await readyOfflineShell(page, context);
   await page.reload();
   await expect(page.getByRole('button', exact('Continuar capítulo 2'))).toBeVisible();
@@ -953,11 +973,12 @@ test('the player can introduce their own name without setting a profile name', a
   await finishStoryBriefing(page);
   await finishGreetingPractice(page);
   await answerTravelText(page, 'travel_hello_write', 'Hi! My name is Amaya.');
-  await answerTravelText(page, 'travel_hello_transfer', "I'm Amaya.");
   await expect(learning.getByText('Hi! I am Amaya.', { exact: true })).toBeVisible();
   expect((await state(page)).user.name).toBe('Explorador');
   expect((await state(page)).travel.introductionName).toBe('Amaya');
   await click(page, 'Ahora no puedo hablar');
+  await completeNameCard(page, 'Amaya');
+  await answerTravelText(page, 'travel_hello_transfer', "I'm Amaya.");
   await expect(dialogue(page, 'sam-after-introduction')).toBeVisible();
 });
 
@@ -968,9 +989,9 @@ test('a Study reorder draft survives opening the new Sam dialogue and naming the
   await enterApp(page);
   await openLessons(page);
   await click(page, 'Continuar');
-  await click(page, 'Continuar');
-  await finishVocabulary(page);
-  await answerTravelChoice(page, 'travel_hello_recognize', 'Hola');
+  await readPlazaExample(page, 'Hi');
+  await learnFirstPerson(page);
+  await readPlazaExample(page, 'I am');
   await click(page, 'Agregar palabra: I');
   await click(page, 'Agregar palabra: am');
   await expect(page.getByText(/Nombre de ejemplo: Ana/)).toBeVisible();

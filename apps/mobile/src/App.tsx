@@ -338,7 +338,7 @@ function AppContent({ onMotionPreference }: { onMotionPreference: (value: boolea
   }
   async function openStory(journey = travel) {
     if (askForOrigin(journey, openStory)) return;
-    await preparePlayerName(journey, showAdventure);
+    await showAdventure();
   }
   function openChapter(id: string) {
     void prepareChapter(id, true);
@@ -472,6 +472,7 @@ function AppContent({ onMotionPreference }: { onMotionPreference: (value: boolea
     if (askForOrigin(journey, (saved) => openMission(id, saved, askName))) return;
     if (
       askName &&
+      id !== 'hello' &&
       !journey.active &&
       !Object.keys(journey.completed).length &&
       !Object.keys(journey.paused ?? {}).length
@@ -486,7 +487,7 @@ function AppContent({ onMotionPreference }: { onMotionPreference: (value: boolea
     setFlow(null);
     setMission(value.active);
   }
-  function startMission(id: string, askName = id === chapter.missions[0].id) {
+  function startMission(id: string, askName = false) {
     if (starting) return;
     setStarting(true);
     void openMission(id, travel, askName)
@@ -572,7 +573,7 @@ function AppContent({ onMotionPreference }: { onMotionPreference: (value: boolea
         </Pressable>
       </View>
       <JournalLeaf tint="mint">
-        <SpeechSettings />
+        <SpeechSettings chapterId={currentChapter.id} chapterName={currentChapter.name} />
       </JournalLeaf>
       {settings === 'general' && (
         <>
@@ -712,6 +713,10 @@ function AppContent({ onMotionPreference }: { onMotionPreference: (value: boolea
           finishFlow();
           showChapterMap(currentChapterId);
         }}
+        onPracticeChapter={(chapterId) => {
+          finishFlow();
+          openChapter(chapterId);
+        }}
         onRefresh={() => void refresh().catch((e) => setNotice(e.message))}
         onVoiceSettings={openVoiceSettings}
       />,
@@ -763,6 +768,10 @@ function AppContent({ onMotionPreference }: { onMotionPreference: (value: boolea
         onAction={actStory}
         onClose={() => {
           storySession.current++;
+          if (adventure.content?.chapter.id === 'antarctica') {
+            setTab('Mapa');
+            setDestination('antarctica');
+          }
           setAdventure(null);
           void refresh().catch((e) => setNotice(e.message));
         }}
@@ -772,6 +781,7 @@ function AppContent({ onMotionPreference }: { onMotionPreference: (value: boolea
           openQuickReview(missionId, adventure.content?.chapter.id ?? homeReviewChapter(missionId))
         }
         onPassport={() => setPassport(true)}
+        onHandoff={openChapter}
         onVoiceSettings={openVoiceSettings}
       />,
     );
@@ -1018,6 +1028,8 @@ function AppContent({ onMotionPreference }: { onMotionPreference: (value: boolea
             ) : tab === 'Mapa' ? (
               <TravelRoute
                 travel={travel}
+                stamps={progress?.travelStamps}
+                outcome={progress?.antarcticaOutcome}
                 selected={route.find((item) => item.id === destination) ?? route[0]}
                 onSelect={(id) => {
                   setDestination(id);
@@ -1060,7 +1072,7 @@ function AppContent({ onMotionPreference }: { onMotionPreference: (value: boolea
               </>
             ) : tab === 'Desafíos' ? (
               <ChallengesScreen
-                onLearn={() => go('Aprender')}
+                onLearn={(chapterId) => (chapterId ? openChapter(chapterId) : go('Aprender'))}
                 onRefresh={() => {
                   void refresh();
                 }}

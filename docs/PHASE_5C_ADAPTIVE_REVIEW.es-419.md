@@ -33,3 +33,19 @@ Las comprobaciones se aplican a cada partida nueva, incluso al volver a jugar. S
 ## Cobertura sin conexión
 
 Un paquete instalado ofrece práctica que depende de los recursos audiovisuales. El archivo de repaso conserva las preguntas de texto elegibles con su versión original, por lo que se pueden volver a practicar contenidos anteriores entre capítulos y después de cambios de paquetes. La app valida el paquete de reemplazo antes de usarlo. Si falta una grabación, la pregunta requiere una fuente de audio compatible para medir la comprensión auditiva autónoma. La pronunciación y la comunicación espontánea quedan sin verificar mediante la transcripción y la grabación local. [Archivo y migración](PHASE_5C_LEARNING_ARCHITECTURE.es-419.md) · [Validación](PHASE_5C_VALIDATION.es-419.md)
+
+## Reevaluación independiente
+
+La cola normal puede repetir la práctica. Nunca devuelvas una prueba de salida expuesta como trabajo independiente. Tras un fallo practica cada modalidad pendiente sin revelar material inédito. Elige otra versión de la misma etapa. `reviewDate(first.finishedAt, 2)` programa el banco diferido a los siete días completos. Los ensayos adicionales no acortan la espera. Un fallo diferido conserva el primer éxito. Si el banco se agota, ofrece práctica y permite continuar el viaje. [Pruebas A2](PHASE_5D_TORONTO_VALIDATION.es-419.md)
+
+## Repasar solo lo que demuestra la respuesta
+
+Elige el apoyo por objetivo, dimensión y error identificado. Usa las mismas combinaciones de la tarea original con datos nuevos y pertinentes. Un error de andén requiere interpretar otro aviso. Un error de pasiva requiere elegir la concordancia y el participio en otro informe. Una pregunta directa o con infinitivo no resuelve el orden de la interrogativa indirecta con verbo conjugado. Si durante la confirmación gramatical se pregunta por la entrada equivocada, conserva la forma pendiente y asigna el nuevo error de acceso a la dimensión de la tarea.
+
+Exige práctica guiada, una respuesta sin ayuda en otro contexto y una oportunidad de transferencia diferida por error. La guía registra apoyo sin sumar aciertos independientes. Limita la confirmación al error elegido. Comprueba que persista otro error pendiente, que repetir un envío no dé crédito adicional y que interrumpir o restaurar la sesión conserve el apoyo previo. Verifica la evidencia efectiva, `pendingErrors`, `remediationSupport` y los conteos independientes en el motor instalado.
+
+## Significado equivalente y formas de práctica omitidas
+
+En todos los capítulos posteriores de B1 y B2, aplica la **equivalencia semántica** en la actividad inicial, el refuerzo guiado, la confirmación independiente y el repaso diferido. Reutiliza la regla revisada con los hechos de cada caso nuevo. Acepta el cambio de orden que conserve hechos, referentes, función y sentido. No genera errores ni práctica adicional. Respeta la secuencia restante y cada decisión guardada.
+
+**No demostrar una forma no es un error gramatical.** Una alternativa gramatical y precisa solo acredita la comunicación demostrada. No programes refuerzo gramatical, reduzcas el dominio ni resuelvas un error anterior por ese motivo. Un turno obligatorio puede pedir la forma y permitir un reintento con apoyo. Ante un error observado, conserva el apoyo hasta que otro caso sin ayuda confirme el objetivo específico. Comprueba por separado el siguiente caso diferido.

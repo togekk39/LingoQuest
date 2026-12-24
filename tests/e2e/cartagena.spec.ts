@@ -1,11 +1,16 @@
 import { readFileSync } from 'node:fs';
 import {
   CHAPTER_CATALOG_FILE,
+  chapterMaterialRevision,
+  findVoiceAsset,
+  voiceManifestPath,
   type ChapterCatalog,
   type ChapterPack,
+  type VoicePackManifest,
 } from '@lingoquest/course-pack';
 import {
   getUnifiedMastery,
+  menuReplyAudio,
   type OfflineState,
   type TravelMission,
   type TravelStep,
@@ -26,6 +31,10 @@ import {
   readyOfflineShell,
   state,
   test,
+  traceVoiceMedia,
+  readPlazaExample,
+  finishGreetingPractice,
+  completeNameCard,
 } from './helpers';
 
 test.use({ actionTimeout: 15_000 });
@@ -49,6 +58,8 @@ const answerEvidence = async (page: Page, exerciseId: string) =>
 const scenarioState = async (page: Page) => (await cartagenaCheckpoint(page))?.scenario;
 const scenarioReply = (page: Page) => page.getByTestId('travel-story-reply');
 const scenarioBill = (page: Page) => page.getByTestId('travel-scenario-bill');
+const advanceStoryAnswer = (page: Page) =>
+  page.getByRole('button', exact('Seguir la historia')).press('Enter');
 const requestPatterns = {
   wouldLike: 'pattern.u08_l01.request',
   canSee: 'pattern.cartagena.request-can-see',
@@ -289,7 +300,7 @@ async function playCartagenaMission(
       await expect(feedback(page)).toContainText(
         step.exercise.ungradable ? 'Revisa tu respuesta' : '¡Muy bien!',
       );
-      await click(page, 'Seguir la historia');
+      await advanceStoryAnswer(page);
     }
   }
   if (finishStory) {
@@ -326,30 +337,17 @@ async function openSkillReview(page: Page, target: string) {
 
 async function finishHome(page: Page) {
   await click(page, 'Comenzar mi aventura');
-  await page.getByRole('textbox', exact('Tu nombre')).fill('Ana');
-  await click(page, 'Guardar y continuar');
   await expect(scene(page, 'plaza')).toBeVisible();
   await click(page, 'Omitir guía');
   await hotspot(page, 'plaza-sam').click();
-  for (const id of [
-    'greet-sam-in-english',
-    'greet-luz-in-english',
-    'reply-to-luz',
-    'continue-opening-with-sam',
-    'introduce-yourself',
-  ])
-    await choice(page, id);
-  await click(page, 'Siguiente palabra');
-  await click(page, 'Siguiente palabra');
-  await click(page, 'Ver la explicación');
-  await click(page, 'Escuchar a Sam');
+  await choice(page, 'introduce-yourself');
+  await readPlazaExample(page, 'Hi');
   await listen(page, 'home', 'Escuchar el saludo de Sam');
-  await answerTravelChoice(page, 'travel_hello_recognize', 'Hola');
-  await answerTravelReorder(page, 'travel_hello_build', ['I', 'am', 'Ana']);
-  await answerTravelText(page, 'travel_hello_recall', 'Hi');
+  await finishGreetingPractice(page, 'Ana');
   await answerTravelText(page, 'travel_hello_write', "Hi! I'm Ana.");
-  await answerTravelText(page, 'travel_hello_transfer', "I'm Ana.");
   await click(page, 'Ahora no puedo hablar');
+  await completeNameCard(page, 'Ana');
+  await answerTravelText(page, 'travel_hello_transfer', "I'm Ana.");
 
   await hotspot(page, 'plaza-ticket').click();
   await choice(page, 'read-ticket');
@@ -404,7 +402,9 @@ async function learnMexico(page: Page, id: string) {
 }
 
 async function finishMexico(page: Page) {
-  await expect(page.getByTestId('chapter-lesson-mexico')).toBeVisible();
+  await expect(page.getByTestId('chapter-lesson-mexico')).toBeVisible({
+    timeout: initialChapterTimeout,
+  });
   await click(page, 'Explorar aventura de este capítulo');
   await click(page, 'Hablar con Inés');
   await click(page, 'Ver mi agenda con Inés');
@@ -416,7 +416,7 @@ async function finishMexico(page: Page) {
   await answerTravelText(page, 'mexico-routine-write', 'Every day, I study English.');
   await submitText(page, 'mexico-routine-self-check', 'I walk in the morning.');
   await expect(feedback(page)).toContainText('Revisa tu respuesta');
-  await click(page, 'Seguir la historia');
+  await advanceStoryAnswer(page);
   await click(page, 'Ya revisé mi respuesta');
 
   await click(page, 'Dar vuelta a la página');
@@ -499,6 +499,47 @@ test('a mobile learner completes Cartagena and two stateful orders offline', asy
   const missions = pack.story.chapter.missions as unknown as TravelMission[];
   await page.setViewportSize({ width: 390, height: 844 });
   await observeLocalMedia(page);
+  const digests = await traceVoiceMedia(page);
+  const catalog: ChapterCatalog = await (
+    await request.get(`/chapter-packs/${CHAPTER_CATALOG_FILE}`)
+  ).json();
+  const voices: VoicePackManifest = await (
+    await request.get(`/chapter-packs/${voiceManifestPath(catalog.chapters.colombia.voicePack!)}`)
+  ).json();
+  const order = findMission(missions, 'cartagena-order');
+  async function verifyOrderAudio(step: ExerciseStep, clips: number, slow = false) {
+    const active = await cartagenaCheckpoint(page);
+    const phrase = active?.scenarioReply?.line.en;
+    expect(phrase).toBeTruthy();
+    const expected = menuReplyAudio(order.scenario, active?.scenario, step.scenarioTurn, phrase!);
+    const expectedDigests = expected.map((phrase) => {
+      const asset = findVoiceAsset(voices, 'colombia', {
+        phrase,
+        characterId: 'colombia.alba',
+        purpose: 'npc-reply',
+      })?.asset;
+      expect(asset?.engine).toBe('kokoro-onnx');
+      return asset!.sha256;
+    });
+    if (slow) {
+      const control = page
+        .getByTestId('story-learning')
+        .getByRole('button', { name: /^Velocidad de reproducción/ });
+      await control.click();
+      await page.getByRole('radio', exact('Muy lenta 0.6×')).click();
+    }
+    const before = (await digests()).length;
+    const beforeAudio = await page.evaluate(() => window.cartagenaMedia.length);
+    await replayScenarioReply(page, clips);
+    await expect.poll(async () => (await digests()).slice(before)).toEqual(expectedDigests);
+    if (slow)
+      expect(
+        await page.evaluate(
+          (start) => window.cartagenaMedia.slice(start).map(({ rate }) => rate),
+          beforeAudio,
+        ),
+      ).toEqual(expectedDigests.map(() => 0.6));
+  }
   await provideLocalRecordingInput(page);
   await page.goto('/');
   await page
@@ -518,7 +559,7 @@ test('a mobile learner completes Cartagena and two stateful orders offline', asy
 
   await click(page, 'Continuar a Cartagena');
   const reader = page.getByTestId('chapter-lesson-colombia');
-  await expect(reader).toBeVisible();
+  await expect(reader).toBeVisible({ timeout: initialChapterTimeout });
   await reader.getByRole('button', exact('Explorar aventura de este capítulo')).click();
   const street = scene(page, 'cartagena-street');
   await expect(street).toBeVisible();
@@ -572,7 +613,7 @@ test('a mobile learner completes Cartagena and two stateful orders offline', asy
       ).toBeGreaterThan(4);
       await submitText(page, step.id, 'She likes chicken.');
       await expect(feedback(page)).toContainText('¡Muy bien!');
-      await click(page, 'Seguir la historia');
+      await advanceStoryAnswer(page);
       return true;
     },
   });
@@ -604,7 +645,7 @@ test('a mobile learner completes Cartagena and two stateful orders offline', asy
       await click(page, 'Intentar otra vez');
       await submitText(page, step.id, 'How many bottles of water?');
       await expect(feedback(page)).toContainText('¡Muy bien!');
-      await click(page, 'Seguir la historia');
+      await advanceStoryAnswer(page);
       return true;
     },
   });
@@ -636,7 +677,7 @@ test('a mobile learner completes Cartagena and two stateful orders offline', asy
           aids: expect.arrayContaining(['transcript']),
         }),
       ]);
-      await click(page, 'Seguir la historia');
+      await advanceStoryAnswer(page);
       return true;
     },
   });
@@ -731,7 +772,7 @@ test('a mobile learner completes Cartagena and two stateful orders offline', asy
           await expect(scenarioReply(page)).toContainText(/chicken with rice/i);
           await expect(scenarioReply(page)).toContainText(/a cup of coffee for Sam/i);
           await expect(scenarioReply(page)).toContainText(/is that right\?/i);
-          await replayScenarioReply(page, 3);
+          await verifyOrderAudio(step, 3, true);
           const accepted = (await answerEvidence(page, step.id)).at(-1);
           expect(accepted).toMatchObject({ outcome: 'communication_only', independent: false });
           expect(accepted?.targets).not.toContainEqual(
@@ -802,7 +843,7 @@ test('a mobile learner completes Cartagena and two stateful orders offline', asy
           await expect(scenarioReply(page)).toContainText(/chicken with rice/i);
           await expect(scenarioReply(page)).toContainText(/water for Sam/i);
           await expect(scenarioReply(page)).not.toContainText(/coffee/i);
-          await replayScenarioReply(page, 3);
+          await verifyOrderAudio(step, 3);
           const changed = await scenarioState(page);
           expect(changed?.lines.map(({ itemId }) => itemId).sort()).toEqual([
             'chicken-rice',
@@ -822,14 +863,14 @@ test('a mobile learner completes Cartagena and two stateful orders offline', asy
           await submitText(page, step.id, 'Can I have the check, please?');
           await expect(feedback(page)).toContainText('¡Muy bien!');
           await expect(scenarioBill(page)).toContainText(/COP\s*\$?\s*28[,.]000/i);
-          await replayScenarioReply(page, 1);
+          await verifyOrderAudio(step, 1);
           expect(await scenarioState(page)).toMatchObject({ total: 28_000, phase: 'complete' });
           break;
         }
         default:
           return;
       }
-      await click(page, 'Seguir la historia');
+      await advanceStoryAnswer(page);
       return true;
     },
   });
@@ -884,7 +925,7 @@ test('a mobile learner completes Cartagena and two stateful orders offline', asy
         default:
           return;
       }
-      await click(page, 'Seguir la historia');
+      await advanceStoryAnswer(page);
       return true;
     },
   });
@@ -1012,7 +1053,7 @@ test('a mobile learner completes Cartagena and two stateful orders offline', asy
       source: 'review',
       independent: true,
       outcome: 'target',
-      materialVersion: `colombia:${pack.revision}`,
+      materialVersion: `colombia:${chapterMaterialRevision(pack)}`,
     }),
   );
   expect(
@@ -1032,7 +1073,9 @@ test('a mobile learner completes Cartagena and two stateful orders offline', asy
   const peru = await publishedPack(request, 'peru');
   await context.setOffline(false);
   await click(page, 'Continuar a Cusco');
-  await expect(page.getByTestId('chapter-lesson-peru')).toBeVisible();
+  await expect(page.getByTestId('chapter-lesson-peru')).toBeVisible({
+    timeout: initialChapterTimeout,
+  });
   await click(page, 'Explorar aventura de este capítulo');
   await expect(scene(page, 'cusco-past-be-scene')).toBeVisible();
   await expect(page.getByText(/postal de Alba/)).toBeVisible();

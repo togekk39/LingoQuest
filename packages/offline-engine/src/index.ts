@@ -1,12 +1,63 @@
+import { assessCapeTown, copiedCapeSource } from './cape-town';
+import { hasTokyoCorrections, migrateTokyoEvidence } from './tokyo-core7';
+import { hasSingaporeCorrections, migrateSingaporeEvidence } from './singapore-core7';
+import {
+  canResubmitSydneyReport,
+  hasSydneyCorrections,
+  migrateSydneyEvidence,
+  copiedSydneyExample,
+  recordSourceExposure,
+  requiresIndirectOrder,
+} from './sydney-history';
+import { assessNairobi, deskCoverage, nairobiCorrection } from './nairobi';
+import { assessWellington, exhibitionPlan, usedWellingtonModel } from './wellington';
+import { riskModelIndex } from './risk';
+import { assessRisk, riskQuestionForm, riskCorrection, indirectQuestion } from './risk-assessment';
+import { assessGallery } from './gallery-assessment';
+import { assessTimeline } from './timeline-assessment';
+import { assessBriefing } from './briefing-assessment';
+import { hasIstanbulCorrections, migrateIstanbulEvidence } from './istanbul-core21';
+import { assessLodging } from './lodging-assessment';
+import { assessMuseum } from './museum-assessment';
+import { hasParisCorrections, migrateParisEvidence } from './paris-core7';
+import { migrateLondonEvidence } from './london-core7';
+import { assessTransport, demonstratesTransportFragment } from './transport-assessment';
+import {
+  cardListeningItem,
+  formalListeningPlaybackSchema,
+  keepListeningPlayback,
+  listeningPlaybackSchema,
+  matchesListeningRecording,
+  travelListeningItem,
+  type FormalListeningPlayback,
+  type ListeningItem,
+  type ListeningPlayback,
+  type ListeningRecording,
+} from './listening-playback';
+export {
+  cardListeningItem,
+  travelListeningItem,
+  type FormalListeningPlayback,
+  type ListeningItem,
+  type ListeningPlayback,
+  type ListeningRecording,
+} from './listening-playback';
 import { foundationPath } from './foundation-path';
 import { z, ZodError } from 'zod';
-import type { ChapterPack, RpgAdventureAudit } from '@lingoquest/course-pack';
+import {
+  sha256Hex,
+  chapterMaterialRevision,
+  type ChapterPack,
+  type RpgAdventureAudit,
+} from '@lingoquest/course-pack';
 import {
   answerSchema,
   attemptSchema,
   challengeQuestionCount,
   challengeRequiredUnit,
   equivalentAnswerText,
+  exercisePhraseKey,
+  feedbackExample,
   judgeAnswer,
   learningErrorSchema,
   matchesIntroductionName,
@@ -35,7 +86,24 @@ import {
   type RunView,
   type User,
 } from '@lingoquest/contracts';
-import { route as travelRoute, salvadorLisbonHandoff } from './travel-route';
+import {
+  route as travelRoute,
+  lisbonMiamiHandoff,
+  miamiHongKongHandoff,
+  hongKongTorontoHandoff,
+  torontoLondonHandoff,
+  londonParisHandoff,
+  parisIstanbulHandoff,
+  istanbulCairoHandoff,
+  cairoSingaporeHandoff,
+  singaporeTokyoHandoff,
+  tokyoSydneyHandoff,
+  sydneyWellingtonHandoff,
+  wellingtonNairobiHandoff,
+  nairobiCapeTownHandoff,
+  capeTownAntarcticaHandoff,
+  salvadorLisbonHandoff,
+} from './travel-route';
 import {
   chapter,
   chapterStory,
@@ -60,8 +128,10 @@ import {
 import { travelPracticeStep, travelReviewPlans, travelReviewRows } from './travel-review';
 import type { UnifiedReviewRow } from './unified-review';
 import {
+  canConfirmRemediation,
   exerciseCheckedErrors,
   planRemediation,
+  resolveReviewListeningCandidates,
   reviewCandidate,
   reviewTargetsForMission,
   unifiedReviewPlans,
@@ -71,6 +141,8 @@ import {
   exactRpgReferences,
   formalDefinitions,
   formalTeachingKeys,
+  isRetainedChapterDefinition,
+  preparationId,
   recordReviewInstruction,
   reviewPrerequisites,
   reviewedHomeInstruction,
@@ -85,12 +157,15 @@ import type { TravelChapter, TravelExerciseStep } from './travel-content';
 import { travelStepVocabulary } from './travel-vocabulary';
 import { rpgAnswerTargets } from './rpg-answer-evidence';
 import { rpgScenarioDigest, type ScenarioVerdict } from './scenario';
+import { revisedHongKongReview } from './hong-kong-review-revision';
 import {
   emptyUnifiedLearning,
   getUnifiedMastery,
+  recentReviewExposure,
   learningEvidenceOutcome,
   masteryAtLeast,
   recordUnifiedEvidence,
+  unifiedMasteryKey,
   unifiedLearningSchema,
   unifiedReviewQueue,
   type LearningEvidence,
@@ -143,12 +218,30 @@ import {
   type LearningTarget,
   type TravelLearningState,
 } from './travel-learning';
-import { assessTravelPlacement, placementQuestions } from './travel-placement';
+import {
+  assessTravelPlacement,
+  placementQuestions,
+  placementResponsesSchema,
+} from './travel-placement';
 import { recordSpeechPractice } from './speech-learning';
 import {
   activeTravelCourse,
+  adventureChallengeTracks,
   availableTravelRanks,
   HOME_TRAVEL_TRACK,
+  TORONTO_TRAVEL_TRACK,
+  LONDON_TRAVEL_TRACK,
+  PARIS_TRAVEL_TRACK,
+  CAIRO_TRAVEL_TRACK,
+  TOKYO_TRAVEL_TRACK,
+  SYDNEY_TRAVEL_TRACK,
+  WELLINGTON_TRAVEL_TRACK,
+  NAIROBI_TRAVEL_TRACK,
+  ANTARCTICA_TRAVEL_TRACK,
+  CAPE_TOWN_TRAVEL_TRACK,
+  SINGAPORE_TRAVEL_TRACK,
+  HONG_KONG_TRAVEL_TRACK,
+  MIAMI_TRAVEL_TRACK,
   travelChallengeItems,
 } from './travel-challenges';
 import {
@@ -161,6 +254,7 @@ import {
   travelStateSchema,
   updateTravel,
   upgradeTravelCheckpoints,
+  parseTravelOperation,
   draftAnswerSchema,
   savedResultSchema,
   type TravelState,
@@ -174,9 +268,11 @@ export {
 } from '@lingoquest/contracts';
 export { chapter, installHomeContent, type HomeContent } from './home-content';
 export { homeContentFromPack } from './home-pack';
+export { plazaGrammarReference } from './plaza-lesson';
 export * from './learning-evidence';
 export * from './learning-registry';
 export { formatPlanTime, planTurnReady, type PlanScenarioState } from './plan-scenario';
+export { routePlanDetails, routeTurnReady, type RouteScenarioState } from './route-scenario';
 export { learningErrorFeedback } from './travel-learning';
 export { learningSkills, travelConcepts, travelCurriculum } from './travel-curriculum';
 export type { TravelReviewRow } from './travel-review';
@@ -196,6 +292,20 @@ export {
   route,
   routeCardUpdate,
   salvadorLisbonHandoff,
+  lisbonMiamiHandoff,
+  miamiHongKongHandoff,
+  hongKongTorontoHandoff,
+  torontoLondonHandoff,
+  londonParisHandoff,
+  parisIstanbulHandoff,
+  istanbulCairoHandoff,
+  cairoSingaporeHandoff,
+  tokyoSydneyHandoff,
+  sydneyWellingtonHandoff,
+  wellingtonNairobiHandoff,
+  nairobiCapeTownHandoff,
+  capeTownAntarcticaHandoff,
+  singaporeTokyoHandoff,
   type Destination,
   type HomeCountry,
 } from './travel-route';
@@ -212,6 +322,7 @@ export {
   type MenuScenarioState,
   type EventScenarioDefinition,
   type TeamScenarioDefinition,
+  type PreparationScenarioDefinition,
   type ScenarioLine,
   type ScenarioState,
   type ScenarioTurn,
@@ -222,6 +333,11 @@ export {
   teamTurnReady,
   type TeamScenarioState,
 } from './team-scenario';
+export {
+  preparationCanSelect,
+  preparationTurnReady,
+  type PreparationScenarioState,
+} from './preparation-scenario';
 export { confirmedEventFact, eventScenarioReady, type EventScenarioState } from './event-scenario';
 export type {
   TravelPlacement,
@@ -294,13 +410,27 @@ export interface OfflineEngineOptions {
   store: LocalStore;
   getContent: () => Promise<CourseData> | CourseData;
   getChapterCards?: (id: string) => Promise<ChapterContent | null>;
+  resolveListeningRecording?: (
+    item: Omit<ListeningItem, 'attemptScope'>,
+  ) => Promise<ListeningRecording | undefined>;
+  verifyListeningPlayback?: (
+    item: ListeningItem,
+    playback: FormalListeningPlayback,
+  ) => Promise<boolean>;
   lock?: <T>(work: () => Promise<T>) => Promise<T>;
   clock?: () => number;
   randomId?: () => string;
 }
 type ChapterContent = Pick<
   ChapterPack,
-  'chapterId' | 'revision' | 'lesson' | 'additionalLessons' | 'story' | 'unit'
+  | 'chapterId'
+  | 'revision'
+  | 'referenceRevision'
+  | 'lesson'
+  | 'additionalLessons'
+  | 'story'
+  | 'unit'
+  | 'voicePack'
 >;
 
 interface InstalledAdventure {
@@ -333,7 +463,11 @@ function reviewedAdventure(
   const introducedIds = new Set(auditDefinitions.map(({ id }) => canonicalLearningId(id)));
   const audit =
     introducedIds.size === auditDefinitions.length &&
-    [...introducedIds].every((id) => !knownIds.has(id)) &&
+    auditDefinitions.every(
+      (entry) =>
+        !knownIds.has(canonicalLearningId(entry.id)) ||
+        (!existingDefinitions.has(entry.id) && isRetainedChapterDefinition(chapter.id, entry)),
+    ) &&
     chapter.missions.every(
       ({ scenario }) =>
         !scenario ||
@@ -407,7 +541,7 @@ function reviewedAdventure(
 }
 
 function installedAdventure(pack: ChapterContent | null): InstalledAdventure | undefined {
-  if (!pack?.story || !pack.unit) return;
+  if (!pack?.story || (!pack.unit && !pack.story.supportingLessons?.length)) return;
   let chapter = pack.story.chapter as unknown as TravelChapter;
   let definition = pack.story.adventure as unknown as StoryDefinition;
   if (pack.chapterId === 'brazil' && pack.revision < 19) {
@@ -456,9 +590,9 @@ function installedAdventure(pack: ChapterContent | null): InstalledAdventure | u
   return reviewedAdventure(
     chapter,
     definition,
-    [...pack.unit.lessons, ...(pack.story.supportingLessons ?? [])],
+    [...(pack.unit?.lessons ?? []), ...(pack.story.supportingLessons ?? [])],
     pack.story.practice as TravelExerciseStep[],
-    `${pack.chapterId}:${pack.revision}`,
+    `${pack.chapterId}:${chapterMaterialRevision(pack)}`,
     pack.story.audit,
     pack.story.challenges as CourseData['challengePools'] | undefined,
   );
@@ -479,11 +613,26 @@ function installedHomeAdventure() {
   return cachedHomeAdventure;
 }
 
+import { assessExpedition } from './antarctica';
+import { b2ExitSchema, b2Exit, mergeB2History } from './b2-exit';
+export {
+  b2Skills,
+  type B2View,
+  type B2Command,
+  type B2Review,
+  type B2Response,
+  type B2Skill,
+} from './b2-exit';
+export type { Expedition } from './antarctica';
+import { bandExitSchema, bandExit, mergeExitHistory } from './band-exit';
+export type { ExitView, ExitCommand, ExitResponse, Rating, Ratings } from './band-exit';
 const chapterProgressSchema = z
   .object({
     travel: travelStateSchema,
     story: storyStateSchema.optional(),
     study: travelStateSchema.optional(),
+    bandExit: bandExitSchema.optional(),
+    b2Exit: b2ExitSchema.optional(),
   })
   .strict();
 type ChapterProgress = z.infer<typeof chapterProgressSchema>;
@@ -670,14 +819,19 @@ function recordAssessmentAnswer(
   exercise: CourseExercise,
   context: Pick<
     LearningEvidence,
-    'id' | 'source' | 'materialId' | 'materialVersion' | 'timestamp' | 'outcome'
+    'id' | 'source' | 'materialId' | 'materialVersion' | 'timestamp' | 'outcome' | 'listening'
   >,
   aids: UnifiedLearningAid[] = [],
   lessonId = context.materialId,
   answer?: Answer,
 ) {
+  const relevant =
+    !exercise.transportForms ||
+    exercise.type !== 'cloze' ||
+    context.outcome === 'target' ||
+    demonstratesTransportFragment(exercise, answer?.text ?? '');
   const error =
-    context.outcome === 'incorrect' && exercise.learning && answer
+    relevant && context.outcome === 'incorrect' && exercise.learning && answer
       ? findLearningError(exercise.learning, answer, exercise.acceptedAnswers)
       : undefined;
   recordUnifiedEvidence(state.unifiedLearning, {
@@ -689,7 +843,7 @@ function recordAssessmentAnswer(
     aids,
     retry: false,
     independent: aids.length === 0,
-    targets: exerciseEvidenceTargets(exercise, lessonId),
+    targets: relevant ? exerciseEvidenceTargets(exercise, lessonId) : [],
     error,
   });
 }
@@ -782,20 +936,23 @@ function createUnifiedReviewCandidates(
       if (available.has(id) || exercise.ungradable) return [];
       available.add(id);
       if (lesson.id !== travelLesson.id && !taughtForReview(state, lesson.id, exercise)) return [];
-      if (exercise.learning?.skill === 'listening' && !travelPracticeStep(exercise.id)?.audio)
-        return [];
+      const step = travelPracticeStep(exercise.id);
+      if (exercise.learning?.skill === 'listening' && !step?.audio) return [];
       return [
         reviewCandidate(
           lesson,
           exercise,
           reviewPrerequisites(content, lesson, exercise, taught, definitions),
+          undefined,
+          undefined,
+          step?.audio ? travelListeningItem(chapter.id, step.id, step.audio) : undefined,
         ),
       ];
     }),
   );
   return [
     ...courseCandidates,
-    ...chapterPractice.flatMap(({ lesson, step, definitions: chapterDefinitions }) => {
+    ...chapterPractice.flatMap(({ lesson, step, chapterId, definitions: chapterDefinitions }) => {
       const { exercise, requires } = step;
       if (exercise.ungradable || exercise.spelling) return [];
       let candidatesDefinitions = chapterDefinitions && resolvedDefinitions.get(chapterDefinitions);
@@ -817,6 +974,7 @@ function createUnifiedReviewCandidates(
           ),
           step.targets,
           step.recommendUnverified,
+          step.audio ? travelListeningItem(chapterId, step.id, step.audio) : undefined,
         ),
       ];
     }),
@@ -852,6 +1010,10 @@ function progress(state: OfflineState, now: number): Progress {
     ).length,
     challengeProgress: state.challengeProgress,
     travelStamps,
+    ...(travelStamps.antarctica &&
+      state.chapterProgress?.antarctica?.travel.expedition?.outcome && {
+        antarcticaOutcome: state.chapterProgress.antarctica.travel.expedition.outcome,
+      }),
   };
 }
 function finish(state: OfflineState, run: StoredRun, now: number) {
@@ -950,6 +1112,8 @@ const quickCheckpointSchema = z
     hint: z.boolean().optional(),
     transcript: z.boolean().optional(),
     listened: z.boolean().optional(),
+    listening: listeningPlaybackSchema.optional(),
+    guidedListening: z.literal(true).optional(),
     retry: z.boolean().optional(),
     prerequisite: z.literal('prepared').optional(),
     reason: reviewReasonSchema.optional(),
@@ -961,10 +1125,21 @@ const quickCheckpointSchema = z
       .strict()
       .optional(),
     reviewKey: z.string().min(1).max(250).optional(),
+    assessmentDigest: z
+      .string()
+      .regex(/^[a-f0-9]{64}$/)
+      .optional(),
   })
   .strict();
 type QuickCheckpoint = z.infer<typeof quickCheckpointSchema>;
+function reviewQuestionForm(saved: QuickCheckpoint) {
+  return saved.reviewKey?.startsWith('grammar_production:') ||
+    saved.remediation?.error === 'question_order'
+    ? riskQuestionForm(saved.exerciseId)
+    : undefined;
+}
 export type QuickReviewState = QuickCheckpoint & {
+  listeningItem?: Omit<ListeningItem, 'attemptScope'>;
   chapterId?: string;
   exercise: PublicExercise;
   situation?: string;
@@ -974,10 +1149,18 @@ export type QuickReviewState = QuickCheckpoint & {
   transcriptText?: string;
   explanation?: string;
   guidedSuccess?: true;
+  normalListeningSuggested?: true;
+  listeningConfirmation?: true;
   waitingForConfirmation?: true;
   prerequisiteInstruction?: Pick<ReviewInstruction, 'sections'>;
   prerequisiteUnavailable?: true;
 };
+export type QuickReviewResponse =
+  | QuickReviewState
+  | {
+      waitingForConfirmation: true;
+      reason: 'remediation';
+    };
 const userSchema = z
   .object({
     id: z.string().min(1).max(100),
@@ -1159,7 +1342,43 @@ function storyContext(
   };
 }
 
+function plazaCorrection(id: string, error: string, answer: Answer) {
+  if (!id.startsWith('travel_hello_')) return;
+  if (
+    id === 'travel_hello_card' ||
+    id === 'travel_hello_label' ||
+    id === 'travel_hello_is' ||
+    id === 'travel_hello_card_recall' ||
+    /\bmy name\b/i.test(answer.text ?? '')
+  ) {
+    return id === 'travel_hello_label'
+      ? 'Primero va my y luego name.'
+      : 'Después de My name va is. Luego va tu nombre.';
+  }
+  if (error === 'subject_omission') return 'Falta I. En inglés tienes que decir quién habla.';
+  if (error === 'word_order')
+    return 'Cambia el orden. Primero va I, después am y al final tu nombre.';
+  if (error === 'be_omission' || error === 'be_agreement')
+    return 'Para presentarte con I, coloca am antes de tu nombre.';
+}
+
 export class OfflineEngine {
+  private async currentListeningPlayback(
+    item: Omit<ListeningItem, 'attemptScope'>,
+    playback?: ListeningPlayback,
+  ) {
+    const parsed = formalListeningPlaybackSchema.safeParse(playback);
+    if (!parsed.success) return;
+    const recording = await this.options.resolveListeningRecording?.(item);
+    if (recording && matchesListeningRecording(parsed.data, item, recording)) return parsed.data;
+  }
+
+  private async verifyListeningPlayback(item: ListeningItem, playback: FormalListeningPlayback) {
+    return (
+      !!(await this.currentListeningPlayback(item, playback)) &&
+      !!(await this.options.verifyListeningPlayback?.(item, playback))
+    );
+  }
   private tail: Promise<unknown> = Promise.resolve();
   private readonly clock: () => number;
   private readonly id: () => string;
@@ -1241,9 +1460,23 @@ export class OfflineEngine {
           if (!pack) throw new LocalError('Descarga el capítulo para practicar.', 404);
           if (pack.revision !== event.revision)
             throw new LocalError('Vuelve a abrir el capítulo para ver la versión actual.', 409);
+          const card = [pack.lesson, ...pack.additionalLessons][event.cardNumber - 1];
+          const phrase = event.stage === 'question' && card?.question.listening?.en;
+          const proof =
+            phrase &&
+            event.listening &&
+            (await this.verifyListeningPlayback(
+              {
+                ...cardListeningItem(pack.chapterId, event.cardNumber, phrase),
+                attemptScope: event.id,
+              },
+              event.listening,
+            ))
+              ? event.listening
+              : undefined;
           result = {
             state,
-            value: recordChapterCardEvent(state.unifiedLearning, pack, event, this.clock()),
+            value: recordChapterCardEvent(state.unifiedLearning, pack, event, this.clock(), proof),
           };
         } else {
           const [route, query] = path.split('?');
@@ -1255,16 +1488,60 @@ export class OfflineEngine {
           const requested =
             route === '/v1/story' ||
             route === '/v1/story/encounter' ||
+            route === '/v1/band-exit' ||
             route === '/v1/travel' ||
             route === '/v1/speech/practice' ||
             isReview
               ? explicit
               : undefined;
-          const ids = requested
-            ? [requested]
-            : isReview || isChallenge || route === '/v1/me/export'
-              ? Object.keys(state.chapterProgress ?? {})
-              : [];
+          const ids = new Set(
+            requested
+              ? [requested]
+              : isReview || isChallenge || route === '/v1/me/export'
+                ? Object.keys(state.chapterProgress ?? {})
+                : [],
+          );
+          if (isChallenge) {
+            for (const { chapterId } of adventureChallengeTracks) ids.add(chapterId);
+          }
+          if (
+            route === '/v1/me' &&
+            verb === 'GET' &&
+            state.unifiedLearning.evidence.some(
+              (e) => e.materialVersion === 'london:7' && !e.previousIdentity,
+            )
+          )
+            ids.add('london');
+          if (
+            (route === '/v1/me/progress' || route === '/v1/me/export') &&
+            verb === 'GET' &&
+            hasParisCorrections(state)
+          )
+            ids.add('paris');
+          if (
+            (route === '/v1/me/progress' || route === '/v1/me/export') &&
+            verb === 'GET' &&
+            hasIstanbulCorrections(state)
+          )
+            ids.add('rome');
+          if (
+            (route === '/v1/me' || route === '/v1/me/progress' || route === '/v1/me/export') &&
+            verb === 'GET' &&
+            hasSingaporeCorrections(state)
+          )
+            ids.add('singapore');
+          if (
+            (route === '/v1/me' || route === '/v1/me/progress' || route === '/v1/me/export') &&
+            verb === 'GET' &&
+            hasTokyoCorrections(state)
+          )
+            ids.add('tokyo');
+          if (
+            verb === 'GET' &&
+            ['/v1/me', '/v1/me/progress', '/v1/me/export'].includes(route) &&
+            hasSydneyCorrections(state)
+          )
+            ids.add('australia');
           const adventures = new Map<string, InstalledAdventure>();
           const home =
             !requested &&
@@ -1290,7 +1567,21 @@ export class OfflineEngine {
             (!isReview || !archivedChapterReviews(state).has(requested))
           )
             throw new LocalError('Descarga el capítulo para practicar.', 404);
-          result = this.dispatch(state, content, path, body, verb, adventures);
+          const singapore = adventures.get('singapore');
+          if (singapore?.version === 'singapore:8' && hasSingaporeCorrections(state))
+            migrateSingaporeEvidence(state, singapore.exercises);
+          const sydney = adventures.get('australia');
+          if (sydney && hasSydneyCorrections(state)) migrateSydneyEvidence(state, sydney.exercises);
+          const tokyo = adventures.get('tokyo');
+          if (tokyo?.version === 'tokyo:8' && hasTokyoCorrections(state))
+            migrateTokyoEvidence(state, tokyo.exercises);
+          const istanbul = adventures.get('rome');
+          if (istanbul?.version === 'rome:21') migrateIstanbulEvidence(state, istanbul.exercises);
+          const london = adventures.get('london');
+          if (london?.version === 'london:8') migrateLondonEvidence(state, london.exercises);
+          const paris = adventures.get('paris');
+          if (paris) migrateParisEvidence(state, paris.chapter, paris.exercises, this.id);
+          result = await this.dispatch(state, content, path, body, verb, adventures);
           for (const { chapter, practice, version, definitions } of adventures.values())
             rememberChapterReview(result.state, chapter, practice, version, definitions);
         }
@@ -1331,7 +1622,12 @@ export class OfflineEngine {
       remediates?: LearningError[];
       errors?: LearningError[];
       evidenceOutcome?: AnswerOutcome;
+      listening?: ListeningPlayback;
+      assistedListening?: true;
+      listeningPrompt?: string;
       authored?: ChapterPractice;
+      sources?: ReadonlyMap<string, ChapterPractice>;
+      questionForm?: ReturnType<typeof riskQuestionForm>;
       scenarioVerdict?: ScenarioVerdict;
     } = {},
   ) {
@@ -1357,11 +1653,47 @@ export class OfflineEngine {
       throw new LocalError('Ejercicio no disponible en el curso instalado.', 404);
     const scenarioVerdict: ScenarioVerdict | undefined =
       context.scenarioVerdict ??
-      (context.authored?.step.scenarioTurn && {
-        outcome: 'ungradable' as const,
-        feedbackEs: 'Abre el encuentro para continuar esta conversación.',
-      });
+      (context.authored?.step.scenarioTurn ||
+      context.authored?.step.riskTurn ||
+      context.authored?.step.galleryTurn ||
+      context.authored?.step.followupTurn ||
+      context.authored?.step.briefingTurn ||
+      context.authored?.step.lodgingTurn ||
+      context.authored?.step.visitTurn ||
+      context.authored?.step.journeyTurn
+        ? {
+            outcome: 'ungradable' as const,
+            feedbackEs: 'Abre el encuentro para continuar esta conversación.',
+          }
+        : context.authored?.chapterId === 'antarctica' && exercise.projectEnglish
+          ? assessExpedition(context.authored.step, parsed.answer)
+          : context.authored?.chapterId === 'south-africa' && exercise.projectEnglish
+            ? assessCapeTown(context.authored.step, parsed.answer)
+            : context.authored?.chapterId === 'kenya' && exercise.projectEnglish
+              ? assessNairobi(context.authored.step, parsed.answer)
+              : context.authored?.chapterId === 'new-zealand' && exercise.projectEnglish
+                ? assessWellington(context.authored.step, parsed.answer)
+                : context.authored && exercise.id.startsWith('sydney-') && !exercise.ungradable
+                  ? assessRisk(context.authored.step, parsed.answer, context.questionForm)
+                  : context.authored && exercise.projectEnglish
+                    ? assessGallery(context.authored.step, parsed.answer)
+                    : context.authored && exercise.timelineEnglish
+                      ? assessTimeline(context.authored.step, parsed.answer)
+                      : context.authored && exercise.briefingEnglish
+                        ? assessBriefing(context.authored.step, parsed.answer)
+                        : context.authored && exercise.lodgingEnglish
+                          ? assessLodging(context.authored.step, parsed.answer)
+                          : context.authored && exercise.museumEnglish
+                            ? assessMuseum(context.authored.step, parsed.answer)
+                            : context.authored && exercise.transportForms
+                              ? assessTransport(context.authored.step, parsed.answer)
+                              : undefined);
     const outcome = scenarioVerdict?.outcome ?? judgeAnswer(exercise, parsed.answer, playerName);
+    const needsStatement =
+      !scenarioVerdict &&
+      outcome === 'ungradable' &&
+      !exercise.ungradable &&
+      exercise.answerIntent === 'statement';
     const correct = outcome === 'target';
     const now = this.clock();
     const learning =
@@ -1383,39 +1715,105 @@ export class OfflineEngine {
       exercise.type === 'meaning' && exercise.vocabularyIds?.length === 1;
     const checksErrors =
       context.errors ?? (exercise.spelling ? ['letter_order'] : exerciseCheckedErrors(exercise));
-    const errorType = scenarioVerdict
-      ? scenarioVerdict.error
-      : outcome === 'context_mismatch' &&
-          context.authored?.reviewedDigest &&
-          learning?.errorAnswers?.past_order?.some((sample) =>
-            equivalentAnswerText(parsed.answer.text ?? '', sample),
-          )
-        ? 'past_order'
-        : !formCorrect && outcome !== 'ungradable' && outcome !== 'context_mismatch'
-          ? (introduction?.error ??
-            (exercise.spelling ? 'letter_order' : undefined) ??
-            (assessesLexicalSense &&
-            !learning &&
-            exercise.options?.some(({ id }) => id === parsed.answer.optionId)
-              ? 'vocabulary_sense'
-              : findLearningError(
-                  learning ?? {
-                    conceptId: exercise.skillId,
-                    skill: 'writing',
-                    evidence: 'production',
-                    contextId,
-                    errors: checksErrors,
-                  },
-                  parsed.answer,
-                  exercise.acceptedAnswers,
-                )))
-          : undefined;
+    const contextError =
+      outcome === 'context_mismatch' && context.authored?.reviewedDigest && learning
+        ? context.authored.step.errorTargets
+          ? checksErrors.find(
+              (error) =>
+                context.authored?.step.errorTargets?.[error]?.length &&
+                learning.errorAnswers?.[error]?.some((sample) =>
+                  equivalentAnswerText(parsed.answer.text ?? '', sample),
+                ),
+            )
+          : learning.errorAnswers?.past_order?.some((sample) =>
+                equivalentAnswerText(parsed.answer.text ?? '', sample),
+              )
+            ? 'past_order'
+            : undefined
+        : undefined;
+    const order = exercise.id === 'travel_hello_build' && !correct && parsed.answer.tokens;
+    const errorType = order
+      ? order[0] === 'am' && !order.includes('I')
+        ? 'subject_omission'
+        : 'word_order'
+      : scenarioVerdict
+        ? scenarioVerdict.error
+        : outcome === 'context_mismatch'
+          ? contextError
+          : !formCorrect && !introduction?.description && outcome !== 'ungradable'
+            ? (introduction?.error ??
+              (exercise.spelling ? 'letter_order' : undefined) ??
+              (assessesLexicalSense &&
+              !learning &&
+              exercise.options?.some(({ id }) => id === parsed.answer.optionId)
+                ? 'vocabulary_sense'
+                : findLearningError(
+                    learning ?? {
+                      conceptId: exercise.skillId,
+                      skill: 'writing',
+                      evidence: 'production',
+                      contextId,
+                      errors: checksErrors,
+                    },
+                    parsed.answer,
+                    exercise.acceptedAnswers,
+                    exercise.clockMinutes,
+                  )))
+            : undefined;
     const supports = new Set<UnifiedLearningAid>([
       ...aids.filter((aid): aid is Exclude<LearningAid, 'none'> => aid !== 'none'),
       ...(context.aids ?? []),
     ]);
     if (parsed.hintUsed && !supports.size) supports.add('hint');
-    if (learning?.guided) supports.add('guided');
+    // Core 7 shows both complete proposals in the prompt, even on the first attempt.
+    // El núcleo 7 muestra ambas propuestas completas en la consigna desde el primer intento.
+    if (context.authored?.chapterId === 'kenya' && exercise.id === 'nairobi-choose')
+      supports.add('answer_shown');
+    if (
+      context.authored?.chapterId === 'australia' &&
+      context.sources &&
+      !supports.has('transcript') &&
+      (outcome === 'target' || outcome === 'communication_only') &&
+      copiedSydneyExample(
+        state.unifiedLearning.evidence,
+        context.authored.step,
+        parsed.answer.text,
+        now,
+        context.sources,
+        state.attempts,
+      )
+    )
+      supports.add('answer_shown');
+    if (
+      (context.authored?.chapterId === 'new-zealand' ||
+        context.authored?.chapterId === 'kenya' ||
+        context.authored?.chapterId === 'south-africa' ||
+        context.authored?.chapterId === 'antarctica') &&
+      (outcome === 'target' || outcome === 'communication_only') &&
+      !supports.has('transcript') &&
+      usedWellingtonModel(
+        state.unifiedLearning.evidence,
+        context.authored.step,
+        parsed.answer.text,
+        now,
+      )
+    )
+      supports.add('answer_shown');
+    if (
+      (context.authored?.chapterId === 'south-africa' ||
+        context.authored?.chapterId === 'antarctica') &&
+      context.sources &&
+      (outcome === 'target' || outcome === 'communication_only') &&
+      copiedCapeSource(
+        state.unifiedLearning.evidence,
+        context.sources,
+        context.authored.step,
+        parsed.answer.text,
+        now,
+      )
+    )
+      supports.add('answer_shown');
+    if (learning?.guided || exercise.options?.length === 1) supports.add('guided');
     const retry = !!context.retry || supports.has('retry');
     if (retry) supports.add('retry');
     const source = context.source ?? (lesson.id === travelLesson.id ? 'story' : 'study');
@@ -1436,18 +1834,44 @@ export class OfflineEngine {
         : { missing: [] };
     const evidenceOutcome =
       context.evidenceOutcome ?? (prerequisites?.missing.length === 0 ? undefined : 'ungradable');
-    const evidencedTargets = scenarioVerdict
-      ? (scenarioVerdict.targets ?? [])
-      : outcome === 'context_mismatch' && errorType === 'past_order'
-        ? (context.authored?.step.targets ?? []).filter(
-            ({ targetId, dimension }) =>
-              targetId === learning?.conceptId && dimension === 'grammar_production',
-          )
-        : context.authored?.step.targets
-          ? rpgAnswerTargets(context.authored.step, parsed.answer, outcome, errorType)
-          : exerciseEvidenceTargets(exercise, lesson.id, parsed.answer);
+    let evidencedTargets = needsStatement
+      ? []
+      : scenarioVerdict
+        ? (scenarioVerdict.targets ?? [])
+        : outcome === 'context_mismatch' && errorType === 'past_order'
+          ? (context.authored?.step.targets ?? []).filter(
+              ({ targetId, dimension }) =>
+                targetId === learning?.conceptId && dimension === 'grammar_production',
+            )
+          : context.authored?.step.targets
+            ? rpgAnswerTargets(context.authored.step, parsed.answer, outcome, errorType)
+            : exerciseEvidenceTargets(
+                exercise,
+                lesson.id,
+                parsed.answer,
+                supports.has('transcript'),
+              );
+    if (lesson.id === 'travel_home' && introduction?.pattern && formCorrect)
+      evidencedTargets = [
+        ...evidencedTargets,
+        { targetId: 'home.' + introduction.pattern, dimension: 'writing' },
+      ];
+    // A direct question can earn writing credit throughout indirect-question repair and transfer.
+    // La pregunta directa puede valer en escritura durante la corrección y la transferencia de la indirecta.
+    const writingOnly =
+      correct &&
+      context.authored &&
+      requiresIndirectOrder(state.unifiedLearning, context.authored.step) &&
+      !indirectQuestion(exercisePhraseKey(exercise, parsed.answer.text ?? ''));
     const actualAlternative =
-      !!scenarioVerdict?.targets?.length && outcome === 'communication_only';
+      !exercise.transportForms &&
+      !exercise.projectEnglish &&
+      !exercise.timelineEnglish &&
+      !exercise.briefingEnglish &&
+      !exercise.lodgingEnglish &&
+      !exercise.museumEnglish &&
+      !!scenarioVerdict?.targets?.length &&
+      outcome === 'communication_only';
     recordUnifiedEvidence(state.unifiedLearning, {
       id: parsed.clientAttemptId,
       source,
@@ -1474,22 +1898,50 @@ export class OfflineEngine {
       aids: [...supports],
       retry,
       independent: !supports.size,
-      targets: [...evidencedTargets],
+      targets: writingOnly
+        ? evidencedTargets.filter((t) => t.dimension !== 'grammar_production')
+        : [...evidencedTargets],
       error: evidenceOutcome === 'ungradable' ? undefined : errorType,
       errors: checksErrors,
       remediates: context.remediates ?? learning?.remediates,
       transfer: learning?.evidence === 'transfer',
+      ...(context.listening && { listening: context.listening }),
+      ...(context.assistedListening && {
+        assistedListening: true,
+        listeningPrompt: context.listening ? undefined : context.listeningPrompt,
+      }),
     });
+    const finish = (result: AttemptResult) => {
+      const example = feedbackExample(result);
+      if (
+        example &&
+        (context.authored?.chapterId === 'australia' ||
+          context.authored?.chapterId === 'new-zealand' ||
+          context.authored?.chapterId === 'kenya' ||
+          context.authored?.chapterId === 'south-africa' ||
+          context.authored?.chapterId === 'antarctica') &&
+        exercise.projectEnglish
+      ) {
+        const receipt = state.unifiedLearning.evidence.at(-1);
+        if (receipt?.id === parsed.clientAttemptId) {
+          receipt.modelShownAt = now;
+          receipt.modelShownDigest = sha256Hex(example);
+        }
+      }
+      set(state.attempts, parsed.clientAttemptId, { fingerprint, result });
+      return result;
+    };
     const identityFeedback = `Usa tu propio nombre para presentarte: ${playerName}.`;
-    const model = scenarioVerdict
-      ? undefined
-      : exercise.introduction && playerName
-        ? exercise.introduction.model.replace('[tu nombre]', () => playerName)
-        : exercise.spelling
-          ? playerName
-            ? spellingModel(playerName)
-            : exercise.spelling.model
-          : displayedAnswer(exercise);
+    const model =
+      scenarioVerdict && !exercise.projectEnglish && !exercise.timelineEnglish
+        ? undefined
+        : exercise.introduction && playerName
+          ? exercise.introduction.model.replace('[tu nombre]', () => playerName)
+          : exercise.spelling
+            ? playerName
+              ? spellingModel(playerName)
+              : exercise.spelling.model
+            : (scenarioVerdict?.model ?? displayedAnswer(exercise));
     let visited = own(state.visitedExercises, lesson.id);
     if (!visited) {
       visited = [];
@@ -1516,6 +1968,12 @@ export class OfflineEngine {
         correct: false,
         outcome,
         ...(communicates ? { communicationOnly: true, acceptedAnswer: model } : {}),
+        ...(outcome === 'ungradable' &&
+          (context.authored?.chapterId === 'new-zealand' ||
+            context.authored?.chapterId === 'kenya' ||
+            context.authored?.chapterId === 'south-africa' ||
+            context.authored?.chapterId === 'antarctica') &&
+          exercise.projectEnglish && { acceptedAnswer: model }),
         ...(identityMismatch ? { identityMismatch: true, acceptedAnswer: model } : {}),
         feedbackEs: identityMismatch
           ? identityFeedback
@@ -1523,12 +1981,14 @@ export class OfflineEngine {
             (communicates
               ? (exercise.communicationOnly?.feedbackEs ??
                 'Lograste comunicarte. Puedes practicar la expresión indicada.')
-              : (exercise.ungradable?.feedbackEs ?? 'Faltan datos para evaluar esta respuesta.'))),
+              : needsStatement
+                ? 'Escribe tu respuesta como una afirmación para que podamos anotarla.'
+                : (exercise.ungradable?.feedbackEs ??
+                  'Faltan datos para evaluar esta respuesta.'))),
         xpAwarded: 0,
         pending: false,
       };
-      set(state.attempts, parsed.clientAttemptId, { fingerprint, result });
-      return result;
+      return finish(result);
     }
     let unassisted = !parsed.hintUsed;
     if (learning && learning.skill !== 'speaking' && countLegacy) {
@@ -1618,6 +2078,17 @@ export class OfflineEngine {
       mastery.nextReviewAt = new Date(now + interval * dayMs).toISOString();
       state.reviewRewards.push(evidenceKey);
     }
+    const errorFeedback = introduction?.description
+      ? {
+          age: 'Dijiste tu edad. Para presentarte, di tu nombre o apodo.',
+          state: 'Dijiste cómo estás. Para presentarte, di tu nombre o apodo.',
+          activity: 'Dijiste lo que haces. Para presentarte, di tu nombre o apodo.',
+        }[introduction.description]
+      : errorType &&
+        (plazaCorrection(exercise.id, errorType, parsed.answer) ??
+          nairobiCorrection(exercise.id, errorType) ??
+          riskCorrection(exercise.id, errorType) ??
+          learningErrorFeedback[errorType]);
     const result: AttemptResult = {
       correct,
       outcome,
@@ -1628,23 +2099,22 @@ export class OfflineEngine {
           ? (scenarioVerdict?.feedbackEs ??
             exercise.contextMismatch?.feedbackEs ??
             exercise.feedbackEs)
-          : `${correct ? '¡Muy bien!' : 'Buen intento. Puedes volver a intentarlo.'}${errorType ? ` ${learningErrorFeedback[errorType]}` : ''} ${scenarioVerdict?.feedbackEs ?? exercise.feedbackEs}`,
+          : `${correct ? '¡Muy bien!' : 'Buen intento. Puedes volver a intentarlo.'}${errorFeedback ? ` ${errorFeedback}` : ''} ${scenarioVerdict?.feedbackEs ?? exercise.feedbackEs}`,
       acceptedAnswer: model,
       errorType,
       xpAwarded,
       pending: false,
     };
-    set(state.attempts, parsed.clientAttemptId, { fingerprint, result });
-    return result;
+    return finish(result);
   }
-  private dispatch(
+  private async dispatch(
     state: OfflineState,
     content: CourseData,
     path: string,
     body: unknown,
     method: string,
     adventures: ReadonlyMap<string, InstalledAdventure>,
-  ): { state: OfflineState; value: unknown } {
+  ): Promise<{ state: OfflineState; value: unknown }> {
     const [route, query = ''] = path.split('?');
     const params = new URLSearchParams(query);
     const now = this.clock();
@@ -1697,10 +2167,84 @@ export class OfflineEngine {
       }
       return entry;
     };
+    if (route === '/v1/band-exit') {
+      if (
+        !adventure?.audit ||
+        !(activeChapter.id === 'antarctica'
+          ? activeChapter.b2Forms
+          : ['toronto', 'tokyo'].includes(activeChapter.id) && activeChapter.exitForms)
+      )
+        throw new LocalError('Descarga la aventura con la evaluación de salida.', 404);
+      const progress = journey() as ChapterProgress;
+      const receipts = state.unifiedLearning.evidence.filter(
+        (e) =>
+          (e.materialVersion === adventure.version ||
+            (adventure.version === 'tokyo:8' && e.materialVersion === 'tokyo:7') ||
+            (adventure.version === 'toronto:8' && e.materialVersion === 'toronto:7')) &&
+          e.format === 'instruction' &&
+          e.activity === 'introduced' &&
+          e.timestamp <= now &&
+          (e.source === 'story' || e.source === 'study'),
+      );
+      const taughtMissions = activeChapter.missions.filter((m) =>
+        m.steps.every(
+          (step) =>
+            step.type !== 'teach' ||
+            !step.instruction ||
+            (adventure.audit!.teaching[step.id] ===
+              rpgTeachingDigest(step, travelStepVocabulary(m, step)) &&
+              [
+                ...(step.instruction.references ?? []),
+                ...travelStepVocabulary(m, step).flatMap((word) => word.teaches ?? []),
+              ].every((ref) =>
+                receipts.some(
+                  (e) =>
+                    e.exerciseId === step.id &&
+                    e.teaches?.some((t) => t.id === ref.id && t.form === ref.form),
+                ),
+              )),
+        ),
+      );
+      const prepared = taughtMissions.length === activeChapter.missions.length;
+      if (activeChapter.id === 'antarctica' && activeChapter.b2Forms) {
+        return done({
+          taught: taughtMissions.length,
+          ...(await b2Exit(
+            (progress.b2Exit ??= { attempts: [] }),
+            activeChapter.b2Forms,
+            adventure.version,
+            prepared,
+            now,
+            this.id,
+            (item, proof) => this.verifyListeningPlayback(item, proof),
+            async (item, proof) => !!(await this.currentListeningPlayback(item, proof)),
+            method === 'POST' ? body : undefined,
+          )),
+        });
+      }
+      const stateForExit = (progress.bandExit ??= { attempts: [] });
+      return done(
+        await bandExit(
+          stateForExit,
+          activeChapter.exitForms!,
+          adventure.version,
+          prepared,
+          now,
+          this.id,
+          (item, proof) => this.verifyListeningPlayback(item, proof),
+          async (item, proof) => !!(await this.currentListeningPlayback(item, proof)),
+          method === 'POST' ? body : undefined,
+        ),
+      );
+    }
     const homeVersion = `home:${chapter.revision}`;
     const auditedExercise = (step: TravelExerciseStep) =>
       !isHomeChapter || !!step.lessonId || !!activeChapter.reviewedHomeCore;
-    const adventurePrerequisites = (step: TravelExerciseStep) => {
+    const adventurePrerequisites = (
+      step: TravelExerciseStep,
+      checkpoint?: TravelState['active'],
+      text = checkpoint?.answer.text,
+    ) => {
       if (!adventure) return;
       if (activeChapter.reviewedHomeCore && !step.lessonId) {
         const requires = reviewedHomeRequirements(step);
@@ -1716,7 +2260,7 @@ export class OfflineEngine {
       }
       const reviewed = adventure.exercises.get(step.exercise.id);
       if (!reviewed?.reviewedDigest) return;
-      return reviewPrerequisites(
+      const prerequisites = reviewPrerequisites(
         reviewContent,
         reviewed.lesson,
         step.exercise,
@@ -1724,6 +2268,15 @@ export class OfflineEngine {
         adventure.definitions,
         step.requires,
       );
+      if (
+        prerequisites?.missing.length &&
+        activeChapter.id === 'australia' &&
+        checkpoint &&
+        text === checkpoint.answer.text &&
+        canResubmitSydneyReport(state, step, checkpoint, prerequisites.missing)
+      )
+        return { missing: [] };
+      return prerequisites;
     };
     const canSkipKnown = (step: TravelExerciseStep) =>
       !step.scenarioTurn &&
@@ -1738,12 +2291,49 @@ export class OfflineEngine {
         );
       });
     const travelView = (travel: TravelState): TravelState => {
+      if (travel.active?.missionId === 'nairobi-agreement')
+        travel = { ...travel, active: { ...travel.active, deskCoverage: deskCoverage(travel) } };
+      if (travel.active?.missionId === 'wellington-exhibition')
+        travel = {
+          ...travel,
+          active: { ...travel.active, exhibitionPlan: exhibitionPlan(travel) },
+        };
+      if (travel.active && travel.risk) {
+        const { result, stepId } = travel.active;
+        const step = stepId && adventure?.exercises.get(stepId)?.step;
+        // Use the recording for the learner's last agreement or revised event decision.
+        // Se usa la grabación del último acuerdo o del plan actualizado para el evento.
+        const riskModel =
+          stepId === 'sydney-absent-speak' && travel.risk.agreed === 'ferry'
+            ? adventure?.exercises.get('sydney-notify')?.step.exercise.acceptedAnswers[
+                riskModelIndex(travel.risk, 'notify')
+              ]
+            : stepId === 'sydney-event-speak' && travel.risk.eventFinal === 'postpone'
+              ? adventure?.exercises.get('sydney-amend')?.step.exercise.acceptedAnswers[1]
+              : result && step && step.riskTurn && step.exercise.projectEnglish
+                ? (result.acceptedAnswer ??
+                  step.exercise.acceptedAnswers[riskModelIndex(travel.risk, step.riskTurn)])
+                : undefined;
+        travel = { ...travel, active: { ...travel.active, risk: travel.risk, riskModel } };
+      }
+      if (travel.active && travel.gallery)
+        travel = { ...travel, active: { ...travel.active, gallery: travel.gallery } };
+      if (travel.active && travel.followup)
+        travel = { ...travel, active: { ...travel.active, followup: travel.followup } };
+      if (travel.active && travel.briefing)
+        travel = { ...travel, active: { ...travel.active, briefing: travel.briefing } };
+      if (travel.active && travel.lodging)
+        travel = { ...travel, active: { ...travel.active, lodging: travel.lodging } };
+      if (travel.active && travel.visit)
+        travel = { ...travel, active: { ...travel.active, visit: travel.visit } };
+      if (travel.active && travel.journey)
+        travel = { ...travel, active: { ...travel.active, journey: travel.journey } };
       const current = travel.active;
       if (!adventure || !current || current.finished || current.result) return travel;
       const mission = activeChapter.missions.find(({ id }) => id === current.missionId);
       const step = mission?.steps[current.step];
       if (step?.type !== 'exercise' || !auditedExercise(step)) return travel;
-      const prerequisites = adventurePrerequisites(step);
+      const prerequisites = adventurePrerequisites(step, current);
       if (prerequisites?.missing.length === 0)
         return (mission?.optional || (step.skipWhenMastered && step.exercise.learning?.guided)) &&
           canSkipKnown(step)
@@ -1794,16 +2384,81 @@ export class OfflineEngine {
           teaches,
         } satisfies LearningEvidence);
     };
-    const changeTravel = (
+    const normalizeTravelListening = async (travel: TravelState) => {
+      const current = travel.active;
+      if (!current || current.result || (!current.audioPlayed && !current.listening)) return;
+      const mission = activeChapter.missions.find(({ id }) => id === current.missionId);
+      const step = mission?.steps[current.step];
+      const proof =
+        step?.type === 'exercise' && step.audio
+          ? await this.currentListeningPlayback(
+              travelListeningItem(activeChapter.id, step.id, step.audio),
+              current.listening,
+            )
+          : undefined;
+      if (proof) {
+        current.audioPlayed = true;
+      } else {
+        delete current.audioPlayed;
+        delete current.listening;
+      }
+    };
+    const changeTravel = async (
       travel: TravelState,
       operation: unknown,
       source: 'story' | 'study',
       entryStepId?: string,
       studySnapshot = false,
-    ) =>
+    ) => {
+      const input = parseTravelOperation(operation);
+      if (input.action === 'revealModel') {
+        const current = travel.active;
+        const model = travelView(travel).active?.riskModel;
+        if (!current?.result || current.finished || current.token !== input.token || !model) return;
+        const receipt = state.unifiedLearning.evidence.find(
+          (e) =>
+            e.id === input.token &&
+            e.activity === 'answer' &&
+            e.source === source &&
+            e.exerciseId === current.stepId,
+        );
+        if (receipt) {
+          receipt.modelShownAt = now;
+          receipt.modelShownDigest = sha256Hex(model);
+          current.answerShown = true;
+        }
+        return;
+      }
+      if (input.action === 'listened') {
+        const current = travel.active;
+        if (!current || current.token !== input.token || current.result || current.finished) return;
+        const mission = activeChapter.missions.find(({ id }) => id === current.missionId);
+        const step = mission?.steps[current.step];
+        if (
+          step?.type !== 'exercise' ||
+          !step.audio ||
+          (input.playback.mode === 'supported' && !current.guidedListening) ||
+          !(await this.verifyListeningPlayback(
+            {
+              ...travelListeningItem(activeChapter.id, step.id, step.audio),
+              attemptScope: current.token,
+            },
+            input.playback,
+          ))
+        )
+          return;
+      }
+      const previousToken = travel.active?.token;
+      const showTranscript =
+        input.action === 'answer' &&
+        input.showTranscriptOnFeedback &&
+        previousToken === input.token &&
+        !travel.active?.result &&
+        !travel.active?.transcript;
+      const revealTranscript = input.action === 'transcript' && !travel.active?.transcript;
       updateTravel(
         travel,
-        operation,
+        input,
         now,
         this.id,
         (input, aids, conditions) => {
@@ -1819,6 +2474,7 @@ export class OfflineEngine {
           const playerName =
             identifiesPlayer || requiresSelectedName
               ? (travel.practiceName ??
+                state.travel?.practiceName ??
                 playerIntroductionName(state.user.name) ??
                 travel.introductionName)
               : undefined;
@@ -1826,7 +2482,11 @@ export class OfflineEngine {
             source,
             contentVersion: adventure?.version ?? homeVersion,
             authored,
+            sources: adventure?.exercises,
             retry: conditions.retry,
+            listening: conditions.listening,
+            assistedListening: conditions.assistedListening,
+            listeningPrompt: conditions.listeningPrompt,
             scenarioVerdict: conditions.scenarioVerdict,
             ...(conditions.referenceAnswer && { aids: ['answer_shown'] }),
             ...(conditions.missingAudio &&
@@ -1891,13 +2551,22 @@ export class OfflineEngine {
         adventure && {
           appliesToTeaching: (step) => !isHomeChapter || !!step.instruction,
           allow: (step) =>
-            !auditedExercise(step) || adventurePrerequisites(step)?.missing.length === 0,
+            !auditedExercise(step) ||
+            adventurePrerequisites(
+              step,
+              travel.active,
+              input.action === 'answer' ? (input.answer.text ?? '') : travel.active?.answer.text,
+            )?.missing.length === 0,
           canSkipKnown,
           prepare: (step, token) => {
             const instruction = adventurePrerequisites(step)?.instruction;
             if (!instruction) return false;
             recordUnifiedEvidence(state.unifiedLearning, {
-              id: `rpg-instruction:${activeChapter.id}:${token}:prepare`,
+              id: preparationId(
+                state.unifiedLearning,
+                `rpg-instruction:${activeChapter.id}:${token}:prepare`,
+                adventure.version,
+              ),
               source,
               materialId: step.lessonId ?? travelLesson.id,
               exerciseId: step.exercise.id,
@@ -1917,6 +2586,36 @@ export class OfflineEngine {
         },
         studySnapshot,
       );
+      const current = travel.active;
+      if (!current?.stepId || current.finished) return;
+      const item = adventure?.exercises.get(current.stepId);
+      // Save the new exposure after grading. Playback itself never implies visible feedback.
+      // Registra la exposición después de evaluar. Escuchar no implica haber visto el texto.
+      // Reopening a visible checkpoint is a new exposure. Background reads never count.
+      // Reabrir una actividad visible vuelve a mostrar el texto. Las consultas de fondo no cuentan.
+      const entering =
+        current.token !== previousToken ||
+        (input.action === 'start' && input.missionId === current.missionId) ||
+        (input.action === 'prepare' && input.token === current.token);
+      if (
+        (entering && (current.result || current.transcript) && item?.step.transcript) ||
+        (revealTranscript && current.transcript) ||
+        (showTranscript && current.result && current.token === previousToken)
+      )
+        recordSourceExposure(state.unifiedLearning, item, source, current.token, now, 'transcript');
+      if (current.result) return;
+      // Only enter a reading when the exercise is visible, never on a background state query.
+      // Registra la lectura solo al mostrar el ejercicio, nunca al consultar el estado en segundo plano.
+      if (
+        (item?.chapterId === 'australia' ||
+          item?.chapterId === 'south-africa' ||
+          item?.chapterId === 'antarctica') &&
+        item.step.exercise.passage &&
+        entering &&
+        adventurePrerequisites(item.step)?.missing.length === 0
+      )
+        recordSourceExposure(state.unifiedLearning, item, source, current.token, now, 'reading');
+    };
     if (route.startsWith('/v1/auth/') || route.startsWith('/v1/sync/'))
       throw new LocalError(
         'Esta edición funciona sin cuenta ni sincronización en línea.',
@@ -1957,11 +2656,18 @@ export class OfflineEngine {
     if (route === '/v1/travel/placement') {
       if (method === 'GET') return done({ questions: placementQuestions(publicExercise) });
       const travel = (state.travel ??= emptyTravel());
-      const { placement, responses, assessmentId } = assessTravelPlacement(
-        body,
-        chapter.reviewedHomeCore,
+      const input = placementResponsesSchema.parse(body);
+      if (
+        input.assessmentId &&
+        input.assessmentId === travel.placementAssessmentId &&
+        travel.placement
+      )
+        return done({ placement: travel.placement, travel });
+      const { placement, responses, assessmentId } = await assessTravelPlacement(
+        input,
+        (item, playback) => this.verifyListeningPlayback(item, playback),
       );
-      for (const { exercise, transcript, outcome } of responses)
+      for (const { exercise, transcript, outcome, listening } of responses)
         recordAssessmentAnswer(
           state,
           exercise,
@@ -1972,10 +2678,12 @@ export class OfflineEngine {
             materialVersion: `home:${chapter.revision}`,
             timestamp: now,
             outcome,
+            listening,
           },
           transcript ? ['transcript'] : [],
         );
       travel.placement = placement;
+      travel.placementAssessmentId = assessmentId;
       const preceding = chapter.missions.slice(
         0,
         chapter.missions.findIndex((m) => m.id === placement.missionId),
@@ -1993,8 +2701,13 @@ export class OfflineEngine {
         studySnapshot && adventure && !isHomeChapter
           ? ((progress as ChapterProgress).study ??= emptyTravel())
           : (progress.travel ??= emptyTravel());
-      upgradeTravelCheckpoints(travel, activeChapter, this.id);
-      if (method === 'POST') changeTravel(travel, body, source, undefined, studySnapshot);
+      upgradeTravelCheckpoints(travel, activeChapter, this.id, state.attempts);
+      await normalizeTravelListening(travel);
+      if (method === 'POST') {
+        const previous = travel.active;
+        await changeTravel(travel, body, source, undefined, studySnapshot);
+        if (travel.active !== previous) await normalizeTravelListening(travel);
+      }
       const view = travelView(travel);
       return done(
         method === 'GET' && isHomeChapter
@@ -2016,6 +2729,35 @@ export class OfflineEngine {
       const travel = (progress.travel ??= emptyTravel());
       const firstVisit = method === 'GET' && route === '/v1/story' && !progress.story;
       const story = (progress.story ??= emptyStory(definition));
+      const incomingHandoff = [
+        lisbonMiamiHandoff,
+        miamiHongKongHandoff,
+        hongKongTorontoHandoff,
+        torontoLondonHandoff,
+        londonParisHandoff,
+        parisIstanbulHandoff,
+        istanbulCairoHandoff,
+        cairoSingaporeHandoff,
+        singaporeTokyoHandoff,
+        tokyoSydneyHandoff,
+        sydneyWellingtonHandoff,
+        wellingtonNairobiHandoff,
+        nairobiCapeTownHandoff,
+        capeTownAntarcticaHandoff,
+      ].find(
+        ({ destinationId }) =>
+          destinationId === activeChapter.id &&
+          method === 'GET' &&
+          (firstVisit || destinationId !== lisbonMiamiHandoff.destinationId),
+      );
+      if (incomingHandoff) {
+        const { sourceId, postcardId, readEvent } = incomingHandoff;
+        const prior = own(state.chapterProgress ?? {}, sourceId)?.story;
+        if (prior?.events[readEvent] && own(prior.inventory, postcardId)) {
+          set(story.events, readEvent, true);
+          if (!own(story.inventory, postcardId)) set(story.inventory, postcardId, { used: false });
+        }
+      }
       if (story.revision > definition.revision)
         throw new LocalError(
           !isHomeChapter
@@ -2023,7 +2765,8 @@ export class OfflineEngine {
             : 'Actualiza La primera postal para continuar con esta partida.',
           409,
         );
-      upgradeTravelCheckpoints(travel, activeChapter, this.id);
+      upgradeTravelCheckpoints(travel, activeChapter, this.id, state.attempts);
+      await normalizeTravelListening(travel);
       upgradeStory(definition, story);
       const context = () =>
         storyContext(
@@ -2036,6 +2779,13 @@ export class OfflineEngine {
           travel.country ?? state.travel?.country,
           now,
         );
+      if (activeChapter.id === 'antarctica') {
+        const book = travel.expedition;
+        if (book?.outcome === 'visit' && book.update === 'cleared' && book.record)
+          story.events['ice-visit'] = true;
+        if (book?.outcome === 'onboard') story.events['ice-ship'] = true;
+        if (state.travel?.completed.hello) story.events['ice-origin'] = true;
+      }
       const before = story.encounterId;
       let launch = false;
       if (route === '/v1/story/encounter') {
@@ -2069,9 +2819,16 @@ export class OfflineEngine {
         if (launch && before && travel.active?.finished) {
           const previous = definition.encounters.find((entry) => entry.id === before);
           if (travel.active.missionId === previous?.missionId)
-            changeTravel(travel, { action: 'dismiss', token: travel.active.token }, 'story');
+            await changeTravel(travel, { action: 'dismiss', token: travel.active.token }, 'story');
         }
       }
+      if (
+        activeChapter.id === 'antarctica' &&
+        story.events['ice-home'] &&
+        travel.expedition?.outcome &&
+        activeChapter.missions.every((m) => travel.completed[m.id])
+      )
+        travel.stamps.antarctica ??= new Date(now).toISOString();
       const view = readStory(definition, story, context());
       if (
         view.encounter &&
@@ -2082,7 +2839,8 @@ export class OfflineEngine {
             travel.active?.missionId === view.encounter.missionId))
       ) {
         const { missionId, entryStepId } = view.encounter;
-        changeTravel(travel, { action: 'start', missionId }, 'story', entryStepId);
+        await changeTravel(travel, { action: 'start', missionId }, 'story', entryStepId);
+        await normalizeTravelListening(travel);
         if (travel.active?.missionId !== missionId)
           throw new LocalError('Completa la misión anterior para continuar.', 409);
       }
@@ -2216,6 +2974,14 @@ export class OfflineEngine {
       const result = own(state.attempts, saved.eventId)?.result;
       return done({ saved, result });
     }
+    const recentExercises = () =>
+      new Set(
+        state.unifiedLearning.evidence.flatMap((event) =>
+          recentReviewExposure(event, now, adventureExercises.get(event.exerciseId)?.version)
+            ? [event.exerciseId]
+            : [],
+        ),
+      );
     if (route === '/v1/reviews/quick') {
       const travelOnly = params.get('source') === 'travel';
       const courseOnly = params.get('source') === 'course';
@@ -2261,7 +3027,19 @@ export class OfflineEngine {
                   })
                   .strict(),
                 z
-                  .object({ action: z.literal('answer'), token: z.string(), answer: answerSchema })
+                  .object({
+                    action: z.literal('answer'),
+                    token: z.string(),
+                    answer: answerSchema,
+                    showTranscriptOnFeedback: z.boolean().optional(),
+                  })
+                  .strict(),
+                z
+                  .object({
+                    action: z.literal('listened'),
+                    token: z.string(),
+                    playback: formalListeningPlaybackSchema,
+                  })
                   .strict(),
                 z
                   .object({
@@ -2269,7 +3047,7 @@ export class OfflineEngine {
                       'dismiss',
                       'hint',
                       'transcript',
-                      'listened',
+                      'listenWithHelp',
                       'prepare',
                       'continue',
                       'retry',
@@ -2308,32 +3086,66 @@ export class OfflineEngine {
           : mission
             ? reviewTargetsForMission(mission)
             : undefined;
+      const reviewCandidates = () =>
+        createUnifiedReviewCandidates(state, reviewContent, archive, chapterPractice).filter(
+          ({ exerciseId }) => !chapterScoped || adventureExercises.has(exerciseId),
+        );
+      const mayNeedListeningConfirmation =
+        unified &&
+        state.unifiedLearning.evidence.some(
+          (event) => event.assistedListening || event.listening?.mode === 'supported',
+        );
+      const candidates = mayNeedListeningConfirmation
+        ? await resolveReviewListeningCandidates(
+            state,
+            reviewCandidates(),
+            this.options.resolveListeningRecording,
+          )
+        : undefined;
+      const recent = recentExercises();
       let cachedPlans: ReturnType<typeof unifiedReviewPlans> | undefined;
       const plans = () =>
         (cachedPlans ??= unifiedReviewPlans(
           state,
           content,
-          createUnifiedReviewCandidates(state, reviewContent, archive, chapterPractice).filter(
-            ({ exerciseId }) => !chapterScoped || adventureExercises.has(exerciseId),
-          ),
+          candidates ?? reviewCandidates(),
           now,
           mission,
           missionTargets,
           chapterPractice.flatMap(({ definitions }) => definitions ?? []),
+          recent,
         ));
-      let recent: Set<string> | undefined;
-      const recentExercises = () =>
-        (recent ??= new Set(
-          state.unifiedLearning.evidence.flatMap((event) =>
-            event.source !== 'placement' &&
-            event.activity === 'answer' &&
-            learningEvidenceOutcome(event) !== 'ungradable' &&
-            event.timestamp <= now &&
-            now - event.timestamp < dayMs
-              ? [event.exerciseId]
-              : [],
-          ),
-        ));
+      const planFor = (key?: string) => plans().find(({ row }) => row.key === key);
+      const nextRemediation = (key?: string, error?: LearningError) => {
+        const plan = planFor(key);
+        return plan && planRemediation(plan, recent, error);
+      };
+      const confirmationPlan = (saved: QuickCheckpoint) => {
+        if (!mayNeedListeningConfirmation || !saved.reviewKey) return;
+        const plan = planFor(saved.reviewKey);
+        if (plan?.mastery.pendingListeningConfirmation) return plan;
+      };
+      const canResumeConfirmation = (saved: QuickCheckpoint) => {
+        const plan = confirmationPlan(saved);
+        if (!plan || saved.remediation?.phase === 'support') return true;
+        const remediation = saved.remediation;
+        if (saved.result && (!remediation || !plan.mastery.pendingErrors.length)) return true;
+        if (!remediation && plan.mastery.pendingErrors.length) return false;
+        return plan.candidates.some(
+          (item) =>
+            item.exerciseId === saved.exerciseId &&
+            (!remediation ||
+              (canConfirmRemediation(plan, item, remediation.error) &&
+                (saved.result || !recent.has(item.exerciseId)))),
+        );
+      };
+      const nextForSaved = (saved: QuickCheckpoint) => {
+        const next = nextRemediation(saved.reviewKey, saved.remediation?.error);
+        if (next?.phase !== 'waiting' || !confirmationPlan(saved)) return next;
+        return nextRemediation(saved.reviewKey) ?? next;
+      };
+      const waitingView = () =>
+        done({ waitingForConfirmation: true, reason: 'remediation' } satisfies QuickReviewResponse);
       const scope = {
         key: scopedKey,
         saved: scopedKey ? own(checkpoints, scopedKey) : state[checkpointKey],
@@ -2344,9 +3156,12 @@ export class OfflineEngine {
             { key: undefined, saved: state.travelQuickReview },
           ]
             .filter(
-              ({ saved }) =>
-                saved?.remediation &&
-                saved.reviewKey &&
+              ({ key, saved }) =>
+                saved?.reviewKey &&
+                (saved.remediation ||
+                  (target &&
+                    key?.startsWith('sydney-draft:') &&
+                    !planFor(saved.reviewKey)?.mastery.pendingErrors.length)) &&
                 (!chapterScoped || adventureExercises.has(saved.exerciseId)) &&
                 (!target || saved.reviewKey === target) &&
                 (!missionTargets ||
@@ -2359,19 +3174,25 @@ export class OfflineEngine {
             )
         : [];
       const isWaiting = ({ saved }: typeof scope) => {
-        if (!saved?.result?.correct || saved.remediation?.phase !== 'support') return false;
-        const plan = plans().find(({ row }) => row.key === saved.reviewKey);
+        if (!saved?.remediation) return false;
+        const completedSupport = saved.remediation.phase === 'support' && saved.result?.correct;
         return (
-          plan &&
-          planRemediation(plan, recentExercises(), saved.remediation.error)?.phase === 'waiting'
+          (completedSupport || !canResumeConfirmation(saved)) &&
+          nextForSaved(saved)?.phase === 'waiting'
         );
       };
       const slot =
         (update && [scope, ...recovery].find(({ saved }) => saved?.token === update.token)) ||
         recovery.find((entry) => target || !isWaiting(entry)) ||
-        scope;
+        (!target && isWaiting(scope) ? { ...scope, saved: undefined } : scope);
       const previous = slot.saved;
       const savedAuthored = previous && adventureExercises.get(previous.exerciseId);
+      const revisedAssessment =
+        previous &&
+        savedAuthored?.reviewedDigest &&
+        (previous.assessmentDigest
+          ? previous.assessmentDigest !== savedAuthored.reviewedDigest
+          : revisedHongKongReview(previous.exerciseId, savedAuthored.version));
       const remove = (key: string | undefined) => {
         if (key) delete checkpoints[key];
         else delete state[checkpointKey];
@@ -2431,15 +3252,35 @@ export class OfflineEngine {
           authored?.step.requires,
         );
       };
+      const reviewStep = (saved: QuickCheckpoint, exerciseId: string) =>
+        adventureExercises.get(exerciseId)?.step ??
+        (saved.lessonId === travelLesson.id ? travelPracticeStep(exerciseId) : undefined);
+      const reviewListeningItem = (saved: QuickCheckpoint, exerciseId: string) => {
+        const step = reviewStep(saved, exerciseId);
+        if (step?.audio)
+          return travelListeningItem(
+            adventureExercises.get(exerciseId)?.chapterId ?? 'home',
+            step.id,
+            step.audio,
+          );
+      };
+      if (previous && existing && !previous.result && (previous.listened || previous.listening)) {
+        const item = reviewListeningItem(previous, existing.id);
+        const proof = item && (await this.currentListeningPlayback(item, previous.listening));
+        if (proof) {
+          previous.listened = true;
+        } else {
+          delete previous.listened;
+          delete previous.listening;
+        }
+      }
       const forReview = (
         saved: QuickCheckpoint,
         exercise: CourseExercise,
         waiting = false,
       ): QuickReviewState => {
         const authored = adventureExercises.get(exercise.id);
-        const step =
-          authored?.step ??
-          (saved.lessonId === travelLesson.id ? travelPracticeStep(exercise.id) : undefined);
+        const step = reviewStep(saved, exercise.id);
         const archivedStep =
           saved.lessonId === travelLesson.id && !step
             ? archivedTravelReviewStep(state, exercise.id)
@@ -2461,6 +3302,22 @@ export class OfflineEngine {
         const instruction = prerequisites?.instruction;
         const unavailable =
           material && (!prerequisites || (prerequisites.missing.length && !instruction));
+        if (
+          !waiting &&
+          !instruction &&
+          !unavailable &&
+          !saved.result &&
+          exercise.passage &&
+          (update?.token !== saved.token || update.action === 'prepare')
+        )
+          recordSourceExposure(
+            state.unifiedLearning,
+            authored,
+            saved.reason === 'remediation' ? 'remediation' : 'review',
+            saved.token,
+            now,
+            'reading',
+          );
         const guidedSuccess =
           saved.remediation?.phase === 'support' &&
           !!saved.result?.correct &&
@@ -2469,27 +3326,92 @@ export class OfflineEngine {
               event.id === saved.token &&
               learningEvidenceOutcome(event) === 'target' &&
               event.aids.includes('guided') &&
-              event.remediates?.includes(saved.remediation!.error),
+              event.remediates?.includes(saved.remediation!.error) &&
+              (!saved.reviewKey ||
+                event.targets.some((t) => unifiedMasteryKey(t) === saved.reviewKey)),
           );
+        // Writing credit alone cannot confirm the requested grammar, even on a later review.
+        // El crédito de escritura no confirma la gramática solicitada, ni en un repaso posterior.
+        const form = reviewQuestionForm(saved);
+        const formHint = form?.feedback;
+        const requestedForm =
+          (form?.indirectOnly || saved.remediation?.phase !== 'support') && form?.prompt;
+        const basePrompt = exercise.promptEs.replace(
+          'la playa sigue cerrado',
+          'la playa sigue cerrada',
+        );
+        const prompt = form?.indirectOnly
+          ? basePrompt.replace(' Puedes hacer una pregunta directa o pedir confirmación.', '')
+          : basePrompt;
+        const missingForm =
+          formHint &&
+          saved.result?.correct &&
+          (saved.remediation?.phase === 'support'
+            ? !guidedSuccess
+            : state.unifiedLearning.evidence.some(
+                (event) =>
+                  event.id === saved.token &&
+                  !event.targets.some((t) => unifiedMasteryKey(t) === saved.reviewKey),
+              ));
+        const normalListeningSuggested =
+          step?.audio &&
+          (authored?.step.targets ?? exerciseEvidenceTargets(exercise, saved.lessonId)).some(
+            ({ targetId, dimension }) => {
+              if (dimension !== 'listening') return false;
+              const mastery = getUnifiedMastery(state.unifiedLearning, targetId, dimension);
+              return (
+                mastery.assistedListeningSuccesses >= 2 &&
+                mastery.independentSuccesses === 0 &&
+                !mastery.pendingErrors.length
+              );
+            },
+          );
+        const listeningConfirmation =
+          step?.audio &&
+          !saved.result &&
+          !saved.guidedListening &&
+          saved.remediation?.phase !== 'support' &&
+          !!confirmationPlan(saved) &&
+          canResumeConfirmation(saved);
         return {
           ...saved,
           chapterId: authored?.chapterId,
+          ...(missingForm &&
+            saved.result && {
+              result: {
+                ...saved.result,
+                correct: false,
+                outcome: 'communication_only' as const,
+                communicationOnly: true,
+                feedbackEs:
+                  'Tu pregunta se entiende. ' +
+                  (saved.remediation?.phase === 'support'
+                    ? 'Practica ahora la estructura del repaso. '
+                    : 'Aún falta comprobar la estructura en otra pregunta. ') +
+                  formHint,
+              },
+            }),
+          ...(normalListeningSuggested && { normalListeningSuggested: true }),
+          ...(listeningConfirmation && { listeningConfirmation: true }),
           exercise: publicExercise(
             word
               ? {
                   ...exercise,
                   promptEs: `«${word.en}» significa «${word.es}». ${exercise.promptEs}`,
                 }
-              : exercise,
+              : { ...exercise, promptEs: requestedForm ? prompt + ' ' + requestedForm : prompt },
           ),
-          situation: step?.situation ?? archivedStep?.situation,
+          situation: form?.indirectOnly ? undefined : (step?.situation ?? archivedStep?.situation),
           hintText: step?.hint ?? archivedStep?.hint,
           audio: step?.audio,
+          listeningItem: reviewListeningItem(saved, exercise.id),
           authoredAudio: authored?.authoredAudio,
           transcriptText: step?.transcript,
           explanation:
             saved.remediation?.phase === 'support'
-              ? learningErrorFeedback[saved.remediation.error]
+              ? (nairobiCorrection(exercise.id, saved.remediation.error) ??
+                riskCorrection(exercise.id, saved.remediation.error) ??
+                learningErrorFeedback[saved.remediation.error])
               : undefined,
           ...(waiting && { waitingForConfirmation: true }),
           ...(guidedSuccess && { guidedSuccess: true }),
@@ -2506,24 +3428,39 @@ export class OfflineEngine {
         remediation?: QuickCheckpoint['remediation'],
         retry = false,
       ) => {
+        const assessmentDigest = adventureExercises.get(exercise.id)?.reviewedDigest;
+        const carry =
+          revisedAssessment && previous && !previous.result && previous.exerciseId === exercise.id;
         const saved: QuickCheckpoint = {
           token: this.id(),
           lessonId: lesson.id,
           exerciseId: exercise.id,
-          answer: {},
+          answer: carry ? previous.answer : {},
           starter,
           reason,
           reviewKey,
           remediation,
           ...(retry && { retry }),
+          ...(assessmentDigest && { assessmentDigest }),
+          ...(carry && {
+            hint: previous.hint,
+            transcript: previous.transcript,
+            guidedListening: previous.guidedListening,
+            prerequisite: previous.prerequisite,
+            retry: previous.retry,
+          }),
         };
         save(saved);
         return done(forReview(saved, exercise));
       };
-      const nextRemediation = (reviewKey: string | undefined, error?: LearningError) => {
-        const plan = plans().find(({ row }) => row.key === reviewKey);
-        return plan && planRemediation(plan, recentExercises(), error);
-      };
+      const createRemediation = (
+        next: Exclude<ReturnType<typeof planRemediation>, { phase: 'waiting' } | undefined>,
+        key?: string,
+      ) =>
+        create(next.candidate.lesson, next.candidate.exercise, false, 'remediation', key, {
+          phase: next.phase,
+          error: next.error,
+        });
       const supportAlreadyConfirmed = (saved: QuickCheckpoint) =>
         saved.remediation?.phase === 'support' &&
         !!saved.result?.correct &&
@@ -2534,20 +3471,24 @@ export class OfflineEngine {
         );
       const resumeSupported = (saved: QuickCheckpoint, exercise: CourseExercise) => {
         if (saved.remediation?.phase !== 'support' || !saved.result?.correct) return;
-        const next = nextRemediation(saved.reviewKey, saved.remediation.error);
+        const next = nextForSaved(saved);
         if (next?.phase === 'waiting') return done(forReview(saved, exercise, true));
-        if (next?.phase === 'confirmation')
-          return create(
-            next.candidate.lesson,
-            next.candidate.exercise,
-            false,
-            'remediation',
-            saved.reviewKey,
-            { phase: 'confirmation', error: next.error },
-          );
+        if (
+          next?.phase === 'confirmation' ||
+          (next?.phase === 'support' && next.error !== saved.remediation.error)
+        )
+          return createRemediation(next, saved.reviewKey);
       };
+      const superseded = !!previous && (!!revisedAssessment || !canResumeConfirmation(previous));
+      if (superseded && previous) {
+        remove(slot.key);
+        const next = nextForSaved(previous);
+        if (next && next.phase !== 'waiting') return createRemediation(next, previous.reviewKey);
+        if (next?.phase === 'waiting' && (target || update?.token === previous.token))
+          return waitingView();
+      }
       if (update) {
-        if (previous && existing && update.token === previous.token) {
+        if (!superseded && previous && existing && update.token === previous.token) {
           if (update.action === 'continue' && unified) {
             if (supportAlreadyConfirmed(previous)) {
               remove(slot.key);
@@ -2580,9 +3521,7 @@ export class OfflineEngine {
             return done(null);
           }
           if (!previous.result) {
-            const step =
-              savedAuthored?.step ??
-              (previous.lessonId === travelLesson.id ? travelPracticeStep(existing.id) : undefined);
+            const step = reviewStep(previous, existing.id);
             if (update.action === 'draft') {
               previous.answer = update.answer;
               if (unified) return done(null);
@@ -2592,8 +3531,32 @@ export class OfflineEngine {
               (step?.hint || archivedTravelReviewStep(state, existing.id)?.hint)
             )
               previous.hint = true;
-            if (update.action === 'transcript' && step?.transcript) previous.transcript = true;
-            if (update.action === 'listened' && step?.audio) previous.listened = true;
+            if (update.action === 'transcript' && step?.transcript && !previous.transcript) {
+              previous.transcript = true;
+              recordSourceExposure(
+                state.unifiedLearning,
+                savedAuthored,
+                previous.reason === 'remediation' ? 'remediation' : 'review',
+                previous.token,
+                now,
+                'transcript',
+              );
+            }
+            if (update.action === 'listenWithHelp' && step?.audio) previous.guidedListening = true;
+            if (update.action === 'listened') {
+              const item = reviewListeningItem(previous, existing.id);
+              if (
+                item &&
+                (update.playback.mode === 'independent' || previous.guidedListening) &&
+                (await this.verifyListeningPlayback(
+                  { ...item, attemptScope: previous.token },
+                  update.playback,
+                ))
+              ) {
+                previous.listened = true;
+                previous.listening = keepListeningPlayback(previous.listening, update.playback);
+              }
+            }
             const archivedVersion = archiveById.get(previous.lessonId);
             const isArchived = savedLesson === archivedVersion?.lesson;
             const prerequisites =
@@ -2628,11 +3591,18 @@ export class OfflineEngine {
             if (update.action === 'answer') {
               if (unified && !previous.starter && (!prerequisites || prerequisites.missing.length))
                 return done(forReview(previous, existing));
+              if (step?.audio && !previous.listened && !previous.transcript)
+                return done(forReview(previous, existing));
               const aids: LearningAid[] = [];
               if (previous.starter) aids.push('starter');
               if (previous.hint) aids.push('hint');
               if (previous.transcript) aids.push('transcript');
-              if (previous.remediation?.phase === 'support') aids.push('guided');
+              if (
+                previous.remediation?.phase === 'support' ||
+                previous.guidedListening ||
+                previous.listening?.mode === 'supported'
+              )
+                aids.push('guided');
               if (previous.retry) aids.push('retry');
               const gradingContent =
                 isArchived && savedLesson
@@ -2652,15 +3622,36 @@ export class OfflineEngine {
                 undefined,
                 {
                   source: previous.reason === 'remediation' ? 'remediation' : 'review',
+                  questionForm: reviewQuestionForm(previous),
+                  listening: previous.listening,
+                  assistedListening: previous.guidedListening,
+                  listeningPrompt: step?.audio,
                   ...(savedAuthored && {
                     authored: savedAuthored,
+                    sources:
+                      adventures.get(savedAuthored.chapterId)?.exercises ?? adventureExercises,
                     contentVersion: savedAuthored.version,
                   }),
                   ...(previous.prerequisite && { aids: ['guided'] }),
                   ...(isArchived && { contentVersion: archivedVersion?.version }),
-                  ...(previous.remediation?.phase === 'support' && {
-                    remediates: [previous.remediation.error],
-                  }),
+                  ...(previous.remediation &&
+                    (previous.remediation.phase === 'support' ||
+                      step?.exercise.transportForms ||
+                      step?.exercise.museumEnglish ||
+                      step?.exercise.projectEnglish ||
+                      step?.exercise.timelineEnglish ||
+                      step?.exercise.briefingEnglish ||
+                      step?.exercise.lodgingEnglish) && {
+                      remediates: [previous.remediation.error],
+                      ...((step?.exercise.transportForms ||
+                        step?.exercise.museumEnglish ||
+                        step?.exercise.projectEnglish ||
+                        step?.exercise.timelineEnglish ||
+                        step?.exercise.briefingEnglish ||
+                        step?.exercise.lodgingEnglish) && {
+                        errors: [previous.remediation.error],
+                      }),
+                    }),
                   ...(step?.audio &&
                     !previous.listened &&
                     !(savedAuthored?.authoredAudio && previous.transcript) && {
@@ -2668,6 +3659,15 @@ export class OfflineEngine {
                     }),
                 },
               );
+              if (update.showTranscriptOnFeedback && step?.transcript && !previous.transcript)
+                recordSourceExposure(
+                  state.unifiedLearning,
+                  savedAuthored,
+                  previous.reason === 'remediation' ? 'remediation' : 'review',
+                  previous.token,
+                  now,
+                  'transcript',
+                );
               previous.answer = update.answer;
               const progress = adventure ? journey() : state;
               if (
@@ -2698,10 +3698,10 @@ export class OfflineEngine {
           }
         }
       }
-      if (previous && existing) {
+      if (!superseded && previous && existing) {
         const confirmed = unified && !update && supportAlreadyConfirmed(previous);
         if (confirmed) remove(slot.key);
-        if (unified && !update) {
+        if (unified && !update && !confirmed) {
           const resumed = resumeSupported(previous, existing);
           if (resumed) return resumed;
         }
@@ -2728,16 +3728,8 @@ export class OfflineEngine {
         for (const plan of availablePlans) {
           if (target && plan.row.key !== target) continue;
           if (plan.mastery.pendingErrors.length) {
-            const next = planRemediation(plan, recentExercises());
-            if (next && next.phase !== 'waiting')
-              return create(
-                next.candidate.lesson,
-                next.candidate.exercise,
-                false,
-                'remediation',
-                plan.row.key,
-                { phase: next.phase, error: next.error },
-              );
+            const next = planRemediation(plan, recent);
+            if (next && next.phase !== 'waiting') return createRemediation(next, plan.row.key);
           } else if (plan.candidates.length) {
             const [candidate] = plan.candidates;
             return create(
@@ -2756,7 +3748,17 @@ export class OfflineEngine {
             lessons
               .find(({ id }) => id === waiting.lessonId)
               ?.exercises.find(({ id }) => id === waiting.exerciseId));
-        if (waiting && waitingExercise) return done(forReview(waiting, waitingExercise, true));
+        if (waiting?.remediation?.phase === 'support' && waitingExercise)
+          return done(forReview(waiting, waitingExercise, true));
+        if (
+          availablePlans.some(
+            (plan) =>
+              (!target || plan.row.key === target) &&
+              (plan.mastery.pendingListeningConfirmation || plan.row.waitingForConfirmation) &&
+              planRemediation(plan, recent)?.phase === 'waiting',
+          )
+        )
+          return waitingView();
         if (target)
           throw new LocalError('Por ahora falta otra pregunta para practicar esta habilidad.', 404);
         if (chapterScoped)
@@ -2844,6 +3846,69 @@ export class OfflineEngine {
         runs: {},
         runRequests: {},
       } as OfflineState;
+      if (
+        next.unifiedLearning.evidence.some(
+          (e) => e.materialVersion === 'london:7' && !e.previousIdentity,
+        )
+      ) {
+        const london = installedAdventure((await this.options.getChapterCards?.('london')) ?? null);
+        if (london?.version === 'london:8') migrateLondonEvidence(next, london.exercises);
+      }
+      if (hasSingaporeCorrections(next)) {
+        const singapore = installedAdventure(
+          (await this.options.getChapterCards?.('singapore')) ?? null,
+        );
+        if (singapore?.version === 'singapore:8')
+          migrateSingaporeEvidence(next, singapore.exercises);
+      }
+      if (hasSydneyCorrections(next)) {
+        const sydney = installedAdventure(
+          (await this.options.getChapterCards?.('australia')) ?? null,
+        );
+        if (sydney) migrateSydneyEvidence(next, sydney.exercises);
+      }
+      if (hasTokyoCorrections(next)) {
+        const tokyo = installedAdventure((await this.options.getChapterCards?.('tokyo')) ?? null);
+        if (tokyo?.version === 'tokyo:8') migrateTokyoEvidence(next, tokyo.exercises);
+      }
+      if (hasIstanbulCorrections(next)) {
+        const istanbul = installedAdventure((await this.options.getChapterCards?.('rome')) ?? null);
+        if (istanbul?.version === 'rome:21') migrateIstanbulEvidence(next, istanbul.exercises);
+      }
+      if (hasParisCorrections(next)) {
+        const paris = installedAdventure((await this.options.getChapterCards?.('paris')) ?? null);
+        if (paris) migrateParisEvidence(next, paris.chapter, paris.exercises, this.id);
+      }
+      for (const [chapterId, local] of Object.entries(state.chapterProgress ?? {})) {
+        if (!local.bandExit && !local.b2Exit) continue;
+        const chapters = (next.chapterProgress ??= {});
+        const dest = own(chapters, chapterId) ?? { travel: emptyTravel() };
+        if (local.b2Exit) dest.b2Exit = mergeB2History(local.b2Exit, dest.b2Exit, now);
+        if (local.bandExit) dest.bandExit = mergeExitHistory(local.bandExit, dest.bandExit, now);
+        set(chapters, chapterId, dest);
+      }
+      const journeys = Object.values(next.chapterProgress ?? {}).flatMap(({ travel, study }) => [
+        travel,
+        study,
+      ]);
+      for (const travel of [next.travel, ...journeys]) {
+        for (const saved of [travel?.active, ...Object.values(travel?.paused ?? {})]) {
+          if (!saved || saved.result || saved.finished) continue;
+          if (saved.audioPlayed || saved.listening) saved.token = this.id();
+          delete saved.audioPlayed;
+          delete saved.listening;
+        }
+      }
+      for (const saved of [
+        next.quickReview,
+        next.travelQuickReview,
+        ...Object.values(next.travelReviewCheckpoints ?? {}),
+      ]) {
+        if (!saved || saved.result) continue;
+        if (saved.listened || saved.listening) saved.token = this.id();
+        delete saved.listened;
+        delete saved.listening;
+      }
       return { state: next, value: { restored: true, progress: progress(next, now) } };
     }
     if (route === '/v1/me' && method === 'DELETE') {
@@ -2949,6 +4014,12 @@ export class OfflineEngine {
         .parse(body);
       const { checkpoint, learningSource, ...answer } = input;
       const parsed = attemptSchema.parse(answer);
+      if (parsed.lessonId === travelLesson.id && travelPracticeStep(parsed.exerciseId)?.audio)
+        throw new LocalError(
+          'Abre la actividad para escuchar el mensaje antes de responder.',
+          409,
+          'LISTENING_REQUIRED',
+        );
       const prior = own(state.lessonCheckpoints ?? {}, parsed.lessonId);
       const studyAids: UnifiedLearningAid[] = [];
       if (checkpoint?.retry) studyAids.push('answer_shown');
@@ -2978,14 +4049,22 @@ export class OfflineEngine {
         const reviews: UnifiedReviewRow[] = unifiedReviewPlans(
           state,
           content,
-          createUnifiedReviewCandidates(state, reviewContent, archive, chapterPractice),
+          await resolveReviewListeningCandidates(
+            state,
+            createUnifiedReviewCandidates(state, reviewContent, archive, chapterPractice),
+            this.options.resolveListeningRecording,
+          ),
           now,
           undefined,
           undefined,
           chapterPractice.flatMap(({ definitions }) => definitions ?? []),
+          recentExercises(),
         )
           .map(({ row }) => row)
-          .filter((row) => all || (row.reason !== 'practice' && row.canPractice));
+          .filter(
+            (row) =>
+              all || (row.reason !== 'practice' && (row.canPractice || row.waitingForConfirmation)),
+          );
         return done({ reviews, total: reviews.length });
       }
       if (params.get('source') === 'travel') {
@@ -3119,6 +4198,14 @@ export class OfflineEngine {
       requiredHomeMissions.length > 0 &&
       completedHomeMissions.length === requiredHomeMissions.length &&
       !!state.travel?.stamps[chapter.id];
+    const challengeTrack = (id: string) =>
+      adventureChallengeTracks.find((track) => track.id === id);
+    const challengeAdventure = (chapterId: string) => {
+      const entry = adventures.get(chapterId);
+      return entry?.challenges && entry.audit?.challenges && !entry.requiresUpdate
+        ? entry
+        : undefined;
+    };
     let learningGate: ReturnType<typeof challengeLearningGate> | undefined;
     const chapterExercises = [...adventures.values()].flatMap(({ exercises }) =>
       [...exercises.values()].flatMap(({ step, lesson, version, reviewedDigest }) =>
@@ -3130,6 +4217,7 @@ export class OfflineEngine {
                 version,
                 requires: step.requires,
                 targets: step.targets,
+                scenarioTurn: step.scenarioTurn,
               },
             ]
           : [],
@@ -3146,7 +4234,24 @@ export class OfflineEngine {
           [...adventures.values()].flatMap(({ audit }) => audit?.definitions ?? []),
         ),
       ));
-    const rankAdmission = (home: boolean, type: ChallengeType, level: number) => {
+    const rankAdmission = (trackId: string, type: ChallengeType, level: number) => {
+      const track = challengeTrack(trackId);
+      if (track) {
+        const entry = challengeAdventure(track.chapterId);
+        const candidates =
+          level === 1 ? (entry?.challenges?.[type] ?? []).filter((item) => !item.ungradable) : [];
+        const count = challengeQuestionCount(type);
+        if (candidates.length < count) return { taught: false, ready: false, items: [] };
+        const gate = challengeGate()('adventure', type, candidates, entry?.audit?.challenges);
+        const unavailable = new Set([...gate.missingTeaching, ...gate.missingPractice]);
+        const items = candidates.filter(({ id }) => !unavailable.has(id)).slice(0, count);
+        return {
+          taught: candidates.length - gate.missingTeaching.length >= count,
+          ready: items.length === count,
+          items,
+        };
+      }
+      const home = trackId === HOME_TRAVEL_TRACK;
       const unit = challengeUnit(content, level);
       const taught = home
         ? homeChallengeTaught && level <= availableTravelRanks
@@ -3186,9 +4291,10 @@ export class OfflineEngine {
       'cloze_battle',
       'reading_quest',
     ];
-    const firstRankOpen = (home: boolean) =>
-      challengeTypes.some((type) => rankAdmission(home, type, 1).ready);
-    if (route === '/v1/challenges/tracks' && params.get('source') === 'travel')
+    const firstRankOpen = (trackId: string) =>
+      challengeTypes.some((type) => rankAdmission(trackId, type, 1).ready);
+    if (route === '/v1/challenges/tracks' && params.get('source') === 'travel') {
+      const homeOpen = firstRankOpen(HOME_TRAVEL_TRACK);
       return done({
         tracks: [
           {
@@ -3196,8 +4302,8 @@ export class OfflineEngine {
             titleEs: 'Pruebas de La primera postal',
             descriptionEs:
               'Pon en práctica los saludos, las indicaciones y las descripciones del capítulo.',
-            unlocked: firstRankOpen(true),
-            needsEvidence: homeChallengeTaught && !firstRankOpen(true),
+            unlocked: homeOpen,
+            needsEvidence: homeChallengeTaught && !homeOpen,
             available: requiredHomeMissions.length > 0,
             completedLessons: completedHomeMissions.length,
             requiredLessons: requiredHomeMissions.length,
@@ -3210,14 +4316,65 @@ export class OfflineEngine {
                 .map((p) => p.highestLevel),
             ),
           },
+          ...adventureChallengeTracks.flatMap(
+            ({ chapterId, unitId, id, titleEs, descriptionEs }) => {
+              const entry = challengeAdventure(chapterId);
+              if (!entry) return [];
+              const statuses = challengeTypes.map((type) => rankAdmission(id, type, 1));
+              const unlocked = statuses.some(({ ready }) => ready);
+              const local = own(state.chapterProgress ?? {}, chapterId);
+              const lessonIds = ['01', '02', '03', '04'].map((n) => `${unitId}_l${n}`);
+              const objectives = entry.chapter.missions.filter(({ objectiveId }) => !!objectiveId);
+              const byObjective =
+                id === HONG_KONG_TRAVEL_TRACK ||
+                id === TORONTO_TRAVEL_TRACK ||
+                id === LONDON_TRAVEL_TRACK ||
+                id === PARIS_TRAVEL_TRACK ||
+                id === CAIRO_TRAVEL_TRACK ||
+                id === SINGAPORE_TRAVEL_TRACK ||
+                id === TOKYO_TRAVEL_TRACK ||
+                id === SYDNEY_TRAVEL_TRACK ||
+                id === WELLINGTON_TRAVEL_TRACK ||
+                id === NAIROBI_TRAVEL_TRACK ||
+                id === ANTARCTICA_TRAVEL_TRACK ||
+                id === CAPE_TOWN_TRAVEL_TRACK;
+              return [
+                {
+                  id,
+                  chapterId,
+                  titleEs,
+                  descriptionEs,
+                  unlocked,
+                  requiredUnitId: unitId,
+                  needsEvidence: !unlocked && statuses.some(({ taught }) => taught),
+                  available: true,
+                  completedLessons: byObjective
+                    ? objectives.filter(
+                        ({ id }) => local?.travel.completed[id] || local?.study?.completed[id],
+                      ).length
+                    : lessonIds.filter((id) => state.completedLessons.includes(id)).length,
+                  requiredLessons: byObjective ? objectives.length : lessonIds.length,
+                  published: false,
+                  rankedAvailable: false,
+                  highestPracticeLevel: Math.max(
+                    0,
+                    ...state.challengeProgress
+                      .filter((p) => p.trackId === id)
+                      .map((p) => p.highestLevel),
+                  ),
+                },
+              ];
+            },
+          ),
         ],
       });
+    }
     if (route === '/v1/challenges/tracks')
       return done({
         tracks: tracks.map((track) => {
           const required = requiredLessons(content, track.requiredUnitId);
           const taught = trackUnlocked(state, content, track.requiredUnitId);
-          const unlocked = taught && firstRankOpen(false);
+          const unlocked = taught && firstRankOpen(track.id);
           return {
             ...track,
             unlocked,
@@ -3240,20 +4397,24 @@ export class OfflineEngine {
       });
     const levelMatch = route.match(/^\/v1\/challenges\/tracks\/([^/]+)\/levels$/);
     if (levelMatch) {
-      const track = tracks.find((t) => t.id === levelMatch[1]);
-      const isHomeTrack = levelMatch[1] === HOME_TRAVEL_TRACK;
-      if (!track && !isHomeTrack) throw new LocalError('Tema no disponible.', 404);
-      const challengeContent = isHomeTrack ? activeTravelCourse : content;
+      const trackId = levelMatch[1];
+      const isHomeTrack = trackId === HOME_TRAVEL_TRACK;
+      const track = challengeTrack(trackId);
+      if (
+        !tracks.some(({ id }) => id === trackId) &&
+        !isHomeTrack &&
+        !(track && challengeAdventure(track.chapterId))
+      )
+        throw new LocalError('Tema no disponible.', 404);
+      const challengeContent = track?.course ?? (isHomeTrack ? activeTravelCourse : content);
       const type = z
         .enum(['grammar_rush', 'cloze_battle', 'reading_quest'])
         .parse(params.get('type') ?? 'grammar_rush');
-      const record = state.challengeProgress.find(
-        (p) => p.trackId === levelMatch[1] && p.type === type,
-      );
+      const record = state.challengeProgress.find((p) => p.trackId === trackId && p.type === type);
       return done({
         levels: challengeContent.challengeLevels.map((level) => {
-          const unit = challengeUnit(challengeContent, level.level);
-          const { taught, ready: unlocked, items } = rankAdmission(isHomeTrack, type, level.level);
+          const unit = track?.unitId ?? challengeUnit(challengeContent, level.level);
+          const { taught, ready: unlocked, items } = rankAdmission(trackId, type, level.level);
           return {
             level: level.level,
             nameEs: level.name_es,
@@ -3271,17 +4432,37 @@ export class OfflineEngine {
     }
     if (route === '/v1/challenges/runs' && method === 'POST') {
       const input = runSchema
-        .extend({ trackId: runSchema.shape.trackId.or(z.literal(HOME_TRAVEL_TRACK)) })
+        .extend({
+          trackId: runSchema.shape.trackId.or(
+            z.enum([
+              HOME_TRAVEL_TRACK,
+              MIAMI_TRAVEL_TRACK,
+              HONG_KONG_TRAVEL_TRACK,
+              TORONTO_TRAVEL_TRACK,
+              LONDON_TRAVEL_TRACK,
+              PARIS_TRAVEL_TRACK,
+              CAIRO_TRAVEL_TRACK,
+              TOKYO_TRAVEL_TRACK,
+              SYDNEY_TRAVEL_TRACK,
+              WELLINGTON_TRAVEL_TRACK,
+              NAIROBI_TRAVEL_TRACK,
+              ANTARCTICA_TRAVEL_TRACK,
+              CAPE_TOWN_TRAVEL_TRACK,
+              SINGAPORE_TRAVEL_TRACK,
+            ]),
+          ),
+        })
         .parse(body);
       const isHomeTrack = input.trackId === HOME_TRAVEL_TRACK;
-      const challengeContent = isHomeTrack ? activeTravelCourse : content;
+      const track = challengeTrack(input.trackId);
+      const challengeContent = track?.course ?? (isHomeTrack ? activeTravelCourse : content);
       if (input.mode !== 'practice')
         throw new LocalError(
           'Solo hay práctica local, sin clasificación en línea.',
           403,
           'RANKED_DISABLED',
         );
-      if (input.trackId !== 'present_simple' && !isHomeTrack)
+      if (input.trackId !== 'present_simple' && !isHomeTrack && !track)
         throw new LocalError(
           'Este tema aún no forma parte del contenido instalado.',
           404,
@@ -3306,7 +4487,7 @@ export class OfflineEngine {
         ready,
         items: selected,
         itemVersions,
-      } = rankAdmission(isHomeTrack, input.type, input.level);
+      } = rankAdmission(input.trackId, input.type, input.level);
       if (!ready)
         throw new LocalError(
           taught
@@ -3327,9 +4508,11 @@ export class OfflineEngine {
         relaxed: input.relaxed,
         items,
         startedAt: now,
-        contentVersion: isHomeTrack
-          ? `home:${chapter.revision}`
-          : studyMaterialVersion(content, ''),
+        contentVersion: track
+          ? challengeAdventure(track.chapterId)?.version
+          : isHomeTrack
+            ? `home:${chapter.revision}`
+            : studyMaterialVersion(content, ''),
         ...(itemVersions && { itemVersions }),
         deadline: input.relaxed
           ? null
@@ -3430,3 +4613,5 @@ export class OfflineEngine {
     );
   }
 }
+
+export { riskNotebook, currentRiskSources } from './risk';

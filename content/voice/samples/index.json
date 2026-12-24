@@ -1,0 +1,800 @@
+{
+  "version": "v1",
+  "corpusVersion": "v1",
+  "tracks": [
+    {
+      "path": "us-male.mp3",
+      "voiceProfileId": "sam.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelVersion": "1.0-int8",
+      "voiceId": "am_michael",
+      "locale": "en-US",
+      "sha256": "92efaae843993a162f2a02c7c75d91258a81af5d072489d4504f0443bbc3db9d",
+      "sizeBytes": 287040,
+      "durationSeconds": 35.88,
+      "peakDbfs": -2.43,
+      "rmsDbfs": -23.54,
+      "sampleRateHz": 24000,
+      "bitrate": "64k",
+      "lines": [
+        {
+          "text": "Hello! My name is Sam.",
+          "normalizedText": "Hello! My name is Sam.",
+          "phonemes": "həlˈoʊ! maɪ nˈeɪm ɪz sˈæm.",
+          "startSeconds": 0.0
+        },
+        {
+          "text": "Where are we going to meet tomorrow?",
+          "normalizedText": "Where are we going to meet tomorrow?",
+          "phonemes": "wˌɛɹ ɑːɹ wiː ɡˌoʊɪŋ tə mˈiːt təmˈɑːɹoʊ?",
+          "startSeconds": 1.756
+        },
+        {
+          "text": "I'll text the group.",
+          "normalizedText": "I'll text the group.",
+          "phonemes": "aɪl tˈɛkst ðə ɡɹˈuːp.",
+          "startSeconds": 3.907
+        },
+        {
+          "text": "We won't wait outside.",
+          "normalizedText": "We won't wait outside.",
+          "phonemes": "wiː woʊnt wˈeɪt aʊtsˈaɪd.",
+          "startSeconds": 5.356
+        },
+        {
+          "text": "Can you help me?",
+          "normalizedText": "Can you help me?",
+          "phonemes": "kæn juː hˈɛlp mˌiː?",
+          "startSeconds": 7.126
+        },
+        {
+          "text": "I can't make it at four.",
+          "normalizedText": "I can't make it at four.",
+          "phonemes": "aɪ kˈænt mˌeɪk ɪɾ æt fˈɔːɹ.",
+          "startSeconds": 8.397
+        },
+        {
+          "text": "Your total is COP 31,000.",
+          "normalizedText": "Your total is thirty-one thousand Colombian pesos.",
+          "phonemes": "jʊɹ tˈoʊɾəl ɪz θˈɜːɾiwˈʌn θˈaʊzənd kəlˈʌmbiən pˈeɪsoʊz.",
+          "startSeconds": 10.135
+        },
+        {
+          "text": "She visited the market yesterday.",
+          "normalizedText": "She visited the market yesterday.",
+          "phonemes": "ʃiː vˈɪzɪɾᵻd ðə mˈɑːɹkɪt jˈɛstɚdˌeɪ.",
+          "startSeconds": 13.876
+        },
+        {
+          "text": "He's washing the vegetables.",
+          "normalizedText": "He's washing the vegetables.",
+          "phonemes": "hiːz wˈɑːʃɪŋ ðə vˈɛdʒɪɾəbəlz.",
+          "startSeconds": 16.196
+        },
+        {
+          "text": "Let's meet indoors instead.",
+          "normalizedText": "Let's meet indoors instead.",
+          "phonemes": "lˈɛts mˈiːt ɪndˈɔːɹz ɪnstˈɛd.",
+          "startSeconds": 18.224
+        },
+        {
+          "text": "A, E, I, B, V, G, Z.",
+          "pronunciationContext": "spelling",
+          "normalizedText": "ay, ee, eye, bee, vee, jee, zee.",
+          "phonemes": "ˈaɪ, ˈiː, ˈaɪ, bˈiː, vˈiː, dʒˈiː, zˈiː.",
+          "startSeconds": 20.219
+        },
+        {
+          "text": "Belém, Cartagena, Cusco and Salvador.",
+          "normalizedText": "Belém, Cartagena, Cusco and Salvador.",
+          "phonemes": "bɛˈlɛŋ, kɑɹtəˈheɪnə, ˈkuskoʊ ænd sælvəˈdɔɹ.",
+          "startSeconds": 22.334
+        },
+        {
+          "text": "Inês is in Alfama, in Lisbon.",
+          "normalizedText": "Inês is in Alfama, in Lisbon.",
+          "phonemes": "iˈnɛʃ ɪz ˈɪn ælˈfɑmə, ˈɪn ˈlɪzbən.",
+          "startSeconds": 25.497
+        },
+        {
+          "text": "Room 207 is open at 12 p.m.",
+          "normalizedText": "Room two oh seven is open at twelve P M.",
+          "phonemes": "ɹˈuːm tˈuː ˈoʊ sˈɛvən ɪz ˈoʊpən æt twˈɛlv pˈiː ˈɛm.",
+          "startSeconds": 28.055
+        },
+        {
+          "text": "I walked, called, and waited.",
+          "normalizedText": "I walked, called, and waited.",
+          "phonemes": "aɪ wˈɔːkt, kˈɔːld, ænd wˈeɪɾᵻd.",
+          "startSeconds": 31.444
+        },
+        {
+          "text": "Book.",
+          "normalizedText": "Book.",
+          "phonemes": "bˈʊk.",
+          "startSeconds": 33.37
+        },
+        {
+          "text": "Read.",
+          "pronunciationContext": "read.present",
+          "normalizedText": "Read.",
+          "phonemes": "ɹiːd.",
+          "startSeconds": 34.296
+        },
+        {
+          "text": "Read.",
+          "pronunciationContext": "read.past",
+          "normalizedText": "Read.",
+          "phonemes": "ɹɛd.",
+          "startSeconds": 35.268
+        }
+      ],
+      "voiceApproval": {
+        "date": "2026-12-04",
+        "scope": "listened-voice"
+      }
+    },
+    {
+      "path": "us-female.mp3",
+      "voiceProfileId": "luz.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelVersion": "1.0-int8",
+      "voiceId": "af_bella",
+      "locale": "en-US",
+      "sha256": "448179bbe2f4cb1e071b1670987a61cfa5dd8eec299ec85d0cf48455d7e65aa3",
+      "sizeBytes": 269568,
+      "durationSeconds": 33.696,
+      "peakDbfs": -2.71,
+      "rmsDbfs": -23.58,
+      "sampleRateHz": 24000,
+      "bitrate": "64k",
+      "lines": [
+        {
+          "text": "Hello! My name is Sam.",
+          "normalizedText": "Hello! My name is Sam.",
+          "phonemes": "həlˈoʊ! maɪ nˈeɪm ɪz sˈæm.",
+          "startSeconds": 0.0
+        },
+        {
+          "text": "Where are we going to meet tomorrow?",
+          "normalizedText": "Where are we going to meet tomorrow?",
+          "phonemes": "wˌɛɹ ɑːɹ wiː ɡˌoʊɪŋ tə mˈiːt təmˈɑːɹoʊ?",
+          "startSeconds": 1.904
+        },
+        {
+          "text": "I'll text the group.",
+          "normalizedText": "I'll text the group.",
+          "phonemes": "aɪl tˈɛkst ðə ɡɹˈuːp.",
+          "startSeconds": 3.815
+        },
+        {
+          "text": "We won't wait outside.",
+          "normalizedText": "We won't wait outside.",
+          "phonemes": "wiː woʊnt wˈeɪt aʊtsˈaɪd.",
+          "startSeconds": 5.166
+        },
+        {
+          "text": "Can you help me?",
+          "normalizedText": "Can you help me?",
+          "phonemes": "kæn juː hˈɛlp mˌiː?",
+          "startSeconds": 6.687
+        },
+        {
+          "text": "I can't make it at four.",
+          "normalizedText": "I can't make it at four.",
+          "phonemes": "aɪ kˈænt mˌeɪk ɪɾ æt fˈɔːɹ.",
+          "startSeconds": 7.881
+        },
+        {
+          "text": "Your total is COP 31,000.",
+          "normalizedText": "Your total is thirty-one thousand Colombian pesos.",
+          "phonemes": "jʊɹ tˈoʊɾəl ɪz θˈɜːɾiwˈʌn θˈaʊzənd kəlˈʌmbiən pˈeɪsoʊz.",
+          "startSeconds": 9.37
+        },
+        {
+          "text": "She visited the market yesterday.",
+          "normalizedText": "She visited the market yesterday.",
+          "phonemes": "ʃiː vˈɪzɪɾᵻd ðə mˈɑːɹkɪt jˈɛstɚdˌeɪ.",
+          "startSeconds": 12.909
+        },
+        {
+          "text": "He's washing the vegetables.",
+          "normalizedText": "He's washing the vegetables.",
+          "phonemes": "hiːz wˈɑːʃɪŋ ðə vˈɛdʒɪɾəbəlz.",
+          "startSeconds": 14.932
+        },
+        {
+          "text": "Let's meet indoors instead.",
+          "normalizedText": "Let's meet indoors instead.",
+          "phonemes": "lˈɛts mˈiːt ɪndˈɔːɹz ɪnstˈɛd.",
+          "startSeconds": 16.818
+        },
+        {
+          "text": "A, E, I, B, V, G, Z.",
+          "pronunciationContext": "spelling",
+          "normalizedText": "ay, ee, eye, bee, vee, jee, zee.",
+          "phonemes": "ˈaɪ, ˈiː, ˈaɪ, bˈiː, vˈiː, dʒˈiː, zˈiː.",
+          "startSeconds": 18.652
+        },
+        {
+          "text": "Belém, Cartagena, Cusco and Salvador.",
+          "normalizedText": "Belém, Cartagena, Cusco and Salvador.",
+          "phonemes": "bɛˈlɛŋ, kɑɹtəˈheɪnə, ˈkuskoʊ ænd sælvəˈdɔɹ.",
+          "startSeconds": 20.892
+        },
+        {
+          "text": "Inês is in Alfama, in Lisbon.",
+          "normalizedText": "Inês is in Alfama, in Lisbon.",
+          "phonemes": "iˈnɛʃ ɪz ˈɪn ælˈfɑmə, ˈɪn ˈlɪzbən.",
+          "startSeconds": 23.9
+        },
+        {
+          "text": "Room 207 is open at 12 p.m.",
+          "normalizedText": "Room two oh seven is open at twelve P M.",
+          "phonemes": "ɹˈuːm tˈuː ˈoʊ sˈɛvən ɪz ˈoʊpən æt twˈɛlv pˈiː ˈɛm.",
+          "startSeconds": 26.39
+        },
+        {
+          "text": "I walked, called, and waited.",
+          "normalizedText": "I walked, called, and waited.",
+          "phonemes": "aɪ wˈɔːkt, kˈɔːld, ænd wˈeɪɾᵻd.",
+          "startSeconds": 29.514
+        },
+        {
+          "text": "Book.",
+          "normalizedText": "Book.",
+          "phonemes": "bˈʊk.",
+          "startSeconds": 31.439
+        },
+        {
+          "text": "Read.",
+          "pronunciationContext": "read.present",
+          "normalizedText": "Read.",
+          "phonemes": "ɹiːd.",
+          "startSeconds": 32.298
+        },
+        {
+          "text": "Read.",
+          "pronunciationContext": "read.past",
+          "normalizedText": "Read.",
+          "phonemes": "ɹɛd.",
+          "startSeconds": 33.166
+        }
+      ],
+      "voiceApproval": {
+        "date": "2026-12-04",
+        "scope": "listened-voice"
+      }
+    },
+    {
+      "path": "uk-male.mp3",
+      "voiceProfileId": "comparison.uk-male.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelVersion": "1.0-int8",
+      "voiceId": "bm_george",
+      "locale": "en-GB",
+      "sha256": "74fcd4e758d16b9dd9188cc3b060a059d3a181f17716a763cf9a2acb96b8bdb7",
+      "sizeBytes": 337152,
+      "durationSeconds": 42.144,
+      "peakDbfs": -7.46,
+      "rmsDbfs": -23.33,
+      "sampleRateHz": 24000,
+      "bitrate": "64k",
+      "lines": [
+        {
+          "text": "Hello! My name is Sam.",
+          "normalizedText": "Hello! My name is Sam.",
+          "phonemes": "həlˈəʊ! maɪ nˈeɪm ɪz sˈam.",
+          "startSeconds": 0.0
+        },
+        {
+          "text": "Where are we going to meet tomorrow?",
+          "normalizedText": "Where are we going to meet tomorrow?",
+          "phonemes": "wˌeəɹ ɑː wiː ɡˌəʊɪŋ tə mˈiːt təmˈɒɹəʊ?",
+          "startSeconds": 2.091
+        },
+        {
+          "text": "I'll text the group.",
+          "normalizedText": "I'll text the group.",
+          "phonemes": "aɪl tˈɛkst ðə ɡɹˈuːp.",
+          "startSeconds": 4.572
+        },
+        {
+          "text": "We won't wait outside.",
+          "normalizedText": "We won't wait outside.",
+          "phonemes": "wiː wəʊnt wˈeɪt aʊtsˈaɪd.",
+          "startSeconds": 6.253
+        },
+        {
+          "text": "Can you help me?",
+          "normalizedText": "Can you help me?",
+          "phonemes": "kan juː hˈɛlp mˌiː?",
+          "startSeconds": 8.462
+        },
+        {
+          "text": "I can't make it at four.",
+          "normalizedText": "I can't make it at four.",
+          "phonemes": "aɪ kˈɑːnt mˌeɪk ɪt at fˈɔː.",
+          "startSeconds": 9.985
+        },
+        {
+          "text": "Your total is COP 31,000.",
+          "normalizedText": "Your total is thirty-one thousand Colombian pesos.",
+          "phonemes": "jɔː tˈəʊtəl ɪz θˈɜːtiwˈɒn θˈaʊzənd kəlˈʌmbiən pˈeɪsəʊz.",
+          "startSeconds": 11.957
+        },
+        {
+          "text": "She visited the market yesterday.",
+          "normalizedText": "She visited the market yesterday.",
+          "phonemes": "ʃiː vˈɪzɪtɪd ðə mˈɑːkɪt jˈɛstədˌeɪ.",
+          "startSeconds": 16.19
+        },
+        {
+          "text": "He's washing the vegetables.",
+          "normalizedText": "He's washing the vegetables.",
+          "phonemes": "hiːz wˈɒʃɪŋ ðə vˈɛdʒɪtəbəlz.",
+          "startSeconds": 18.944
+        },
+        {
+          "text": "Let's meet indoors instead.",
+          "normalizedText": "Let's meet indoors instead.",
+          "phonemes": "lˈɛts mˈiːt ɪndˈɔːz ɪnstˈɛd.",
+          "startSeconds": 21.326
+        },
+        {
+          "text": "A, E, I, B, V, G, Z.",
+          "pronunciationContext": "spelling",
+          "normalizedText": "ay, ee, eye, bee, vee, jee, zed.",
+          "phonemes": "ˈaɪ, ˈiː, ˈaɪ, bˈiː, vˈiː, dʒˈiː, zˈɛd.",
+          "startSeconds": 23.943
+        },
+        {
+          "text": "Belém, Cartagena, Cusco and Salvador.",
+          "normalizedText": "Belém, Cartagena, Cusco and Salvador.",
+          "phonemes": "bɛˈlɛŋ, kɑːtəˈheɪnə, ˈkuskəʊ and sælvəˈdɔː.",
+          "startSeconds": 26.585
+        },
+        {
+          "text": "Inês is in Alfama, in Lisbon.",
+          "normalizedText": "Inês is in Alfama, in Lisbon.",
+          "phonemes": "iˈnɛʃ ɪz ˈɪn ælˈfɑmə, ˈɪn ˈlɪzbən.",
+          "startSeconds": 30.159
+        },
+        {
+          "text": "Room 207 is open at 12 p.m.",
+          "normalizedText": "Room two oh seven is open at twelve P M.",
+          "phonemes": "ɹˈuːm tˈuː ˈəʊ sˈɛvən ɪz ˈəʊpən at twˈɛlv pˈiː ˈɛm.",
+          "startSeconds": 33.166
+        },
+        {
+          "text": "I walked, called, and waited.",
+          "normalizedText": "I walked, called, and waited.",
+          "phonemes": "aɪ wˈɔːkt, kˈɔːld, and wˈeɪtɪd.",
+          "startSeconds": 36.916
+        },
+        {
+          "text": "Book.",
+          "normalizedText": "Book.",
+          "phonemes": "bˈʊk.",
+          "startSeconds": 39.458
+        },
+        {
+          "text": "Read.",
+          "pronunciationContext": "read.present",
+          "normalizedText": "Read.",
+          "phonemes": "ɹiːd.",
+          "startSeconds": 40.383
+        },
+        {
+          "text": "Read.",
+          "pronunciationContext": "read.past",
+          "normalizedText": "Read.",
+          "phonemes": "ɹɛd.",
+          "startSeconds": 41.435
+        }
+      ],
+      "voiceApproval": {
+        "date": "2026-12-04",
+        "scope": "listened-voice"
+      }
+    },
+    {
+      "path": "uk-female.mp3",
+      "voiceProfileId": "comparison.uk-female.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelVersion": "1.0-int8",
+      "voiceId": "bf_emma",
+      "locale": "en-GB",
+      "sha256": "c915ded2cb52832b13f3f14a78649fa14d5d3d8a5c86dadceb9c6ed499748c98",
+      "sizeBytes": 286656,
+      "durationSeconds": 35.832,
+      "peakDbfs": -5.23,
+      "rmsDbfs": -23.51,
+      "sampleRateHz": 24000,
+      "bitrate": "64k",
+      "lines": [
+        {
+          "text": "Hello! My name is Sam.",
+          "normalizedText": "Hello! My name is Sam.",
+          "phonemes": "həlˈəʊ! maɪ nˈeɪm ɪz sˈam.",
+          "startSeconds": 0.0
+        },
+        {
+          "text": "Where are we going to meet tomorrow?",
+          "normalizedText": "Where are we going to meet tomorrow?",
+          "phonemes": "wˌeəɹ ɑː wiː ɡˌəʊɪŋ tə mˈiːt təmˈɒɹəʊ?",
+          "startSeconds": 1.777
+        },
+        {
+          "text": "I'll text the group.",
+          "normalizedText": "I'll text the group.",
+          "phonemes": "aɪl tˈɛkst ðə ɡɹˈuːp.",
+          "startSeconds": 3.889
+        },
+        {
+          "text": "We won't wait outside.",
+          "normalizedText": "We won't wait outside.",
+          "phonemes": "wiː wəʊnt wˈeɪt aʊtsˈaɪd.",
+          "startSeconds": 5.453
+        },
+        {
+          "text": "Can you help me?",
+          "normalizedText": "Can you help me?",
+          "phonemes": "kan juː hˈɛlp mˌiː?",
+          "startSeconds": 7.334
+        },
+        {
+          "text": "I can't make it at four.",
+          "normalizedText": "I can't make it at four.",
+          "phonemes": "aɪ kˈɑːnt mˌeɪk ɪt at fˈɔː.",
+          "startSeconds": 8.717
+        },
+        {
+          "text": "Your total is COP 31,000.",
+          "normalizedText": "Your total is thirty-one thousand Colombian pesos.",
+          "phonemes": "jɔː tˈəʊtəl ɪz θˈɜːtiwˈɒn θˈaʊzənd kəlˈʌmbiən pˈeɪsəʊz.",
+          "startSeconds": 10.536
+        },
+        {
+          "text": "She visited the market yesterday.",
+          "normalizedText": "She visited the market yesterday.",
+          "phonemes": "ʃiː vˈɪzɪtɪd ðə mˈɑːkɪt jˈɛstədˌeɪ.",
+          "startSeconds": 14.0
+        },
+        {
+          "text": "He's washing the vegetables.",
+          "normalizedText": "He's washing the vegetables.",
+          "phonemes": "hiːz wˈɒʃɪŋ ðə vˈɛdʒɪtəbəlz.",
+          "startSeconds": 16.229
+        },
+        {
+          "text": "Let's meet indoors instead.",
+          "normalizedText": "Let's meet indoors instead.",
+          "phonemes": "lˈɛts mˈiːt ɪndˈɔːz ɪnstˈɛd.",
+          "startSeconds": 18.235
+        },
+        {
+          "text": "A, E, I, B, V, G, Z.",
+          "pronunciationContext": "spelling",
+          "normalizedText": "ay, ee, eye, bee, vee, jee, zed.",
+          "phonemes": "ˈaɪ, ˈiː, ˈaɪ, bˈiː, vˈiː, dʒˈiː, zˈɛd.",
+          "startSeconds": 20.429
+        },
+        {
+          "text": "Belém, Cartagena, Cusco and Salvador.",
+          "normalizedText": "Belém, Cartagena, Cusco and Salvador.",
+          "phonemes": "bɛˈlɛŋ, kɑːtəˈheɪnə, ˈkuskəʊ and sælvəˈdɔː.",
+          "startSeconds": 22.674
+        },
+        {
+          "text": "Inês is in Alfama, in Lisbon.",
+          "normalizedText": "Inês is in Alfama, in Lisbon.",
+          "phonemes": "iˈnɛʃ ɪz ˈɪn ælˈfɑmə, ˈɪn ˈlɪzbən.",
+          "startSeconds": 25.353
+        },
+        {
+          "text": "Room 207 is open at 12 p.m.",
+          "normalizedText": "Room two oh seven is open at twelve P M.",
+          "phonemes": "ɹˈuːm tˈuː ˈəʊ sˈɛvən ɪz ˈəʊpən at twˈɛlv pˈiː ˈɛm.",
+          "startSeconds": 27.893
+        },
+        {
+          "text": "I walked, called, and waited.",
+          "normalizedText": "I walked, called, and waited.",
+          "phonemes": "aɪ wˈɔːkt, kˈɔːld, and wˈeɪtɪd.",
+          "startSeconds": 30.974
+        },
+        {
+          "text": "Book.",
+          "normalizedText": "Book.",
+          "phonemes": "bˈʊk.",
+          "startSeconds": 33.011
+        },
+        {
+          "text": "Read.",
+          "pronunciationContext": "read.present",
+          "normalizedText": "Read.",
+          "phonemes": "ɹiːd.",
+          "startSeconds": 34.025
+        },
+        {
+          "text": "Read.",
+          "pronunciationContext": "read.past",
+          "normalizedText": "Read.",
+          "phonemes": "ɹɛd.",
+          "startSeconds": 35.231
+        }
+      ],
+      "voiceApproval": {
+        "date": "2026-12-04",
+        "scope": "listened-voice"
+      }
+    },
+    {
+      "path": "us-narrator.mp3",
+      "voiceProfileId": "narrator.us.v1",
+      "status": "candidate",
+      "engine": "kokoro-onnx",
+      "modelVersion": "1.0-int8",
+      "voiceId": "af_heart",
+      "locale": "en-US",
+      "sha256": "f097b3ea1863053704abdcd91c46d1b2d05886529f7b2be791b7efe0bffcaa8b",
+      "sizeBytes": 268032,
+      "durationSeconds": 33.504,
+      "peakDbfs": -4.97,
+      "rmsDbfs": -23.6,
+      "sampleRateHz": 24000,
+      "bitrate": "64k",
+      "lines": [
+        {
+          "text": "Hello! My name is Sam.",
+          "normalizedText": "Hello! My name is Sam.",
+          "phonemes": "həlˈoʊ! maɪ nˈeɪm ɪz sˈæm.",
+          "startSeconds": 0.0
+        },
+        {
+          "text": "Where are we going to meet tomorrow?",
+          "normalizedText": "Where are we going to meet tomorrow?",
+          "phonemes": "wˌɛɹ ɑːɹ wiː ɡˌoʊɪŋ tə mˈiːt təmˈɑːɹoʊ?",
+          "startSeconds": 1.719
+        },
+        {
+          "text": "I'll text the group.",
+          "normalizedText": "I'll text the group.",
+          "phonemes": "aɪl tˈɛkst ðə ɡɹˈuːp.",
+          "startSeconds": 3.649
+        },
+        {
+          "text": "We won't wait outside.",
+          "normalizedText": "We won't wait outside.",
+          "phonemes": "wiː woʊnt wˈeɪt aʊtsˈaɪd.",
+          "startSeconds": 5.053
+        },
+        {
+          "text": "Can you help me?",
+          "normalizedText": "Can you help me?",
+          "phonemes": "kæn juː hˈɛlp mˌiː?",
+          "startSeconds": 6.635
+        },
+        {
+          "text": "I can't make it at four.",
+          "normalizedText": "I can't make it at four.",
+          "phonemes": "aɪ kˈænt mˌeɪk ɪɾ æt fˈɔːɹ.",
+          "startSeconds": 7.868
+        },
+        {
+          "text": "Your total is COP 31,000.",
+          "normalizedText": "Your total is thirty-one thousand Colombian pesos.",
+          "phonemes": "jʊɹ tˈoʊɾəl ɪz θˈɜːɾiwˈʌn θˈaʊzənd kəlˈʌmbiən pˈeɪsoʊz.",
+          "startSeconds": 9.414
+        },
+        {
+          "text": "She visited the market yesterday.",
+          "normalizedText": "She visited the market yesterday.",
+          "phonemes": "ʃiː vˈɪzɪɾᵻd ðə mˈɑːɹkɪt jˈɛstɚdˌeɪ.",
+          "startSeconds": 12.757
+        },
+        {
+          "text": "He's washing the vegetables.",
+          "normalizedText": "He's washing the vegetables.",
+          "phonemes": "hiːz wˈɑːʃɪŋ ðə vˈɛdʒɪɾəbəlz.",
+          "startSeconds": 14.868
+        },
+        {
+          "text": "Let's meet indoors instead.",
+          "normalizedText": "Let's meet indoors instead.",
+          "phonemes": "lˈɛts mˈiːt ɪndˈɔːɹz ɪnstˈɛd.",
+          "startSeconds": 16.831
+        },
+        {
+          "text": "A, E, I, B, V, G, Z.",
+          "pronunciationContext": "spelling",
+          "normalizedText": "ay, ee, eye, bee, vee, jee, zee.",
+          "phonemes": "ˈaɪ, ˈiː, ˈaɪ, bˈiː, vˈiː, dʒˈiː, zˈiː.",
+          "startSeconds": 18.694
+        },
+        {
+          "text": "Belém, Cartagena, Cusco and Salvador.",
+          "normalizedText": "Belém, Cartagena, Cusco and Salvador.",
+          "phonemes": "bɛˈlɛŋ, kɑɹtəˈheɪnə, ˈkuskoʊ ænd sælvəˈdɔɹ.",
+          "startSeconds": 20.773
+        },
+        {
+          "text": "Inês is in Alfama, in Lisbon.",
+          "normalizedText": "Inês is in Alfama, in Lisbon.",
+          "phonemes": "iˈnɛʃ ɪz ˈɪn ælˈfɑmə, ˈɪn ˈlɪzbən.",
+          "startSeconds": 23.684
+        },
+        {
+          "text": "Room 207 is open at 12 p.m.",
+          "normalizedText": "Room two oh seven is open at twelve P M.",
+          "phonemes": "ɹˈuːm tˈuː ˈoʊ sˈɛvən ɪz ˈoʊpən æt twˈɛlv pˈiː ˈɛm.",
+          "startSeconds": 26.153
+        },
+        {
+          "text": "I walked, called, and waited.",
+          "normalizedText": "I walked, called, and waited.",
+          "phonemes": "aɪ wˈɔːkt, kˈɔːld, ænd wˈeɪɾᵻd.",
+          "startSeconds": 29.264
+        },
+        {
+          "text": "Book.",
+          "normalizedText": "Book.",
+          "phonemes": "bˈʊk.",
+          "startSeconds": 31.135
+        },
+        {
+          "text": "Read.",
+          "pronunciationContext": "read.present",
+          "normalizedText": "Read.",
+          "phonemes": "ɹiːd.",
+          "startSeconds": 32.014
+        },
+        {
+          "text": "Read.",
+          "pronunciationContext": "read.past",
+          "normalizedText": "Read.",
+          "phonemes": "ɹɛd.",
+          "startSeconds": 32.916
+        }
+      ],
+      "voiceApproval": {
+        "date": "2026-12-04",
+        "scope": "listened-voice"
+      }
+    },
+    {
+      "path": "piper-reference.mp3",
+      "voiceProfileId": "comparison.piper-ljspeech.v1",
+      "status": "historical-reference",
+      "engine": "piper-tts",
+      "modelVersion": "archive-3dfb4b75",
+      "voiceId": "ljspeech",
+      "locale": "en-US",
+      "sha256": "7ed444c951a9961dfb8c6fba89a427a55b6b7a5d9789fc8386550e1852e7ff0d",
+      "sizeBytes": 303936,
+      "durationSeconds": 37.992,
+      "peakDbfs": -2.62,
+      "rmsDbfs": -23.38,
+      "sampleRateHz": 24000,
+      "bitrate": "64k",
+      "lines": [
+        {
+          "text": "Hello! My name is Sam.",
+          "normalizedText": "Hello! My name is Sam.",
+          "phonemes": null,
+          "startSeconds": 0.0
+        },
+        {
+          "text": "Where are we going to meet tomorrow?",
+          "normalizedText": "Where are we going to meet tomorrow?",
+          "phonemes": null,
+          "startSeconds": 2.015
+        },
+        {
+          "text": "I'll text the group.",
+          "normalizedText": "I'll text the group.",
+          "phonemes": null,
+          "startSeconds": 4.136
+        },
+        {
+          "text": "We won't wait outside.",
+          "normalizedText": "We won't wait outside.",
+          "phonemes": null,
+          "startSeconds": 5.506
+        },
+        {
+          "text": "Can you help me?",
+          "normalizedText": "Can you help me?",
+          "phonemes": null,
+          "startSeconds": 7.349
+        },
+        {
+          "text": "I can't make it at four.",
+          "normalizedText": "I can't make it at four.",
+          "phonemes": null,
+          "startSeconds": 8.494
+        },
+        {
+          "text": "Your total is COP 31,000.",
+          "normalizedText": "Your total is thirty-one thousand Colombian pesos.",
+          "phonemes": null,
+          "startSeconds": 10.344
+        },
+        {
+          "text": "She visited the market yesterday.",
+          "normalizedText": "She visited the market yesterday.",
+          "phonemes": null,
+          "startSeconds": 13.842
+        },
+        {
+          "text": "He's washing the vegetables.",
+          "normalizedText": "He's washing the vegetables.",
+          "phonemes": null,
+          "startSeconds": 15.99
+        },
+        {
+          "text": "Let's meet indoors instead.",
+          "normalizedText": "Let's meet indoors instead.",
+          "phonemes": null,
+          "startSeconds": 17.955
+        },
+        {
+          "text": "A, E, I, B, V, G, Z.",
+          "pronunciationContext": "spelling",
+          "normalizedText": "ay, ee, eye, bee, vee, jee, zee.",
+          "phonemes": null,
+          "startSeconds": 20.164
+        },
+        {
+          "text": "Belém, Cartagena, Cusco and Salvador.",
+          "normalizedText": "Belém, Cartagena, Cusco and Salvador.",
+          "phonemes": null,
+          "startSeconds": 23.956
+        },
+        {
+          "text": "Inês is in Alfama, in Lisbon.",
+          "normalizedText": "Inês is in Alfama, in Lisbon.",
+          "phonemes": null,
+          "startSeconds": 27.229
+        },
+        {
+          "text": "Room 207 is open at 12 p.m.",
+          "normalizedText": "Room two oh seven is open at twelve P M.",
+          "phonemes": null,
+          "startSeconds": 30.324
+        },
+        {
+          "text": "I walked, called, and waited.",
+          "normalizedText": "I walked, called, and waited.",
+          "phonemes": null,
+          "startSeconds": 33.929
+        },
+        {
+          "text": "Book.",
+          "normalizedText": "Book.",
+          "phonemes": null,
+          "startSeconds": 35.972
+        },
+        {
+          "text": "Read.",
+          "pronunciationContext": "read.present",
+          "normalizedText": "reed.",
+          "phonemes": null,
+          "startSeconds": 36.694
+        },
+        {
+          "text": "Read.",
+          "pronunciationContext": "read.past",
+          "normalizedText": "red.",
+          "phonemes": null,
+          "startSeconds": 37.513
+        }
+      ]
+    }
+  ]
+}

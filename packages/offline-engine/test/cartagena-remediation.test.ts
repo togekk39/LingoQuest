@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { listeningFixture } from './listening-fixture';
 import {
   CHAPTER_CATALOG_FILE,
   chapterCatalogSchema,
@@ -24,16 +25,24 @@ test('Cartagena checks how many in a fresh context before clearing the count que
     JSON.parse(readFileSync(new URL(CHAPTER_CATALOG_FILE, chapterStore), 'utf8')),
   );
   const pack = parseChapterPack(
-    readFileSync(new URL(`${catalog.chapters.colombia.revision}/colombia.json`, chapterStore), 'utf8'),
+    readFileSync(
+      new URL(`${catalog.chapters.colombia.revision}/colombia.json`, chapterStore),
+      'utf8',
+    ),
     'colombia',
   );
   const bundled = JSON.parse(
-    readFileSync(new URL('../../../apps/mobile/src/content/bundled-course.json', import.meta.url), 'utf8'),
+    readFileSync(
+      new URL('../../../apps/mobile/src/content/bundled-course.json', import.meta.url),
+      'utf8',
+    ),
   );
   const chapter = pack.story?.chapter as unknown as TravelChapter;
   const store = new Map<string, string>();
   let sequence = 0;
+  const voice = listeningFixture();
   const engine = new OfflineEngine({
+    ...voice.verify,
     getContent: () => bundled.payload as CourseData,
     getChapterCards: async (id) => (id === 'colombia' ? pack : null),
     randomId: () => `cartagena-remediation-${++sequence}`,
@@ -63,7 +72,7 @@ test('Cartagena checks how many in a fresh context before clearing the count que
           await study({ action: 'word', token, position: index + 1 });
       }
       if (step.type === 'exercise') {
-        if (step.audio) await study({ action: 'listened', token });
+        if (step.audio) await study(voice.travel('colombia', step, token));
         const wrong = step.id === 'cartagena-quantity-write';
         travel = await study({
           action: 'answer',

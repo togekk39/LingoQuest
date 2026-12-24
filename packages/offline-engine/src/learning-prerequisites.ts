@@ -5,6 +5,7 @@ import {
   homeReviewExercises,
   homeTargets,
   homeTeaching,
+  sharedNameQuestion,
 } from '../../../content/source/prerequisites/published-travel';
 import {
   formalTargetReference,
@@ -16,6 +17,7 @@ import {
 import { textbookPatterns } from '../../../content/source/prerequisites/textbook-patterns';
 import { textbookReview } from '../../../content/source/prerequisites/textbook-review';
 import {
+  previousMeetingDigest,
   reviewedHomeReview,
   reviewedHomeSteps,
 } from '../../../content/source/prerequisites/published-travel-review';
@@ -39,6 +41,24 @@ export type ReviewInstruction = {
 };
 export type FormalDefinition = RpgFormalDefinition;
 
+// Mexico published this textbook definition before Home shared its "am" evidence.
+// México publicó esta definición del libro antes de compartir la evidencia de "am" con Casa.
+const publishedMexicoAm = {
+  id: 'form.u01_l01.1',
+  kind: 'lexical',
+  labelEs: 'soy (con I)',
+  forms: ['am'],
+  examples: [{ en: 'am', es: 'soy (con I)' }],
+} satisfies FormalDefinition;
+
+export function isRetainedChapterDefinition(chapterId: string, definition: FormalDefinition) {
+  return (
+    chapterId === 'mexico' &&
+    definition.id === publishedMexicoAm.id &&
+    canonicalStringify(definition) === canonicalStringify(publishedMexicoAm)
+  );
+}
+
 export function rpgTeachingDigest(
   step: Extract<TravelStep, { type: 'teach' }>,
   visibleWords: readonly TravelVocabulary[],
@@ -54,13 +74,17 @@ const normalizeForm = (form: string) =>
   form.normalize('NFC').replace(/[’‘]/g, "'").trim().toLowerCase();
 
 const textbookHomeEquivalences: Readonly<Record<string, TeachingReference>> = {
+  'lex.home.name': { id: 'lex.u01_l01_v07', form: 'name' },
   'form.u01_l01.3': { id: 'home.introduce', form: "I'm" },
   'form.u01_l01.5': { id: 'home.introduce', form: 'My name is' },
+  'form.u01_l01.6': { id: 'home.introduce', form: "My name's" },
   'pattern.u01_l01.first': { id: 'home.introduce', form: 'I am' },
 };
 
 export function teachingReferenceKey(reference: TeachingReference) {
   const form = reference.form === undefined ? undefined : normalizeForm(reference.form);
+  if (reference.id === 'pattern.u01_l01.first' && form === 'i + am + nombre')
+    return referenceKey({ id: 'home.i-am', form: 'i am' });
   const id =
     reference.id === 'lex.u01_l01_v01' || reference.id === 'lex.u01_l01_v02'
       ? 'home.greeting-word'
@@ -78,8 +102,10 @@ export function homeFormalReferences(itemId: string, word?: string): TeachingRef
 }
 
 export function reviewedHomeInstruction(step: TravelStep | undefined, word?: string) {
-  return step?.type === 'teach' &&
-    reviewedHomeSteps[step.id] === sha256Hex(canonicalStringify(step))
+  if (step?.type !== 'teach') return [];
+  const digest = sha256Hex(canonicalStringify(step));
+  return reviewedHomeSteps[step.id] === digest ||
+    (step.id === 'hello_meet' && digest === previousMeetingDigest)
     ? homeFormalReferences(step.id, word)
     : [];
 }
@@ -238,29 +264,31 @@ export function exactRpgAssessment(
   if (!exactRpgReferences(step.requires, definitions) || !step.targets?.length) return false;
   if (!exactRpgAnswerEvidence(step)) return false;
   const declaredTargets = new Set(step.targets.map(unifiedMasteryKey));
-  const eventTurn =
-    step.scenarioTurn && 'eventTargets' in step.scenarioTurn ? step.scenarioTurn : undefined;
+  const turn = step.scenarioTurn;
+  const eventTurn = turn && 'eventTargets' in turn ? turn : undefined;
+  const mappedErrorTargets =
+    turn?.action === 'plan' || turn?.action === 'preparation' || turn?.action === 'route';
   const errorTargets =
-    step.scenarioTurn?.action === 'plan'
-      ? []
-      : step.scenarioTurn && 'errorTargets' in step.scenarioTurn
-        ? (step.scenarioTurn.errorTargets ?? [])
-        : [];
-  const planErrors =
-    step.scenarioTurn?.action === 'plan'
-      ? Object.values(step.scenarioTurn.errorTargets ?? {}).map((targets) => ({ targets }))
-      : [];
+    !mappedErrorTargets && turn && 'errorTargets' in turn ? (turn.errorTargets ?? []) : [];
+  const contextualErrors = mappedErrorTargets
+    ? Object.values(turn.errorTargets ?? {}).map((targets) => ({ targets }))
+    : [];
   for (const { targets } of [
     ...(step.scenarioTurn && 'formTargets' in step.scenarioTurn
       ? (step.scenarioTurn.formTargets ?? [])
       : []),
-    ...Object.values(step.scenarioTurn?.action === 'plan' ? step.scenarioTurn.targets : {}).map(
-      (targets) => ({ targets }),
-    ),
+    ...Object.values(
+      step.scenarioTurn?.action === 'plan' || step.scenarioTurn?.action === 'preparation'
+        ? step.scenarioTurn.targets
+        : {},
+    ).map((targets) => ({ targets })),
     ...(eventTurn?.eventTargets ?? []),
     ...(step.scenarioTurn?.action === 'team' ? (step.scenarioTurn.taskTargets ?? []) : []),
+    ...(turn?.action === 'route'
+      ? turn.answers.map(({ targets }) => ({ targets: targets ?? [] }))
+      : []),
     ...errorTargets,
-    ...planErrors,
+    ...contextualErrors,
     ...Object.values(step.errorTargets ?? {}).map((targets) => ({ targets })),
   ]) {
     const keys = targets.map(unifiedMasteryKey);
@@ -280,6 +308,13 @@ export function exactRpgAssessment(
     !exercise.options?.length && ['short_text', 'cloze', 'correction'].includes(exercise.type);
   const supportedReorder = exercise.type === 'reorder' && exercise.learning?.guided;
   const ids = new Set(step.requires.map(({ id }) => canonicalLearningId(id)));
+  if (step.lessonId === 'travel_home') {
+    for (const ref of step.requires) {
+      if (ref.id !== 'home.greeting-word') continue;
+      if (ref.form === 'Hi') ids.add('lex.u01_l01_v02');
+      if (ref.form === 'Hello') ids.add('lex.u01_l01_v01');
+    }
+  }
   const seen = new Set<string>();
   return step.targets.every(({ targetId, dimension }) => {
     const target = canonicalLearningId(targetId);
@@ -343,7 +378,14 @@ export function reviewPrerequisites(
   const missing = requires.filter((ref) => !taught.has(teachingReferenceKey(ref)));
   if (!missing.length) return { missing };
   const sections = missing.flatMap((ref) => {
-    const definition = definitions.get(ref.id) ?? definitions.get(canonicalLearningId(ref.id));
+    const definition =
+      definitions.get(ref.id) ??
+      definitions.get(canonicalLearningId(ref.id)) ??
+      (lesson.id === 'travel_home' &&
+      ref.id === sharedNameQuestion.id &&
+      sharedNameQuestion.kind === 'lexical'
+        ? { ...sharedNameQuestion, labelEs: sharedNameQuestion.senseEs, examples: [] }
+        : undefined);
     if (
       !definition ||
       (definition.kind === 'grammar'
@@ -365,6 +407,13 @@ export function reviewPrerequisites(
   };
 }
 
+// One draft can need new instruction after an upgrade. Keep the first receipt and deduplicate each revision.
+// Un borrador puede requerir otra explicación tras actualizar. Conserva el primer registro y evita duplicados por revisión.
+export function preparationId(state: UnifiedLearningState, id: string, version: string) {
+  const first = state.evidence.find((event) => event.id === id);
+  return first && first.materialVersion !== version ? `${id}:${version}` : id;
+}
+
 export function recordReviewInstruction(
   state: UnifiedLearningState,
   lesson: CourseLesson,
@@ -376,7 +425,7 @@ export function recordReviewInstruction(
   authoredTargets?: readonly UnifiedEvidenceTarget[],
 ) {
   return recordUnifiedEvidence(state, {
-    id: `review-teaching:${id}`,
+    id: preparationId(state, `review-teaching:${id}`, version),
     source: 'review',
     materialId: lesson.id,
     exerciseId: exercise.id,

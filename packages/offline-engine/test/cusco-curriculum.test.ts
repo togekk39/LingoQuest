@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { listeningFixture } from './listening-fixture';
 import {
   CHAPTER_CATALOG_FILE,
   chapterCatalogSchema,
+  chapterMaterialRevision,
   parseChapterPack,
 } from '@lingoquest/course-pack';
 import { g, p } from '../../../content/source/cusco-lessons';
@@ -41,7 +43,9 @@ function learner(initialRevision = currentRevision) {
   let sequence = 0;
   let now = Date.UTC(2026, 10, 25, 17);
   const store = new Map<string, string>();
+  const voice = listeningFixture();
   const engine = new OfflineEngine({
+    ...voice.verify,
     getContent: () => content,
     getChapterCards: async (id) => (id === 'peru' ? pack : null),
     clock: () => now,
@@ -87,6 +91,7 @@ function learner(initialRevision = currentRevision) {
       now += days * 86400000;
     },
     saved,
+    voice,
     mastery,
     travel,
     review,
@@ -118,7 +123,7 @@ async function play(player: Learner, mission: TravelMission, override?: Override
         await player.travel({ action: 'word', token, position: index + 1 });
     }
     if (step.type === 'exercise') {
-      if (step.audio) await player.travel({ action: 'listened', token });
+      if (step.audio) await player.travel(player.voice.travel('peru', step, token));
       const { correctOptionId, acceptedAnswers, ungradable } = step.exercise;
       state = await player.travel({
         action: 'answer',
@@ -147,7 +152,7 @@ test('Cusco story permits Who and When, offers the missing Did form, and qualifi
           {
             lessonId: step.lessonId,
             exercise: step.exercise,
-            version: `peru:${currentRevision}`,
+            version: `peru:${chapterMaterialRevision(player.pack)}`,
             requires: step.requires,
             targets: step.targets,
           },
@@ -341,7 +346,7 @@ test('Cusco targets sound groups, chronology, and verb forms independently durin
 
   await play(player, regular, async (step, token) => {
     if (step.id !== 'cusco-sound-t') return;
-    await player.travel({ action: 'listened', token });
+    await player.travel(player.voice.travel('peru', step, token));
     const failed = await decision(token, '2');
     assert.equal(failed.active?.result?.errorType, 'past_ending');
     const retry = await player.travel({ action: 'retry', token });
@@ -359,12 +364,12 @@ test('Cusco targets sound groups, chronology, and verb forms independently durin
   const t = `listening:${g.endingT.id}`;
   const guided = await player.review(t);
   assert.equal(guided.exercise.id, 'cusco-sound-review-t-guide');
-  await player.review(t, { action: 'listened', token: guided.token });
+  await player.review(t, player.voice.review(guided));
   assert.equal((await player.reviewAnswer(t, guided.token, { optionId: '1' })).guidedSuccess, true);
   assert.deepEqual(sound().pendingErrors, ['past_ending']);
   const confirmation = await player.review(t, { action: 'continue', token: guided.token });
   assert.equal(confirmation.exercise.id, 'cusco-sound-review-t-confirm');
-  await player.review(t, { action: 'listened', token: confirmation.token });
+  await player.review(t, player.voice.review(confirmation));
   await player.reviewAnswer(t, confirmation.token, { optionId: '1' });
   assert.deepEqual(sound().pendingErrors, []);
 

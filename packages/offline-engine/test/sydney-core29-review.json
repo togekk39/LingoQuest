@@ -1,0 +1,2426 @@
+[
+  {
+    "id": "R001",
+    "turn": "update",
+    "text": "The current park advisory confirms the exposed section has been closed. At eleven, gusts might hit the coast. The latest park advisory says the harbor ferry service may still be operating.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "R002",
+    "turn": "update",
+    "text": "The current park advisory confirms the exposed section has been closed. At ten, gusts might hit the coast. The latest park advisory says the harbor ferry service may still be operating.",
+    "expected": "no",
+    "diag": "risk_time",
+    "alternate": false
+  },
+  {
+    "id": "R003",
+    "turn": "update",
+    "text": "The current park advisory confirms the exposed section has been closed.\r\n \r\nThe latest park advisory says the harbor ferry service may still be operating.\r\n \r\nAt eleven, gusts might hit the coast.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "R004",
+    "turn": "update",
+    "text": "The current park advisory confirms the exposed section has been closed.\r\n \r\nThe latest park advisory says the harbor ferry service may still be operating.\r\n \r\nAt ten, gusts might hit the coast.",
+    "expected": "no",
+    "diag": "risk_time",
+    "alternate": false
+  },
+  {
+    "id": "R005",
+    "turn": "update",
+    "text": "At eleven, gusts might hit the coast. The current park advisory confirms the exposed section has been closed. The latest park advisory says the harbor ferry service may still be operating.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "R006",
+    "turn": "update",
+    "text": "At ten, gusts might hit the coast. The current park advisory confirms the exposed section has been closed. The latest park advisory says the harbor ferry service may still be operating.",
+    "expected": "no",
+    "diag": "risk_time",
+    "alternate": false
+  },
+  {
+    "id": "R007",
+    "turn": "update",
+    "text": "At eleven, gusts might hit the coast.\r\n \r\nThe latest park advisory says the harbor ferry service may still be operating.\r\n \r\nThe current park advisory confirms the exposed section has been closed.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "R008",
+    "turn": "update",
+    "text": "At ten, gusts might hit the coast.\r\n \r\nThe latest park advisory says the harbor ferry service may still be operating.\r\n \r\nThe current park advisory confirms the exposed section has been closed.",
+    "expected": "no",
+    "diag": "risk_time",
+    "alternate": false
+  },
+  {
+    "id": "R009",
+    "turn": "update",
+    "text": "The latest park advisory says the harbor ferry service may still be operating. The current park advisory confirms the exposed section has been closed. At eleven, gusts might hit the coast.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "R010",
+    "turn": "update",
+    "text": "The latest park advisory says the harbor ferry service may still be operating. The current park advisory confirms the exposed section has been closed. At ten, gusts might hit the coast.",
+    "expected": "no",
+    "diag": "risk_time",
+    "alternate": false
+  },
+  {
+    "id": "R011",
+    "turn": "update",
+    "text": "The latest park advisory says the harbor ferry service may still be operating.\r\n \r\nAt eleven, gusts might hit the coast.\r\n \r\nThe current park advisory confirms the exposed section has been closed.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "R012",
+    "turn": "update",
+    "text": "The latest park advisory says the harbor ferry service may still be operating.\r\n \r\nAt ten, gusts might hit the coast.\r\n \r\nThe current park advisory confirms the exposed section has been closed.",
+    "expected": "no",
+    "diag": "risk_time",
+    "alternate": false
+  },
+  {
+    "id": "D013",
+    "turn": "defend",
+    "text": "Although the harbor ferry is operating, we'll put off the outing if the harbor ferry isn't running.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D014",
+    "turn": "defend",
+    "text": "Although the harbor ferry is operating, we'll put off the outing if the harbor ferry is running.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D015",
+    "turn": "defend",
+    "text": "Although the harbor ferry is operating, we'll put off the outing if the harbor ferry isn't operating.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D016",
+    "turn": "defend",
+    "text": "Although the harbor ferry is operating, we'll put off the outing if the harbor ferry is operating.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D017",
+    "turn": "defend",
+    "text": "Although the harbor ferry is operating, we'll put off the outing if the harbor ferry service isn't running.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D018",
+    "turn": "defend",
+    "text": "Although the harbor ferry is operating, we'll put off the outing if the harbor ferry service is running.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D019",
+    "turn": "defend",
+    "text": "Although the harbor ferry is operating, we'll put off the outing if the harbor ferry service isn't operating.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D020",
+    "turn": "defend",
+    "text": "Although the harbor ferry is operating, we'll put off the outing if the harbor ferry service is operating.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D021",
+    "turn": "defend",
+    "text": "Although the harbor ferry is operating, we'll put off the outing if it isn't running.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D022",
+    "turn": "defend",
+    "text": "Although the harbor ferry is operating, we'll put off the outing if it is running.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D023",
+    "turn": "defend",
+    "text": "Although the harbor ferry is operating, we'll put off the outing if it isn't operating.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D024",
+    "turn": "defend",
+    "text": "Although the harbor ferry is operating, we'll put off the outing if it is operating.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D025",
+    "turn": "defend",
+    "text": "Although the harbor ferry is operating, we'll put off the outing if the ferry isn't running.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D026",
+    "turn": "defend",
+    "text": "Although the harbor ferry is operating, we'll put off the outing if the ferry is running.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D027",
+    "turn": "defend",
+    "text": "Although the harbor ferry is operating, we'll put off the outing if the ferry isn't operating.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D028",
+    "turn": "defend",
+    "text": "Although the harbor ferry is operating, we'll put off the outing if the ferry is operating.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D029",
+    "turn": "defend",
+    "text": "Although the harbor ferry is operating, we'll put off the outing if the ferry service isn't running.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D030",
+    "turn": "defend",
+    "text": "Although the harbor ferry is operating, we'll put off the outing if the ferry service is running.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D031",
+    "turn": "defend",
+    "text": "Although the harbor ferry is operating, we'll put off the outing if the ferry service isn't operating.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D032",
+    "turn": "defend",
+    "text": "Although the harbor ferry is operating, we'll put off the outing if the ferry service is operating.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D033",
+    "turn": "defend",
+    "text": "Although the harbor ferry is operating, if the harbor ferry isn't running, we'll put off the outing.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D034",
+    "turn": "defend",
+    "text": "Although the harbor ferry is operating, if the harbor ferry is running, we'll put off the outing.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D035",
+    "turn": "defend",
+    "text": "Although the harbor ferry is operating, if the harbor ferry isn't operating, we'll put off the outing.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D036",
+    "turn": "defend",
+    "text": "Although the harbor ferry is operating, if the harbor ferry is operating, we'll put off the outing.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D037",
+    "turn": "defend",
+    "text": "Although the harbor ferry is operating, if the harbor ferry service isn't running, we'll put off the outing.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D038",
+    "turn": "defend",
+    "text": "Although the harbor ferry is operating, if the harbor ferry service is running, we'll put off the outing.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D039",
+    "turn": "defend",
+    "text": "Although the harbor ferry is operating, if the harbor ferry service isn't operating, we'll put off the outing.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D040",
+    "turn": "defend",
+    "text": "Although the harbor ferry is operating, if the harbor ferry service is operating, we'll put off the outing.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D041",
+    "turn": "defend",
+    "text": "Although the harbor ferry is operating, if it isn't running, we'll put off the outing.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D042",
+    "turn": "defend",
+    "text": "Although the harbor ferry is operating, if it is running, we'll put off the outing.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D043",
+    "turn": "defend",
+    "text": "Although the harbor ferry is operating, if it isn't operating, we'll put off the outing.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D044",
+    "turn": "defend",
+    "text": "Although the harbor ferry is operating, if it is operating, we'll put off the outing.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D045",
+    "turn": "defend",
+    "text": "Although the harbor ferry is operating, if the ferry isn't running, we'll put off the outing.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D046",
+    "turn": "defend",
+    "text": "Although the harbor ferry is operating, if the ferry is running, we'll put off the outing.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D047",
+    "turn": "defend",
+    "text": "Although the harbor ferry is operating, if the ferry isn't operating, we'll put off the outing.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D048",
+    "turn": "defend",
+    "text": "Although the harbor ferry is operating, if the ferry is operating, we'll put off the outing.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D049",
+    "turn": "defend",
+    "text": "Although the harbor ferry is operating, if the ferry service isn't running, we'll put off the outing.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D050",
+    "turn": "defend",
+    "text": "Although the harbor ferry is operating, if the ferry service is running, we'll put off the outing.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D051",
+    "turn": "defend",
+    "text": "Although the harbor ferry is operating, if the ferry service isn't operating, we'll put off the outing.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D052",
+    "turn": "defend",
+    "text": "Although the harbor ferry is operating, if the ferry service is operating, we'll put off the outing.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "F053",
+    "turn": "first",
+    "text": "We'll put off the outing if the harbor ferry service isn't operating.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "F054",
+    "turn": "first",
+    "text": "We'll put off the outing if the harbor ferry service is operating.",
+    "expected": "no",
+    "diag": "risk_reverse",
+    "alternate": false
+  },
+  {
+    "id": "F055",
+    "turn": "first",
+    "text": "We'll put off the outing if the harbor ferry service isn't running.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "F056",
+    "turn": "first",
+    "text": "We'll put off the outing if the harbor ferry service is running.",
+    "expected": "no",
+    "diag": "risk_reverse",
+    "alternate": false
+  },
+  {
+    "id": "W057",
+    "turn": "whereas",
+    "text": "The sheltered path is still open whereas the exposed section remains closed.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "W058",
+    "turn": "whereas",
+    "text": "The sheltered path is still open whereas the exposed section remains open.",
+    "expected": "no",
+    "diag": "risk_status",
+    "alternate": false
+  },
+  {
+    "id": "W059",
+    "turn": "whereas",
+    "text": "Whereas the exposed section remains closed, the sheltered path is still open.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "W060",
+    "turn": "whereas",
+    "text": "Whereas the exposed section remains open, the sheltered path is still open.",
+    "expected": "no",
+    "diag": "risk_status",
+    "alternate": false
+  },
+  {
+    "id": "P061",
+    "turn": "closure",
+    "text": "The park advisory confirms the exposed section may be closed.",
+    "expected": "no",
+    "diag": "risk_probability",
+    "alternate": false
+  },
+  {
+    "id": "P062",
+    "turn": "closure",
+    "text": "The park advisory confirms the exposed section might be closed.",
+    "expected": "no",
+    "diag": "risk_probability",
+    "alternate": false
+  },
+  {
+    "id": "R063",
+    "turn": "update-guided",
+    "text": "The current notice confirms the bridge has been closed. At ten, gusts might hit the coast. The latest notice says the bus service may still be operating.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "R064",
+    "turn": "update-guided",
+    "text": "The current notice confirms the bridge has been closed. At two, gusts might hit the coast. The latest notice says the bus service may still be operating.",
+    "expected": "no",
+    "diag": "risk_time",
+    "alternate": false
+  },
+  {
+    "id": "R065",
+    "turn": "update-guided",
+    "text": "The current notice confirms the bridge has been closed.\r\n \r\nThe latest notice says the bus service may still be operating.\r\n \r\nAt ten, gusts might hit the coast.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "R066",
+    "turn": "update-guided",
+    "text": "The current notice confirms the bridge has been closed.\r\n \r\nThe latest notice says the bus service may still be operating.\r\n \r\nAt two, gusts might hit the coast.",
+    "expected": "no",
+    "diag": "risk_time",
+    "alternate": false
+  },
+  {
+    "id": "R067",
+    "turn": "update-guided",
+    "text": "At ten, gusts might hit the coast. The current notice confirms the bridge has been closed. The latest notice says the bus service may still be operating.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "R068",
+    "turn": "update-guided",
+    "text": "At two, gusts might hit the coast. The current notice confirms the bridge has been closed. The latest notice says the bus service may still be operating.",
+    "expected": "no",
+    "diag": "risk_time",
+    "alternate": false
+  },
+  {
+    "id": "R069",
+    "turn": "update-guided",
+    "text": "At ten, gusts might hit the coast.\r\n \r\nThe latest notice says the bus service may still be operating.\r\n \r\nThe current notice confirms the bridge has been closed.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "R070",
+    "turn": "update-guided",
+    "text": "At two, gusts might hit the coast.\r\n \r\nThe latest notice says the bus service may still be operating.\r\n \r\nThe current notice confirms the bridge has been closed.",
+    "expected": "no",
+    "diag": "risk_time",
+    "alternate": false
+  },
+  {
+    "id": "R071",
+    "turn": "update-guided",
+    "text": "The latest notice says the bus service may still be operating. The current notice confirms the bridge has been closed. At ten, gusts might hit the coast.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "R072",
+    "turn": "update-guided",
+    "text": "The latest notice says the bus service may still be operating. The current notice confirms the bridge has been closed. At two, gusts might hit the coast.",
+    "expected": "no",
+    "diag": "risk_time",
+    "alternate": false
+  },
+  {
+    "id": "R073",
+    "turn": "update-guided",
+    "text": "The latest notice says the bus service may still be operating.\r\n \r\nAt ten, gusts might hit the coast.\r\n \r\nThe current notice confirms the bridge has been closed.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "R074",
+    "turn": "update-guided",
+    "text": "The latest notice says the bus service may still be operating.\r\n \r\nAt two, gusts might hit the coast.\r\n \r\nThe current notice confirms the bridge has been closed.",
+    "expected": "no",
+    "diag": "risk_time",
+    "alternate": false
+  },
+  {
+    "id": "D075",
+    "turn": "defend-guided",
+    "text": "Although the bus is operating, we'll put off the trip if the bus isn't running.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D076",
+    "turn": "defend-guided",
+    "text": "Although the bus is operating, we'll put off the trip if the bus is running.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D077",
+    "turn": "defend-guided",
+    "text": "Although the bus is operating, we'll put off the trip if the bus isn't operating.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D078",
+    "turn": "defend-guided",
+    "text": "Although the bus is operating, we'll put off the trip if the bus is operating.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D079",
+    "turn": "defend-guided",
+    "text": "Although the bus is operating, we'll put off the trip if the bus service isn't running.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D080",
+    "turn": "defend-guided",
+    "text": "Although the bus is operating, we'll put off the trip if the bus service is running.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D081",
+    "turn": "defend-guided",
+    "text": "Although the bus is operating, we'll put off the trip if the bus service isn't operating.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D082",
+    "turn": "defend-guided",
+    "text": "Although the bus is operating, we'll put off the trip if the bus service is operating.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D083",
+    "turn": "defend-guided",
+    "text": "Although the bus is operating, we'll put off the trip if it isn't running.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D084",
+    "turn": "defend-guided",
+    "text": "Although the bus is operating, we'll put off the trip if it is running.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D085",
+    "turn": "defend-guided",
+    "text": "Although the bus is operating, we'll put off the trip if it isn't operating.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D086",
+    "turn": "defend-guided",
+    "text": "Although the bus is operating, we'll put off the trip if it is operating.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D087",
+    "turn": "defend-guided",
+    "text": "Although the bus is operating, if the bus isn't running, we'll put off the trip.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D088",
+    "turn": "defend-guided",
+    "text": "Although the bus is operating, if the bus is running, we'll put off the trip.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D089",
+    "turn": "defend-guided",
+    "text": "Although the bus is operating, if the bus isn't operating, we'll put off the trip.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D090",
+    "turn": "defend-guided",
+    "text": "Although the bus is operating, if the bus is operating, we'll put off the trip.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D091",
+    "turn": "defend-guided",
+    "text": "Although the bus is operating, if the bus service isn't running, we'll put off the trip.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D092",
+    "turn": "defend-guided",
+    "text": "Although the bus is operating, if the bus service is running, we'll put off the trip.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D093",
+    "turn": "defend-guided",
+    "text": "Although the bus is operating, if the bus service isn't operating, we'll put off the trip.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D094",
+    "turn": "defend-guided",
+    "text": "Although the bus is operating, if the bus service is operating, we'll put off the trip.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D095",
+    "turn": "defend-guided",
+    "text": "Although the bus is operating, if it isn't running, we'll put off the trip.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D096",
+    "turn": "defend-guided",
+    "text": "Although the bus is operating, if it is running, we'll put off the trip.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D097",
+    "turn": "defend-guided",
+    "text": "Although the bus is operating, if it isn't operating, we'll put off the trip.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D098",
+    "turn": "defend-guided",
+    "text": "Although the bus is operating, if it is operating, we'll put off the trip.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "F099",
+    "turn": "first-guided",
+    "text": "We'll put off the trip if the bus service isn't operating.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "F100",
+    "turn": "first-guided",
+    "text": "We'll put off the trip if the bus service is operating.",
+    "expected": "no",
+    "diag": "risk_reverse",
+    "alternate": false
+  },
+  {
+    "id": "F101",
+    "turn": "first-guided",
+    "text": "We'll put off the trip if the bus service isn't running.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "F102",
+    "turn": "first-guided",
+    "text": "We'll put off the trip if the bus service is running.",
+    "expected": "no",
+    "diag": "risk_reverse",
+    "alternate": false
+  },
+  {
+    "id": "W103",
+    "turn": "whereas-guided",
+    "text": "The garden is still open whereas the bridge remains closed.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "W104",
+    "turn": "whereas-guided",
+    "text": "The garden is still open whereas the bridge remains open.",
+    "expected": "no",
+    "diag": "risk_status",
+    "alternate": false
+  },
+  {
+    "id": "W105",
+    "turn": "whereas-guided",
+    "text": "Whereas the bridge remains closed, the garden is still open.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "W106",
+    "turn": "whereas-guided",
+    "text": "Whereas the bridge remains open, the garden is still open.",
+    "expected": "no",
+    "diag": "risk_status",
+    "alternate": false
+  },
+  {
+    "id": "P107",
+    "turn": "closure-guided",
+    "text": "The notice confirms the bridge may be closed.",
+    "expected": "no",
+    "diag": "risk_probability",
+    "alternate": false
+  },
+  {
+    "id": "P108",
+    "turn": "closure-guided",
+    "text": "The notice confirms the bridge might be closed.",
+    "expected": "no",
+    "diag": "risk_probability",
+    "alternate": false
+  },
+  {
+    "id": "R109",
+    "turn": "update-confirm",
+    "text": "The current bulletin confirms the beach has been closed. At two, gusts might hit the coast. The latest bulletin says the train service may still be operating.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "R110",
+    "turn": "update-confirm",
+    "text": "The current bulletin confirms the beach has been closed. At noon, gusts might hit the coast. The latest bulletin says the train service may still be operating.",
+    "expected": "no",
+    "diag": "risk_time",
+    "alternate": false
+  },
+  {
+    "id": "R111",
+    "turn": "update-confirm",
+    "text": "The current bulletin confirms the beach has been closed.\r\n \r\nThe latest bulletin says the train service may still be operating.\r\n \r\nAt two, gusts might hit the coast.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "R112",
+    "turn": "update-confirm",
+    "text": "The current bulletin confirms the beach has been closed.\r\n \r\nThe latest bulletin says the train service may still be operating.\r\n \r\nAt noon, gusts might hit the coast.",
+    "expected": "no",
+    "diag": "risk_time",
+    "alternate": false
+  },
+  {
+    "id": "R113",
+    "turn": "update-confirm",
+    "text": "At two, gusts might hit the coast. The current bulletin confirms the beach has been closed. The latest bulletin says the train service may still be operating.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "R114",
+    "turn": "update-confirm",
+    "text": "At noon, gusts might hit the coast. The current bulletin confirms the beach has been closed. The latest bulletin says the train service may still be operating.",
+    "expected": "no",
+    "diag": "risk_time",
+    "alternate": false
+  },
+  {
+    "id": "R115",
+    "turn": "update-confirm",
+    "text": "At two, gusts might hit the coast.\r\n \r\nThe latest bulletin says the train service may still be operating.\r\n \r\nThe current bulletin confirms the beach has been closed.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "R116",
+    "turn": "update-confirm",
+    "text": "At noon, gusts might hit the coast.\r\n \r\nThe latest bulletin says the train service may still be operating.\r\n \r\nThe current bulletin confirms the beach has been closed.",
+    "expected": "no",
+    "diag": "risk_time",
+    "alternate": false
+  },
+  {
+    "id": "R117",
+    "turn": "update-confirm",
+    "text": "The latest bulletin says the train service may still be operating. The current bulletin confirms the beach has been closed. At two, gusts might hit the coast.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "R118",
+    "turn": "update-confirm",
+    "text": "The latest bulletin says the train service may still be operating. The current bulletin confirms the beach has been closed. At noon, gusts might hit the coast.",
+    "expected": "no",
+    "diag": "risk_time",
+    "alternate": false
+  },
+  {
+    "id": "R119",
+    "turn": "update-confirm",
+    "text": "The latest bulletin says the train service may still be operating.\r\n \r\nAt two, gusts might hit the coast.\r\n \r\nThe current bulletin confirms the beach has been closed.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "R120",
+    "turn": "update-confirm",
+    "text": "The latest bulletin says the train service may still be operating.\r\n \r\nAt noon, gusts might hit the coast.\r\n \r\nThe current bulletin confirms the beach has been closed.",
+    "expected": "no",
+    "diag": "risk_time",
+    "alternate": false
+  },
+  {
+    "id": "D121",
+    "turn": "defend-confirm",
+    "text": "Although the train is operating, we'll put off the walk if the train isn't running.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D122",
+    "turn": "defend-confirm",
+    "text": "Although the train is operating, we'll put off the walk if the train is running.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D123",
+    "turn": "defend-confirm",
+    "text": "Although the train is operating, we'll put off the walk if the train isn't operating.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D124",
+    "turn": "defend-confirm",
+    "text": "Although the train is operating, we'll put off the walk if the train is operating.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D125",
+    "turn": "defend-confirm",
+    "text": "Although the train is operating, we'll put off the walk if the train service isn't running.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D126",
+    "turn": "defend-confirm",
+    "text": "Although the train is operating, we'll put off the walk if the train service is running.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D127",
+    "turn": "defend-confirm",
+    "text": "Although the train is operating, we'll put off the walk if the train service isn't operating.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D128",
+    "turn": "defend-confirm",
+    "text": "Although the train is operating, we'll put off the walk if the train service is operating.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D129",
+    "turn": "defend-confirm",
+    "text": "Although the train is operating, we'll put off the walk if it isn't running.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D130",
+    "turn": "defend-confirm",
+    "text": "Although the train is operating, we'll put off the walk if it is running.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D131",
+    "turn": "defend-confirm",
+    "text": "Although the train is operating, we'll put off the walk if it isn't operating.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D132",
+    "turn": "defend-confirm",
+    "text": "Although the train is operating, we'll put off the walk if it is operating.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D133",
+    "turn": "defend-confirm",
+    "text": "Although the train is operating, if the train isn't running, we'll put off the walk.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D134",
+    "turn": "defend-confirm",
+    "text": "Although the train is operating, if the train is running, we'll put off the walk.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D135",
+    "turn": "defend-confirm",
+    "text": "Although the train is operating, if the train isn't operating, we'll put off the walk.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D136",
+    "turn": "defend-confirm",
+    "text": "Although the train is operating, if the train is operating, we'll put off the walk.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D137",
+    "turn": "defend-confirm",
+    "text": "Although the train is operating, if the train service isn't running, we'll put off the walk.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D138",
+    "turn": "defend-confirm",
+    "text": "Although the train is operating, if the train service is running, we'll put off the walk.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D139",
+    "turn": "defend-confirm",
+    "text": "Although the train is operating, if the train service isn't operating, we'll put off the walk.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D140",
+    "turn": "defend-confirm",
+    "text": "Although the train is operating, if the train service is operating, we'll put off the walk.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D141",
+    "turn": "defend-confirm",
+    "text": "Although the train is operating, if it isn't running, we'll put off the walk.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D142",
+    "turn": "defend-confirm",
+    "text": "Although the train is operating, if it is running, we'll put off the walk.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D143",
+    "turn": "defend-confirm",
+    "text": "Although the train is operating, if it isn't operating, we'll put off the walk.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D144",
+    "turn": "defend-confirm",
+    "text": "Although the train is operating, if it is operating, we'll put off the walk.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "F145",
+    "turn": "first-confirm",
+    "text": "We'll put off the walk if the train service isn't operating.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "F146",
+    "turn": "first-confirm",
+    "text": "We'll put off the walk if the train service is operating.",
+    "expected": "no",
+    "diag": "risk_reverse",
+    "alternate": false
+  },
+  {
+    "id": "F147",
+    "turn": "first-confirm",
+    "text": "We'll put off the walk if the train service isn't running.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "F148",
+    "turn": "first-confirm",
+    "text": "We'll put off the walk if the train service is running.",
+    "expected": "no",
+    "diag": "risk_reverse",
+    "alternate": false
+  },
+  {
+    "id": "W149",
+    "turn": "whereas-confirm",
+    "text": "The library is still open whereas the beach remains closed.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "W150",
+    "turn": "whereas-confirm",
+    "text": "The library is still open whereas the beach remains open.",
+    "expected": "no",
+    "diag": "risk_status",
+    "alternate": false
+  },
+  {
+    "id": "W151",
+    "turn": "whereas-confirm",
+    "text": "Whereas the beach remains closed, the library is still open.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "W152",
+    "turn": "whereas-confirm",
+    "text": "Whereas the beach remains open, the library is still open.",
+    "expected": "no",
+    "diag": "risk_status",
+    "alternate": false
+  },
+  {
+    "id": "P153",
+    "turn": "closure-confirm",
+    "text": "The bulletin confirms the beach may be closed.",
+    "expected": "no",
+    "diag": "risk_probability",
+    "alternate": false
+  },
+  {
+    "id": "P154",
+    "turn": "closure-confirm",
+    "text": "The bulletin confirms the beach might be closed.",
+    "expected": "no",
+    "diag": "risk_probability",
+    "alternate": false
+  },
+  {
+    "id": "R155",
+    "turn": "update-later",
+    "text": "The current report confirms the park has been closed. At noon, gusts might hit the coast. The latest report says the lift service may still be operating.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "R156",
+    "turn": "update-later",
+    "text": "The current report confirms the park has been closed. At eleven, gusts might hit the coast. The latest report says the lift service may still be operating.",
+    "expected": "no",
+    "diag": "risk_time",
+    "alternate": false
+  },
+  {
+    "id": "R157",
+    "turn": "update-later",
+    "text": "The current report confirms the park has been closed.\r\n \r\nThe latest report says the lift service may still be operating.\r\n \r\nAt noon, gusts might hit the coast.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "R158",
+    "turn": "update-later",
+    "text": "The current report confirms the park has been closed.\r\n \r\nThe latest report says the lift service may still be operating.\r\n \r\nAt eleven, gusts might hit the coast.",
+    "expected": "no",
+    "diag": "risk_time",
+    "alternate": false
+  },
+  {
+    "id": "R159",
+    "turn": "update-later",
+    "text": "At noon, gusts might hit the coast. The current report confirms the park has been closed. The latest report says the lift service may still be operating.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "R160",
+    "turn": "update-later",
+    "text": "At eleven, gusts might hit the coast. The current report confirms the park has been closed. The latest report says the lift service may still be operating.",
+    "expected": "no",
+    "diag": "risk_time",
+    "alternate": false
+  },
+  {
+    "id": "R161",
+    "turn": "update-later",
+    "text": "At noon, gusts might hit the coast.\r\n \r\nThe latest report says the lift service may still be operating.\r\n \r\nThe current report confirms the park has been closed.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "R162",
+    "turn": "update-later",
+    "text": "At eleven, gusts might hit the coast.\r\n \r\nThe latest report says the lift service may still be operating.\r\n \r\nThe current report confirms the park has been closed.",
+    "expected": "no",
+    "diag": "risk_time",
+    "alternate": false
+  },
+  {
+    "id": "R163",
+    "turn": "update-later",
+    "text": "The latest report says the lift service may still be operating. The current report confirms the park has been closed. At noon, gusts might hit the coast.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "R164",
+    "turn": "update-later",
+    "text": "The latest report says the lift service may still be operating. The current report confirms the park has been closed. At eleven, gusts might hit the coast.",
+    "expected": "no",
+    "diag": "risk_time",
+    "alternate": false
+  },
+  {
+    "id": "R165",
+    "turn": "update-later",
+    "text": "The latest report says the lift service may still be operating.\r\n \r\nAt noon, gusts might hit the coast.\r\n \r\nThe current report confirms the park has been closed.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "R166",
+    "turn": "update-later",
+    "text": "The latest report says the lift service may still be operating.\r\n \r\nAt eleven, gusts might hit the coast.\r\n \r\nThe current report confirms the park has been closed.",
+    "expected": "no",
+    "diag": "risk_time",
+    "alternate": false
+  },
+  {
+    "id": "D167",
+    "turn": "defend-later",
+    "text": "Although the lift is operating, we'll put off the workshop if the lift isn't running.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D168",
+    "turn": "defend-later",
+    "text": "Although the lift is operating, we'll put off the workshop if the lift is running.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D169",
+    "turn": "defend-later",
+    "text": "Although the lift is operating, we'll put off the workshop if the lift isn't operating.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D170",
+    "turn": "defend-later",
+    "text": "Although the lift is operating, we'll put off the workshop if the lift is operating.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D171",
+    "turn": "defend-later",
+    "text": "Although the lift is operating, we'll put off the workshop if the lift service isn't running.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D172",
+    "turn": "defend-later",
+    "text": "Although the lift is operating, we'll put off the workshop if the lift service is running.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D173",
+    "turn": "defend-later",
+    "text": "Although the lift is operating, we'll put off the workshop if the lift service isn't operating.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D174",
+    "turn": "defend-later",
+    "text": "Although the lift is operating, we'll put off the workshop if the lift service is operating.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D175",
+    "turn": "defend-later",
+    "text": "Although the lift is operating, we'll put off the workshop if it isn't running.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D176",
+    "turn": "defend-later",
+    "text": "Although the lift is operating, we'll put off the workshop if it is running.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D177",
+    "turn": "defend-later",
+    "text": "Although the lift is operating, we'll put off the workshop if it isn't operating.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D178",
+    "turn": "defend-later",
+    "text": "Although the lift is operating, we'll put off the workshop if it is operating.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D179",
+    "turn": "defend-later",
+    "text": "Although the lift is operating, if the lift isn't running, we'll put off the workshop.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D180",
+    "turn": "defend-later",
+    "text": "Although the lift is operating, if the lift is running, we'll put off the workshop.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D181",
+    "turn": "defend-later",
+    "text": "Although the lift is operating, if the lift isn't operating, we'll put off the workshop.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D182",
+    "turn": "defend-later",
+    "text": "Although the lift is operating, if the lift is operating, we'll put off the workshop.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D183",
+    "turn": "defend-later",
+    "text": "Although the lift is operating, if the lift service isn't running, we'll put off the workshop.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D184",
+    "turn": "defend-later",
+    "text": "Although the lift is operating, if the lift service is running, we'll put off the workshop.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D185",
+    "turn": "defend-later",
+    "text": "Although the lift is operating, if the lift service isn't operating, we'll put off the workshop.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D186",
+    "turn": "defend-later",
+    "text": "Although the lift is operating, if the lift service is operating, we'll put off the workshop.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D187",
+    "turn": "defend-later",
+    "text": "Although the lift is operating, if it isn't running, we'll put off the workshop.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D188",
+    "turn": "defend-later",
+    "text": "Although the lift is operating, if it is running, we'll put off the workshop.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D189",
+    "turn": "defend-later",
+    "text": "Although the lift is operating, if it isn't operating, we'll put off the workshop.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "D190",
+    "turn": "defend-later",
+    "text": "Although the lift is operating, if it is operating, we'll put off the workshop.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "F191",
+    "turn": "first-later",
+    "text": "We'll put off the workshop if the lift service isn't operating.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "F192",
+    "turn": "first-later",
+    "text": "We'll put off the workshop if the lift service is operating.",
+    "expected": "no",
+    "diag": "risk_reverse",
+    "alternate": false
+  },
+  {
+    "id": "F193",
+    "turn": "first-later",
+    "text": "We'll put off the workshop if the lift service isn't running.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "F194",
+    "turn": "first-later",
+    "text": "We'll put off the workshop if the lift service is running.",
+    "expected": "no",
+    "diag": "risk_reverse",
+    "alternate": false
+  },
+  {
+    "id": "W195",
+    "turn": "whereas-later",
+    "text": "The studio is still open whereas the park remains closed.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "W196",
+    "turn": "whereas-later",
+    "text": "The studio is still open whereas the park remains open.",
+    "expected": "no",
+    "diag": "risk_status",
+    "alternate": false
+  },
+  {
+    "id": "W197",
+    "turn": "whereas-later",
+    "text": "Whereas the park remains closed, the studio is still open.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "W198",
+    "turn": "whereas-later",
+    "text": "Whereas the park remains open, the studio is still open.",
+    "expected": "no",
+    "diag": "risk_status",
+    "alternate": false
+  },
+  {
+    "id": "P199",
+    "turn": "closure-later",
+    "text": "The report confirms the park may be closed.",
+    "expected": "no",
+    "diag": "risk_probability",
+    "alternate": false
+  },
+  {
+    "id": "P200",
+    "turn": "closure-later",
+    "text": "The report confirms the park might be closed.",
+    "expected": "no",
+    "diag": "risk_probability",
+    "alternate": false
+  },
+  {
+    "id": "L201",
+    "turn": "closure",
+    "text": "The exposed section at Bondi remains closed.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "L202",
+    "turn": "closure",
+    "text": "The exposed section at Circular Quay remains closed.",
+    "expected": "no",
+    "diag": "risk_location",
+    "alternate": false
+  },
+  {
+    "id": "L203",
+    "turn": "closure",
+    "text": "The latest park advisory confirms the exposed section at Bondi is closed until further notice.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "L204",
+    "turn": "closure",
+    "text": "The latest park advisory confirms the exposed section at Circular Quay is closed until further notice.",
+    "expected": "no",
+    "diag": "risk_location",
+    "alternate": false
+  },
+  {
+    "id": "L205",
+    "turn": "whereas",
+    "text": "The exposed section at Bondi is closed, whereas the sheltered trail is open.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "L206",
+    "turn": "whereas",
+    "text": "The exposed section at Circular Quay is closed, whereas the sheltered trail is open.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "L207",
+    "turn": "whereas",
+    "text": "The sheltered path is open, whereas the exposed section at Bondi is closed.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "L208",
+    "turn": "whereas",
+    "text": "The sheltered path is open, whereas the exposed section at Circular Quay is closed.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "L209",
+    "turn": "whereas",
+    "text": "The sheltered route at Bondi is open, whereas the exposed section is closed.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "L210",
+    "turn": "whereas",
+    "text": "The sheltered route at Circular Quay is open, whereas the exposed section is closed.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "L211",
+    "turn": "although",
+    "text": "Although the sheltered trail at Bondi is still open, the group is tired.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "L212",
+    "turn": "although",
+    "text": "Although the sheltered trail at Circular Quay is still open, the group is tired.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "L213",
+    "turn": "although",
+    "text": "The group is already tired although the sheltered trail at Bondi remains open.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "L214",
+    "turn": "although",
+    "text": "The group is already tired although the sheltered trail at Circular Quay remains open.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "L215",
+    "turn": "even",
+    "text": "Even if the sky clears, the exposed section at Bondi will remain closed.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "L216",
+    "turn": "even",
+    "text": "Even if the sky clears, the exposed section at Circular Quay will remain closed.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "L217",
+    "turn": "even",
+    "text": "The exposed section at Bondi remains closed even if the sky clears.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "L218",
+    "turn": "even",
+    "text": "The exposed section at Circular Quay remains closed even if the sky clears.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "L219",
+    "turn": "closure",
+    "text": "The exposed section on the Bondi coast remains closed.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "L220",
+    "turn": "closure",
+    "text": "The latest park advisory confirms the exposed section on the Bondi coast is closed until further notice.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "L221",
+    "turn": "whereas",
+    "text": "The exposed section on the Bondi coast is closed, whereas the sheltered trail is open.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "L222",
+    "turn": "whereas",
+    "text": "The sheltered path is open, whereas the exposed section on the Bondi coast is closed.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "L223",
+    "turn": "whereas",
+    "text": "The sheltered route on the Bondi coast is open, whereas the exposed section is closed.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "L224",
+    "turn": "although",
+    "text": "Although the sheltered trail on the Bondi coast is still open, the group is tired.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "L225",
+    "turn": "although",
+    "text": "The group is already tired although the sheltered trail on the Bondi coast remains open.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "L226",
+    "turn": "even",
+    "text": "Even if the sky clears, the exposed section on the Bondi coast will remain closed.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "L227",
+    "turn": "even",
+    "text": "The exposed section on the Bondi coast remains closed even if the sky clears.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "L228",
+    "turn": "defend",
+    "text": "Although the sky is clear, the exposed section is closed until further notice.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": true
+  },
+  {
+    "id": "L229",
+    "turn": "defend",
+    "text": "Although the sky is clear, the exposed section is open until further notice.",
+    "expected": "no",
+    "diag": null,
+    "alternate": true
+  },
+  {
+    "id": "L230",
+    "turn": "defend",
+    "text": "The exposed part of the trail is closed until further notice although the sky is clear.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": true
+  },
+  {
+    "id": "L231",
+    "turn": "defend",
+    "text": "The exposed part of the trail is open until further notice although the sky is clear.",
+    "expected": "no",
+    "diag": null,
+    "alternate": true
+  },
+  {
+    "id": "L232",
+    "turn": "defend",
+    "text": "Although the sky is clear, the exposed section at Bondi remains closed.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": true
+  },
+  {
+    "id": "L233",
+    "turn": "defend",
+    "text": "Although the sky is clear, the exposed section at Bondi remains open.",
+    "expected": "no",
+    "diag": null,
+    "alternate": true
+  },
+  {
+    "id": "A234",
+    "turn": "revise",
+    "text": "Given the current advisory, I suggest taking the ten o’clock harbor ferry because it has a ramp and seats.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "A235",
+    "turn": "revise",
+    "text": "Given the current advisory, I suggest taking the eleven o’clock harbor ferry because it has a ramp and seats.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "A236",
+    "turn": "defend",
+    "text": "Although the ten o’clock harbor ferry is running, we'll postpone the outing if it is suspended.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "A237",
+    "turn": "defend",
+    "text": "Although the eleven o’clock harbor ferry is running, we'll postpone the outing if it is suspended.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "A238",
+    "turn": "notify",
+    "text": "The ten o’clock harbor ferry is operating.\n\nWe agreed to take it. We should review our decision if the ferry service changes.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "A239",
+    "turn": "notify",
+    "text": "The eleven o’clock harbor ferry is operating.\n\nWe agreed to take it. We should review our decision if the ferry service changes.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "A240",
+    "turn": "revise",
+    "text": "Given the current advisory, I suggest taking the ten o’clock harbour ferry because it has a ramp and seats.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "A241",
+    "turn": "revise",
+    "text": "Given the current advisory, I suggest taking the eleven o’clock harbour ferry because it has a ramp and seats.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "A242",
+    "turn": "defend",
+    "text": "Although the ten o’clock harbour ferry is running, we'll postpone the outing if it is suspended.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "A243",
+    "turn": "defend",
+    "text": "Although the eleven o’clock harbour ferry is running, we'll postpone the outing if it is suspended.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "A244",
+    "turn": "notify",
+    "text": "The ten o’clock harbour ferry is operating.\n\nWe agreed to take it. We should review our decision if the ferry service changes.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "A245",
+    "turn": "notify",
+    "text": "The eleven o’clock harbour ferry is operating.\n\nWe agreed to take it. We should review our decision if the ferry service changes.",
+    "expected": "no",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "B246",
+    "turn": "amend",
+    "text": "I suggest booking the library because it can take all twenty people on the ground floor, with a ramp.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "B247",
+    "turn": "amend",
+    "text": "I suggest booking the library because it can take all twelve people on the ground floor, with a ramp.",
+    "expected": "no",
+    "diag": "risk_access",
+    "alternate": false
+  },
+  {
+    "id": "B248",
+    "turn": "amend",
+    "text": "I suggest booking the library by noon because it can take all twenty people on the ground floor, with a ramp.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "B249",
+    "turn": "amend",
+    "text": "I suggest booking the library by noon because it can take all twelve people on the ground floor, with a ramp.",
+    "expected": "no",
+    "diag": "risk_access",
+    "alternate": false
+  },
+  {
+    "id": "B250",
+    "turn": "amend",
+    "text": "I suggest booking the library before noon because it can take all twenty people on the ground floor, with a ramp.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "B251",
+    "turn": "amend",
+    "text": "I suggest booking the library before noon because it can take all twelve people on the ground floor, with a ramp.",
+    "expected": "no",
+    "diag": "risk_access",
+    "alternate": false
+  },
+  {
+    "id": "B252",
+    "turn": "amend",
+    "text": "I would suggest booking the library because it can take all twenty people on the ground floor, with a ramp.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "B253",
+    "turn": "amend",
+    "text": "I would suggest booking the library because it can take all twelve people on the ground floor, with a ramp.",
+    "expected": "no",
+    "diag": "risk_access",
+    "alternate": false
+  },
+  {
+    "id": "B254",
+    "turn": "amend",
+    "text": "I would suggest booking the library by noon because it can take all twenty people on the ground floor, with a ramp.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "B255",
+    "turn": "amend",
+    "text": "I would suggest booking the library by noon because it can take all twelve people on the ground floor, with a ramp.",
+    "expected": "no",
+    "diag": "risk_access",
+    "alternate": false
+  },
+  {
+    "id": "B256",
+    "turn": "amend",
+    "text": "I would suggest booking the library before noon because it can take all twenty people on the ground floor, with a ramp.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "B257",
+    "turn": "amend",
+    "text": "I would suggest booking the library before noon because it can take all twelve people on the ground floor, with a ramp.",
+    "expected": "no",
+    "diag": "risk_access",
+    "alternate": false
+  },
+  {
+    "id": "B258",
+    "turn": "objection",
+    "text": "Although Leo would prefer a single session, the hall holds only twelve people.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "B259",
+    "turn": "objection",
+    "text": "Although Leo would prefer a single session, the hall holds only twenty people.",
+    "expected": "no",
+    "diag": "risk_access",
+    "alternate": false
+  },
+  {
+    "id": "B260",
+    "turn": "objection",
+    "text": "Although Leo would prefer a single session, the hall holds only twelve people per session.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "B261",
+    "turn": "objection",
+    "text": "Although Leo would prefer a single session, the hall holds only twenty people per session.",
+    "expected": "no",
+    "diag": "risk_access",
+    "alternate": false
+  },
+  {
+    "id": "B262",
+    "turn": "objection",
+    "text": "Although Leo would prefer a single session, the hall can take only twelve people.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "B263",
+    "turn": "objection",
+    "text": "Although Leo would prefer a single session, the hall can take only twenty people.",
+    "expected": "no",
+    "diag": "risk_access",
+    "alternate": false
+  },
+  {
+    "id": "B264",
+    "turn": "objection",
+    "text": "Although Leo would prefer a single session, the hall can take only twelve people per session.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "B265",
+    "turn": "objection",
+    "text": "Although Leo would prefer a single session, the hall can take only twenty people per session.",
+    "expected": "no",
+    "diag": "risk_access",
+    "alternate": false
+  },
+  {
+    "id": "X266",
+    "turn": "update",
+    "text": "The radio says light winds are expected along the coast. The current advisory says the exposed section at Bondi remains closed. Gusts might occur at eleven. The ferry from Circular Quay might be operating.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "X267",
+    "turn": "update",
+    "text": "The radio says light winds are expected along the coast. The current advisory says the exposed section at Circular Quay remains closed. Gusts might occur at eleven. The ferry from Circular Quay might be operating.",
+    "expected": "no",
+    "diag": "risk_location",
+    "alternate": false
+  },
+  {
+    "id": "X268",
+    "turn": "update",
+    "text": "The forecast says showers are likely after noon. The current advisory says the exposed section at Bondi remains closed. Gusts might occur at eleven. The ferry from Circular Quay might be operating.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "X269",
+    "turn": "update",
+    "text": "The forecast says showers are likely after noon. The current advisory says the exposed section at Circular Quay remains closed. Gusts might occur at eleven. The ferry from Circular Quay might be operating.",
+    "expected": "no",
+    "diag": "risk_location",
+    "alternate": false
+  },
+  {
+    "id": "X270",
+    "turn": "update",
+    "text": "The radio says light winds are expected along the coast. The current advisory says that the exposed section at Bondi remains closed. Gusts might occur at eleven. The ferry from Circular Quay might be operating.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "X271",
+    "turn": "update",
+    "text": "The radio says light winds are expected along the coast. The current advisory says that the exposed section at Circular Quay remains closed. Gusts might occur at eleven. The ferry from Circular Quay might be operating.",
+    "expected": "no",
+    "diag": "risk_location",
+    "alternate": false
+  },
+  {
+    "id": "X272",
+    "turn": "update",
+    "text": "The forecast says showers are likely after noon. The current advisory says that the exposed section at Bondi remains closed. Gusts might occur at eleven. The ferry from Circular Quay might be operating.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "X273",
+    "turn": "update",
+    "text": "The forecast says showers are likely after noon. The current advisory says that the exposed section at Circular Quay remains closed. Gusts might occur at eleven. The ferry from Circular Quay might be operating.",
+    "expected": "no",
+    "diag": "risk_location",
+    "alternate": false
+  },
+  {
+    "id": "X274",
+    "turn": "update",
+    "text": "The radio says light winds are expected along the coast. The latest park advisory says the exposed section at Bondi remains closed. Gusts might occur at eleven. The ferry from Circular Quay might be operating.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "X275",
+    "turn": "update",
+    "text": "The radio says light winds are expected along the coast. The latest park advisory says the exposed section at Circular Quay remains closed. Gusts might occur at eleven. The ferry from Circular Quay might be operating.",
+    "expected": "no",
+    "diag": "risk_location",
+    "alternate": false
+  },
+  {
+    "id": "X276",
+    "turn": "update",
+    "text": "The forecast says showers are likely after noon. The latest park advisory says the exposed section at Bondi remains closed. Gusts might occur at eleven. The ferry from Circular Quay might be operating.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "X277",
+    "turn": "update",
+    "text": "The forecast says showers are likely after noon. The latest park advisory says the exposed section at Circular Quay remains closed. Gusts might occur at eleven. The ferry from Circular Quay might be operating.",
+    "expected": "no",
+    "diag": "risk_location",
+    "alternate": false
+  },
+  {
+    "id": "X278",
+    "turn": "update",
+    "text": "The radio says light winds are expected along the coast. The latest park advisory says that the exposed section at Bondi remains closed. Gusts might occur at eleven. The ferry from Circular Quay might be operating.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "X279",
+    "turn": "update",
+    "text": "The radio says light winds are expected along the coast. The latest park advisory says that the exposed section at Circular Quay remains closed. Gusts might occur at eleven. The ferry from Circular Quay might be operating.",
+    "expected": "no",
+    "diag": "risk_location",
+    "alternate": false
+  },
+  {
+    "id": "X280",
+    "turn": "update",
+    "text": "The forecast says showers are likely after noon. The latest park advisory says that the exposed section at Bondi remains closed. Gusts might occur at eleven. The ferry from Circular Quay might be operating.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "X281",
+    "turn": "update",
+    "text": "The forecast says showers are likely after noon. The latest park advisory says that the exposed section at Circular Quay remains closed. Gusts might occur at eleven. The ferry from Circular Quay might be operating.",
+    "expected": "no",
+    "diag": "risk_location",
+    "alternate": false
+  },
+  {
+    "id": "C282",
+    "turn": "first",
+    "text": "If the ferry is suspended, we will postpone the outing.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "C283",
+    "turn": "first",
+    "text": "If the ferry is suspended, we will not postpone the outing.",
+    "expected": "no",
+    "diag": "risk_reverse",
+    "alternate": false
+  },
+  {
+    "id": "C284",
+    "turn": "first",
+    "text": "If the ferry is not operating, we will postpone the outing.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "C285",
+    "turn": "first",
+    "text": "If the ferry is not operating, we will not postpone the outing.",
+    "expected": "no",
+    "diag": "risk_reverse",
+    "alternate": false
+  },
+  {
+    "id": "C286",
+    "turn": "first",
+    "text": "If the ferry is suspended, we will put off the outing.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "C287",
+    "turn": "first",
+    "text": "If the ferry is suspended, we will not put off the outing.",
+    "expected": "no",
+    "diag": "risk_reverse",
+    "alternate": false
+  },
+  {
+    "id": "C288",
+    "turn": "first",
+    "text": "If the ferry is not operating, we will put off the outing.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "C289",
+    "turn": "first",
+    "text": "If the ferry is not operating, we will not put off the outing.",
+    "expected": "no",
+    "diag": "risk_reverse",
+    "alternate": false
+  },
+  {
+    "id": "T290",
+    "turn": "trigger",
+    "text": "We should review our decision if the service changes.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "T291",
+    "turn": "trigger",
+    "text": "We should review our decision if the service will change.",
+    "expected": "no",
+    "diag": "risk_first",
+    "alternate": false
+  },
+  {
+    "id": "T292",
+    "turn": "trigger",
+    "text": "We should review our decision if the ferry service changes.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "T293",
+    "turn": "trigger",
+    "text": "We should review our decision if the ferry service will change.",
+    "expected": "no",
+    "diag": "risk_first",
+    "alternate": false
+  },
+  {
+    "id": "T294",
+    "turn": "trigger",
+    "text": "We should review our decision if the harbour ferry service changes.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "T295",
+    "turn": "trigger",
+    "text": "We should review our decision if the harbour ferry service will change.",
+    "expected": "no",
+    "diag": "risk_first",
+    "alternate": false
+  },
+  {
+    "id": "T296",
+    "turn": "first",
+    "text": "If the service is suspended, we will postpone the outing.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "T297",
+    "turn": "first",
+    "text": "If the service will be suspended, we will postpone the outing.",
+    "expected": "no",
+    "diag": "risk_first",
+    "alternate": false
+  },
+  {
+    "id": "T298",
+    "turn": "first",
+    "text": "If the service is not running, we will postpone the outing.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "T299",
+    "turn": "first",
+    "text": "If the service will be not running, we will postpone the outing.",
+    "expected": "no",
+    "diag": "risk_first",
+    "alternate": false
+  },
+  {
+    "id": "T300",
+    "turn": "first",
+    "text": "If the harbor ferry service is suspended, we will postpone the outing.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "T301",
+    "turn": "first",
+    "text": "If the harbor ferry service will be suspended, we will postpone the outing.",
+    "expected": "no",
+    "diag": "risk_first",
+    "alternate": false
+  },
+  {
+    "id": "T302",
+    "turn": "first",
+    "text": "If the harbor ferry service is not running, we will postpone the outing.",
+    "expected": "yes",
+    "diag": null,
+    "alternate": false
+  },
+  {
+    "id": "T303",
+    "turn": "first",
+    "text": "If the harbor ferry service will be not running, we will postpone the outing.",
+    "expected": "no",
+    "diag": "risk_first",
+    "alternate": false
+  }
+]
