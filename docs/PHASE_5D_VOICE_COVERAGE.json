@@ -7,7 +7,7 @@
     "textOnlyChallengeItems": 124
   },
   "baselineCatalog": "catalog-v16.json",
-  "currentCatalog": "catalog-v59.json",
+  "currentCatalog": "catalog-v60.json",
   "scope": {
     "inventoryBasis": "playback occurrences by material, entry point, speaker, and text",
     "measuresAreStatic": true,
@@ -69,11 +69,11 @@
         "denominator": 10186
       },
       "neuralCoverage": {
-        "numerator": 9920,
+        "numerator": 9921,
         "denominator": 10186
       },
       "roleMatchedNeuralCoverage": {
-        "numerator": 9920,
+        "numerator": 9921,
         "denominator": 10186
       },
       "defaultPackagedPlayback": {
@@ -147,11 +147,11 @@
         "denominator": 10186
       },
       "neuralCoverage": {
-        "numerator": 9920,
+        "numerator": 9921,
         "denominator": 10186
       },
       "roleMatchedNeuralCoverage": {
-        "numerator": 9920,
+        "numerator": 9921,
         "denominator": 10186
       },
       "defaultPackagedPlayback": {
@@ -694,11 +694,11 @@
           "denominator": 997
         },
         "neuralCoverage": {
-          "numerator": 781,
+          "numerator": 782,
           "denominator": 997
         },
         "roleMatchedNeuralCoverage": {
-          "numerator": 781,
+          "numerator": 782,
           "denominator": 997
         },
         "defaultPackagedPlayback": {
@@ -1788,11 +1788,11 @@
           "denominator": 182
         },
         "neuralCoverage": {
-          "numerator": 133,
+          "numerator": 134,
           "denominator": 182
         },
         "roleMatchedNeuralCoverage": {
-          "numerator": 133,
+          "numerator": 134,
           "denominator": 182
         },
         "defaultPackagedPlayback": {
@@ -3974,11 +3974,11 @@
           "denominator": 5850
         },
         "neuralCoverage": {
-          "numerator": 5805,
+          "numerator": 5806,
           "denominator": 5850
         },
         "roleMatchedNeuralCoverage": {
-          "numerator": 5805,
+          "numerator": 5806,
           "denominator": 5850
         },
         "defaultPackagedPlayback": {
@@ -4490,17 +4490,17 @@
         "materialRevision": 24,
         "coreBytes": 5470822,
         "embeddedClips": 0,
-        "voiceAssets": 495,
-        "voiceAssetIdentities": 696,
+        "voiceAssets": 496,
+        "voiceAssetIdentities": 697,
         "uniqueVoiceFiles": 574,
         "deliveryChunks": 5,
-        "totalDownloadBytes": 9296951,
+        "totalDownloadBytes": 9292563,
         "voicePack": {
           "id": "home",
-          "revision": 6,
-          "sizeBytes": 420226,
-          "sha256": "b9751cd6749c3a295594f692444e57ffbd406ff521d3b6d2eb062899f7b61231",
-          "totalAssetBytes": 3405903
+          "revision": 7,
+          "sizeBytes": 420878,
+          "sha256": "3f21b57af42b5d4126a5a8f077903bc9d2e54afe4318967447a9386eaf4b42cd",
+          "totalAssetBytes": 3400863
         }
       },
       "mexico": {

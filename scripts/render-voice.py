@@ -80,6 +80,15 @@ def condition_audio(samples, rate):
     return samples.astype('<f4')
 
 
+def isolate_word(samples, start_ms):
+    if type(start_ms) is not int or not 0 < start_ms <= len(samples) * 1000 / RATE - 120:
+        raise ValueError('Invalid word onset')
+    word = samples[round(start_ms * RATE / 1000):].copy()
+    fade = RATE // 100
+    word[:fade] *= np.linspace(0, 1, fade)
+    return condition_audio(np.pad(word, (RATE // 20, RATE // 16)), RATE)
+
+
 def encode_mp3(samples, bitrate):
     data = ffmpeg([
         *pcm_arguments(RATE), '-i', 'pipe:0', '-c:a', 'libmp3lame', '-b:a', bitrate,
@@ -306,9 +315,13 @@ def render_requirements(renderer, output, inventory, previous, assets, outcomes,
                     normalized, phonemes = renderer.pronunciation(
                         profile, metadata['text'], request.get('pronunciationContext'),
                     )
+                    entry = renderer.lexicon.contexts.get(request.get('pronunciationContext'), {})
+                    lead_in = entry.get('leadIn')
                     identity = json.dumps([RENDERER_VERSION, profile['modelKey'], character['profileIds'],
                                            profile['voiceId'], profile['locale'], profile['defaultRate'],
                                            phonemes if phonemes is not None else normalized], ensure_ascii=False)
+                    if lead_in:
+                        identity += json.dumps([lead_in, entry['startMs']])
                     cached = cache.execute('SELECT record FROM clips WHERE identity = ?', (identity,)).fetchone()
                     clip = json.loads(cached[0]) if cached else None
                     if clip:
@@ -316,7 +329,16 @@ def render_requirements(renderer, output, inventory, previous, assets, outcomes,
                         if not cached_path.is_file() or sha256(cached_path.read_bytes()) != clip['sha256']:
                             clip = None
                     if clip is None:
-                        samples = renderer.synthesize(profile, normalized, phonemes)
+                        if lead_in:
+                            if normalized.casefold() != entry['text'] or not phonemes:
+                                raise ValueError('A lead-in requires the exact isolated word')
+                            phrase = f'{lead_in} {normalized}.'
+                            samples, _, spoken = renderer.utterance(profile, phrase, None)
+                            if not spoken.endswith(f' {phonemes}.'):
+                                raise ValueError('Unexpected pronunciation after lead-in')
+                            samples = isolate_word(samples, entry['startMs'])
+                        else:
+                            samples = renderer.synthesize(profile, normalized, phonemes)
                         data, metrics = encode_mp3(samples, '48k')
                         checksum = sha256(data)
                         (output / 'assets' / f'{checksum}.mp3').write_bytes(data)

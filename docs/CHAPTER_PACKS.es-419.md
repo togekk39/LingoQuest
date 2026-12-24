@@ -637,3 +637,17 @@ npm run voices:verify-integrity
 npm run voices:verify
 npm run packs:chapters -- --verify
 ```
+
+### Casa · Catálogo v60
+
+Voz 7 mantiene la compatibilidad con los paquetes base 22–24. Sam lee «Three books.», «two» y «six». Luz lee «seat». La pregunta sobre la cantidad de mochilas usa el mismo audio que el ejemplo «two» de Sam con una clave de evaluación propia. Los paquetes anteriores conservan su grabación original de escucha. El generador extrae «six» de «Number six.» y «seat» de «Take a seat.» según los tiempos de inicio en el diccionario de pronunciación.
+
+Parte del catálogo v59 con los modelos fijados y una carpeta de salida vacía. Incluye la evaluación versionada en esta generación.
+
+```sh
+python3 -B scripts/render-voice.py --models-dir "$MODELS" --requirements content/voice/home-voice7.json --output "$CANDIDATES"
+npx tsx scripts/publish-home-voice.ts --pronunciation content/voice/home-voice7.json "$CANDIDATES"
+npm run voices:audit
+npm run voices:verify
+npm run packs:chapters -- --verify
+```

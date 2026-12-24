@@ -42,6 +42,34 @@
     "USD": ["US dollar", "US dollars", "cent", "cents"]
   },
   "contextOverrides": {
+    "books.stress": {
+      "text": "three books",
+      "spoken": "three books",
+      "phonemes": "θɹiː bˈʊks",
+      "requireContext": false
+    },
+    "two.clear-t": {
+      "text": "two",
+      "spoken": "two",
+      "phonemes": "tʰˈuː.",
+      "requireContext": false
+    },
+    "six.number": {
+      "text": "six",
+      "spoken": "six",
+      "phonemes": "sˈɪks",
+      "leadIn": "Number",
+      "startMs": 373,
+      "requireContext": false
+    },
+    "seat.take-a": {
+      "text": "seat",
+      "spoken": "seat",
+      "phonemes": "sˈiːt",
+      "leadIn": "Take a",
+      "startMs": 293,
+      "requireContext": false
+    },
     "meet-you.clear-t": {
       "text": "nice to meet you",
       "spoken": "nice to meet you",

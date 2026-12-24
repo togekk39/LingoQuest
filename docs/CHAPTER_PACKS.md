@@ -637,3 +637,17 @@ npm run voices:verify-integrity
 npm run voices:verify
 npm run packs:chapters -- --verify
 ```
+
+### Home · Catalog v60
+
+Voice 7 keeps cores 22–24 compatible. Sam reads “Three books.”, “two” and “six”. Luz reads “seat”. The bag-count question uses the same audio as Sam’s “two” example under a separate assessment key. Earlier packs keep their original listening clip. The renderer isolates “six” from “Number six.” and “seat” from “Take a seat.” using the word onsets in the pronunciation lexicon.
+
+Start from catalog v59 with the pinned models and an empty candidate directory. Include the versioned assessment in this render.
+
+```sh
+python3 -B scripts/render-voice.py --models-dir "$MODELS" --requirements content/voice/home-voice7.json --output "$CANDIDATES"
+npx tsx scripts/publish-home-voice.ts --pronunciation content/voice/home-voice7.json "$CANDIDATES"
+npm run voices:audit
+npm run voices:verify
+npm run packs:chapters -- --verify
+```

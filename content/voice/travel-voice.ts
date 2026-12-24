@@ -37,6 +37,7 @@ const homeListeningSpeakers: Readonly<Record<string, 'sam' | 'luz'>> = {
   'foundation-letters-c-listen': 'luz',
   'foundation-letters-d-listen': 'luz',
   'foundation-names-order-listen': 'luz',
+  'foundation-digits-quantity': 'sam',
   'foundation-digits-listen': 'sam',
   'foundation-digits-phone': 'luz',
   'foundation-teens-listen': 'luz',
@@ -94,7 +95,19 @@ const nairobiSpeakers: Readonly<Record<string, string>> = {
   'nairobi-needs-listen': 'luz',
 };
 
-export function travelListeningVoice(chapterId: string, activityId: string, phrase?: string) {
+export function travelListeningVoice(
+  chapterId: string,
+  activityId: string,
+  phrase?: string,
+  installedVoiceRevision?: number,
+) {
+  if (
+    chapterId === 'home' &&
+    activityId === 'foundation-digits-quantity' &&
+    installedVoiceRevision !== undefined &&
+    installedVoiceRevision < 7
+  )
+    return;
   if (chapterId === 'home' && activityId === 'travel_hello_recognize' && phrase === 'Hi')
     return { characterId: 'sam', context: 'home/foundation-greetings-listen@voice-1' };
   if (chapterId === 'antarctica' && activityId.startsWith('antarctica-')) {
