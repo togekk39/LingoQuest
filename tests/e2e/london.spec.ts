@@ -298,6 +298,10 @@ async function answer(
   };
   const item = page.getByTestId('exercise-' + step.id);
   await expect(item).toBeVisible();
+  if (step.journeyTurn === 'ask') {
+    await expect(page.getByTestId('answer-feedback')).toBeHidden();
+    await expect(field(page, step.id)).toBeEditable();
+  }
   const token = (await checkpoint())?.token;
   if (step.audio) {
     await expect(page.getByText(step.audio, { exact: true })).toHaveCount(0);
@@ -333,6 +337,7 @@ async function answer(
   expect(evidence, step.id).toMatchObject({
     source,
     outcome: step.exercise.ungradable ? 'ungradable' : 'target',
+    ...(retry && { retry: true }),
   });
   if (!step.exercise.ungradable)
     expect(evidence?.independent, step.id).toBe(!step.exercise.learning?.guided && !retry);

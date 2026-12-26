@@ -1,0 +1,18 @@
+[
+  {
+    "chapterId": "home",
+    "activityId": "foundation-place-teach/example/5",
+    "characterId": "sam",
+    "text": "Where's",
+    "purpose": "grammar-example",
+    "pronunciationContext": "wheres.isolated"
+  },
+  {
+    "chapterId": "home",
+    "activityId": "foundation-place-teach/example/11",
+    "characterId": "sam",
+    "text": "It is near the library.",
+    "purpose": "grammar-example",
+    "pronunciationContext": "library.near"
+  }
+]

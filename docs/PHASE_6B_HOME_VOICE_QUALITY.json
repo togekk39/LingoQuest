@@ -37,6 +37,118 @@
       "voiceId": "am_michael",
       "status": "automated-verified",
       "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.grammar-example.5c70a4df38c991329c8547b64c9c95df": {
+      "normalizedText": "two",
+      "phonemes": "tʰˈuː.",
+      "audio": {
+        "durationSeconds": 0.624,
+        "peakDbfs": -8.84,
+        "rmsDbfs": -23.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "94cef9c2a6901fa0b07d0680853da637ec7cd2a6999e1fba31b6b0b06483286c",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.grammar-example.33d7e9896105a6ecea082e9d0fcf156c": {
+      "normalizedText": "Three books.",
+      "phonemes": "θɹiː bˈʊks.",
+      "audio": {
+        "durationSeconds": 0.912,
+        "peakDbfs": -7.11,
+        "rmsDbfs": -23.24,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1e3c334e97f029ffdeef7b1baba9f8102bb005f53c281a7d1de91d31b756df07",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.assessment.76f3dc1999cb8614f480f239be4ed10d": {
+      "normalizedText": "Two",
+      "phonemes": "tʰˈuː.",
+      "audio": {
+        "durationSeconds": 0.624,
+        "peakDbfs": -8.84,
+        "rmsDbfs": -23.62,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "94cef9c2a6901fa0b07d0680853da637ec7cd2a6999e1fba31b6b0b06483286c",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.grammar-example.fec70a7f519122ce47ceb04a11ccf888": {
+      "normalizedText": "six",
+      "phonemes": "sˈɪks",
+      "audio": {
+        "durationSeconds": 0.624,
+        "peakDbfs": -5.72,
+        "rmsDbfs": -23.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "aefa13bbd1968f2f187eb64a1dae6949217a523d3ce80e640fc821a09dfb1bb5",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.grammar-example.3e481be1e5989212948610c3297466a3": {
+      "normalizedText": "seat",
+      "phonemes": "sˈiːt",
+      "audio": {
+        "durationSeconds": 0.576,
+        "peakDbfs": -10.6,
+        "rmsDbfs": -23.76,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "aebda82a490b2ce2ccc359f818caf1e3466d7794316939f985904ca0c3a2c6cc",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.grammar-example.16126781ef98e73263fcbe8dec2a29b2": {
+      "normalizedText": "Where's",
+      "phonemes": "wɛɹz.",
+      "audio": {
+        "durationSeconds": 0.696,
+        "peakDbfs": -8.55,
+        "rmsDbfs": -23.58,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "963c08dea9450f948176783a14d516aa1cc7be1e98fbe7b70e3b4f1a5991f47c",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.grammar-example.5e8969df73092b1d1960fa655058ed95": {
+      "normalizedText": "It is near the library.",
+      "phonemes": "ɪt ɪz nˈɪɹ ðə lˈaɪbɹˌɛɹiː.",
+      "audio": {
+        "durationSeconds": 1.56,
+        "peakDbfs": -7.19,
+        "rmsDbfs": -22.84,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "bfdc5bea4b591e450b609e97abfc6c2dd2a650836018cf61d5ba6c71f0ba57b3",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
     }
   },
   "exceptions": []

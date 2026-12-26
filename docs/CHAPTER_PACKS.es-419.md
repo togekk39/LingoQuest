@@ -637,3 +637,33 @@ npm run voices:verify-integrity
 npm run voices:verify
 npm run packs:chapters -- --verify
 ```
+
+### Casa · Catálogo v60
+
+Voz 7 mantiene la compatibilidad con los paquetes base 22–24. Sam lee «Three books.», «two» y «six». Luz lee «seat». La pregunta sobre la cantidad de mochilas usa el mismo audio que el ejemplo «two» de Sam con una clave de evaluación propia. Los paquetes anteriores conservan su grabación original de escucha. El generador extrae «six» de «Number six.» y «seat» de «Take a seat.» según los tiempos de inicio en el diccionario de pronunciación.
+
+Parte del catálogo v59 con los modelos fijados y una carpeta de salida vacía. Incluye la evaluación versionada en esta generación.
+
+```sh
+python3 -B scripts/render-voice.py --models-dir "$MODELS" --requirements content/voice/home-voice7.json --output "$CANDIDATES"
+npx tsx scripts/publish-home-voice.ts --pronunciation content/voice/home-voice7.json "$CANDIDATES"
+npm run voices:audit
+npm run voices:verify
+npm run packs:chapters -- --verify
+```
+
+### Casa · Catálogo v61
+
+El paquete base 25 muestra y reproduce «next to» una sola vez en **Dónde está la parada**. El ejemplo sigue enseñando tanto `lex.home.next-to` como `home.adjacency`. Conserva «Where is the bus stop?» y «Where’s the bus stop?» para que los estudiantes puedan comparar las dos formas.
+
+Voz 8 es compatible con los paquetes base 22–25. Solo reemplaza las grabaciones de Sam de «Where’s» como palabra aislada y «It is near the library.». Parte del código de v61, los paquetes hasta v60, los modelos fijados y una carpeta de salida vacía.
+
+```sh
+CHAPTER_PACK_REVISION=25 npm run packs:chapters -- --chapter=home --core-only
+python3 -B scripts/render-voice.py --production --models-dir "$MODELS" --requirements content/voice/home-voice8.json --output "$CANDIDATES"
+npx tsx scripts/publish-home-voice.ts --place content/voice/home-voice8.json "$CANDIDATES"
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+```

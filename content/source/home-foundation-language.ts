@@ -250,8 +250,8 @@ const peopleThings = mission(
 const bus = coreWord('bus', 'autobús', 'home.bus');
 const busStop = coreWord('bus stop', 'parada del autobús', 'home.stop');
 const park = coreWord('park', 'parque', 'home.park');
-const nextTo = coreWord('next to', 'justo al lado de', 'home.adjacency');
 const nextToWord = word('next to', 'justo al lado de');
+const adjacency = { id: 'home.adjacency', form: nextToWord.en };
 const near = word('near', 'cerca de, con algo de distancia posible');
 const sign = word('sign', 'letrero o señal');
 const library = word('library', 'biblioteca');
@@ -278,19 +278,19 @@ const place = mission(
       'Sam',
       'Where is…?',
       'Para preguntar dónde está un lugar, di Where is y el nombre del lugar. Where’s suena en un solo bloque. Para responder, comienza con It is o It’s. Next to indica justo al lado. Near solo indica que queda cerca.',
-      [where, is, the, it, itIsShort, whereIsShort, nextTo, nextToWord, near],
+      [where, is, the, it, itIsShort, whereIsShort, nextToWord, near],
       [
         pair('Where is the bus stop?', '¿Dónde está la parada?'),
         pair("Where's the bus stop?", '¿Dónde está la parada?'),
         pair("It's next to the library.", 'Está al lado de la biblioteca.'),
         pair('It is near the library.', 'Está cerca de la biblioteca.'),
       ],
-      [askLocation],
+      [adjacency, askLocation],
     ),
     hear(
       {
         id: 'foundation-place-listen',
-        target: nextTo,
+        target: adjacency,
         requires: [itIsShort, nextToWord, the, park],
         contextId: 'home-bus-station-plan',
         situation:
