@@ -285,13 +285,15 @@ export function TravelFlow({
   const personalSpelling = step.type === 'exercise' && step.response === 'personal-spelling';
   const nameTile = step.type === 'exercise' && step.exercise.tokens?.includes('[tu nombre]');
   const personalModel = step.type === 'teach' && step.withName;
-  const tokenLabel =
-    nameTile && playerName
-      ? (token: string) => (token === '[tu nombre]' ? playerName : token)
-      : undefined;
+  const exampleName = playerName ?? 'Ana';
+  const personalize = (text: string) => text.replace('[tu nombre]', () => exampleName);
+  const tokenLabel = nameTile ? personalize : undefined;
   const responseContext = (personalResponse || personalSpelling || nameTile || personalModel) && (
     <View style={{ gap: 3 }}>
       <Text style={f.eyebrow}>Tu respuesta</Text>
+      {!playerName && !personalSpelling && (
+        <Label style={f.quiet}>Nombre de ejemplo: {exampleName}. Puedes usar el tuyo.</Label>
+      )}
       {!!playerName && !personalSpelling && <Label style={f.quiet}>Tu nombre: {playerName}</Label>}
       <Button
         variant="ghost"
@@ -379,13 +381,9 @@ export function TravelFlow({
         ? step.acceptedPhrases![1]
         : (current.riskModel ?? step.phrase)
       : '';
-  const speakingText =
-    step.type === 'speak'
-      ? personalResponse && playerName
-        ? `${step.phrase} ${playerName}.`
-        : speakingReference
-      : '';
-  const speakingTemplate = personalResponse && !playerName;
+  const speakingText = personalResponse
+    ? `${speakingReference} ${exampleName}.`
+    : speakingReference;
   const openSpeech =
     step.type === 'speak' &&
     !step.response &&
@@ -880,6 +878,12 @@ export function TravelFlow({
   const inlineAdvance = current.finished || step.type === 'dialogue';
   const progress = current.finished ? 1 : (current.step + 1) / mission.steps.length;
   const guidedListening = current.guidedListening || current.listening?.mode === 'supported';
+  const introductionAudio =
+    step.type === 'exercise' && current.result?.correct
+      ? nameTile
+        ? personalize(step.exercise.acceptedAnswers[0])
+        : personalResponse && current.answer.text?.trim()
+      : undefined;
   const feedback = !prerequisiteBlocked && step.type === 'exercise' && current.result && (
     <View ref={feedbackView} collapsable={false} style={{ gap: 8 }}>
       <AnswerFeedback
@@ -888,13 +892,10 @@ export function TravelFlow({
             ? { ...current.result, acceptedAnswer: step.exercise.acceptedAnswers[modelIndex] }
             : current.answerShown && current.riskModel
               ? { ...current.result, acceptedAnswer: current.riskModel }
-              : tokenLabel
+              : (nameTile || personalResponse) && current.result.acceptedAnswer
                 ? {
                     ...current.result,
-                    acceptedAnswer: current.result.acceptedAnswer?.replace(
-                      '[tu nombre]',
-                      () => playerName!,
-                    ),
+                    acceptedAnswer: personalize(current.result.acceptedAnswer),
                   }
                 : current.result
         }
@@ -906,6 +907,16 @@ export function TravelFlow({
             : current.answer
         }
       />
+      {!!introductionAudio && (
+        <Button
+          variant="secondary"
+          icon={Volume2}
+          disabled={busy}
+          onPress={() => void play(introductionAudio, { purpose: 'personal-introduction' })}
+        >
+          Escuchar mi presentación
+        </Button>
+      )}
       {[
         'tokyo',
         'australia',
@@ -1477,14 +1488,20 @@ export function TravelFlow({
             <GrammarWorkbench
               key={step.id}
               step={step}
-              playerName={playerName}
-              play={(phrase) =>
-                void play(phrase, {
+              playerName={exampleName}
+              play={(phrase) => {
+                const cue = {
                   purpose: travelTeachingPurpose(chapter.id, phrase),
                   characterId: teachingCharacter,
                   context: step.id,
-                })
-              }
+                };
+                if (personalModel) {
+                  void play(`${phrase} ${exampleName}.`, {
+                    purpose: 'personal-introduction',
+                    starter: { phrase, ...cue },
+                  });
+                } else void play(phrase, cue);
+              }}
               playSequence={playTeachingSequence}
               stop={stop}
               embedded={embedded}
@@ -1650,14 +1667,13 @@ export function TravelFlow({
               allowSystemRecognition={
                 step.speech ? !!step.speech.allowSystemRecognition : openSpeech || undefined
               }
-              referenceText={speakingReference}
+              introductionStarter={personalResponse ? speakingReference : undefined}
               referencePurpose={current.riskModel ? 'grammar-example' : 'pronunciation'}
               evidenceScope={{
                 source: inline ? 'story' : 'study',
                 materialId: mission.id,
                 itemId: step.id,
               }}
-              displayText={speakingTemplate ? `${speakingText} [tu nombre].` : undefined}
               onDone={(practice) => {
                 if (practice) void act({ action: 'speak', token: current.token, practice });
                 else advance();
@@ -1700,16 +1716,7 @@ export function TravelFlow({
         <Text accessibilityRole="alert" style={f.quiet}>
           {speechMessage}
         </Text>
-      ) : inline &&
-        (alignSpeaker ||
-          (word &&
-            (chapter.followup ||
-              chapter.id === 'tokyo' ||
-              chapter.id === 'australia' ||
-              chapter.id === 'new-zealand' ||
-              chapter.id === 'kenya' ||
-              chapter.id === 'south-africa' ||
-              chapter.id === 'antarctica'))) ? (
+      ) : inline && (alignSpeaker || dialogueReply || word) ? (
         <View accessible={false} style={{ height: f.quiet.lineHeight }} />
       ) : null}
     </>

@@ -37,7 +37,7 @@ export function SpeakingPanel({
   story,
   selfCheck = false,
   allowSystemRecognition,
-  referenceText = text,
+  introductionStarter,
   referencePurpose = 'pronunciation',
   feedback,
   acceptedPhrases,
@@ -59,7 +59,7 @@ export function SpeakingPanel({
   exampleLabel?: string;
   matchesTranscript?: (transcript: string) => boolean;
   allowSystemRecognition?: boolean;
-  referenceText?: string;
+  introductionStarter?: string;
   referencePurpose?: 'pronunciation' | 'grammar-example';
   feedback?: (transcript: string) => { content: string; grammar: string };
   evidenceScope?: SpeechEvidenceScope;
@@ -195,8 +195,17 @@ export function SpeakingPanel({
   }
 
   function playReference(signal?: AbortSignal) {
+    const reference = {
+      phrase: introductionStarter || text,
+      purpose: referencePurpose,
+      context: referenceContext,
+    };
     return playCues(
-      [{ phrase: referenceText, purpose: referencePurpose, context: referenceContext }],
+      [
+        introductionStarter
+          ? { phrase: text, purpose: 'personal-introduction', starter: reference }
+          : reference,
+      ],
       { signal },
     );
   }

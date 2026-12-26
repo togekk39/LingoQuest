@@ -34,6 +34,7 @@ export type VoicePurpose =
   | 'lesson-dialogue'
   | 'reading'
   | 'pronunciation'
+  | 'personal-introduction'
   | 'repair'
   | 'challenge'
   | 'travel-vocabulary'
@@ -52,6 +53,7 @@ export type VoiceCue = {
   purpose?: VoicePurpose;
   rate?: PlaybackRate;
   allowSystemFallback?: boolean;
+  starter?: Pick<VoiceCue, 'phrase' | 'purpose' | 'characterId' | 'context'>;
 };
 
 function allowsSystemFallback(cue: VoiceCue) {
@@ -72,7 +74,7 @@ function allowsSystemFallback(cue: VoiceCue) {
 type ClipSource = 'voice-pack' | 'embedded' | 'bundled';
 type VoiceSource =
   | { kind: ClipSource; id: string; revision: number; digest?: string; profileId?: string }
-  | { kind: 'system'; reason: 'eligible-recording-missing' };
+  | { kind: 'system'; reason: 'eligible-recording-missing' | 'personal-introduction' };
 export type VoicePlaybackState =
   | { status: 'ready' | 'cancelled' | 'missing' | 'corrupted' }
   | { status: 'loading'; phrase: string }
@@ -247,7 +249,8 @@ export function useVoicePlayback(chapterId = 'home', activityId?: string | numbe
         if (signal.aborted) return { status: 'cancelled' } as const;
         const savedRate = settings.rate ?? DEFAULT_PLAYBACK_RATE;
         const localRate = adjustable ? selectedRate() : undefined;
-        for (const [index, cue] of cues.entries()) {
+        for (const [index, requested] of cues.entries()) {
+          let cue = requested;
           if (signal.aborted) return { status: 'cancelled' } as const;
           options?.onSelect?.(index);
           const assessment = cue.purpose === 'assessment';
@@ -256,6 +259,20 @@ export function useVoicePlayback(chapterId = 'home', activityId?: string | numbe
               ? supportedListeningRate(options.rate ?? savedRate)
               : 1
             : (options?.rate ?? cue.rate ?? localRate ?? savedRate);
+          if (cue.purpose === 'personal-introduction') {
+            const source: VoiceSource = { kind: 'system', reason: 'personal-introduction' };
+            setStatus({ status: 'playing', source, rate, phrase: cue.phrase });
+            const played = await playSystemVoice(cue.phrase, { ...settings, rate }, run).catch(
+              () => false,
+            );
+            if (signal.aborted) return { status: 'cancelled' } as const;
+            if (played) {
+              result = setStatus({ status: 'completed', source, rate });
+              continue;
+            }
+            if (!cue.starter) return setStatus({ status: 'failed', source });
+            cue = cue.starter;
+          }
           const registeredProfile =
             cue.characterId && !cue.locale && !cue.accent
               ? getVoiceProfile(cue.characterId)
