@@ -462,9 +462,10 @@ for (const [name, target, error, response, explanation, guided, confirm, later, 
       await expect(page.getByText('Revisa esta idea', { exact: true })).toBeVisible();
       const base = 'sydney-' + name + '-';
       if (writingOnly) {
+        const feedback = page.getByTestId('answer-feedback');
         await field(page, base + 'guided').fill(writingOnly);
         await click(page, 'Comprobar respuesta');
-        await expect(page.getByTestId('answer-feedback')).toContainText('Lograste comunicarte');
+        await expect(feedback).toContainText('Lograste comunicarte');
         const receipt = (await state(page)).unifiedLearning.evidence.find(
           (e) => e.exerciseId === base + 'guided' && e.activity === 'answer',
         );
@@ -480,7 +481,12 @@ for (const [name, target, error, response, explanation, guided, confirm, later, 
           .getByTestId('learning-review-grammar_production:' + target)
           .getByRole('button', { name: /^Abrir repaso rápido:/ })
           .click();
-        await click(page, 'Intentar otra vez');
+        await expect(feedback).toContainText('Lograste comunicarte');
+        const retry = page.getByRole('button', exact('Intentar otra vez'));
+        await expect(retry).toBeVisible();
+        await expect(retry).toBeEnabled();
+        await retry.press('Enter');
+        await expect(feedback).toBeHidden();
         await expect(field(page, base + 'guided')).toBeEditable();
       }
       for (const [stage, text] of [
