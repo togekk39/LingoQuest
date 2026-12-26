@@ -36,17 +36,21 @@ import { PlaybackSpeedControl } from '../features/PlaybackSpeedControl';
 
 function ChallengeReading({
   chapterId,
+  questionId,
   phrase,
   listenFirst,
   passageStyle,
 }: {
   chapterId: string;
+  questionId: string;
   phrase: string;
   listenFirst: boolean;
   passageStyle: React.ComponentProps<typeof Text>['style'];
 }) {
-  const [showText, setShowText] = useState(!listenFirst);
-  const { play, speechMessage, speed } = useChapterAudio(chapterId, phrase);
+  const [revealed, setRevealed] = useState<string>();
+  const showText = !listenFirst || revealed === questionId;
+  const { play, speechMessage, speed, stop } = useChapterAudio(chapterId);
+  useEffect(() => stop, [questionId, stop]);
   return (
     <>
       <Action
@@ -59,7 +63,7 @@ function ChallengeReading({
         <Action
           secondary
           label={showText ? 'Ocultar el aviso' : 'Leer el aviso'}
-          onPress={() => setShowText(!showText)}
+          onPress={() => setRevealed(showText ? undefined : questionId)}
         />
       )}
       {showText && <Text style={passageStyle}>{phrase}</Text>}
@@ -884,7 +888,8 @@ export function ChallengesScreen({
                               ? 'new-zealand'
                               : run.question.id.split('-')[0]
                     }
-                    key={run.question.id}
+                    key={run.runId}
+                    questionId={run.question.id}
                     phrase={run.question.passage}
                     listenFirst={['singapore-reading-2', 'sydney-reading-0'].includes(
                       run.question.id,

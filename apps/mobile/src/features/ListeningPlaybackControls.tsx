@@ -36,13 +36,17 @@ export function ListeningPlaybackControls({
   alreadySupported?: boolean;
   disabled?: boolean;
 }) {
-  const [mode, setMode] = useState<'independent' | 'supported'>();
-  const supported = !!alreadySupported || mode === 'supported';
-  const [rate, setRate] = useState<SupportedListeningRate>();
-  const helpRate = rate ?? slowerPlaybackRate(speed.rate);
+  const [choice, setChoice] = useState<'independent' | SupportedListeningRate>();
+  const slow = speed.rate < 1;
+  const defaultHelpRate = slow
+    ? supportedListeningRate(speed.rate)
+    : slowerPlaybackRate(speed.rate);
+  const supported = !!alreadySupported || (choice === undefined ? slow : choice !== 'independent');
+  const helpRate = typeof choice === 'number' ? choice : defaultHelpRate;
   const [paused, setPaused] = useState(false);
   const [playing, setPlaying] = useState(false);
   const request = useRef(0);
+  useEffect(() => setChoice(undefined), [speed.activityKey, speed.rate]);
   useEffect(
     () => () => {
       request.current++;
@@ -81,10 +85,11 @@ export function ListeningPlaybackControls({
         {supported ? (
           <PlaybackSpeedControl
             speed={{
+              activityKey: speed.activityKey,
               rate: helpRate,
               select: (value) => {
                 const next = supportedListeningRate(value);
-                setRate(next);
+                setChoice(next);
                 if (playing) void play(next);
               },
             }}
@@ -119,7 +124,7 @@ export function ListeningPlaybackControls({
               variant="ghost"
               onPress={() => {
                 cancel();
-                setMode('independent');
+                setChoice('independent');
               }}
               disabled={disabled}
             >
@@ -138,7 +143,7 @@ export function ListeningPlaybackControls({
             variant="ghost"
             onPress={() => {
               cancel();
-              setMode('supported');
+              setChoice(defaultHelpRate);
             }}
             disabled={disabled}
           >

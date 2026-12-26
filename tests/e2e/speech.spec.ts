@@ -298,6 +298,10 @@ test('the system fallback is opt-in and packaged examples still use the saved pl
   await openLessons(page);
   await click(page, 'Continuar');
   expect(await speechCalls()).toEqual([]);
+  await click(page, 'Velocidad de reproducción 1×');
+  await page.getByRole('radio', exact('Muy lenta 0.6×')).click();
+  await click(page, 'Escuchar: Hi');
+  await expect.poll(lastRate).toBe(0.6);
   await click(page, 'Configuración de voz');
   const fallback = page.getByRole('switch', exact('Permitir voz del sistema como respaldo'));
   await expect(fallback).not.toBeChecked();
@@ -410,7 +414,7 @@ test('optional textbook references prefer recordings and use only opted-in local
     .click();
   await expect.poll(speechCalls).toEqual([
     { text: grammar, voice: 'local-us', language: 'en-US', rate: 0.6 },
-    { text: vocabulary, voice: 'local-us', language: 'en-US', rate: 0.75 },
+    { text: vocabulary, voice: 'local-us', language: 'en-US', rate: 0.6 },
   ]);
 
   await page.evaluate(() => {
@@ -572,12 +576,18 @@ test('failed or cancelled assessment playback never records listening', async ({
   await click(page, 'Escuchar el saludo de Sam');
   await expect.poll(async () => (await events()).at(-1)).toEqual({ status: 'started', rate: 1 });
   await click(page, 'Configuración de voz');
+  await page.getByRole('radio', exact('Velocidad 0.75×')).click();
+  await page.getByRole('switch', exact('Permitir voz del sistema como respaldo')).click();
+  await click(page, 'Guardar configuración de voz');
+  await expect(page.getByText('Configuración de voz guardada en este dispositivo.')).toBeVisible();
   await click(page, 'Cerrar configuración');
+  await expect(page.getByRole('button', exact('Velocidad de reproducción 0.75×'))).toBeVisible();
   expect(await heard()).toBe(false);
   await page.evaluate(() => {
     (window as any).__stimulusMode = 'play';
-    localStorage.setItem('lq_setting:speech', JSON.stringify({ rate: 0.75, systemFallback: true }));
   });
+  await click(page, 'Comprobar mi comprensión');
+  await expect(page.getByText('1× · Velocidad normal')).toBeVisible();
   await capture(page, 'phase-5d-d-independent-listening');
   await click(page, 'Escuchar el saludo de Sam');
   await expect.poll(heard).toBe(true);

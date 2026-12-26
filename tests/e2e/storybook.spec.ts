@@ -151,6 +151,7 @@ async function mockLocalVoice(page: Page) {
       getVoices: () => [voice],
       speak: (utterance: SpeechSynthesisUtterance) => {
         document.body.dataset.spoken = utterance.text;
+        document.body.dataset.spokenRate = String(utterance.rate);
         utterance.onend?.({} as SpeechSynthesisEvent);
       },
     });
@@ -158,6 +159,9 @@ async function mockLocalVoice(page: Page) {
 }
 
 test('the welcome name carries through the first introduction', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('lq_setting:speech', JSON.stringify({ rate: 0.9 }));
+  });
   await page.goto('/');
   await expect(adventure(page)).toBeVisible({ timeout: initialChapterTimeout });
   await page.getByRole('textbox', exact('Tu nombre')).fill('  Elena  ');
@@ -172,6 +176,7 @@ test('the welcome name carries through the first introduction', async ({ page })
   await mockLocalVoice(page);
   await click(page, 'Escuchar: I am');
   await expect(page.locator('body')).toHaveAttribute('data-spoken', 'I am Elena.');
+  await expect(page.locator('body')).toHaveAttribute('data-spoken-rate', '0.9');
   await readPlazaExample(page, 'I am');
   for (const word of ['I', 'am', 'Elena']) await click(page, `Agregar palabra: ${word}`);
   await click(page, 'Comprobar respuesta');
@@ -184,8 +189,11 @@ test('the welcome name carries through the first introduction', async ({ page })
   await click(page, 'Escuchar mi presentación');
   await expect(page.locator('body')).toHaveAttribute('data-spoken', 'Hi! My name is Elena.');
   await click(page, 'Seguir la historia');
+  await click(page, 'Velocidad de reproducción 0.9×');
+  await page.getByRole('radio', exact('Muy lenta 0.6×')).click();
   await click(page, 'Escuchar ejemplo');
   await expect(page.locator('body')).toHaveAttribute('data-spoken', 'Hi! I am Elena.');
+  await expect(page.locator('body')).toHaveAttribute('data-spoken-rate', '0.6');
   await expect(page.getByTestId('story-learning')).not.toContainText('[tu nombre]');
 });
 
