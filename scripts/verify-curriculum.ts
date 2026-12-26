@@ -927,6 +927,13 @@ async function verifyPublishedContent(
         );
       if (id === chapter.id) {
         const foundation = reviewedAdventure(adventure.story);
+        for (const { steps } of foundation.chapter.missions)
+          for (const step of steps)
+            if (step.type === 'teach')
+              unique(
+                step.examples.map(({ en, es }) => JSON.stringify([en, es])),
+                step.id,
+              );
         assert.deepEqual(
           [
             ...new Set(

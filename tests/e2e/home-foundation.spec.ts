@@ -445,6 +445,70 @@ test('Story and Study share the personal spelling draft and distinguish support 
   expect(travel.stamps).toEqual({});
 });
 
+for (const [lesson, speaker] of [
+  ['foundation-digits', 'sam'],
+  ['foundation-teens', 'luz'],
+  ['foundation-place', 'sam'],
+] as const) {
+  test(`offline ${lesson} examples play the assigned ${speaker} recordings`, async ({
+    page,
+    context,
+    request,
+  }) => {
+    const played = await traceVoiceMedia(page);
+    const catalog: ChapterCatalog = await (
+      await request.get(`/chapter-packs/${CHAPTER_CATALOG_FILE}`)
+    ).json();
+    const manifest: VoicePackManifest = await (
+      await request.get(`/chapter-packs/${voiceManifestPath(catalog.chapters.home.voicePack!)}`)
+    ).json();
+    await enterApp(page);
+    await readyOfflineShell(page, context);
+    await openHomeFoundationStudy(page, lesson);
+    const play = async (phrase: string) => {
+      const clip = findVoiceAsset(manifest, 'home', {
+        phrase,
+        purpose: 'grammar-example',
+        characterId: speaker,
+      })?.asset;
+      expect(clip?.profileId).toBe(speaker + '.us.v1');
+      const row = page
+        .getByTestId('grammar-workbench')
+        .getByText(phrase, { exact: true })
+        .locator('..');
+      await row.getByRole('button', exact('Escuchar frase')).click();
+      await expect.poll(played).toContain(clip!.sha256);
+      return clip!.sha256;
+    };
+    if (speaker === 'luz') {
+      await play('seat');
+      return;
+    }
+    if (lesson === 'foundation-place') {
+      await click(page, 'Probar en la historia');
+      const examples = page.getByTestId('grammar-workbench');
+      await expect(examples.getByText('next to', { exact: true })).toHaveCount(1);
+      await expect(examples.getByText('Where is the bus stop?', { exact: true })).toBeVisible();
+      await expect(examples.getByText("Where's the bus stop?", { exact: true })).toBeVisible();
+      await play("Where's");
+      await play('It is near the library.');
+      await click(page, 'Probar en la historia');
+      await listen(page);
+      await answerTravelChoice(page, 'foundation-place-listen', 'Parada A');
+      return;
+    }
+    await play('Three books.');
+    const two = await play('two');
+    await click(page, 'Probar en la historia');
+    await listen(page);
+    await expect
+      .poll(async () => (await played()).filter((digest) => digest === two).length)
+      .toBe(2);
+    await answerTravelChoice(page, 'foundation-digits-quantity', '2');
+    await play('six');
+  });
+}
+
 test('a missed bus number offers specific listening reinforcement offline', async ({
   page,
   context,

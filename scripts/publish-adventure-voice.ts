@@ -50,6 +50,7 @@ type AdventureVoiceRelease = {
   priorQualityFiles?: string[];
   extendQualityReport?: boolean;
   retainPreviousCore?: boolean;
+  replaceTeachingExamples?: boolean;
   narratorCorrections?: Readonly<Record<string, string>>;
 };
 
@@ -63,6 +64,7 @@ export async function publishAdventureVoice(
     priorQualityFiles = [],
     extendQualityReport = false,
     retainPreviousCore = false,
+    replaceTeachingExamples = false,
     narratorCorrections,
   }: AdventureVoiceRelease,
   inventoryFile: string,
@@ -74,9 +76,10 @@ export async function publishAdventureVoice(
   const previousEntry = catalog.chapters[chapterId];
   const previousReference = previousEntry.voicePack;
   assert.ok(previousReference);
-  if (narratorCorrections) {
+  const voiceOnly = coreRevision === previousEntry.revision;
+  if (narratorCorrections || replaceTeachingExamples) {
     assert.ok(retainPreviousCore && extendQualityReport);
-    assert.equal(coreRevision, previousEntry.revision);
+    assert.ok(voiceOnly || (replaceTeachingExamples && coreRevision > previousEntry.revision));
   } else assert.ok(coreRevision > previousEntry.revision);
   assert.ok(voiceRevision > previousReference.revision);
   const previous = parseVoicePackManifest(
@@ -111,12 +114,18 @@ export async function publishAdventureVoice(
     };
     Object.assign(priorQuality, report.quality);
   }
+  const { rendered } = await loadVoiceCandidates(candidateDirs);
   const reportUrl = new URL(`../docs/${qualityFile}`, import.meta.url);
   const retained: Record<string, VerifiedVoiceQuality> = {};
   if (extendQualityReport) {
     assert.ok(retainPreviousCore);
     const report = (await readJson(reportUrl)) as { quality: Record<string, VerifiedVoiceQuality> };
     for (const [id, item] of Object.entries(report.quality)) {
+      if (replaceTeachingExamples && !previous.assets[id]) {
+        const candidate = [...rendered.values()].find((render) => render.id === id);
+        assert.equal(candidate?.clip.asset.sha256, item.sha256, id);
+        continue;
+      }
       assert.equal(previous.assets[id].sha256, item.sha256, id);
       retained[id] = priorQuality[id] = item;
     }
@@ -124,6 +133,7 @@ export async function publishAdventureVoice(
   const optionalAliases = new Map<string, Set<string>>();
   const inventory = (await readJson(inventoryFile)) as VoiceRequest[];
   assert.ok(inventory.length && inventory.every((request) => request.chapterId === chapterId));
+  const superseded = new Set<string>();
   const correctedAliases = new Map<string, string>();
   if (narratorCorrections) {
     assert.deepEqual(
@@ -138,7 +148,6 @@ export async function publishAdventureVoice(
       assert.equal(step?.audio, request.text);
     }
   }
-  const { rendered } = await loadVoiceCandidates(candidateDirs);
 
   for (const request of inventory) {
     const { activityId, characterId, purpose, text, recordingContext, pronunciationContext } =
@@ -163,7 +172,8 @@ export async function publishAdventureVoice(
       context,
       assessment,
     };
-    if (retainPreviousCore) {
+    const replace = replaceTeachingExamples && purpose === 'grammar-example';
+    if (retainPreviousCore && !replace) {
       const existing = findVoiceAsset(previous, chapterId, lookup);
       if (
         existing &&
@@ -180,7 +190,10 @@ export async function publishAdventureVoice(
       }
     }
     const reusable =
-      !assessment && !pronunciationContext && findVoiceAsset(previous, chapterId, lookup);
+      !replace &&
+      !assessment &&
+      !pronunciationContext &&
+      findVoiceAsset(previous, chapterId, lookup);
     if (reusable && (purpose !== 'npc-reply' || !context || reusable.asset.context === context))
       continue;
 
@@ -227,7 +240,17 @@ export async function publishAdventureVoice(
       };
     }
     assets[id] = asset;
-    if (assessment) {
+    if (replace) {
+      const old = findVoiceAsset(previous, chapterId, lookup);
+      assert.ok(old && old.assetId === aliases[text], key);
+      assert.notEqual(old.asset.sha256, asset.sha256, key);
+      assert.notEqual(old.assetId, id, key);
+      superseded.add(old.assetId);
+      delete assets[old.assetId];
+      delete retained[old.assetId];
+      aliases[text] = id;
+      correctedAliases.set(text, id);
+    } else if (assessment) {
       assert.ok(recordingContext, activityId);
       const alias = assessmentRecordingKey(text, recordingContext);
       if (narratorCorrections) {
@@ -293,7 +316,7 @@ export async function publishAdventureVoice(
     ...previous,
     revision: voiceRevision,
     compatibleChapters: {
-      [chapterId]: narratorCorrections
+      [chapterId]: voiceOnly
         ? previous.compatibleChapters[chapterId]
         : retainPreviousCore
           ? [...previous.compatibleChapters[chapterId], coreRevision]
@@ -303,10 +326,14 @@ export async function publishAdventureVoice(
     aliases: { [chapterId]: aliases },
     chunks: undefined,
   });
+  const files = voicePackFiles(manifest);
+  const reusableChunks = previous.chunks?.filter((chunk) =>
+    chunk.assets.every((sha) => files.has(sha)),
+  );
   manifest.chunks = await buildVoiceChunks(
     root,
     manifest,
-    retainPreviousCore ? previous.chunks : undefined,
+    retainPreviousCore ? reusableChunks : undefined,
   );
   const body =
     catalogVersion >= 41
@@ -329,7 +356,7 @@ export async function publishAdventureVoice(
   if (retainPreviousCore) {
     await checkSplitVoicePack(root, previousCore, reference);
     for (const [id, asset] of Object.entries(previous.assets))
-      assert.deepEqual(manifest.assets[id], asset, id);
+      if (!superseded.has(id)) assert.deepEqual(manifest.assets[id], asset, id);
     for (const [key, id] of Object.entries(previous.aliases[chapterId]))
       assert.equal(manifest.aliases[chapterId][key], correctedAliases.get(key) ?? id, key);
   }

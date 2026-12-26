@@ -1,0 +1,43 @@
+[
+  {
+    "chapterId": "home",
+    "activityId": "foundation-digits-small-teach/example/2",
+    "characterId": "sam",
+    "text": "two",
+    "purpose": "grammar-example",
+    "pronunciationContext": "two.clear-t"
+  },
+  {
+    "chapterId": "home",
+    "activityId": "foundation-digits-small-teach/example/7",
+    "characterId": "sam",
+    "text": "Three books.",
+    "purpose": "grammar-example",
+    "pronunciationContext": "books.stress"
+  },
+  {
+    "chapterId": "home",
+    "activityId": "foundation-digits-quantity",
+    "characterId": "sam",
+    "text": "Two",
+    "purpose": "assessment",
+    "recordingContext": "home/foundation-digits-quantity@voice-1",
+    "pronunciationContext": "two.clear-t"
+  },
+  {
+    "chapterId": "home",
+    "activityId": "foundation-digits-teach/example/0",
+    "characterId": "sam",
+    "text": "six",
+    "purpose": "grammar-example",
+    "pronunciationContext": "six.number"
+  },
+  {
+    "chapterId": "home",
+    "activityId": "foundation-teens-start-teach/example/5",
+    "characterId": "luz",
+    "text": "seat",
+    "purpose": "grammar-example",
+    "pronunciationContext": "seat.take-a"
+  }
+]
