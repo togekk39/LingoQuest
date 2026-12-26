@@ -33,7 +33,7 @@ export function SpeakingPanel({
   story,
   selfCheck = false,
   allowSystemRecognition,
-  referenceText = text,
+  introductionStarter,
   referencePurpose = 'pronunciation',
   feedback,
   acceptedPhrases,
@@ -55,7 +55,7 @@ export function SpeakingPanel({
   exampleLabel?: string;
   matchesTranscript?: (transcript: string) => boolean;
   allowSystemRecognition?: boolean;
-  referenceText?: string;
+  introductionStarter?: string;
   referencePurpose?: 'pronunciation' | 'grammar-example';
   feedback?: (transcript: string) => { content: string; grammar: string };
   evidenceScope?: SpeechEvidenceScope;
@@ -87,7 +87,7 @@ export function SpeakingPanel({
     speechMessage,
     stop: stopAudio,
     speed,
-  } = useOfflineSpeech(chapterId, referencePurpose, referenceText);
+  } = useOfflineSpeech(chapterId, referencePurpose, text);
   const [comparing, setComparing] = useState(false);
   const comparison = useRef<AbortController | null>(null);
   const sent = useRef<string | undefined>(undefined);
@@ -198,9 +198,22 @@ export function SpeakingPanel({
     }
   }
 
+  function playModel(signal?: AbortSignal) {
+    return playOffline(
+      text,
+      introductionStarter
+        ? {
+            purpose: 'personal-introduction',
+            starter: { phrase: introductionStarter, purpose: 'pronunciation' },
+          }
+        : undefined,
+      signal,
+    );
+  }
+
   function playReference() {
     if (onPlay) onPlay();
-    else void playOffline(referenceText);
+    else void playModel();
   }
 
   async function compareRecording(uri: string) {
@@ -215,7 +228,7 @@ export function SpeakingPanel({
       if (run.signal.aborted) return;
       await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true });
       if (run.signal.aborted) return;
-      const sample = await playOffline(referenceText, undefined, run.signal);
+      const sample = await playModel(run.signal);
       if (run.signal.aborted || sample?.status === 'cancelled') return;
       if (sample?.status !== 'completed' && sample?.status !== 'fallback')
         setMessage('Por ahora solo podemos reproducir tu grabación.');

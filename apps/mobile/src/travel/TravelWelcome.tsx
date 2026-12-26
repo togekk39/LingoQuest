@@ -2,26 +2,38 @@ import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ArrowRight, ChevronRight, Compass, MapPin, Route } from 'lucide-react-native';
-import { chapter } from '@lingoquest/offline-engine';
+import { chapter, playerIntroductionName } from '@lingoquest/offline-engine';
 import { Button } from '../ui';
-import { JournalArt, JournalBrand, JournalLeaf, PaperEdge, PaperGrain } from '../Journal';
+import {
+  JournalArt,
+  JournalBrand,
+  JournalLeaf,
+  PaperInput,
+  PaperEdge,
+  PaperGrain,
+} from '../Journal';
 import { useTheme } from '../theme';
 import { illustrations } from './illustrations';
 
 export function TravelWelcome({
   busy,
+  initialName,
   onAdventure,
   onAssessment,
   onClose,
 }: {
   busy: boolean;
-  onAdventure: () => void;
-  onAssessment: () => void;
-  onClose: () => void;
+  initialName?: string;
+  onAdventure: (name?: string) => void;
+  onAssessment: (name?: string) => void;
+  onClose: (name?: string) => void;
 }) {
   const { colors: C } = useTheme();
   const { width, fontScale } = useWindowDimensions();
   const wide = width >= 950 && fontScale <= 1.25;
+  const [name, setName] = React.useState(initialName ?? '');
+  const normalized = playerIntroductionName(name);
+  const invalid = !!name.trim() && !normalized;
   const firstMission = chapter.missions[0];
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: C.paper }]}>
@@ -30,7 +42,7 @@ export function TravelWelcome({
         <PaperEdge edge="bottom" tint={C.paper} />
         <JournalBrand small />
       </View>
-      <ScrollView contentContainerStyle={styles.scroll}>
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.scroll}>
         <View style={[styles.body, wide && styles.columns]}>
           <View style={styles.intro}>
             <Text accessibilityRole="header" style={[styles.title, { color: C.ink }]}>
@@ -52,6 +64,23 @@ export function TravelWelcome({
             kind="notebook"
             style={[styles.choices, { backgroundColor: C.white, borderColor: C.line }]}
           >
+            <Text style={[styles.option, { color: C.ink }]}>¿Cómo te llamas?</Text>
+            <PaperInput
+              accessibilityLabel="Tu nombre"
+              placeholder="Tu nombre o uno de práctica (opcional)"
+              autoCapitalize="words"
+              autoCorrect={false}
+              maxLength={60}
+              editable={!busy}
+              value={name}
+              onChangeText={setName}
+              style={{ minHeight: 48, paddingHorizontal: 10, color: C.ink }}
+            />
+            {invalid && (
+              <Text accessibilityRole="alert" style={{ color: C.ink }}>
+                Escribe un nombre para tu presentación o deja el campo vacío.
+              </Text>
+            )}
             <Text accessibilityRole="header" style={[styles.choiceTitle, { color: C.ink }]}>
               ¿Por dónde quieres empezar?
             </Text>
@@ -71,14 +100,20 @@ export function TravelWelcome({
                 </Text>
               </View>
             </JournalLeaf>
-            <Button loading={busy} icon={ArrowRight} onPress={onAdventure} style={styles.start}>
+            <Button
+              loading={busy}
+              disabled={invalid}
+              icon={ArrowRight}
+              onPress={() => onAdventure(normalized)}
+              style={styles.start}
+            >
               Comenzar mi aventura
             </Button>
             <Pressable
               accessibilityRole="button"
               accessibilityLabel="Ya sé algo de inglés"
-              disabled={busy}
-              onPress={onAssessment}
+              disabled={busy || invalid}
+              onPress={() => onAssessment(normalized)}
               style={({ pressed }) => [
                 styles.placement,
                 { borderColor: C.line, backgroundColor: pressed ? C.mint : C.white },
@@ -97,8 +132,8 @@ export function TravelWelcome({
               accessibilityRole="button"
               accessibilityLabel="Explorar primero"
               accessibilityHint="Abre el cuaderno de viaje para elegir una actividad"
-              disabled={busy}
-              onPress={onClose}
+              disabled={busy || invalid}
+              onPress={() => onClose(normalized)}
               style={({ pressed }) => [styles.explore, pressed && { opacity: 0.72 }]}
             >
               <Text style={[styles.exploreLabel, { color: C.teal }]}>Explorar primero</Text>

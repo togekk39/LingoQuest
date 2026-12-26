@@ -14,6 +14,7 @@ import {
   capture,
   click,
   enterApp,
+  enterPracticeName,
   exact,
   expect,
   finishGreetingPractice,
@@ -131,6 +132,62 @@ async function expectGuideAligned(target: Locator, anchor: Locator) {
     })
     .toBeLessThanOrEqual(1);
 }
+
+async function mockLocalVoice(page: Page) {
+  await page.evaluate(() => {
+    const voice = {
+      voiceURI: 'local-us',
+      name: 'Local English',
+      lang: 'en-US',
+      localService: true,
+    };
+    Object.defineProperty(window, 'SpeechSynthesisUtterance', {
+      configurable: true,
+      value: class {
+        constructor(readonly text: string) {}
+      },
+    });
+    Object.assign(window.speechSynthesis, {
+      getVoices: () => [voice],
+      speak: (utterance: SpeechSynthesisUtterance) => {
+        document.body.dataset.spoken = utterance.text;
+        utterance.onend?.({} as SpeechSynthesisEvent);
+      },
+    });
+  });
+}
+
+test('the welcome name carries through the first introduction', async ({ page }) => {
+  await page.goto('/');
+  await expect(adventure(page)).toBeVisible({ timeout: initialChapterTimeout });
+  await page.getByRole('textbox', exact('Tu nombre')).fill('  Elena  ');
+  await adventure(page).click();
+  await click(page, 'Honduras');
+  await click(page, 'Omitir guía');
+  expect((await state(page)).travel.practiceName).toBe('Elena');
+  await spot(page, 'plaza-sam').click();
+  await startSamLesson(page);
+  await finishStoryBriefing(page);
+  await learnFirstPerson(page);
+  await mockLocalVoice(page);
+  await click(page, 'Escuchar: I am');
+  await expect(page.locator('body')).toHaveAttribute('data-spoken', 'I am Elena.');
+  await readPlazaExample(page, 'I am');
+  for (const word of ['I', 'am', 'Elena']) await click(page, `Agregar palabra: ${word}`);
+  await click(page, 'Comprobar respuesta');
+  await page.locator('body').evaluate((body) => body.removeAttribute('data-spoken'));
+  await click(page, 'Escuchar mi presentación');
+  await expect(page.locator('body')).toHaveAttribute('data-spoken', 'I am Elena.');
+  await click(page, 'Seguir la historia');
+  await page.getByRole('textbox', exact('Tu respuesta en inglés')).fill('Hi! My name is Elena.');
+  await click(page, 'Comprobar respuesta');
+  await click(page, 'Escuchar mi presentación');
+  await expect(page.locator('body')).toHaveAttribute('data-spoken', 'Hi! My name is Elena.');
+  await click(page, 'Seguir la historia');
+  await click(page, 'Escuchar ejemplo');
+  await expect(page.locator('body')).toHaveAttribute('data-spoken', 'Hi! I am Elena.');
+  await expect(page.getByTestId('story-learning')).not.toContainText('[tu nombre]');
+});
 
 test('the guide starts with Sam, restores the conversation, and opens the next mission', async ({
   page,
@@ -630,30 +687,13 @@ test('an offline storybook preserves its dialogue, evidence and passport across 
   await expect(model).toBeVisible();
   await expect(learning.getByText('Tu modelo para responder', { exact: true })).toBeVisible();
   await capture(page, 'storybook-mobile-speaking');
-  await page.evaluate(() => {
-    const voice = {
-      voiceURI: 'local-us',
-      name: 'Local English',
-      lang: 'en-US',
-      localService: true,
-    };
-    Object.defineProperty(window, 'SpeechSynthesisUtterance', {
-      configurable: true,
-      value: class {
-        constructor(readonly text: string) {}
-      },
-    });
-    Object.assign(window.speechSynthesis, {
-      getVoices: () => [voice],
-      speak: (utterance: SpeechSynthesisUtterance) => {
-        document.body.dataset.spoken = utterance.text;
-        utterance.onend?.({} as SpeechSynthesisEvent);
-      },
-    });
-  });
   await click(page, 'Escuchar ejemplo');
   await expect.poll(() => clipPlays('introduction-starter')).toBe(1);
   await expect(page.locator('body')).not.toHaveAttribute('data-spoken');
+  await mockLocalVoice(page);
+  await click(page, 'Escuchar ejemplo');
+  await expect(page.locator('body')).toHaveAttribute('data-spoken', 'Hi! I am Ana O’Connor.');
+  expect(await clipPlays('introduction-starter')).toBe(1);
   await page.evaluate(() => (window.speechSynthesis.getVoices = () => []));
   await click(page, 'Ahora no puedo hablar');
   await completeNameCard(
@@ -955,7 +995,9 @@ test('a Study reorder draft survives opening the new Sam dialogue and naming the
   await readPlazaExample(page, 'I am');
   await click(page, 'Agregar palabra: I');
   await click(page, 'Agregar palabra: am');
-  await click(page, 'Agregar palabra: [tu nombre]');
+  await expect(page.getByText(/Nombre de ejemplo: Ana/)).toBeVisible();
+  await expect(page.getByText(/\[tu nombre\]/)).toHaveCount(0);
+  await click(page, 'Agregar palabra: Ana');
   await expect
     .poll(async () => (await state(page)).travel.active?.answer.tokens)
     .toEqual(['I', 'am', '[tu nombre]']);
@@ -965,11 +1007,9 @@ test('a Study reorder draft survives opening the new Sam dialogue and naming the
   await openAdventure(page);
   await spot(page, 'plaza-sam').click();
   await startSamLesson(page);
-  await expect(page.getByRole('button', exact('Quitar palabra: [tu nombre]'))).toBeVisible();
+  await expect(page.getByRole('button', exact('Quitar palabra: Ana'))).toBeVisible();
   expect((await state(page)).travel.active).toEqual(before);
-  await click(page, 'Escribir mi nombre');
-  await page.getByRole('textbox', exact('Tu nombre')).fill('Mai-Linh Nguyễn');
-  await click(page, 'Guardar nombre');
+  await enterPracticeName(page, 'Mai-Linh Nguyễn');
   await expect(page.getByRole('button', exact('Quitar palabra: Mai-Linh Nguyễn'))).toBeVisible();
   const named = await state(page);
   expect(named.user.name).toBe('Explorador');
