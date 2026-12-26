@@ -9,13 +9,17 @@ import { useSystemSTT } from './useSystemSTT';
 import React, { useContext, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { setAudioModeAsync } from 'expo-audio';
-import { stopOfflineSpeech, useOfflineSpeech } from './offlineSpeech';
+import { stopOfflineSpeech, type useOfflineSpeech } from './offlineSpeech';
 import { ShieldCheck, Volume2 } from 'lucide-react-native';
 import { Action, useFeatureStyles, FlowFrame, InputViewportContext } from './FeatureUI';
 import { api } from '../lib/api';
 
 export type SpeakingPracticeMethod = 'recorded' | 'imitated';
 export type SpeakingPanelHandle = { stop: () => void };
+type SpeakingPlayback = Pick<
+  ReturnType<typeof useOfflineSpeech>,
+  'playCues' | 'playRecording' | 'stop' | 'speed' | 'speechMessage'
+>;
 type SpeechEvidenceScope = {
   source: 'story' | 'study' | 'drill' | 'travel-guide';
   materialId: string;
@@ -28,12 +32,12 @@ export function SpeakingPanel({
   chapterId,
   displayText,
   onDone,
-  onPlay,
-  onStopReference,
+  playback,
+  referenceContext,
   story,
   selfCheck = false,
   allowSystemRecognition,
-  referenceText = text,
+  introductionStarter,
   referencePurpose = 'pronunciation',
   feedback,
   acceptedPhrases,
@@ -47,15 +51,15 @@ export function SpeakingPanel({
   chapterId?: string;
   displayText?: string;
   onDone: (method?: SpeakingPracticeMethod) => void;
-  onPlay?: () => void;
-  onStopReference?: () => void;
+  playback: SpeakingPlayback;
+  referenceContext?: string;
   story?: { continueLabel: string; saving: boolean };
   selfCheck?: boolean;
   acceptedPhrases?: string[];
   exampleLabel?: string;
   matchesTranscript?: (transcript: string) => boolean;
   allowSystemRecognition?: boolean;
-  referenceText?: string;
+  introductionStarter?: string;
   referencePurpose?: 'pronunciation' | 'grammar-example';
   feedback?: (transcript: string) => { content: string; grammar: string };
   evidenceScope?: SpeechEvidenceScope;
@@ -81,13 +85,7 @@ export function SpeakingPanel({
       !!globalThis.navigator?.mediaDevices?.getUserMedia &&
       typeof MediaRecorder === 'function');
   const [message, setMessage] = useState('');
-  const {
-    playOffline,
-    playRecording,
-    speechMessage,
-    stop: stopAudio,
-    speed,
-  } = useOfflineSpeech(chapterId, referencePurpose, referenceText);
+  const { playCues, playRecording, speechMessage, stop: stopAudio, speed } = playback;
   const [comparing, setComparing] = useState(false);
   const comparison = useRef<AbortController | null>(null);
   const sent = useRef<string | undefined>(undefined);
@@ -180,8 +178,6 @@ export function SpeakingPanel({
   function stopPractice() {
     try {
       stopComparison();
-      stopAudio();
-      onStopReference?.();
     } finally {
       stt.cancel();
       local.cancel();
@@ -198,9 +194,20 @@ export function SpeakingPanel({
     }
   }
 
-  function playReference() {
-    if (onPlay) onPlay();
-    else void playOffline(referenceText);
+  function playReference(signal?: AbortSignal) {
+    const reference = {
+      phrase: introductionStarter || text,
+      purpose: referencePurpose,
+      context: referenceContext,
+    };
+    return playCues(
+      [
+        introductionStarter
+          ? { phrase: text, purpose: 'personal-introduction', starter: reference }
+          : reference,
+      ],
+      { signal },
+    );
   }
 
   async function compareRecording(uri: string) {
@@ -210,12 +217,11 @@ export function SpeakingPanel({
     setMessage('');
     try {
       stopAudio();
-      onStopReference?.();
       await stopOfflineSpeech();
       if (run.signal.aborted) return;
       await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true });
       if (run.signal.aborted) return;
-      const sample = await playOffline(referenceText, undefined, run.signal);
+      const sample = await playReference(run.signal);
       if (run.signal.aborted || sample?.status === 'cancelled') return;
       if (sample?.status !== 'completed' && sample?.status !== 'fallback')
         setMessage('Por ahora solo podemos reproducir tu grabación.');
@@ -253,13 +259,13 @@ export function SpeakingPanel({
           accessibilityState={{ disabled: audioBusy }}
           onPress={() => {
             if (audioBusy) return;
-            playReference();
+            void playReference();
           }}
         >
           <Volume2 color={palette.teal} size={19} />
           <Text style={s.listenText}>Escuchar ejemplo</Text>
         </Pressable>
-        {!onPlay && <PlaybackSpeedControl speed={speed} disabled={audioBusy} />}
+        <PlaybackSpeedControl speed={speed} disabled={audioBusy} />
       </Section>
       {canRecord && (
         <Action
@@ -270,10 +276,7 @@ export function SpeakingPanel({
             if (local.phase === 'recording') local.stop();
             else {
               stt.cancel();
-              void local.start(() => {
-                stopAudio();
-                onStopReference?.();
-              });
+              void local.start(stopAudio);
             }
           }}
         >
@@ -295,10 +298,7 @@ export function SpeakingPanel({
               else {
                 local.cancel();
                 setMessage('');
-                void stt.start(() => {
-                  stopAudio();
-                  onStopReference?.();
-                });
+                void stt.start(stopAudio);
               }
             }}
           >
@@ -448,11 +448,15 @@ export function SpeakingPanel({
 }
 export default function SpeakingPractice({
   text = 'Hello! I am learning English, one step at a time.',
+  playback,
+  referenceContext,
   onDone,
   onClose,
   evidenceScope,
 }: {
   text?: string;
+  playback: SpeakingPlayback;
+  referenceContext?: string;
   onDone: () => void;
   onClose?: () => void;
   evidenceScope?: SpeechEvidenceScope;
@@ -466,6 +470,8 @@ export default function SpeakingPractice({
     >
       <SpeakingPanel
         text={text}
+        playback={playback}
+        referenceContext={referenceContext}
         onDone={onDone}
         evidenceScope={evidenceScope}
         allowSystemRecognition

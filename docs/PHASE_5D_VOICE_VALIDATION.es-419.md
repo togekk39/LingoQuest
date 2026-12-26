@@ -146,7 +146,7 @@ Las pruebas del navegador verifican las sumas del audio reproducido para el núm
 
 La base actual es el catálogo v20 con la revisión 4 del paquete de voz de Mi lugar de origen. El inventario estricto cubre 4,764 entradas y 745 respuestas acotadas de personajes. Las 284 apariciones originales de escucha conservan sus sumas exactas. El control usa la grabación instalada y el perfil aprobado.
 
-En 390 px, el control compacto abre cinco opciones y se cierra al seleccionar. La selección local se aplica al audio o secuencia actual y se reinicia al cambiar de actividad. Cambiar la velocidad durante un audio ajustable cancela la reproducción y vuelve a iniciar la grabación. La escala de reparación en Historia es 1.25 → 0.90, 1.00 o 0.90 → 0.75 y 0.75 o 0.60 → 0.60.
+En 390 px, el control compacto abre cinco opciones y se cierra al seleccionar. La selección local se aplica a todas las palabras, ejemplos y secuencias de la actividad. Al cambiar de actividad o guardar la configuración de voz, se restablece la velocidad guardada. Cambiar la velocidad durante un audio ajustable cancela la reproducción y vuelve a iniciar la grabación. La escala de reparación en Historia es 1.25 → 0.90, 1.00 o 0.90 → 0.75 y 0.75 o 0.60 → 0.60.
 
 Al iniciar la reproducción con ayuda, la respuesta queda marcada como guiada. Si se cancela, solo las reproducciones anteriores que terminaron cuentan como evidencia de escucha para esa misma pregunta.
 
@@ -270,7 +270,7 @@ Kokoro mantiene el inglés estadounidense de Nina (`af_nova`), Alex (`am_echo`),
 
 [Voz 3](PHASE_5D_ISTANBUL_VOICE_QUALITY.json) cubre las 287 solicitudes de `rome` en [el inventario](PHASE_5D_VOICE_COVERAGE.tsv). Se verifican las 24 escuchas formales y las 15 respuestas de personajes sin depender del sistema. Los contextos distinguen la promesa de guardar las maletas de la de enviar la dirección. Se conservan los perfiles de Maya, Deniz, Sam, Luz y la narración. De los 186 MP3, diez provienen de Voz 2, ocho se reutilizan de otros capítulos y 168 son nuevos. Los cinco bloques ocupan 3 590 496 bytes.
 
-En la [revisión de Estambul](PHASE_5D_ISTANBUL_VALIDATION.es-419.md), comprobar a velocidad normal y reducida el acento, las pausas, las horas y las palabras *Istanbul*, *Bosphorus*, *Deniz*, *accommodation*, *inconvenience* y *alternative arrangement*. Las comprobaciones del léxico y la señal son automáticas. Faltan escucha humana y pruebas en dispositivos Android.
+En la [revisión de Estambul](PHASE_5D_ISTANBUL_VALIDATION.es-419.md), comprobar a velocidad normal y reducida el acento, las pausas, las horas y las palabras _Istanbul_, _Bosphorus_, _Deniz_, _accommodation_, _inconvenience_ y _alternative arrangement_. Las comprobaciones del léxico y la señal son automáticas. Faltan escucha humana y pruebas en dispositivos Android.
 
 ## Estambul · Catálogo v34
 
@@ -292,7 +292,7 @@ Falta la escucha humana. Revisa a Salma, Jules, Sam, Luz y la narración a veloc
 
 [Voz 4](PHASE_5D_CAIRO_VOICE_QUALITY.json) conserva las 190 identidades, los 184 archivos, los alias, los perfiles de voz y los cuatro bloques de Voz 3. Esto incluye las nueve identidades de la ficha. Los ejemplos hablados sobre condiciones, orden y objetos generan 14 solicitudes más. Ocho grabaciones de `kokoro-production-v1` agregan un bloque de 176 976 bytes. El informe conserva 178 mediciones e incorpora ocho. Las alternativas que solo se califican no requieren audio.
 
-El [inventario](PHASE_5D_VOICE_COVERAGE.tsv) cubre 362 de 362 solicitudes en El Cairo, incluidas 28 escuchas formales y 13 respuestas de personajes. Hay 198 identidades y 192 MP3 distintos que suman 3 320 064 bytes. FFmpeg decodificó todos en mono a 24 kHz, con duraciones de 0.576 a 18.912 s y niveles RMS de −24.70 a −22.46 dBFS. En la revisión humana pendiente, comprueba a distintas velocidades las pausas de *otherwise* y el orden indicado por *before* y *after*. Se conservan los requisitos de escucha independiente y las ayudas.
+El [inventario](PHASE_5D_VOICE_COVERAGE.tsv) cubre 362 de 362 solicitudes en El Cairo, incluidas 28 escuchas formales y 13 respuestas de personajes. Hay 198 identidades y 192 MP3 distintos que suman 3 320 064 bytes. FFmpeg decodificó todos en mono a 24 kHz, con duraciones de 0.576 a 18.912 s y niveles RMS de −24.70 a −22.46 dBFS. En la revisión humana pendiente, comprueba a distintas velocidades las pausas de _otherwise_ y el orden indicado por _before_ y _after_. Se conservan los requisitos de escucha independiente y las ayudas.
 
 ### Singapur · Catálogo v37
 

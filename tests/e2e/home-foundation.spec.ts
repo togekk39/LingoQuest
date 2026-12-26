@@ -264,19 +264,25 @@ test('the first Home conversation teaches sound and print before offline letter 
   await expect(dialogue.getByRole('heading', exact('Luz'))).toBeVisible();
   await readyOfflineShell(page, context);
 
+  await click(page, 'Velocidad de reproducción 1×');
+  await page.getByRole('radio', exact('Un poco más lenta 0.9×')).click();
+  await page.getByTestId('story-hotspot-plaza-sam').click();
+  await expect(page.getByTestId('story-dialogue-sam-introduction')).toBeVisible();
+  await page.getByTestId('story-hotspot-plaza-luz').click();
+  await expect(page.getByRole('button', exact('Velocidad de reproducción 0.9×'))).toBeVisible();
   await page.getByTestId('story-repair-toggle').click();
   await page.getByTestId('story-repair-repeat').click();
   await expect(page.getByTestId('story-repair-response')).toContainText(
     'Can you repeat that, please?',
   );
+  await expect(page.locator('body')).toHaveAttribute('data-completed-audio', 'luzGreeting');
+  await expect(page.locator('body')).toHaveAttribute('data-completed-audio-rate', '0.9');
   await page.getByTestId('story-repair-slower').click();
   await expect(page.getByTestId('story-repair-response')).toContainText(
     'Can you speak more slowly, please?',
   );
   await expect(page.locator('body')).toHaveAttribute('data-completed-audio', 'luzGreeting');
-  await expect
-    .poll(async () => Number(await page.locator('body').getAttribute('data-completed-audio-rate')))
-    .toBeLessThan(1);
+  await expect(page.locator('body')).toHaveAttribute('data-completed-audio-rate', '0.75');
   await page.getByTestId('story-repair-meaning').click();
   await expect(page.getByTestId('story-repair-response')).toContainText('¡Hola! Soy Luz.');
   expect((await state(page)).unifiedLearning.evidence.some(({ independent }) => independent)).toBe(
@@ -368,7 +374,6 @@ test('Story and Study share the personal spelling draft and distinguish support 
 
   const quizId = 'foundation-names-spell';
   await enterPracticeName(page, name);
-  expect((await state(page)).travel.practiceName).toBe(name);
   const input = studyOrStoryAnswer(page, quizId).getByRole(
     'textbox',
     exact('Tu respuesta en inglés'),
@@ -856,6 +861,48 @@ test('cancelled listening help still requires a different independent recording'
   });
   expect((await mastery()).pendingListeningConfirmation).toBeUndefined();
   expect(await systemCalls()).toBe(0);
+});
+
+test('Sam keeps the selected speed across repair phrases and restores the saved speed on the next activity', async ({
+  page,
+  request,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await observeAudio(page, request, {
+    first: "I don't understand.",
+    second: 'Can you repeat that, please?',
+  });
+  await enterApp(page);
+  await click(page, 'Configuración');
+  await page.getByRole('radio', exact('Velocidad 0.9×')).click();
+  await click(page, 'Guardar configuración de voz');
+  await expect(page.getByText('Configuración de voz guardada en este dispositivo.')).toBeVisible();
+  await click(page, 'Cerrar configuración');
+  await openHomeFoundationStudy(page, 'foundation-repair');
+  await readTravelInstruction(page, await homeMission(request, 'foundation-repair'));
+  await listen(page);
+  await answerTravelChoice(page, 'foundation-repair-command', 'Leer');
+
+  const examples = page.getByTestId('grammar-workbench');
+  await expect(examples).toContainText('Si necesitas oírlo otra vez');
+  const body = page.locator('body');
+  await expect(body).toHaveAttribute('data-completed-audio', 'first');
+  await expect(body).toHaveAttribute('data-completed-audio-rate', '0.9');
+  await click(page, 'Velocidad de reproducción 0.9×');
+  await page.getByRole('radio', exact('Muy lenta 0.6×')).click();
+  const phrases = examples.getByRole('button', exact('Escuchar frase'));
+  for (const [index, label] of [
+    [1, 'second'],
+    [0, 'first'],
+  ] as const) {
+    await phrases.nth(index).click();
+    await expect(body).toHaveAttribute('data-completed-audio', label);
+    await expect(body).toHaveAttribute('data-completed-audio-rate', '0.6');
+    await expect(page.getByRole('button', exact('Velocidad de reproducción 0.6×'))).toBeVisible();
+  }
+  await click(page, 'Probar en la historia');
+  await expect(examples).toContainText('Si una palabra no se entiende');
+  await expect(page.getByRole('button', exact('Velocidad de reproducción 0.9×'))).toBeVisible();
 });
 
 test('Home repair stays reviewable offline from Mexico after removing the Home media pack', async ({

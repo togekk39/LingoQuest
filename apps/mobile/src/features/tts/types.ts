@@ -1,4 +1,4 @@
-import { PLAYBACK_RATES, type PlaybackRate } from './playbackRates';
+import { DEFAULT_PLAYBACK_RATE, PLAYBACK_RATES, type PlaybackRate } from './playbackRates';
 
 export interface OfflineVoice {
   identifier: string;
@@ -14,7 +14,7 @@ export interface SpeechPreferences {
 }
 export const DEFAULT_SPEECH_PREFERENCES: SpeechPreferences = {
   voice: null,
-  rate: 1,
+  rate: DEFAULT_PLAYBACK_RATE,
   systemFallback: false,
   npcAutoplay: true,
 };
@@ -22,7 +22,7 @@ export function normalizeSpeechPreferences(value: unknown): SpeechPreferences {
   const data = value && typeof value === 'object' ? (value as Partial<SpeechPreferences>) : {};
   return {
     voice: typeof data.voice === 'string' && data.voice.length > 0 ? data.voice : null,
-    rate: data.rate && PLAYBACK_RATES.includes(data.rate) ? data.rate : 1,
+    rate: data.rate && PLAYBACK_RATES.includes(data.rate) ? data.rate : DEFAULT_PLAYBACK_RATE,
     systemFallback: data.systemFallback === true,
     npcAutoplay: data.npcAutoplay !== false,
   };

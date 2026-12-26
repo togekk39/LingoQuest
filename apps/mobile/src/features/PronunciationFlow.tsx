@@ -22,11 +22,8 @@ export default function PronunciationFlow({ onClose }: { onClose: () => void }) 
 
   const [drills, setDrills] = useState<SpeechDrill[]>([]);
   const [category, setCategory] = useState('');
-  const { playOffline, speechMessage, stop, speed } = useOfflineSpeech(
-    'home',
-    'pronunciation',
-    category,
-  );
+  const playback = useOfflineSpeech('home', 'pronunciation', category);
+  const { playOffline, speechMessage, stop, speed } = playback;
   const [selected, setSelected] = useState<SpeechDrill | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -47,13 +44,18 @@ export default function PronunciationFlow({ onClose }: { onClose: () => void }) 
     void load();
     return stop;
   }, [stop]);
+  function leavePractice() {
+    stop();
+    setSelected(null);
+  }
   if (selected)
     return (
       <SpeakingPractice
         text={selected.textEn}
+        playback={playback}
+        referenceContext={category}
         evidenceScope={{ source: 'drill', materialId: selected.category, itemId: selected.id }}
-        onDone={() => setSelected(null)}
-        onClose={() => setSelected(null)}
+        onDone={leavePractice}
       />
     );
   const categories = drills.filter(
@@ -122,7 +124,7 @@ export default function PronunciationFlow({ onClose }: { onClose: () => void }) 
             </View>
           )}
           <View style={{ gap: 13 }}>
-            <PlaybackSpeedControl key={category} speed={speed} />
+            <PlaybackSpeedControl speed={speed} />
             {current.map((drill, index) => (
               <JournalLeaf compact kind="postcard" key={drill.id} style={s.drill}>
                 <View style={s.index}>

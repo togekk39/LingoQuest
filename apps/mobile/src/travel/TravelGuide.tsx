@@ -64,7 +64,6 @@ export function TravelGuide({
   const [index, select] = useState(0);
   const [foundationOpen, setFoundationOpen] = useState(false);
   const [workshop, setWorkshop] = useState<'matching' | 'cloze'>();
-  const { play, stop, speechMessage, speed } = useChapterAudio();
   const missions = chapter.missions.filter(({ optional }) => !optional);
   const foundation = chapter.missions.filter(({ optional }) => optional);
   const path = travel.foundationPath ?? [];
@@ -81,6 +80,7 @@ export function TravelGuide({
     review: 'Por repasar',
   };
   const mission = missions[index];
+  const { play, stop, speechMessage, speed } = useChapterAudio(chapter.id, mission.id);
   const unlocked = canStartTravelMission(travel, mission.id);
   const desktop = width >= 920;
   const configureVoice = () => {
@@ -244,7 +244,7 @@ export function TravelGuide({
             )}
           </JournalLeaf>
           <View style={{ gap: 18 }}>
-            <PlaybackSpeedControl key={mission.id} speed={speed} />
+            <PlaybackSpeedControl speed={speed} />
             {mission.vocabulary.map((word) => (
               <VocabularyCard
                 key={word.term}
@@ -329,7 +329,7 @@ export function TravelGrammar({
           </Pressable>
         ))}
       </View>
-      <PlaybackSpeedControl key={topic.id} speed={speed} />
+      <PlaybackSpeedControl speed={speed} />
       <GrammarWorkbench
         key={topic.id}
         step={topic}
@@ -371,7 +371,8 @@ export function TravelPronunciation({
         .map((word) => ({ mission, itemId: word.term, text: word.example.en })),
     );
   const [selected, select] = useState<(typeof drills)[number]>();
-  const { play, stop, speechMessage, speed } = useChapterAudio();
+  const playback = useChapterAudio();
+  const { play, stop, speechMessage, speed } = playback;
   const configureVoice = () => {
     stop();
     onVoiceSettings();
@@ -393,7 +394,7 @@ export function TravelPronunciation({
           text={selected.text}
           chapterId="home"
           onDone={leave}
-          onStopReference={stop}
+          playback={playback}
           feedback={(transcript) => drillFeedback(transcript, selected.text)}
           evidenceScope={{
             source: 'travel-guide',
@@ -402,7 +403,6 @@ export function TravelPronunciation({
           }}
           allowSystemRecognition
         />
-        {!!speechMessage && <Label>{speechMessage}</Label>}
       </FlowFrame>
     );
   return (

@@ -13,15 +13,14 @@ export {
 export function useOfflineSpeech(
   chapterId?: string,
   purpose: VoiceCue['purpose'] = 'reference',
-  scope?: string | number,
+  activityId?: string | number,
 ) {
-  const { play, playAssessment, playRecording, speechMessage, stop, state, speed } =
-    useVoicePlayback(chapterId, scope);
+  const { play: playCues, ...playback } = useVoicePlayback(chapterId, activityId);
   const playOffline = useCallback(
     async (text: string, cue?: Omit<VoiceCue, 'phrase'>, signal?: AbortSignal) => {
-      return play([{ phrase: text, purpose, ...cue }], { signal });
+      return playCues([{ phrase: text, purpose, ...cue }], { signal });
     },
-    [play, purpose],
+    [playCues, purpose],
   );
-  return { playOffline, playAssessment, playRecording, speechMessage, stop, state, speed };
+  return { ...playback, playCues, playOffline };
 }

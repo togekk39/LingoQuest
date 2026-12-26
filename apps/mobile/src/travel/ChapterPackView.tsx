@@ -69,16 +69,15 @@ export function ChapterPackView({
   onUpdate: (pack: ChapterPack) => Promise<void>;
 }) {
   const { colors } = useTheme();
-  const request = useRef(0);
   const [content, setContent] = useState<{ pack: ChapterPack; cover?: string }>();
   const [failure, setFailure] = useState('');
-  const [playing, setPlaying] = useState<string>();
   const [reload, setReload] = useState(0);
   const [lessonIndex, setLessonIndex] = useState(0);
-  const { playCues, playAssessment, speechMessage, stop, speed } = useChapterAudio(
+  const { playCues, playAssessment, speechMessage, stop, speed, state } = useChapterAudio(
     chapterId,
     lessonIndex,
   );
+  const playing = 'phrase' in state ? state.phrase : undefined;
   const [study, setStudy] = useState<TravelState>();
   const [studyBusy, setStudyBusy] = useState(false);
   const [studyError, setStudyError] = useState('');
@@ -92,7 +91,6 @@ export function ChapterPackView({
     let current = true;
     setFailure('');
     setContent(undefined);
-    setPlaying(undefined);
     setLessonIndex(0);
     void (async () => {
       try {
@@ -113,25 +111,13 @@ export function ChapterPackView({
     })();
     return () => {
       current = false;
-      request.current++;
       stop();
     };
   }, [chapterId, reload, stop]);
 
-  async function play(phrase: string, cue: Omit<VoiceCue, 'phrase'>) {
-    const ticket = ++request.current;
-    if (playing === phrase) {
-      stop();
-      setPlaying(undefined);
-      return false;
-    }
-    setPlaying(phrase);
-    try {
-      const result = await playCues([{ phrase, ...cue }]);
-      return result?.status === 'completed';
-    } finally {
-      if (request.current === ticket) setPlaying(undefined);
-    }
+  function togglePlayback(phrase: string, cue: Omit<VoiceCue, 'phrase'>) {
+    if (playing === phrase) stop();
+    else void playCues([{ phrase, ...cue }]);
   }
 
   const pack = content?.pack;
@@ -186,7 +172,7 @@ export function ChapterPackView({
       phrase={line}
       playing={playing === line.en}
       onPlay={(phrase) =>
-        void play(phrase, {
+        togglePlayback(phrase, {
           purpose,
           characterId: line.speaker ? getVoiceCharacterId(chapterId, line.speaker) : undefined,
           context,
@@ -196,9 +182,7 @@ export function ChapterPackView({
     />
   );
   function switchLesson(index: number) {
-    request.current++;
     stop();
-    setPlaying(undefined);
     setLessonIndex(index);
   }
 
@@ -230,7 +214,7 @@ export function ChapterPackView({
           phrase={line}
           playing={playing === line.en}
           onPlay={(word) => {
-            void play(word, {
+            togglePlayback(word, {
               purpose: 'travel-vocabulary',
               context: `card-${lessonIndex + 1}:vocabulary:${index + 1}`,
             });
@@ -298,7 +282,7 @@ export function ChapterPackView({
         <ActivityIndicator color={colors.teal} accessibilityLabel="Abriendo capítulo" />
       ) : (
         <View testID={`chapter-lesson-${chapterId}`} style={sectionLayout}>
-          <PlaybackSpeedControl key={lessonIndex} speed={speed} />
+          <PlaybackSpeedControl speed={speed} />
           {archived && destination && (
             <JournalLeaf style={sectionLayout}>
               <Label>

@@ -146,7 +146,7 @@ The browser tests observe the actual media digests for the bus number, Luz’s �
 
 The current baseline is catalog v20 with Home Voice Pack revision 4. The strict inventory covers 4,764 playback entries and 745 bounded NPC replies. The 284 original listening occurrences retain their exact digests. Rate control uses the installed recording and the approved voice profile.
 
-At 390 px, the compact control opens five choices and closes after selection. A local selection applies to the current clip or sequence and resets when the activity changes. A rate change during an adjustable clip cancels the current run and restarts that recording. The Story repair ladder is 1.25 → 0.90, 1.00 or 0.90 → 0.75, and 0.75 or 0.60 → 0.60.
+At 390 px, the compact control opens five choices and closes after selection. A local selection applies to all words, examples and sequences in the activity. Changing activities or saving voice settings restores the saved rate. A rate change during an adjustable clip cancels the current run and restarts that recording. The Story repair ladder is 1.25 → 0.90, 1.00 or 0.90 → 0.75, and 0.75 or 0.60 → 0.60.
 
 Starting supported playback marks the answer as guided. Cancelling that playback leaves only earlier completed runs available as playback evidence for the same question.
 
@@ -270,7 +270,7 @@ Kokoro keeps American English for Nina (`af_nova`), Alex (`am_echo`), Sam (`am_m
 
 [Voice 3](PHASE_5D_ISTANBUL_VOICE_QUALITY.json) covers all 287 `rome` requests in the [inventory](PHASE_5D_VOICE_COVERAGE.tsv). All 24 formal listening prompts and 15 character replies play independently of system speech. Separate contexts distinguish bag storage from sending directions. Maya, Deniz, Sam, Luz and narration retain their profiles. The 186 MP3s include ten from Voice 2, eight reused from other chapters and 168 new files. Five chunks total 3,590,496 bytes.
 
-During [Istanbul review](PHASE_5D_ISTANBUL_VALIDATION.md), check stress, pauses, times and the words *Istanbul*, *Bosphorus*, *Deniz*, *accommodation*, *inconvenience* and *alternative arrangement* at normal and reduced speed. Lexicon and signal checks are automated. Human listening and Android device checks remain open.
+During [Istanbul review](PHASE_5D_ISTANBUL_VALIDATION.md), check stress, pauses, times and the words _Istanbul_, _Bosphorus_, _Deniz_, _accommodation_, _inconvenience_ and _alternative arrangement_ at normal and reduced speed. Lexicon and signal checks are automated. Human listening and Android device checks remain open.
 
 ## Istanbul · Catalog v34
 
@@ -292,7 +292,7 @@ Human listening remains pending. Check Salma, Jules, Sam, Luz and the narrator a
 
 [Voice 4](PHASE_5D_CAIRO_VOICE_QUALITY.json) keeps all 190 identities, 184 files, aliases, speaker profiles and four chunks from Voice 3. This includes all nine card identities. Spoken examples for conditions, order and objects add 14 requests. Eight `kokoro-production-v1` recordings add a 176,976-byte chunk. The report retains 178 measured identities and adds eight. Grading alternatives alone need no recordings.
 
-The [inventory](PHASE_5D_VOICE_COVERAGE.tsv) covers 362 of 362 Cairo requests, including 28 formal listening prompts and 13 NPC replies. The 198 identities use 192 distinct MP3s totaling 3,320,064 bytes. FFmpeg decoded them all in mono at 24 kHz. Duration ranges from 0.576 to 18.912 s and RMS from −24.70 to −22.46 dBFS. Human review remains open. Check the pause around *otherwise* and the order conveyed by *before* and *after* at different speeds. Independent listening and support requirements are unchanged.
+The [inventory](PHASE_5D_VOICE_COVERAGE.tsv) covers 362 of 362 Cairo requests, including 28 formal listening prompts and 13 NPC replies. The 198 identities use 192 distinct MP3s totaling 3,320,064 bytes. FFmpeg decoded them all in mono at 24 kHz. Duration ranges from 0.576 to 18.912 s and RMS from −24.70 to −22.46 dBFS. Human review remains open. Check the pause around _otherwise_ and the order conveyed by _before_ and _after_ at different speeds. Independent listening and support requirements are unchanged.
 
 ### Singapore · Catalog v37
 

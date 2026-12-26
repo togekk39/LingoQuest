@@ -9,7 +9,7 @@ import {
   type OfflineState,
   type TravelMission,
 } from '@lingoquest/offline-engine';
-import type { Page } from '@playwright/test';
+import type { BrowserContext, Page } from '@playwright/test';
 import {
   click,
   exact,
@@ -46,6 +46,19 @@ async function map(page: Page) {
   });
 }
 
+async function openOfflineStory(page: Page, context: BrowserContext) {
+  await page.setViewportSize({ width: 414, height: 850 });
+  await page.goto('/');
+  await page
+    .getByRole('button', exact('Explorar primero'))
+    .click({ timeout: initialChapterTimeout });
+  await map(page);
+  await click(page, 'Cerrar y volver');
+  await readyOfflineShell(page, context);
+  await map(page);
+  await click(page, 'Explorar aventura de este capítulo');
+}
+
 async function answer(page: Page, id: string, text: string) {
   await input(page, id).fill(text);
   await input(page, id).press('Enter');
@@ -67,7 +80,7 @@ async function play(
       const vocabulary = travelStepVocabulary(mission, step);
       for (const [index, word] of vocabulary.entries()) {
         await expect(page.getByRole('button', exact(`Escuchar: ${word.term}`))).toBeVisible();
-        await click(
+        await storyAction(
           page,
           index === vocabulary.length - 1 ? 'Ver la explicación' : 'Siguiente palabra',
         );
@@ -105,13 +118,47 @@ async function play(
   if (await done.isVisible()) await done.click();
 }
 
+test('Salvador keeps the vocabulary panel stable while offline audio loads', async ({
+  page,
+  context,
+}) => {
+  await openOfflineStory(page, context);
+  await page.getByTestId('story-hotspot-salvador-now-open').click();
+  await choice(page, 'salvador-now-start');
+  const resumeAudio = await page.evaluateHandle(() => {
+    const read = Blob.prototype.arrayBuffer;
+    let resume!: () => void;
+    const gate = new Promise<void>((resolve) => {
+      resume = resolve;
+    });
+    Blob.prototype.arrayBuffer = async function () {
+      if (this.type === 'audio/mpeg') await gate;
+      return read.call(this);
+    };
+    return () => {
+      Blob.prototype.arrayBuffer = read;
+      resume();
+    };
+  });
+  await page.getByRole('button', { name: /^(Continuar|Escuchar la conversación)$/ }).click();
+  const panel = page.getByTestId('story-learning');
+  const next = panel.getByRole('button', exact('Siguiente palabra'));
+  await expect(next).toBeEnabled();
+  await expect(panel.getByRole('alert')).toHaveCount(0);
+  const height = await panel.evaluate((element) => element.clientHeight);
+  await resumeAudio.evaluate((resume) => resume());
+  await expect(panel.getByRole('alert')).toContainText('Audio descargado');
+  expect(await panel.evaluate((element) => element.clientHeight)).toBe(height);
+  await next.click();
+  await expect.poll(async () => (await checkpoint(page))?.word).toBe(1);
+});
+
 test('Salvador coordinates two offline teams and restores a selected teammate, state and draft', async ({
   page,
   context,
   request,
 }) => {
   test.setTimeout(360_000);
-  await page.setViewportSize({ width: 414, height: 850 });
   const catalog: ChapterCatalog = await (
     await request.get(`/chapter-packs/${CHAPTER_CATALOG_FILE}`)
   ).json();
@@ -121,15 +168,7 @@ test('Salvador coordinates two offline teams and restores a selected teammate, s
   const missions = (pack.story!.chapter.missions as unknown as TravelMission[]).filter(
     ({ optional }) => !optional,
   );
-  await page.goto('/');
-  await page
-    .getByRole('button', exact('Explorar primero'))
-    .click({ timeout: initialChapterTimeout });
-  await map(page);
-  await click(page, 'Cerrar y volver');
-  await readyOfflineShell(page, context);
-  await map(page);
-  await click(page, 'Explorar aventura de este capítulo');
+  await openOfflineStory(page, context);
 
   for (const mission of missions) {
     await page.getByTestId(`story-hotspot-${mission.id}-open`).click();
