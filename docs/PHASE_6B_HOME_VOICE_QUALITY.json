@@ -149,6 +149,22 @@
       "voiceId": "am_michael",
       "status": "automated-verified",
       "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.grammar-example.05e4351cc9300a8fad50363aaf91580b": {
+      "normalizedText": "Goodbye",
+      "phonemes": "ɡˌʊd bˈaɪ.",
+      "audio": {
+        "durationSeconds": 0.84,
+        "peakDbfs": -7.7,
+        "rmsDbfs": -23.33,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "7741990c1fc79cb7dc365acaa96ca4baf141ff7c129df1bea09901fa460f2a6f",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
     }
   },
   "exceptions": []

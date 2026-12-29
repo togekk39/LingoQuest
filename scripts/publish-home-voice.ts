@@ -4,6 +4,7 @@ import { publishAdventureVoice } from './publish-adventure-voice';
 const updates = new Map([
   ['--pronunciation', { coreRevision: 24, voiceRevision: 7, catalogVersion: 60 }],
   ['--place', { coreRevision: 25, voiceRevision: 8, catalogVersion: 61 }],
+  ['--goodbye', { coreRevision: 27, voiceRevision: 11, catalogVersion: 64 }],
 ]);
 const update = updates.get(process.argv[2]);
 const review = process.argv[2] === '--route-review';
