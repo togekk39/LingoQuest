@@ -1,3 +1,4 @@
+import { CHAPTER_CATALOG_FILE } from '@lingoquest/course-pack';
 import { unifiedMastery } from '@lingoquest/offline-engine';
 import {
   test,
@@ -91,9 +92,16 @@ test('placement from the welcome evaluates travel listening and jumps to the rec
   expect(unifiedMastery(diagnostic.unifiedLearning)).toEqual([]);
   await click(page, 'Ir a mi misión');
   await expect(page.getByTestId('travel-step-dialogue')).toBeVisible();
+  const checkpoint = (await state(page)).homeStudy?.active;
+  expect(checkpoint?.missionId).toBe('bag');
   await page.reload();
   await openLessons(page);
-  expect((await state(page)).travel.active?.missionId).toBe('bag');
+  await expect(page.getByRole('heading', exact('Una mochila y una postal'))).toBeVisible();
+  const resumed = await state(page);
+  expect(resumed.homeStudy?.active).toEqual(checkpoint);
+  expect(resumed.travel.active).toEqual(diagnostic.travel.active);
+  expect(resumed.travel.completed).toEqual({});
+  expect(resumed.travel.stamps).toEqual({});
   await click(page, 'Cerrar y volver');
   await page.getByRole('tab', exact('Desafíos')).click();
   await expect(page.getByRole('button', exact('Completa las misiones primero'))).toBeDisabled();
@@ -120,6 +128,27 @@ test('the travel guide offers vocabulary and examples for each mission', async (
   await page.getByRole('tab', exact('Objetos perdidos')).click();
   await expect(page.getByRole('button', exact('Escuchar: blue'))).toBeVisible();
   await expect(page.getByText('Mi mochila es azul.', { exact: true }).first()).toBeVisible();
+  await click(page, 'Abrir misión');
+  await expect(page.getByTestId('travel-step-dialogue')).toBeVisible();
+  const practice = await state(page);
+  expect(practice.homeStudy?.active?.missionId).toBe('bag');
+  expect(practice.travel.active).toBeUndefined();
+  expect(practice.travel.completed).toEqual({});
+});
+
+test('the guide keeps mission order for Home 25 without separate study checkpoints', async ({
+  page,
+  context,
+  request,
+}) => {
+  const catalog = await request.get('/chapter-packs/catalog-v61.json');
+  await context.route(`**/chapter-packs/${CHAPTER_CATALOG_FILE}`, (route) =>
+    route.fulfill({ response: catalog }),
+  );
+  await enterApp(page);
+  await click(page, 'Palabras del viaje');
+  await page.getByRole('tab', exact('Objetos perdidos')).click();
+  await expect(page.getByRole('button', exact('Escuchar: blue'))).toBeVisible();
   await expect(page.getByRole('button', exact('Completa la misión anterior'))).toBeDisabled();
 });
 
