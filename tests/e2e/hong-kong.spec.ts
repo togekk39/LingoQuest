@@ -19,6 +19,7 @@ import { getVoiceCharacterId } from '../../content/voice/registry';
 import {
   capture,
   click,
+  startSlowListening,
   exact,
   expect,
   initialChapterTimeout,
@@ -356,6 +357,9 @@ test('Hong Kong replays unfinished Study listening after the voice update and ke
   request,
 }) => {
   test.setTimeout(240_000);
+  await page.addInitScript(() =>
+    localStorage.setItem('lq_setting:speech', JSON.stringify({ npcAutoplay: false })),
+  );
   const [previous, next] = await Promise.all([
     release(request, previousRpgCatalogPath),
     release(request),
@@ -398,7 +402,7 @@ test('Hong Kong replays unfinished Study listening after the voice update and ke
   }
   await radio.click();
   await expect(submit).toBeDisabled();
-  await click(page, 'Practicar con ayuda');
+  await startSlowListening(page);
   await click(page, 'Escuchar el mensaje');
   await expect
     .poll(() => activeStudy(page), { timeout: 40_000 })
@@ -448,10 +452,9 @@ test('Hong Kong replays unfinished Study listening after the voice update and ke
   expect(migrated?.listening).toBeUndefined();
   expect(migrated?.audioPlayed).toBeUndefined();
 
-  await wrapper(page, listenId)
-    .getByRole('button', exact('Velocidad de reproducción 0.75×'))
-    .click();
-  await page.getByRole('radio', exact('Normal 1×')).click();
+  await expect(
+    wrapper(page, listenId).getByRole('button', exact('Velocidad de reproducción 1×')),
+  ).toBeVisible();
   await click(page, 'Escuchar el mensaje');
   await expect
     .poll(async () => (await activeStudy(page))?.listening, { timeout: 30_000 })

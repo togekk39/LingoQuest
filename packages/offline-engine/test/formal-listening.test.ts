@@ -123,6 +123,28 @@ test('a formal Travel completion needs the exact recording and a live request fo
   assert.deepEqual(saved[0].listening, playback);
 });
 
+test('guided replays retain the latest completed rate and cannot become independent at 1.25×', async () => {
+  const { open, voice } = fixture();
+  const engine = open();
+  const { step, token } = await openHomeBusListening(engine, chapter);
+  const item = { ...travelListeningItem('home', step.id, step.audio!), attemptScope: token };
+  const post = (body: unknown) => engine.request<TravelState>(storyTravel, body);
+  await post({ action: 'listenWithHelp', token });
+  for (const rate of [0.75, 1.25] as const) {
+    const playback = voice.complete(item, rate);
+    const result = await post({ action: 'listened', token, playback });
+    assert.deepEqual(result.active?.listening, playback);
+  }
+  const fast = voice.complete(item, 1.25);
+  await assert.rejects(
+    post({ action: 'listened', token, playback: { ...fast, mode: 'independent' } }),
+    { status: 400 },
+  );
+  const replay = await post({ action: 'listened', token, playback: voice.complete(item, 1) });
+  assert.equal(replay.active?.listening?.mode, 'supported');
+  assert.equal(replay.active?.listening?.rate, 1.25);
+});
+
 test('restoring a proofless or obsolete checkpoint keeps its draft and help and asks to hear the item again', async () => {
   const { open, save, read, voice } = fixture();
   const original = open();

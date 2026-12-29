@@ -25,7 +25,7 @@ import { FollowupNotes } from './FollowupNotes';
 import { BriefingNotes } from './BriefingNotes';
 import { LodgingNotes } from './LodgingNotes';
 import { clockLabel } from '@lingoquest/contracts';
-import { Check, Compass, RotateCcw, Stamp, Volume2 } from 'lucide-react-native';
+import { BookOpen, Check, Compass, RotateCcw, Stamp, Volume2 } from 'lucide-react-native';
 import {
   findVoiceAsset,
   npcVoiceKey,
@@ -59,7 +59,7 @@ import {
 import type { VoiceCue, AssessmentPlayback } from '../features/voicePlayback';
 import { PlaybackSpeedControl } from '../features/PlaybackSpeedControl';
 import { ListeningPlaybackControls } from '../features/ListeningPlaybackControls';
-import type { SupportedListeningRate } from '../features/tts/playbackRates';
+import type { PlaybackRate } from '../features/tts/playbackRates';
 import {
   Action,
   ErrorCard,
@@ -73,8 +73,10 @@ import { SpeakingPanel, type SpeakingPanelHandle } from '../features/SpeakingPra
 import { Button, Heading, Label, ProgressBar } from '../ui';
 import { QuestBuddy } from '../QuestBuddy';
 import {
+  AirmailCard,
   JournalArt,
   JournalLeaf,
+  JournalPostmark,
   JournalStamp,
   JournalSpread,
   Notebook,
@@ -684,7 +686,8 @@ export function TravelFlow({
     if (actionInFlight.current) return false;
     actionInFlight.current = true;
     setBusy(true);
-    setReturning(false);
+    if (operation.action !== 'listenWithHelp' && operation.action !== 'listened')
+      setReturning(false);
     setError('');
     try {
       if (!(await flushDraft())) return false;
@@ -736,7 +739,7 @@ export function TravelFlow({
       token: current.token,
       translationShown: translationShown(),
     });
-  function listenExercise(audio: string, rate?: SupportedListeningRate) {
+  function listenExercise(audio: string, rate?: PlaybackRate) {
     return playAssessment(
       { ...travelListeningItem(chapter.id, step.id, audio), attemptScope: current.token },
       rate,
@@ -1574,9 +1577,10 @@ export function TravelFlow({
                 )}
 
                 {step.audio && (
-                  <JournalLeaf compact kind="notebook" style={s.audioClue}>
+                  <AirmailCard>
                     <ListeningPlaybackControls
                       key={current.token}
+                      autoplay={!current.result && !current.transcript}
                       label={
                         step.listeningButton ??
                         (chapter.id === 'home' ? 'Escuchar a Sam' : 'Escuchar el mensaje')
@@ -1608,18 +1612,23 @@ export function TravelFlow({
                         {step.transcript}
                       </Text>
                     ) : (
-                      <Button
-                        variant="ghost"
-                        disabled={busy}
-                        onPress={() => {
-                          stop();
-                          void act({ action: 'transcript', token: current.token });
-                        }}
-                      >
-                        Leer la transcripción
-                      </Button>
+                      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                        <Button
+                          variant="ghost"
+                          icon={BookOpen}
+                          style={{ flex: 1, paddingHorizontal: 8 }}
+                          disabled={busy}
+                          onPress={() => {
+                            stop();
+                            void act({ action: 'transcript', token: current.token });
+                          }}
+                        >
+                          Leer la transcripción
+                        </Button>
+                        <JournalPostmark source={sceneImage ?? placeIllustration(mission.place)} />
+                      </View>
                     )}
-                  </JournalLeaf>
+                  </AirmailCard>
                 )}
                 {responseContext}
                 {current.expedition && step.storyReplies && !current.result && (
@@ -1820,7 +1829,6 @@ function useStyles() {
     phraseEnglish: { fontFamily: 'LoraBold', fontSize: 25, lineHeight: 32, color: C.ink },
     phraseSpanish: { fontFamily: 'Manrope', fontSize: 16, lineHeight: 23, color: C.muted },
     listen: { alignSelf: 'stretch', marginTop: 11 },
-    audioClue: { gap: 5, padding: 10, backgroundColor: C.paper, borderRadius: 12 },
     hint: { alignSelf: 'flex-start', paddingHorizontal: 3 },
     completionSeal: {
       width: 64,

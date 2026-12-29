@@ -22,6 +22,7 @@ import {
   expect,
   readyOfflineShell,
   click,
+  startSlowListening,
   exact,
   state,
   initialChapterTimeout,
@@ -568,7 +569,7 @@ async function answer(
   if (step.audio) {
     await expect(page.getByText(step.audio, { exact: true })).toHaveCount(0);
     if (assisted) {
-      await click(page, 'Practicar con ayuda');
+      await startSlowListening(page);
       await expect(page.getByText('Práctica con ayuda', { exact: true })).toBeVisible();
     }
     await click(page, step.listeningButton!);
@@ -1194,7 +1195,7 @@ test('Sydney remembers an unanswered Study transcript when the learner copies it
   const advisory = missions[1].steps.find((s) => s.id === 'sydney-advisory-listen') as Exercise;
   const quote = 'The latest advisory says gusts could hit the coast at eleven.';
   expect(advisory.audio).toContain(quote);
-  await click(page, 'Practicar con ayuda');
+  await startSlowListening(page);
   await expect(page.getByText('Práctica con ayuda', { exact: true })).toBeVisible();
   await click(page, advisory.listeningButton!);
   await expect

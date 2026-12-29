@@ -4,6 +4,7 @@ import {
   test,
   expect,
   click,
+  startSlowListening,
   exact,
   state,
   enterApp,
@@ -162,7 +163,7 @@ test('the installed plaza works offline on a short screen without microphone or 
   });
   await page.screenshot({ path: info.outputPath('hi.png') });
   await readPlazaExample(page, 'Hi');
-  await click(page, 'Practicar con ayuda');
+  await startSlowListening(page);
   await click(page, 'Escuchar el saludo de Sam');
   await expect.poll(async () => (await state(page)).travel.active?.listening?.rate).toBe(0.75);
   await finishGreetingPractice(page, 'María José');
@@ -183,7 +184,7 @@ test('the installed plaza works offline on a short screen without microphone or 
     await click(page, 'Escuchar: Nice to meet you.');
     await expect.poll(async () => (await completed()).includes(meeting.sha256)).toBe(true);
     await story.getByRole('button', { name: /^Velocidad de reproducción / }).click();
-    await story.getByRole('radio', exact('Lenta 0.75×')).click();
+    await page.getByRole('radio', exact('Lenta 0.75×')).click();
     await expect(story.getByRole('button', exact('Velocidad de reproducción 0.75×'))).toBeVisible();
     await click(page, 'Escuchar: Nice to meet you.');
     await expect

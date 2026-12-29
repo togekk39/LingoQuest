@@ -106,6 +106,11 @@ export function learningProgress(s: LocalState) {
 export const exact = (name: string) => ({ name, exact: true });
 export const click = (page: Page, name: string) => page.getByRole('button', exact(name)).click();
 
+export async function startSlowListening(page: Page) {
+  await page.getByRole('button', exact('Velocidad de reproducción 1×')).last().click();
+  await page.getByRole('radio', exact('Lenta 0.75×')).click();
+}
+
 export async function openLessons(page: Page) {
   await page.getByRole('tab', exact('Aprender')).click();
   await click(page, 'Lecciones');

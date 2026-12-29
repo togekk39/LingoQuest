@@ -46,15 +46,23 @@ export function Button({
 }: {
   children: React.ReactNode;
   onPress: () => void;
-  variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
+  variant?: 'primary' | 'audio' | 'secondary' | 'ghost' | 'danger';
   icon?: LucideIcon;
   disabled?: boolean;
   loading?: boolean;
   style?: StyleProp<ViewStyle>;
 }) {
-  const { colors: C, tone, mode } = useTheme();
+  const { colors: C, mode } = useTheme();
   const u = useStyles();
-  const primary = mode === 'light' ? C.accent : C.primary;
+  const filled = variant === 'primary' || variant === 'audio';
+  const color = filled ? C.onPrimary : variant === 'danger' ? C.red : C.teal;
+  const surface = {
+    primary: { backgroundColor: mode === 'light' ? C.accent : C.primary, borderColor: '#67351F' },
+    audio: { backgroundColor: '#315641', borderColor: '#203D30' },
+    secondary: { backgroundColor: C.mint, borderColor: mode === 'light' ? '#95A58D' : '#71846E' },
+    ghost: { backgroundColor: C.white, borderColor: C.line },
+    danger: { backgroundColor: C.white, borderColor: C.red },
+  }[variant];
 
   return (
     <MotionPressable
@@ -64,42 +72,41 @@ export function Button({
       onPress={onPress}
       style={({ pressed }) => [
         u.button,
-        variant === 'primary'
-          ? { backgroundColor: primary }
-          : variant === 'secondary'
-            ? { backgroundColor: C.mint }
-            : variant === 'danger'
-              ? { backgroundColor: tone('#FBEAEB', 'background') }
-              : { backgroundColor: 'transparent' },
+        surface,
+        !pressed &&
+          !disabled &&
+          !loading && {
+            boxShadow: `0px 2px 0px ${surface.borderColor}, 0px 3px 4px rgba(67, 45, 28, 0.13)`,
+          },
         style,
         { opacity: disabled || loading ? 0.45 : pressed ? 0.9 : 1 },
       ]}
     >
       {loading ? (
-        <ActivityIndicator color={variant === 'primary' ? 'white' : C.teal} />
+        <ActivityIndicator color={color} />
       ) : (
         <>
-          {Icon && <Icon size={18} color={variant === 'primary' ? 'white' : C.teal} />}
-          <Text
-            style={[
-              u.buttonText,
-              {
-                color:
-                  variant === 'primary'
-                    ? tone('white', 'text')
-                    : variant === 'danger'
-                      ? C.red
-                      : C.teal,
-              },
-            ]}
-          >
-            {children}
-          </Text>
+          {filled && <ButtonKeyline />}
+          {Icon && <Icon size={19} color={color} />}
+          <Text style={[u.buttonText, { color }]}>{children}</Text>
         </>
       )}
     </MotionPressable>
   );
 }
+export function ButtonKeyline() {
+  return <View pointerEvents="none" style={buttonKeyline} />;
+}
+const buttonKeyline: ViewStyle = {
+  position: 'absolute',
+  left: 3,
+  top: 3,
+  right: 3,
+  bottom: 3,
+  borderRadius: 6,
+  borderColor: 'rgba(255, 232, 183, 0.48)',
+  borderWidth: 1,
+};
 export function Pill({
   children,
   color,
@@ -195,14 +202,15 @@ export function useStyles() {
     },
     button: {
       minHeight: 47,
-      borderRadius: 12,
-      paddingHorizontal: 21,
-      paddingVertical: 12,
+      borderRadius: 10,
+      borderWidth: 1,
+      paddingHorizontal: 17,
+      paddingVertical: 10,
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
-      gap: 9,
+      gap: 7,
     },
-    buttonText: { fontFamily: 'ManropeBold', fontSize: 12 },
+    buttonText: { fontFamily: 'ManropeBold', fontSize: 13, flexShrink: 1, textAlign: 'center' },
   });
 }

@@ -10,7 +10,9 @@ import {
 import { getUnifiedMastery } from '@lingoquest/offline-engine';
 import {
   answerTravelChoice,
+  capture,
   click,
+  startSlowListening,
   enterApp,
   enterPracticeName,
   exact,
@@ -155,6 +157,7 @@ test('Sam offers one beginner activity and Study resumes that same checkpoint', 
   request,
 }) => {
   test.setTimeout(120_000);
+  await page.setViewportSize({ width: 390, height: 844 });
   await openFirstNameConversation(page);
   const suggestion = page.getByTestId('story-learning-recommendation');
   await expect(suggestion).toHaveCount(1);
@@ -164,6 +167,11 @@ test('Sam offers one beginner activity and Study resumes that same checkpoint', 
   const stepId = 'foundation-greetings-listen';
   const exercise = page.getByTestId(`exercise-${stepId}`);
   await expect(exercise).toBeVisible();
+  await expect
+    .poll(async () => (await state(page)).travel.active?.listening)
+    .toMatchObject({ mode: 'independent', rate: 1 });
+  await expect(page.getByRole('button', exact('Velocidad de reproducción 1×'))).toBeVisible();
+  await capture(page, 'first-story-listening');
   const checkpoint = (await state(page)).travel.active;
   expect(checkpoint?.missionId).toBe('foundation-greetings');
   expect(checkpoint?.stepId).toBe(stepId);
@@ -301,8 +309,6 @@ test('the first Home conversation teaches sound and print before offline letter 
   await expect(quiz).toBeVisible();
   await quiz.getByRole('radio', exact('e')).click();
   const check = page.getByRole('button', exact('Comprobar respuesta'));
-  await expect(check).toBeDisabled();
-  await listen(page);
   await expect(page.locator('body')).toHaveAttribute('data-completed-audio', 'letterE');
   await expect(check).toBeEnabled();
   await check.click();
@@ -622,7 +628,7 @@ test('an assisted letter review waits for another recording without blocking oth
   await reviewButton.click();
   const review = studyOrStoryAnswer(page, reviewId);
   await expect(review).toBeVisible();
-  await click(page, 'Practicar con ayuda');
+  await startSlowListening(page);
   await click(page, 'Escuchar el mensaje');
   await expect(page.locator('body')).toHaveAttribute('data-completed-audio', 'letterE');
   await expect(page.locator('body')).toHaveAttribute('data-completed-audio-rate', '0.75');
@@ -764,7 +770,7 @@ test('cancelled listening help still requires a different independent recording'
   expect(ticket.text).toBe('Eight');
   expect(normal.digest).toBe(ticket.sha256);
 
-  await click(page, 'Practicar con ayuda');
+  await startSlowListening(page);
   await expect(page.getByText('Práctica con ayuda', { exact: true })).toBeVisible();
   expect((await state(page)).travel.active?.guidedListening).toBeUndefined();
   await click(page, 'Escuchar el mensaje');
@@ -875,8 +881,6 @@ test('Sam keeps the selected speed across repair phrases and restores the saved 
   await enterApp(page);
   await click(page, 'Configuración');
   await page.getByRole('radio', exact('Velocidad 0.9×')).click();
-  await click(page, 'Guardar configuración de voz');
-  await expect(page.getByText('Configuración de voz guardada en este dispositivo.')).toBeVisible();
   await click(page, 'Cerrar configuración');
   await openHomeFoundationStudy(page, 'foundation-repair');
   await readTravelInstruction(page, await homeMission(request, 'foundation-repair'));

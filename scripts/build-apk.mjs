@@ -141,20 +141,26 @@ if (!entries.includes('assets/index.android.bundle'))
   );
 if (!entries.some((entry) => entry.endsWith('.ttf')))
   throw new Error('APK is missing embedded fonts required by the offline UI.');
-// The app shows these illustrations while downloading a chapter.
-// La app muestra estas ilustraciones mientras descarga un capítulo.
-const downloadShellArt = new Set([
+// Only the download illustrations and shared stationery belong to the offline UI.
+// Solo las ilustraciones de descarga y la papelería compartida pertenecen a la interfaz sin conexión.
+const shellArt = new Set([
   'assets_journal_atlas.jpg',
   'assets_journal_atlasportrait.jpg',
   'assets_journal_writing.jpg',
   'assets_journal_writingportrait.jpg',
+  'assets_journal_notebookedge.png',
+  'assets_journal_notebookside.png',
+  'assets_journal_papergrain.png',
+  'assets_journal_postcardedge.png',
+  'assets_journal_postcardside.png',
+  'assets_journal_postagepaper.png',
 ]);
 if (
   entries.some(
     (entry) =>
       entry.includes('chapter-packs/') ||
       (/assets_(journal|travel)_.*\.(png|jpe?g|webp|mp3)$/i.test(entry) &&
-        !downloadShellArt.has(basename(entry))),
+        !shellArt.has(basename(entry))),
   )
 )
   throw new Error('APK embeds chapter art or audio. These files belong in chapter packs.');

@@ -18,6 +18,7 @@ import {
   expect,
   state,
   click,
+  startSlowListening,
   exact,
   initialChapterTimeout,
   readyOfflineShell,
@@ -71,7 +72,7 @@ async function fromNairobi(page: Page) {
 
 async function listen(page: Page, step: Exercise, voices: VoicePackManifest, assisted = false) {
   const source = assisted ? 'study' : 'travel';
-  if (assisted) await click(page, 'Practicar con ayuda');
+  if (assisted) await startSlowListening(page);
   await click(page, 'Escuchar el mensaje');
   if (step.id === 'cape-sofia-listen') {
     await click(page, 'Pausar el mensaje');

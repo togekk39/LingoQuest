@@ -18,6 +18,7 @@ import type { APIRequestContext, Page } from '@playwright/test';
 import {
   capture,
   click,
+  startSlowListening,
   exact,
   expect,
   initialChapterTimeout,
@@ -405,7 +406,7 @@ test('Miami completes its exchange and a separate picnic without a network or sy
         const label = step.listeningButton ?? 'Escuchar el mensaje';
         const assisted = step.id === 'miami-ready-listen';
         const firstPlayback = (await heard()).length;
-        if (assisted) await click(page, 'Practicar con ayuda');
+        if (assisted) await startSlowListening(page);
         await click(page, label);
         await expect
           .poll(async () => (await checkpoint())?.listening, { timeout: 30_000 })

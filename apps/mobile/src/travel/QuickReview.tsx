@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Keyboard, Text, View } from 'react-native';
+import { BookOpen } from 'lucide-react-native';
 import type { FormalListeningPlayback, QuickReviewResponse } from '@lingoquest/offline-engine';
 import { api } from '../lib/api';
 import { useTheme } from '../theme';
@@ -331,7 +332,12 @@ export function QuickReview({
                     {review.transcriptText}
                   </Text>
                 ) : (
-                  <Button variant="ghost" disabled={busy} onPress={() => void act('transcript')}>
+                  <Button
+                    variant="ghost"
+                    icon={BookOpen}
+                    disabled={busy}
+                    onPress={() => void act('transcript')}
+                  >
                     Leer la transcripción
                   </Button>
                 ))}

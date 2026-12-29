@@ -319,10 +319,6 @@ test('the system fallback is opt-in and packaged examples still use the saved pl
       language: 'en-US',
       rate: 0.75,
     });
-  await click(page, 'Guardar configuración de voz');
-  await expect(
-    page.getByText('Configuración de voz guardada en este dispositivo.', { exact: true }),
-  ).toBeVisible();
   await click(page, 'Cerrar configuración');
   await click(page, 'Escuchar: Hi');
   await expect.poll(lastRate).toBe(0.75);
@@ -388,8 +384,6 @@ test('optional textbook references prefer recordings and use only opted-in local
   await fallback.click();
   await page.getByRole('radio', { name: /English US local/ }).click();
   await page.getByRole('radio', exact('Velocidad 0.75×')).click();
-  await click(page, 'Guardar configuración de voz');
-  await expect(page.getByText('Configuración de voz guardada en este dispositivo.')).toBeVisible();
   await click(page, 'Cerrar configuración');
   await openReference();
 
@@ -460,10 +454,6 @@ test('a missing formal grammar clip stays unavailable when system fallback is en
   expect(await calls()).toEqual([]);
   await click(page, 'Configuración de voz');
   await page.getByRole('switch', exact('Permitir voz del sistema como respaldo')).click();
-  await click(page, 'Guardar configuración de voz');
-  await expect(
-    page.getByText('Configuración de voz guardada en este dispositivo.', { exact: true }),
-  ).toBeVisible();
   await click(page, 'Cerrar configuración');
   await hello.click();
   await expect(page.getByText(/Audio no disponible/)).toBeVisible();
@@ -565,10 +555,9 @@ test('failed or cancelled assessment playback never records listening', async ({
   await readyOfflineShell(page, context);
   await openLessons(page);
   await click(page, 'Continuar');
+  await page.evaluate(() => ((window as any).__stimulusMode = 'fail'));
   await readPlazaExample(page, 'Hi');
   const heard = async () => !!(await state(page)).travel.active?.audioPlayed;
-  await page.evaluate(() => ((window as any).__stimulusMode = 'fail'));
-  await click(page, 'Escuchar el saludo de Sam');
   await expect(page.getByText(/^No pudimos reproducir el audio/)).toBeVisible();
   expect(await heard()).toBe(false);
   const events = () => page.evaluate(() => (window as any).__stimulusEvents);
@@ -578,16 +567,15 @@ test('failed or cancelled assessment playback never records listening', async ({
   await click(page, 'Configuración de voz');
   await page.getByRole('radio', exact('Velocidad 0.75×')).click();
   await page.getByRole('switch', exact('Permitir voz del sistema como respaldo')).click();
-  await click(page, 'Guardar configuración de voz');
-  await expect(page.getByText('Configuración de voz guardada en este dispositivo.')).toBeVisible();
   await click(page, 'Cerrar configuración');
   await expect(page.getByRole('button', exact('Velocidad de reproducción 0.75×'))).toBeVisible();
   expect(await heard()).toBe(false);
   await page.evaluate(() => {
     (window as any).__stimulusMode = 'play';
   });
-  await click(page, 'Comprobar mi comprensión');
-  await expect(page.getByText('1× · Velocidad normal')).toBeVisible();
+  await click(page, 'Velocidad de reproducción 0.75×');
+  await page.getByRole('radio', exact('Normal 1×')).click();
+  await expect(page.getByText('Práctica sin ayuda', { exact: true })).toBeVisible();
   await capture(page, 'phase-5d-d-independent-listening');
   await click(page, 'Escuchar el saludo de Sam');
   await expect.poll(heard).toBe(true);
@@ -657,10 +645,16 @@ test('voice settings are reachable and scrollable on a phone without horizontal 
   await enterApp(page);
   await page.getByRole('button', { name: 'Configuración', exact: true }).click();
   await page.getByRole('radio', { name: 'Velocidad 1.25×', exact: true }).click();
-  await page.getByRole('button', { name: 'Guardar configuración de voz', exact: true }).click();
-  await expect(
-    page.getByText('Configuración de voz guardada en este dispositivo.', { exact: true }),
-  ).toBeVisible();
+  await expect(page.getByRole('radio', exact('Velocidad 1.25×'))).toBeChecked();
+  const autoplay = page.getByRole(
+    'switch',
+    exact('Reproducir automáticamente diálogos y ejercicios de escucha'),
+  );
+  await autoplay.click();
+  await expect(autoplay).not.toBeChecked();
+  await expect
+    .poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('lq_setting:speech')!)))
+    .toMatchObject({ rate: 1.25, npcAutoplay: false });
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
   ).toBeTruthy();
@@ -793,13 +787,27 @@ test('slow listening completes normal practice with supported evidence', async (
   await openLessons(page);
   await click(page, 'Continuar');
   await readPlazaExample(page, 'Hi');
+  await expect
+    .poll(async () => (await state(page)).travel.active?.listening)
+    .toMatchObject({ mode: 'independent', rate: 1 });
+  await expect
+    .poll(() => page.evaluate(() => (window as any).__listeningEnds.at(-1)))
+    .toEqual({ rate: 1, pitch: true });
   await page.evaluate(() => {
     (window as any).__listeningEnds = [];
   });
-  await click(page, 'Practicar con ayuda');
-  await expect(page.getByRole('button', exact('Comprobar mi comprensión'))).toBeVisible();
-  await click(page, 'Velocidad de reproducción 0.75×');
-  await page.getByRole('radio', exact('Muy lenta 0.6×')).click();
+  expect(await page.evaluate(() => localStorage.getItem('lq_setting:speech'))).toBeNull();
+  await expect(page.getByRole('button', exact('Practicar con ayuda'))).toHaveCount(0);
+  await expect(page.getByText('1× · Velocidad normal')).toHaveCount(0);
+  await expect(page.getByText('Práctica sin ayuda', { exact: true })).toBeVisible();
+  await capture(page, 'first-listening');
+  await click(page, 'Velocidad de reproducción 1×');
+  const speeds = page.getByRole('radiogroup', exact('Velocidad de reproducción'));
+  await expect(speeds.getByRole('radio')).toHaveCount(5);
+  await expect(speeds.getByRole('radio', exact('Normal 1×'))).toBeChecked();
+  await speeds.getByRole('radio', exact('Muy lenta 0.6×')).click();
+  await expect(page.getByText('Práctica con ayuda', { exact: true })).toBeVisible();
+  expect((await state(page)).travel.active?.guidedListening).toBeUndefined();
   await capture(page, 'phase-5d-d-supported-listening');
   await click(page, 'Escuchar el saludo de Sam');
   await expect.poll(async () => (await state(page)).travel.active?.guidedListening).toBe(true);
@@ -813,7 +821,9 @@ test('slow listening completes normal practice with supported evidence', async (
       mode: 'supported',
       rate: 0.6,
     });
-  await expect(page.getByRole('button', exact('Comprobar mi comprensión'))).toHaveCount(0);
+  await click(page, 'Velocidad de reproducción 0.6×');
+  await page.getByRole('radio', exact('Normal 1×')).click();
+  await expect(page.getByText('Práctica con ayuda', { exact: true })).toBeVisible();
   await page
     .getByTestId('exercise-travel_hello_recognize')
     .getByRole('radio', exact('Hola'))

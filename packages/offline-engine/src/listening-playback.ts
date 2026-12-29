@@ -9,7 +9,7 @@ const listeningPlaybackFields = z
     runId: z.string().min(1).max(100),
     phrase: z.string().min(1).max(3000),
     mode: z.enum(['independent', 'supported']),
-    rate: z.union([z.literal(0.6), z.literal(0.75), z.literal(0.9), z.literal(1)]),
+    rate: z.union([z.literal(0.6), z.literal(0.75), z.literal(0.9), z.literal(1), z.literal(1.25)]),
   })
   .strict();
 
@@ -65,7 +65,8 @@ export function cardListeningItem(chapterId: string, cardNumber: number, phrase:
 }
 
 export function keepListeningPlayback(current?: ListeningPlayback, next?: ListeningPlayback) {
-  return current?.mode === 'supported' ? current : (next ?? current);
+  if (current?.mode === 'supported' && next?.mode === 'independent') return current;
+  return next ?? current;
 }
 
 export function matchesListeningRecording(

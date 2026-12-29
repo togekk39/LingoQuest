@@ -19,7 +19,7 @@ import {
 } from '../features/voicePlayback';
 import { PlaybackSpeedControl } from '../features/PlaybackSpeedControl';
 import { ListeningPlaybackControls } from '../features/ListeningPlaybackControls';
-import type { SupportedListeningRate } from '../features/tts/playbackRates';
+import type { PlaybackRate } from '../features/tts/playbackRates';
 import { getVoiceCharacterId } from '../../../../content/voice/registry';
 import { JournalLeaf, JournalPostcardFrame } from '../Journal';
 import { api, newId } from '../lib/api';
@@ -493,7 +493,7 @@ function ChapterQuestion({
   onPlay: (
     phrase: string,
     attemptScope: string,
-    rate?: SupportedListeningRate,
+    rate?: PlaybackRate,
   ) => Promise<AssessmentPlayback | undefined>;
   onStop: () => void;
   onSubmit: (
