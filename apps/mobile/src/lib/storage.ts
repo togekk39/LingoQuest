@@ -42,5 +42,7 @@ export async function keysRaw() {
   );
 }
 export async function removeRaw(keys: string[]) {
-  for (const key of keys) await (await db()).runAsync('DELETE FROM cache WHERE key=?', key);
+  if (!keys.length) return;
+  const placeholders = keys.map(() => '?').join(',');
+  await (await db()).runAsync(`DELETE FROM cache WHERE key IN (${placeholders})`, keys);
 }

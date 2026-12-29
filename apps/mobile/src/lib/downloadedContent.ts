@@ -1,19 +1,32 @@
 import type { ChapterPack } from '@lingoquest/course-pack';
 import { chapter, homeContentFromPack, installHomeContent } from '@lingoquest/offline-engine';
-import { getInstalledChapter } from './chapterPacks';
+import { getInstalledChapter, removeAllInstalledChapters } from './chapterPacks';
+import { restoreBundledCourse } from './coursePacks';
 
-export async function restoreDownloadedContent(): Promise<boolean> {
+let homeReady = true;
+
+export async function restoreDownloadedContent(manualDownload = false): Promise<boolean> {
   const pack = await getInstalledChapter('home');
   if (pack) await applyDownloadedContent(pack);
-  return true;
+  homeReady = !!pack || !manualDownload;
+  return homeReady;
 }
 
 export async function applyDownloadedContent(pack: ChapterPack): Promise<boolean> {
   const home = homeContentFromPack(pack);
   if (home?.audit && home.chapter.revision >= chapter.revision) installHomeContent(home);
-  return true;
+  if (home) homeReady = true;
+  return homeReady;
 }
 
 export async function removeDownloadedContent(_chapterId: string): Promise<boolean> {
-  return true;
+  return homeReady;
+}
+
+export async function clearDownloadedContent() {
+  await removeAllInstalledChapters();
+  await restoreBundledCourse();
+  installHomeContent();
+  homeReady = false;
+  return homeReady;
 }

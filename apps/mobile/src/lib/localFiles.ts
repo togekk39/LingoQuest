@@ -2,10 +2,12 @@ import { Platform } from 'react-native';
 import * as DocumentPicker from 'expo-document-picker';
 import * as Sharing from 'expo-sharing';
 import { Directory, File, Paths } from 'expo-file-system';
+import { StorageAccessFramework } from 'expo-file-system/legacy';
+import { MAX_BACKUP_BYTES } from '@lingoquest/offline-engine';
 
 export async function pickTextFile(
   label: string,
-  maxBytes = 8 * 1024 * 1024,
+  maxBytes = MAX_BACKUP_BYTES,
 ): Promise<string | null> {
   if (Platform.OS === 'web')
     return new Promise((resolve, reject) => {
@@ -65,7 +67,10 @@ export async function pickTextFile(
     }
   }
 }
-export async function saveTextFile(filename: string, text: string) {
+export async function saveTextFile(prefix: string, text: string) {
+  const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+  const name = `${prefix}-${timestamp}`;
+  const filename = `${name}.json`;
   if (Platform.OS === 'web') {
     const blob = new Blob([text], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -74,7 +79,22 @@ export async function saveTextFile(filename: string, text: string) {
     anchor.download = filename;
     anchor.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    return;
+    return 'Se inició la descarga del archivo JSON.';
+  }
+  if (Platform.OS === 'android') {
+    const storage = StorageAccessFramework;
+    try {
+      const folder = await storage.requestDirectoryPermissionsAsync();
+      if (!folder.granted) return null;
+      const uri = await storage.createFileAsync(folder.directoryUri, name, 'application/json');
+      await storage.writeAsStringAsync(uri, text);
+      if ((await storage.readAsStringAsync(uri)) !== text) throw new Error();
+      return 'Archivo JSON guardado en la carpeta elegida.';
+    } catch {
+      throw new Error(
+        'No pudimos guardar la copia. Elige una carpeta local con espacio disponible e inténtalo de nuevo.',
+      );
+    }
   }
   const directory = new Directory(Paths.cache, 'exports');
   directory.create({ idempotent: true, intermediates: true });
@@ -87,6 +107,7 @@ export async function saveTextFile(filename: string, text: string) {
       mimeType: 'application/json',
       dialogTitle: 'Guardar respaldo de LingoQuest',
     });
+    return 'Verifica que hayas guardado el archivo en tu dispositivo.';
   } finally {
     try {
       if (file.exists) file.delete();

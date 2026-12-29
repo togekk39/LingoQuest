@@ -386,7 +386,7 @@ export function TravelRoute({
   selected: Destination;
   onSelect: (id: string) => void;
   onStart: (id: string) => void;
-  onAdventure: () => void;
+  onAdventure?: () => void;
   onCountry: () => void;
   onPassport: () => void;
   onOpenChapter: (chapterId: string) => void;
@@ -509,7 +509,7 @@ export function TravelRoute({
           <Heading style={{ fontSize: 30 }}>{isHome ? chapter.title : selected.name}</Heading>
           <Label style={s.copy}>{selected.description}</Label>
           <Text style={s.rowTitle}>{selected.goals.join(' · ')}</Text>
-          {isHome && missions.length > 0 && (
+          {isHome && onAdventure && missions.length > 0 && (
             <>
               <Button icon={Compass} onPress={onAdventure}>
                 Comenzar mi aventura

@@ -56,9 +56,10 @@ import {
   setCurrentChapter,
   type ChapterDownloadProgress,
 } from './lib/chapterPacks';
-import { chapterMediaUri } from './lib/chapterStorage';
+import { chapterMediaUri, clearCurrentChapter } from './lib/chapterStorage';
 import {
   applyDownloadedContent,
+  clearDownloadedContent,
   removeDownloadedContent,
   restoreDownloadedContent,
 } from './lib/downloadedContent';
@@ -81,6 +82,30 @@ const tabs = [
   { id: 'Desafíos', icon: Trophy },
   { id: 'Perfil', icon: UserRound },
 ] as const;
+const resets = {
+  progress: {
+    title: '¿Borrar el progreso de todos los cursos?',
+    detail:
+      'Se borrarán las respuestas, los borradores, los repasos, los XP, la racha, el pasaporte, el diario y los resultados de desafíos. Conservarás tu perfil, tus preferencias y los cursos instalados. Solo podrás recuperar el progreso con un respaldo.',
+    confirm: 'Borrar todo el progreso',
+    success: 'Progreso borrado. Conservas tu perfil y tus cursos.',
+  },
+  courses: {
+    title: '¿Borrar todos los cursos descargados?',
+    detail:
+      'Se quitarán los cursos importados y todos los capítulos descargados, incluso La primera postal, con sus imágenes y audios. Conservarás tu perfil y tu progreso. Necesitarás internet para volver a descargar los capítulos.',
+    confirm: 'Borrar todas las descargas',
+    success: 'Cursos eliminados. Puedes volver a descargarlos desde el mapa.',
+  },
+  recovery: {
+    title: '¿Restablecer los datos locales?',
+    detail:
+      'Se borrarán tu perfil y el progreso de todos tus cursos en este dispositivo. Las descargas se conservan. Guarda una copia desde la pantalla anterior antes de continuar.',
+    confirm: 'Borrar progreso de este dispositivo',
+    success: 'Datos locales restablecidos.',
+  },
+};
+type ResetAction = keyof typeof resets;
 type Tab = (typeof tabs)[number]['id'];
 type Flow = 'placement' | 'speech' | 'reviews' | 'skills' | 'quick' | 'grammar' | 'textbook';
 type WelcomeChoice = 'adventure' | 'placement' | 'explore';
@@ -176,7 +201,9 @@ function AppContent({ onMotionPreference }: { onMotionPreference: (value: boolea
   const [flow, setFlow] = useState<Flow | null>(null);
   const [review, setReview] = useState<{ missionId?: string; chapterId?: string }>();
   const [settings, setSettings] = useState<'general' | 'voice' | null>(null);
-  const [recoveryReset, setRecoveryReset] = useState(false);
+  const [pendingReset, setPendingReset] = useState<ResetAction>();
+  const [resetBusy, setResetBusy] = useState(false);
+  const [resetError, setResetError] = useState('');
   const [welcome, setWelcome] = useState(false);
 
   const refresh = useCallback(async () => {
@@ -252,7 +279,8 @@ function AppContent({ onMotionPreference }: { onMotionPreference: (value: boolea
     void (async () => {
       try {
         const [current] = await Promise.all([getCurrentChapter(), getSpeechPreferences()]);
-        const ready = await restoreDownloadedContent();
+        const manualDownload = await localSettings.get('manualHomeDownload', false);
+        const ready = await restoreDownloadedContent(manualDownload);
         if (active) {
           setHomeReady(ready);
           setCurrentChapterId(current.id);
@@ -262,7 +290,9 @@ function AppContent({ onMotionPreference }: { onMotionPreference: (value: boolea
         await refresh();
         if (active) {
           const currentInstalled =
-            current.id === firstChapter.id || !!(await getInstalledChapter(current.id));
+            current.id === firstChapter.id
+              ? ready || !manualDownload
+              : !!(await getInstalledChapter(current.id));
           if (!active) return;
           if (currentInstalled) await prepareChapter(current.id, false);
           // Save an update for the next launch so an active lesson keeps its content.
@@ -361,6 +391,39 @@ function AppContent({ onMotionPreference }: { onMotionPreference: (value: boolea
     setOpenedChapter(undefined);
     setNotice('Recursos descargados eliminados. Tu progreso sigue guardado.');
     await refresh().catch((error) => setNotice(error.message));
+  }
+
+  function closeReset() {
+    if (resetBusy) return;
+    setPendingReset(undefined);
+    setResetError('');
+  }
+
+  async function confirmReset(action: ResetAction) {
+    if (resetBusy) return;
+    setResetBusy(true);
+    setResetError('');
+    try {
+      if (action === 'courses') {
+        await localSettings.set('manualHomeDownload', true);
+        setHomeReady(await clearDownloadedContent());
+      } else {
+        await clearCurrentChapter();
+        await localSettings.remove(storyGuideKey, 'skipPlayerNameFor');
+        await api(action === 'progress' ? '/v1/me/progress' : '/v1/me', undefined, 'DELETE');
+        setStoryGuideStage('done');
+      }
+      setCurrentChapterId(firstChapter.id);
+      setDestination(firstChapter.id);
+      await refresh().catch((failure) => setError(failure.message));
+      setPendingReset(undefined);
+      setNotice(resets[action].success);
+      if (action === 'recovery' && homeReady) setWelcome(true);
+    } catch {
+      setResetError('No pudimos completar el borrado. Vuelve a intentarlo.');
+    } finally {
+      setResetBusy(false);
+    }
   }
 
   function showChapterMap(id = firstChapter.id) {
@@ -920,8 +983,8 @@ function AppContent({ onMotionPreference }: { onMotionPreference: (value: boolea
                     void getRaw(OFFLINE_STATE_KEY)
                       .then(async (original) => {
                         if (!original) throw new Error('No hay datos guardados para conservar.');
-                        await saveTextFile('lingoquest-datos-anteriores.json', original);
-                        setNotice('Copia guardada.');
+                        const result = await saveTextFile('lingoquest-datos-anteriores', original);
+                        if (result) setNotice(result);
                       })
                       .catch((e) => setNotice(e.message));
                   }}
@@ -931,7 +994,10 @@ function AppContent({ onMotionPreference }: { onMotionPreference: (value: boolea
                 <Button onPress={() => void refresh().catch((e) => setError(e.message))}>
                   Intentar de nuevo
                 </Button>
-                <Button variant="ghost" onPress={() => setRecoveryReset(true)}>
+                <Button variant="danger" onPress={() => setPendingReset('courses')}>
+                  Borrar todos los cursos descargados
+                </Button>
+                <Button variant="ghost" onPress={() => setPendingReset('recovery')}>
                   Restablecer datos locales
                 </Button>
               </Card>
@@ -1037,7 +1103,7 @@ function AppContent({ onMotionPreference }: { onMotionPreference: (value: boolea
                   scroll.current?.scrollTo({ y: 0, animated: false });
                 }}
                 onStart={startMission}
-                onAdventure={startStory}
+                onAdventure={homeReady ? startStory : undefined}
                 onCountry={openOriginPicker}
                 onPassport={() => setPassport(true)}
                 onOpenChapter={openChapter}
@@ -1084,6 +1150,7 @@ function AppContent({ onMotionPreference }: { onMotionPreference: (value: boolea
                 progress={progress}
                 missionsCompleted={Object.keys(travel.completed).length}
                 onRefresh={refresh}
+                onReset={setPendingReset}
                 onNotice={setNotice}
                 onPlacement={startPlacement}
                 onLearningEvidence={() => setFlow('skills')}
@@ -1099,33 +1166,27 @@ function AppContent({ onMotionPreference }: { onMotionPreference: (value: boolea
         </View>
       </View>
       {originSheet}
-      <Sheet visible={recoveryReset} close={() => setRecoveryReset(false)} reduced={reducedMotion}>
-        <Heading>¿Restablecer los datos locales?</Heading>
-        <Label>
-          Se borrará el progreso de este dispositivo. Puedes guardar una copia desde la pantalla
-          anterior.
-        </Label>
-        <Button
-          variant="danger"
-          loading={loading}
-          onPress={() => {
-            setLoading(true);
-            void api('/v1/me', undefined, 'DELETE')
-              .then(refresh)
-              .then(() => {
-                setRecoveryReset(false);
-                setWelcome(true);
-              })
-              .catch((e) => setError(e.message))
-              .finally(() => setLoading(false));
-          }}
-        >
-          Borrar progreso de este dispositivo
-        </Button>
-        <Button variant="ghost" onPress={() => setRecoveryReset(false)}>
-          Conservar mis datos
-        </Button>
-      </Sheet>
+      {pendingReset && (
+        <Sheet visible close={closeReset} reduced={reducedMotion}>
+          <Heading>{resets[pendingReset].title}</Heading>
+          <Label>{resets[pendingReset].detail}</Label>
+          {!!resetError && (
+            <Text accessibilityRole="alert" style={{ color: C.red }}>
+              {resetError}
+            </Text>
+          )}
+          <Button
+            variant="danger"
+            loading={resetBusy}
+            onPress={() => void confirmReset(pendingReset)}
+          >
+            {resets[pendingReset].confirm}
+          </Button>
+          <Button variant="ghost" disabled={resetBusy} onPress={closeReset}>
+            Cancelar
+          </Button>
+        </Sheet>
+      )}
       {settingsSheet}
       {nameSheet}
     </SafeAreaView>
