@@ -155,7 +155,7 @@ export function TravelHome({
               />
               <View style={s.postcardTop}>
                 <JournalLeaf compact kind="stamp" style={s.postcardPlace}>
-                  <MapPin size={16} color="#304835" />
+                  <MapPin size={16} color={C.teal} />
                   <Text style={s.postcardPlaceText}>{next?.place ?? homeName(travel)}</Text>
                 </JournalLeaf>
                 <JournalStamp source={illustrations.expedition} size={49} rotation={9} />
@@ -894,7 +894,7 @@ function useStyles() {
       alignItems: 'center',
       gap: 5,
       flexShrink: 1,
-      paddingHorizontal: 9,
+      paddingHorizontal: 14,
       paddingVertical: 6,
       borderRadius: 5,
       backgroundColor: '#FFF0D7',
@@ -920,7 +920,7 @@ function useStyles() {
     },
     missionTitle: { color: C.ink, fontFamily: 'LoraBold', fontSize: 26, letterSpacing: -0.45 },
     missionBrief: { color: C.muted, fontFamily: 'Manrope', fontSize: 13 },
-    missionTime: { alignSelf: 'flex-start', padding: 8 },
+    missionTime: { alignSelf: 'flex-start', paddingVertical: 8, paddingHorizontal: 13 },
     missionTimeText: { color: C.ink, fontFamily: 'ManropeBold', fontSize: 12 },
     homeRoute: {
       backgroundColor: C.white,
@@ -936,7 +936,8 @@ function useStyles() {
       flexDirection: 'row',
       alignItems: 'center',
       gap: 5,
-      padding: 7,
+      paddingVertical: 7,
+      paddingHorizontal: 13,
       backgroundColor: C.paper,
       borderRadius: 7,
     },

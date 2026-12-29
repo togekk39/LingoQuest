@@ -13,6 +13,7 @@ import {
   type ViewStyle,
 } from 'react-native';
 import { Compass, Mountain, PencilLine } from 'lucide-react-native';
+import Svg, { Circle, Path } from 'react-native-svg';
 import { illustrations } from './travel/illustrations';
 import { useTheme } from './theme';
 import { paperTextures } from './paperTextures';
@@ -25,7 +26,7 @@ const postcardColor = '#FEF1DC';
 
 export function PaperGrain({ opacity = 0.11 }: { opacity?: number }) {
   const { mode } = useTheme();
-  if (mode !== 'light' || !grain) return null;
+  if (mode !== 'light') return null;
   return (
     <View pointerEvents="none" style={StyleSheet.absoluteFill}>
       <Image
@@ -74,7 +75,6 @@ function PaperEdges({
   const { mode, colors } = useTheme();
   const horizontal = kind === 'notebook' ? notebookEdge : postcardEdge;
   const vertical = kind === 'notebook' ? notebookSide : postcardSide;
-  if (!horizontal || !vertical) return null;
   const sides = edge ? [edge] : (Object.keys(edgeStyles) as Edge[]);
   return (
     <View pointerEvents="none" style={StyleSheet.absoluteFill}>
@@ -139,12 +139,70 @@ export function JournalStamp({
         { width: size, height: size, transform: [{ rotate: `${rotation}deg` }] },
       ]}
     >
-      {postagePaper && <Image accessible={false} source={postagePaper} style={styles.grain} />}
+      <Image accessible={false} source={postagePaper} style={styles.grain} />
       <View style={styles.postageVignette}>
         <Image accessible={false} source={source} style={styles.grain} resizeMode="cover" />
         <View style={[StyleSheet.absoluteFillObject, styles.stampInk]} />
       </View>
     </View>
+  );
+}
+
+export function JournalPostmark({ source }: { source?: ImageSourcePropType }) {
+  const { colors } = useTheme();
+  if (!source) return null;
+  return (
+    <View
+      pointerEvents="none"
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+      style={{ width: 88, height: 54, alignItems: 'flex-end', justifyContent: 'center' }}
+    >
+      <JournalStamp source={source} size={60} rotation={8} />
+      <Svg width={88} height={54} style={StyleSheet.absoluteFill} opacity={0.76}>
+        <Path
+          d="M1 22q6 -4 12 -1t11 -1 M1 27q6 -4 12 -1t10 -1 M1 32q6 -4 12 -1t10 -1 M1 37q6 -4 12 -1t11 -1"
+          fill="none"
+          stroke={colors.teal}
+          strokeWidth={1.4}
+        />
+        <Circle cx={38} cy={29} r={16} fill="none" stroke={colors.teal} strokeWidth={1.6} />
+        <Circle cx={38} cy={29} r={13} fill="none" stroke={colors.teal} strokeWidth={0.8} />
+        <Path d="M28 28L46 21L39 39L36 31L43 24L34 30Z" fill={colors.teal} />
+      </Svg>
+    </View>
+  );
+}
+
+const stripe = Array.from({ length: 10 }, (_, i) => `M${32 * i} 5l5 -5h10l-5 5Z`).join('');
+
+function AirmailStripe() {
+  const { colors } = useTheme();
+  return (
+    <View pointerEvents="none" style={{ marginHorizontal: 6, opacity: 0.8 }}>
+      <Svg width="100%" height={4} viewBox="0 0 320 5" preserveAspectRatio="none">
+        <Path d={stripe} fill={colors.coral} />
+        <Path d={stripe} fill={colors.teal} translateX={16} />
+      </Svg>
+    </View>
+  );
+}
+
+export function AirmailCard({ children }: { children: React.ReactNode }) {
+  const { colors, mode } = useTheme();
+  return (
+    <JournalLeaf
+      compact
+      style={{
+        backgroundColor: mode === 'light' ? postcardColor : colors.mint,
+        paddingVertical: 3,
+      }}
+    >
+      <PaperGrain opacity={0.32} />
+      <AirmailStripe />
+      <View style={{ paddingHorizontal: 12, paddingVertical: 9, gap: 2 }}>{children}</View>
+      <AirmailStripe />
+    </JournalLeaf>
   );
 }
 
@@ -293,17 +351,15 @@ export function JournalLeaf({
       ]}
     >
       {kind === 'stamp' ? (
-        postagePaper && (
-          <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-            <Image
-              accessible={false}
-              source={postagePaper}
-              tintColor={mode === 'light' ? undefined : colors.mint}
-              style={styles.grain}
-              resizeMode="stretch"
-            />
-          </View>
-        )
+        <View pointerEvents="none" style={styles.stampPaper}>
+          <Image
+            accessible={false}
+            source={postagePaper}
+            tintColor={mode === 'light' ? undefined : colors.mint}
+            style={styles.grain}
+            resizeMode="stretch"
+          />
+        </View>
       ) : (
         <PaperEdges kind={kind} tint={backgroundColor} />
       )}
@@ -395,6 +451,7 @@ const styles = StyleSheet.create({
   },
   compactLeaf: { padding: 0, gap: 0, ...paperShadow(2, 6) },
   stampLeaf: { backgroundColor: 'transparent', boxShadow: 'none', elevation: 0 },
+  stampPaper: { position: 'absolute', top: -1, bottom: -1, left: '-6%', right: '-6%', zIndex: -1 },
   paperInput: { backgroundColor: 'transparent', borderRadius: 4, borderWidth: 0 },
   paperInputWeb: { zIndex: 1, outlineOffset: -4 },
   spread: { gap: 0 },

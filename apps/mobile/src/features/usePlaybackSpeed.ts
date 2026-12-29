@@ -15,6 +15,8 @@ export type PlaybackSpeed = {
 };
 
 let savedRate: PlaybackRate = DEFAULT_PLAYBACK_RATE;
+let pending: SpeechPreferences | undefined;
+let writes = Promise.resolve();
 const listeners = new Set<(rate: PlaybackRate) => void>();
 let revision = 0;
 
@@ -24,20 +26,29 @@ function publishRate(rate: PlaybackRate) {
   listeners.forEach((listener) => listener(rate));
 }
 
-export async function getSpeechPreferences() {
+export async function getSpeechPreferences(): Promise<SpeechPreferences> {
+  if (pending) return pending;
   const ticket = revision;
   const preferences = normalizeSpeechPreferences(
     await localSettings.get<unknown>('speech', DEFAULT_SPEECH_PREFERENCES),
   );
+  if (ticket !== revision) return getSpeechPreferences();
   const rate = preferences.rate ?? DEFAULT_PLAYBACK_RATE;
-  if (ticket === revision && rate !== savedRate) publishRate(rate);
-  return { ...preferences, rate: savedRate };
+  if (rate !== savedRate) publishRate(rate);
+  return preferences;
 }
 
 export async function saveSpeechPreferences(value: SpeechPreferences) {
   const preferences = normalizeSpeechPreferences(value);
-  await localSettings.set('speech', preferences);
+  pending = preferences;
   publishRate(preferences.rate ?? DEFAULT_PLAYBACK_RATE);
+  const write = writes.then(() => localSettings.set('speech', preferences));
+  writes = write.catch(() => {});
+  try {
+    await write;
+  } finally {
+    if (pending === preferences) pending = undefined;
+  }
 }
 
 export function usePlaybackSpeed(activityKey: string, restart: (rate: PlaybackRate) => void) {

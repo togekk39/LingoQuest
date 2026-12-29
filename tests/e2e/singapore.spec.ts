@@ -22,6 +22,7 @@ import {
   expect,
   readyOfflineShell,
   click,
+  startSlowListening,
   exact,
   state,
   initialChapterTimeout,
@@ -684,7 +685,7 @@ for (const transcript of [false, true])
             assessment: true,
             context: recording.context,
           })!;
-          await click(page, 'Practicar con ayuda');
+          await startSlowListening(page);
           await click(page, step.listeningButton!);
           await expect
             .poll(async () => (await checkpoint()).listening, { timeout: 55000 })

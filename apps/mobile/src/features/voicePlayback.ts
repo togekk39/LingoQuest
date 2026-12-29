@@ -8,12 +8,7 @@ import { audioClips } from '../travel/audioClips';
 import { useClipPlayer } from '../travel/useClipPlayer';
 import { getVoiceProfile } from '../../../../content/voice/registry';
 import { getOfflineVoices, playDeviceSpeech, stopDeviceSpeech } from './tts/deviceSpeech';
-import {
-  DEFAULT_PLAYBACK_RATE,
-  supportedListeningRate,
-  type PlaybackRate,
-  type SupportedListeningRate,
-} from './tts/playbackRates';
+import { DEFAULT_PLAYBACK_RATE, type PlaybackRate } from './tts/playbackRates';
 import type { SpeechPreferences } from './tts/types';
 import { getSpeechPreferences, usePlaybackSpeed } from './usePlaybackSpeed';
 
@@ -256,7 +251,7 @@ export function useVoicePlayback(chapterId = 'home', activityId?: string | numbe
           const assessment = cue.purpose === 'assessment';
           const rate = assessment
             ? options?.listening === 'supported'
-              ? supportedListeningRate(options.rate ?? savedRate)
+              ? (options.rate ?? savedRate)
               : 1
             : (options?.rate ?? cue.rate ?? localRate ?? savedRate);
           if (cue.purpose === 'personal-introduction') {
@@ -404,10 +399,7 @@ export function useVoicePlayback(chapterId = 'home', activityId?: string | numbe
     [chapterId, player, selectedRate],
   );
   const playAssessment = useCallback(
-    async (
-      item: ListeningItem,
-      rate?: SupportedListeningRate,
-    ): Promise<AssessmentPlayback | undefined> => {
+    async (item: ListeningItem, rate?: PlaybackRate): Promise<AssessmentPlayback | undefined> => {
       const appState = AppState.currentState;
       if (item.chapterId !== chapterId || appState === 'background' || appState === 'inactive')
         return;
@@ -434,7 +426,7 @@ export function useVoicePlayback(chapterId = 'home', activityId?: string | numbe
         revision: source.revision,
         digest: source.digest,
         mode: rate === undefined ? 'independent' : 'supported',
-        rate: supportedListeningRate(result.rate),
+        rate: result.rate,
         runId: newId(),
       };
       rememberListeningPlayback(item, proof);

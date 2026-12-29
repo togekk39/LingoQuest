@@ -17,7 +17,7 @@ import { ArrowLeft, ArrowRight, Settings2, Volume2, X } from 'lucide-react-nativ
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useKeyboardOverlap } from './useKeyboardOverlap';
 import { MotionEntrance, MotionPressable } from '../motion';
-import { ProgressBar } from '../ui';
+import { ButtonKeyline, ProgressBar } from '../ui';
 import { JournalLeaf, PaperEdge, PaperGrain } from '../Journal';
 
 export const InputViewportContext = createContext<{
@@ -69,11 +69,18 @@ export function Action({
         secondary ? f.actionSecondary : f.actionPrimary,
         journal && f.journalAction,
         clay && { backgroundColor: disabled ? '#AA6350' : palette.accent },
+        journal &&
+          !pressed &&
+          !disabled &&
+          !busy && {
+            boxShadow: secondary ? `0px 2px 0px ${palette.line}` : '0px 2px 0px #61261A',
+          },
         (disabled || busy) && !clay && { opacity: 0.48 },
         pressed && { opacity: 0.8 },
         style,
       ]}
     >
+      {journal && !secondary && <ButtonKeyline />}
       {busy ? (
         <ActivityIndicator color={secondary ? palette.teal : 'white'} />
       ) : (
@@ -446,8 +453,10 @@ export function useFeatureStyles() {
       height: 44,
       alignItems: 'center',
       justifyContent: 'center',
-      borderWidth: 0,
-      borderRadius: 13,
+      borderWidth: 1,
+      borderColor: palette.line,
+      borderRadius: 10,
+      boxShadow: `0px 2px 0px ${palette.line}`,
       backgroundColor: palette.mint,
     },
     journalTitle: {
@@ -494,7 +503,7 @@ export function useFeatureStyles() {
       borderBottomWidth: 4,
       borderBottomColor: '#61261A',
     },
-    journalAction: { borderRadius: 17, borderBottomWidth: 0, minHeight: 49, paddingVertical: 9 },
+    journalAction: { borderRadius: 10, borderBottomWidth: 1, minHeight: 49, paddingVertical: 9 },
     journalActionText: { fontFamily: 'LoraBold', fontWeight: 'normal', fontSize: 17 },
     actionSecondary: {
       borderWidth: 1,
