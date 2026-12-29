@@ -94,6 +94,10 @@ export function deleteVoiceAssets(digests: Iterable<string>) {
   });
 }
 
+export function clearVoiceAssets() {
+  return changeStore(audioStore, (store) => store.clear());
+}
+
 async function listStrings(storeName: string) {
   const db = await openDatabase();
   return new Promise<string[]>((resolve, reject) => {

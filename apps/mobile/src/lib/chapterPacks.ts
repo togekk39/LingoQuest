@@ -35,6 +35,7 @@ import {
   writeCurrentChapter,
 } from './chapterStorage';
 import {
+  clearChapterVoicePacks,
   collectUnusedVoiceAssets,
   readChapterVoicePack,
   recoverVoiceStorage,
@@ -534,8 +535,14 @@ export function removeInstalledChapter(id: string): Promise<void> {
 export function removeAllInstalledChapters() {
   if (clearing) return clearing;
   const pending = [...downloads.values()].map(({ operation }) => operation);
+  for (const id of downloads.keys()) cancelChapterDownload(id);
   clearing = Promise.allSettled([...pending, ...removals.values()])
-    .then(clearChapterPacks)
+    .then(() =>
+      lockVoiceStorage(async () => {
+        await clearChapterPacks();
+        await clearChapterVoicePacks();
+      }),
+    )
     .finally(() => {
       lastRead = undefined;
       clearing = undefined;

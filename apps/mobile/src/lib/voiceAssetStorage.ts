@@ -56,6 +56,11 @@ export async function deleteVoiceAssets(digests: Iterable<string>) {
   }
 }
 
+export async function clearVoiceAssets() {
+  const root = directory();
+  if (root.exists) root.delete();
+}
+
 export async function listVoiceAssets() {
   const root = directory();
   const digests: string[] = [];
