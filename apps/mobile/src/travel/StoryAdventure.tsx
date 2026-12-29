@@ -802,6 +802,19 @@ export function StoryAdventure({
               </Text>
             </View>
           )}
+          {chapter.id === 'home' &&
+            chapter.studySnapshots &&
+            !dialogue &&
+            !encounter &&
+            quests.some((q) => q.id === 'review-bag' && q.status === 'active') && (
+              <StoryButton
+                id="story-bag-review"
+                label="Repasar para recibir mi sello"
+                primary
+                disabled={locked}
+                onPress={() => void perform(() => onReview('bag'))}
+              />
+            )}
           <View testID="story-quests" style={s.group}>
             <Pressable
               ref={guideStep === 'quests' ? setGuideAnchor : undefined}

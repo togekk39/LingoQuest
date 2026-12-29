@@ -1,4 +1,4 @@
-import { plazaOpening, plazaStoryRevision, luzWelcome, luzReply } from './plaza-lesson';
+import { plazaOpening, luzWelcome, luzReply } from './plaza-lesson';
 import { chapter } from './travel-content';
 import type { StoryDefinition, StoryDialogue, StoryEncounter } from './story';
 
@@ -55,7 +55,7 @@ const showPlazaPostcard = {
 
 export const chapterStory = {
   id: chapter.id,
-  revision: plazaStoryRevision,
+  revision: 7,
   initialSceneId: 'plaza',
   npcs: [
     { id: 'sam', name: 'Sam', role: 'Viajero que busca la parada del bus de las ocho' },
@@ -157,8 +157,7 @@ export const chapterStory = {
       id: 'review-bag',
       title: 'Otro día en objetos perdidos',
       kind: 'review',
-      description:
-        'Practica con otro mensaje cuando quieras recordar cómo identificar una mochila.',
+      description: 'Resuelve un repaso de la mochila para recibir el sello de tu pasaporte.',
       requires: [returnedBag],
       reviewMissionId: 'bag',
       goals: [
@@ -422,7 +421,7 @@ export const chapterStory = {
     {
       id: 'sam-after-introduction',
       npcId: 'sam',
-      text: 'Toma mi boleto. El bus sale a las ocho. Busca el mismo árbol en el cartel del parque.',
+      text: 'Sam necesita encontrar la parada del bus. Mira su boleto. Busca el mismo árbol en el cartel del parque.',
       line: {
         en: 'Can you help me find the bus stop?',
         es: '¿Me ayudas a encontrar la parada del bus?',
@@ -569,7 +568,7 @@ export const chapterStory = {
     {
       id: 'sam-directions',
       npcId: 'sam',
-      text: 'Ya llegué al parque. ¿Me dices dónde queda la parada para avisarle a otro pasajero?',
+      text: 'Sam quiere saber dónde está la parada. Busca la señal del árbol y mira su boleto con él.',
       line: { en: 'Where is the bus stop?', es: '¿Dónde está la parada de bus?' },
       choices: [
         {
@@ -589,7 +588,7 @@ export const chapterStory = {
     {
       id: 'sam-found-stop',
       npcId: 'sam',
-      text: '¡Gracias! Ya puedo explicar dónde queda la parada. Un momento… ¿dónde dejé mi mochila?',
+      text: '¡Sam no encuentra su mochila! Ayúdalo a buscarla.',
       line: { en: 'My bag!', es: '¡Mi mochila!' },
       choices: [
         {
@@ -755,7 +754,7 @@ export const chapterStory = {
     {
       id: 'red-bag',
       npcId: 'luz',
-      text: 'La mochila roja es mía. Se queda conmigo en el mostrador.',
+      text: 'La roja es mía y se queda aquí. Revisa la pista de Sam y prueba con la mochila azul.',
       line: { en: 'It’s red.', es: 'Es roja.' },
       choices: [],
     },
@@ -1025,7 +1024,7 @@ const foundationDialogues: readonly StoryDialogue[] = [
   {
     id: 'sam-departure-foundation',
     npcId: 'sam',
-    text: 'Gracias por devolverme la mochila. Si tienes un momento, acompáñame a la biblioteca del barrio. Allí puedes ayudar a otra persona con lo que practicamos.',
+    text: '¡Gracias por devolverme la mochila! Guarda mi postal y completa el repaso de la mochila para recibir tu sello. La práctica de la biblioteca es opcional.',
     choices: [openTransferFoundation],
   },
 ];
@@ -1048,7 +1047,7 @@ const foundationEncounters: readonly StoryEncounter[] = [
 
 export const homeFoundationStory = {
   ...chapterStory,
-  revision: plazaStoryRevision,
+  revision: 7,
   repairPhrases: [
     {
       kind: 'repeat',

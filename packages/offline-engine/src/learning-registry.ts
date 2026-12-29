@@ -7,8 +7,10 @@ import {
   chapterPatterns,
   homeLocalTeaching,
   homeTargets,
+  routeWords,
   sharedNameQuestion,
   homeTeaching,
+  previousRouteTeaching,
   travelCards,
 } from '../../../content/source/prerequisites/published-travel';
 import { textbookPatterns } from '../../../content/source/prerequisites/textbook-patterns';
@@ -82,7 +84,7 @@ for (const [word, id] of Object.entries(greetingLexemes)) {
     prerequisiteIds: [],
   });
 }
-for (const target of [...homeTargets, sharedNameQuestion, ...earlyTravel.targets]) {
+for (const target of [...homeTargets, ...routeWords, sharedNameQuestion, ...earlyTravel.targets]) {
   const labelEs = 'senseEs' in target ? target.senseEs : target.descriptionEs;
   registered.set(target.id, {
     id: target.id,
@@ -293,6 +295,8 @@ export function exerciseEvidenceTargets(
       greetingLexemes.hi,
       transcript ? 'vocabulary_recognition' : 'listening',
     );
+  if (transcript && (id === 'travel_bus_dictation' || id === 'travel_bus_listen'))
+    return id === 'travel_bus_listen' ? [target('home.stop', 'reading')] : [];
   if (Object.hasOwn(homeAuditoryExercises, id))
     return [target(homeAuditoryExercises[id], 'listening')];
   if (Object.hasOwn(homeOptionalTargets, id)) return [homeOptionalTargets[id]];
@@ -362,8 +366,13 @@ export function homeTeachingEvidenceTargets(stepId: string, word?: string) {
     return [target(homeAuditoryExercises[stepId], 'listening')];
   if (Object.hasOwn(homeDialogueTeaching, stepId))
     return introducedTargets(homeDialogueTeaching[stepId].map(({ id }) => id));
-  if (!Object.hasOwn(homeTeaching, stepId)) return [];
-  const { teaches } = homeTeaching[stepId as keyof typeof homeTeaching];
+  const teaching = Object.hasOwn(homeTeaching, stepId)
+    ? homeTeaching[stepId as keyof typeof homeTeaching]
+    : Object.hasOwn(previousRouteTeaching, stepId)
+      ? previousRouteTeaching[stepId as keyof typeof previousRouteTeaching]
+      : undefined;
+  if (!teaching) return [];
+  const { teaches } = teaching;
   const normalize = (value: string) => value.normalize('NFC').toLowerCase().replace(/[’‘]/g, "'");
   const shown = teaches.filter(
     ({ form }) => !word || (form && normalize(form) === normalize(word)),

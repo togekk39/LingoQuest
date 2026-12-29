@@ -10,9 +10,9 @@ import {
   personalIntroduction,
   plazaReviewSteps,
   plazaSteps,
-  plazaRevision,
   plazaSuccess,
 } from './plaza-lesson';
+import { ticketSteps, mapSteps, reverseSteps, bagSteps } from './plaza-route';
 import type { ScenarioDefinition, ScenarioTurn } from './scenario';
 
 interface TravelStoryPrompt {
@@ -227,9 +227,28 @@ function adjacentLocation(subjects: string[], reference: string) {
   };
 }
 
+function parkLocation() {
+  const named = adjacentLocation(['The park is', "The park's"], 'the bus stop');
+  const implied = adjacentLocation(['It is', "It's"], 'the bus stop');
+  return {
+    ...named,
+    communicationOnly: {
+      answers: [
+        ...new Set([
+          ...named.communicationOnly.answers,
+          ...implied.acceptedAnswers,
+          ...implied.communicationOnly.answers,
+        ]),
+      ],
+      feedbackEs:
+        'Se entiende la ubicación. Para describir el parque por su nombre, empieza con The park y agrega is y la ubicación.',
+    },
+  };
+}
+
 export const chapter: TravelChapter = {
   ...homeChapterDetails,
-  revision: plazaRevision,
+  revision: 14,
   missions: [
     {
       id: 'hello',
@@ -293,8 +312,8 @@ export const chapter: TravelChapter = {
       title: 'El bus de las ocho',
       place: 'La parada',
       objective: 'Escucha a Sam y explícale dónde tomar el bus.',
-      minutes: [7, 10],
-      success: 'Sam ya sabe dónde se toma el bus. Ahora recuerda que dejó su mochila en el banco.',
+      minutes: [10, 15],
+      success: 'Ya puedes preguntar por la parada y explicar cómo llegar.',
       vocabulary: [
         {
           term: 'bus stop',
@@ -332,41 +351,14 @@ export const chapter: TravelChapter = {
           id: 'bus_sam',
           type: 'dialogue',
           speaker: 'Sam',
-          text: 'Mi bus sale a las ocho y no conozco el barrio. ¿Me ayudas a ubicar la parada?',
-          line: { en: 'Where is the bus stop?', es: '¿Dónde está la parada de bus?' },
+          text: '¿Me ayudas a encontrar la parada? Mira el árbol del boleto y compáralo con el mapa.',
         },
-        {
-          id: 'bus_teach',
-          type: 'teach',
-          presentation: 'question-answer',
-          title: 'Ubicar un lugar',
-          text: 'En «Where is the bus stop?», is va antes del lugar que buscas. Para pedir ayuda, puedes decir «Can you help me?», que significa «¿Me puedes ayudar?». Sam dice «Can you help me find the bus stop?» para pedir ayuda con la parada. En la respuesta, it se refiere a la parada. It’s es la forma corta de It is. Next to significa «junto a». Usa the cuando las dos personas saben de qué lugar hablan.',
-          examples: [
-            { en: 'Where is the bus stop?', es: '¿Dónde está la parada de bus?' },
-            { en: 'It’s next to the park.', es: 'Está junto al parque.' },
-          ],
-          patterns: [
-            {
-              parts: [
-                { text: 'Where', role: 'Palabra interrogativa' },
-                { text: 'is', role: 'Verbo' },
-                { text: 'the bus stop?', role: 'Sujeto' },
-              ],
-              es: '¿Dónde está la parada de bus?',
-            },
-            {
-              parts: [
-                { text: 'It’s', role: 'Sujeto y verbo' },
-                { text: 'next to the park.', role: 'Ubicación' },
-              ],
-              es: 'Está junto al parque.',
-            },
-          ],
-        },
+        ...ticketSteps,
         {
           id: 'travel_bus_listen',
+          hint: 'Presta atención a las dos palabras del final.',
           type: 'exercise',
-          situation: 'Vuelve a escuchar la pregunta de Sam y señala el lugar que busca.',
+          situation: 'Escucha a Sam y señala el lugar que busca.',
           audio: 'Where is the bus stop?',
           transcript: 'Where is the bus stop?',
           exercise: {
@@ -395,6 +387,7 @@ export const chapter: TravelChapter = {
             },
           },
         },
+        ...mapSteps,
         {
           id: 'travel_bus_direction',
           type: 'exercise',
@@ -409,10 +402,9 @@ export const chapter: TravelChapter = {
             skillId: 'grammar.be_it_they',
             dimension: 'grammar_understanding',
             difficulty: 1,
-            tokens: ['park', 'It’s', 'to', 'the', 'next'],
+            tokens: ['park', 'It’s', 'next to', 'the'],
             acceptedAnswers: ["It's next to the park."],
-            feedbackEs:
-              'It’s next to the park. Next siempre va antes de to en la expresión next to.',
+            feedbackEs: 'It’s next to the park. Mantén juntas las dos palabras de next to.',
             learning: {
               conceptId: 'place-location',
               skill: 'grammar',
@@ -425,6 +417,7 @@ export const chapter: TravelChapter = {
         },
         {
           id: 'travel_bus_dictation',
+          hint: 'Escucha de nuevo. Empieza por el lugar del que hablan y luego indica qué tiene al lado.',
           type: 'exercise',
           situation:
             'Escucha la grabación con la indicación de Luz. Anótala para que Sam pueda consultarla.',
@@ -446,21 +439,20 @@ export const chapter: TravelChapter = {
               skill: 'listening',
               evidence: 'understanding',
               contextId: 'bus-map',
-              guided: true,
               errors: ['subject_omission', 'be_omission', 'preposition', 'article'],
             },
           },
         },
         {
           id: 'travel_bus_ask',
+          hint: 'Empieza con la palabra para «dónde». Pon el verbo antes del lugar.',
           type: 'exercise',
           situation:
             'Imagina que otro pasajero necesita preguntar por la parada. Escribe la pregunta de memoria.',
           exercise: {
             id: 'travel_bus_ask',
             type: 'short_text',
-            promptEs:
-              'Pregunta en inglés dónde está la parada de bus. Para practicar la forma de la lección, empieza con where y usa una forma de be antes del lugar, sin otro verbo.',
+            promptEs: 'Pregunta en inglés dónde está la parada de bus. Usa una pregunta directa.',
             skillId: 'grammar.be_questions',
             dimension: 'grammar_production',
             difficulty: 2,
@@ -477,8 +469,10 @@ export const chapter: TravelChapter = {
             },
           },
         },
+        ...reverseSteps,
         {
           id: 'travel_bus_transfer',
+          hint: 'Empieza por el parque y usa la expresión de dos palabras para «junto a».',
           type: 'exercise',
           situation:
             'Alguien que ya está en la parada quiere encontrar el parque. Esta vez la parada es el punto de referencia.',
@@ -488,11 +482,11 @@ export const chapter: TravelChapter = {
             id: 'travel_bus_transfer',
             type: 'short_text',
             promptEs:
-              'Indica en inglés que el parque está junto a la parada de bus. Para practicar, escribe el sujeto y be, seguidos de la expresión de dos palabras con next que significa «junto a».',
+              'Describe el parque en inglés. Nombra primero el parque y di que está junto a la parada de bus.',
             skillId: 'grammar.be_it_they',
             dimension: 'grammar_production',
             difficulty: 2,
-            ...adjacentLocation(['The park is', "The park's", 'It is', "It's"], 'the bus stop'),
+            ...parkLocation(),
             feedbackEs:
               'Ahora el lugar que buscas es the park. The park is next to the bus stop usa la parada para ubicarlo.',
             learning: {
@@ -518,7 +512,7 @@ export const chapter: TravelChapter = {
           id: 'bus_lost',
           type: 'dialogue',
           speaker: 'Sam',
-          text: 'Ya sé dónde se toma el bus. Un momento… dejé mi mochila en el banco.',
+          text: '¡Sam no encuentra su mochila! Vuelve con él para decidir dónde buscar.',
           line: { en: 'My bag!', es: '¡Mi mochila!' },
         },
       ],
@@ -528,9 +522,8 @@ export const chapter: TravelChapter = {
       title: 'Una mochila y una postal',
       place: 'Objetos perdidos',
       objective: 'Describe la mochila correcta para devolvérsela a Sam.',
-      minutes: [7, 11],
-      success:
-        'La mochila vuelve con Sam. Dentro llevaba una postal en blanco. Te la regala para que escribas el primer recuerdo de tu propio viaje.',
+      minutes: [10, 15],
+      success: 'Ya puedes reconocer la mochila de Sam y describir su color.',
       vocabulary: [
         {
           term: 'bag',
@@ -570,48 +563,13 @@ export const chapter: TravelChapter = {
         {
           id: 'bag_luz',
           type: 'dialogue',
-          speaker: 'Sam',
-          text: 'Hay dos mochilas en el mostrador. Te dejo este mensaje para que puedas reconocer la mía.',
-          line: { en: 'My bag is blue.', es: 'Mi mochila es azul.' },
+          speaker: 'Luz',
+          text: 'Tenemos dos mochilas. Vamos a leer las pistas de cada una antes de entregársela a Sam.',
         },
-        {
-          id: 'bag_teach',
-          type: 'teach',
-          title: 'Describir con colores',
-          text: 'Antes de leer la nota, recuerda que «My name is…» significa «Me llamo…» y va seguido del nombre de quien escribe. My bag es «mi mochila». Usa my delante del nombre del objeto para decir que algo es tuyo. En My bag is blue, is une la mochila con su color. Si ya sabemos qué objeto describes, puedes decir It is blue o la forma corta It’s blue. Para nombrar un objeto conocido, usa the, como en the bag («la mochila»).',
-          examples: [
-            { en: 'My bag is blue.', es: 'Mi mochila es azul.' },
-            { en: 'a blue bag', es: 'una mochila azul' },
-            { en: 'It’s red.', es: 'Es roja.' },
-          ],
-          patterns: [
-            {
-              parts: [
-                { text: 'My bag', role: 'Sujeto' },
-                { text: 'is', role: 'Verbo' },
-                { text: 'blue.', role: 'Color' },
-              ],
-              es: 'Mi mochila es azul.',
-            },
-            {
-              parts: [
-                { text: 'a', role: 'Artículo' },
-                { text: 'blue', role: 'Color' },
-                { text: 'bag', role: 'Objeto' },
-              ],
-              es: 'una mochila azul',
-            },
-            {
-              parts: [
-                { text: 'It’s', role: 'Sujeto y verbo' },
-                { text: 'red.', role: 'Color' },
-              ],
-              es: 'Es roja.',
-            },
-          ],
-        },
+        ...bagSteps,
         {
           id: 'travel_bag_read',
+          hint: 'Busca en la nota el color que va después de is.',
           type: 'exercise',
           situation:
             'Luz necesita saber qué mochila devolver. Lee el mensaje y elige la descripción.',
@@ -641,9 +599,9 @@ export const chapter: TravelChapter = {
         },
         {
           id: 'travel_bag_owner',
+          hint: 'Lee el nombre de quien escribe la nota. My se refiere a esa persona.',
           type: 'exercise',
-          situation:
-            'Antes de mover las mochilas, revisa el otro mensaje del mostrador para saber de quién es la roja.',
+          situation: 'Lee la segunda nota del mostrador antes de mover las mochilas.',
           exercise: {
             id: 'travel_bag_owner',
             type: 'single_choice',
@@ -671,13 +629,12 @@ export const chapter: TravelChapter = {
         {
           id: 'travel_bag_write',
           type: 'exercise',
-          situation: 'Confirma por escrito el color para que Sam sepa que encontraste su mochila.',
-          hint: 'Puedes empezar con «It’s» o «The bag is».',
+          situation: 'Sam te pregunta por su mochila. Confirma el color con una oración completa.',
+          hint: 'Puedes empezar con It o nombrar la mochila. Después agrega el verbo y el color.',
           exercise: {
             id: 'travel_bag_write',
             type: 'short_text',
-            promptEs:
-              'Escribe «Es azul» en inglés. Usa un sujeto, una forma de be y después el color.',
+            promptEs: 'Escribe «Es azul» en inglés. Usa una oración completa.',
             skillId: 'grammar.be_it_they',
             dimension: 'grammar_production',
             difficulty: 1,
@@ -718,14 +675,14 @@ export const chapter: TravelChapter = {
         },
         {
           id: 'travel_bag_transfer',
+          hint: 'Puedes usar It para referirte a la mochila. Recuerda el verbo antes del color.',
           type: 'exercise',
           situation:
             'Una persona de otro puesto te pregunta por la mochila de Luz. Esta vez necesitas confirmar el color de la otra mochila.',
           exercise: {
             id: 'travel_bag_transfer',
             type: 'short_text',
-            promptEs:
-              'Di en inglés de qué color es la mochila de Luz. Para practicar, escribe un sujeto, una forma de be y después el color.',
+            promptEs: 'Di en inglés que es roja. Usa una oración completa.',
             skillId: 'grammar.be_it_they',
             dimension: 'grammar_production',
             difficulty: 2,
@@ -756,7 +713,7 @@ export const chapter: TravelChapter = {
         {
           id: 'bag_speak',
           type: 'speak',
-          text: 'Dile a la otra persona que la mochila de Luz es roja. Usa un sujeto, una forma de be y el color.',
+          text: 'Practica cómo decir que la mochila de Luz es roja. Si quieres, sigue sin micrófono.',
           phrase: 'It’s red.',
           acceptedPhrases: redBagAnswers,
           learning: {
@@ -771,7 +728,7 @@ export const chapter: TravelChapter = {
           id: 'bag_postcard',
           type: 'dialogue',
           speaker: 'QuestBuddy',
-          text: 'Sam recupera su mochila y te deja una postal. Escribe en ella tu primer recuerdo: ya usaste inglés para ayudar a alguien.',
+          text: 'Ya sabes identificar la mochila. Al entregársela a Sam en la aventura, recibirás una postal.',
         },
       ],
     },
@@ -1007,34 +964,18 @@ export const travelPracticeSteps: TravelExerciseStep[] = [
     },
   ),
   practice(
-    'En un mercado encontraron dos mochilas. Lee el mensaje de Emma y anota de qué color es la suya.',
+    'En el mercado dejaron dos mochilas. Cada persona escribió una nota sobre la suya. Lee las dos notas para devolver la mochila roja.',
     {
       id: 'travel_review_item_owner_read',
       type: 'short_text',
-      promptEs:
-        '¿De qué color es la mochila de Emma? Responde en inglés con el color o con una oración breve.',
-      passage: 'Hi! My name is Emma. My bag is red. It’s next to the blue bag.',
+      promptEs: '¿Quién escribió que su mochila es roja? Escribe solo el nombre de esa persona.',
+      passage: 'Hi! My name is Ana. My bag is blue.\n\nHi! My name is Emma. My bag is red.',
       skillId: 'grammar.be_it_they',
       dimension: 'grammar_understanding',
       difficulty: 2,
-      acceptedAnswers: [
-        'Red',
-        'The red one.',
-        'A red bag.',
-        'A red backpack.',
-        'It is red.',
-        "It's red.",
-        'The bag is red.',
-        'The backpack is red.',
-        "Emma's bag is red.",
-        "Emma's backpack is red.",
-        'Her bag is red.',
-        'Her backpack is red.',
-        "Her bag's red.",
-        "Her backpack's red.",
-      ],
+      acceptedAnswers: ['Emma'],
       feedbackEs:
-        'My bag se refiere a quien escribe, Emma. La mochila azul solo sirve para ubicar la roja.',
+        'En cada nota, my se refiere a quien escribe. Ana dice que su mochila es azul. Emma dice que la suya es roja.',
       learning: {
         conceptId: 'item-ownership',
         skill: 'reading',

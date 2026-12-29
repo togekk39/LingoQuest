@@ -11,6 +11,7 @@ import {
   homeReviewGlosses,
   homeReviewOrigins,
   homeTargets,
+  routeWords,
   sharedNameQuestion,
   homeTeaching,
   travelCards,
@@ -93,7 +94,7 @@ export function inspectPublishedPrerequisites(
 ) {
   const file: PrerequisiteFile = {
     version: 1,
-    targets: [...homeTargets, sharedNameQuestion],
+    targets: [...homeTargets, ...routeWords, sharedNameQuestion],
     lessons: [],
   };
   const curriculum = new Map<string, CurriculumLesson>();
@@ -461,7 +462,13 @@ export function inspectPublishedPrerequisites(
         continue;
       }
       const storyStages = trace(stepIds.slice(start, end), true);
-      if (storyStages.length) routes.set('story-' + encounter.id, storyStages);
+      if (storyStages.length) {
+        routes.set('story-' + encounter.id, storyStages);
+        if (encounter.id === 'identify-bag') {
+          routes.set('story-bench', storyStages);
+          routes.set('story-luz', storyStages);
+        }
+      }
     }
     for (const stages of routes.values()) {
       const seenTeaching = new Set<string>();
@@ -571,20 +578,25 @@ export function inspectPublishedPrerequisites(
     reviewIds.add(exercise.id);
     const origin = authoredEntry(homeReviewOrigins, exercise.id);
     const taught = taughtBeforeReview.get(origin ?? exercise.learning?.conceptId ?? '');
+    const gloss = authoredEntry(homeReviewGlosses, exercise.id);
+    const contextKey = gloss && referenceKey(gloss.target);
     for (const target of requires) {
-      if (!taught?.has(referenceKey(target)))
+      const key = referenceKey(target);
+      // A word from another mission has its own teaching path and a runtime prerequisite.
+      // Una palabra de otra misión tiene su propia ruta de enseñanza y un requisito al repasar.
+      const source = key === contextKey ? taughtBeforeReview.get(target.id) : taught;
+      if (!source?.has(key))
         issues.push(
           location +
             ' Objetivo ausente de la enseñanza del concepto / Target absent from concept teaching: ' +
             target.id,
         );
     }
-    const gloss = authoredEntry(homeReviewGlosses, exercise.id);
     if (gloss) {
-      if (requires.some((target) => target.id === gloss.target.id))
+      if (!requires.some((target) => referenceKey(target) === contextKey))
         issues.push(
           location +
-            ' Se evalúa el apoyo contextual / Contextual support is assessed: ' +
+            ' Falta el requisito de la otra misión / Missing cross-mission prerequisite: ' +
             gloss.target.id,
         );
       issues.push(...evidenceIssues(situation, [gloss.text], location, 'support'));

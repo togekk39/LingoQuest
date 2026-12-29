@@ -4,7 +4,8 @@ import {
   enterApp,
   openLessons,
   readyOfflineShell,
-  finishVocabulary,
+  playRouteTo,
+  resumeBagReturn,
   finishGreetingPractice,
   initialChapterTimeout,
   labelFirstChapterAudio,
@@ -136,7 +137,7 @@ test('an offline traveler resumes a draft, earns one stamp and qualifies for tau
   await click('Volver al viaje');
   await openLessons(page);
   await click('Continuar');
-  await finishVocabulary(page);
+  await playRouteTo(page, 'travel_bus_listen');
   await page.evaluate(() => {
     const play = HTMLMediaElement.prototype.play;
     HTMLMediaElement.prototype.play = function () {
@@ -154,7 +155,8 @@ test('an offline traveler resumes a draft, earns one stamp and qualifies for tau
   await click('Leer la transcripción');
   await expect(page.getByText('Where is the bus stop?', { exact: true })).toBeVisible();
   await answerTravelChoice(page, 'travel_bus_listen', 'La parada de bus');
-  await answerTravelReorder(page, 'travel_bus_direction', ['It’s', 'next', 'to', 'the', 'park']);
+  await playRouteTo(page, 'travel_bus_direction');
+  await answerTravelReorder(page, 'travel_bus_direction', ['It’s', 'next to', 'the', 'park']);
   const dictation = page.getByTestId('exercise-travel_bus_dictation');
   await expect(dictation).toBeVisible();
   await click('Escuchar la indicación');
@@ -162,12 +164,13 @@ test('an offline traveler resumes a draft, earns one stamp and qualifies for tau
   await capture(page, '03-offline-dictation');
   await answerTravelText(page, 'travel_bus_dictation', 'It’s next to the park.');
   await answerTravelText(page, 'travel_bus_ask', 'Where is the bus stop?');
+  await playRouteTo(page, 'travel_bus_transfer');
   await answerTravelText(page, 'travel_bus_transfer', 'The park is next to the bus stop.');
   await click('Completar misión');
   await click('Volver al viaje');
   await openLessons(page);
   await click('Continuar');
-  await finishVocabulary(page);
+  await playRouteTo(page, 'travel_bag_read');
   await answerTravelChoice(page, 'travel_bag_read', 'A blue bag');
   await answerTravelChoice(page, 'travel_bag_owner', 'Luz');
   await answerTravelText(page, 'travel_bag_write', "It's blue.");
@@ -176,9 +179,12 @@ test('an offline traveler resumes a draft, earns one stamp and qualifies for tau
   await answerTravelText(page, 'travel_bag_transfer', "It's red.");
   await click('Ahora no puedo hablar');
   await click('Completar misión');
+  await expect(page.getByText('¡Misión completada!')).toBeVisible();
+  expect((await travelState()).stamps).toEqual({});
+  await click('Volver al viaje');
+  await resumeBagReturn(page);
   await expect(page.getByText('Sello obtenido · Primer encuentro')).toBeVisible();
   await page.reload();
-  await openLessons(page);
   await expect(page.getByText('Sello obtenido · Primer encuentro')).toBeVisible();
   await click('Abrir pasaporte');
   await expect(page.getByText('La postal de Sam', { exact: true })).toBeVisible();

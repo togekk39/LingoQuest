@@ -17,6 +17,7 @@ import {
   upgradeStory,
   type StoryDefinition,
 } from '../packages/offline-engine/src/story';
+import { upgradeTravelCheckpoints, type TravelState } from '../packages/offline-engine/src/travel';
 import type {
   TravelChapter,
   TravelExerciseStep,
@@ -229,6 +230,60 @@ function verifyPlazaMigration(previous: StoryDefinition, current: StoryDefinitio
   return successors;
 }
 
+// Resolve split instruction through the real checkpoint upgrader before accepting a successor ID.
+// Verifica la migración real de cada lección dividida antes de aceptar su nuevo identificador.
+function verifyRouteMigration(previous: TravelChapter, current: TravelChapter) {
+  const successors = new Map<string, string>();
+  for (const [missionId, oldId, entry] of [
+    ['bus', 'bus_teach', 'bus_vehicle'],
+    ['bag', 'bag_teach', 'bag_object'],
+  ] as const) {
+    const old = previous.missions.find((m) => m.id === missionId);
+    const mission = current.missions.find((m) => m.id === missionId);
+    assert.ok(old && mission);
+    const step = old.steps.findIndex((s) => s.id === oldId);
+    assert.equal(old.steps[step]?.type, 'teach', oldId);
+    const start = mission.steps.findIndex((s) => s.id === entry);
+    assert.equal(mission.steps[start]?.type, 'teach', entry);
+    for (const { term } of old.vocabulary)
+      assert.ok(
+        mission.steps
+          .slice(start)
+          .some((s) => s.type === 'teach' && s.examples.some((e) => e.en === term)),
+        term,
+      );
+    for (const stepId of [undefined, oldId]) {
+      const saved: TravelState = {
+        completed: { hello: '2026-01-01T00:00:00.000Z' },
+        stamps: {},
+        active: {
+          missionId,
+          step,
+          stepId,
+          token: 'saved-route',
+          contentRevision: previous.revision,
+          answer: { text: 'old' },
+          hint: true,
+          transcript: false,
+          finished: false,
+        },
+      };
+      upgradeTravelCheckpoints(saved, current, () => 'resumed-route');
+      assert.equal(saved.active?.contentRevision, current.revision);
+      assert.equal(saved.active?.stepId, entry);
+      assert.equal(saved.active?.step, start);
+      assert.deepEqual(saved.active?.answer, {});
+      assert.equal(saved.active?.hint, false);
+      assert.deepEqual(saved.completed, { hello: '2026-01-01T00:00:00.000Z' });
+    }
+    successors.set(
+      'home-step\t' + missionId + '/' + oldId,
+      'home-step\t' + missionId + '/' + entry,
+    );
+  }
+  return successors;
+}
+
 export async function verifyReleaseAudit(course: CoursePayload, current: Map<string, ChapterPack>) {
   const [legacyChapters, phase5bChapters] = await Promise.all([
     readCatalogChapters(legacyCatalog),
@@ -249,6 +304,13 @@ export async function verifyReleaseAudit(course: CoursePayload, current: Map<str
     previousStory as unknown as StoryDefinition,
     home.story.adventure as unknown as StoryDefinition,
   );
+  const previousChapter = phase5bChapters.get('home')?.story?.chapter;
+  assert.ok(previousChapter);
+  for (const [key, successor] of verifyRouteMigration(
+    previousChapter as unknown as TravelChapter,
+    home.story.chapter as unknown as TravelChapter,
+  ))
+    successors.set(key, successor);
   for (const key of phase5b.keys()) {
     assert.ok(
       active.has(successors.get(key) ?? key),

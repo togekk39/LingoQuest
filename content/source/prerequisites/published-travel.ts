@@ -940,6 +940,29 @@ const bus = ref('bus', 'bus');
 const blue = ref('blue', 'blue');
 const red = ref('red', 'red');
 
+// Reuse the optional lessons' word identities on the required route.
+// Reutiliza en la ruta principal los identificadores de las palabras de las lecciones opcionales.
+const eight = { id: 'lex.number.8', form: 'eight' };
+const whereWord = { id: 'lex.home.where', form: 'where' };
+const isWord = { id: 'lex.home.is', form: 'is' };
+const it = { id: 'lex.home.it', form: 'it' };
+const itsWord = { id: 'lex.home.it-s', form: "It's" };
+const nextWord = { id: 'lex.home.next-to', form: 'next to' };
+const a = { id: 'lex.home.a', form: 'a' };
+
+const sharedWords: [typeof eight, string][] = [
+  [eight, 'ocho'],
+  [whereWord, 'dónde o de dónde, en una pregunta'],
+  [isWord, 'es o está'],
+  [it, 'eso, la cosa de la que ya hablas'],
+  [itsWord, 'está, con la forma breve'],
+  [nextWord, 'justo al lado de'],
+  [a, 'un o una, ante un sonido consonante'],
+];
+export const routeWords: Target[] = sharedWords.map(([{ id, form }, senseEs]) => {
+  return { id, kind: 'lexical', lemma: form, forms: [form], senseEs };
+});
+
 export const homeTeaching = {
   hello_teach: { teaches: [hi, hiWord], evidence: ['Hi', 'hola', 'saludar a Sam'] },
   hello_alternative: { teaches: [hello, helloWord], evidence: ['Hello', 'también', 'hola'] },
@@ -962,6 +985,53 @@ export const homeTeaching = {
   hello_your: { teaches: [your], evidence: ['your significa tu', 'a quien le hablas'] },
   hello_question: { teaches: [question], evidence: ["What's your name?", 'cómo te llamas'] },
   hello_meet: { teaches: [meet], evidence: ['Nice to meet you', 'mucho gusto', 'primera vez'] },
+  bus_vehicle: { teaches: [bus], evidence: ['Bus', 'vehículo'] },
+  bus_stop: { teaches: [stop], evidence: ['Bus stop', 'lugar donde esperas'] },
+  bus_eight: { teaches: [eight], evidence: ['8', 'Eight significa ocho'] },
+  bus_park: { teaches: [park], evidence: ['Park significa parque'] },
+  bus_the: { teaches: [the], evidence: ['the', 'los dos sabemos'] },
+  bus_the_park: { teaches: [definite], evidence: ['the antes de park', 'el parque'] },
+  bus_the_stop: { teaches: [definite], evidence: ['the delante', 'bus stop'] },
+  bus_where: { teaches: [whereWord], evidence: ['Where significa dónde'] },
+  bus_is: { teaches: [isWord], evidence: ['My name is', 'está'] },
+  bus_question: { teaches: [where], evidence: ['Primero va Where y luego is'] },
+  bus_model: { teaches: [where], evidence: ['Where is the park?', 'preguntar dónde'] },
+  bus_next: { teaches: [nextWord, next], evidence: ['Next to significa', 'justo al lado de'] },
+  bus_it: { teaches: [it], evidence: ['It se refiere', 'acabamos de mencionar'] },
+  bus_it_is: { teaches: [itIs, is, be], evidence: ['Une It con is', 'dónde está'] },
+  bus_answer: { teaches: [be], evidence: ['It is next to the park', 'punto de referencia'] },
+  bus_short: { teaches: [its, itsWord], evidence: ["It's es la forma corta de It is"] },
+  bus_reply: { teaches: [be], evidence: ["It's next to the park", 'forma corta'] },
+  bus_reference: { teaches: [be], evidence: ['lugar que describes', 'sigue con is'] },
+  bag_object: { teaches: [bag], evidence: ['bag se refiere a la mochila', 'bolso'] },
+  bag_my: { teaches: [mine], evidence: ['My significa', 'persona que habla o escribe'] },
+  bag_mine: { teaches: [my], evidence: ['my antes de bag', 'mi mochila'] },
+  bag_luz_mine: { teaches: [my], evidence: ['My bag', 'persona que habla'] },
+  bag_blue: { teaches: [blue], evidence: ['Blue significa azul'] },
+  bag_red: { teaches: [red], evidence: ['Red significa rojo'] },
+  bag_is: { teaches: [isWord], evidence: ['is', 'color'] },
+  bag_link: { teaches: [is], evidence: ['My bag', 'is para unir', 'color'] },
+  bag_color: { teaches: [be], evidence: ['My bag is blue', 'objeto, luego is'] },
+  bag_it: { teaches: [it], evidence: ['It se refiere', 'una sola cosa'] },
+  bag_it_is: { teaches: [itIs], evidence: ['It is', 'agrega el color'] },
+  bag_short: { teaches: [its, itsWord], evidence: ["It's es la forma corta de It is"] },
+  bag_a: { teaches: [a], evidence: ['Usa a', '«un» o «una»'] },
+  bag_label: { teaches: [a], evidence: ['a antes del objeto', 'una mochila'] },
+  bag_blue_label: {
+    teaches: [aColorObject],
+    evidence: ['una mochila azul', 'a blue bag', 'antes de bag'],
+  },
+  bag_red_label: { teaches: [aColorObject], evidence: ['A red bag', 'cambia solo el color'] },
+  bag_the: { teaches: [the], evidence: ['Usa the', 'objeto'] },
+  bag_known: { teaches: [definite], evidence: ['the bag', 'antes del objeto'] },
+  bag_hi: { teaches: [hi, hiWord], evidence: ['Hi significa', 'hola'] },
+  bag_name: {
+    teaches: [myName, named],
+    evidence: ['My name is significa', 'me llamo', 'quien escribe'],
+  },
+} satisfies Record<string, { teaches: Reference[]; evidence: string[] }>;
+
+export const previousRouteTeaching = {
   bus_teach: {
     teaches: [where, next, be, itIs, its, is, the, definite, stop, park],
     evidence: [
@@ -1030,6 +1100,46 @@ export const homeExercises = {
   travel_hello_question: [question, your, nameWord],
   travel_hello_meet: [meet],
   travel_hello_transfer: [question, iAm, first, speaker, am],
+  travel_bus_vehicle: [bus],
+  travel_bus_recall: [stop],
+  travel_bus_stop: [bus, stop],
+  travel_bus_time: [eight],
+  travel_bus_park: [park],
+  travel_bus_landmark: [stop, park],
+  travel_bus_the: [the],
+  travel_bus_the_park: [the, definite, park],
+  travel_bus_the_stop: [the, definite, stop],
+  travel_bus_where: [whereWord],
+  travel_bus_is: [isWord],
+  travel_bus_listen: [whereWord, isWord, where, the, definite, stop],
+  travel_bus_question: [whereWord, isWord, where, the, definite, stop],
+  travel_bus_next: [nextWord, next],
+  travel_bus_it: [it],
+  travel_bus_short: [it, isWord, itIs, its, itsWord],
+  travel_bus_direction: [be, it, its, next, the, definite, park],
+  travel_bus_dictation: [be, it, itIs, its, next, the, definite, park],
+  travel_bus_ask: [whereWord, isWord, where, the, definite, stop],
+  travel_bus_transfer: [be, is, next, the, definite, park, stop],
+  travel_bag_object: [bag],
+  travel_bag_recall: [bag],
+  travel_bag_my_sam: [mine, my, bag],
+  travel_bag_my_luz: [mine, my, bag],
+  travel_bag_blue: [blue],
+  travel_bag_red: [red],
+  travel_bag_color: [my, mine, bag, isWord, is, be, blue],
+  travel_bag_it: [it],
+  travel_bag_short: [it, its, itIs, red],
+  travel_bag_a: [a, bag, mine],
+  travel_bag_label: [a, aColorObject, bag, blue],
+  travel_bag_read: [my, mine, be, is, a, aColorObject, bag, blue, red],
+  travel_bag_owner: [hi, myName, my, mine, be, is, bag, red],
+  travel_bag_write: [be, it, itIs, its, blue],
+  travel_bag_transfer: [be, it, itIs, its, red],
+  bag_speak: [be, it, its, red],
+} satisfies Record<string, Reference[]>;
+
+export const previousRouteExercises: Record<string, Reference[]> = {
+  travel_review_item_owner_read: [my, mine, myName, bag, be, is, red, blue],
   travel_bus_listen: [where, the, definite, stop],
   travel_bus_direction: [be, its, next, the, definite, park],
   travel_bus_dictation: [be, itIs, its, next, the, definite, park],
@@ -1061,17 +1171,19 @@ export const homeReviewExercises = {
   travel_review_place_question: [where, the, definite, park],
   travel_review_place_question_audio: [where, the, definite, stop],
   travel_remedy_place_question_order: [where, the, definite, park],
-  travel_review_place_location: [be, is, next, the, definite, stop],
-  travel_remedy_place_location_preposition: [be, is, next, the, definite, park],
-  travel_remedy_place_location_order: [be, is, next, the, definite, park],
-  travel_review_item_owner_read: [my, mine, myName, bag, be, is, red, blue],
+  travel_review_place_location: [be, is, next, the, definite, stop, bag],
+  travel_remedy_place_location_preposition: [be, is, next, the, definite, park, bag],
+  travel_remedy_place_location_order: [be, is, next, the, definite, park, bag],
+  travel_review_item_owner_read: [hi, my, mine, myName, bag, be, is, red, blue],
   travel_review_item_owner_write: [my, mine, bag, be, is, red],
-  travel_review_item_color_read: [bag, be, is, the, definite, blue, red],
-  travel_review_item_color: [be, is, the, definite, red],
+  travel_review_item_color_read: [bag, be, is, the, definite, blue, red, bus],
+  travel_review_item_color: [be, is, the, definite, red, bus],
   travel_remedy_item_color_be: [be, is, the, definite, bag, red],
   travel_review_place_location_audio: [be, its, next, the, definite, park],
 } satisfies Record<string, Reference[]>;
 
+// Cross-mission words require formal instruction even when a translation is visible.
+// Las palabras de otra misión requieren enseñanza formal aunque se muestre una traducción.
 export const homeReviewGlosses: Record<string, { target: Reference; text: string }> = {
   travel_review_place_location: { target: bag, text: 'the bag' },
   travel_remedy_place_location_preposition: { target: bag, text: 'the bag' },

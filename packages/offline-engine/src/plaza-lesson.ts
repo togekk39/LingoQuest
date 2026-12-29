@@ -53,7 +53,7 @@ export function personalIntroduction(
 }
 
 type Speaker = 'Sam' | 'Luz';
-function focus(
+export function focus(
   id: string,
   title: string,
   text: string,
@@ -76,7 +76,7 @@ function focus(
   };
 }
 
-function practice(
+export function practice(
   id: string,
   speaker: Speaker,
   situation: string,

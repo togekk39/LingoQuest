@@ -667,3 +667,46 @@ npm run voices:verify-integrity
 npm run voices:verify
 npm run packs:chapters -- --verify
 ```
+
+### Home · Catalog v62
+
+[Home 26](../apps/mobile/public/chapter-packs/26/home.json) uses lesson revision 13 and story revision 7. The plaza greeting and ticket handoff come from the merged PR #55 on base commit `01c13bcf41d9159a0333754e8b1f3ec2e9eae725`. [Voice 9](../apps/mobile/public/chapter-packs/voice/home/9.json) supports cores 22–26. It retains the earlier aliases and chunks and adds 16 verified character recordings.
+
+| Previous checkpoint                          | Current behavior                                                                                                                            |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `bus_teach`                                  | Resume at `bus_vehicle`. The ticket, landmarks and question lead to listening. The map then introduces adjacency and pronouns.              |
+| `bag_teach`                                  | Resume at `bag_object`. Both search routes cover the speaker, colors and word order. Formal receipts allow brief refreshers to be skipped.  |
+| Saved exercises, `bag_speak`, `bag_postcard` | Resolve the old step by ID or the released revision's index. Keep compatible answers and hints. Prepare missing words before a new attempt. |
+
+Study keeps a separate checkpoint for the two missions and shares learning evidence. In the adventure, identification stops before `bag_postcard`. Picking up the blue bag and showing it to Sam enables the handoff and postcard. A successful bag review after the return earns the passport stamp. The library remains optional.
+
+To reproduce the artifacts locally, use the v62 sources with the releases through v61, the pinned models and an empty candidate directory. The last two commands check the installed Home curriculum and the short offline Web flow. Run the Web test against a local build served with `npm run preview`.
+
+```sh
+CHAPTER_PACK_REVISION=26 npm run packs:chapters -- --chapter=home --core-only
+python3 -B scripts/render-voice.py --production --models-dir "$MODELS" --requirements content/voice/home-core26.json --output "$CANDIDATES"
+npx tsx scripts/publish-home-voice.ts --route content/voice/home-core26.json "$CANDIDATES"
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+npx tsx --test packages/offline-engine/test/plaza-route.test.ts packages/course-pack/test/published-prerequisites.test.ts
+npm run curriculum:verify -- --chapter=home
+npm run test:e2e -- tests/e2e/plaza-route.spec.ts
+```
+
+### Home · Catalog v63
+
+[Home 27](../apps/mobile/public/chapter-packs/27/home.json) uses lesson revision 14 and keeps story revision 7. [Voice 10](../apps/mobile/public/chapter-packs/voice/home/10.json) supports cores 22–27 and reuses all 587 MP3s and six Voice 9 chunks. Ana's and Emma's new notes are reading material.
+
+Cross-mission reviews check for formal teaching of `bus` or `bag`. Ownership requires naming the writer. Both choices in the `the` question refer to a park. The color prompt accepts a pronoun or the object's name. Compatible drafts carry forward. Answers to the two questions that changed meaning do not carry over. Revision 13 attempts stay in the history, and those two old questions no longer count as independent performance.
+
+To generate v63 locally, start with v62 and reuse the verified Voice 9 candidate directory. No new recordings are required.
+
+```sh
+CHAPTER_PACK_REVISION=27 npm run packs:chapters -- --chapter=home --core-only
+npx tsx scripts/publish-home-voice.ts --route-review content/voice/home-core26.json "$CANDIDATES"
+npm run voices:audit
+npx tsx --test packages/offline-engine/test/plaza-route.test.ts packages/course-pack/test/published-prerequisites.test.ts
+npm run curriculum:verify
+```

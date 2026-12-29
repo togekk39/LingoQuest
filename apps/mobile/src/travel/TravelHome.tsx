@@ -165,7 +165,7 @@ export function TravelHome({
                     : next
                       ? 'Siguiente misión'
                       : chapterDone
-                        ? 'Sello obtenido'
+                        ? `Sello obtenido · ${chapter.stamp}`
                         : 'Ruta validada'}
               </Text>
             </View>
@@ -226,7 +226,7 @@ export function TravelHome({
                 const current = mission.id === next?.id;
                 const done = !!travel.completed[mission.id];
                 const cleared = travel.cleared?.some((id) => id === mission.id);
-                const available = canStartTravelMission(travel, mission.id);
+                const available = canStartTravelMission(travel, mission.id, chapter, true);
                 const disabled = !available || starting;
                 const status = done
                   ? 'Completada'
@@ -506,7 +506,7 @@ export function TravelRoute({
                 Comenzar mi aventura
               </Button>
               {missions.map((mission, i) => {
-                const available = canStartTravelMission(travel, mission.id);
+                const available = canStartTravelMission(travel, mission.id, chapter, true);
                 const inProgress =
                   active?.missionId === mission.id || !!travel.paused?.[mission.id];
                 const Icon = missionIcons[i] ?? MapPin;

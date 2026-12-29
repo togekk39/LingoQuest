@@ -1,4 +1,4 @@
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import {
   CHAPTER_CATALOG_FILE,
   type ChapterCatalog,
@@ -37,6 +37,8 @@ export interface LocalState {
   runs: Record<string, any>;
   challengeProgress: unknown[];
   travel: TravelState;
+  homeStudy?: TravelState;
+  story?: OfflineState['story'];
   travelLearning?: TravelLearningState;
   unifiedLearning: OfflineState['unifiedLearning'];
   lessonCheckpoints?: OfflineState['lessonCheckpoints'];
@@ -426,4 +428,137 @@ export async function capture(page: Page, name: string) {
     quality: 89,
     animations: 'disabled',
   });
+}
+
+function installedHome() {
+  const root = 'apps/mobile/public/chapter-packs/';
+  const catalog: ChapterCatalog = JSON.parse(readFileSync(root + CHAPTER_CATALOG_FILE, 'utf8'));
+  const pack: ChapterPack = JSON.parse(
+    readFileSync(root + catalog.chapters.home.revision + '/home.json', 'utf8'),
+  );
+  return pack.story!;
+}
+
+export async function playRouteTo(page: Page, end: string) {
+  const mission = installedHome().chapter.missions.find((m) =>
+    m.steps.some((s) => s.id === end),
+  )! as TravelMission;
+  const panel = page.locator('[id^="travel-step-id-"]');
+  for (let position = 0; position < mission.steps.length; position++) {
+    await expect(panel).toBeVisible();
+    const id = (await panel.getAttribute('id'))!.slice('travel-step-id-'.length);
+    if (id === end) return;
+    const step = mission.steps.find((s) => s.id === id);
+    if (!step) throw new Error('Unknown step: ' + id);
+    if (step.type === 'teach') await readPlazaExample(page, step.examples[0].en);
+    else if (step.type === 'exercise') {
+      const ex = step.exercise;
+      if (ex.options)
+        await answerTravelChoice(
+          page,
+          id,
+          ex.options.find((o) => o.id === ex.correctOptionId)!.text,
+        );
+      else if (ex.tokens) {
+        const model = ex.acceptedAnswers[0].replace("It's", 'It’s');
+        await answerTravelReorder(
+          page,
+          id,
+          [...ex.tokens].sort((a, b) => model.indexOf(a) - model.indexOf(b)),
+        );
+      } else await answerTravelText(page, id, ex.acceptedAnswers[0]);
+    } else throw new Error('Expected instruction or practice: ' + id);
+    await expect(page.locator('#travel-step-id-' + id)).toHaveCount(0);
+  }
+  throw new Error('Unreachable step: ' + end);
+}
+
+export async function finishBagReview(page: Page) {
+  await page.getByTestId('story-dialogue-close').click();
+  expect((await state(page)).travel.stamps.home).toBeUndefined();
+  await page.getByTestId('story-bag-review').click();
+  const panel = page.locator('[data-testid^="exercise-travel_"]');
+  await expect(panel).toBeVisible();
+  const id = (await panel.getAttribute('data-testid'))!.slice('exercise-'.length);
+  const ex = installedHome().runtime!.lesson.exercises.find((ex) => ex.id === id)!;
+  if (ex.options)
+    await panel
+      .getByRole('radio', exact(ex.options.find((o) => o.id === ex.correctOptionId)!.text))
+      .click();
+  else if (ex.tokens) {
+    for (const word of [...ex.tokens].sort(
+      (a, b) => ex.acceptedAnswers[0].indexOf(a) - ex.acceptedAnswers[0].indexOf(b),
+    ))
+      await panel.getByRole('button', exact('Agregar palabra: ' + word)).click();
+  } else await panel.getByRole('textbox').fill(ex.acceptedAnswers[0]);
+  await click(page, 'Comprobar respuesta');
+  await expect.poll(async () => (await state(page)).travel.stamps.home).toBeTruthy();
+  await click(page, 'Volver al viaje');
+}
+
+// Resume an older save just after recognition, before either object has been picked up.
+// Retoma una partida anterior después de identificar la mochila, antes de recoger un objeto.
+export async function resumeBagReturn(page: Page) {
+  await page.evaluate(() => {
+    const key = 'lq_offline_state_v1';
+    const saved = JSON.parse(localStorage.getItem(key)!) as OfflineState;
+    const time = new Date().toISOString();
+    saved.travel = {
+      ...saved.travel,
+      stamps: {},
+      completed: { hello: time, bus: time },
+      active: {
+        contentRevision: 12,
+        missionId: 'bag',
+        step: 7,
+        stepId: 'bag_postcard',
+        token: 'old-bag-postcard',
+        answer: {},
+        hint: false,
+        transcript: false,
+        finished: false,
+      },
+    };
+    saved.story = {
+      version: 1,
+      storyId: 'home',
+      revision: 6,
+      turn: 25,
+      sceneId: 'lost-property',
+      npcs: {},
+      choices: [],
+      flags: { 'bag-search-path': 'bench' },
+      events: {
+        'greeted-sam': true,
+        'read-bus-ticket': true,
+        'found-bus-stop': true,
+        'guided-sam': true,
+        'found-bag-clue': true,
+        'identified-bag': true,
+      },
+      quests: {
+        'meet-sam': { status: 'completed', goals: { introduction: true } },
+        'catch-the-bus': {
+          status: 'completed',
+          goals: { 'ticket-read': true, 'stop-found': true, directions: true },
+        },
+        'find-the-bag': {
+          status: 'active',
+          goals: { 'search-route': true, 'search-clue': true, 'bag-description': true },
+        },
+      },
+      inventory: { 'bus-ticket': { used: false } },
+    };
+    localStorage.setItem(key, JSON.stringify(saved));
+  });
+  await page.reload();
+  await click(page, 'Comenzar mi aventura');
+  await page.getByTestId('story-hotspot-lost-blue-bag').click();
+  await page.getByTestId('story-choice-take-blue-bag').click();
+  await page.getByTestId('story-dialogue-close').click();
+  await page.getByTestId('story-hotspot-lost-sam-return').click();
+  await page.getByTestId('story-choice-show-blue-bag').click();
+  await click(page, 'Completar misión');
+  await finishBagReview(page);
+  await click(page, 'Cerrar y volver');
 }

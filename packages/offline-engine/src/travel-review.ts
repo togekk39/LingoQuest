@@ -1,6 +1,8 @@
 import type { TravelExerciseStep } from './travel-content';
 import type { PublicExercise } from '@lingoquest/contracts';
 import type { OfflineState } from './index';
+import { describeLearningTarget } from './learning-registry';
+import { formalTeachingKeys, homeReviewContextReady } from './learning-prerequisites';
 import { chapter, travelLesson, travelPracticeSteps } from './home-content';
 import { learningSkills, travelConcepts, type TravelConceptId } from './travel-curriculum';
 import {
@@ -110,7 +112,10 @@ function legacyRecords(
 }
 
 export function travelReviewPlans(state: OfflineState, now: number, missionId?: string | null) {
-  const candidates = reviewCandidates(missionId);
+  const taught = formalTeachingKeys(state.unifiedLearning);
+  const candidates = reviewCandidates(missionId).filter(({ exercise }) =>
+    homeReviewContextReady(exercise.id, taught),
+  );
   const records = state.travelLearning ?? { targets: [] };
   const existing = new Set(records.targets.map(learningKey));
   return [...records.targets, ...legacyRecords(state, candidates, existing)]
@@ -140,7 +145,9 @@ export function travelReviewRows(
         skill: target.skill,
         skillLabelEs: learningSkills[target.skill],
         targetLabelEs:
-          travelConcepts[target.conceptId as TravelConceptId]?.labelEs ?? target.conceptId,
+          travelConcepts[target.conceptId as TravelConceptId]?.labelEs ??
+          describeLearningTarget(target.conceptId)?.labelEs ??
+          target.conceptId,
         dueAt: target.nextReviewAt,
         due: target.nextReviewAt !== undefined && Date.parse(target.nextReviewAt) <= now,
         reason,

@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { CHAPTER_CATALOG_FILE, parseChapterPack } from '../src';
+import { homeContentFromPack } from '../../offline-engine/src/home-pack';
 import { test } from 'node:test';
 import { chapterReaderSections } from '../../../apps/mobile/src/travel/chapterReaderSections';
 import { easternChapterLessons } from '../../../content/source/chapter-lessons-east';
@@ -90,11 +93,11 @@ test('a grammatical but unreviewed Story reading is rejected before its existing
 test('direct Bag Study cannot rely on Hello being taught or on a preview or text passage', () => {
   const content = published();
   const bag = content.missions.find(({ id }) => id === 'bag')!;
-  const lesson = bag.steps.find(({ id }) => id === 'bag_teach');
+  const lesson = bag.steps.find(({ id }) => id === 'bag_name');
   const opening = bag.steps.find(({ type }) => type === 'dialogue');
   assert.ok(lesson?.type === 'teach' && opening?.type === 'dialogue');
   opening.line = { en: 'My name is Luz.', es: 'Me llamo Luz.' };
-  lesson.text = lesson.text.replace(/^Antes de leer .*?\. My bag/u, 'My bag');
+  lesson.text = 'Fíjate en la firma.';
   const { issues } = inspectPublishedPrerequisites(content);
   assert.ok(
     issues.some((issue) =>
@@ -236,4 +239,51 @@ test('adaptive review detects drift in the concept gate and the local word suppo
       /adaptive=travel_review_place_location .*Missing support evidence: the bag/.test(issue),
     ),
   );
+});
+
+test('installed Home requires the first explanation on each route, before later examples', () => {
+  const root = new URL('../../../apps/mobile/public/chapter-packs/', import.meta.url);
+  const read = (file: string) => readFileSync(new URL(file, root), 'utf8');
+  const entry = JSON.parse(read(CHAPTER_CATALOG_FILE)).chapters.home;
+  const home = homeContentFromPack(parseChapterPack(read(entry.revision + '/home.json'), 'home'))!;
+  const source = {
+    ...published(),
+    missions: home.chapter.missions.filter((m) => !m.optional),
+    encounters: home.adventure.encounters.filter((encounter) =>
+      home.chapter.missions.some((m) => !m.optional && m.id === encounter.missionId),
+    ),
+    dialogues: home.adventure.dialogues,
+    reviewSteps: home.practice.filter((step) => !step.lessonId),
+    reviewStarter: home.lesson.exercises[0],
+  };
+  assert.deepEqual(inspectPublishedPrerequisites(source).issues, []);
+  for (const [id, exercise, target, routes] of [
+    ['bus_next', 'travel_bus_next', 'lex.home.next-to[next to]', ['story-guide-sam']],
+    [
+      'bag_blue',
+      'travel_bag_blue',
+      'home.blue[blue]',
+      ['story-identify-bag', 'story-bench', 'story-luz'],
+    ],
+  ] as const) {
+    const changed = structuredClone(source);
+    const mission = changed.missions.find((m) => m.id === id.split('_')[0])!;
+    mission.steps = mission.steps.filter((s) => s.id !== id);
+    const { issues } = inspectPublishedPrerequisites(changed);
+    for (const path of ['direct-study', ...routes]) {
+      const expected =
+        'lesson=published.home.' +
+        mission.id +
+        ' path=' +
+        path +
+        ' exercise=' +
+        exercise +
+        ' missing=' +
+        target;
+      assert.ok(
+        issues.some((issue) => issue.includes(expected)),
+        expected + '\n' + issues.slice(0, 8).join('\n'),
+      );
+    }
+  }
 });

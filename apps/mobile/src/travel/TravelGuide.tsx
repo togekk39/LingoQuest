@@ -81,7 +81,7 @@ export function TravelGuide({
   };
   const mission = missions[index];
   const { play, stop, speechMessage, speed } = useChapterAudio(chapter.id, mission.id);
-  const unlocked = canStartTravelMission(travel, mission.id);
+  const unlocked = canStartTravelMission(travel, mission.id, chapter, true);
   const desktop = width >= 920;
   const configureVoice = () => {
     stop();
@@ -285,7 +285,13 @@ export function TravelGrammar({
     .flatMap(({ id, steps }) =>
       id === 'hello' && steps.some((step) => step.type === 'teach' && step.presentation === 'focus')
         ? [plazaGrammarReference]
-        : steps.filter((step) => step.type === 'teach'),
+        : steps
+            .filter((step) => step.type === 'teach')
+            .filter(
+              (step) =>
+                step.presentation !== 'focus' ||
+                ['bus_model', 'bus_answer', 'bag_color', 'bag_blue_label'].includes(step.id),
+            ),
     );
   const topic = grammarTopics[index];
   const grammarCharacter = topic.speaker
