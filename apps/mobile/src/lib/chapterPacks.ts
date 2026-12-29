@@ -27,6 +27,7 @@ import {
 } from '@lingoquest/course-pack';
 import {
   chapterMediaUri,
+  clearChapterPacks,
   readChapterPack,
   readCurrentChapter,
   removeChapterPack,
@@ -34,6 +35,7 @@ import {
   writeCurrentChapter,
 } from './chapterStorage';
 import {
+  clearChapterVoicePacks,
   collectUnusedVoiceAssets,
   readChapterVoicePack,
   recoverVoiceStorage,
@@ -86,6 +88,7 @@ type Download = {
 };
 const downloads = new Map<string, Download>();
 const removals = new Map<string, Promise<void>>();
+let clearing: Promise<void> | undefined;
 let lastRead: { text: string; pack: ChapterPack } | undefined;
 
 function parseStored(id: string, text: string | null) {
@@ -101,9 +104,9 @@ function parseStored(id: string, text: string | null) {
 }
 
 export async function getInstalledChapter(id: string) {
-  if (!destinations.has(id) || removals.has(id)) return null;
+  if (!destinations.has(id) || clearing || removals.has(id)) return null;
   const text = await readChapterPack(id);
-  return removals.has(id) ? null : parseStored(id, text);
+  return clearing || removals.has(id) ? null : parseStored(id, text);
 }
 
 export async function getCurrentChapter() {
@@ -470,7 +473,7 @@ function startChapterDownload(
   catalog: ChapterCatalog | undefined,
   installedOnly: boolean,
 ): Promise<ChapterPack> {
-  if (removals.has(id))
+  if (clearing || removals.has(id))
     return Promise.reject(new ChapterDownloadError('Espera a que se retiren los archivos.'));
   let download = downloads.get(id);
   if (!download) {
@@ -509,7 +512,7 @@ export function removeInstalledChapter(id: string): Promise<void> {
     return Promise.reject(
       new ChapterDownloadError('No se pueden retirar los archivos de este capítulo.'),
     );
-  const removal = removals.get(id);
+  const removal = clearing ?? removals.get(id);
   if (removal) return removal;
   const pending = downloads.get(id)?.operation;
   cancelChapterDownload(id);
@@ -527,6 +530,24 @@ export function removeInstalledChapter(id: string): Promise<void> {
     });
   removals.set(id, operation);
   return operation;
+}
+
+export function removeAllInstalledChapters() {
+  if (clearing) return clearing;
+  const pending = [...downloads.values()].map(({ operation }) => operation);
+  for (const id of downloads.keys()) cancelChapterDownload(id);
+  clearing = Promise.allSettled([...pending, ...removals.values()])
+    .then(() =>
+      lockVoiceStorage(async () => {
+        await clearChapterPacks();
+        await clearChapterVoicePacks();
+      }),
+    )
+    .finally(() => {
+      lastRead = undefined;
+      clearing = undefined;
+    });
+  return clearing;
 }
 
 export async function refreshInstalledChapters() {

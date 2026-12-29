@@ -3,7 +3,7 @@ import { Platform } from 'react-native';
  * this module has no HTTP client, account session, telemetry, or remote API. */
 import { OfflineEngine, OFFLINE_STATE_KEY, LocalError } from '@lingoquest/offline-engine';
 import type { Progress, User } from '@lingoquest/contracts';
-import { getRaw, putRaw } from './storage';
+import { getRaw, putRaw, removeRaw } from './storage';
 import { getActiveCourseData } from './coursePacks';
 import { getInstalledChapter, resolveListeningRecording } from './chapterPacks';
 import { verifyListeningPlayback } from './listeningReceipts';
@@ -75,5 +75,8 @@ export const localSettings = {
   },
   async set(key: string, value: unknown) {
     await putRaw(`lq_setting:${key}`, JSON.stringify(value));
+  },
+  remove(...keys: string[]) {
+    return removeRaw(keys.map((key) => `lq_setting:${key}`));
   },
 };

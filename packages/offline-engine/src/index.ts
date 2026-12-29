@@ -46,6 +46,7 @@ import { foundationPath } from './foundation-path';
 import { z, ZodError } from 'zod';
 import {
   sha256Hex,
+  utf8Bytes,
   chapterMaterialRevision,
   type ChapterPack,
   type RpgAdventureAudit,
@@ -1268,6 +1269,17 @@ const backupSchema = z
   })
   .strict();
 
+export const MAX_BACKUP_BYTES = 10_000_000;
+
+export function serializeProgressBackup(backup: unknown) {
+  if (!backupSchema.safeParse(backup).success)
+    throw new LocalError('No se pudo verificar el respaldo. Conserva tu progreso actual.');
+  const text = JSON.stringify(backup);
+  if (utf8Bytes(text).length > MAX_BACKUP_BYTES)
+    throw new LocalError('El respaldo supera los 10 MB. Conserva tu progreso actual.');
+  return text;
+}
+
 function storyContext(
   story: StoryState,
   travel: TravelState,
@@ -1434,10 +1446,10 @@ export class OfflineEngine {
         globalThis.crypto?.randomUUID?.() ??
         `local-${Date.now()}-${Math.random().toString(36).slice(2)}`);
   }
-  private initial(): OfflineState {
+  private initial(user?: User): OfflineState {
     return {
       formatVersion: 2,
-      user: {
+      user: user ?? {
         id: this.id(),
         name: 'Explorador',
         isGuest: false,
@@ -1496,6 +1508,13 @@ export class OfflineEngine {
             );
           }
         } else state = this.initial();
+        if (path === '/v1/me/progress' && verb === 'DELETE') {
+          const next = this.initial(state.user);
+          const { country, practiceName } = state.travel ?? {};
+          next.travel = { ...emptyTravel(), country, practiceName };
+          await this.options.store.setItem(OFFLINE_STATE_KEY, JSON.stringify(next));
+          return { deleted: true } as T;
+        }
         const content = await this.options.getContent();
         let result;
         if (path === '/v1/learning/chapter-card' && verb === 'POST') {
@@ -3980,7 +3999,7 @@ export class OfflineEngine {
       });
     if (route === '/v1/me/import' && method === 'POST') {
       const input = z.object({ backup: z.unknown() }).strict().parse(body);
-      if (JSON.stringify(input.backup).length > 10000000)
+      if (utf8Bytes(JSON.stringify(input.backup)).length > MAX_BACKUP_BYTES)
         throw new LocalError('La copia supera el tamaño permitido.');
       if (
         typeof input.backup === 'object' &&

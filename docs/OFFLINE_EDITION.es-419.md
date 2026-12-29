@@ -28,6 +28,13 @@ En Android se usa `createSpeechRecognizer(Context)` para respetar la selección 
 
 ## Datos y respaldos
 
-El estado local y los respaldos usan el formato 2. La app bloquea la lectura y escritura de datos del prototipo en formato 1 y permite decidir si se restablecen. Conserva los bytes anteriores y permite exportarlos desde la pantalla de error antes de confirmar el restablecimiento. Los datos exportados del formato 1 no se pueden restaurar al formato 2. En **Perfil** se pueden exportar y seleccionar respaldos actuales y confirmar antes de sobrescribir el progreso. La restauración excluye los desafíos activos.
+En **Perfil**, elige **Exportar mis datos** antes de probar un reinicio o actualizar la app. Android guarda un archivo JSON con fecha en la carpeta local que elijas y vuelve a leerlo para verificar la copia. En la web, el navegador descarga el archivo. Guárdalo en privado porque contiene tu perfil, tus respuestas, tu diario y el progreso de todos tus cursos. **Restaurar respaldo** pide confirmación antes de reemplazar tu perfil y tu progreso local. Los respaldos de formato 2 excluyen las grabaciones y los paquetes descargados. Los desafíos activos no se reanudan.
+
+En **Empezar de nuevo**, cada acción pide confirmación.
+
+- **Borrar progreso de todos los cursos** borra el avance en las lecciones y aventuras, los repasos, los borradores, los XP y los resultados de los desafíos. Conserva tu perfil, tus preferencias y los cursos instalados.
+- **Borrar todos los cursos descargados** elimina los capítulos descargados, incluido el primero, sus archivos multimedia y cualquier curso importado. Se conservan tu progreso y el contenido incluido en la app. Elige **Preparar la aventura** en **Inicio** o abre un capítulo en **Mapa** para volver a descargarlo.
+
+Si la app no puede abrir tus datos, usa **Guardar copia de los datos anteriores** para guardar los datos originales. La copia puede contener datos dañados o del prototipo que **Restaurar respaldo** no pueda leer. La app no puede restaurar el formato 1 en el formato 2. Puedes borrar solo las descargas o confirmar **Restablecer datos locales** para borrar el perfil y el progreso que no se pudieron leer.
 
 La edición sin conexión funciona sin inicio de sesión, Supabase, VPS, IA en la nube, telemetría ni evaluación de voz externa. El prototipo histórico se conserva en `apps/api` y en los archivos SQL.

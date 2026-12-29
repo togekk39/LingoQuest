@@ -42,6 +42,10 @@ export async function writeCurrentChapter(id: string) {
   await writeChapterPack(currentChapterKey, id, (previous) => previous !== id);
 }
 
+export function clearCurrentChapter() {
+  return removeChapterPack(currentChapterKey);
+}
+
 export async function writeChapterPack(
   chapterId: string,
   text: string,
@@ -70,15 +74,20 @@ export async function writeChapterPack(
   });
 }
 
-export async function removeChapterPack(chapterId: string) {
+async function removePacks(chapterId?: string) {
   const db = await openDatabase();
   await new Promise<void>((resolve, reject) => {
     const transaction = db.transaction(storeName, 'readwrite');
-    transaction.objectStore(storeName).delete(chapterId);
+    const store = transaction.objectStore(storeName);
+    if (chapterId === undefined) store.clear();
+    else store.delete(chapterId);
     transaction.oncomplete = () => resolve();
     transaction.onabort = () => reject(transaction.error);
   });
 }
+
+export const removeChapterPack = (chapterId: string) => removePacks(chapterId);
+export const clearChapterPacks = () => removePacks();
 
 export async function chapterMediaUri(
   _chapterId: string,

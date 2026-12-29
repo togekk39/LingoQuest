@@ -1,6 +1,6 @@
 import { sha256Hex } from '@lingoquest/course-pack';
 import { Directory, File, Paths } from 'expo-file-system';
-import { compareAndPutRaw, getRaw, putRaw, removeRaw } from './storage';
+import { compareAndPutRaw, getRaw, keysRaw, putRaw, removeRaw } from './storage';
 
 const keyPrefix = 'lq_chapter_pack:';
 const currentChapterKey = 'lq_current_chapter';
@@ -17,6 +17,10 @@ export function readCurrentChapter() {
 
 export function writeCurrentChapter(id: string) {
   return putRaw(currentChapterKey, id);
+}
+
+export function clearCurrentChapter() {
+  return removeRaw([currentChapterKey]);
 }
 
 export async function writeChapterPack(
@@ -45,6 +49,14 @@ export async function removeChapterPack(chapterId: string) {
     unavailableMedia.delete(chapterId);
     throw error;
   }
+}
+
+export async function clearChapterPacks() {
+  const keys = (await keysRaw()).filter((key) => key.startsWith(keyPrefix));
+  const media = new Directory(Paths.cache, chapterMediaRoot);
+  if (media.exists) media.delete();
+  await removeRaw([...keys, currentChapterKey, 'lq_installed_course_pack_v1']);
+  for (const key of keys) unavailableMedia.add(key.slice(keyPrefix.length));
 }
 
 const extensions = new Map([

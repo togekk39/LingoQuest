@@ -5,6 +5,7 @@ import { completeHomeListening, listeningFixture } from './listening-fixture';
 import {
   OfflineEngine,
   OFFLINE_STATE_KEY,
+  serializeProgressBackup,
   chapter,
   getUnifiedMastery,
   recordUnifiedEvidence,
@@ -722,6 +723,34 @@ test('backup restore validates data, preserves learning and personal bests, and 
   await assert.rejects(f.engine.request('/v1/me/import', { backup: bad }), /formato/);
   assert.equal((await f.engine.initialize()).xp, 25);
 });
+test('resetting every course preserves the profile and a local backup restores the work', async () => {
+  const { engine, store, reopen } = fixture();
+  await engine.request('/v1/me/settings', { name: 'Ana', goalMinutes: 15, reducedMotion: true });
+  await engine.request('/v1/travel', { action: 'country', country: 'HN' });
+  await engine.request('/v1/travel', { action: 'practiceName', name: 'Anita' });
+  const initial = JSON.parse(store.data.get(OFFLINE_STATE_KEY)!);
+  await solve(engine, 'u01_l01');
+  await teachStudyReference(engine, 'u01_l02');
+  await engine.request('/v1/story');
+  await engine.request('/v1/travel', { action: 'start', missionId: 'hello' });
+  const before = await engine.request<{ state: OfflineState }>('/v1/me/export');
+  const file = serializeProgressBackup(before);
+  assert.throws(() => serializeProgressBackup({ ...before, state: {} }), /verificar/);
+  assert.ok(before.state.xp > 0 && before.state.travel?.active && before.state.story);
+
+  store.fail = true;
+  await assert.rejects(engine.request('/v1/me/progress', undefined, 'DELETE'), /storage full/);
+  assert.deepEqual(JSON.parse(store.data.get(OFFLINE_STATE_KEY)!), before.state);
+  store.fail = false;
+  await engine.request('/v1/me/progress', undefined, 'DELETE');
+  assert.deepEqual(JSON.parse(store.data.get(OFFLINE_STATE_KEY)!), initial);
+  const fresh = reopen();
+  assert.equal((await fresh.initialize()).xp, 0);
+  await fresh.request('/v1/me/import', { backup: JSON.parse(file) });
+  const restored = JSON.parse(store.data.get(OFFLINE_STATE_KEY)!);
+  assert.deepEqual(restored, { ...before.state, challengeHistory: [] });
+});
+
 test('failed device writes do not falsely award or discard progress', async () => {
   const f = fixture();
   await f.engine.initialize();

@@ -13,8 +13,10 @@ import {
   Compass,
   ShieldCheck,
   Download,
+  RotateCcw,
   Trash2,
 } from 'lucide-react-native';
+import { serializeProgressBackup } from '@lingoquest/offline-engine';
 import { api, type Progress } from '../lib/api';
 import { Button, Card, Heading, Label, Pill } from '../ui';
 import { pickTextFile, saveTextFile } from '../lib/localFiles';
@@ -22,6 +24,7 @@ export function OfflineProfile({
   progress,
   missionsCompleted,
   onRefresh,
+  onReset,
   onNotice,
   onPlacement,
   onLearningEvidence,
@@ -29,6 +32,7 @@ export function OfflineProfile({
   progress: Progress;
   missionsCompleted: number;
   onRefresh: () => Promise<void>;
+  onReset: (action: 'progress' | 'courses') => void;
   onNotice: (message: string) => void;
   onPlacement: () => void;
   onLearningEvidence: () => void;
@@ -41,7 +45,6 @@ export function OfflineProfile({
   const [goal, setGoal] = useState(progress.user.goalMinutes || 10);
   const [reduced, setReduced] = useState(progress.user.reducedMotion || false);
   const [busy, setBusy] = useState(false);
-  const [confirmReset, setConfirmReset] = useState(false);
   const [pendingBackup, setPendingBackup] = useState<any>(null);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
@@ -51,8 +54,10 @@ export function OfflineProfile({
     setReduced(progress.user.reducedMotion || false);
   }, [progress.user.name, progress.user.goalMinutes, progress.user.reducedMotion]);
   async function run(work: () => Promise<void>) {
+    if (busy) return;
     setBusy(true);
     setError('');
+    setMessage('');
     try {
       await work();
     } catch (e) {
@@ -160,13 +165,11 @@ export function OfflineProfile({
       <JournalLeaf>
         <View style={s.row}>
           <ShieldCheck color={C.teal} size={23} />
-          <Heading style={{ fontSize: 22 }}>Tus datos te pertenecen</Heading>
+          <Heading style={{ fontSize: 22, flex: 1 }}>Respaldo del progreso</Heading>
         </View>
         <Label style={{ marginVertical: 15 }}>
-          Tu progreso y tus respuestas se guardan en este dispositivo. El micrófono es opcional. En
-          el modo solo grabar, el audio es local y se elimina al salir. Si eliges reconocimiento, el
-          servicio de voz del sistema o del navegador puede procesar tu audio en línea. Guarda un
-          respaldo para cambiar de teléfono o antes de desinstalar la app.
+          Guarda tu perfil y el progreso de todos tus cursos en un archivo JSON antes de borrar
+          datos o cambiar de dispositivo. El respaldo no incluye descargas ni grabaciones.
         </Label>
         <View style={{ gap: 12 }}>
           <Button
@@ -175,10 +178,12 @@ export function OfflineProfile({
             loading={busy}
             onPress={() =>
               void run(async () => {
-                const backup = await api('/v1/me/export');
-                await saveTextFile('lingoquest-respaldo.json', JSON.stringify(backup, null, 2));
-                setMessage('Respaldo exportado. Guárdalo en un lugar que puedas recuperar.');
-                onNotice('Respaldo listo.');
+                const backup = await api<unknown>('/v1/me/export');
+                const result = await saveTextFile(
+                  'lingoquest-respaldo',
+                  serializeProgressBackup(backup),
+                );
+                if (result) setMessage(result);
               })
             }
           >
@@ -186,7 +191,8 @@ export function OfflineProfile({
           </Button>
           <Button
             variant="secondary"
-            loading={busy}
+            disabled={busy}
+            icon={RotateCcw}
             onPress={() =>
               void run(async () => {
                 const text = await pickTextFile('Restaurar respaldo');
@@ -207,35 +213,50 @@ export function OfflineProfile({
           >
             Restaurar respaldo
           </Button>
-          <Button variant="danger" icon={Trash2} onPress={() => setConfirmReset(true)}>
-            Borrar progreso local
-          </Button>
         </View>
         {!!message && <Label style={{ marginTop: 14, color: C.teal }}>{message}</Label>}
-        {!!error && (
+        {!!error && pendingBackup === null && (
           <Text accessibilityRole="alert" style={s.error}>
             {error}
           </Text>
         )}
       </JournalLeaf>
+      <JournalLeaf style={{ gap: 12 }}>
+        <Heading style={{ fontSize: 22 }}>Empezar de nuevo</Heading>
+        <Label>Vuelve a la primera lección sin perder tus cursos ni tus preferencias.</Label>
+        <Button
+          variant="danger"
+          disabled={busy}
+          icon={RotateCcw}
+          onPress={() => onReset('progress')}
+        >
+          Borrar progreso de todos los cursos
+        </Button>
+        <Label style={{ marginTop: 8 }}>
+          Si un curso falla después de actualizar la app, quita las descargas y vuelve a
+          descargarlas desde el mapa. Tu progreso se conserva.
+        </Label>
+        <Button variant="danger" disabled={busy} icon={Trash2} onPress={() => onReset('courses')}>
+          Borrar todos los cursos descargados
+        </Button>
+      </JournalLeaf>
+      <Label>
+        El micrófono es opcional. En el modo solo grabar, el audio es local y se elimina al salir.
+        Si eliges reconocimiento, el servicio de voz del sistema o del navegador puede procesar tu
+        audio en línea.
+      </Label>
       <Modal
-        visible={confirmReset || pendingBackup !== null}
+        visible={pendingBackup !== null}
         transparent
         animationType={reducedMotion ? 'none' : 'fade'}
-        onRequestClose={() => {
-          setConfirmReset(false);
-          setPendingBackup(null);
-        }}
+        onRequestClose={() => !busy && setPendingBackup(null)}
       >
         <View style={s.modal}>
           <Card style={{ width: '100%', maxWidth: 480 }}>
-            <Heading>
-              {confirmReset ? '¿Borrar tu progreso local?' : '¿Restaurar este respaldo?'}
-            </Heading>
+            <Heading>¿Restaurar este respaldo?</Heading>
             <Label style={{ marginVertical: 20 }}>
-              {confirmReset
-                ? 'Se borrarán de este dispositivo tu perfil, respuestas, XP, pasaporte, diario y resultados de desafíos. Los cursos instalados se conservan. Exporta un respaldo antes de continuar.'
-                : 'Se reemplazará tu progreso actual por el del respaldo. Los cursos instalados no cambian. Guarda una copia de tu progreso actual si deseas conservarlo.'}
+              Se reemplazarán tu perfil y tu progreso actual por los del respaldo. Los cursos
+              instalados no cambian. Guarda una copia de tu progreso actual si deseas conservarlo.
             </Label>
             {!!pendingBackup && (
               <Pill>
@@ -244,36 +265,21 @@ export function OfflineProfile({
               </Pill>
             )}
             <Button
-              variant={confirmReset ? 'danger' : 'primary'}
               loading={busy}
               style={{ marginTop: 16 }}
               onPress={() =>
                 void run(async () => {
-                  if (confirmReset) await api('/v1/me', undefined, 'DELETE');
-                  else await api('/v1/me/import', { backup: pendingBackup });
+                  await api('/v1/me/import', { backup: pendingBackup });
                   await onRefresh();
-                  setConfirmReset(false);
                   setPendingBackup(null);
-                  setMessage(
-                    confirmReset
-                      ? 'Progreso local borrado. El curso sigue instalado.'
-                      : 'Respaldo restaurado en este dispositivo.',
-                  );
-                  onNotice(confirmReset ? 'Progreso local borrado.' : 'Respaldo restaurado.');
+                  setMessage('Respaldo restaurado en este dispositivo.');
+                  onNotice('Respaldo restaurado.');
                 })
               }
             >
-              {confirmReset
-                ? 'Borrar progreso de este dispositivo'
-                : 'Reemplazar con este respaldo'}
+              Reemplazar con este respaldo
             </Button>
-            <Button
-              variant="ghost"
-              onPress={() => {
-                setConfirmReset(false);
-                setPendingBackup(null);
-              }}
-            >
+            <Button variant="ghost" disabled={busy} onPress={() => setPendingBackup(null)}>
               Conservar mi progreso actual
             </Button>
             {!!error && (

@@ -55,6 +55,8 @@ export function Button({
   const { colors: C, tone, mode } = useTheme();
   const u = useStyles();
   const primary = mode === 'light' ? C.accent : C.primary;
+  const foreground =
+    variant === 'primary' ? tone('white', 'text') : variant === 'danger' ? C.red : C.teal;
 
   return (
     <MotionPressable
@@ -79,22 +81,8 @@ export function Button({
         <ActivityIndicator color={variant === 'primary' ? 'white' : C.teal} />
       ) : (
         <>
-          {Icon && <Icon size={18} color={variant === 'primary' ? 'white' : C.teal} />}
-          <Text
-            style={[
-              u.buttonText,
-              {
-                color:
-                  variant === 'primary'
-                    ? tone('white', 'text')
-                    : variant === 'danger'
-                      ? C.red
-                      : C.teal,
-              },
-            ]}
-          >
-            {children}
-          </Text>
+          {Icon && <Icon size={18} color={foreground} />}
+          <Text style={[u.buttonText, { color: foreground }]}>{children}</Text>
         </>
       )}
     </MotionPressable>
@@ -203,6 +191,6 @@ export function useStyles() {
       justifyContent: 'center',
       gap: 9,
     },
-    buttonText: { fontFamily: 'ManropeBold', fontSize: 12 },
+    buttonText: { fontFamily: 'ManropeBold', fontSize: 12, flexShrink: 1, textAlign: 'center' },
   });
 }

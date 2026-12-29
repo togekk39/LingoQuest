@@ -288,22 +288,27 @@ function expectProgressWithChapterExposure(
   }
 }
 
-async function savedChapters(page: Page) {
+async function storedKeys(page: Page, databaseName: string, store: string) {
   return page.evaluate(
-    () =>
+    ({ databaseName, store }) =>
       new Promise<string[]>((resolve, reject) => {
-        const database = indexedDB.open('lingoquest-chapter-packs');
+        const database = indexedDB.open(databaseName);
         database.onerror = () => reject(database.error);
         database.onsuccess = () => {
           const db = database.result;
-          const request = db.transaction('packs').objectStore('packs').getAllKeys();
+          const request = db.transaction(store).objectStore(store).getAllKeys();
           request.onsuccess = () => resolve(request.result.map(String));
           request.onerror = () => reject(request.error);
           db.close();
         };
       }),
+    { databaseName, store },
   );
 }
+
+const savedChapters = (page: Page) => storedKeys(page, 'lingoquest-chapter-packs', 'packs');
+const savedAudio = (page: Page) => storedKeys(page, 'lingoquest-voice-assets', 'audio');
+const savedManifests = (page: Page) => storedKeys(page, 'lingoquest-voice-assets', 'manifests');
 
 async function savedChapterRevision(page: Page, chapterId = 'home') {
   return page.evaluate(
@@ -414,6 +419,74 @@ test('launch downloads the first chapter with byte progress and reuses it offlin
   expect(networkGuard.attempted.filter((url) => url.includes('/chapter-packs/'))).toHaveLength(
     transferCount,
   );
+});
+
+test('clearing all downloads keeps progress and waits for an explicit download after restart', async ({
+  page,
+  context,
+  networkGuard,
+}) => {
+  await enterApp(page);
+  await openLessons(page);
+  await click(page, 'Continuar');
+  const greeting = page.getByTestId('grammar-workbench').getByRole('button', exact('Escuchar: Hi'));
+  await expect(greeting).toBeVisible();
+  const checkpoint = (await state(page)).travel.active;
+  expect(checkpoint?.stepId).toBe('hello_teach');
+  const homeManifests = await savedManifests(page);
+  expect(homeManifests).toHaveLength(1);
+  await click(page, 'Cerrar y volver');
+  await page.getByRole('tab', exact('Mapa')).click();
+  await click(page, '2. Ciudad de México');
+  await click(page, 'Abrir capítulo');
+  await expect(page.getByTestId('chapter-lesson-mexico')).toBeVisible();
+  await click(page, 'Cerrar y volver');
+  await page.getByRole('tab', exact('Perfil')).click();
+  await readyOfflineShell(page, context);
+  await page.evaluate(() => {
+    localStorage.setItem('lq_installed_course_pack_v1', 'damaged');
+    localStorage.setItem('lq_theme', 'dark');
+  });
+  const before = await state(page);
+  const installed = await savedChapters(page);
+  expect(installed).toEqual(expect.arrayContaining(['@current', 'home', 'mexico']));
+  const manifests = await savedManifests(page);
+  expect(manifests).toHaveLength(2);
+  expect((await savedAudio(page)).length).toBeGreaterThan(0);
+  const remove = 'Borrar todos los cursos descargados';
+  await click(page, remove);
+  await click(page, 'Cancelar');
+  expect(await savedChapters(page)).toEqual(installed);
+  expect(await savedManifests(page)).toEqual(manifests);
+  await click(page, remove);
+  await click(page, 'Borrar todas las descargas');
+  await expect(page.getByText(/^Cursos eliminados\./)).toBeVisible();
+  expect(await savedChapters(page)).toEqual([]);
+  expect(await savedManifests(page)).toEqual([]);
+  expect(await savedAudio(page)).toEqual([]);
+  expect(await page.evaluate(() => localStorage.getItem('lq_installed_course_pack_v1'))).toBeNull();
+  expect(await page.evaluate(() => localStorage.getItem('lq_theme'))).toBe('dark');
+  expect(await state(page)).toEqual(before);
+
+  await context.setOffline(false);
+  const transfers = () =>
+    networkGuard.attempted.filter((url) => url.includes('/chapter-packs/')).length;
+  const count = transfers();
+  await page.reload();
+  await expect(page.getByRole('button', exact('Preparar la aventura'))).toBeVisible();
+  expect(await savedChapters(page)).toEqual([]);
+  expect(transfers()).toBe(count);
+  await click(page, 'Preparar la aventura');
+  await expect(page.getByRole('button', exact('Comenzar mi aventura'))).toBeVisible({
+    timeout: initialChapterTimeout,
+  });
+  expect(await savedChapters(page)).toEqual(['home']);
+  expect(await savedManifests(page)).toEqual(homeManifests);
+  expect((await savedAudio(page)).length).toBeGreaterThan(0);
+  expect((await state(page)).travel.active).toEqual(checkpoint);
+  await openLessons(page);
+  await expect(greeting).toBeVisible();
+  expect((await state(page)).travel.active).toEqual(checkpoint);
 });
 
 test('chapter two verifies its pack and keeps the first adventure, study and due review offline', async ({
@@ -563,22 +636,7 @@ test('chapter two verifies its pack and keeps the first adventure, study and due
     transferCount,
   );
 
-  const downloadedAssetKeys = () =>
-    page.evaluate(
-      () =>
-        new Promise<IDBValidKey[]>((resolve, reject) => {
-          const database = indexedDB.open('lingoquest-voice-assets');
-          database.onerror = () => reject(database.error);
-          database.onsuccess = () => {
-            const db = database.result;
-            const keys = db.transaction('audio').objectStore('audio').getAllKeys();
-            keys.onsuccess = () => resolve(keys.result);
-            keys.onerror = () => reject(keys.error);
-            db.close();
-          };
-        }),
-    );
-  expect(await downloadedAssetKeys()).toEqual(
+  expect(await savedAudio(page)).toEqual(
     expect.arrayContaining([shared.sha256, mexicoOnly.sha256]),
   );
   await click(page, 'Cerrar y volver');
@@ -588,8 +646,8 @@ test('chapter two verifies its pack and keeps the first adventure, study and due
   await click(page, 'Quitar descarga');
   await click(page, 'Quitar recursos del dispositivo');
   await expect.poll(() => savedChapters(page)).not.toContain('mexico');
-  await expect.poll(downloadedAssetKeys).not.toContain(mexicoOnly.sha256);
-  expect(await downloadedAssetKeys()).toContain(shared.sha256);
+  await expect.poll(() => savedAudio(page)).not.toContain(mexicoOnly.sha256);
+  expect(await savedAudio(page)).toContain(shared.sha256);
 });
 
 test('an installed first chapter survives a failed update and updates after retrying', async ({

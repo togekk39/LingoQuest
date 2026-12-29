@@ -11,7 +11,7 @@ import {
   type ChapterPack,
 } from '@lingoquest/course-pack';
 import { applyHomeImages } from '../travel/illustrations.native';
-import { getInstalledChapter } from './chapterPacks';
+import { getInstalledChapter, removeAllInstalledChapters } from './chapterPacks';
 import { isPreviousBuiltInCourse } from './previousCourse';
 import { getRaw } from './storage';
 
@@ -117,6 +117,22 @@ export function removeDownloadedContent(chapterId: string) {
       activated.delete(chapterId);
       refreshCourse();
     }
+    return homeReady;
+  });
+}
+
+export function clearDownloadedContent() {
+  return queueCourseChange(async () => {
+    await removeAllInstalledChapters();
+    installedUnits.clear();
+    activated.clear();
+    originalCourse = emptyCourse;
+    homeActivities = emptyCourse;
+    activeCourse = emptyCourse;
+    keepImportedActivities = false;
+    homeReady = false;
+    installHomeContent();
+    await applyHomeImages('home', {});
     return homeReady;
   });
 }

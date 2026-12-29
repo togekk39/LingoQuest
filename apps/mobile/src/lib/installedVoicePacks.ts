@@ -7,6 +7,7 @@ import {
 } from '@lingoquest/course-pack';
 import {
   canCollectVoiceAssets,
+  clearVoiceAssets,
   deleteVoiceAssets,
   deleteVoiceManifestPointers,
   listVoiceAssets,
@@ -100,6 +101,13 @@ export async function recoverVoiceStorage() {
   if (recovered || !canCollectVoiceAssets()) return;
   await collectUnusedVoiceAssets(await listVoiceAssets());
   recovered = true;
+}
+
+export async function clearChapterVoicePacks() {
+  const keys = (await listVoiceManifestPointers()).filter((key) => key.startsWith(prefix));
+  await deleteVoiceManifestPointers(keys);
+  cached.clear();
+  await clearVoiceAssets();
 }
 
 export async function removeChapterVoicePacks(chapterId: string, exceptCoreRevision?: number) {

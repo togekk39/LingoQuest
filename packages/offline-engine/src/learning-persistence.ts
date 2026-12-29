@@ -556,6 +556,12 @@ export function rememberReviewLessons(state: OfflineState, content: CourseData) 
     if (!lesson?.exercises.length) continue;
     const version = home ? `home:${chapter.revision}` : studyMaterialVersion(content, id);
     const prior = state.reviewArchive?.[id];
+    if (
+      home &&
+      prior?.version.startsWith('home:') &&
+      Number(prior.version.split(':')[1]) > chapter.revision
+    )
+      continue;
     if (prior?.version === version && (home || !lesson.grammar || prior.lesson.grammar)) continue;
 
     const steps: NonNullable<ArchivedLesson['steps']> = {};

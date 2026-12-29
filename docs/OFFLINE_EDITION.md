@@ -28,6 +28,13 @@ The Android path uses `createSpeechRecognizer(Context)` to follow the user’s s
 
 ## Data and backups
 
-Local state and backups use format 2. The app blocks reads and writes for format 1 prototype data and lets users decide whether to reset. It preserves the old bytes automatically and lets users export them from the error screen before confirming a reset. The exported format 1 data cannot be restored into format 2. Users can export and select current backups in **Perfil** and confirm before overwriting progress. Restore excludes active challenges.
+In **Perfil**, choose **Exportar mis datos** before testing a reset or updating the app. Android saves a dated JSON file in the local folder you choose and reads it back to verify the copy. Web downloads the file. Keep it private because it contains your profile, answers, journal and progress for every course. **Restaurar respaldo** asks for confirmation before replacing your local profile and progress. Format 2 backups exclude recordings and downloaded packs. Active challenges do not resume.
+
+Under **Empezar de nuevo**, each action asks for confirmation.
+
+- **Borrar progreso de todos los cursos** clears lessons, adventures, reviews, drafts, XP and challenge results. It keeps your profile, preferences and installed courses.
+- **Borrar todos los cursos descargados** removes downloaded chapters, including the first one, their local media and any imported course. Your progress and the content bundled with the app remain. Choose **Preparar la aventura** in **Inicio** or open a chapter in **Mapa** to download it again.
+
+If the app cannot open your data, use **Guardar copia de los datos anteriores** to save the original bytes. This copy can contain damaged or prototype data and may be unreadable by **Restaurar respaldo**. The app cannot restore format 1 into format 2. You can clear the downloads separately or confirm **Restablecer datos locales** to erase the unreadable profile and progress.
 
 The offline edition has no login, Supabase, VPS, cloud AI, telemetry, or external speech assessment. The historical prototype remains in `apps/api` and the SQL files.
