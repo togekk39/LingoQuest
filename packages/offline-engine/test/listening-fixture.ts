@@ -134,7 +134,21 @@ async function openHomeListening(
       for (const [position] of mission.vocabulary.entries())
         await travel({ action: 'word', token, position: position + 1 });
     }
-    if (step.type === 'exercise' && step.audio) return { step, token, travel };
+    if (step.type === 'exercise') {
+      if (step.audio) return { step, token, travel };
+      const { correctOptionId, acceptedAnswers, tokens } = step.exercise;
+      const answer = correctOptionId
+        ? { optionId: correctOptionId }
+        : tokens
+          ? {
+              tokens: [...tokens].sort(
+                (a, b) => acceptedAnswers[0].indexOf(a) - acceptedAnswers[0].indexOf(b),
+              ),
+            }
+          : { text: acceptedAnswers[0] };
+      const checked = await travel({ action: 'answer', token, answer });
+      assert.ok(checked.active?.result?.correct, step.id);
+    }
     state = await travel({ action: 'advance', token });
   }
   throw new Error(`The ${missionId} mission did not reach a listening exercise.`);

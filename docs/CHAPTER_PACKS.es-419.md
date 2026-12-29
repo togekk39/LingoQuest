@@ -667,3 +667,46 @@ npm run voices:verify-integrity
 npm run voices:verify
 npm run packs:chapters -- --verify
 ```
+
+### Casa · Catálogo v62
+
+[Casa 26](../apps/mobile/public/chapter-packs/26/home.json) usa la revisión 13 de la lección y la revisión 7 de la historia. El saludo de la plaza y la entrega del boleto provienen del PR #55 integrado en el commit base `01c13bcf41d9159a0333754e8b1f3ec2e9eae725`. [Voz 9](../apps/mobile/public/chapter-packs/voice/home/9.json) es compatible con los núcleos 22–26. Conserva los alias y los bloques anteriores y agrega 16 grabaciones verificadas de los personajes.
+
+| Punto guardado anterior                           | Comportamiento actual                                                                                                                                                                       |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `bus_teach`                                       | Se retoma en `bus_vehicle`. El boleto, los lugares y la pregunta preparan la escucha. El mapa presenta la cercanía y los pronombres.                                                        |
+| `bag_teach`                                       | Se retoma en `bag_object`. Ambas rutas de búsqueda cubren quién habla, los colores y el orden de las palabras. Las constancias de enseñanza permiten omitir repasos breves.                 |
+| Ejercicios guardados, `bag_speak`, `bag_postcard` | Se identifica el paso anterior por ID o por el índice de la revisión publicada. Se conservan las respuestas y pistas compatibles. Se enseñan las palabras que faltan antes de otro intento. |
+
+Aprender guarda un punto independiente para las dos misiones y comparte la evidencia de aprendizaje. En la aventura, la identificación se detiene antes de `bag_postcard`. Recoger la mochila azul y mostrársela a Sam permite devolverla y recibir la postal. Un repaso correcto de la mochila después de la devolución otorga el sello del pasaporte. La biblioteca sigue siendo opcional.
+
+Para reproducir los archivos localmente, usa las fuentes de v62 con las versiones hasta v61, los modelos fijados y una carpeta de candidatos vacía. Los dos últimos comandos comprueban el currículo instalado de Casa y el recorrido web sin conexión en una pantalla baja. Ejecuta la prueba web con una compilación local servida mediante `npm run preview`.
+
+```sh
+CHAPTER_PACK_REVISION=26 npm run packs:chapters -- --chapter=home --core-only
+python3 -B scripts/render-voice.py --production --models-dir "$MODELS" --requirements content/voice/home-core26.json --output "$CANDIDATES"
+npx tsx scripts/publish-home-voice.ts --route content/voice/home-core26.json "$CANDIDATES"
+npm run voices:audit
+npm run voices:verify-integrity
+npm run voices:verify
+npm run packs:chapters -- --verify
+npx tsx --test packages/offline-engine/test/plaza-route.test.ts packages/course-pack/test/published-prerequisites.test.ts
+npm run curriculum:verify -- --chapter=home
+npm run test:e2e -- tests/e2e/plaza-route.spec.ts
+```
+
+### Casa · Catálogo v63
+
+[Casa 27](../apps/mobile/public/chapter-packs/27/home.json) usa la revisión 14 de la lección y conserva la revisión 7 de la historia. [Voz 10](../apps/mobile/public/chapter-packs/voice/home/10.json) admite los núcleos 22–27 y reutiliza los 587 MP3 y los seis bloques de Voz 9. Las nuevas notas de Ana y Emma son material de lectura.
+
+Los repasos que combinan misiones comprueban la enseñanza de `bus` o `bag`. Para reconocer a la dueña hay que escribir su nombre. En la pregunta sobre `the` las dos opciones hablan de un parque. La consigna sobre el color acepta un pronombre o el nombre del objeto. Se conservan los borradores compatibles. No se traslada la respuesta anterior a las dos preguntas que cambiaron de sentido. Los intentos de la revisión 13 se conservan y esas dos preguntas antiguas no acreditan un desempeño independiente.
+
+Para generar v63 localmente, parte de v62 y reutiliza la carpeta de candidatos verificados de Voz 9. No se necesitan nuevas grabaciones.
+
+```sh
+CHAPTER_PACK_REVISION=27 npm run packs:chapters -- --chapter=home --core-only
+npx tsx scripts/publish-home-voice.ts --route-review content/voice/home-core26.json "$CANDIDATES"
+npm run voices:audit
+npx tsx --test packages/offline-engine/test/plaza-route.test.ts packages/course-pack/test/published-prerequisites.test.ts
+npm run curriculum:verify
+```

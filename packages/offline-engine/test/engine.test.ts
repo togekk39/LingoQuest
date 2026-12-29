@@ -500,6 +500,20 @@ test('bundling the textbook preserves the travel challenge rules and keeps rank 
   assert.equal((await engine.request<{ levels: Rank[] }>(readingLevels)).levels[0].unlocked, true);
 
   const clozeLevels = homeLevels + '?type=cloze_battle';
+  assert.equal((await engine.request<{ levels: Rank[] }>(clozeLevels)).levels[2].unlocked, true);
+  const noBagRecall = JSON.parse(store.data.get(OFFLINE_STATE_KEY)!) as OfflineState;
+  noBagRecall.unifiedLearning.evidence = noBagRecall.unifiedLearning.evidence.filter(
+    ({ exerciseId, activity }) => exerciseId !== 'travel_bag_recall' || activity !== 'answer',
+  );
+  assert.deepEqual(
+    challengeLearningGate(noBagRecall, source)(
+      'home',
+      'cloze_battle',
+      travelChallengeItems('cloze_battle', 3),
+    ).missingPractice,
+    ['home_challenge_message'],
+  );
+  store.data.set(OFFLINE_STATE_KEY, JSON.stringify(noBagRecall));
   assert.equal((await engine.request<{ levels: Rank[] }>(clozeLevels)).levels[2].unlocked, false);
   const ownershipReview = '/v1/reviews/quick?source=unified&target=writing%3Ahome.ownership';
   const review = await engine.request<QuickReviewState>(ownershipReview);

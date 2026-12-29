@@ -318,6 +318,7 @@ const homeAudit: RpgAdventureAudit = {
 const homeChapter: TravelChapter = {
   ...chapter,
   reviewedHomeCore: true,
+  studySnapshots: true,
   missions: [...chapter.missions, ...homeFoundationMissions],
 };
 const homePractice = [...travelPracticeSteps, ...homeFoundationPractice];

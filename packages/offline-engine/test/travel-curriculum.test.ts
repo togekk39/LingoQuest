@@ -77,7 +77,7 @@ test('chapter exercises and review tasks use stable IDs and cover every first-st
         const target = step.type === 'exercise' ? step.exercise.learning : step.learning;
         assert.ok(target, step.id);
         if (!chapterConcepts.has(target.conceptId)) {
-          assert.equal(mission.id, 'hello');
+          assert.equal(step.id.split('_')[1], mission.id);
           assert.ok(describeLearningTarget(target.conceptId), target.conceptId);
           assert.ok(
             homeExercises[step.id as keyof typeof homeExercises].some(

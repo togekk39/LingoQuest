@@ -519,9 +519,10 @@ async function main() {
       'south-africa': 'CAPE_TOWN',
       antarctica: 'ANTARCTICA',
     };
-    for (const [id, reportName] of [
+    for (const [id, reportName, releasePhase] of [
       ...Object.entries(chapterQualityReports),
       ...((current.manifests.home?.revision ?? 0) >= 6 ? [['home', 'HOME']] : []),
+      ...((current.manifests.home?.revision ?? 0) >= 9 ? [['home', 'HOME', '6C']] : []),
       ...((current.manifests.toronto?.revision ?? 0) >= 4
         ? [['toronto', 'TORONTO_ACCEPTANCE']]
         : []),
@@ -549,7 +550,7 @@ async function main() {
         )
       )
         continue;
-      const phase = id === 'home' ? '6B' : '5D';
+      const phase = releasePhase ?? (id === 'home' ? '6B' : '5D');
       const chapterQuality = JSON.parse(
         await readFile(new URL(`PHASE_${phase}_${reportName}_VOICE_QUALITY.json`, docs), 'utf8'),
       ) as QualityReport;

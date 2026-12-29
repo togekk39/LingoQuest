@@ -644,8 +644,9 @@ const installed = (catalog: string) => {
 };
 
 test('previous Home packs retain their recorded meeting example and get the same reviews', () => {
-  const current = installed(CHAPTER_CATALOG_FILE);
+  const current = installed('catalog-v61.json');
   const hello = current.chapter.missions[0];
+  assert.deepEqual(installed(CHAPTER_CATALOG_FILE).chapter.missions[0], hello);
   const meeting = hello.steps.find((step) => step.id === 'hello_meet');
   assert.ok(meeting?.type === 'teach');
   assert.equal(meeting.examples[0].en, 'Nice to meet you.');

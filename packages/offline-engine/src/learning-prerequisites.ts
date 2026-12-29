@@ -3,8 +3,11 @@ import { canonicalStringify, sha256Hex, type RpgFormalDefinition } from '@lingoq
 import {
   homeExercises,
   homeReviewExercises,
+  homeReviewGlosses,
   homeTargets,
   homeTeaching,
+  previousRouteTeaching,
+  previousRouteExercises,
   sharedNameQuestion,
 } from '../../../content/source/prerequisites/published-travel';
 import {
@@ -17,7 +20,9 @@ import {
 import { textbookPatterns } from '../../../content/source/prerequisites/textbook-patterns';
 import { textbookReview } from '../../../content/source/prerequisites/textbook-review';
 import {
+  home26Variants,
   previousMeetingDigest,
+  previousRouteSteps,
   reviewedHomeReview,
   reviewedHomeSteps,
 } from '../../../content/source/prerequisites/published-travel-review';
@@ -93,8 +98,13 @@ export function teachingReferenceKey(reference: TeachingReference) {
 }
 
 export function homeFormalReferences(itemId: string, word?: string): TeachingReference[] {
-  if (!Object.hasOwn(homeTeaching, itemId)) return [];
-  const { teaches } = homeTeaching[itemId as keyof typeof homeTeaching];
+  const teaching = Object.hasOwn(homeTeaching, itemId)
+    ? homeTeaching[itemId as keyof typeof homeTeaching]
+    : Object.hasOwn(previousRouteTeaching, itemId)
+      ? previousRouteTeaching[itemId as keyof typeof previousRouteTeaching]
+      : undefined;
+  if (!teaching) return [];
+  const { teaches } = teaching;
   return teaches.filter(
     ({ form }) =>
       word === undefined || (form !== undefined && normalizeForm(form) === normalizeForm(word)),
@@ -105,6 +115,7 @@ export function reviewedHomeInstruction(step: TravelStep | undefined, word?: str
   if (step?.type !== 'teach') return [];
   const digest = sha256Hex(canonicalStringify(step));
   return reviewedHomeSteps[step.id] === digest ||
+    previousRouteSteps[step.id] === digest ||
     (step.id === 'hello_meet' && digest === previousMeetingDigest)
     ? homeFormalReferences(step.id, word)
     : [];
@@ -116,7 +127,14 @@ export function reviewedHomeRequirements(step: TravelExerciseStep, forReview = f
   const dependencies: Readonly<Record<string, readonly TeachingReference[]>> = forReview
     ? homeReviewExercises
     : homeExercises;
-  if (digests[key] !== rpgAssessmentDigest(step) || !Object.hasOwn(dependencies, key)) return;
+  const digest = rpgAssessmentDigest(step);
+  if (previousRouteSteps[key] === digest && digests[key] !== digest)
+    return previousRouteExercises[key];
+  if (
+    (digests[key] !== digest && home26Variants[key] !== digest) ||
+    !Object.hasOwn(dependencies, key)
+  )
+    return;
   return dependencies[key];
 }
 
@@ -155,6 +173,13 @@ export function formalTeachingKeys(
     }
   }
   return keys;
+}
+
+// A translation in the prompt is not a teaching receipt.
+// Una traducción en la consigna no equivale a un registro de enseñanza.
+export function homeReviewContextReady(exerciseId: string, taught: ReadonlySet<string>) {
+  const gloss = Object.hasOwn(homeReviewGlosses, exerciseId) && homeReviewGlosses[exerciseId];
+  return !gloss || taught.has(teachingReferenceKey(gloss.target));
 }
 
 function reviewedTeaching(lesson: CourseLesson) {
@@ -353,6 +378,13 @@ export function reviewPrerequisites(
   authoredRequirements?: readonly TeachingReference[],
 ): { missing: TeachingReference[]; instruction?: ReviewInstruction } | undefined {
   let requires = authoredRequirements;
+  // Older archived reviews did not declare the word from the other mission.
+  // Los repasos archivados antes no declaraban la palabra de la otra misión.
+  if (lesson.id === 'travel_home' && requires && Object.hasOwn(homeReviewGlosses, exercise.id)) {
+    const { target } = homeReviewGlosses[exercise.id];
+    if (!requires.some((ref) => teachingReferenceKey(ref) === teachingReferenceKey(target)))
+      requires = [...requires, target];
+  }
   if (!requires && lesson.id === 'travel_home') {
     if (Object.hasOwn(homeReviewExercises, exercise.id))
       requires = homeReviewExercises[exercise.id as keyof typeof homeReviewExercises];

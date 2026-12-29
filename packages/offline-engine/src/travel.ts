@@ -417,6 +417,7 @@ interface TravelPrerequisiteGate {
   allow(step: TravelExerciseStep): boolean;
   prepare(step: TravelExerciseStep, token: string): boolean;
   canSkipKnown?(step: TravelExerciseStep): boolean;
+  alreadyIntroduced?(step: Extract<TravelStep, { type: 'teach' }>): boolean;
   appliesToTeaching?(step: Extract<TravelStep, { type: 'teach' }>): boolean;
 }
 
@@ -424,6 +425,31 @@ const revisionOneSteps: Record<string, string[]> = {
   hello: ['hello_welcome', 'hello_sam', 'hello_teach', 'travel_hello_write', 'hello_speak'],
   bus: ['bus_sam', 'bus_teach', 'travel_bus_listen', 'travel_bus_direction', 'bus_lost'],
   bag: ['bag_luz', 'bag_teach', 'travel_bag_read', 'travel_bag_write', 'bag_postcard'],
+};
+
+// Released Home revisions 2–12 used these positions before step IDs were mandatory.
+// Las revisiones 2–12 de Casa usaban estas posiciones antes de exigir identificadores.
+const previousRoute = {
+  bus: [
+    'bus_sam',
+    'bus_teach',
+    'travel_bus_listen',
+    'travel_bus_direction',
+    'travel_bus_dictation',
+    'travel_bus_ask',
+    'travel_bus_transfer',
+    'bus_lost',
+  ],
+  bag: [
+    'bag_luz',
+    'bag_teach',
+    'travel_bag_read',
+    'travel_bag_owner',
+    'travel_bag_write',
+    'travel_bag_transfer',
+    'bag_speak',
+    'bag_postcard',
+  ],
 };
 
 const previousIntroduction = [
@@ -485,6 +511,28 @@ export function upgradeTravelCheckpoints(
   function upgrade(saved: TravelCheckpoint) {
     if (saved.contentRevision >= chapter.revision) return saved;
     const mission = chapter.missions.find((item) => item.id === saved.missionId);
+    if (
+      chapter.id === 'home' &&
+      chapter.revision >= 13 &&
+      saved.contentRevision <= 12 &&
+      (mission?.id === 'bus' || mission?.id === 'bag')
+    ) {
+      const known =
+        saved.contentRevision === 1 ? revisionOneSteps[mission.id] : previousRoute[mission.id];
+      const prior = saved.stepId ?? known[saved.step];
+      const index = mission.steps.findIndex((entry) => entry.id === prior);
+      if (saved.finished)
+        return {
+          ...checkpoint(chapter, mission.id, mission.steps.length - 1, saved.token),
+          finished: true,
+        };
+      if (index < 0 || !known.includes(prior)) {
+        const restart = mission.id === 'bus' ? 'bus_vehicle' : 'bag_object';
+        const start = mission.steps.findIndex(({ id }) => id === restart);
+        return checkpoint(chapter, mission.id, Math.max(start, 0), id());
+      }
+      return { ...saved, step: index, stepId: prior, contentRevision: chapter.revision };
+    }
     const stableId =
       saved.stepId ??
       (chapter.id !== 'home'
@@ -498,6 +546,7 @@ export function upgradeTravelCheckpoints(
               : undefined);
     if (
       chapter.id === 'home' &&
+      saved.contentRevision < 12 &&
       mission?.id === 'hello' &&
       mission.steps.some((step) => step.id === 'hello_am')
     ) {
@@ -530,6 +579,19 @@ export function upgradeTravelCheckpoints(
         }
         return greeting;
       }
+    }
+    if (
+      chapter.id === 'home' &&
+      chapter.revision >= 14 &&
+      saved.contentRevision === 13 &&
+      mission?.id === 'bus' &&
+      !saved.finished &&
+      stableId === 'travel_bus_the_park'
+    ) {
+      // The old choice named a place. The new choices distinguish two meanings of the article.
+      // La opción anterior nombraba un lugar. Las nuevas distinguen dos sentidos del artículo.
+      const intro = mission.steps.findIndex((item) => item.id === 'bus_the_park');
+      return checkpoint(chapter, mission.id, Math.max(intro, 0), id());
     }
     const replacement = stableId ? mission?.replacedSteps?.[stableId] : undefined;
     const currentId = replacement ?? stableId;
@@ -1517,6 +1579,13 @@ export function updateTravel(
     next = mission.steps.findIndex((s) => s.type === 'exercise' && s.briefingTurn === pending);
     if (next < 0) return;
   }
+  if (chapter.id === 'home' && mission.id === 'bag') {
+    while (next < mission.steps.length) {
+      const candidate = mission.steps[next];
+      if (candidate.type !== 'teach' || !prerequisites?.alreadyIntroduced?.(candidate)) break;
+      next++;
+    }
+  }
   while (chapter.lodging && next < mission.steps.length) {
     const candidate = mission.steps[next];
     if (
@@ -1550,6 +1619,7 @@ export function updateTravel(
   if (
     !studySnapshot &&
     chapter.id !== 'antarctica' &&
+    !(chapter.id === 'home' && chapter.studySnapshots) &&
     chapter.missions.every(
       (item) =>
         item.optional || travel.completed[item.id] || travel.cleared?.some((id) => id === item.id),

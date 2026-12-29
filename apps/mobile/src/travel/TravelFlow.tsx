@@ -16,6 +16,7 @@ import {
   View,
   type ImageSourcePropType,
 } from 'react-native';
+import { PlazaClue } from './PlazaClue';
 import { ExpeditionLog } from './Antarctica';
 import { CapeTownNotebook } from './CapeTownNotebook';
 import { RiskBoard } from './RiskBoard';
@@ -256,7 +257,25 @@ export function TravelFlow({
   const latestDraft = useRef(initial.answer);
   const savedDraft = useRef(initial.answer);
   const mission: TravelMission = chapter.missions.find((m) => m.id === current.missionId)!;
-  const step = mission.steps[current.step];
+  const showStamp = mission.id === 'bag' && !chapter.studySnapshots;
+  const step = useMemo(() => {
+    const item = mission.steps[current.step];
+    if (item.type !== 'exercise' || !/^travel_(bus|bag)_/.test(item.id)) return item;
+    const { exercise } = item;
+    if (
+      item.id === 'travel_bus_direction' &&
+      exercise.tokens?.includes('next to') &&
+      current.answer.tokens?.some((token) => token === 'next' || token === 'to')
+    )
+      return {
+        ...item,
+        exercise: { ...exercise, tokens: exercise.tokens.flatMap((token) => token.split(' ')) },
+      };
+    const flip = Array.from(current.token).reduce((sum, c) => sum + c.charCodeAt(0), 0) % 2;
+    return exercise.options && flip
+      ? { ...item, exercise: { ...exercise, options: [...exercise.options].reverse() } }
+      : item;
+  }, [mission, current.step, current.token, current.answer.tokens]);
   const instruction = current.prerequisiteInstruction;
   const prerequisiteUnavailable = current.prerequisiteUnavailable;
   const prerequisiteBlocked = !!(instruction || prerequisiteUnavailable);
@@ -761,12 +780,8 @@ export function TravelFlow({
     });
   }
   const footer = current.finished ? (
-    <Action
-      journal
-      busy={busy}
-      onPress={() => void close(mission.id === 'bag' ? onPassport : onClose)}
-    >
-      {mission.id === 'bag' ? 'Abrir pasaporte' : 'Volver al viaje'}
+    <Action journal busy={busy} onPress={() => void close(showStamp ? onPassport : onClose)}>
+      {showStamp ? 'Abrir pasaporte' : 'Volver al viaje'}
     </Action>
   ) : prerequisiteBlocked ? (
     <Action
@@ -1397,22 +1412,26 @@ export function TravelFlow({
         {current.finished ? (
           <JournalSpread
             source={
-              sceneImage ??
-              (mission.id === 'bag' ? illustrations.passport : placeIllustration(mission.place))
+              sceneImage ?? (showStamp ? illustrations.passport : placeIllustration(mission.place))
             }
             title="¡Misión completada!"
-            detail={mission.success}
+            detail={
+              chapter.id === 'home' && chapter.studySnapshots && mission.id === 'bag' && !inline
+                ? mission.success +
+                  ' Vuelve a la aventura para ayudar a Sam y completar el capítulo.'
+                : mission.success
+            }
           >
             <Celebration size={64}>
               <JournalLeaf compact kind="stamp" style={s.completionSeal}>
-                {mission.id === 'bag' ? (
+                {showStamp ? (
                   <Stamp size={28} color={C.teal} />
                 ) : (
                   <Check size={28} color={C.teal} />
                 )}
               </JournalLeaf>
             </Celebration>
-            {mission.id === 'bag' && (
+            {showStamp && (
               <Label style={[s.storyText, s.completionText]}>
                 Sello obtenido · {chapter.stamp}
               </Label>
@@ -1432,7 +1451,11 @@ export function TravelFlow({
         ) : step.type === 'dialogue' ? (
           embedded ? (
             <View testID="travel-dialogue-postcard" style={s.dialogue}>
-              <Label style={s.storyText}>{step.text}</Label>
+              <Label style={s.storyText}>
+                {step.id === 'bag_postcard'
+                  ? 'Entrégale la mochila azul a Sam para recibir tu postal.'
+                  : step.text}
+              </Label>
               {step.line && (
                 <StoryPhrase
                   line={step.line}
@@ -1485,6 +1508,7 @@ export function TravelFlow({
           </>
         ) : step.type === 'teach' ? (
           <>
+            <PlazaClue stepId={step.id} />
             <GrammarWorkbench
               key={step.id}
               step={step}
@@ -1514,7 +1538,8 @@ export function TravelFlow({
           </>
         ) : step.type === 'exercise' ? (
           <>
-            {!!step.visual && (
+            <PlazaClue stepId={step.id} />
+            {!!step.visual && step.id !== 'travel_bag_read' && (
               <JournalArt
                 source={sceneImage ?? placeIllustration(mission.place)}
                 aspectRatio={2.8}
@@ -1538,7 +1563,8 @@ export function TravelFlow({
                   (!storyPrompt || chapter.id !== 'home') && (
                     <Label style={s.storyText}>{step.situation}</Label>
                   )}
-                {!!step.visual && (
+                <PlazaClue stepId={step.id} />
+                {!!step.visual && step.id !== 'travel_bag_read' && (
                   <Label style={f.quiet}>
                     {step.visualDescription ??
                       (step.visual === 'directions'
@@ -1655,7 +1681,11 @@ export function TravelFlow({
         ) : (
           <>
             {(!storyPrompt || chapter.id !== 'home') && (
-              <Label style={s.storyText}>{step.text}</Label>
+              <Label style={s.storyText}>
+                {step.id === 'bag_postcard'
+                  ? 'Entrégale la mochila azul a Sam para recibir tu postal.'
+                  : step.text}
+              </Label>
             )}
             {responseContext}
             <SpeakingPanel

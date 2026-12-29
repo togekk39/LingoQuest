@@ -427,7 +427,7 @@ export function rememberChapterReview(
 ) {
   const progress = chapter.id === 'home' ? undefined : state.chapterProgress?.[chapter.id];
   const story = chapter.id === 'home' ? state.travel : progress?.travel;
-  const study = progress?.study;
+  const study = chapter.id === 'home' ? state.homeStudy : progress?.study;
   const completed = chapter.missions.filter(
     ({ id }) =>
       (story && Object.hasOwn(story.completed, id)) ||

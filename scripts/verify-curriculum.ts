@@ -781,6 +781,7 @@ function verifyAdventure(
 async function verifyPublishedContent(
   inventory: boolean,
   unitsByDestination: ReturnType<typeof readPlan>['units'],
+  homeOnly = false,
 ) {
   const bundled = parseCoursePack(await read('apps/mobile/src/content/bundled-course.json'));
   const { units, lessons, ...activities } = bundled.payload;
@@ -848,7 +849,8 @@ async function verifyPublishedContent(
   const activeChapters = new Map<string, ChapterPack>();
   let priorTeaching: ReadonlySet<string> = new Set();
   const studyLessons: CourseLesson[] = [];
-  for (const { id, unitId, storyPublished } of route) {
+  const destinations = homeOnly ? route.filter(({ id }) => id === 'home') : route;
+  for (const { id, unitId, storyPublished } of destinations) {
     const entry = catalog.chapters[id];
     const bytes = await read(chapterRoot + entry.revision + '/' + id + '.json');
     const pack = parseChapterPack(bytes, id);
@@ -1024,6 +1026,11 @@ async function verifyPublishedContent(
         new Set([...Object.keys(pack.audio), ...(pack.voicePack?.audioKeys ?? [])]).size,
       );
   }
+  if (homeOnly) {
+    assert.ok(activeChapters.get('home')?.story?.runtime);
+    console.log('Home curriculum verified / Currículo de Casa verificado');
+    return;
+  }
   await verifyReleaseAudit(bundled.payload, activeChapters);
   const prerequisiteCoverage = inspectPublishedPrerequisites({
     chapters: authored,
@@ -1114,6 +1121,8 @@ async function main() {
     'Plan structure differs by locale / La estructura del plan difiere por idioma',
   );
   const inventory = process.argv.includes('--inventory');
+  if (process.argv.includes('--chapter=home'))
+    return verifyPublishedContent(inventory, plan.units, true);
   if (inventory) {
     const focalEntries = Object.fromEntries(
       bands.map((band) => [

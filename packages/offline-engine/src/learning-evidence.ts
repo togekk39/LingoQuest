@@ -282,7 +282,14 @@ function recordListeningSupport(mastery: UnifiedMastery, event: LearningEvidence
     pending.push(origin);
 }
 
+export function changedHomeQuestion(exerciseId: string) {
+  return exerciseId === 'travel_bus_the_park' || exerciseId === 'travel_review_item_owner_read';
+}
+
 function canCountIndependently(event: LearningEvidence) {
+  // Preserve past attempts without using the old noun/color choices to prove grammar or ownership.
+  // Conserva los intentos sin usar la elección anterior de lugar o color para probar gramática o posesión.
+  if (event.materialVersion === 'home:13' && changedHomeQuestion(event.exerciseId)) return false;
   return (
     event.independent &&
     event.activity === 'answer' &&

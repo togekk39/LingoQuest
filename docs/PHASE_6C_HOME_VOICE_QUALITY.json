@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "profileVersion": "kokoro-production-v1",
+  "rendererVersion": "v1",
+  "model": {
+    "engine": "kokoro-onnx",
+    "runtimeVersion": "0.5.0",
+    "modelId": "kokoro-82m",
+    "modelVersion": "1.0-int8",
+    "licenseReference": "kokoro-v1.0",
+    "files": [
+      {
+        "path": "kokoro-v1.0.int8.onnx",
+        "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.int8.onnx",
+        "sha256": "6e742170d309016e5891a994e1ce1559c702a2ccd0075e67ef7157974f6406cb"
+      },
+      {
+        "path": "voices-v1.0.bin",
+        "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin",
+        "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"
+      }
+    ]
+  },
+  "quality": {
+    "voice.sam.us.v1.grammar-example.6db08a40386c37906cdcae313ce9ae86": {
+      "normalizedText": "the park",
+      "phonemes": "ðə pˈɑːɹk",
+      "audio": {
+        "durationSeconds": 0.816,
+        "peakDbfs": -6.15,
+        "rmsDbfs": -23.34,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "949bb3da5cce0c13f9e5446f68b26b54fb5a32c2a8efeae38e85e1149b1f91a3",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.grammar-example.4beeec61450ef0d4f3f3dcec2c48459b": {
+      "normalizedText": "the bus stop",
+      "phonemes": "ðə bˈʌs stˈɑːp",
+      "audio": {
+        "durationSeconds": 1.008,
+        "peakDbfs": -6.57,
+        "rmsDbfs": -23.12,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "68682cfcc782a35b8042733eaf71515d341a61596f8cc0f487e5bd711e9f3b07",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.grammar-example.f29c4b269704645083212d2e326743a9": {
+      "normalizedText": "Where is",
+      "phonemes": "wˈɛɹ ɪz",
+      "audio": {
+        "durationSeconds": 0.792,
+        "peakDbfs": -7.53,
+        "rmsDbfs": -23.27,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "05a9a5001e4d50b10bd00bee0888a83ac3bcb9b109b009eb90058ce49f93edbe",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.grammar-example.0b2dfe997c49c92d25bae5068bcbb1ae": {
+      "normalizedText": "Where is the park?",
+      "phonemes": "wˌɛɹ ɪz ðə pˈɑːɹk?",
+      "audio": {
+        "durationSeconds": 1.176,
+        "peakDbfs": -4.19,
+        "rmsDbfs": -22.99,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "6a7769d25261779e3298909ad1451a819e324cfecfe4139552f87abe7cc08934",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.grammar-example.fde5762702b0ef543422c9d08ad2d8e5": {
+      "normalizedText": "It is",
+      "phonemes": "ɪɾ ˈɪz",
+      "audio": {
+        "durationSeconds": 0.816,
+        "peakDbfs": -7.51,
+        "rmsDbfs": -23.45,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2bf1943a0389350c266471359e2468d9d9694f6b11b78fc93161c626755c1202",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.grammar-example.62bdc538e22f9f3b095acaf720902fca": {
+      "normalizedText": "It is next to the park.",
+      "phonemes": "ɪɾ ɪz nˈɛkst tə ðə pˈɑːɹk.",
+      "audio": {
+        "durationSeconds": 1.248,
+        "peakDbfs": -9.45,
+        "rmsDbfs": -22.98,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "24777d36c3b60490a2ae5230bb17973c552841464a16a4c1e7229398a20608b7",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.grammar-example.81040a8dd197ef78aaa46d5533ac8e39": {
+      "normalizedText": "It's next to the park.",
+      "phonemes": "ɪts nˈɛkst tə ðə pˈɑːɹk.",
+      "audio": {
+        "durationSeconds": 1.176,
+        "peakDbfs": -7.67,
+        "rmsDbfs": -23.01,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2be30e7cb4ee3a03eb647e535aea7c58d96e158e4b2431e103c34125d725fb3a",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.grammar-example.c93b714dfc7f71324f174577616e20c2": {
+      "normalizedText": "The bus stop is next to the park.",
+      "phonemes": "ðə bˈʌs stˈɑːp ɪz nˈɛkst tə ðə pˈɑːɹk.",
+      "audio": {
+        "durationSeconds": 1.968,
+        "peakDbfs": -5,
+        "rmsDbfs": -22.77,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "9de0f7ca11092f5a5c1fb1070db63f849a35c8d995f6c168e7c273536e437f85",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.grammar-example.513deb0da62bebd180a5e8e33a8661db": {
+      "normalizedText": "My bag",
+      "phonemes": "maɪ bˈæɡ",
+      "audio": {
+        "durationSeconds": 0.792,
+        "peakDbfs": -6.17,
+        "rmsDbfs": -23.31,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "1fad2b1eb2b387e337be79289334aa17ca021bee835188d2993f3a7f9bbea3fc",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.grammar-example.6cfc924a1f40b69e5c7a895c54b0f8fe": {
+      "normalizedText": "My bag",
+      "phonemes": "maɪ bˈæɡ",
+      "audio": {
+        "durationSeconds": 0.696,
+        "peakDbfs": -9.48,
+        "rmsDbfs": -23.42,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "a0b64f54feaf583ef703fe9d5db02ae12e4448fef74c11fa157ab08c035eadfb",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.grammar-example.ebc5d195516752231ae637fed524e7d7": {
+      "normalizedText": "My bag is",
+      "phonemes": "maɪ bˈæɡ ɪz",
+      "audio": {
+        "durationSeconds": 1.032,
+        "peakDbfs": -7.06,
+        "rmsDbfs": -23.09,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "fcf2fc5fd152b8a2ff78577345c0b266d1cf07bfe272a214f34f312a2f07746b",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.sam.us.v1.grammar-example.2b378765a1a9a2ceb24578c34cfab15e": {
+      "normalizedText": "My bag is blue.",
+      "phonemes": "maɪ bˈæɡ ɪz blˈuː.",
+      "audio": {
+        "durationSeconds": 1.176,
+        "peakDbfs": -5.11,
+        "rmsDbfs": -23.05,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "3358411647c5f9effa69350ef0e0cd9ee5c41bff41abef63c267e15ad1fbf6fd",
+      "voiceProfileId": "sam.us.v1",
+      "voiceId": "am_michael",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.grammar-example.918dc51c112c4a66e1a95158d1491c13": {
+      "normalizedText": "It is red.",
+      "phonemes": "ɪɾ ɪz ɹˈɛd.",
+      "audio": {
+        "durationSeconds": 0.768,
+        "peakDbfs": -10.08,
+        "rmsDbfs": -23.34,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "67111990f458dd368ba0203e11e624e7231fc7f0ad3ec9aab7965fe809117cff",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.grammar-example.205152b4b5bbbafe0bacb74a09b7eb3a": {
+      "normalizedText": "It's red.",
+      "phonemes": "ɪts ɹˈɛd.",
+      "audio": {
+        "durationSeconds": 0.72,
+        "peakDbfs": -7.09,
+        "rmsDbfs": -23.49,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "b1db60d813aa75af1602a0effefce6f6a759b3653648fc034da8e0f50e31f031",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.grammar-example.81a2e9b914842b13633edd2c6ef699d1": {
+      "normalizedText": "a bag",
+      "phonemes": "ɐ bˈæɡ",
+      "audio": {
+        "durationSeconds": 0.624,
+        "peakDbfs": -8.75,
+        "rmsDbfs": -23.63,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "f1e4f0f9a046a03d394fe3cb3ea74ab5aba3aa573d2521b029745ec8060e64cf",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    },
+    "voice.luz.us.v1.grammar-example.20041ccdd2e8dcc83e872ada9823d824": {
+      "normalizedText": "the bag",
+      "phonemes": "ðə bˈæɡ",
+      "audio": {
+        "durationSeconds": 0.696,
+        "peakDbfs": -6.48,
+        "rmsDbfs": -23.49,
+        "sampleRateHz": 24000,
+        "bitrate": "48k"
+      },
+      "sha256": "2227a4a1230832abc1ea2e5e3ecacb079849f3b3d3fe94e3654ba2293dee5b0d",
+      "voiceProfileId": "luz.us.v1",
+      "voiceId": "af_bella",
+      "status": "automated-verified",
+      "listeningReview": "pending"
+    }
+  },
+  "exceptions": []
+}

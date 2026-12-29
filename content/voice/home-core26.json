@@ -1,0 +1,114 @@
+[
+  {
+    "chapterId": "home",
+    "activityId": "bus_the_park/example/0",
+    "characterId": "sam",
+    "text": "the park",
+    "purpose": "grammar-example"
+  },
+  {
+    "chapterId": "home",
+    "activityId": "bus_the_stop/example/0",
+    "characterId": "sam",
+    "text": "the bus stop",
+    "purpose": "grammar-example"
+  },
+  {
+    "chapterId": "home",
+    "activityId": "bus_question/example/0",
+    "characterId": "sam",
+    "text": "Where is",
+    "purpose": "grammar-example"
+  },
+  {
+    "chapterId": "home",
+    "activityId": "bus_model/example/0",
+    "characterId": "sam",
+    "text": "Where is the park?",
+    "purpose": "grammar-example"
+  },
+  {
+    "chapterId": "home",
+    "activityId": "bus_it_is/example/0",
+    "characterId": "sam",
+    "text": "It is",
+    "purpose": "grammar-example"
+  },
+  {
+    "chapterId": "home",
+    "activityId": "bus_answer/example/0",
+    "characterId": "luz",
+    "text": "It is next to the park.",
+    "purpose": "grammar-example"
+  },
+  {
+    "chapterId": "home",
+    "activityId": "bus_reply/example/0",
+    "characterId": "luz",
+    "text": "It’s next to the park.",
+    "purpose": "grammar-example"
+  },
+  {
+    "chapterId": "home",
+    "activityId": "bus_reference/example/0",
+    "characterId": "sam",
+    "text": "The bus stop is next to the park.",
+    "purpose": "grammar-example"
+  },
+  {
+    "chapterId": "home",
+    "activityId": "bag_mine/example/0",
+    "characterId": "sam",
+    "text": "My bag",
+    "purpose": "grammar-example"
+  },
+  {
+    "chapterId": "home",
+    "activityId": "bag_luz_mine/example/0",
+    "characterId": "luz",
+    "text": "My bag",
+    "purpose": "grammar-example"
+  },
+  {
+    "chapterId": "home",
+    "activityId": "bag_link/example/0",
+    "characterId": "sam",
+    "text": "My bag is",
+    "purpose": "grammar-example"
+  },
+  {
+    "chapterId": "home",
+    "activityId": "bag_color/example/0",
+    "characterId": "sam",
+    "text": "My bag is blue.",
+    "purpose": "grammar-example"
+  },
+  {
+    "chapterId": "home",
+    "activityId": "bag_it_is/example/0",
+    "characterId": "luz",
+    "text": "It is red.",
+    "purpose": "grammar-example"
+  },
+  {
+    "chapterId": "home",
+    "activityId": "bag_short/example/0",
+    "characterId": "luz",
+    "text": "It’s red.",
+    "purpose": "grammar-example"
+  },
+  {
+    "chapterId": "home",
+    "activityId": "bag_label/example/0",
+    "characterId": "luz",
+    "text": "a bag",
+    "purpose": "grammar-example"
+  },
+  {
+    "chapterId": "home",
+    "activityId": "bag_known/example/0",
+    "characterId": "luz",
+    "text": "the bag",
+    "purpose": "grammar-example"
+  }
+]

@@ -54,6 +54,15 @@ const displayNumber = (n: number) => String(n).padStart(2, '0');
 const homeName = (state: TravelState) =>
   state.country ? homeCountries[state.country] : 'Tu lugar de origen';
 const missionIcons = [MapPin, BusFront, Backpack];
+function routeMissionAvailable(travel: TravelState, id: string) {
+  return (
+    travel.active?.missionId === id ||
+    !!travel.paused?.[id] ||
+    !!travel.completed[id] ||
+    canStartTravelMission(travel, id)
+  );
+}
+
 const routeIcons = new Map([
   ['chile', TrainFront],
   ['new-york', Ship],
@@ -165,7 +174,7 @@ export function TravelHome({
                     : next
                       ? 'Siguiente misión'
                       : chapterDone
-                        ? 'Sello obtenido'
+                        ? `Sello obtenido · ${chapter.stamp}`
                         : 'Ruta validada'}
               </Text>
             </View>
@@ -226,7 +235,7 @@ export function TravelHome({
                 const current = mission.id === next?.id;
                 const done = !!travel.completed[mission.id];
                 const cleared = travel.cleared?.some((id) => id === mission.id);
-                const available = canStartTravelMission(travel, mission.id);
+                const available = routeMissionAvailable(travel, mission.id);
                 const disabled = !available || starting;
                 const status = done
                   ? 'Completada'
@@ -506,7 +515,7 @@ export function TravelRoute({
                 Comenzar mi aventura
               </Button>
               {missions.map((mission, i) => {
-                const available = canStartTravelMission(travel, mission.id);
+                const available = routeMissionAvailable(travel, mission.id);
                 const inProgress =
                   active?.missionId === mission.id || !!travel.paused?.[mission.id];
                 const Icon = missionIcons[i] ?? MapPin;

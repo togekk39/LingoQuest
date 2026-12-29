@@ -290,6 +290,15 @@ async function verifyVoiceCarryForward(
     ...oldCompatibility,
     [id]: [...oldCompatibility[id], current.chapters[id].revision],
   });
+  if (id === 'home' && current.chapters.home.revision === 26) {
+    for (const [key, prior] of Object.entries(oldMedia.assets))
+      assert.deepEqual(media.assets[key], prior, key);
+    for (const [key, prior] of Object.entries(oldMedia.aliases.home))
+      assert.equal(media.aliases.home[key], prior, key);
+    for (const chunk of oldMedia.chunks ?? [])
+      assert.ok(media.chunks?.some((entry) => entry.sha256 === chunk.sha256));
+    return;
+  }
   const newExample =
     id === 'australia' && current.chapters[id].revision === 29
       ? {
@@ -411,7 +420,7 @@ async function main() {
               `${id}: changed in v${version + 1}`,
             );
       }
-      if (version === 57 || version === 58) {
+      if (version === 57 || version === 58 || version === 61 || version === 62) {
         for (const { id } of route)
           if (id !== 'home') assert.deepEqual(later.chapters[id], earlier.chapters[id], id);
         await verifyVoiceCarryForward('home', earlier, later);

@@ -21,7 +21,7 @@ import {
   completeNameCard,
   learnFirstPerson,
   readPlazaExample,
-  finishVocabulary,
+  playRouteTo,
   homeMission,
   initialChapterTimeout,
   labelFirstChapterAudio,
@@ -768,15 +768,17 @@ test('an offline storybook preserves its dialogue, evidence and passport across 
   await expect(learning).toBeVisible();
   await expect(scene(page, 'bus-stop')).toBeVisible();
   await click(page, 'Continuar');
-  await finishVocabulary(page);
+  await playRouteTo(page, 'travel_bus_listen');
   await click(page, 'Escuchar a Sam');
   await expect.poll(() => page.evaluate(() => document.body.dataset.played)).toBe('line-4');
   await expect.poll(async () => (await state(page)).travel.active?.audioPlayed).toBe(true);
   await click(page, 'Leer la transcripción');
   await answerTravelChoice(page, 'travel_bus_listen', 'La parada de bus');
-  await answerTravelReorder(page, 'travel_bus_direction', ['It’s', 'next', 'to', 'the', 'park']);
+  await playRouteTo(page, 'travel_bus_direction');
+  await answerTravelReorder(page, 'travel_bus_direction', ['It’s', 'next to', 'the', 'park']);
   await answerTravelText(page, 'travel_bus_dictation', 'It’s next to the park.');
   await answerTravelText(page, 'travel_bus_ask', 'Where is the bus stop?');
+  await playRouteTo(page, 'travel_bus_transfer');
   await answerTravelText(page, 'travel_bus_transfer', 'The park is next to the bus stop.');
   const finishBusMission = learning.getByRole('button', exact('Completar misión'));
   await expect(finishBusMission).toBeEnabled();
@@ -807,7 +809,7 @@ test('an offline storybook preserves its dialogue, evidence and passport across 
   await choice(page, 'read-sam-message');
   await expect(learning).toBeVisible();
   await click(page, 'Continuar');
-  await finishVocabulary(page);
+  await playRouteTo(page, 'travel_bag_read');
   await answerTravelChoice(page, 'travel_bag_read', 'A blue bag');
   await answerTravelChoice(page, 'travel_bag_owner', 'Luz');
   await answerTravelText(page, 'travel_bag_write', "It's blue.");

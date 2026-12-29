@@ -19,6 +19,7 @@ import {
   chapter,
   plazaGrammarReference,
   type TravelState,
+  type TravelStep,
 } from '@lingoquest/offline-engine';
 import { getVoiceCharacterId } from '../../../../content/voice/registry';
 import {
@@ -81,7 +82,7 @@ export function TravelGuide({
   };
   const mission = missions[index];
   const { play, stop, speechMessage, speed } = useChapterAudio(chapter.id, mission.id);
-  const unlocked = canStartTravelMission(travel, mission.id);
+  const unlocked = canStartTravelMission(travel, mission.id, chapter, true);
   const desktop = width >= 920;
   const configureVoice = () => {
     stop();
@@ -270,6 +271,33 @@ export function TravelGuide({
   );
 }
 
+const locationReference: Extract<TravelStep, { type: 'teach' }> = {
+  id: 'bus-handbook',
+  type: 'teach',
+  presentation: 'question-answer',
+  title: 'Ubicar un lugar',
+  text: 'Para preguntar dónde está un lugar, usa Where is antes del lugar. En la respuesta, It se refiere a la parada. It’s es la forma corta de It is y next to significa «junto a».',
+  examples: [
+    { en: 'Where is the bus stop?', es: '¿Dónde está la parada de bus?' },
+    { en: 'It’s next to the park.', es: 'Está junto al parque.' },
+  ],
+  patterns: [
+    {
+      parts: [
+        { text: 'Where', role: 'Palabra interrogativa' },
+        { text: 'is', role: 'Verbo' },
+        { text: 'the bus stop?', role: 'Sujeto' },
+      ],
+    },
+    {
+      parts: [
+        { text: 'It’s', role: 'Sujeto y verbo' },
+        { text: 'next to the park.', role: 'Ubicación' },
+      ],
+    },
+  ],
+};
+
 export function TravelGrammar({
   onClose,
   onVoiceSettings,
@@ -282,11 +310,17 @@ export function TravelGrammar({
   const { play, playSequence, stop, speechMessage, speed } = useChapterAudio(chapter.id, index);
   const grammarTopics = chapter.missions
     .filter(({ optional }) => !optional)
-    .flatMap(({ id, steps }) =>
-      id === 'hello' && steps.some((step) => step.type === 'teach' && step.presentation === 'focus')
-        ? [plazaGrammarReference]
-        : steps.filter((step) => step.type === 'teach'),
-    );
+    .flatMap(({ id, steps }) => {
+      const teaching = steps.filter((step) => step.type === 'teach');
+      if (!teaching.some((step) => step.presentation === 'focus')) return teaching;
+      if (id === 'hello') return [plazaGrammarReference];
+      const topics = teaching.filter(
+        (step) =>
+          step.presentation !== 'focus' ||
+          ['bus_model', 'bus_answer', 'bag_color', 'bag_blue_label'].includes(step.id),
+      );
+      return id === 'bus' ? [locationReference, ...topics] : topics;
+    });
   const topic = grammarTopics[index];
   const grammarCharacter = topic.speaker
     ? getVoiceCharacterId(chapter.id, topic.speaker)

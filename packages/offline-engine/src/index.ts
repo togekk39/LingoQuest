@@ -146,6 +146,8 @@ import {
   recordReviewInstruction,
   reviewPrerequisites,
   reviewedHomeInstruction,
+  teachingReferenceKey,
+  homeReviewContextReady,
   reviewedHomeRequirements,
   rpgAssessmentDigest,
   rpgIntroductionTargets,
@@ -159,6 +161,7 @@ import { rpgAnswerTargets } from './rpg-answer-evidence';
 import { rpgScenarioDigest, type ScenarioVerdict } from './scenario';
 import { revisedHongKongReview } from './hong-kong-review-revision';
 import {
+  changedHomeQuestion,
   emptyUnifiedLearning,
   getUnifiedMastery,
   recentReviewExposure,
@@ -674,6 +677,7 @@ export interface OfflineState {
   reviewRewards: string[];
   skillDayBaseline: Record<string, { day: string; lastPracticedAt: string | null }>;
   travel?: TravelState;
+  homeStudy?: TravelState;
   story?: StoryState;
   chapterProgress?: Record<string, ChapterProgress>;
   travelLearning?: TravelLearningState;
@@ -1235,6 +1239,7 @@ const backupStateSchema = z
       .max(1000),
     reviewRewards: z.array(z.string().max(500)).max(200000),
     travel: travelStateSchema.optional(),
+    homeStudy: travelStateSchema.optional(),
     story: storyStateSchema.optional(),
     chapterProgress: z.record(chapterProgressSchema).optional(),
     travelLearning: travelLearningSchema.optional(),
@@ -1342,7 +1347,46 @@ function storyContext(
   };
 }
 
+// Preserve old direct-study checkpoints without taking a checkpoint away from Sam or Luz.
+// Conserva el estudio directo anterior sin quitarle a Sam o Luz un punto de la aventura.
+function restoreHomeStudy(state: OfflineState) {
+  const main = state.travel;
+  if (!main) return;
+  for (const id of ['bus', 'bag']) {
+    const encounter = state.story?.encounterId;
+    const inStory =
+      id === 'bus'
+        ? encounter === 'guide-sam'
+        : encounter === 'identify-bag' ||
+          encounter === 'return-bag' ||
+          (state.story?.events['identified-bag'] && !state.story.events['returned-sam-bag']);
+    if (inStory) continue;
+    const active = main.active?.missionId === id;
+    const saved = active ? main.active : main.paused?.[id];
+    if (
+      !saved ||
+      saved.contentRevision >= 13 ||
+      state.homeStudy?.active?.missionId === id ||
+      state.homeStudy?.paused?.[id]
+    )
+      continue;
+    const study = (state.homeStudy ??= emptyTravel());
+    if (active && !study.active) study.active = saved;
+    else (study.paused ??= {})[id] = saved;
+    if (active) delete main.active;
+    else delete main.paused?.[id];
+  }
+}
+
 function plazaCorrection(id: string, error: string, answer: Answer) {
+  if (id === 'travel_bus_ask' || id === 'travel_bus_question') {
+    if (error === 'be_omission') return 'Falta is después de Where.';
+    if (error === 'article') return 'Falta the antes de bus stop.';
+    if (error === 'word_order')
+      return 'Revisa el orden. Coloca is antes del lugar, justo después de Where.';
+  }
+  if (id === 'travel_bag_label')
+    return 'Para una etiqueta, pon el color antes del objeto y omite el verbo.';
   if (!id.startsWith('travel_hello_')) return;
   if (
     id === 'travel_hello_card' ||
@@ -2558,6 +2602,26 @@ export class OfflineEngine {
               input.action === 'answer' ? (input.answer.text ?? '') : travel.active?.answer.text,
             )?.missing.length === 0,
           canSkipKnown,
+          alreadyIntroduced: (step) => {
+            if (
+              ![
+                'bag_my',
+                'bag_is',
+                'bag_it',
+                'bag_the',
+                'bag_known',
+                'bag_hi',
+                'bag_name',
+              ].includes(step.id)
+            )
+              return false;
+            const references = reviewedHomeInstruction(step);
+            const taught = formalTeachingKeys(state.unifiedLearning);
+            return (
+              references.length > 0 &&
+              references.every((ref) => taught.has(teachingReferenceKey(ref)))
+            );
+          },
           prepare: (step, token) => {
             const instruction = adventurePrerequisites(step)?.instruction;
             if (!instruction) return false;
@@ -2693,35 +2757,83 @@ export class OfflineEngine {
       );
       return done({ placement, travel });
     }
+    if (isHomeChapter && activeChapter.studySnapshots && homeJourney) restoreHomeStudy(state);
     if (route === '/v1/travel') {
       const source = params.get('source') === 'story' ? 'story' : 'study';
       const progress = journey();
-      const studySnapshot = source === 'study' && !!activeChapter.studySnapshots;
-      const travel =
-        studySnapshot && adventure && !isHomeChapter
+      const main = (progress.travel ??= emptyTravel());
+      const operation = method === 'POST' ? parseTravelOperation(body) : undefined;
+      const separate = isHomeChapter && activeChapter.studySnapshots && source === 'study';
+      const routeStudy =
+        separate &&
+        (operation?.action === 'start'
+          ? ['bus', 'bag'].includes(operation.missionId)
+          : !operation
+            ? !!state.homeStudy?.active
+            : 'token' in operation &&
+              (operation.token === state.homeStudy?.active?.token ||
+                (operation.token === main.active?.token &&
+                  ['bus', 'bag'].includes(main.active.missionId))));
+      const studySnapshot =
+        !!routeStudy || (!isHomeChapter && source === 'study' && !!activeChapter.studySnapshots);
+      const travel = routeStudy
+        ? (state.homeStudy ??= emptyTravel())
+        : studySnapshot && adventure
           ? ((progress as ChapterProgress).study ??= emptyTravel())
-          : (progress.travel ??= emptyTravel());
+          : main;
+      if (separate && !routeStudy && operation?.action === 'start' && state.homeStudy?.active) {
+        const { active } = state.homeStudy;
+        if (!active.finished) (state.homeStudy.paused ??= {})[active.missionId] = active;
+        delete state.homeStudy.active;
+      }
       upgradeTravelCheckpoints(travel, activeChapter, this.id, state.attempts);
       await normalizeTravelListening(travel);
       if (method === 'POST') {
         const previous = travel.active;
-        await changeTravel(travel, body, source, undefined, studySnapshot);
+        if (
+          isHomeChapter &&
+          activeChapter.studySnapshots &&
+          travel === main &&
+          previous?.stepId === 'bag_postcard' &&
+          operation?.action === 'advance' &&
+          !previous.finished &&
+          !(
+            progress.story?.encounterId === 'return-bag' &&
+            progress.story.events['showed-sam-bag'] &&
+            progress.story.inventory['sam-blue-bag']?.used
+          )
+        )
+          throw new LocalError('Recoge la mochila azul y muéstrasela a Sam para continuar.', 409);
+        await changeTravel(travel, operation, source, undefined, studySnapshot);
         if (travel.active !== previous) await normalizeTravelListening(travel);
       }
       const view = travelView(travel);
+      const studyView = separate
+        ? {
+            ...main,
+            ...view,
+            stamps: main.stamps,
+            completed: { ...state.homeStudy?.completed, ...main.completed },
+            paused: { ...main.paused, ...state.homeStudy?.paused },
+            active:
+              !routeStudy && view.active && ['bus', 'bag'].includes(view.active.missionId)
+                ? undefined
+                : view.active,
+          }
+        : view;
       return done(
         method === 'GET' && isHomeChapter
           ? {
-              ...view,
+              ...studyView,
               foundationPath: foundationPath(
                 activeChapter,
-                travel,
+                main,
                 state.unifiedLearning,
                 now,
                 adventure?.practice.map(({ step }) => step),
               ),
             }
-          : view,
+          : studyView,
       );
     }
     if (route === '/v1/story' || (route === '/v1/story/encounter' && method === 'POST')) {
@@ -3186,13 +3298,24 @@ export class OfflineEngine {
         recovery.find((entry) => target || !isWaiting(entry)) ||
         (!target && isWaiting(scope) ? { ...scope, saved: undefined } : scope);
       const previous = slot.saved;
+      let reviewTeaching: ReadonlySet<string> | undefined;
+      const contextReady = (id: string) =>
+        homeReviewContextReady(id, (reviewTeaching ??= formalTeachingKeys(state.unifiedLearning)));
+      const reviewDigest = (id: string) => {
+        const reviewed = adventureExercises.get(id)?.reviewedDigest;
+        if (reviewed || !changedHomeQuestion(id)) return reviewed;
+        const step = travelPracticeStep(id);
+        return step && rpgAssessmentDigest(step);
+      };
+      const currentDigest = previous && reviewDigest(previous.exerciseId);
       const savedAuthored = previous && adventureExercises.get(previous.exerciseId);
       const revisedAssessment =
         previous &&
-        savedAuthored?.reviewedDigest &&
+        currentDigest &&
         (previous.assessmentDigest
-          ? previous.assessmentDigest !== savedAuthored.reviewedDigest
-          : revisedHongKongReview(previous.exerciseId, savedAuthored.version));
+          ? previous.assessmentDigest !== currentDigest
+          : changedHomeQuestion(previous.exerciseId) ||
+            revisedHongKongReview(previous.exerciseId, savedAuthored?.version));
       const remove = (key: string | undefined) => {
         if (key) delete checkpoints[key];
         else delete state[checkpointKey];
@@ -3428,9 +3551,13 @@ export class OfflineEngine {
         remediation?: QuickCheckpoint['remediation'],
         retry = false,
       ) => {
-        const assessmentDigest = adventureExercises.get(exercise.id)?.reviewedDigest;
+        const assessmentDigest = reviewDigest(exercise.id);
         const carry =
-          revisedAssessment && previous && !previous.result && previous.exerciseId === exercise.id;
+          revisedAssessment &&
+          previous &&
+          !previous.result &&
+          previous.exerciseId === exercise.id &&
+          !changedHomeQuestion(exercise.id);
         const saved: QuickCheckpoint = {
           token: this.id(),
           lessonId: lesson.id,
@@ -3451,7 +3578,13 @@ export class OfflineEngine {
           }),
         };
         save(saved);
-        return done(forReview(saved, exercise));
+        // During a rollback, display the same archived Home question used by the grader.
+        // Al volver a una versión anterior, muestra la misma pregunta de Casa que se calificará.
+        const archivedHome =
+          lesson.id === 'travel_home' && archivesByChapter.has('home')
+            ? adventureExercises.get(exercise.id)?.step.exercise
+            : undefined;
+        return done(forReview(saved, archivedHome ?? exercise));
       };
       const createRemediation = (
         next: Exclude<ReturnType<typeof planRemediation>, { phase: 'waiting' } | undefined>,
@@ -3479,7 +3612,11 @@ export class OfflineEngine {
         )
           return createRemediation(next, saved.reviewKey);
       };
-      const superseded = !!previous && (!!revisedAssessment || !canResumeConfirmation(previous));
+      const superseded =
+        !!previous &&
+        (!!revisedAssessment ||
+          (!unified && previous.lessonId === 'travel_home' && !contextReady(previous.exerciseId)) ||
+          !canResumeConfirmation(previous));
       if (superseded && previous) {
         remove(slot.key);
         const next = nextForSaved(previous);
@@ -3676,6 +3813,12 @@ export class OfflineEngine {
                 progress.travel &&
                 (travelOnly || unified) &&
                 mission &&
+                !(
+                  isHomeChapter &&
+                  activeChapter.studySnapshots &&
+                  mission === 'bag' &&
+                  !progress.story.events['returned-sam-bag']
+                ) &&
                 !previous.starter &&
                 (!step?.audio || previous.listened) &&
                 previous.result.correct
@@ -3693,6 +3836,21 @@ export class OfflineEngine {
                     activeChapter,
                   ),
                 );
+                if (
+                  isHomeChapter &&
+                  activeChapter.studySnapshots &&
+                  mission === 'bag' &&
+                  progress.story.quests['review-bag']?.status === 'completed' &&
+                  progress.story.events['returned-sam-bag'] &&
+                  progress.story.inventory['sam-postcard'] &&
+                  activeChapter.missions.every(
+                    (m) =>
+                      m.optional ||
+                      progress.travel?.completed[m.id] ||
+                      progress.travel?.cleared?.some((id) => id === m.id),
+                  )
+                )
+                  progress.travel.stamps.home ??= new Date(now).toISOString();
               }
             }
           }
@@ -3792,6 +3950,7 @@ export class OfflineEngine {
           const exercise = lesson.exercises.find(
             (e) =>
               e !== travelStarter &&
+              (lesson.id !== 'travel_home' || contextReady(e.id)) &&
               taughtForReview(state, lesson.id, e) &&
               e.dimension === target.dimension &&
               (target.dimension.startsWith('vocabulary_')
@@ -3891,7 +4050,7 @@ export class OfflineEngine {
         travel,
         study,
       ]);
-      for (const travel of [next.travel, ...journeys]) {
+      for (const travel of [next.travel, next.homeStudy, ...journeys]) {
         for (const saved of [travel?.active, ...Object.values(travel?.paused ?? {})]) {
           if (!saved || saved.result || saved.finished) continue;
           if (saved.audioPlayed || saved.listening) saved.token = this.id();
