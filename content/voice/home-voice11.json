@@ -1,0 +1,10 @@
+[
+  {
+    "chapterId": "home",
+    "activityId": "foundation-greetings-teach/example/2",
+    "characterId": "sam",
+    "text": "Goodbye",
+    "purpose": "grammar-example",
+    "pronunciationContext": "goodbye.isolated"
+  }
+]

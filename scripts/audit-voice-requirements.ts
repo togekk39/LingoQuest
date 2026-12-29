@@ -55,6 +55,7 @@ export type VoiceRequirement = {
 const reviewedPronunciations: Readonly<Record<string, string>> = {
   'brazil/salvador-now/vocabulary/read': 'read.present',
   'brazil/salvador-now/vocabulary/read/example': 'read.present',
+  'home/foundation-greetings-teach/example/2': 'goodbye.isolated',
   'home/foundation-digits-small-teach/example/2': 'two.clear-t',
   'home/foundation-digits-small-teach/example/7': 'books.stress',
   'home/foundation-digits-quantity': 'two.clear-t',

@@ -42,6 +42,12 @@
     "USD": ["US dollar", "US dollars", "cent", "cents"]
   },
   "contextOverrides": {
+    "goodbye.isolated": {
+      "text": "goodbye",
+      "spoken": "goodbye",
+      "phonemes": "ɡˌʊd bˈaɪ.",
+      "requireContext": false
+    },
     "wheres.isolated": {
       "text": "where's",
       "spoken": "where's",

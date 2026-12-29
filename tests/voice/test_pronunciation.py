@@ -107,6 +107,18 @@ class VoicePronunciationTest(unittest.TestCase):
             'nˈaɪs tə mˈiːtʰ juː',
         )
 
+    def test_only_sams_isolated_goodbye_uses_the_syllable_boundary(self):
+        def phonemize(fragment, _):
+            return fragment.strip()
+
+        context = 'goodbye.isolated'
+        text = self.lexicon.normalize('Goodbye', 'en-US', context)
+        self.assertEqual(text, 'Goodbye')
+        self.assertEqual(self.lexicon.phonemes(text, 'en-US', context, phonemize), 'ɡˌʊd bˈaɪ.')
+        for phrase in ('goodbye', 'Bye', 'Goodbye, Sam.'):
+            normalized = self.lexicon.normalize(phrase, 'en-US')
+            self.assertEqual(self.lexicon.phonemes(normalized, 'en-US', None, phonemize), phrase)
+
     def test_place_examples_use_their_own_pronunciations(self):
         def phonemize(fragment, _):
             return fragment.strip()

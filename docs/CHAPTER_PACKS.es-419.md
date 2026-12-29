@@ -710,3 +710,17 @@ npm run voices:audit
 npx tsx --test packages/offline-engine/test/plaza-route.test.ts packages/course-pack/test/published-prerequisites.test.ts
 npm run curriculum:verify
 ```
+
+### Casa · Catálogo v64
+
+[Voz 11](../apps/mobile/public/chapter-packs/voice/home/11.json) admite los núcleos 22–27 y cambia solo la palabra aislada «Goodbye» de Sam en `foundation-greetings-teach/example/2`. La [entrada de pronunciación](../content/voice/pronunciation.v1.json) separa las sílabas y mantiene el acento principal en «bye». Sam conserva el perfil aprobado `sam.us.v1` (`am_michael`, en-US, 1×). La palabra «goodbye» en minúsculas de la narración, las oraciones completas y las evaluaciones conservan sus grabaciones.
+
+Parte de v63 con los archivos de la versión indicada de Kokoro en `$MODELS` y una carpeta vacía en `$CANDIDATES`.
+
+```sh
+python3 -B scripts/render-voice.py --production --models-dir "$MODELS" --requirements content/voice/home-voice11.json --output "$CANDIDATES"
+npx tsx scripts/publish-home-voice.ts --goodbye content/voice/home-voice11.json "$CANDIDATES"
+npm run voices:audit
+npm run voices:verify
+npm run packs:chapters -- --verify
+```

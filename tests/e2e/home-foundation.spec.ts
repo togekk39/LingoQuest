@@ -446,6 +446,7 @@ test('Story and Study share the personal spelling draft and distinguish support 
 });
 
 for (const [lesson, speaker] of [
+  ['foundation-greetings', 'sam'],
   ['foundation-digits', 'sam'],
   ['foundation-teens', 'luz'],
   ['foundation-place', 'sam'],
@@ -480,6 +481,12 @@ for (const [lesson, speaker] of [
       await expect.poll(played).toContain(clip!.sha256);
       return clip!.sha256;
     };
+    if (lesson === 'foundation-greetings') {
+      const goodbye = await play('Goodbye');
+      expect(goodbye).not.toBe(await play('Bye'));
+      expect(goodbye).not.toBe(await play('Goodbye, Sam.'));
+      return;
+    }
     if (speaker === 'luz') {
       await play('seat');
       return;
